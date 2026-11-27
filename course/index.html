@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents in Depth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('aiad-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/learn">
+    <span class="brand-mark"><i data-lucide="bot"></i></span>
+    <span>AI Agents <mark>in Depth</mark></span>
+  </a>
+  <nav class="tabs" id="tabs">
+    <a data-view="learn" href="#/learn"><i data-lucide="book-open"></i>Learn</a>
+    <a data-view="practice" href="#/practice"><i data-lucide="settings"></i>Practice</a>
+    <a data-view="cheatsheets" href="#/cheatsheets"><i data-lucide="layout-grid"></i>Cheatsheets</a>
+  </nav>
+  <div class="top-right">
+    <div class="search">
+      <i data-lucide="search"></i>
+      <input id="search" placeholder="Search lessons & concepts…" autocomplete="off">
+      <kbd>⌘K</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+    <button class="icon-btn" id="sidebarToggle" title="Course outline"><i data-lucide="panel-left"></i></button>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme"><i data-lucide="moon"></i></button>
+    <div class="credit"><span>based on the book</span><b>AI Agents in Depth</b></div>
+  </div>
+</header>
+
+<div class="layout" id="layout">
+  <aside class="sidebar card" id="sidebar">
+    <div class="side-head"><span><i data-lucide="folder"></i>Course</span><small id="lessonCount"></small></div>
+    <div class="tree" id="tree"></div>
+    <a class="progress-foot" id="progressFoot" href="#/learn">
+      <span>PROGRESS</span><b id="progressText">0 / 0</b><i data-lucide="chevron-right"></i>
+      <div class="pbar"><div id="progressBar"></div></div>
+    </a>
+  </aside>
+
+  <main id="main"></main>
+</div>
+
+<template id="learnTpl">
+  <div class="learn">
+    <section class="center card">
+      <div class="crumbs" id="crumbs"></div>
+      <div class="title-row">
+        <h1 id="lessonTitle"></h1>
+        <div class="pills" id="pills"></div>
+      </div>
+      <p class="subtitle" id="lessonSub"></p>
+      <div class="stage">
+        <div class="stage-top">
+          <div class="stats" id="stats"></div>
+          <div class="stage-actions">
+            <button class="btn" id="replayBtn"><i data-lucide="rotate-ccw"></i>Replay</button>
+            <button class="btn green" id="playBtn"><i data-lucide="play"></i><span>Play</span></button>
+          </div>
+        </div>
+        <div class="canvas-wrap"><svg id="diagram" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img"></svg></div>
+        <div class="legend">
+          <span><i class="dot o"></i>active flow</span>
+          <span><i class="dot g"></i>highlighted</span>
+          <span><i class="sq"></i>dashed = optional / async</span>
+          <span><i class="dot r"></i>failure</span>
+        </div>
+      </div>
+      <div class="timeline card-inner">
+        <div class="tl-head"><b>IN THIS LESSON</b><small id="tlCount"></small></div>
+        <div class="tl" id="timeline"></div>
+      </div>
+    </section>
+    <aside class="right">
+      <section class="card step-card">
+        <div class="step-head"><b id="stepNum"></b><span class="tag" id="stepTag"></span></div>
+        <div class="step-scroll" id="stepScroll">
+          <h2 id="stepTitle"></h2>
+          <div id="stepBody" class="step-body"></div>
+        </div>
+        <div class="step-nav">
+          <button class="btn" id="backBtn"><i data-lucide="arrow-left"></i>Back</button>
+          <button class="btn green grow" id="nextBtn"><span id="nextLabel">Next</span><i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="hints"><kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> play/pause</div>
+      </section>
+      <section class="card learn-card">
+        <b class="mini-title">YOU'LL LEARN</b>
+        <ul id="learnList" class="checks"></ul>
+      </section>
+    </aside>
+  </div>
+</template>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="geom.js"></script>
+<script src="app.js"></script>
+<script src="data/ch01.js"></script>
+<script src="data/ch02.js"></script>
+<script src="data/ch03.js"></script>
+<script src="data/ch04.js"></script>
+<script src="data/ch05.js"></script>
+<script src="data/ch06.js"></script>
+<script src="data/ch07.js"></script>
+<script src="data/ch08.js"></script>
+<script src="data/ch09.js"></script>
+<script src="data/ch10.js"></script>
+<script src="data/ch11.js"></script>
+<script>COURSE.start();</script>
+</body>
+</html>
