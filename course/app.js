@@ -4,13 +4,14 @@
 
   const CHAPTERS = [];
   const COLORS = ['#d8b27a', '#5fae5a', '#7a63d6', '#e58a4e', '#4f86d9', '#3fa7a0', '#d9566b', '#9aa84a', '#6d7a99', '#c27bc0', '#b08968'];
+  // top-face colour of each node kind; side faces are derived (left a bit darker, right darker still)
   const KIND = {
-    llm: ['#ddd3f7', '#ad9be6'], context: ['#f7e2b5', '#e0b866'], tool: ['#f6cba6', '#df9659'],
-    env: ['#d3e8bd', '#97c477'], user: ['#f0e3c8', '#d2bd93'], data: ['#cadcf6', '#8bb0e4'],
-    process: ['#c3e7e1', '#78c2b7'], memory: ['#f6cfdb', '#e295ac'], eval: ['#f3eda5', '#d2c75a'],
-    model: ['#cbd0f4', '#8c97dc'], warn: ['#f7c6c0', '#df857b'], neutral: ['#ebe7de', '#c6c0b2']
+    llm: '#dcd1f4', context: '#f6dc98', tool: '#f7c79c', env: '#d2e7b6', user: '#efe9e0', data: '#c4d7f3',
+    process: '#c2e5de', memory: '#f5cfda', eval: '#efe9a6', model: '#cdd2f3', warn: '#f5c4bc', neutral: '#e7e2d9'
   };
-  const INK = '#1d1c19';
+  const INK = '#1d1b18';
+  const T30 = Math.tan(Math.PI / 6);
+  const RESPONSE_RE = /\b(response|result|results|reply|answer|return|returns|observation|output|feedback|reward|score|ok|done|html)\b/i;
   const SVGNS = 'http://www.w3.org/2000/svg';
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -66,7 +67,8 @@
     const fs = opts.size || 11.5;
     const w = Math.max(28, String(label).length * fs * 0.62 + (opts.icon ? 34 : 18));
     const h = fs + 11;
-    S('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: opts.fill || null }, g);
+    S('rect', { class: 'shd', x: x - w / 2 + 1.5, y: y - h / 2 + 2.5, width: w, height: h, rx: h / 2 }, g);
+    S('rect', { class: 'bg', x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: opts.fill || null }, g);
     let tx = x;
     if (opts.icon) {
       const ic = iconEl(opts.icon, 12, opts.iconColor || INK);
@@ -81,13 +83,12 @@
   /* ---------- diagram renderer ---------- */
   const nodeGeom = n => GEOM.nodeGeom(n);
 
-  function drawGrid(svg) {
-    const g = S('g', { class: 'grid' }, svg);
-    const step = 44, k = Math.tan(Math.PI / 6);
-    for (let c = -1000; c < 1600; c += step) {
-      S('line', { x1: c, y1: 0, x2: c + 560 / k, y2: 560, class: 'grid-line' }, g);
-      S('line', { x1: c, y1: 560, x2: c + 560 / k, y2: 0, class: 'grid-line' }, g);
-    }
+  /* isometric floor: one huge rect filled with a 30° grid pattern, so the camera can pan anywhere */
+  function drawGrid(svg, d) {
+    const s = 26, w = s * 2, h = s * 2 * T30;
+    const p = S('pattern', { id: 'isoGrid', width: w, height: h, patternUnits: 'userSpaceOnUse' }, d);
+    S('path', { d: `M0,0 L${w},${h} M0,${h} L${w},0`, class: 'grid-line' }, p);
+    S('rect', { x: -4000, y: -4000, width: 9000, height: 9000, fill: 'url(#isoGrid)', class: 'stage-grid' }, svg);
   }
 
   function defs(svg) {
@@ -96,69 +97,135 @@
       const m = S('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, d);
       S('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:' + c }, m);
     });
+    const grad = (id, stops, x2, y2) => {
+      const g = S('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, d);
+      stops.forEach(([o, c]) => S('stop', { offset: o, 'stop-color': c }, g));
+    };
+    Object.entries(KIND).forEach(([k, c]) => {
+      grad(`k-${k}-t`, [[0, shade(c, 1.05)], [1, c]], 1, 1);
+      grad(`k-${k}-l`, [[0, shade(c, .93)], [1, shade(c, .86)]], 0, 1);
+      grad(`k-${k}-r`, [[0, shade(c, .83)], [1, shade(c, .76)]], 0, 1);
+      grad(`k-${k}-c`, [[0, shade(c, .84)], [.32, shade(c, 1.03)], [.55, c], [1, shade(c, .74)]], 1, 0);
+    });
+    return d;
+  }
+
+  const poly = pts => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + ' Z';
+  const off = (p, dy) => [p[0], p[1] + dy];
+
+  // isometric cube that fits inside the node's 2-D footprint (so the validated layout stays valid)
+  function cubeDims(G) {
+    const T = G.h + 22;                       // vertical budget: block + extrusion + a little headroom
+    const top = G.y - G.h / 2 - 6;
+    let H = Math.max(24, T * 0.3), D = T - H, W = D / T30;
+    if (W > G.w * 0.92) { W = G.w * 0.92; D = W * T30; H = T - D; }
+    return { W, D, H, top, cx: G.x };
+  }
+  function cubeFaces(c) {
+    const { W, D, H, top, cx } = c;
+    const t = [cx, top], r = [cx + W / 2, top + D / 2], b = [cx, top + D], l = [cx - W / 2, top + D / 2];
+    return { t, r, b, l, top: [t, r, b, l], left: [l, b, off(b, H), off(l, H)], right: [b, r, off(r, H), off(b, H)],
+      hull: [t, r, off(r, H), off(b, H), off(l, H), l] };
+  }
+  // green diamond on the floor under an active node
+  function haloPath(n) {
+    const G = nodeGeom(n);
+    let cx = G.x, cy, hw, hh;
+    if (G.shape === 'box' && G.h >= 64) { const c = cubeDims(G); cy = c.top + c.H + c.D / 2; hw = c.W / 2 + 14; hh = c.D / 2 + 8; }
+    else { cy = G.y + G.h / 2 + 4; hw = G.w / 2 + 14; hh = Math.min(34, (G.w / 2 + 14) * T30); }
+    return poly([[cx, cy - hh], [cx + hw, cy], [cx, cy + hh], [cx - hw, cy]]);
   }
 
   function drawNode(parent, n) {
     const G = nodeGeom(n);
-    const [face, ext] = KIND[n.kind] || KIND.neutral;
-    const g = S('g', { class: 'g-node', 'data-id': n.id }, parent);
+    const k = KIND[n.kind] ? n.kind : 'neutral', base = KIND[k];
+    const F = s => `url(#k-${k}-${s})`;
+    const g = S('g', { class: 'g-node k-' + k, 'data-id': n.id }, parent);
     const body = S('g', { class: 'body' }, g);
     const { x, y, w, h } = G;
     const L = x - w / 2, T = y - h / 2;
+    let mid = [x, y];
 
     if (G.shape === 'cyl') {
-      const ry = 13, bodyH = h - ry * 2;
-      S('path', { class: 'ext', d: `M${L},${T + ry + 6} v${bodyH} a${w / 2},${ry} 0 0 0 ${w},0 v-${bodyH} z`, fill: ext, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('path', { class: 'face', d: `M${L},${T + ry} v${bodyH} a${w / 2},${ry} 0 0 0 ${w},0 v-${bodyH} z`, fill: face, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('ellipse', { class: 'face', cx: x, cy: T + ry, rx: w / 2, ry, fill: shade(face, 1.04), stroke: INK, 'stroke-width': 1.6 }, body);
+      const rx = w / 2 * 0.96, ry = rx * 0.46;
+      const y1 = T + ry - 4, y2 = T + h + 8 - ry;
+      S('ellipse', { class: 'shadow', cx: x + 4, cy: y2 + 5, rx: rx + 2, ry: ry + 1 }, body);
+      S('path', { class: 'face side', d: `M${x - rx},${y1} V${y2} A${rx},${ry} 0 0 0 ${x + rx},${y2} V${y1} Z`, fill: F('c'), stroke: INK, 'stroke-width': 1.6 }, body);
+      S('ellipse', { class: 'face top', cx: x, cy: y1, rx, ry, fill: F('t'), stroke: INK, 'stroke-width': 1.6 }, body);
+      S('path', { d: `M${x - rx * .62},${y1 + ry * .32} A${rx * .7},${ry * .55} 0 0 0 ${x + rx * .3},${y1 + ry * .62}`, fill: 'none', stroke: '#fff', 'stroke-width': 2, opacity: .45, 'stroke-linecap': 'round' }, body);
       const ink = S('g', { class: 'ink' }, body);
-      placeIcon(ink, n.icon || 'database', x, y + 2, 22);
-      if (n.label) textLines(ink, n.label, x, y + 30, { size: 12 });
+      const iy = (y1 + y2) / 2 + ry * 0.55 - (n.label ? 9 : 0);
+      placeIcon(ink, n.icon || 'database', x, iy, 22);
+      mid = [x, iy];
+      if (n.label) textLines(ink, n.label, x, iy + 24, { size: 12 });
     } else if (G.shape === 'people') {
-      S('rect', { class: 'ext', x: L, y: T + 10, width: w, height: h, rx: 16, fill: ext, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('rect', { class: 'face', x: L, y: T, width: w, height: h, rx: 16, fill: face, stroke: INK, 'stroke-width': 1.6 }, body);
+      // a slab with a small crowd standing on it
+      const sw = w, D = Math.min(h * 0.62, sw * T30), th = 11;
+      const top = T + h - D - th + 4;
+      const t = [x, top], r = [x + sw / 2, top + D / 2], b = [x, top + D], l = [x - sw / 2, top + D / 2];
+      S('path', { class: 'face side', d: poly([l, b, off(b, th), off(l, th)]), fill: F('l'), stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, body);
+      S('path', { class: 'face side', d: poly([b, r, off(r, th), off(b, th)]), fill: F('r'), stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, body);
+      S('path', { class: 'face top', d: poly([t, r, b, l]), fill: F('t'), stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, body);
       const ink = S('g', { class: 'ink' }, body);
-      const cols = Math.max(3, Math.floor((w - 20) / 22)), palette = ['#ad9be6', '#e0b866', '#97c477', '#8bb0e4', '#df9659'];
-      for (let r = 0; r < 2; r++) for (let c = 0; c < cols; c++) {
-        const px = L + 18 + c * ((w - 36) / (cols - 1)), py = T + 22 + r * 30;
-        S('circle', { cx: px, cy: py - 6, r: 5, fill: '#fff', stroke: INK, 'stroke-width': 1.3 }, ink);
-        S('rect', { x: px - 6, y: py, width: 12, height: 15, rx: 5, fill: palette[(r * cols + c) % 5], stroke: INK, 'stroke-width': 1.3 }, ink);
+      const palette = ['#c9b8ee', '#f3c58f', '#b9dc9c', '#a9c4ee', '#f2b2a6', '#f1dd8a'];
+      const N = Math.max(3, Math.min(5, Math.round(sw / 34))), spots = [];
+      for (let i = 0; i < N; i++) for (let j = 0; j < 2; j++) {
+        const a = 0.2 + 0.6 * (i / (N - 1)), bb = 0.32 + 0.36 * j;
+        // point on the diamond: walk a along t→r edge direction, bb along t→l direction
+        spots.push([t[0] + a * (r[0] - t[0]) + bb * (l[0] - t[0]), t[1] + a * (r[1] - t[1]) + bb * (l[1] - t[1]), (i * 2 + j)]);
       }
+      spots.sort((p, q) => p[1] - q[1]).forEach(([px, py, ci]) => {
+        S('ellipse', { cx: px, cy: py + 1, rx: 6, ry: 2.6, fill: '#000', opacity: .12 }, ink);
+        S('rect', { x: px - 5, y: py - 15, width: 10, height: 15, rx: 5, fill: palette[ci % palette.length], stroke: INK, 'stroke-width': 1.3 }, ink);
+        S('circle', { cx: px, cy: py - 19, r: 4.2, fill: '#fff', stroke: INK, 'stroke-width': 1.3 }, ink);
+      });
+      mid = [x, top + D / 2];
       if (n.label) pillAt(ink, x, T + h + 26, n.label.replace(/\n/g, ' '), { icon: n.icon || 'users' });
     } else if (G.shape === 'doc') {
-      const f = 20;
-      S('path', { class: 'ext', d: `M${L},${T + 7} h${w - f} l${f},${f} v${h - f} h-${w} z`, transform: 'translate(0,7)', fill: ext, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('path', { class: 'face', d: `M${L},${T} h${w - f} l${f},${f} v${h - f} h-${w} z`, fill: face, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('path', { d: `M${L + w - f},${T} v${f} h${f}`, fill: 'none', stroke: INK, 'stroke-width': 1.4 }, body);
+      // a sheet with visible thickness and a page behind it
+      const f = 20, dx = 7, dy = -6;
+      const page = (ox, oy) => `M${L + ox},${T + oy} h${w - f} l${f},${f} v${h - f} h-${w} z`;
+      S('path', { class: 'shadow', d: page(5, 7) }, body);
+      S('path', { class: 'face side', d: page(dx, dy), fill: F('r'), stroke: INK, 'stroke-width': 1.5 }, body);
+      S('path', { class: 'face top', d: page(0, 0), fill: F('t'), stroke: INK, 'stroke-width': 1.6 }, body);
+      S('path', { d: `M${L + w - f},${T} v${f} h${f}`, fill: shade(base, .88), stroke: INK, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, body);
       const ink = S('g', { class: 'ink' }, body);
-      placeIcon(ink, n.icon || 'file-text', x, T + 30, 20);
-      if (n.label) textLines(ink, n.label, x, T + h - 26, { size: 12 });
-    } else if (G.shape === 'chip') {
-      S('rect', { class: 'ext', x: L, y: T + 5, width: w, height: h, rx: h / 2, fill: ext, stroke: INK, 'stroke-width': 1.5 }, body);
-      S('rect', { class: 'face', x: L, y: T, width: w, height: h, rx: h / 2, fill: face, stroke: INK, 'stroke-width': 1.5 }, body);
+      for (let i = 0; i < 2; i++) S('rect', { x: L + 14, y: T + 12 + i * 7, width: (w - f - 24) * (i ? .6 : 1), height: 3, rx: 1.5, fill: INK, opacity: .14 }, ink);
+      placeIcon(ink, n.icon || 'file-text', x, T + 38, 20);
+      mid = [x, T + 38];
+      if (n.label) textLines(ink, n.label, x, T + h - 24, { size: 12 });
+    } else if (G.shape === 'chip' || h < 64) {
+      // flat plate / pill with an extruded edge
+      const rx = G.shape === 'chip' ? h / 2 : 12;
+      S('rect', { class: 'shadow', x: L + 4, y: T + 9, width: w, height: h, rx }, body);
+      S('rect', { class: 'face side', x: L, y: T + 6, width: w, height: h, rx, fill: F('r'), stroke: INK, 'stroke-width': 1.5 }, body);
+      S('rect', { class: 'face top', x: L, y: T, width: w, height: h, rx, fill: F('t'), stroke: INK, 'stroke-width': 1.5 }, body);
       const ink = S('g', { class: 'ink' }, body);
-      const lbl = (n.label || '').replace(/\n/g, ' ');
-      if (n.icon) { placeIcon(ink, n.icon, L + 18, y, 14); textLines(ink, lbl, x + 8, y, { size: 11.5 }); }
-      else textLines(ink, lbl, x, y, { size: 11.5 });
+      const lbl = G.shape === 'chip' ? (n.label || '').replace(/\n/g, ' ') : n.label;
+      const fs = G.shape === 'chip' ? 11.5 : 12.5;
+      if (n.icon) { placeIcon(ink, n.icon, L + 20, y, G.shape === 'chip' ? 14 : 18); textLines(ink, lbl, x + 9, y, { size: fs }); }
+      else textLines(ink, lbl, x, y, { size: fs });
     } else {
-      const depth = 9;
-      S('rect', { class: 'ext', x: L, y: T + depth, width: w, height: h, rx: 14, fill: ext, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('rect', { class: 'face', x: L, y: T, width: w, height: h, rx: 14, fill: face, stroke: INK, 'stroke-width': 1.6 }, body);
-      S('rect', { x: L + 5, y: T + 4, width: w - 10, height: 6, rx: 3, fill: '#fff', opacity: .35 }, body);
+      const c = cubeDims(G), fc = cubeFaces(c);
+      S('path', { class: 'shadow', d: poly(fc.hull.map(p => [p[0] + 5, p[1] + 6])) }, body);
+      S('path', { class: 'face side', d: poly(fc.left), fill: F('l') }, body);
+      S('path', { class: 'face side', d: poly(fc.right), fill: F('r') }, body);
+      S('path', { class: 'face top', d: poly(fc.top), fill: F('t') }, body);
+      // inner edges, then the silhouette on top so it reads as one solid block
+      S('path', { d: `M${fc.l[0]},${fc.l[1]} L${fc.b[0]},${fc.b[1]} L${fc.r[0]},${fc.r[1]} M${fc.b[0]},${fc.b[1]} V${fc.b[1] + c.H}`, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, body);
+      S('path', { d: poly(fc.hull), fill: 'none', stroke: INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, body);
+      S('path', { d: `M${fc.l[0] + 10},${fc.l[1]} L${fc.t[0]},${fc.t[1] + 5} L${fc.r[0] - 10},${fc.r[1]}`, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, opacity: .55, 'stroke-linejoin': 'round' }, body);
       const ink = S('g', { class: 'ink' }, body);
       const lines = String(n.label || '').split('\n').length;
-      if (h < 64) {
-        if (n.icon) { placeIcon(ink, n.icon, L + 22, y, 18); textLines(ink, n.label, x + 12, y, { size: 12.5 }); }
-        else textLines(ink, n.label, x, y, { size: 12.5 });
-      } else {
-        const iconY = n.label ? y - 12 - (lines - 1) * 6 : y;
-        if (n.icon) placeIcon(ink, n.icon, x, iconY, 24);
-        if (n.label) textLines(ink, n.label, x, n.icon ? y + 18 + (lines - 1) * 1 : y, { size: 13 });
-      }
+      const cy = c.top + c.D / 2;
+      const iconY = n.label ? cy - 13 - (lines - 1) * 4 : cy;
+      if (n.icon) placeIcon(ink, n.icon, x, iconY, 22);
+      if (n.label) textLines(ink, n.label, x, n.icon ? iconY + 23 + (lines - 1) * 7.5 : cy + (lines - 1) * 4, { size: 13, cls: 'node-label' });
+      mid = [x, cy];
     }
     // down marker
     const dx = S('g', { class: 'down-x', opacity: 0 }, body);
-    S('path', { d: `M${x - 14},${T + 12} l28,28 M${x + 14},${T + 12} l-28,28`, stroke: '#c4473b', 'stroke-width': 4, 'stroke-linecap': 'round', transform: G.shape === 'box' && h >= 64 ? null : `translate(0,${(h - 52) / 2})` }, dx);
+    S('path', { d: `M${mid[0] - 13},${mid[1] - 13} l26,26 M${mid[0] + 13},${mid[1] - 13} l-26,26`, stroke: '#c4473b', 'stroke-width': 4, 'stroke-linecap': 'round' }, dx);
 
     if (n.sub && G.shape !== 'people') {
       const sy = T + h + (G.shape === 'cyl' ? 18 : G.shape === 'chip' ? 18 : 26);
@@ -177,30 +244,38 @@
     return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
   }
 
-  function drawEdge(parent, e, nodes, labelLayer, lay) {
+
+  function drawEdge(parent, e, nodes, labelLayer, lay, packetLayer) {
     const a = nodes[e.from], b = nodes[e.to];
     if (!a || !b || !lay) return null;
     const g = S('g', { class: 'g-edge' + (e.style === 'dashed' ? ' dashed' : ''), 'data-id': e.id }, parent);
     const d = lay.path.d;
     S('path', { class: 'line', d, 'marker-end': 'url(#arr)' }, g);
-    const flow = S('g', { class: 'flow' }, g);
-    for (let i = 0; i < 3; i++) {
-      const c = S('circle', { r: 5, fill: '#f0a868', stroke: INK, 'stroke-width': 1.3 }, flow);
-      S('animateMotion', { dur: '1.8s', repeatCount: 'indefinite', begin: (i * 0.6) + 's', path: d }, c);
+    // packets travel above every block; orange = request, green = response
+    const flow = S('g', { class: 'flow' + (RESPONSE_RE.test(e.label || '') ? ' resp' : ''), 'data-for': e.id }, packetLayer);
+    const len = Math.hypot(lay.path.t[0] - lay.path.s[0], lay.path.t[1] - lay.path.s[1]);
+    const dur = Math.max(1.1, Math.min(2.4, len / 170));
+    for (let i = 0; i < 2; i++) {
+      const c = S('circle', { r: 5.5, class: 'packet', 'stroke-width': 1.4 }, flow);
+      S('animateMotion', { dur: dur + 's', repeatCount: 'indefinite', begin: (i * dur / 2) + 's', path: d, calcMode: 'spline', keyTimes: '0;1', keySplines: '.45 0 .55 1' }, c);
     }
     if (e.label && lay.label) {
       const lg = pillAt(labelLayer, lay.label.pt[0], lay.label.pt[1], e.label, { size: 10.5 });
       lg.setAttribute('data-for', e.id);
     }
-    return g;
+    return { g, flow };
   }
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   function Diagram(svg, lesson) {
     svg.innerHTML = '';
-    defs(svg); drawGrid(svg);
+    const d = defs(svg); drawGrid(svg, d);
     const dg = lesson.diagram || {};
     const nodes = {}; (dg.nodes || []).forEach(n => { nodes[n.id] = n; });
-    const gLayer = S('g', null, svg), eLayer = S('g', null, svg), nLayer = S('g', null, svg), lLayer = S('g', null, svg), bLayer = S('g', null, svg);
+    const L = cls => S('g', { class: cls }, svg);
+    const gLayer = L('layer-floor'), hLayer = L('layer-halo'), eLayer = L('layer-links'), nLayer = L('layer-ents'),
+      pLayer = L('layer-packets'), lLayer = L('layer-labels'), bLayer = L('layer-over');
     const els = {};
     (dg.groups || []).forEach(gr => {
       const g = S('g', { class: 'g-group', 'data-id': gr.id }, gLayer);
@@ -209,8 +284,49 @@
       els[gr.id] = { el: g, at: gr.at || 1, type: 'group' };
     });
     const layout = GEOM.layoutLabels(dg);
-    (dg.edges || []).forEach(e => { const el = drawEdge(eLayer, e, nodes, lLayer, layout[e.id]); if (el) els[e.id] = { el, at: e.at || 1, type: 'edge', e, lbl: lLayer.querySelector(`[data-for="${CSS.escape(e.id)}"]`) }; });
-    (dg.nodes || []).forEach(n => { els[n.id] = { el: drawNode(nLayer, n), at: n.at || 1, type: 'node', n }; });
+    (dg.edges || []).forEach(e => {
+      const r = drawEdge(eLayer, e, nodes, lLayer, layout[e.id], pLayer);
+      if (r) els[e.id] = { el: r.g, flow: r.flow, at: e.at || 1, type: 'edge', e, lbl: lLayer.querySelector(`[data-for="${CSS.escape(e.id)}"]`) };
+    });
+    // painter's order: blocks lower on screen are nearer, so draw them last
+    [...(dg.nodes || [])].sort((p, q) => p.y - q.y).forEach(n => {
+      const halo = S('path', { class: 'halo', d: haloPath(n) }, hLayer);
+      els[n.id] = { el: drawNode(nLayer, n), halo, at: n.at || 1, type: 'node', n };
+    });
+
+    /* camera: ease the viewBox so the visible part of the diagram fills the stage */
+    let vb = null, raf = 0;
+    const setVB = v => { vb = v; svg.setAttribute('viewBox', `${v[0].toFixed(1)} ${v[1].toFixed(1)} ${v[2].toFixed(1)} ${v[3].toFixed(1)}`); };
+    function target() {
+      const r = svg.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      const add = el => { try { const b = el.getBBox(); if (!b.width && !b.height) return; x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); } catch (e) { /* not rendered */ } };
+      Object.values(els).forEach(o => { if (!o.el.classList.contains('hidden')) { add(o.el); if (o.lbl) add(o.lbl); } });
+      [...bLayer.children].forEach(add);
+      if (!isFinite(x1)) { x1 = 0; y1 = 0; x2 = 1000; y2 = 560; }
+      // the stat tiles float over the top of the stage: keep the content below them
+      const top = svg.closest('.stage') && svg.closest('.stage').querySelector('.stage-top');
+      const inset = top && getComputedStyle(top).position === 'absolute' ? Math.min(r.height * 0.4, top.offsetHeight + 14) : 0;
+      const pad = 26, bw = x2 - x1 + pad * 2, bh = y2 - y1 + pad * 2;
+      const s = Math.min(r.width / bw, (r.height - inset) / bh, 1.35);   // px per unit, capped so one block is not huge
+      const w = r.width / s, h = r.height / s;
+      return [(x1 + x2) / 2 - w / 2, (y1 + y2) / 2 - (h + inset / s) / 2, w, h];
+    }
+    function fit(instant) {
+      const to = target(); if (!to) return;
+      cancelAnimationFrame(raf);
+      if (instant || !vb || matchMedia('(prefers-reduced-motion: reduce)').matches) return setVB(to);
+      const from = vb.slice(), t0 = performance.now(), dur = 750;
+      const tick = now => {
+        const k = ease(Math.min(1, (now - t0) / dur));
+        setVB(from.map((v, i) => v + (to[i] - v) * k));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    const ro = window.ResizeObserver ? new ResizeObserver(() => { if (svg.isConnected) fit(true); }) : null;
+    if (ro) ro.observe(svg);
 
     let prev = 0;
     function show(stepIdx) {
@@ -228,6 +344,7 @@
           cl.toggle('active', active.has(id));
           cl.toggle('down', down.has(id));
           cl.toggle('dim', dim.has(id));
+          o.halo.classList.toggle('on', !hidden && active.has(id) && !down.has(id));
           const dx = o.el.querySelector('.down-x'); if (dx) dx.setAttribute('opacity', down.has(id) ? 1 : 0);
         } else if (o.type === 'edge') {
           const e = o.e;
@@ -236,7 +353,8 @@
           cl.toggle('active', isActive && !isDown);
           cl.toggle('down', isDown);
           cl.toggle('dim', dim.has(id) || dim.has(e.from) || dim.has(e.to));
-          if (o.lbl) { o.lbl.classList.toggle('hidden', hidden); o.lbl.style.opacity = hidden ? 0 : (cl.contains('dim') ? .3 : 1); }
+          o.flow.classList.toggle('on', !hidden && isActive && !isDown);
+          if (o.lbl) { o.lbl.classList.toggle('hidden', hidden); o.lbl.classList.toggle('active', isActive && !isDown); o.lbl.style.opacity = hidden ? 0 : (cl.contains('dim') ? .3 : 1); }
           const p = o.el.querySelector('path.line');
           p.setAttribute('marker-end', isDown ? 'url(#arrD)' : isActive ? 'url(#arrA)' : 'url(#arr)');
         }
@@ -250,14 +368,15 @@
         const G = nodeGeom(n);
         const bad = down.has(id) || /down|fail|error|block|reject|wrong|leak|denied|✗/i.test(txt);
         const ok = /done|pass|ok|success|promoted|✓|hit|correct/i.test(txt);
-        pillAt(bLayer, G.x, G.y - G.h / 2 - 20, txt, {
-          cls: 'badge-pill', icon: bad ? 'triangle-alert' : ok ? 'check' : null, iconColor: bad ? '#c4473b' : INK,
-          fill: bad ? '#f6d6d1' : ok ? '#d3e8bd' : '#f7e6bf'
+        pillAt(bLayer, G.x, G.y - G.h / 2 - 24, txt, {
+          cls: 'badge-pill' + (bad ? ' bad' : ok ? ' ok' : ''), icon: bad ? 'triangle-alert' : ok ? 'check' : null, iconColor: bad ? '#b23a2e' : INK,
+          fill: bad ? '#f7d4cd' : ok ? '#d5eac0' : '#f9e7c0'
         });
       });
+      fit(prev === 0);
       prev = num;
     }
-    return { show };
+    return { show, fit };
   }
 
   /* ---------- app state ---------- */
@@ -341,7 +460,7 @@
       $('#learnList').innerHTML = (l.learn || []).map(t => `<li>${md(t)}</li>`).join('');
       $('#timeline').innerHTML = l.steps.map((s, i) => `<button class="tl-step" data-i="${i}" title="${esc(s.title)}"><i>${i + 1}</i><span>${esc(s.short || ('Step ' + (i + 1)))}</span></button>`).join('');
       $('#timeline').addEventListener('click', e => { const b = e.target.closest('.tl-step'); if (b) { stopPlay(); go(+b.dataset.i); } });
-      $('#stats').innerHTML = (l.stats || []).slice(0, 4).map(s => `<div class="stat"><small>${iconHTML(s.icon || 'gauge')}${esc(s.label)}</small><b>${esc(s.value)}</b></div>`).join('');
+      $('#stats').innerHTML = (l.stats || []).slice(0, 4).map(s => `<div class="stat" title="${esc(s.label)}"><small>${iconHTML(s.icon || 'gauge')}${esc(s.label)}</small><b>${esc(s.value)}</b></div>`).join('');
       $('#backBtn').onclick = () => { stopPlay(); go(state.step - 1); };
       $('#nextBtn').onclick = () => { stopPlay(); next(); };
       $('#replayBtn').onclick = () => { go(0, true); startPlay(); };
@@ -378,8 +497,13 @@
     const base = (l.stats || []).map(x => x.value);
     for (let k = 0; k <= i; k++) (l.steps[k].stats || []).forEach((v, j) => { if (v != null) base[j] = v; });
     document.querySelectorAll('#stats .stat b').forEach((b, j) => {
-      if (base[j] != null && b.textContent !== String(base[j])) { b.textContent = base[j]; if (prevStep >= 0) { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); } }
+      if (base[j] == null || b.dataset.v === String(base[j])) return;
+      const from = b.dataset.v; b.dataset.v = base[j];
+      if (prevStep < 0) { b.textContent = base[j]; return; }
+      countTo(b, from, String(base[j]));
+      const card = b.closest('.stat'); card.classList.remove('changed'); void card.offsetWidth; card.classList.add('changed');
     });
+    $('#stepScroll').classList.remove('in'); void $('#stepScroll').offsetWidth; $('#stepScroll').classList.add('in');
     // timeline
     document.querySelectorAll('#timeline .tl-step').forEach((b, j) => { b.className = 'tl-step ' + (j < i ? 'past' : j === i ? 'cur' : 'future'); });
     const cur = document.querySelector('#timeline .tl-step.cur'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -401,6 +525,24 @@
     progress[key] = p; store.set('aiad-progress', progress);
     if (becameDone) renderTree();
     history.replaceState(null, '', `#/learn/${ch.num}/${encodeURIComponent(l.id)}/${i + 1}`);
+  }
+
+  // count a stat up/down when old and new values share the same shape ("20 ms" → "60 ms"); else swap text
+  const NUM_RE = /^(\D*?)(-?\d[\d,]*(?:\.\d+)?)(.*)$/;
+  function countTo(b, from, to) {
+    cancelAnimationFrame(+b.dataset.raf || 0);
+    const a = NUM_RE.exec(from || ''), z = NUM_RE.exec(to);
+    if (!a || !z || a[1] !== z[1] || a[3] !== z[3] || matchMedia('(prefers-reduced-motion: reduce)').matches) { b.textContent = to; return; }
+    const n0 = parseFloat(a[2].replace(/,/g, '')), n1 = parseFloat(z[2].replace(/,/g, ''));
+    const dec = (z[2].split('.')[1] || '').length, comma = z[2].includes(',');
+    const fmt = v => { const s = v.toFixed(dec); return comma ? Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; };
+    const t0 = performance.now(), dur = 650;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      b.textContent = k < 1 ? z[1] + fmt(n0 + (n1 - n0) * e) + z[3] : to;
+      if (k < 1) b.dataset.raf = requestAnimationFrame(tick);
+    };
+    b.dataset.raf = requestAnimationFrame(tick);
   }
 
   function go(i, force) {
