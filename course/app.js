@@ -458,7 +458,7 @@
         <span class="pill green">${iconHTML('bar-chart-3')}${esc(l.level || 'Intermediate')}</span>
         <span class="pill purple">${iconHTML('list-checks')}${l.steps.length} steps</span>`;
       $('#learnList').innerHTML = (l.learn || []).map(t => `<li>${md(t)}</li>`).join('');
-      $('#timeline').innerHTML = l.steps.map((s, i) => `<button class="tl-step" data-i="${i}" title="${esc(s.title)}"><i>${i + 1}</i><span>${esc(s.short || ('Step ' + (i + 1)))}</span></button>`).join('');
+      $('#timeline').innerHTML = l.steps.map((s, i) => `<button class="tl-step" data-i="${i}" data-tag="${esc((s.tag || 'CONCEPT').toUpperCase())}" title="${esc((s.tag || '') + ' · ' + s.title)}"><i>${i + 1}</i><span>${esc(s.short || ('Step ' + (i + 1)))}</span></button>`).join('');
       $('#timeline').addEventListener('click', e => { const b = e.target.closest('.tl-step'); if (b) { stopPlay(); go(+b.dataset.i); } });
       $('#stats').innerHTML = (l.stats || []).slice(0, 4).map(s => `<div class="stat" title="${esc(s.label)}"><small>${iconHTML(s.icon || 'gauge')}${esc(s.label)}</small><b>${esc(s.value)}</b></div>`).join('');
       $('#backBtn').onclick = () => { stopPlay(); go(state.step - 1); };
@@ -484,8 +484,11 @@
     const tag = (s.tag || 'CONCEPT').toUpperCase();
     $('#stepTag').textContent = tag; $('#stepTag').className = 'tag ' + tag;
     $('#stepTitle').textContent = s.title;
-    let html = (s.body || []).map(p => `<p>${md(p)}</p>`).join('');
+    let html = s.problem ? `<div class="problem"><small>THE PROBLEM</small>${md(s.problem)}</div>` : '';
+    html += (s.body || []).map(p => `<p>${md(p)}</p>`).join('');
     if (s.code) html += `<pre><code>${esc(s.code)}</code></pre>`;
+    if (s.pst && s.pst.length) html += `<b class="mini-title">PROBLEM → TECHNIQUE / SOLUTION</b><div class="pst">${s.pst.map(([p, f]) =>
+      `<div class="pst-p">${md(p)}</div><div class="pst-a">${iconHTML('arrow-right')}</div><div class="pst-s">${md(f)}</div>`).join('')}</div>`;
     if (s.key) html += `<div class="key"><span class="kic">${iconHTML('sparkles')}</span><div><small>KEY IDEA</small>${md(s.key)}</div></div>`;
     if (s.changes && s.changes.length) html += `<b class="mini-title">WHAT CHANGED</b><ul class="changes">${s.changes.map(c => {
       const k = c.t === '+' ? 'add' : c.t === '-' ? 'del' : 'mod';
@@ -505,7 +508,7 @@
     });
     $('#stepScroll').classList.remove('in'); void $('#stepScroll').offsetWidth; $('#stepScroll').classList.add('in');
     // timeline
-    document.querySelectorAll('#timeline .tl-step').forEach((b, j) => { b.className = 'tl-step ' + (j < i ? 'past' : j === i ? 'cur' : 'future'); });
+    document.querySelectorAll('#timeline .tl-step').forEach((b, j) => { b.classList.remove('past', 'cur', 'future'); b.classList.add(j < i ? 'past' : j === i ? 'cur' : 'future'); });
     const cur = document.querySelector('#timeline .tl-step.cur'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('#tlCount').textContent = `Step ${i + 1} of ${l.steps.length}`;
     // learn checklist

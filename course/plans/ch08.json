@@ -1,0 +1,464 @@
+{
+  "chapter": 8,
+  "lessons": [
+    {
+      "id": "8.1",
+      "steps": [
+        { "new": {
+          "title": "One model, several different gaps",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "A freshly pre-trained model is erudite but not user-friendly: ask it a question and it may continue with more questions. A model that can barely read Korean cannot be fixed by teaching it how to answer. A model fine-tuned on limited demonstrations that treated J/Q/K as 10 loses performance when those values change at test time.",
+            "Each failure sits in a different place: the foundation, the protocol, or the policy. Training that targets the wrong one wastes money, and the stages differ in cost by orders of magnitude."
+          ],
+          "key": "Before training anything, ask which gap you are filling and which stage's signal can fill it.",
+          "active": ["agent"],
+          "badges": { "agent": "which gap?" }
+        } },
+        { "from": 1, "title": "The four-stage map", "tag": "TECHNIQUE",
+          "problem": "Capability has to be baked into the weights, but foundation, protocol and policy need different data, objectives and costs." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "A model starts with no language, facts or reasoning at all: where does the foundation come from?" },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "The base model never learned the target language or domain, and teaching it how to answer cannot fix that." },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "A pre-trained model is fluent but continues questions instead of answering them in the required format." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "Full fine-tuning stores gradients and optimizer states for billions of parameters and risks catastrophic forgetting." },
+        { "from": 7, "tag": "TECHNIQUE",
+          "problem": "SFT demos taught J/Q/K = 10 and accuracy fell when the values changed: which objective transfers better?" },
+        { "from": 8, "tag": "TECHNIQUE",
+          "problem": "Why do SFT and RL leave differently shaped output distributions, and how does post-training shape when a model acts?" },
+        { "from": 9, "tag": "TECHNIQUE",
+          "problem": "SFT's direct signal comes only from recorded demos: what extra opportunities does online feedback give RL?" },
+        { "from": 6, "tag": "PITFALL",
+          "problem": "RL starts on a model that emits unparseable output or never succeeds, so the reward has nothing to amplify." },
+        { "from": 10, "pst": [
+          ["No language, facts or reasoning", "Pre-training: next-token prediction at scale"],
+          ["Missing domain, language or capability", "Mid-training on target data + retention mix"],
+          ["Fluent but ignores format and instructions", "SFT on (question → answer), loss on answer only"],
+          ["Full fine-tuning too costly, forgets", "LoRA: low-rank patch, 1%–5% of parameters"],
+          ["Demos memorized, accuracy drops when rules change", "RL maximizes expected reward; transfers better"],
+          ["Need strategies beyond the demo set", "Online feedback: verify, explore, on-policy states"],
+          ["RL on unparseable output or pass@k ≈ 0", "Check format and capability support first"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.2",
+      "steps": [
+        { "from": 6, "title": "10,000 games to find a treasure", "tag": "PROBLEM" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "What exactly is the agent learning from, game after game, in the treasure hunt?" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Most moves earn no immediate reward: how does an agent judge a move whose payoff arrives many steps later?" },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "What components must every RL agent have, from a newborn gazelle to a code assistant?" },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "What must a state contain for the agent's next decision to be well-defined?" },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "How does tabular Q-learning turn one step of experience into a better value estimate?" },
+        { "from": 7, "tag": "TECHNIQUE",
+          "problem": "Token and tool-call actions make the search space explode: learning from scratch is searching a desert blindfolded." },
+        { "from": 8, "tag": "SOLUTION",
+          "problem": "Can a pretrained LLM solve the same treasure hunt without thousands of games of trial and error?" },
+        { "from": 9, "tag": "TECHNIQUE",
+          "problem": "Better algorithms and richer environments still left web navigation unsolved: what was missing?" },
+        { "from": 10, "pst": [
+          ["Q-learning needs 10,000 games, no transfer", "Pretrained priors: LLM wins on the first try"],
+          ["What is the agent learning from?", "Agent-environment loop: state, action, reward"],
+          ["Most steps earn no immediate reward", "Trajectories and value functions"],
+          ["What must every RL system have?", "Actions, policy, reward, value, optional env model"],
+          ["When is a decision well-defined?", "MDP and the Markov property"],
+          ["Turning one step into a better estimate", "Bellman equation, TD update"],
+          ["Compositional actions explode the search", "Thinking as action + pretrained path priors"],
+          ["Algorithms and environments weren't enough", "Prior > environment > algorithm"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.3",
+      "steps": [
+        { "from": 1, "title": "Post-training hits a ceiling set earlier", "tag": "PROBLEM" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Before a model can learn anything, raw text must become discrete units it can process." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "What single objective turns trillions of tokens into grammar, facts and basic reasoning?" },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "Training a language model from scratch seems out of reach on one consumer GPU and a small budget." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "A text-only LLM cannot see images: how do we add vision without wrecking what it already learned?" },
+        { "from": 6, "pst": [
+          ["Post-training can't exceed its base", "Understand what pre-training lays down"],
+          ["Raw text isn't something a model can process", "Tokenization into discrete units"],
+          ["How does plain text become knowledge?", "Next-token prediction, cross-entropy loss"],
+          ["Pre-trained output ignores instructions", "SFT, then preference optimization (DPO)"],
+          ["Training from scratch on a tiny budget", "QK Norm + Muon: 3× faster, about $34"],
+          ["Adding vision without forgetting", "Frozen ViT + trained projection, then SFT"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.4",
+      "steps": [
+        { "from": 2, "title": "When the model can't even understand", "tag": "PROBLEM" },
+        { "from": 3, "tag": "PITFALL",
+          "problem": "The obvious fix, writing QA pairs and running SFT, covers only a few phrasings of the missing knowledge." },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "We need a way to absorb a large, interconnected body of domain text into the weights." },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "Adding data blindly wastes compute and can misdiagnose output-format errors as missing knowledge." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "Narrow target data alone can erode general and short-context skills, and may miss the long-text and agent capabilities the task needs." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Falling training loss doesn't prove the gap is fixed or that general capabilities survived." },
+        { "from": 7, "tag": "EXAMPLE",
+          "problem": "Can continued pre-training teach a mostly-English 7B model a language it barely knows, and at what cost?" },
+        { "from": 8, "pst": [
+          ["Knowledge or capability gap, pass@k ≈ 0", "Mid-training before SFT or RL"],
+          ["QA SFT covers only a few phrasings", "Mid-training absorbs; SFT only adds access"],
+          ["Large domain corpus to absorb", "Next-token loss over whole target documents"],
+          ["Blind data adds, misdiagnosed failures", "Slice failures, build dense clean corpora"],
+          ["Narrow data causes forgetting", "Mix by capability; replay at every stage"],
+          ["Loss down doesn't mean fixed", "Gate on pass@k, retention, capability × length"],
+          ["Facts change often or need citations", "Keep them in RAG, not the weights"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.5",
+      "steps": [
+        { "new": {
+          "title": "Behavior that lives only in the prompt",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Without training, every format, style and procedure a model must follow has to be restated in the prompt on every call. Complex tasks often need system prompts of thousands to tens of thousands of tokens, and reasoning models add thinking tokens, raising latency and cost on every call.",
+            "Some habits come from the training data itself: most thinking models reason in English whatever the question language, because high-quality thinking demonstrations are mostly English. The question is how to write these protocols into the weights, and where the demonstration data comes from."
+          ],
+          "active": ["train"],
+          "badges": { "train": "long prompts" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Format, style and procedure must be restated in long prompts on every call instead of living in the model." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Where do the (input, ideal output) pairs for SFT come from at usable quality and cost?" },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "SFT may faithfully copy whatever the data contains, so noisy samples can get written into the weights." },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "How do we make a speech model keep one speaker's timbre and produce laughter or sighs on cue?" },
+        { "from": 5, "tag": "EXAMPLE",
+          "problem": "Thinking models reason in English whatever the question language: can SFT change the thinking language?" },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Long system prompts plus thinking tokens make every production call slow and expensive." },
+        { "from": 7, "tag": "SOLUTION",
+          "problem": "How can a student model recover a teacher's reasoning while learning only from correct trajectories?" },
+        { "from": 8, "pst": [
+          ["Protocols restated in long prompts", "SFT writes mappings, formats, style into weights"],
+          ["Where does SFT data come from?", "Human seeds, teacher generation, rejection sampling"],
+          ["SFT copies data noise faithfully", "Filter, dedupe, balance: 10K clean > 100K dirty"],
+          ["Consistent voice and paralinguistics", "Voice SFT with reference audio, special tokens"],
+          ["Models think only in English", "Reasoning-language SFT activates shared space"],
+          ["Long prompts make calls slow and costly", "Prompt distillation into a short-prompt student"],
+          ["Small model lacks teacher's reasoning", "CoT distillation + RFT on verified trajectories"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.6",
+      "steps": [
+        { "from": 1, "title": "Rarely enough hand-written demos", "tag": "PROBLEM" },
+        { "from": 2, "tag": "SOLUTION",
+          "problem": "Replaying production logs would leak customer data and credentials into the training set." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "Synthetic tasks and teacher trajectories can be unsolvable, mislabeled or quietly wrong." },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "Verification rejects many trajectories: how do SFT and RL each use the pipeline, and where do failures go?" },
+        { "from": 5, "tag": "PITFALL",
+          "problem": "A large synthetic set can still lack coverage, or leak evaluation answers into training." },
+        { "from": 6, "pst": [
+          ["Too few hand-written demonstrations", "Human seed + teacher scale-up + verifier filter"],
+          ["Production logs leak customer data", "Task blueprints with regenerated fictional data"],
+          ["Synthetic tasks or trajectories are wrong", "Task verification + trajectory verification"],
+          ["Open-ended qualities resist code checks", "Code first, then calibrated model evaluator"],
+          ["What to do with failed trajectories", "Preference pairs or diagnoses, never positives"],
+          ["Volume without coverage, eval leakage", "Dedupe, split by template, isolate eval set"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.7",
+      "steps": [
+        { "new": {
+          "title": "The model fails, so train it with RL?",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "When an Agent's model keeps failing, the reflex is to reach for training, and often straight for RL. But if the output is unstructured, the JSON cannot be parsed, the reward function returns NaN and the gradients are all zero. If every rollout fails, PPO/GRPO usually only burns sampling budget.",
+            "Some failures need no training at all: prompts, tools, code constraints or context management fix them. The real problem is deciding whether the missing piece is the foundation, the protocol, or the policy, before spending anything."
+          ],
+          "key": "Don't treat every failure as a need for RL.",
+          "active": ["fail"],
+          "badges": { "fail": "train? which way?" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Failures look alike from outside, but a missing foundation, protocol or policy each needs a different fix." },
+        { "from": 2, "tag": "SOLUTION",
+          "problem": "Training is the most expensive lever, yet many failures can be fixed with prompts, tools or code." },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "Greedy pass@1 alone can't tell whether the model lacks knowledge, format or policy." },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "pass@k stays near zero: the model doesn't know the domain concepts, the language or basic operations." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "The model is sometimes right, but its format or tool schema is too unstable to parse and score." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Success is nonzero and rewards are reliable, but good policies are rare and OOD generalization is weak." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "Teams run Mid → SFT → RL by habit, even when a stage isn't needed." },
+        { "from": 8, "pst": [
+          ["Every failure treated as a need for RL", "Diagnose: foundation, protocol or policy?"],
+          ["Training is the costliest lever", "Rule out prompts, tools, code, RAG first"],
+          ["pass@1 hides the cause", "Measure pass@k, partial progress, parse rate"],
+          ["pass@k ≈ 0, domain unknown", "Mid-training (RAG for dynamic facts)"],
+          ["Unstable format, reward returns NaN", "SFT or constrained decoding"],
+          ["Rare good policies, weak OOD", "RL once reward varies within groups"],
+          ["Stages run by habit", "A measured gate for every transition"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.8",
+      "steps": [
+        { "new": {
+          "title": "Memorized rules break when rules change",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Train a model on a 24-style card game where J/Q/K count as 10, then test it where they count as 11/12/13. Limited SFT data may reinforce the fixed pattern “J/Q/K = 10”, and SFT performance falls when the values change.",
+            "A second rigid habit: reasoning models such as o1 and DeepSeek-R1 write long CoT for everything, even on easy problems where an empty <think></think> does as well or better. Both are behaviors that fail to adapt. Does the training method decide whether a model memorizes or generalizes?"
+          ],
+          "active": ["task"],
+          "badges": { "task": "J = 10 or 11?" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "A fair comparison of training methods needs task, base model and compute held fixed." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "How does a reward on a few sampled answers turn into a weight update?" },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "Reasoning models write long CoT even for easy problems where not thinking does as well." },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "Did AdaptThink really learn difficulty awareness, or just shorter answers?" },
+        { "from": 5, "tag": "EXAMPLE",
+          "problem": "How do we test whether a training method memorized the rules or learned a transferable procedure?" },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "With equal compute and the same J/Q/K = 10 training, which branch survives the unseen values?" },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "Does this mean RL alone is enough and SFT can be dropped?" },
+        { "from": 8, "pst": [
+          ["Memorized rules fail when rules change", "Outcome-trained RL tends to recompute"],
+          ["Unfair comparisons between methods", "Single-turn: same task, model, compute"],
+          ["Turning rewards into updates", "Policy gradient; PPO clipping; GRPO groups"],
+          ["Long CoT even on easy problems", "AdaptThink: RL learns when not to think"],
+          ["Overclaiming AdaptThink's gains", "Read numbers: shorter, roughly same accuracy"],
+          ["Testing memorize vs generalize", "GeneralPoints rule and visual OOD variants"],
+          ["Equal compute: which method survives OOD?", "RL rose (+17.6 pp visual); SFT fell (−9.9)"],
+          ["RL without SFT gave no scoreable output", "SFT stabilizes format, RL explores"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.9",
+      "steps": [
+        { "from": 1, "title": "16 attempts at one bug fix", "tag": "PROBLEM" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Some of the 16 patches really fix the bug, others hide it or touch tests: which ones count as success?" },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "A 0/1 reward says whether one rollout passed, not whether it beat the others on the same task." },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "How do group advantages actually change the policy, and what does one training step cost?" },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "PPO, GRPO and DPO all optimize the policy: what actually differs between them?" },
+        { "from": 6, "tag": "TECHNIQUE",
+          "problem": "Rollouts produced by a lagging or older policy no longer match the policy being trained." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "Same weights in sampler and trainer, yet token log-probs differ and on-policy training silently breaks." },
+        { "from": 8, "tag": "SOLUTION",
+          "problem": "Sampler/trainer mismatch is invisible unless measured, and it can collapse training." },
+        { "from": 9, "pst": [
+          ["16 attempts, good and bad fixes mixed", "Roll out G times in isolated sandboxes"],
+          ["Which attempts succeeded?", "Verifier: tests in a clean env, reward 0/1"],
+          ["0/1 doesn't compare within the group", "Relative advantage vs group mean"],
+          ["Turning advantages into learning", "Clipped gradient step; ~43 min per step"],
+          ["PPO vs GRPO vs DPO", "Value model vs group vs offline pairs"],
+          ["Stale rollouts drift off-policy", "Importance ratio ρ, clipping, fresh data"],
+          ["Sampler/trainer log-probs differ", "Compare log-probs; align or correct"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.10",
+      "steps": [
+        { "from": 1, "title": "Real environments can't be retried", "tag": "PROBLEM" },
+        { "from": 2, "tag": "PITFALL",
+          "problem": "A cheap scripted simulator teaches a test-taking strategy that collapses in production." },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "Training against a real search engine costs money, hits rate limits and returns uncontrollable results." },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "Beyond fake tool results, how do we get whole rollouts when the real environment is off-limits?" },
+        { "from": 5, "tag": "PITFALL",
+          "problem": "An LLM simulator's biases and blind spots become the policy's, and RL will actively exploit them." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Train and eval sets that share tasks lose independence, and RL will only exploit a biased verifier faster." },
+        { "from": 7, "pst": [
+          ["Real actions are costly and irreversible", "Resettable, parallel, replayable environments"],
+          ["Distorted sims teach test-taking", "Fidelity first, before PPO vs GRPO"],
+          ["Real search APIs costly, rate-limited, uncontrollable", "ZeroSearch: LLM fakes results, noise curriculum"],
+          ["Whole environment unavailable", "DreamGym / LLM user simulator"],
+          ["Simulator bias caps and gets exploited", "Hybrid: calibrate with real interactions"],
+          ["Biased verifier, leaked tasks", "Separate task sets; pilot rollouts test the verifier"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.11",
+      "steps": [
+        { "from": 2, "title": "Which step earned the reward?", "tag": "PROBLEM" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Why can't the single-turn RL recipe simply be reused for 10–50-step tasks?" },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "Step-by-step feedback could ease credit assignment: does it yield policies that transfer to new cities?" },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "When the optimal path is unknown, process rewards may lock the policy into the designer's route." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "Tool actions multiply the choices: when to call, which tool, and how to chain them." },
+        { "from": 6, "tag": "PITFALL",
+          "problem": "Sandbox output inside the trajectory would be trained on as if the policy had written it." },
+        { "from": 7, "tag": "EXAMPLE",
+          "problem": "Text-only RL is slow to learn precise calculation: does code feedback inside the loop help?" },
+        { "from": 8, "tag": "EXAMPLE",
+          "problem": "Multi-tool RL needs a resettable, replayable sandbox that runs end to end at scale." },
+        { "from": 9, "pst": [
+          ["Final reward, but which step earned it?", "Credit assignment over future state value"],
+          ["Single-turn recipe doesn't carry over", "Multi-turn: state, delayed reward, cost"],
+          ["Credit hard over long horizons", "Process feedback (V-IRL): faster convergence"],
+          ["Unknown optimal path", "Sparse outcome reward (SimpleVLA-RL) explores"],
+          ["Tools multiply action choices", "Three levels: single, selection, orchestration"],
+          ["Model learns to predict sandbox output", "Mask environment tokens in the gradient"],
+          ["Text-only RL learns precise math slowly", "ReTool: code interpreter in the loop"],
+          ["Need multi-tool sandbox at scale", "AWorld-train: MCP sandbox, distributed rollout"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.12",
+      "steps": [
+        { "from": 4, "title": "Passed the grader, task not done", "tag": "PROBLEM" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Once we know what to train, how should the environment tell the model whether it did well?" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Which reward source is cheapest, most reproducible and hardest to game?" },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "Many goals, such as helpfulness or communication quality, can't be reduced to a test or a rule." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "The model's own “I'm done” claim can't be trusted as the signal that a task is complete." },
+        { "from": 6, "tag": "TECHNIQUE",
+          "problem": "A single end-of-task reward makes it hard to locate which step went wrong." },
+        { "from": 7, "tag": "SOLUTION",
+          "problem": "One overall score hides which quality goal failed, yet every extra dimension is another way to game." },
+        { "from": 8, "tag": "SOLUTION",
+          "problem": "An agent can “succeed” by editing the test file, skipping authentication or running a destructive command." },
+        { "from": 9, "tag": "SOLUTION",
+          "problem": "Does penalizing the path actually cut violations without hurting the success rate?" },
+        { "from": 10, "pst": [
+          ["Passes the grader, misses the intent", "Hidden tests and external checks judge done"],
+          ["Need a cheap, ungameable signal", "Verifiable rules (RLVR): tests, asserts"],
+          ["Goals can't be reduced to rules", "RLHF/DPO, generative judges + calibration"],
+          ["Model claims “done” too early", "Outcome reward from hidden tests"],
+          ["Sparse reward hides the wrong step", "Process rewards for verifiable events only"],
+          ["One score hides what failed", "Scalar, vector or generative by task"],
+          ["Success via forbidden shortcuts", "RLVP: R = O + βΦ path penalties"],
+          ["Does the path penalty help?", "Violations 3.71 → 0.66, success ~unchanged"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.13",
+      "steps": [
+        { "from": 1, "title": "One 0/1 per costly rollout", "tag": "PROBLEM" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "SFT gives dense signal on the teacher's states; RL gives the student's states but sparse signal." },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "How do we get dense, token-level supervision on the states the student actually visits?" },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "What does teacher supervision look like at a single token position, and what can corrupt it?" },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "Does dense on-policy supervision actually beat RL where sparse rewards failed?" },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "On-Policy Distillation needs a stronger teacher, and sometimes none exists." },
+        { "from": 7, "pst": [
+          ["One 0/1 per expensive rollout", "Raise signal per interaction"],
+          ["Dense off-policy vs sparse on-policy", "On-Policy Distillation combines both"],
+          ["Supervision on the student's states", "Student drives, teacher annotates: ~T signals"],
+          ["What the teacher signal looks like", "Token-level KL to teacher distribution"],
+          ["RL and DPO failed (sparse reward, mismatch, collapse)", "~1/10 the steps; +23–47 pp over SFT"],
+          ["No stronger teacher available", "OPSD: same model with privileged info"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.14",
+      "steps": [
+        { "from": 2, "title": "Bad case: “done” without tests", "tag": "PROBLEM" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Chapter 7's evaluation leaves regressions, prefixes and attributions: what training use does each have?" },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "How do we turn a premature-completion bad case into rewards and preference pairs without a new overfit?" },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "Training only against premature completion can produce a model that never dares to finish." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "“Straight quotes should become curly” is an expectation, not a rule a model can be trained on." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Can SFT teach the model to fix quotes in Chinese prose while leaving code, JSON and paths untouched?" },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "edit_file fails on one differing byte, but the model may not be the layer that changed it." },
+        { "from": 8, "tag": "SOLUTION",
+          "problem": "Once the failure is attributed to the model, can SFT improve byte-exact copying into old_string?" },
+        { "from": 9, "pst": [
+          ["Model claims done without running tests", "Attribute first error to the completion boundary"],
+          ["Which eval data feeds which training?", "E2E → RLVR; prefixes → DPO; attribution → PRM"],
+          ["Turning the bad case into data", "Hidden-test reward + DPO pairs, small LoRA mix"],
+          ["Over-correction: never finishes", "Validate on boundary + retention sets"],
+          ["Curly-quote wish isn't a rule", "Scope-sensitive minimal edit as a Skill"],
+          ["Edit prose quotes, keep code intact", "Exp 8-18: SFT with protected negatives"],
+          ["edit_file fails; who changed the string?", "Layer-by-layer comparison before blaming model"],
+          ["Model copies strings inexactly", "Exp 8-19: byte-exact SFT, 37.5% → 78.9%"]
+        ] }
+      ]
+    },
+    {
+      "id": "8.15",
+      "steps": [
+        { "from": 2, "tag": "PROBLEM" },
+        { "from": 3, "tag": "PITFALL",
+          "problem": "Even at the right stage, RL fails on all-zero rollouts, gameable rewards or unrealistic simulators." },
+        { "from": 4, "tag": "PITFALL",
+          "problem": "Training runs that start well can still memorize, collapse or silently go off-policy." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "Discovering any of these pitfalls only after a full-scale run wastes the most compute." },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "The chapter spans Mid-training, SFT, RL, rewards and tools: what single thread runs through all of it?" },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Not every capability belongs in weights: which goes to RAG, ICL, code or post-training?" },
+        { "from": 7, "pst": [
+          ["Wrong stage, nominal context window", "Right stage per gap; gate each length"],
+          ["pass@k ≈ 0, bad rewards, unreal sims", "Curriculum, goal-level reward, fidelity"],
+          ["Overfitting, collapse, off-policy drift", "Retention sets, early stop, monitor ρ"],
+          ["Pitfalls found only at scale", "Validate key assumptions small first"],
+          ["What ties the whole chapter together?", "Signal quality comes from data and environment"],
+          ["Where should each capability live?", "RAG, ICL, code, Mid-training, SFT/RL, distill"]
+        ] }
+      ]
+    }
+  ]
+}

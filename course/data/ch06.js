@@ -9,7 +9,7 @@ COURSE.register({
    "subtitle": "The world does not wait its turn. Chapters 2-5 grew what the Agent sees and does; this chapter changes its form and rhythm.",
    "minutes": 8,
    "level": "Beginner",
-   "pages": "197-198",
+   "pages": "197-198, 230-231",
    "stats": [
     {
      "icon": "layers",
@@ -43,7 +43,7 @@ COURSE.register({
       "kind": "context",
       "x": 200,
       "y": 140,
-      "at": 1
+      "at": 3
      },
      {
       "id": "agent",
@@ -52,8 +52,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "act",
@@ -63,7 +62,7 @@ COURSE.register({
       "kind": "tool",
       "x": 800,
       "y": 140,
-      "at": 1
+      "at": 3
      },
      {
       "id": "content",
@@ -73,7 +72,7 @@ COURSE.register({
       "kind": "data",
       "x": 200,
       "y": 300,
-      "at": 2
+      "at": 4
      },
      {
       "id": "modality",
@@ -83,7 +82,7 @@ COURSE.register({
       "kind": "process",
       "x": 500,
       "y": 300,
-      "at": 4
+      "at": 5
      },
      {
       "id": "timing",
@@ -93,7 +92,7 @@ COURSE.register({
       "kind": "warn",
       "x": 800,
       "y": 300,
-      "at": 5
+      "at": 2
      },
      {
       "id": "async",
@@ -150,28 +149,28 @@ COURSE.register({
       "from": "obs",
       "to": "agent",
       "label": "observe",
-      "at": 1
+      "at": 3
      },
      {
       "id": "e2",
       "from": "agent",
       "to": "act",
       "label": "act",
-      "at": 1
+      "at": 3
      },
      {
       "id": "e3",
       "from": "content",
       "to": "modality",
       "style": "dashed",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e4",
       "from": "modality",
       "to": "timing",
       "style": "dashed",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e5",
@@ -189,15 +188,48 @@ COURSE.register({
       "y": 245,
       "w": 520,
       "h": 115,
-      "at": 5
+      "at": 6
      }
     ]
    },
    "steps": [
     {
+     "title": "The hidden premise: taking turns",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "All of those expansions shared one unwritten premise: the Agent and the world take turns speaking. The user finishes a sentence, the Agent thinks, calls a few tools, and replies — and while it is thinking, the world is assumed to stand still.",
+      "The premise is so natural that it is rarely written down as an assumption at all. This chapter removes exactly that premise."
+     ],
+     "key": "Turn-based interaction quietly assumes the world freezes while the Agent thinks.",
+     "active": [
+      "agent"
+     ],
+     "badges": {
+      "agent": "world frozen?"
+     }
+    },
+    {
+     "title": "The real world does not wait its turn",
+     "short": "Convention",
+     "tag": "PITFALL",
+     "body": [
+      "Early tool-calling interfaces organized messages into synchronous rounds: question, answer, and tool results had to be supplied before reasoning continued. But the real environment does not wait: mail arrives while the model is thinking, the user cuts in mid-sentence, a page changes between screenshots, a cup is knocked over while the arm reaches for it.",
+      "The convention itself is shifting: as of September 2026, GPT-6 Astra offers native asynchronous tool calling and the ability to add user instructions mid-turn. So the chapter covers both native support and compatibility with existing synchronous interfaces."
+     ],
+     "active": [
+      "agent",
+      "timing"
+     ],
+     "badges": {
+      "timing": "GPT-6 Astra"
+     },
+     "problem": "Synchronous rounds assume nothing happens between the question and the answer."
+    },
+    {
      "title": "Lever: redefine what the Agent sees/does",
      "short": "The lever",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Chapter 1 claimed that when the underlying model is fixed, the most effective system-engineering lever for improving task performance is usually to redefine or expand the Agent's observation space and action space.",
       "Everything so far has been an application of that claim: what the Agent observes flows in, the model decides, and its actions flow out into the world."
@@ -209,12 +241,13 @@ COURSE.register({
       "act",
       "e1",
       "e2"
-     ]
+     ],
+     "problem": "If the world won't take turns, what can we change when the model itself is fixed?"
     },
     {
      "title": "Chapters 2-5 expanded the content",
      "short": "Content",
-     "tag": "RECAP",
+     "tag": "TECHNIQUE",
      "body": [
       "Context engineering decides what goes into the observation; memory and knowledge bases stretch the observation across sessions. On the action side, tools define what the Agent can do, and code generation lets it create new actions of its own.",
       "All of these expanded the CONTENT of the two spaces: more and better information in, more and richer actions out."
@@ -236,28 +269,13 @@ COURSE.register({
      ],
      "badges": {
       "content": "Ch. 2-5"
-     }
-    },
-    {
-     "title": "The hidden premise: taking turns",
-     "short": "Turn-taking",
-     "tag": "PITFALL",
-     "body": [
-      "All of those expansions shared one unwritten premise: the Agent and the world take turns speaking. The user finishes a sentence, the Agent thinks, calls a few tools, and replies — and while it is thinking, the world is assumed to stand still.",
-      "The premise is so natural that it is rarely written down as an assumption at all. This chapter removes exactly that premise."
-     ],
-     "key": "Turn-based interaction quietly assumes the world freezes while the Agent thinks.",
-     "active": [
-      "agent"
-     ],
-     "badges": {
-      "agent": "world frozen?"
-     }
+     },
+     "problem": "What have earlier chapters already changed about the two spaces, and what did they leave untouched?"
     },
     {
      "title": "Axis 1 — Modality: the form",
      "short": "Modality",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Modality decides the FORM of observation and action. Does the Agent only read text, or can it also hear sound, see the screen, and sense torque? Can it only emit tokens, or can it also speak, click, and drive joints?",
       "On the observation side this chapter adds voice, screen, and physical sensors; on the action side, speaking, clicking, and joint motion."
@@ -275,12 +293,13 @@ COURSE.register({
      "active": [
       "modality",
       "e3"
-     ]
+     ],
+     "problem": "Text-only observation and token-only action cannot hear a voice, see a screen or move a joint."
     },
     {
      "title": "Axis 2 — Timing: the rhythm",
      "short": "Timing",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Timing decides the RHYTHM of observation and action. Does the Agent go and fetch an observation, or does the world push it? Must an action finish within one turn, or may it span turns, be interrupted midway, and be preempted by something more urgent?",
       "Observation expands to 'the world pushes, continuous streams'; action expands to 'across turns, interruptible, preemptible'."
@@ -289,28 +308,13 @@ COURSE.register({
      "active": [
       "timing",
       "e4"
-     ]
-    },
-    {
-     "title": "Turn-taking is a convention — and changing",
-     "short": "Convention",
-     "tag": "EXAMPLE",
-     "body": [
-      "Early tool-calling interfaces organized messages into synchronous rounds: question, answer, and tool results had to be supplied before reasoning continued. But the real environment does not wait: mail arrives while the model is thinking, the user cuts in mid-sentence, a page changes between screenshots, a cup is knocked over while the arm reaches for it.",
-      "The convention itself is shifting: as of September 2026, GPT-6 Astra offers native asynchronous tool calling and the ability to add user instructions mid-turn. So the chapter covers both native support and compatibility with existing synchronous interfaces."
      ],
-     "active": [
-      "agent",
-      "timing"
-     ],
-     "badges": {
-      "timing": "GPT-6 Astra"
-     }
+     "problem": "An Agent that must fetch every observation and finish every action within one turn cannot be interrupted."
     },
     {
      "title": "Slower scales: async events and voice",
      "short": "Async/voice",
-     "tag": "CONCEPT",
+     "tag": "EXAMPLE",
      "body": [
       "Async and event-driven (seconds to days): the world wakes the Agent via mail, timers, callbacks; actions span turns — start now, finish later on an event. The modality stays text; only timing changes.",
       "Voice (10 ms to 1 s): listen while speaking without waiting for a full sentence; think while speaking, be interruptible and revise midway."
@@ -322,12 +326,13 @@ COURSE.register({
      "badges": {
       "async": "world wakes Agent",
       "voice": "listen + speak"
-     }
+     },
+     "problem": "How do the two axes play out when events arrive over days, or speech over milliseconds?"
     },
     {
      "title": "Faster scales: screens and robots",
      "short": "CU/robots",
-     "tag": "CONCEPT",
+     "tag": "EXAMPLE",
      "body": [
       "Computer Use (sub-second to seconds): the screen keeps changing between frames, and after acting, reality must be re-confirmed against the plan.",
       "Robotics (milliseconds): sensors stream back continuously; actions are chunked — plan a little at a time, and stay preemptible."
@@ -340,7 +345,8 @@ COURSE.register({
      "badges": {
       "cu": "re-confirm",
       "robot": "chunked"
-     }
+     },
+     "problem": "What changes when the screen moves between frames, or sensors stream every millisecond?"
     },
     {
      "title": "One skeleton, many timescales",
@@ -358,9 +364,40 @@ COURSE.register({
       "cu",
       "robot",
       "agent"
+     ],
+     "pst": [
+      [
+       "The world doesn't freeze while it thinks",
+       "Drop the turn-taking premise"
+      ],
+      [
+       "Turn-taking is just an interface habit",
+       "Native async + sync compatibility"
+      ],
+      [
+       "Model is fixed",
+       "Redefine observation and action spaces"
+      ],
+      [
+       "Ch. 2-5 grew only the content",
+       "Add two more axes"
+      ],
+      [
+       "Text in, tokens out",
+       "Modality: voice, screen, sensors, motion"
+      ],
+      [
+       "One turn, no interruptions",
+       "Timing: pushed, interruptible, preemptible"
+      ],
+      [
+       "Four scenarios, four timescales",
+       "One control skeleton, shared primitives"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "6.2",
@@ -407,8 +444,7 @@ COURSE.register({
       "icon": "bell",
       "kind": "env",
       "x": 130,
-      "y": 170,
-      "at": 1
+      "y": 170
      },
      {
       "id": "queue",
@@ -438,8 +474,7 @@ COURSE.register({
       "icon": "repeat",
       "kind": "llm",
       "x": 750,
-      "y": 170,
-      "at": 1
+      "y": 170
      },
      {
       "id": "user",
@@ -547,9 +582,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Checkout counter vs. flexible secretary",
-     "short": "Why async",
-     "tag": "CONCEPT",
+     "title": "A checkout counter can't be a secretary",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "A synchronous Agent is like a single checkout counter: one customer at a time, next number only after the current one is done. A real assistant is more like a secretary with emails, calls, and visitors on the desk, choosing by urgency and switching mid-way when something more urgent arrives.",
       "Real assistants need three capabilities: asynchronous execution as the norm (long tasks must not block interaction), dynamic judgment of event priority (cancel, queue, or run in parallel), and smooth interruption and resumption."
@@ -566,10 +601,10 @@ COURSE.register({
     {
      "title": "Everything becomes an event stream",
      "short": "Event stream",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Instead of polling for new messages (inefficient), an event-driven architecture triggers processing when something arrives. All inputs, outputs, thoughts, and external interactions are modeled as an event stream — event records arranged on a timeline.",
-      "In Figure 6-1, sources such as on_email_reply, on_timer_expire, on_webhook, and on_user_message feed a queue (user.input normal, email.reply normal, user.interrupt URGENT, timer.trigger normal). The processing loop fetches an event, lets a router LLM determine urgency, appends it to the trace, runs LLM inference, dispatches tools, and handles results — then loops."
+      "Event sources such as on_email_reply, on_timer_expire, on_webhook, and on_user_message feed a queue (user.input normal, email.reply normal, user.interrupt URGENT, timer.trigger normal). The processing loop fetches an event, lets a router LLM determine urgency, appends it to the trace, runs LLM inference, dispatches tools, and handles results — then loops."
      ],
      "active": [
       "src",
@@ -582,7 +617,8 @@ COURSE.register({
      ],
      "badges": {
       "queue": "user.interrupt!"
-     }
+     },
+     "problem": "Polling for new messages is inefficient, and a synchronous loop has no place for events that arrive mid-task."
     },
     {
      "title": "OpenClaw: time-driven autonomy and its gap",
@@ -590,7 +626,7 @@ COURSE.register({
      "tag": "EXAMPLE",
      "body": [
       "OpenClaw receives multi-channel messages through a Gateway control plane and offers three built-in mechanisms: Hooks (lifecycle events like session creation/reset), Cron (e.g. 0 9 * * 5 = 9 AM every Friday), and Heartbeat (wake every N minutes to check for work). Only Cron and Heartbeat let the Agent act without a user message, and both are time-driven.",
-      "The gap: third-party sources (a new email, an API callback) have no immediate ingress path. PineClaw — Pine AI's plugin for an assistant that makes real phone calls to negotiate bills or cancel subscriptions — needs the user NOW for an OTP, a three-way call, or accepting a price reduction. With Heartbeat polling, the rep hangs up and the call fails. PineClaw's Channel mechanism pushes call events to the Agent immediately."
+      "The gap: third-party sources (a new email, an API callback) have no immediate ingress path. PineClaw — Pine AI's plugin for an assistant that makes real phone calls to negotiate bills or cancel subscriptions — needs the user NOW for an OTP, a three-way call, or accepting a price reduction. With Heartbeat polling, the user might not be alerted in time; the rep hangs up and the call fails. PineClaw's Channel mechanism pushes call events to the Agent immediately."
      ],
      "key": "True proactive service needs events that actively notify the Agent, not just an Agent that periodically checks.",
      "active": [
@@ -601,12 +637,13 @@ COURSE.register({
      "down": [],
      "badges": {
       "src": "PineClaw Channel"
-     }
+     },
+     "problem": "Time-driven Heartbeat polling gives a live phone call no immediate path in, so the user may be alerted too late and the rep hangs up."
     },
     {
      "title": "Event-triggered tools: the world wakes you",
      "short": "Triggers",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Timers (set_timer): one-shot — on Saturday the user asks to call the bank's mortgage department, so the Agent schedules 'call the bank next Monday at 10:00 AM'; recurring — check server health every hour, or poll services that cannot push. Background task monitoring (monitor_shell): instead of burning tokens polling a long command or missing a hang, Claude Code's monitor tool watches new output, including keyword matches. External event channels (connect_channel): push emails, API callbacks, IM messages in real time.",
       "Design rules: define clear trigger conditions and filters so irrelevant events do not wake the Agent, and put enough context in the payload to minimize follow-up queries."
@@ -633,12 +670,13 @@ COURSE.register({
      ],
      "badges": {
       "tools": "set_timer"
-     }
+     },
+     "problem": "Which tools let the world wake the Agent instead of the Agent burning tokens checking?"
     },
     {
      "title": "User communication tools: reach the user",
      "short": "Reach user",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "In a native ReAct loop (Claude Code, Manus), every assistant message goes straight to the user inside a session that often exposes tool calls. OpenClaw breaks this: both sides can message at any time, giving a 'human-like presence' like a secretary, via dedicated messaging tools that send images and files and trigger push notifications by urgency.",
       "Channels extend to IM, SMS, email, phone, and push; the Agent picks by urgency, user status, content, and preferences. Notifications double as re-engagement: alert on long-task completion, and use periodic summaries to build habits. Design for async delivery (user may be offline), read/unread tracking, and cross-channel consistency. Some Agents also try Generative UI."
@@ -651,7 +689,8 @@ COURSE.register({
      ],
      "badges": {
       "user": "push by urgency"
-     }
+     },
+     "problem": "In a plain ReAct session the Agent can only answer, never reach the user on its own."
     },
     {
      "title": "Virtual identity and isolated environments",
@@ -667,12 +706,13 @@ COURSE.register({
      ],
      "badges": {
       "vm": "/workspace/shared"
-     }
+     },
+     "problem": "An Agent running the user's own accounts exposes the user's whole digital identity on one error."
     },
     {
      "title": "The event loop and structured events",
      "short": "Event loop",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "An async Agent is a long-running loop: take a batch of events off the queue, append to the trajectory, call the LLM once, execute tools, return to wait — like a Go goroutine in for { select { ... } }. With synchronous interfaces, events are consumed only at SAFE POINTS (end of reasoning, tool return). Cancelling a tool still needs its executor to honor a signal, like ctx.Done(); a 'stop' does not undo actions already taken.",
       "Each input is modeled as a structured event with Source (who), Channel (how), Content (what), and Context (background). This prevents mistaking user input for a tool result — or a tool result with hidden instructions for a user command (prompt injection). n8n-style triggers are the Agent's senses."
@@ -684,7 +724,8 @@ COURSE.register({
       "agent",
       "e2",
       "e3"
-     ]
+     ],
+     "problem": "A synchronous interface can't take events at any moment, and unlabelled inputs invite prompt injection."
     },
     {
      "title": "Three strategies: cancel, queue, or parallel",
@@ -702,14 +743,15 @@ COURSE.register({
      ],
      "badges": {
       "router": "cancel | queue | parallel"
-     }
+     },
+     "problem": "Should a new event stop the current task, wait for it, or run alongside it?"
     },
     {
      "title": "Compatibility via placeholders",
      "short": "Placeholders",
      "tag": "SOLUTION",
      "body": [
-      "If the interface demands every tool call get its result before continuing, an interruption mid-tool breaks the format. Core idea: normally show the LLM a standard synchronous trajectory; only on interruption insert placeholders. Five rules: (1) record completed assistant messages and tool calls promptly, preserving server-managed reasoning state; (2) record tool results only on completion; (3) on interruption, write a placeholder result ('The tool is executing in the background, please prioritize the new event'); (4) without native steering, cancel unfinished generation and resend — never feed partial output back as a prefix; (5) queue non-interrupting events for batch append.",
+      "If the interface demands every tool call get its result before continuing, an interruption mid-tool breaks the format. Core idea: normally show the LLM a standard synchronous trajectory; only on interruption insert placeholders. Five rules: (1) record completed assistant messages and tool calls promptly, preserving server-managed reasoning state; (2) record tool results only on completion; (3) on interruption, write a placeholder result ('The tool is executing in the background, please prioritize the new event'); (4) without native steering, cancel unfinished generation and resend — don't assume partial output can be fed back as a valid prefix; (5) queue non-interrupting events for batch append.",
       "Example: search_contacts is pending when the user asks for tomorrow's weather. A placeholder pairs the call, the weather is answered, then the real result arrives as a new event with a source and task ID."
      ],
      "key": "Risk: the model may confuse 'task started' with 'task completed'. Evaluation should check for fabricated data that has not arrived yet.",
@@ -720,7 +762,8 @@ COURSE.register({
      ],
      "badges": {
       "tools": "placeholder"
-     }
+     },
+     "problem": "Interfaces that demand every tool call get its result break when an interruption arrives mid-tool."
     },
     {
      "title": "Task handles and the 'last event' trap",
@@ -738,12 +781,13 @@ COURSE.register({
      ],
      "badges": {
       "queue": "4 unprocessed"
-     }
+     },
+     "problem": "A tool named phone_call implies the call is done, and models tend to answer only the last event in a batch."
     },
     {
      "title": "Model-native async: GPT-6 Astra",
      "short": "Native",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "GPT-6 Astra supports Async tool calling (separate starting an action from getting its result: while venue lookup runs, prepare the agenda and checklist, then compare venues on real data) and Mid-turn steering (the user adds 'the budget has decreased' or 'attendance changed' while the Agent is still working; completed work is kept and new constraints enter later steps).",
       "Changing a plan does not stop running tools or undo actions — execution, cancellation, and state stay the runtime's job. Reliability still needs three checks: result ownership and pending state (no invented data), task resumption and action control (changing a plan ≠ stopping), and integrating multiple updates (budget AND attendance, not just the last). Experiment 6-3 compares sync tools, native async, and steering."
@@ -758,7 +802,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "mid-turn steering"
-     }
+     },
+     "problem": "Placeholders are a workaround: what changes when the model natively supports async calls and steering?"
     },
     {
      "title": "Recap: the world can now wake the Agent",
@@ -784,9 +829,52 @@ COURSE.register({
       "e6",
       "e7",
       "e8"
+     ],
+     "pst": [
+      [
+       "One-at-a-time checkout counter",
+       "Event-driven, interruptible secretary"
+      ],
+      [
+       "Polling misses and wastes",
+       "Event stream + queue + router"
+      ],
+      [
+       "Time-driven only (Cron, Heartbeat)",
+       "Real-time channels push events"
+      ],
+      [
+       "World can't wake the Agent",
+       "set_timer, monitor_shell, connect_channel"
+      ],
+      [
+       "Agent can't reach the user",
+       "Messaging tools by urgency"
+      ],
+      [
+       "Personal accounts at risk",
+       "Virtual identity + isolated VMs"
+      ],
+      [
+       "Mid-round events; inputs confused",
+       "Structured events, safe points"
+      ],
+      [
+       "Cancel, queue or parallel?",
+       "Urgency router picks the strategy"
+      ],
+      [
+       "Sync format breaks mid-tool",
+       "Placeholders and task handles"
+      ],
+      [
+       "Native async ≠ reliable use",
+       "Check ownership, resumption, all updates"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "6.3",
@@ -834,8 +922,7 @@ COURSE.register({
       "kind": "user",
       "shape": "people",
       "x": 130,
-      "y": 310,
-      "at": 1
+      "y": 310
      },
      {
       "id": "vad",
@@ -846,7 +933,7 @@ COURSE.register({
       "x": 220,
       "y": 140,
       "w": 120,
-      "at": 3
+      "at": 4
      },
      {
       "id": "asr",
@@ -857,7 +944,7 @@ COURSE.register({
       "x": 420,
       "y": 140,
       "w": 120,
-      "at": 3
+      "at": 4
      },
      {
       "id": "llm",
@@ -868,7 +955,7 @@ COURSE.register({
       "x": 620,
       "y": 140,
       "w": 120,
-      "at": 3
+      "at": 4
      },
      {
       "id": "tts",
@@ -879,7 +966,7 @@ COURSE.register({
       "x": 820,
       "y": 140,
       "w": 120,
-      "at": 3
+      "at": 4
      },
      {
       "id": "omni",
@@ -889,7 +976,7 @@ COURSE.register({
       "kind": "model",
       "x": 420,
       "y": 310,
-      "at": 7
+      "at": 8
      },
      {
       "id": "duplex",
@@ -899,7 +986,7 @@ COURSE.register({
       "kind": "model",
       "x": 680,
       "y": 310,
-      "at": 8
+      "at": 9
      },
      {
       "id": "fast",
@@ -909,7 +996,7 @@ COURSE.register({
       "kind": "llm",
       "x": 500,
       "y": 460,
-      "at": 9
+      "at": 10
      },
      {
       "id": "slow",
@@ -919,7 +1006,7 @@ COURSE.register({
       "kind": "llm",
       "x": 790,
       "y": 460,
-      "at": 9
+      "at": 10
      }
     ],
     "edges": [
@@ -928,34 +1015,34 @@ COURSE.register({
       "from": "user",
       "to": "vad",
       "label": "audio",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e2",
       "from": "vad",
       "to": "asr",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e3",
       "from": "asr",
       "to": "llm",
       "label": "text",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e4",
       "from": "llm",
       "to": "tts",
       "label": "text",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e5",
       "from": "user",
       "to": "omni",
       "label": "audio",
-      "at": 7
+      "at": 8
      },
      {
       "id": "e6",
@@ -963,7 +1050,7 @@ COURSE.register({
       "to": "duplex",
       "label": "drop turns",
       "style": "dashed",
-      "at": 8
+      "at": 9
      },
      {
       "id": "e7",
@@ -971,7 +1058,7 @@ COURSE.register({
       "to": "fast",
       "label": "foreground",
       "style": "dashed",
-      "at": 9,
+      "at": 10,
       "bend": -25
      },
      {
@@ -979,7 +1066,7 @@ COURSE.register({
       "from": "fast",
       "to": "slow",
       "label": "delegate",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e9",
@@ -988,7 +1075,7 @@ COURSE.register({
       "label": "advice",
       "bend": 50,
       "style": "dashed",
-      "at": 9
+      "at": 10
      }
     ],
     "groups": [
@@ -999,15 +1086,30 @@ COURSE.register({
       "y": 80,
       "w": 740,
       "h": 125,
-      "at": 3
+      "at": 4
      }
     ]
    },
    "steps": [
     {
+     "title": "Voice Agents lag and misjudge turns",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Speaking is roughly four times faster than typing, and in a voice conversation the user may interrupt at any moment. Yet most commercial voice assistants still run a serial pipeline in which each stage waits for the one before: even with no load a short reply takes about 0.95-2.3 s, and production queueing multiplies that 2-5x.",
+      "Deciding who has the floor is a guess too. A pause while the user reads out a string of digits can be mistaken for end of turn, acknowledgments are not interrupts, and noise is misread as speech. How can a voice Agent respond in time, hand over naturally, and still think hard enough to be right?"
+     ],
+     "active": [
+      "user"
+     ],
+     "badges": {
+      "user": "waits ~1-2.3 s"
+     }
+    },
+    {
      "title": "Voice is not text turned into sound",
      "short": "Why voice",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Speaking is roughly four times faster than typing and leaves hands and eyes free, so it naturally places an Agent in a continuous input-output loop where the user may interrupt at any moment. Dictation converts speech to text; a voice Agent lets the user collaborate with the Agent directly (both support whisper-coding).",
       "Two directions: the user speaking to an Agent, and an Agent speaking to the outside world on the user's behalf. The voice model decides WHAT the Agent can answer; the interaction architecture decides whether it hears clearly, responds in time, hands over naturally, and completes confirmations and tool calls mid-call."
@@ -1017,12 +1119,13 @@ COURSE.register({
      ],
      "badges": {
       "user": "~4x faster"
-     }
+     },
+     "problem": "Treating voice as text read aloud ignores interruptions, timing and mid-call tool use."
     },
     {
      "title": "Three paradigms, three trade-offs",
      "short": "Paradigms",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "OpenAI's GPT-Live introduction describes three paradigms. Cascaded (VAD → ASR → LLM → TTS): clear, replaceable, debuggable modules, but latency accumulates and paralinguistic information is lost at interfaces. End-to-end Omni: native audio in/out with turns; lower latency, keeps tone, emotion, ambient sound, but still turn-based and costlier to train and debug. Full-duplex: continuous listening, speaking, and deciding; overlap and natural interruption, but harder to train, control, and evaluate.",
       "They are not a simple old-to-new replacement; they trade latency, cost, and observability differently."
@@ -1030,12 +1133,13 @@ COURSE.register({
      "key": "The common thread: escape the assumption that people speak one at a time, and escape VAD's guess about who has the floor.",
      "active": [
       "user"
-     ]
+     ],
+     "problem": "Which architecture should carry a voice conversation, given latency, cost and observability?"
     },
     {
      "title": "Paradigm 1: the cascaded pipeline",
      "short": "Cascade",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Most commercial voice assistants still run a serial pipeline. VAD (e.g. Silero VAD on ONNX Runtime) decides when the user has finished; ASR (Whisper, SenseVoice) turns audio into text; the LLM (GPT-4o, Doubao Flash) understands and replies; TTS (Fish Audio S1) speaks it.",
       "Modularity lets each part be optimized independently, but every boundary can add waiting. Bottlenecks: VAD silence thresholds add wait and split turns wrongly; ASR adds latency and loses context; LLM time-to-first-token; TTS first-packet synthesis and buffering. Experiment 6-4 builds this baseline over WebSocket."
@@ -1052,7 +1156,8 @@ COURSE.register({
      ],
      "badges": {
       "vad": "waits for silence"
-     }
+     },
+     "problem": "How do most commercial voice assistants work today, and where does waiting creep in?"
     },
     {
      "title": "The latency waterfall — and queueing",
@@ -1071,7 +1176,8 @@ COURSE.register({
      ],
      "badges": {
       "llm": "+ queueing"
-     }
+     },
+     "problem": "Roughly how much latency does a serial pipeline add, before and after real load?"
     },
     {
      "title": "From serial to streaming perception",
@@ -1104,12 +1210,13 @@ COURSE.register({
      ],
      "badges": {
       "llm": "speculative"
-     }
+     },
+     "problem": "Serial perception stacks latency, loses hesitation and emotion, and splits names across chunks."
     },
     {
      "title": "Streaming needs model support",
      "short": "Audio events",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Whisper's decoder is autoregressive, but its encoder expects a complete audio segment, so it is not truly streaming. An LLM-based streaming-audio model can emit text and semantic events from continuous audio, keep context from the start of the conversation, and use world knowledge for brands and names. Endpointing can combine semantics and silence — but training labels must contain only information visible at decision time, or hindsight yields judgments that cannot be reproduced online.",
       "Such models emit acoustic-event markers alongside words, forming one event stream. Experiment 6-5 simulates this with growing audio prefixes in Qwen2-Audio vs. 600 ms VAD + Whisper."
@@ -1121,12 +1228,13 @@ COURSE.register({
      ],
      "badges": {
       "asr": "events + text"
-     }
+     },
+     "problem": "Whisper's encoder needs a complete audio segment, so truly streaming ASR needs model-level support."
     },
     {
      "title": "Paradigm 2: end-to-end Omni models",
      "short": "Omni",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "One model listens, replies, and speaks, preserving emotion, intonation, and ambient sound that are lost when audio becomes plain text; it can pick up pauses and can sing or use a distinctive tone. Examples: OpenAI Realtime (server-side VAD, async function calls), Gemini Live (configurable VAD sensitivity), Qwen3-Omni (Thinker-Talker MoE, first-packet latency 234 ms, open-source SOTA on 32/36), Step-Audio 2 (83.09% paralinguistic understanding vs. 44.18% for Qwen2.5-Omni).",
       "Common limitation: still turn-based and reliant on VAD. A pause while the user reads out a string of digits can be mistaken for end of turn; acknowledgments are not interrupts; noise is misread as speech — because only acoustic signals are used, missing semantic meaning. Experiment 6-6 compares MiniCPM-o 4.5 end-to-end vs. self-cascade."
@@ -1138,12 +1246,13 @@ COURSE.register({
      ],
      "badges": {
       "omni": "pause ≠ end"
-     }
+     },
+     "problem": "Cascades lose tone, emotion and ambient sound when audio becomes plain text."
     },
     {
      "title": "Paradigm 3: full-duplex interaction models",
      "short": "Full-duplex",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Tasks like simultaneous interpreting need overlap. A full-duplex model does not presuppose turns: it listens and speaks continuously and repeatedly decides whether to continue, pause, interrupt, or call a tool. Kyutai's Moshi (2024) modeled user and model audio streams in parallel (plus an inner-monologue text stream) — no VAD or turn detection needed.",
       "Thinking Machines Lab's Interaction Model builds interaction into the model with micro-turns over short audio blocks, keeping silence, overlap, and interruption as context, and delegates hard work to a background reasoner. OpenAI's GPT-Live brings full-duplex to production: wait, backchannel, be interrupted, translate in realtime, delegate complex work to a background model."
@@ -1161,7 +1270,8 @@ COURSE.register({
      ],
      "badges": {
       "duplex": "micro-turns"
-     }
+     },
+     "problem": "Omni models still rely on VAD turns, so pauses, backchannels and noise are misread."
     },
     {
      "title": "Fast filler + slow answer, or slow advisor",
@@ -1181,12 +1291,13 @@ COURSE.register({
      "badges": {
       "fast": "0.5 s",
       "slow": "8 s"
-     }
+     },
+     "problem": "A model fast enough to keep the conversation alive is not smart enough for hard questions."
     },
     {
      "title": "Unified reasoning vs. decoupled brains",
      "short": "Trade-off",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "Solution 3 internalizes reasoning in an end-to-end audio model. Step-Audio R1 uses Modality-Grounded Reasoning Distillation (MGRD: train on reasoning traces that actually cite acoustic features, with RL against guessing) and the MPS dual-brain architecture (a planning brain emits thought segments; an expression brain speaks each immediately). MGRD helps it think correctly; MPS helps it speak in time.",
       "Decoupling has a big engineering advantage: when a stronger reasoning model ships, swap only the background model without retraining the realtime voice system. As of August 2026, Pine AI's fast/slow voice Agent ranked first on the τ³-Voice Leaderboard, ahead of Grok Voice and GPT-Realtime-2. Note two meanings of 'end-to-end': the speech path (audio in/out) and the cognitive architecture — independent axes."
@@ -1200,7 +1311,8 @@ COURSE.register({
      ],
      "badges": {
       "slow": "swappable"
-     }
+     },
+     "problem": "Two separately thinking brains contradict each other or pass advice only indirectly."
     },
     {
      "title": "More human-like speech synthesis",
@@ -1218,7 +1330,8 @@ COURSE.register({
      ],
      "badges": {
       "tts": "EMO:happy"
-     }
+     },
+     "problem": "TTS that is too smooth, with too few pauses, sounds artificial."
     },
     {
      "title": "Recap: timing down to milliseconds",
@@ -1238,9 +1351,48 @@ COURSE.register({
       "duplex",
       "fast",
       "slow"
+     ],
+     "pst": [
+      [
+       "Voice ≠ text read aloud",
+       "Continuous, interruptible loop"
+      ],
+      [
+       "Which architecture?",
+       "Cascade vs Omni vs full-duplex"
+      ],
+      [
+       "Serial waits stack: 0.95-2.3 s idle",
+       "Streaming ASR, speculative LLM, chunked TTS"
+      ],
+      [
+       "Whisper can't truly stream",
+       "Streaming audio models emit events"
+      ],
+      [
+       "Text loses tone and emotion",
+       "End-to-end Omni models"
+      ],
+      [
+       "VAD misjudges turns",
+       "Full-duplex: floor is a model decision"
+      ],
+      [
+       "Fast model isn't smart enough",
+       "Fast foreground + slow background"
+      ],
+      [
+       "Two brains contradict",
+       "Advisor via status bar, or unified model"
+      ],
+      [
+       "Speech sounds artificial",
+       "Control markers drive TTS prosody"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "6.4",
@@ -1287,8 +1439,7 @@ COURSE.register({
       "icon": "monitor",
       "kind": "env",
       "x": 140,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "obs",
@@ -1297,8 +1448,7 @@ COURSE.register({
       "icon": "eye",
       "kind": "context",
       "x": 330,
-      "y": 120,
-      "at": 1
+      "y": 120
      },
      {
       "id": "ground",
@@ -1307,8 +1457,7 @@ COURSE.register({
       "icon": "target",
       "kind": "process",
       "x": 560,
-      "y": 120,
-      "at": 1
+      "y": 120
      },
      {
       "id": "model",
@@ -1317,8 +1466,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 810,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "exec",
@@ -1327,8 +1475,7 @@ COURSE.register({
       "icon": "mouse-pointer",
       "kind": "tool",
       "x": 560,
-      "y": 440,
-      "at": 1
+      "y": 440
      },
      {
       "id": "wm",
@@ -1357,35 +1504,30 @@ COURSE.register({
       "id": "e1",
       "from": "screen",
       "to": "obs",
-      "label": "capture",
-      "at": 1
+      "label": "capture"
      },
      {
       "id": "e2",
       "from": "obs",
-      "to": "ground",
-      "at": 1
+      "to": "ground"
      },
      {
       "id": "e3",
       "from": "ground",
       "to": "model",
-      "label": "marked UI",
-      "at": 1
+      "label": "marked UI"
      },
      {
       "id": "e4",
       "from": "model",
       "to": "exec",
-      "label": "click(512,250)",
-      "at": 1
+      "label": "click(512,250)"
      },
      {
       "id": "e5",
       "from": "exec",
       "to": "screen",
-      "label": "state changes",
-      "at": 1
+      "label": "state changes"
      },
      {
       "id": "e6",
@@ -1401,9 +1543,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "From a sound stream to a 2D screen",
-     "short": "The loop",
-     "tag": "CONCEPT",
+     "title": "Understanding a screen ≠ completing a task",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Voice pushed timing to milliseconds but its observation is a 1D sound stream. Computer Use moves the problem onto a 2D screen: observation is continuously changing pixels, action is clicks and keystrokes at coordinates. Its core is a Perceive-Think-Act loop: (1) screenshot; (2) a multimodal model outputs a thought and an action, e.g. click(512, 250), type(\"weather\"); (3) the executor performs it; (4) wait for the UI, screenshot again. A multi-step form may take 10-20 loops.",
       "Understanding the interface (one-shot screenshot QA) is not completing the task: completion must handle page loading, state changes, mistakes, and irreversible consequences."
@@ -1425,7 +1567,7 @@ COURSE.register({
     {
      "title": "Action space: the computer tool",
      "short": "computer",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Anthropic's reference implementation splits capability into three tools. The GUI tool (computer) covers mouse: mouse_move, left/right/middle click, double/triple click, left_click_drag, left_mouse_down/up; scroll in four directions with modifiers; keyboard: type (character by character, 12 ms interval to mimic real typing), key (combinations like Ctrl+C), hold_key; and perception actions: screenshot, cursor_position, wait.",
       "It is a clear action-space design, not a private protocol: any harness that translates screenshots, constraints, and results into the target model's format can drive the same loop with Claude, open-weight vision models, or self-hosted endpoints."
@@ -1436,7 +1578,8 @@ COURSE.register({
      ],
      "badges": {
       "exec": "mouse · keys · scroll"
-     }
+     },
+     "problem": "A model that understands a screenshot still needs a defined way to move the mouse and type."
     },
     {
      "title": "bash, file editing, and the speed cost",
@@ -1452,12 +1595,13 @@ COURSE.register({
      ],
      "badges": {
       "exec": "2-5 s / action"
-     }
+     },
+     "problem": "Not everything is a click: commands and file edits need their own tools, and each screenshot-think-click cycle is slow."
     },
     {
      "title": "Grounding as multiple choice: Set-of-Mark",
      "short": "SoM",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Visual grounding asks 'Where is the search box?' Two families: turn it into a multiple-choice problem (number the elements; the model picks one) or predict raw coordinates. Multiple choice is easier — 'click [123]' instead of 'click the button at (350, 464)' — just as multiple-choice exam questions beat fill-in-the-blank.",
       "The original Set-of-Mark (Microsoft Research, 2023, to unlock GPT-4V grounding) is purely visual: segmentation models (SAM, SEEM) cut candidate regions, overlay numbers, and the system maps the chosen number to the region center. No DOM needed, so it works on native desktop apps and games — as long as segmentation finds the regions."
@@ -1469,7 +1613,8 @@ COURSE.register({
      ],
      "badges": {
       "ground": "click [123]"
-     }
+     },
+     "problem": "The model must say where to click, and naming exact coordinates is hard."
     },
     {
      "title": "Structured element indexing (browser-use)",
@@ -1487,7 +1632,8 @@ COURSE.register({
      ],
      "badges": {
       "ground": "CDP → IDs"
-     }
+     },
+     "problem": "Segmentation-based marks can miss elements or add false positives."
     },
     {
      "title": "Coordinate prediction and resolution scaling",
@@ -1506,7 +1652,8 @@ COURSE.register({
      "badges": {
       "model": "(683, 384)",
       "exec": "(1280, 720)"
-     }
+     },
+     "problem": "Coordinate predictions shift systematically when the screen resolution differs from training."
     },
     {
      "title": "Choosing a grounding route",
@@ -1521,12 +1668,13 @@ COURSE.register({
      ],
      "badges": {
       "ground": "DOM first"
-     }
+     },
+     "problem": "With DOM indexing, visual marks and coordinates all available, which should an Agent use where?"
     },
     {
      "title": "Seeing animation and hearing sound",
      "short": "AOI",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "So far perception assumed a static screen. Real screens play video, flash short-lived notifications, and carry meeting audio; an Agent that opens its eyes every 3-5 s with no ears misses what happens between frames.",
       "The fix is the observation interface, not the action interface: an Agent–computer observation interface (AOI) turns continuous observation into discrete events via screen keyframe capture (a small model screenshots only on meaningful change; once per second works well when changes are frequent), volume-gated speech transcription (recognize only when sound is present), and describing each screenshot as text that stays in context after the image leaves it."
@@ -1552,7 +1700,8 @@ COURSE.register({
      ],
      "badges": {
       "obs": "keyframes + audio"
-     }
+     },
+     "problem": "An Agent that looks every 3-5 s with no ears misses video, short notifications and meeting audio."
     },
     {
      "title": "World models: predict before you click",
@@ -1569,7 +1718,8 @@ COURSE.register({
      ],
      "badges": {
       "wm": "speculative"
-     }
+     },
+     "problem": "Even successful Agents take more steps and wait longer than people, because they re-plan after every click."
     },
     {
      "title": "Mobile: ecosystem barriers beat tech",
@@ -1577,7 +1727,7 @@ COURSE.register({
      "tag": "PITFALL",
      "body": [
       "On mobile, the action space typically uses accessibility APIs (Android's AccessibilityService) to read elements and issue taps or text. Touch changes coordinate meaning: the same (x, y) can be a tap, long press, or swipe start, so actions must name a gesture type. AndroidWorld (Chapter 7) benchmarks this.",
-      "The real blocker is business models. Phone makers tried letting assistants operate WeChat, Taobao, Alipay and hit platform restrictions. Apps monetize traffic and attention — ads, recommendations, impulse purchases — while an Agent ignores ads, heads for the goal, and leaves. That structural conflict is a bigger obstacle to consumer adoption than CAPTCHAs."
+      "The real blocker is often business models. Phone makers tried letting assistants operate WeChat, Taobao, Alipay and hit platform restrictions. Apps monetize traffic and attention — ads, recommendations, impulse purchases — while an Agent ignores ads, heads for the goal, and leaves. That structural conflict is a bigger obstacle to consumer adoption than CAPTCHAs."
      ],
      "active": [
       "mobile"
@@ -1585,7 +1735,8 @@ COURSE.register({
      "down": [],
      "badges": {
       "mobile": "platform blocks"
-     }
+     },
+     "problem": "Why hasn't Computer Use taken over phones, where everyone already taps through apps?"
     },
     {
      "title": "Recap: click, then verify",
@@ -1608,9 +1759,44 @@ COURSE.register({
       "e4",
       "e5",
       "e6"
+     ],
+     "pst": [
+      [
+       "Seeing ≠ completing the task",
+       "Perceive-Think-Act loop, re-confirm"
+      ],
+      [
+       "How does the model act?",
+       "computer + bash + editor tools"
+      ],
+      [
+       "Where to click?",
+       "Set-of-Mark: grounding as multiple choice"
+      ],
+      [
+       "Segmentation misses elements",
+       "DOM / accessibility indexing"
+      ],
+      [
+       "Coordinates shift with resolution",
+       "Aspect-ratio-aware scaling"
+      ],
+      [
+       "Misses what happens between frames",
+       "AOI: keyframes + gated audio"
+      ],
+      [
+       "Re-planning after every click",
+       "World model predicts next state"
+      ],
+      [
+       "Mobile apps block Agents",
+       "Business-model conflict; no short-term fix"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "6.5",
@@ -1657,8 +1843,7 @@ COURSE.register({
       "icon": "user",
       "kind": "user",
       "x": 130,
-      "y": 130,
-      "at": 1
+      "y": 130
      },
      {
       "id": "planner",
@@ -1709,8 +1894,7 @@ COURSE.register({
       "icon": "hand",
       "kind": "env",
       "x": 610,
-      "y": 410,
-      "at": 1
+      "y": 410
      },
      {
       "id": "cam",
@@ -1719,8 +1903,7 @@ COURSE.register({
       "icon": "eye",
       "kind": "context",
       "x": 370,
-      "y": 410,
-      "at": 1
+      "y": 410
      },
      {
       "id": "wm",
@@ -1775,8 +1958,7 @@ COURSE.register({
       "id": "e6",
       "from": "arm",
       "to": "cam",
-      "label": "scene",
-      "at": 1
+      "label": "scene"
      },
      {
       "id": "e7",
@@ -1810,16 +1992,15 @@ COURSE.register({
       "x": 290,
       "y": 350,
       "w": 640,
-      "h": 120,
-      "at": 1
+      "h": 120
      }
     ]
    },
    "steps": [
     {
-     "title": "One task, four questions",
-     "short": "The task",
-     "tag": "CONCEPT",
+     "title": "Every action changes the next frame",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "The whole section uses one task: 'put the red cup in the tray, put the yellow scrap paper in the bin, then observe again and confirm the state of the desk.' Experiments 6-10 and 6-12 run on real XLeRobot hardware (arm, calibration, emergency stop, on-site observer); 6-11, 6-13, 6-14 are local-GPU simulations with the same goal, action semantics, and success conditions.",
       "Robotics is harder than answering about a picture: every action changes the next moment. A usable system must answer: (1) what task does the person want? (2) which subtask comes next? (3) what actions does the current skill emit? (4) after execution, does reality still match the plan?"
@@ -1849,12 +2030,13 @@ COURSE.register({
      "badges": {
       "user": "human teleop",
       "arm": "few hundred $"
-     }
+     },
+     "problem": "When a robot fails the desk task, is the cheap arm or the algorithm to blame?"
     },
     {
      "title": "Separate work by timescale",
      "short": "Layers",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Task goal (minutes): 'put the cup and the paper away'. Long-horizon planning (seconds-minutes): cup, then paper, then check. Basic skills (~1-3 s): pick(red_cup), place(red_cup, tray). VLA / skill policy (~1-10 Hz inference): a short motion of the gripper. Low-level control and safety (~50-1000 Hz): joint or end-effector commands, speed limits, emergency stop.",
       "Keep 'task order' and 'the action right now' separate, or high-level latency drags down control and control floods the planner with detail. For XLeRobot the model never emits arbitrary joint angles; it selects bounded skills (pick, place, verify_state, stop) that a calibrated, speed-limited executor with timeouts turns into motion."
@@ -1871,7 +2053,8 @@ COURSE.register({
       "e3",
       "e4",
       "e5"
-     ]
+     ],
+     "problem": "High-level latency drags down control, and control detail floods the planner."
     },
     {
      "title": "Long-horizon planning with checkpoints",
@@ -1891,7 +2074,8 @@ COURSE.register({
      ],
      "badges": {
       "planner": "checkpoint"
-     }
+     },
+     "problem": "'Tidy up the desk' cannot go straight to an action model, and one failed grasp shouldn't restart everything."
     },
     {
      "title": "An Agent drives the real arm",
@@ -1921,15 +2105,16 @@ COURSE.register({
      ],
      "badges": {
       "planner": "Gemini Robotics-ER 1.5"
-     }
+     },
+     "problem": "Can a model loop replace the human teleoperator, and what does it still lack?"
     },
     {
      "title": "VLA: how a skill actually moves",
      "short": "VLA",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Vision-Language-Action: current observation + skill instruction → action. The planner submits pick(red_cup); the VLA decides the approach direction, when the gripper closes, and the lift trajectory. The executor re-photographs; only once the cup is confirmed held may place(red_cup, tray) follow. A tool call defines the desired state change; the VLA realizes it through continuous motion.",
-      "RT-2 and OpenVLA cut actions into discrete tokens emitted like text; π₀ produces continuous, smooth trajectories. Tokens combine more easily with language models; continuous trajectories express smooth motion better. The real trade-off is action representation, not model size."
+      "RT-2 and OpenVLA cut actions into discrete tokens emitted like text; π₀ produces continuous, smooth trajectories. Tokens combine more easily with language models; continuous trajectories express smooth motion better. The real trade-off is action representation, not merely model size."
      ],
      "active": [
       "vla",
@@ -1938,7 +2123,8 @@ COURSE.register({
      ],
      "badges": {
       "vla": "tokens vs π₀"
-     }
+     },
+     "problem": "A pick(red_cup) call names the desired state change, not the motion that achieves it."
     },
     {
      "title": "Action chunking: smooth vs. reactive",
@@ -1961,7 +2147,8 @@ COURSE.register({
      ],
      "badges": {
       "arm": "cup knocked!"
-     }
+     },
+     "problem": "A model infers 1-10 times per second, while a controller may update tens to thousands of times."
     },
     {
      "title": "The limits of VLAs",
@@ -1980,7 +2167,8 @@ COURSE.register({
      ],
      "badges": {
       "vla": "what now?"
-     }
+     },
+     "problem": "Why can't a VLA alone handle a cup it has never seen, or foresee what its action will cause?"
     },
     {
      "title": "World models: action-outcome predictors",
@@ -1999,7 +2187,8 @@ COURSE.register({
      ],
      "badges": {
       "wm": "paper under cup?"
-     }
+     },
+     "problem": "A VLA answers 'what to do now' but cannot judge what may happen afterwards."
     },
     {
      "title": "Open-loop vs. checked vs. predictive",
@@ -2021,15 +2210,16 @@ COURSE.register({
      ],
      "badges": {
       "cam": "verify_state"
-     }
+     },
+     "problem": "Does checking or predicting actually beat generating the whole action sequence once?"
     },
     {
      "title": "From simulation to a real robot",
      "short": "Sim2real",
-     "tag": "CONCEPT",
+     "tag": "PITFALL",
      "body": [
       "Stable in sim does not mean success on the real XLeRobot. Real deployment brings different backgrounds, lighting, camera positions, occlusion, friction, sensor noise, and actuator latency; big enough gaps break motions learned in simulation.",
-      "Experiment 6-14 trains four identical visual policies — fixed scene, varied background, varied object appearance, and all of background + appearance + lighting + noise — and tests each in the original and a changed environment. It asks a narrow question: does widening visual variation during training help adapt to a new camera view? Real deployment still needs camera calibration, actuator tests, and a full safety loop."
+      "Experiment 6-14 trains four visual policies of identical structure — fixed scene, varied background, varied object appearance, and all of background + appearance + lighting + noise — and tests each in the original and a changed environment. It asks a narrow question: does widening visual variation during training help adapt to a new camera view? Real deployment still needs camera calibration, actuator tests, and a full safety loop."
      ],
      "active": [
       "cam",
@@ -2038,7 +2228,8 @@ COURSE.register({
      ],
      "badges": {
       "cam": "new lighting"
-     }
+     },
+     "problem": "Lighting, friction, noise and latency on the real robot can break motions that were stable in simulation."
     },
     {
      "title": "Recap: close the physical loop",
@@ -2064,9 +2255,48 @@ COURSE.register({
       "e5",
       "e6",
       "e7"
+     ],
+     "pst": [
+      [
+       "Every action changes the next frame",
+       "Keep closing the loop"
+      ],
+      [
+       "Hardware or algorithm?",
+       "Teleop + ideal simulator set the ceiling"
+      ],
+      [
+       "Planning and control interfere",
+       "Layer the stack by timescale"
+      ],
+      [
+       "Long tasks, local failures",
+       "Plan with checkpoints, bounded skills"
+      ],
+      [
+       "Turning a skill into motion",
+       "VLA: tokens vs continuous trajectories"
+      ],
+      [
+       "Inference slower than control",
+       "Action chunking (smooth vs reactive)"
+      ],
+      [
+       "VLA can't foresee consequences",
+       "World model ranks candidate actions"
+      ],
+      [
+       "Open-loop carries failures to the end",
+       "Re-observe; fresh verify_state decides"
+      ],
+      [
+       "Sim success ≠ real success",
+       "Visual variation + real calibration"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {

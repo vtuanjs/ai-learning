@@ -48,7 +48,7 @@ COURSE.register({
       "kind": "model",
       "x": 110,
       "y": 150,
-      "at": 1,
+      "at": 2,
       "w": 130
      },
      {
@@ -59,7 +59,7 @@ COURSE.register({
       "kind": "process",
       "x": 310,
       "y": 150,
-      "at": 3,
+      "at": 4,
       "w": 130
      },
      {
@@ -70,7 +70,7 @@ COURSE.register({
       "kind": "process",
       "x": 510,
       "y": 150,
-      "at": 4,
+      "at": 5,
       "w": 130
      },
      {
@@ -81,7 +81,7 @@ COURSE.register({
       "kind": "eval",
       "x": 710,
       "y": 150,
-      "at": 6,
+      "at": 7,
       "w": 130
      },
      {
@@ -92,8 +92,7 @@ COURSE.register({
       "kind": "llm",
       "x": 900,
       "y": 150,
-      "w": 130,
-      "at": 7
+      "w": 130
      },
      {
       "id": "web",
@@ -104,7 +103,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 110,
       "y": 390,
-      "at": 2
+      "at": 3
      },
      {
       "id": "dom",
@@ -115,7 +114,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 310,
       "y": 390,
-      "at": 3
+      "at": 4
      },
      {
       "id": "demo",
@@ -126,7 +125,7 @@ COURSE.register({
       "shape": "doc",
       "x": 510,
       "y": 390,
-      "at": 4
+      "at": 5
      },
      {
       "id": "env",
@@ -136,7 +135,7 @@ COURSE.register({
       "kind": "env",
       "x": 710,
       "y": 390,
-      "at": 6
+      "at": 9
      }
     ],
     "edges": [
@@ -144,20 +143,20 @@ COURSE.register({
       "id": "e1",
       "from": "pre",
       "to": "mid",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e2",
       "from": "mid",
       "to": "sft",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e3",
       "from": "sft",
       "to": "rl",
       "label": "format ok",
-      "at": 6,
+      "at": 10,
       "bend": -70
      },
      {
@@ -171,21 +170,21 @@ COURSE.register({
       "from": "web",
       "to": "pre",
       "style": "dashed",
-      "at": 2
+      "at": 3
      },
      {
       "id": "d2",
       "from": "dom",
       "to": "mid",
       "style": "dashed",
-      "at": 3
+      "at": 4
      },
      {
       "id": "d3",
       "from": "demo",
       "to": "sft",
       "style": "dashed",
-      "at": 4
+      "at": 5
      },
      {
       "id": "d4",
@@ -193,7 +192,7 @@ COURSE.register({
       "to": "rl",
       "style": "dashed",
       "label": "reward",
-      "at": 6
+      "at": 9
      }
     ],
     "groups": [
@@ -204,7 +203,7 @@ COURSE.register({
       "y": 90,
       "w": 380,
       "h": 380,
-      "at": 3
+      "at": 4
      },
      {
       "id": "g2",
@@ -213,15 +212,31 @@ COURSE.register({
       "y": 90,
       "w": 360,
       "h": 380,
-      "at": 6
+      "at": 10
      }
     ]
    },
    "steps": [
     {
-     "title": "Agent = LLM + Context + Tools: the LLM",
+     "title": "One model, several different gaps",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "A freshly pre-trained model is erudite but not user-friendly: ask it a question and it may continue with more questions. A model that can barely read Korean cannot be fixed by teaching it how to answer. A model fine-tuned on limited demonstrations that treated J/Q/K as 10 loses performance when those values change at test time.",
+      "Each failure sits in a different place: the foundation, the protocol, or the policy. Training that targets the wrong one wastes money, and the stages differ in cost by orders of magnitude."
+     ],
+     "key": "Before training anything, ask which gap you are filling and which stage's signal can fill it.",
+     "active": [
+      "agent"
+     ],
+     "badges": {
+      "agent": "which gap?"
+     }
+    },
+    {
+     "title": "The four-stage map",
      "short": "The map",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "This chapter turns to the “brain” of the formula and asks how capability gets baked into the weights. Modern capability development splits into four parts: Pre-training lays the general foundation, Mid-training fills knowledge and capability gaps on the target distribution, and SFT and RL shape behavior according to output requirements and task objectives.",
       "The analogy: Pre-training is a general education, Mid-training is intensive study of specialist textbooks, SFT is a teacher demonstrating solution conventions, and RL is working problems yourself and refining your approach from the outcomes."
@@ -229,12 +244,13 @@ COURSE.register({
      "key": "Two threads run through the chapter: in its controlled experiments “SFT memorizes, RL generalizes”, and data and environment matter more than algorithms.",
      "active": [
       "pre"
-     ]
+     ],
+     "problem": "Capability has to be baked into the weights, but foundation, protocol and policy need different data, objectives and costs."
     },
     {
      "title": "Pre-training: predict the next token",
      "short": "Pre-train",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Show the model the start of a text and have it guess the next token: given “The capital of China is”, it should assign high probability to “Beijing”. The gap between guess and truth is the loss; repeating this over trillions of tokens forces the model to digest grammar, facts, logic and basic reasoning.",
       "The key idea to carry forward: the model’s output is a probability distribution over the vocabulary, and training is adjusting that distribution. The four stages differ only in what is desired and what signal defines it. After pre-training the model is erudite but not user-friendly — ask a question and it may continue with more questions."
@@ -247,12 +263,13 @@ COURSE.register({
      ],
      "badges": {
       "pre": "$$$$"
-     }
+     },
+     "problem": "A model starts with no language, facts or reasoning at all: where does the foundation come from?"
     },
     {
      "title": "Mid-training: continue on the target data",
      "short": "Mid-train",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "If a model can barely read Korean, does not know an enterprise’s internal protocols, or never formed the code and long-context representations a task needs, teaching it “how to answer” cannot fix that. Mid-training keeps the next-token objective but narrows the data to the target domain and mixes in general retention data to control forgetting.",
       "It is also called Continued Pre-training (CPT), Domain-Adaptive (DAPT) or Task-Adaptive (TAPT) pre-training. Unlike SFT, it computes loss over whole documents, so it absorbs large, interconnected bodies of knowledge; a small QA SFT set only reinforces a few access paths."
@@ -263,12 +280,13 @@ COURSE.register({
       "dom",
       "d2",
       "e1"
-     ]
+     ],
+     "problem": "The base model never learned the target language or domain, and teaching it how to answer cannot fix that."
     },
     {
      "title": "SFT = next-token prediction, new data",
      "short": "SFT",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Mathematically SFT and pre-training are the same task and minimize the same loss. Only two things differ: the data is curated “user question → ideal answer” pairs, and the loss is computed only on the response (loss masking) — question tokens are masked so the model learns how to answer, not how to ask.",
       "Because SFT maximizes the probability of every token in the labeled response, it is extremely sample-efficient for fixed formats (a few thousand examples suffice) but can overfit surface patterns when coverage is thin. It encodes protocol knowledge — format, style, process — not large amounts of factual knowledge."
@@ -282,7 +300,8 @@ COURSE.register({
      ],
      "badges": {
       "sft": "loss on answer"
-     }
+     },
+     "problem": "A pre-trained model is fluent but continues questions instead of answering them in the required format."
     },
     {
      "title": "LoRA: the default cost saver",
@@ -298,32 +317,13 @@ COURSE.register({
      ],
      "badges": {
       "sft": "LoRA r=64-256"
-     }
-    },
-    {
-     "title": "Before RL: format and capability support",
-     "short": "Preconds",
-     "tag": "PITFALL",
-     "body": [
-      "RL learns from rewards on the model’s own outputs, so two things must hold. Format support: if the task needs JSON or a tool call and the model emits unparseable text, the reward cannot tell success from failure — hence the familiar “SFT first, RL second”. Capability support: sample held-out tasks and measure pass@1 and pass@k.",
-      "If pass@1 is low but pass@k climbs with k, the good policy is in the distribution with too little mass — RL has something to amplify. If pass@k stays near zero, a GRPO group will be all zeros, the within-group advantage vanishes, and you just wait ~1/p trials for luck. Then diagnose: missing knowledge → Mid-training; capability not expressible through the interface → SFT; partial progress → partial rewards or a curriculum."
-     ],
-     "code": "pass@k = 1 - (1 - p)^k\np = 0.05, k = 16  ->  pass@16 ≈ 0.56",
-     "key": "RL raises the probability of existing-but-unlikely success; it cannot create knowledge from an all-zero reward. A strong base (DeepSeek-R1-Zero) can skip SFT.",
-     "active": [
-      "rl",
-      "env",
-      "d4",
-      "e3"
-     ],
-     "badges": {
-      "e3": "parseable?"
-     }
+     },
+     "problem": "Full fine-tuning stores gradients and optimizer states for billions of parameters and risks catastrophic forgetting."
     },
     {
      "title": "SFT vs RL: different objectives",
      "short": "SFT vs RL",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "SFT maximizes the likelihood of the labeled answer; RL maximizes expected reward. In GeneralPoints the limited SFT demonstrations treated J/Q/K as 10, and performance fell when those values changed at test time; RL’s strategy of recomputing the answer transferred better out-of-distribution.",
       "SFT: token-level supervision, high sample efficiency, stable and fast. RL: policy-generated trajectories plus scalar rewards, often tens to hundreds of times the cost of SFT, prone to oscillation. A biased reward can make RL overfit too — the slogan is a measured result, not a law."
@@ -340,12 +340,13 @@ COURSE.register({
       null,
       "10s–100s ×",
       null
-     ]
+     ],
+     "problem": "SFT demos taught J/Q/K = 10 and accuracy fell when the values changed: which objective transfers better?"
     },
     {
      "title": "Mass-covering vs mode-seeking",
      "short": "Modes",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "A question admits several families of good answers, each a “mode”. Maximum-likelihood SFT tends to be mass-covering: it spreads probability over every mode seen in demonstrations. RL with the common reverse-KL constraint tends to be mode-seeking: it concentrates mass on a few high-reward modes.",
       "Post-training also shapes when a model acts. GPT-family coding models may read more of a repository before editing; Claude-family models may localize from fewer files, implement, then use test feedback. That is a policy in the parameters weighing “read one more file” against “submit and validate”; Experiment 7-9 shows the behavior moves with the model inside an identical harness."
@@ -357,15 +358,16 @@ COURSE.register({
      "badges": {
       "sft": "cover modes",
       "rl": "seek modes"
-     }
+     },
+     "problem": "Why do SFT and RL leave differently shaped output distributions, and how does post-training shape when a model acts?"
     },
     {
      "title": "What online feedback adds",
      "short": "Online",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "First, RL can evaluate candidates beyond a fixed demo set — SimpleVLA-RL discovered a “push-cut” action absent from human demonstrations. Second, it exploits tasks where verification is easier than generation: math can be checked, code tested, proofs verified (the strength of RLVR, and the opening for reward hacking).",
-      "Third, it trains on states the current policy actually visits. Offline imitation suffers covariate shift: worst-case error can grow roughly as T² with trajectory length, while online data aggregation brings it to about T. SFT studies an existing map; RL uses reward as a compass to explore routes beyond it."
+      "Third, it trains on states the current policy actually visits. Offline imitation suffers covariate shift: in specific settings worst-case error can grow roughly as T² with trajectory length, while online data aggregation can reduce it to about T. SFT studies an existing map; RL uses reward as a compass to explore routes beyond it."
      ],
      "key": "Many systems use SFT for a stable starting point, then add RL once reward and environment are trustworthy.",
      "active": [
@@ -375,7 +377,29 @@ COURSE.register({
      ],
      "badges": {
       "env": "push-cut found"
-     }
+     },
+     "problem": "SFT's direct signal comes only from recorded demos: what extra opportunities does online feedback give RL?"
+    },
+    {
+     "title": "Before RL: format and capability support",
+     "short": "Preconds",
+     "tag": "PITFALL",
+     "body": [
+      "RL learns from rewards on the model’s own outputs, so two things must hold. Format support: if the task needs JSON or a tool call and the model emits unparseable text, the reward cannot tell success from failure — hence the familiar “SFT first, RL second”. Capability support: sample held-out tasks and measure pass@1 and pass@k.",
+      "If pass@1 is low but pass@k climbs with k, the good policy is in the distribution with too little mass — RL has something to amplify. If pass@k stays near zero, a GRPO group with only a 0/1 terminal reward will likely be all zeros, the within-group advantage vanishes, and you just wait ~1/p trials for luck. Then diagnose: missing knowledge → Mid-training; capability not expressible through the interface → SFT; partial progress → partial rewards or a curriculum."
+     ],
+     "code": "pass@k = 1 - (1 - p)^k\np = 0.05, k = 16  ->  pass@16 ≈ 0.56   # illustrative",
+     "key": "RL raises the probability of existing-but-unlikely success; it cannot create knowledge from an all-zero reward. A strong base (DeepSeek-R1-Zero) can skip SFT.",
+     "active": [
+      "rl",
+      "env",
+      "d4",
+      "e3"
+     ],
+     "badges": {
+      "e3": "parseable?"
+     },
+     "problem": "RL starts on a model that emits unparseable output or never succeeds, so the reward has nothing to amplify."
     },
     {
      "title": "Recap: the map of the chapter",
@@ -396,9 +420,40 @@ COURSE.register({
       "e2",
       "e3",
       "e4"
+     ],
+     "pst": [
+      [
+       "No language, facts or reasoning",
+       "Pre-training: next-token prediction at scale"
+      ],
+      [
+       "Missing domain, language or capability",
+       "Mid-training on target data + retention mix"
+      ],
+      [
+       "Fluent but ignores format and instructions",
+       "SFT on (question → answer), loss on answer only"
+      ],
+      [
+       "Full fine-tuning too costly, forgets",
+       "LoRA: low-rank patch, 1%–5% of parameters"
+      ],
+      [
+       "Demos memorized, accuracy drops when rules change",
+       "RL maximizes expected reward; transfers better"
+      ],
+      [
+       "Need strategies beyond the demo set",
+       "Online feedback: verify, explore, on-policy states"
+      ],
+      [
+       "RL on unparseable output or pass@k ≈ 0",
+       "Check format and capability support first"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.2",
@@ -439,8 +494,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "process",
       "x": 250,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "env",
@@ -449,8 +503,7 @@ COURSE.register({
       "icon": "map",
       "kind": "env",
       "x": 750,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "traj",
@@ -461,7 +514,7 @@ COURSE.register({
       "shape": "doc",
       "x": 500,
       "y": 290,
-      "at": 2
+      "at": 3
      },
      {
       "id": "q",
@@ -471,8 +524,7 @@ COURSE.register({
       "kind": "memory",
       "shape": "cyl",
       "x": 200,
-      "y": 430,
-      "at": 5
+      "y": 430
      },
      {
       "id": "llm",
@@ -502,30 +554,28 @@ COURSE.register({
       "from": "agent",
       "to": "env",
       "label": "action A(t)",
-      "bend": -50,
-      "at": 1
+      "bend": -50
      },
      {
       "id": "s",
       "from": "env",
       "to": "agent",
       "label": "state + reward",
-      "bend": -50,
-      "at": 1
+      "bend": -50
      },
      {
       "id": "t",
       "from": "env",
       "to": "traj",
       "style": "dashed",
-      "at": 2
+      "at": 3
      },
      {
       "id": "td",
       "from": "traj",
       "to": "q",
       "label": "TD update",
-      "at": 5
+      "at": 6
      },
      {
       "id": "lt",
@@ -546,85 +596,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "The agent-environment loop",
-     "short": "Loop",
-     "tag": "CONCEPT",
-     "body": [
-      "Reinforcement learning is learning which actions to take in each situation to maximize cumulative reward. At every step the agent observes the state, chooses an action, and the environment returns a new state and a reward — like chess, where each move is an action and the game’s result is the reward.",
-      "The boundary rule is simple: anything the agent cannot arbitrarily change belongs to the environment. In the book’s maze world: R(Defeat Guard) = +50, R(Move) = 0, and the agent explores with ε-greedy (90% best action, 10% random)."
-     ],
-     "active": [
-      "agent",
-      "env",
-      "a",
-      "s"
-     ],
-     "badges": {
-      "env": "R=+50 guard"
-     }
-    },
-    {
-     "title": "Trajectories, value and delayed reward",
-     "short": "Value",
-     "tag": "CONCEPT",
-     "body": [
-      "The interaction yields a trajectory: state → action → reward → new state…; a policy’s quality shows up in its trajectories. A value function answers “from this state, following my policy, how much total reward will I collect?” — the chess master’s intuitive read of a position.",
-      "Two features separate RL from supervised and unsupervised learning: trial-and-error search (no teacher provides the right answer) and delayed reward (a good move pays off only at the end). This creates the exploration-exploitation trade-off."
-     ],
-     "code": "G = R1 + γ·R2 + γ²·R3 + ...   (γ = 0.99)",
-     "active": [
-      "traj",
-      "t"
-     ]
-    },
-    {
-     "title": "Five elements and many agents",
-     "short": "Elements",
-     "tag": "CONCEPT",
-     "body": [
-      "Every RL system has an action space (discrete or continuous), a policy, a reward signal (immediate, though the goal is long-term), a value function (sixty years of RL research point to value estimation as central), and optionally an environment model (model-based vs model-free).",
-      "Table 8-3 spans a newborn gazelle (continuous muscle actions, balance +), a vacuum robot, a chess grandmaster (win +1, loss −1), a customer-service agent (think/speak/API call; solved +, handling time −) and a code assistant (think/search/edit/execute; tests pass +, bug introduced −). LLM agents compose tokens and tool calls into variable-length action sequences that are difficult to enumerate at once."
-     ],
-     "active": [
-      "agent",
-      "env"
-     ]
-    },
-    {
-     "title": "MDP and the Markov property",
-     "short": "MDP",
-     "tag": "CONCEPT",
-     "body": [
-      "An MDP is the quintuple (S, A, P, R, γ). Its core assumption is the Markov property: the future depends only on the current state, which must contain all decision-relevant history. In chess the state includes not just piece placement but side to move, castling and en passant rights, and fifty-move/repetition information.",
-      "Go has 361 finite move positions; Atari exposes a few to a dozen discrete actions; robots use continuous but bounded actions. Small discrete spaces allow tabular methods; continuous spaces need policy gradients and actor-critic."
-     ],
-     "active": [
-      "env",
-      "traj"
-     ]
-    },
-    {
-     "title": "Q-learning and the Bellman equation",
-     "short": "Q-learning",
-     "tag": "EXAMPLE",
-     "body": [
-      "Q-learning stores a value for every state-action pair. The Bellman equation says an action’s true value is the immediate reward plus the best value reachable from the next state. Each step nudges the old estimate toward the observed one-step result — temporal-difference (TD) learning.",
-      "Worked example: picking up the red key in the storage room. Q was 0.25, reward +5, best next value 0.63, α = 0.2, γ = 0.99. Q-learning is off-policy: it can learn the optimal policy from exploratory data, given enough coverage."
-     ],
-     "code": "Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]\nQ = 0.25 + 0.2 × [5 + 0.99×0.63 − 0.25]\n  = 0.25 + 0.2 × 5.374 = 1.325",
-     "active": [
-      "traj",
-      "q",
-      "td"
-     ],
-     "badges": {
-      "q": "0.25 → 1.325"
-     }
-    },
-    {
-     "title": "Experiment 8-1: 10,000 tries",
+     "title": "10,000 games to find a treasure",
      "short": "Exp 8-1",
-     "tag": "EXAMPLE",
+     "tag": "PROBLEM",
      "body": [
       "The treasure hunt has hidden mechanisms, multi-step dependencies (optimal solution: 11 steps) and sparse rewards. First 1,000 episodes: 0% wins, 124 states. First 5,000: still no stable wins, 133 states. Episodes 7,000–8,000: win rate climbs from 34% to 96%. At 10,000: 100% wins, 145 states, the 11-step optimum found.",
       "It all runs in under 10 seconds — but in real agent scenarios every phone call costs money and every wrong action may be irreversible. Prior-free tabular Q-learning needs heavy interaction, does not transfer between environments, and must re-explore every new task."
@@ -646,11 +620,92 @@ COURSE.register({
      }
     },
     {
+     "title": "The agent-environment loop",
+     "short": "Loop",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Reinforcement learning is learning which actions to take in each situation to maximize cumulative reward. At every step the agent observes the state, chooses an action, and the environment returns a new state and a reward — like chess, where each move is an action and the game’s result is the reward.",
+      "The boundary rule is simple: anything the agent cannot arbitrarily change belongs to the environment. In the book’s maze world: R(Defeat Guard) = +50, R(Move) = 0, and the agent explores with ε-greedy (90% best action, 10% random)."
+     ],
+     "active": [
+      "agent",
+      "env",
+      "a",
+      "s"
+     ],
+     "badges": {
+      "env": "R=+50 guard"
+     },
+     "problem": "What exactly is the agent learning from, game after game, in the treasure hunt?"
+    },
+    {
+     "title": "Trajectories, value and delayed reward",
+     "short": "Value",
+     "tag": "TECHNIQUE",
+     "body": [
+      "The interaction yields a trajectory: state → action → reward → new state…; a policy’s quality shows up in its trajectories. A value function answers “from this state, following my policy, how much total reward will I collect?” — the chess master’s intuitive read of a position.",
+      "Two features separate RL from supervised and unsupervised learning: trial-and-error search (no teacher provides the right answer) and delayed reward (a good move pays off only at the end). This creates the exploration-exploitation trade-off."
+     ],
+     "code": "G = R1 + γ·R2 + γ²·R3 + ...   (γ = 0.99)",
+     "active": [
+      "traj",
+      "t"
+     ],
+     "problem": "Most moves earn no immediate reward: how does an agent judge a move whose payoff arrives many steps later?"
+    },
+    {
+     "title": "Five elements and many agents",
+     "short": "Elements",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Every RL system has an action space (discrete or continuous), a policy, a reward signal (immediate, though the goal is long-term), a value function (sixty years of RL research point to value estimation as central), and optionally an environment model (model-based vs model-free).",
+      "Compare five agents: a newborn gazelle (continuous muscle actions, balance +), a vacuum robot, a chess grandmaster (win +1, loss −1), a customer-service agent (think/speak/API call; solved +, handling time −) and a code assistant (think/search/edit/execute; tests pass +, bug introduced −). LLM agents compose tokens and tool calls into variable-length action sequences that are difficult to enumerate at once."
+     ],
+     "active": [
+      "agent",
+      "env"
+     ],
+     "problem": "What components must every RL agent have, from a newborn gazelle to a code assistant?"
+    },
+    {
+     "title": "MDP and the Markov property",
+     "short": "MDP",
+     "tag": "TECHNIQUE",
+     "body": [
+      "An MDP is the quintuple (S, A, P, R, γ). Its core assumption is the Markov property: the future depends only on the current state, which must contain all decision-relevant history. In chess the state includes not just piece placement but side to move, castling and en passant rights, and fifty-move/repetition information.",
+      "Go has 361 finite move positions; Atari exposes a few to a dozen discrete actions; robots use continuous but bounded actions. Small discrete spaces allow tabular methods; continuous spaces need policy gradients and actor-critic."
+     ],
+     "active": [
+      "env",
+      "traj"
+     ],
+     "problem": "What must a state contain for the agent's next decision to be well-defined?"
+    },
+    {
+     "title": "Q-learning and the Bellman equation",
+     "short": "Q-learning",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Q-learning stores a value for every state-action pair. The Bellman equation says an action’s true value is the immediate reward plus the best value reachable from the next state. Each step nudges the old estimate toward the observed one-step result — temporal-difference (TD) learning.",
+      "Worked example: picking up the red key in the storage room. Q was 0.25, reward +5, best next value 0.63, α = 0.2, γ = 0.99. Q-learning is off-policy: it can learn the optimal policy from exploratory data, given enough coverage."
+     ],
+     "code": "Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]\nQ = 0.25 + 0.2 × [5 + 0.99×0.63 − 0.25]\n  = 0.25 + 0.2 × 5.374 = 1.325",
+     "active": [
+      "traj",
+      "q",
+      "td"
+     ],
+     "badges": {
+      "q": "0.25 → 1.325"
+     },
+     "problem": "How does tabular Q-learning turn one step of experience into a better value estimate?"
+    },
+    {
      "title": "LLM policies: thinking as an action",
      "short": "LLM policy",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "The practical change LLMs bring is that a pretrained language policy represents internal computation as variable-length token sequences, generated by the same policy as external actions. Thinking tokens don’t change the world, but they improve the final action: the action now includes how long to think and what to think about.",
+      "The practical change LLMs bring is that a pretrained language policy represents internal computation as variable-length token sequences, generated by the same policy as external actions. Thinking tokens don’t change the world, but they can improve the final action: the action now includes how long to think and what to think about.",
       "Compositional actions make search spaces explode — learning from scratch is searching a desert blindfolded. But pre-training gives structured paths (“identify conditions → recall formulas → calculate”) a high prior probability. RL then reshapes path probabilities from that starting distribution."
      ],
      "active": [
@@ -658,12 +713,13 @@ COURSE.register({
      ],
      "badges": {
       "llm": "<think>…"
-     }
+     },
+     "problem": "Token and tool-call actions make the search space explode: learning from scratch is searching a desert blindfolded."
     },
     {
      "title": "Experiment 8-2: semantics beat symbols",
      "short": "Exp 8-2",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "In the same treasure hunt, an LLM agent (Kimi K3, with a buffer of up to 50 experiences) finished in 18 steps on its first try: it picked up a rusty sword, deduced “door locked → need key”, anticipated the sword would be too weak and crafted a silver sword at step 8, defeated the guard at step 13, and reached the treasure at step 18.",
       "To Q-learning, “door”, “key” and “sword” are meaningless symbols. Q-learning runs 10,000 games in 10 s; the LLM takes 1–2 minutes per game — but in the real world interaction cost dominates GPU time. When rules change, Q-learning retrains from scratch; the LLM adapts by reasoning."
@@ -683,22 +739,24 @@ COURSE.register({
      ],
      "badges": {
       "llm": "1st try win"
-     }
+     },
+     "problem": "Can a pretrained LLM solve the same treasure hunt without thousands of games of trial and error?"
     },
     {
      "title": "Prior > environment > algorithm",
      "short": "Priors",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Shunyu Yao’s “The Second Half” traces OpenAI’s path. 2015–2016, algorithm-centric: DQN on Atari, but each new environment trained from scratch. 2016–2018, environment matters: Gym, Universe, Dota 2 — yet web navigation stayed unsolved. 2018–present, awakening of priors: GPT-2/3, WebGPT, ChatGPT.",
-      "The key discovery: priors can be acquired in ways unrelated to RL — language pre-training. For decades the order may have been backwards. Kimi K3 and OpenVLA (imitation-trained on ~1M robot demos, i.e. SFT) illustrate the LLM+post-training paradigm."
+      "The key discovery: priors can be acquired in ways unrelated to RL — language pre-training. For decades the order may have been backwards. Kimi K3 illustrates the LLM+RL paradigm; OpenVLA (imitation-trained on ~1M robot demos, i.e. SFT) showcases the LLM-era VLA architecture."
      ],
      "key": "Traditional RL still shines where simulation is cheap and repeatable; where interaction is costly, the LLM’s sample efficiency wins.",
      "active": [
       "prior",
       "pl",
       "llm"
-     ]
+     ],
+     "problem": "Better algorithms and richer environments still left web navigation unsolved: what was missing?"
     },
     {
      "title": "Recap: from tables to priors",
@@ -720,9 +778,44 @@ COURSE.register({
       "td",
       "lt",
       "pl"
+     ],
+     "pst": [
+      [
+       "Q-learning needs 10,000 games, no transfer",
+       "Pretrained priors: LLM wins on the first try"
+      ],
+      [
+       "What is the agent learning from?",
+       "Agent-environment loop: state, action, reward"
+      ],
+      [
+       "Most steps earn no immediate reward",
+       "Trajectories and value functions"
+      ],
+      [
+       "What must every RL system have?",
+       "Actions, policy, reward, value, optional env model"
+      ],
+      [
+       "When is a decision well-defined?",
+       "MDP and the Markov property"
+      ],
+      [
+       "Turning one step into a better estimate",
+       "Bellman equation, TD update"
+      ],
+      [
+       "Compositional actions explode the search",
+       "Thinking as action + pretrained path priors"
+      ],
+      [
+       "Algorithms and environments weren't enough",
+       "Prior > environment > algorithm"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.3",
@@ -784,8 +877,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 510,
-      "y": 150,
-      "at": 1
+      "y": 150
      },
      {
       "id": "dist",
@@ -926,9 +1018,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Why look at pre-training at all",
+     "title": "Post-training hits a ceiling set earlier",
      "short": "Why",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "SFT and RL optimize within the representation space that pre-training established; the knowledge structure laid down in pre-training determines the ceiling of post-training.",
       "This optional section builds intuition with two supplementary experiments: training a small language model from scratch, and extending it with vision."
@@ -941,7 +1033,7 @@ COURSE.register({
     {
      "title": "From text to tokens",
      "short": "Tokenize",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Training follows tokenization → pre-training (with Mid-training when needed) → post-training. Tokenization segments text into discrete units — “I like programming” might become “I”, “like”, “program”, “ming” — the smallest units the model processes.",
       "Pre-training then shows the model the beginning of a segment and asks it to predict the next token."
@@ -952,12 +1044,13 @@ COURSE.register({
       "llm",
       "e1",
       "e2"
-     ]
+     ],
+     "problem": "Before a model can learn anything, raw text must become discrete units it can process."
     },
     {
      "title": "Next-token loss",
      "short": "Loss",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The model outputs a probability distribution for the next token; comparing it with the true token gives the cross-entropy loss, and parameters move to reduce it. Over massive text this simple goal yields language rules → world knowledge → basic reasoning.",
       "After pre-training, output is fluent but unstructured and doesn’t follow instructions. Post-training — SFT on labeled pairs and preference optimization such as DPO — turns it into an assistant."
@@ -973,12 +1066,13 @@ COURSE.register({
      ],
      "badges": {
       "dist": "top token 42%"
-     }
+     },
+     "problem": "What single objective turns trillions of tokens into grammar, facts and basic reasoning?"
     },
     {
      "title": "Exp 8-3: an LLM from scratch for $34",
      "short": "Exp 8-3",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "MiniMind, a 100-million-parameter model, is trained end to end on a consumer GPU. Two algorithmic changes — QK Norm and the Muon optimizer — triple convergence speed and noticeably improve generation quality: about 14 hours and $34 in total.",
       "Stage by stage: after pre-training it answers “What is the highest mountain in the world?” but in non-standard format; after SFT, instruction following and formatting improve markedly; preference optimization further cuts factual errors and unnatural phrasing. It still errs on complex problems."
@@ -990,12 +1084,13 @@ COURSE.register({
      ],
      "badges": {
       "llm": "Muon 3× faster"
-     }
+     },
+     "problem": "Training a language model from scratch seems out of reach on one consumer GPU and a small budget."
     },
     {
      "title": "Exp 8-4: training your own VLM",
      "short": "Exp 8-4",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "A VLM must align “what is seen” with “what is said”. A frozen CLIP ViT turns a 224×224 image into 196 visual tokens of dimension 768. A projection layer, Linear(768, 512) with ~400K parameters, is the only part trained from scratch — the translator into MiniMind’s 512-dim space. The LLM generates the description.",
       "Strategy: freeze the LLM and train only the projection during alignment, then unfreeze the LLM for SFT on high-quality image-description pairs — avoiding catastrophic forgetting. Adding an action output to the same architecture gives the VLA models of Chapter 6."
@@ -1020,7 +1115,8 @@ COURSE.register({
       "tok",
       "dist",
       "loss"
-     ]
+     ],
+     "problem": "A text-only LLM cannot see images: how do we add vision without wrecking what it already learned?"
     },
     {
      "title": "Recap: what pre-training gives",
@@ -1040,14 +1136,41 @@ COURSE.register({
       "vit",
       "proj",
       "desc"
+     ],
+     "pst": [
+      [
+       "Post-training can't exceed its base",
+       "Understand what pre-training lays down"
+      ],
+      [
+       "Raw text isn't something a model can process",
+       "Tokenization into discrete units"
+      ],
+      [
+       "How does plain text become knowledge?",
+       "Next-token prediction, cross-entropy loss"
+      ],
+      [
+       "Pre-trained output ignores instructions",
+       "SFT, then preference optimization (DPO)"
+      ],
+      [
+       "Training from scratch on a tiny budget",
+       "QK Norm + Muon: 3× faster, about $34"
+      ],
+      [
+       "Adding vision without forgetting",
+       "Frozen ViT + trained projection, then SFT"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.4",
    "title": "Mid-training: Filling the Gaps",
-   "subtitle": "When pass@k stays near zero, no amount of demos or rewards helps — repair the foundation first.",
+   "subtitle": "When pass@k stays near zero because knowledge is missing, demos and rewards can’t supply it — repair the foundation first.",
    "minutes": 12,
    "level": "Advanced",
    "pages": "291-292",
@@ -1125,8 +1248,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 740,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "gates",
@@ -1157,7 +1279,7 @@ COURSE.register({
       "shape": "chip",
       "x": 890,
       "y": 460,
-      "at": 3
+      "at": 2
      }
     ],
     "edges": [
@@ -1211,24 +1333,12 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "What Mid-training is",
-     "short": "Definition",
-     "tag": "CONCEPT",
-     "body": [
-      "Mid-training takes an existing base model and continues language-model training on a target data distribution, usually keeping the next-token objective and computing loss over every token in a document, code sample or derivation. “Mid” describes its place in the pipeline; its data format and loss are those of pre-training.",
-      "Classic DAPT/TAPT research (“Don’t Stop Pretraining”) showed a second pre-training stage on domain or task-related unlabeled text keeps improving downstream performance."
-     ],
-     "active": [
-      "model"
-     ]
-    },
-    {
-     "title": "Two gaps: knowledge and capability",
+     "title": "When the model can't even understand",
      "short": "Gaps",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "Knowledge gaps: general pre-training did not cover a target language, finance, medicine, law, internal enterprise documents or a class of codebases, so the model cannot even understand the concepts and terminology.",
-      "Foundational capability gaps: the task needs long-context, coding, mathematical-derivation or multimodal representations the base model has not formed. The problem isn’t the response format — even after many samples the model almost never reaches a correct solution."
+      "Foundational capability gaps: the task needs long-context, coding, mathematical-derivation or multimodal representations the base model has not formed. The problem is not merely the response format — even after many samples the model almost never reaches a correct solution."
      ],
      "active": [
       "model"
@@ -1249,7 +1359,21 @@ COURSE.register({
      "active": [
       "model",
       "next"
-     ]
+     ],
+     "problem": "The obvious fix, writing QA pairs and running SFT, covers only a few phrasings of the missing knowledge."
+    },
+    {
+     "title": "What Mid-training is",
+     "short": "Definition",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Mid-training takes an existing base model and continues language-model training on a target data distribution, usually keeping the next-token objective and computing loss over every token in a document, code sample or derivation. “Mid” describes its place in the pipeline; its data format and loss are those of pre-training.",
+      "Classic DAPT/TAPT research (“Don’t Stop Pretraining”) showed a second pre-training stage on domain or task-related unlabeled text keeps improving downstream performance."
+     ],
+     "active": [
+      "model"
+     ],
+     "problem": "We need a way to absorb a large, interconnected body of domain text into the weights."
     },
     {
      "title": "Data steps 1-2: diagnose, then build",
@@ -1263,7 +1387,8 @@ COURSE.register({
       "fail",
       "corpus",
       "e1"
-     ]
+     ],
+     "problem": "Adding data blindly wastes compute and can misdiagnose output-format errors as missing knowledge."
     },
     {
      "title": "Data steps 3-4: mix and replay",
@@ -1284,7 +1409,8 @@ COURSE.register({
      ],
      "badges": {
       "replay": "anti-forgetting"
-     }
+     },
+     "problem": "Narrow target data alone can erode general and short-context skills, and may miss the long-text and agent capabilities the task needs."
     },
     {
      "title": "Step 5: multidimensional gates",
@@ -1301,7 +1427,8 @@ COURSE.register({
      ],
      "badges": {
       "gates": "capability × length"
-     }
+     },
+     "problem": "Falling training loss doesn't prove the gap is fixed or that general capabilities survived."
     },
     {
      "title": "Exp 8-5: teaching Mistral Korean",
@@ -1319,7 +1446,8 @@ COURSE.register({
      ],
      "badges": {
       "model": "KO ↑ EN ↓"
-     }
+     },
+     "problem": "Can continued pre-training teach a mostly-English 7B model a language it barely knows, and at what cost?"
     },
     {
      "title": "Recap: repair the foundation",
@@ -1342,14 +1470,45 @@ COURSE.register({
       "e4",
       "e5",
       "e6"
+     ],
+     "pst": [
+      [
+       "Knowledge or capability gap, pass@k ≈ 0",
+       "Mid-training before SFT or RL"
+      ],
+      [
+       "QA SFT covers only a few phrasings",
+       "Mid-training absorbs; SFT only adds access"
+      ],
+      [
+       "Large domain corpus to absorb",
+       "Next-token loss over whole target documents"
+      ],
+      [
+       "Blind data adds, misdiagnosed failures",
+       "Slice failures, build dense clean corpora"
+      ],
+      [
+       "Narrow data causes forgetting",
+       "Mix by capability; replay at every stage"
+      ],
+      [
+       "Loss down doesn't mean fixed",
+       "Gate on pass@k, retention, capability × length"
+      ],
+      [
+       "Facts change often or need citations",
+       "Keep them in RAG, not the weights"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.5",
    "title": "SFT: Solidifying Protocols",
-   "subtitle": "SFT doesn’t teach new facts — it writes mappings, formats and styles into the weights.",
+   "subtitle": "SFT’s core value isn’t new facts — it writes mappings, formats and styles into the weights.",
    "minutes": 14,
    "level": "Intermediate",
    "pages": "293-296",
@@ -1386,7 +1545,7 @@ COURSE.register({
       "kind": "user",
       "x": 110,
       "y": 120,
-      "at": 2
+      "at": 3
      },
      {
       "id": "teacher",
@@ -1396,7 +1555,7 @@ COURSE.register({
       "kind": "model",
       "x": 110,
       "y": 280,
-      "at": 2
+      "at": 3
      },
      {
       "id": "rs",
@@ -1406,7 +1565,7 @@ COURSE.register({
       "kind": "eval",
       "x": 110,
       "y": 440,
-      "at": 2
+      "at": 3
      },
      {
       "id": "pairs",
@@ -1417,7 +1576,7 @@ COURSE.register({
       "shape": "doc",
       "x": 340,
       "y": 280,
-      "at": 2
+      "at": 3
      },
      {
       "id": "train",
@@ -1426,8 +1585,7 @@ COURSE.register({
       "icon": "settings",
       "kind": "process",
       "x": 570,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "voice",
@@ -1437,7 +1595,7 @@ COURSE.register({
       "kind": "tool",
       "x": 830,
       "y": 120,
-      "at": 4
+      "at": 5
      },
      {
       "id": "multi",
@@ -1447,7 +1605,7 @@ COURSE.register({
       "kind": "tool",
       "x": 830,
       "y": 280,
-      "at": 5
+      "at": 6
      },
      {
       "id": "dist",
@@ -1457,7 +1615,7 @@ COURSE.register({
       "kind": "tool",
       "x": 830,
       "y": 440,
-      "at": 6
+      "at": 7
      }
     ],
     "edges": [
@@ -1465,43 +1623,43 @@ COURSE.register({
       "id": "h",
       "from": "human",
       "to": "pairs",
-      "at": 2
+      "at": 3
      },
      {
       "id": "t",
       "from": "teacher",
       "to": "pairs",
-      "at": 2
+      "at": 3
      },
      {
       "id": "r",
       "from": "rs",
       "to": "pairs",
-      "at": 2
+      "at": 3
      },
      {
       "id": "p",
       "from": "pairs",
       "to": "train",
-      "at": 3
+      "at": 4
      },
      {
       "id": "o1",
       "from": "train",
       "to": "voice",
-      "at": 4
+      "at": 5
      },
      {
       "id": "o2",
       "from": "train",
       "to": "multi",
-      "at": 5
+      "at": 6
      },
      {
       "id": "o3",
       "from": "train",
       "to": "dist",
-      "at": 6
+      "at": 7
      }
     ],
     "groups": [
@@ -1512,7 +1670,7 @@ COURSE.register({
       "y": 65,
       "w": 160,
       "h": 440,
-      "at": 2
+      "at": 3
      },
      {
       "id": "g2",
@@ -1521,15 +1679,30 @@ COURSE.register({
       "y": 65,
       "w": 170,
       "h": 440,
-      "at": 4
+      "at": 5
      }
     ]
    },
    "steps": [
     {
+     "title": "Behavior that lives only in the prompt",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Without training, every format, style and procedure a model must follow has to be restated in the prompt on every call. Complex tasks often need system prompts of thousands to tens of thousands of tokens, and reasoning models add thinking tokens, raising latency and cost on every call.",
+      "Some habits come from the training data itself: most thinking models reason in English whatever the question language, because high-quality thinking demonstrations are mostly English. The question is how to write these protocols into the weights, and where the demonstration data comes from."
+     ],
+     "active": [
+      "train"
+     ],
+     "badges": {
+      "train": "long prompts"
+     }
+    },
+    {
      "title": "SFT’s real value: protocols",
      "short": "Protocols",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "SFT’s core value is not injecting knowledge but solidifying protocols: writing mappings, interaction formats and style norms into parameters so the model complies at inference time without lengthy prompts. A few thousand to tens of thousands of high-quality examples establish conversation and instruction following.",
       "The pipeline evaluation shows the trade: format compliance ✓, instruction understanding ✓, style consistency ✓ — out-of-distribution generalization ✗. Where diverse strategies or distribution shift matter, SFT may favor reproducing demonstrated patterns."
@@ -1539,12 +1712,13 @@ COURSE.register({
      ],
      "badges": {
       "train": "hours to converge"
-     }
+     },
+     "problem": "Format, style and procedure must be restated in long prompts on every call instead of living in the model."
     },
     {
      "title": "Three routes to SFT data",
      "short": "Routes",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Human expert demonstrations: the highest quality ceiling, but expensive and slow — best as seed data that defines format and style. Teacher-model generation: a strong model mass-produces input-output pairs, which are filtered and distilled into the student (Exps 8-8, 8-9).",
       "Rejection sampling: the model samples several candidates for the same problem, a verifier keeps the correct ones, and it trains on those (Exp 8-9). The three are often combined."
@@ -1556,7 +1730,8 @@ COURSE.register({
       "h",
       "t",
       "r"
-     ]
+     ],
+     "problem": "Where do the (input, ideal output) pairs for SFT come from at usable quality and cost?"
     },
     {
      "title": "Construction: clean beats big",
@@ -1571,7 +1746,8 @@ COURSE.register({
       "pairs",
       "train",
       "p"
-     ]
+     ],
+     "problem": "SFT may faithfully copy whatever the data contains, so noisy samples can get written into the weights."
     },
     {
      "title": "Exp 8-6: voice SFT",
@@ -1588,7 +1764,8 @@ COURSE.register({
      ],
      "badges": {
       "voice": "<laugh>"
-     }
+     },
+     "problem": "How do we make a speech model keep one speaker's timbre and produce laughter or sighs on cue?"
     },
     {
      "title": "Exp 8-7: think in any language",
@@ -1605,12 +1782,13 @@ COURSE.register({
      ],
      "badges": {
       "multi": "zero-shot 中文"
-     }
+     },
+     "problem": "Thinking models reason in English whatever the question language: can SFT change the thinking language?"
     },
     {
      "title": "Exp 8-8: prompt distillation",
      "short": "Prompt dist",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Complex tasks often need system prompts of thousands to tens of thousands of tokens, plus thinking tokens. Prompt distillation compresses a “long prompt + thinking teacher” into a “short/no prompt + non-thinking student”: training data keeps only the user input and the teacher’s final conclusion.",
       "Two dimensions combine in production: large → small, and thinking → non-thinking (20–30× faster responses). The student inherits the teacher’s boundaries — long-tail errors get hard-coded, and tool-backed robustness is lost. Use it when the product is stable; keep editable prompts while exploring."
@@ -1628,12 +1806,13 @@ COURSE.register({
      ],
      "badges": {
       "dist": "no prompt needed"
-     }
+     },
+     "problem": "Long system prompts plus thinking tokens make every production call slow and expensive."
     },
     {
      "title": "Exp 8-9: CoT distillation and RFT",
      "short": "CoT dist",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "CoT distillation transfers the teacher’s full thinking trajectory; a student of the same size can recover 70–80% of the teacher’s capability (cf. DeepSeek-R1’s distilled Qwen/Llama models). Step 1: collect “thinking + answer” trajectories and drop wrong ones with a rule verifier — rejection sampling; SFT on that is RFT. Step 2: SFT on “problem → <think>…</think> + answer”. Step 3: compare student before/after vs teacher.",
       "Closed models often hide raw CoT (“thinking wall”), so the book uses open teachers like DeepSeek V4, Kimi K3, GLM 5.2. Coding agents (Codex, Claude Code) refused to write the distillation code; Kimi K3 did it. For models ≤200B, an open-source SOTA teacher is entirely sufficient."
@@ -1654,7 +1833,8 @@ COURSE.register({
       null,
       null,
       "70-80%"
-     ]
+     ],
+     "problem": "How can a student model recover a teacher's reasoning while learning only from correct trajectories?"
     },
     {
      "title": "Recap: stable mappings into weights",
@@ -1680,14 +1860,45 @@ COURSE.register({
       "o1",
       "o2",
       "o3"
+     ],
+     "pst": [
+      [
+       "Protocols restated in long prompts",
+       "SFT writes mappings, formats, style into weights"
+      ],
+      [
+       "Where does SFT data come from?",
+       "Human seeds, teacher generation, rejection sampling"
+      ],
+      [
+       "SFT copies data noise faithfully",
+       "Filter, dedupe, balance: 10K clean > 100K dirty"
+      ],
+      [
+       "Consistent voice and paralinguistics",
+       "Voice SFT with reference audio, special tokens"
+      ],
+      [
+       "Models think only in English",
+       "Reasoning-language SFT activates shared space"
+      ],
+      [
+       "Long prompts make calls slow and costly",
+       "Prompt distillation into a short-prompt student"
+      ],
+      [
+       "Small model lacks teacher's reasoning",
+       "CoT distillation + RFT on verified trajectories"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.6",
    "title": "SFT Data Synthesis",
-   "subtitle": "Real projects can’t hand-write enough demos — seed with humans, scale with a teacher, guard with verifiers.",
+   "subtitle": "Real projects rarely hand-write enough demos — seed with humans, scale with a teacher, guard with verifiers.",
    "minutes": 9,
    "level": "Intermediate",
    "pages": "296-297",
@@ -1775,8 +1986,7 @@ COURSE.register({
       "kind": "data",
       "shape": "doc",
       "x": 520,
-      "y": 400,
-      "at": 1
+      "y": 400
      },
      {
       "id": "pref",
@@ -1836,9 +2046,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "SFT’s ceiling is its data",
+     "title": "Rarely enough hand-written demos",
      "short": "Data first",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "Real projects rarely hand-write enough demonstrations. They combine a small human seed set, teacher-model generation and verifier filtering: humans define format and boundaries, the teacher scales them up, and rule-based checks or human spot checks hold the quality line.",
       "When the model bootstraps itself, sample several candidates per problem and keep only verified trajectories — rejection sampling fine-tuning (RFT)."
@@ -1862,12 +2072,13 @@ COURSE.register({
      ],
      "badges": {
       "e1": "no PII"
-     }
+     },
+     "problem": "Replaying production logs would leak customer data and credentials into the training set."
     },
     {
      "title": "Two kinds of verification",
      "short": "Verify",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Pipeline: production data → task blueprint → synthetic task → multiple candidate trajectories → task verification and trajectory verification → SFT data. Task verification asks: is the problem solvable, is the difficulty right, is the reference result correct? Trajectory verification checks final state, tool calls and business constraints.",
       "Anything expressible as unit tests, database assertions or state diffs uses deterministic code first; open-ended qualities like communication are then scored by a model evaluator calibrated with human sampling. Skill graphs, executable environments and independent verifiers widen coverage."
@@ -1882,12 +2093,13 @@ COURSE.register({
      ],
      "badges": {
       "verify": "code first"
-     }
+     },
+     "problem": "Synthetic tasks and teacher trajectories can be unsolvable, mislabeled or quietly wrong."
     },
     {
      "title": "Same infrastructure, SFT vs RL",
      "short": "SFT vs RL",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The task and verification infrastructure can later become an RL environment, used differently: SFT keeps only successful verified trajectories to learn stable formats, procedures and basic actions; RL has the current policy roll out again and explores beyond demos via environment rewards.",
       "Failed trajectories must not be fed in as correct demonstrations. Use them to build preference pairs, reveal coverage gaps, or add them after a diagnosis and fix are appended."
@@ -1899,7 +2111,8 @@ COURSE.register({
       "pref",
       "e5",
       "e6"
-     ]
+     ],
+     "problem": "Verification rejects many trajectories: how do SFT and RL each use the pipeline, and where do failures go?"
     },
     {
      "title": "Coverage, isolation and bad cases",
@@ -1915,7 +2128,8 @@ COURSE.register({
      ],
      "badges": {
       "pref": "chosen vs rejected"
-     }
+     },
+     "problem": "A large synthetic set can still lack coverage, or leak evaluation answers into training."
     },
     {
      "title": "Recap: synthesis pipeline",
@@ -1938,9 +2152,36 @@ COURSE.register({
       "e4",
       "e5",
       "e6"
+     ],
+     "pst": [
+      [
+       "Too few hand-written demonstrations",
+       "Human seed + teacher scale-up + verifier filter"
+      ],
+      [
+       "Production logs leak customer data",
+       "Task blueprints with regenerated fictional data"
+      ],
+      [
+       "Synthetic tasks or trajectories are wrong",
+       "Task verification + trajectory verification"
+      ],
+      [
+       "Open-ended qualities resist code checks",
+       "Code first, then calibrated model evaluator"
+      ],
+      [
+       "What to do with failed trajectories",
+       "Preference pairs or diagnoses, never positives"
+      ],
+      [
+       "Volume without coverage, eval leakage",
+       "Dedupe, split by template, isolate eval set"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.7",
@@ -1968,7 +2209,7 @@ COURSE.register({
    ],
    "learn": [
     "A four-step decision order for whether and how to train",
-    "Which observed behavior maps to Mid-training, SFT or RL (Table 8-4)",
+    "Which observed behavior maps to Mid-training, SFT or RL",
     "The gate conditions for moving to the next stage",
     "Why “Mid-training → SFT → RL” is not a ritual"
    ],
@@ -1981,8 +2222,7 @@ COURSE.register({
       "icon": "triangle-alert",
       "kind": "warn",
       "x": 110,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "nonw",
@@ -1992,7 +2232,7 @@ COURSE.register({
       "kind": "context",
       "x": 320,
       "y": 280,
-      "at": 2
+      "at": 3
      },
      {
       "id": "notrain",
@@ -2002,7 +2242,7 @@ COURSE.register({
       "shape": "chip",
       "x": 320,
       "y": 450,
-      "at": 2
+      "at": 3
      },
      {
       "id": "measure",
@@ -2012,7 +2252,7 @@ COURSE.register({
       "kind": "eval",
       "x": 540,
       "y": 280,
-      "at": 3
+      "at": 4
      },
      {
       "id": "mid",
@@ -2022,7 +2262,7 @@ COURSE.register({
       "kind": "process",
       "x": 800,
       "y": 110,
-      "at": 4
+      "at": 5
      },
      {
       "id": "sft",
@@ -2032,7 +2272,7 @@ COURSE.register({
       "kind": "process",
       "x": 800,
       "y": 280,
-      "at": 5
+      "at": 6
      },
      {
       "id": "rl",
@@ -2042,7 +2282,7 @@ COURSE.register({
       "kind": "eval",
       "x": 800,
       "y": 450,
-      "at": 6
+      "at": 7
      }
     ],
     "edges": [
@@ -2050,21 +2290,21 @@ COURSE.register({
       "id": "e1",
       "from": "fail",
       "to": "nonw",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e0",
       "from": "nonw",
       "to": "notrain",
       "label": "solved",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e2",
       "from": "nonw",
       "to": "measure",
       "label": "still failing",
-      "at": 3,
+      "at": 4,
       "bend": -70
      },
      {
@@ -2072,14 +2312,14 @@ COURSE.register({
       "from": "measure",
       "to": "mid",
       "label": "pass@k ≈ 0",
-      "at": 4
+      "at": 5
      },
      {
       "id": "es",
       "from": "measure",
       "to": "sft",
       "label": "format unstable",
-      "at": 5,
+      "at": 6,
       "bend": -70
      },
      {
@@ -2087,37 +2327,54 @@ COURSE.register({
       "from": "measure",
       "to": "rl",
       "label": "success > 0",
-      "at": 6
+      "at": 7
      },
      {
       "id": "ms",
       "from": "mid",
       "to": "sft",
       "style": "dashed",
-      "at": 7
+      "at": 8
      },
      {
       "id": "sr",
       "from": "sft",
       "to": "rl",
       "style": "dashed",
-      "at": 7
+      "at": 8
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "The model fails, so train it with RL?",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "When an Agent's model keeps failing, the reflex is to reach for training, and often straight for RL. But if the output is unstructured, the JSON cannot be parsed, the reward function returns NaN and the gradients are all zero. If every rollout fails, PPO/GRPO usually only burns sampling budget.",
+      "Some failures need no training at all: prompts, tools, code constraints or context management fix them. The real problem is deciding whether the missing piece is the foundation, the protocol, or the policy, before spending anything."
+     ],
+     "key": "Don't treat every failure as a need for RL.",
+     "active": [
+      "fail"
+     ],
+     "badges": {
+      "fail": "train? which way?"
+     }
+    },
+    {
      "title": "Diagnose before you train",
      "short": "Diagnose",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "First decide whether the missing piece is the foundation, the protocol, or the policy. Figure 8-11 shows the classic two phases after Mid-training: Phase 1 SFT formatting (goal: parseable JSON/tool calls, thousands of demos, stop when the format is stable — overtraining collapses the model to the training distribution); Phase 2 RL shaping strategy (maximize task reward once rewards are computable).",
+      "First decide whether the missing piece is the foundation, the protocol, or the policy. The classic recipe has two phases after Mid-training: Phase 1 SFT formatting (goal: parseable JSON/tool calls, thousands of demos, stop when the format is stable — overtraining collapses the model to the training distribution); Phase 2 RL shaping strategy (maximize task reward once rewards are computable).",
       "The switch point: when no matter how many demonstrations you add, new scenarios still perform poorly."
      ],
      "active": [
       "fail"
-     ]
+     ],
+     "problem": "Failures look alike from outside, but a missing foundation, protocol or policy each needs a different fix."
     },
     {
      "title": "Step 1: rule out weight-free fixes",
@@ -2133,7 +2390,8 @@ COURSE.register({
       "notrain",
       "e1",
       "e0"
-     ]
+     ],
+     "problem": "Training is the most expensive lever, yet many failures can be fixed with prompts, tools or code."
     },
     {
      "title": "Step 2: measure capability support",
@@ -2150,12 +2408,13 @@ COURSE.register({
      ],
      "badges": {
       "measure": "audit failures"
-     }
+     },
+     "problem": "Greedy pass@1 alone can't tell whether the model lacks knowledge, format or policy."
     },
     {
      "title": "Foundation gap → Mid-training",
      "short": "Mid",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "Observed: the model doesn’t know domain concepts, the language or basic operations; pass@k stays near zero under reasonable sampling. Main gap: knowledge and capability outside the base model’s effective support. Method: Mid-training; RAG for dynamic facts.",
       "Gate to move on: held-out domain results improve, general retention stays acceptable, and the target task begins to yield verifiably correct or partially correct trajectories. Then remeasure."
@@ -2164,12 +2423,13 @@ COURSE.register({
       "measure",
       "mid",
       "em"
-     ]
+     ],
+     "problem": "pass@k stays near zero: the model doesn't know the domain concepts, the language or basic operations."
     },
     {
      "title": "Protocol gap → SFT",
      "short": "SFT",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "Observed: occasionally correct, but format, tool schema, tone or fixed procedure is unstable. Method: SFT or constrained decoding — use demos to solidify JSON schemas, tool calls, terminology, procedures and style, not to stuff in a knowledge base.",
       "Why not jump straight to RL? Unstructured output → cannot parse JSON → reward function returns NaN → gradients all zero → training fails. Gate: parse success stabilizes and a verifier can reliably score key actions."
@@ -2181,15 +2441,16 @@ COURSE.register({
      ],
      "badges": {
       "sft": "parse rate ↑"
-     }
+     },
+     "problem": "The model is sometimes right, but its format or tool schema is too unstable to parse and score."
     },
     {
      "title": "Policy gap → RL (and the 4th row)",
      "short": "RL",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "Observed: success is nonzero and rewards are reliable, but good policies have low probability or long-horizon decisions and OOD generalization are weak. Method: RL. Gate: reward agrees with the real objective, rollout groups show reward variation, and independent test performance improves during training.",
-      "Fourth row: only a few stable demonstrations and no interactive environment → SFT, RFT or offline preference optimization; establish a baseline before deciding whether building an RL environment is worth it. PPO/GRPO on all-zero rollouts only burns sampling budget."
+      "Fourth row: only a few stable demonstrations and no interactive environment → SFT, RFT or offline preference optimization; establish a baseline before deciding whether building an RL environment is worth it. PPO/GRPO on all-zero rollouts usually only burns sampling budget."
      ],
      "active": [
       "measure",
@@ -2198,7 +2459,8 @@ COURSE.register({
      ],
      "badges": {
       "rl": "reward variance > 0"
-     }
+     },
+     "problem": "Success is nonzero and rewards are reliable, but good policies are rare and OOD generalization is weak."
     },
     {
      "title": "Not a ritual pipeline",
@@ -2215,14 +2477,15 @@ COURSE.register({
       "rl",
       "ms",
       "sr"
-     ]
+     ],
+     "problem": "Teams run Mid → SFT → RL by habit, even when a stage isn't needed."
     },
     {
      "title": "Recap: the decision order",
      "short": "Recap",
      "tag": "RECAP",
      "body": [
-      "1) Rule out weight-free fixes. 2) Measure pass@1, pass@k, partial progress, parse rate. 3) pass@k ≈ 0 → Mid-training; format unstable → SFT; nonzero success with reliable reward → RL. 4) Use RL only when there is something to explore."
+      "1) Rule out weight-free fixes. 2) Measure pass@1, pass@k, partial progress, parse rate. 3) pass@k ≈ 0 with knowledge-type failures → Mid-training; format unstable → SFT; nonzero success with reliable reward → RL. 4) Use RL only when there is something to explore."
      ],
      "active": [
       "fail",
@@ -2236,9 +2499,40 @@ COURSE.register({
       "em",
       "es",
       "er"
+     ],
+     "pst": [
+      [
+       "Every failure treated as a need for RL",
+       "Diagnose: foundation, protocol or policy?"
+      ],
+      [
+       "Training is the costliest lever",
+       "Rule out prompts, tools, code, RAG first"
+      ],
+      [
+       "pass@1 hides the cause",
+       "Measure pass@k, partial progress, parse rate"
+      ],
+      [
+       "pass@k ≈ 0, domain unknown",
+       "Mid-training (RAG for dynamic facts)"
+      ],
+      [
+       "Unstable format, reward returns NaN",
+       "SFT or constrained decoding"
+      ],
+      [
+       "Rare good policies, weak OOD",
+       "RL once reward varies within groups"
+      ],
+      [
+       "Stages run by habit",
+       "A measured gate for every transition"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.8",
@@ -2281,8 +2575,7 @@ COURSE.register({
       "shape": "doc",
       "x": 110,
       "y": 280,
-      "w": 130,
-      "at": 1
+      "w": 130
      },
      {
       "id": "init",
@@ -2292,7 +2585,7 @@ COURSE.register({
       "kind": "llm",
       "x": 330,
       "y": 280,
-      "at": 5
+      "at": 6
      },
      {
       "id": "sftb",
@@ -2302,7 +2595,7 @@ COURSE.register({
       "kind": "process",
       "x": 580,
       "y": 130,
-      "at": 5
+      "at": 6
      },
      {
       "id": "rlb",
@@ -2312,7 +2605,7 @@ COURSE.register({
       "kind": "eval",
       "x": 580,
       "y": 430,
-      "at": 2
+      "at": 3
      },
      {
       "id": "ood",
@@ -2322,7 +2615,7 @@ COURSE.register({
       "kind": "env",
       "x": 840,
       "y": 280,
-      "at": 5
+      "at": 6
      },
      {
       "id": "reward",
@@ -2333,7 +2626,7 @@ COURSE.register({
       "shape": "chip",
       "x": 330,
       "y": 470,
-      "at": 2
+      "at": 3
      },
      {
       "id": "adapt",
@@ -2343,7 +2636,7 @@ COURSE.register({
       "shape": "chip",
       "x": 110,
       "y": 110,
-      "at": 3
+      "at": 4
      }
     ],
     "edges": [
@@ -2351,60 +2644,76 @@ COURSE.register({
       "id": "t1",
       "from": "task",
       "to": "init",
-      "at": 5
+      "at": 6
      },
      {
       "id": "b1",
       "from": "init",
       "to": "sftb",
-      "at": 5
+      "at": 6
      },
      {
       "id": "b2",
       "from": "init",
       "to": "rlb",
-      "at": 5
+      "at": 6
      },
      {
       "id": "r1",
       "from": "reward",
       "to": "rlb",
-      "at": 2
+      "at": 3
      },
      {
       "id": "o1",
       "from": "sftb",
       "to": "ood",
       "label": "11.5→3.4",
-      "at": 6
+      "at": 7
      },
      {
       "id": "o2",
       "from": "rlb",
       "to": "ood",
       "label": "11.5→15.0",
-      "at": 6
+      "at": 7
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "Memorized rules break when rules change",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Train a model on a 24-style card game where J/Q/K count as 10, then test it where they count as 11/12/13. Limited SFT data may reinforce the fixed pattern “J/Q/K = 10”, and SFT performance falls when the values change.",
+      "A second rigid habit: reasoning models such as o1 and DeepSeek-R1 write long CoT for everything, even on easy problems where an empty <think></think> does as well or better. Both are behaviors that fail to adapt. Does the training method decide whether a model memorizes or generalizes?"
+     ],
+     "active": [
+      "task"
+     ],
+     "badges": {
+      "task": "J = 10 or 11?"
+     }
+    },
+    {
      "title": "Why single-turn first",
      "short": "Setting",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Single-turn: the model receives input, produces output and gets a reward, with no state across steps. That gives clean controlled conditions — same task, same base model, same compute — with training method as the only variable.",
       "Two experiments follow: AdaptThink learns the meta-strategy of when to think; GeneralPoints quantifies “SFT memorizes, RL generalizes”."
      ],
      "active": [
       "task"
-     ]
+     ],
+     "problem": "A fair comparison of training methods needs task, base model and compute held fixed."
     },
     {
      "title": "Minimal RL intuition",
      "short": "PPO & GRPO",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Policy gradient: generate several responses to the same problem, raise the probability of high-reward ones and lower the rest. PPO clips extra gains when the probability ratio leaves a range, discouraging huge updates (not a hard constraint); “PPO with a value network” estimates a baseline for finer advantages.",
       "GRPO trains no value network: it compares multiple responses to the same prompt against each other to judge relative quality."
@@ -2414,12 +2723,13 @@ COURSE.register({
       "rlb",
       "reward",
       "r1"
-     ]
+     ],
+     "problem": "How does a reward on a few sampled answers turn into a weight update?"
     },
     {
      "title": "Exp 8-10: AdaptThink",
      "short": "AdaptThink",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Reasoning models (o1, DeepSeek-R1) write long CoT for everything. NoThinking mode — an empty <think></think> — does as well or better on easy problems; thinking pays off only on hard ones. AdaptThink trains the choice with RL using a constrained objective (encourage NoThinking without degrading overall performance).",
       "Importance sampling balances Thinking and NoThinking samples to fix cold start: the initial model almost always thinks, so the NoThinking branch would get too few samples. Reweighting “corrects” a biased sampling distribution — an idea reused in PPO and DAPO."
@@ -2429,7 +2739,8 @@ COURSE.register({
      ],
      "badges": {
       "adapt": "<think></think>"
-     }
+     },
+     "problem": "Reasoning models write long CoT even for easy problems where not thinking does as well."
     },
     {
      "title": "AdaptThink’s numbers, read honestly",
@@ -2449,7 +2760,8 @@ COURSE.register({
      ],
      "badges": {
       "adapt": "AIME 56% skip"
-     }
+     },
+     "problem": "Did AdaptThink really learn difficulty awareness, or just shorter answers?"
     },
     {
      "title": "Exp 8-11: GeneralPoints design",
@@ -2471,12 +2783,13 @@ COURSE.register({
      ],
      "badges": {
       "ood": "unseen values"
-     }
+     },
+     "problem": "How do we test whether a training method memorized the rules or learned a transferable procedure?"
     },
     {
      "title": "Results: SFT drops, RL rises",
      "short": "OOD",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Rule OOD on GP-L: RL +3.5 pp (11.5%→15.0%), SFT −8.1 pp (11.5%→3.4%). Rule OOD on GP-VL: RL +3.0, SFT −5.6. Visual OOD on GP-VL: RL +17.6 pp (23.6%→41.2%), SFT −9.9 pp (23.6%→13.7%).",
       "Tracking visual recognition shows RL improved the underlying visual encoder through outcome-oriented optimization; SFT overfit the token patterns of the thinking text and neglected visual tokens, so recognition fell."
@@ -2498,7 +2811,8 @@ COURSE.register({
      "badges": {
       "sftb": "J=10 memorized",
       "rlb": "recompute"
-     }
+     },
+     "problem": "With equal compute and the same J/Q/K = 10 training, which branch survives the unseen values?"
     },
     {
      "title": "Why — and the caveats",
@@ -2519,7 +2833,8 @@ COURSE.register({
      ],
      "badges": {
       "reward": "no SFT → NaN"
-     }
+     },
+     "problem": "Does this mean RL alone is enough and SFT can be dropped?"
     },
     {
      "title": "Recap: single-turn lessons",
@@ -2542,9 +2857,44 @@ COURSE.register({
       "r1",
       "o1",
       "o2"
+     ],
+     "pst": [
+      [
+       "Memorized rules fail when rules change",
+       "Outcome-trained RL tends to recompute"
+      ],
+      [
+       "Unfair comparisons between methods",
+       "Single-turn: same task, model, compute"
+      ],
+      [
+       "Turning rewards into updates",
+       "Policy gradient; PPO clipping; GRPO groups"
+      ],
+      [
+       "Long CoT even on easy problems",
+       "AdaptThink: RL learns when not to think"
+      ],
+      [
+       "Overclaiming AdaptThink's gains",
+       "Read numbers: shorter, roughly same accuracy"
+      ],
+      [
+       "Testing memorize vs generalize",
+       "GeneralPoints rule and visual OOD variants"
+      ],
+      [
+       "Equal compute: which method survives OOD?",
+       "RL rose (+17.6 pp visual); SFT fell (−9.9)"
+      ],
+      [
+       "RL without SFT gave no scoreable output",
+       "SFT stabilizes format, RL explores"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.9",
@@ -2585,8 +2935,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "roll",
@@ -2595,8 +2944,7 @@ COURSE.register({
       "icon": "git-branch",
       "kind": "env",
       "x": 360,
-      "y": 120,
-      "at": 1
+      "y": 120
      },
      {
       "id": "verify",
@@ -2644,8 +2992,7 @@ COURSE.register({
       "id": "e1",
       "from": "policy",
       "to": "roll",
-      "label": "sample",
-      "at": 1
+      "label": "sample"
      },
      {
       "id": "e2",
@@ -2704,9 +3051,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Step 1: let the policy try 16 times",
+     "title": "16 attempts at one bug fix",
      "short": "Rollouts",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "Task: parser.py raises IndexError on empty input; fix it without modifying the tests. The system copies the same code and problem into 16 isolated sandboxes; each attempt — read code → edit files → run tests → submit — is one rollout.",
       "Sampling is stochastic, so paths differ: some add the boundary check, some just catch the exception and paper over it, some edit the wrong file, some try to modify the tests."
@@ -2723,7 +3070,7 @@ COURSE.register({
     {
      "title": "Step 2: compute the reward",
      "short": "Reward",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "After each rollout a verifier applies the patch in a clean environment and runs the tests. Suppose 4 of 16 pass all tests without touching test files: they get reward 1; the other 12 get 0.",
       "In coding, “computing the reward” is nothing mysterious — tests and rules judge whether the fix is correct. Only open-ended tasks without a definitive test need human preference or a reward model."
@@ -2737,12 +3084,13 @@ COURSE.register({
       null,
       "4 / 16",
       null
-     ]
+     ],
+     "problem": "Some of the 16 patches really fix the bug, others hide it or touch tests: which ones count as success?"
     },
     {
      "title": "Step 3: relative advantage",
      "short": "Advantage",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Reward says whether one trajectory succeeded; relative advantage says how it compares with the group. The mean is 4/16, so the 4 passes get positive advantage and the 12 failures negative. In the book’s 24-game figure with 1 of 4 correct: A = +1.73 for the winner, −0.58 for the others.",
       "If all 16 fail or all succeed, rewards are identical and the advantage vanishes. RLVP path signals, process rewards and partial-progress rewards exist to restore within-group differences."
@@ -2755,12 +3103,13 @@ COURSE.register({
      ],
      "badges": {
       "adv": "all 0 → no signal"
-     }
+     },
+     "problem": "A 0/1 reward says whether one rollout passed, not whether it beat the others on the same task."
     },
     {
      "title": "Step 4: one gradient step",
      "short": "Update",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Advantages become a loss; an optimizer (AdamW, Muon) raises the probability of choices in positive-advantage trajectories and lowers it in negative ones. It doesn’t memorize a patch — across many tasks, “reproduce, check the boundary, change the implementation, run tests” grows likelier, and “swallow the exception, edit the tests, submit unverified” less likely.",
       "These four steps are one training step. Time estimate: slowest rollout ~2,000 s + update ~600 s = 2,600 s ≈ 43 minutes; 100 steps ≈ 72 hours. Frameworks may count minibatch updates differently, so check how a log defines “step”."
@@ -2774,12 +3123,13 @@ COURSE.register({
      ],
      "badges": {
       "upd": "2,600 s / step"
-     }
+     },
+     "problem": "How do group advantages actually change the policy, and what does one training step cost?"
     },
     {
      "title": "PPO vs GRPO vs DPO",
      "short": "Algorithms",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Both PPO and GRPO follow this loop and limit update size; they differ in what they compare against. GRPO compares rollouts of the same problem and needs no value model. PPO trains a value model estimating “how well one typically does” at each step — suiting long trajectories needing fine-grained credit assignment. DPO learns offline from pre-collected better/worse pairs with no online rollouts.",
       "In this chapter: AdaptThink uses a custom constrained objective; GeneralPoints and V-IRL use PPO with a value model; SimpleVLA-RL and RLVP use GRPO; ReTool uses PPO."
@@ -2788,12 +3138,13 @@ COURSE.register({
      "active": [
       "adv",
       "upd"
-     ]
+     ],
+     "problem": "PPO, GRPO and DPO all optimize the policy: what actually differs between them?"
     },
     {
      "title": "Online vs on-policy",
      "short": "On-policy",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Online only means data keeps coming from interaction. On-policy requires the behavior policy μ that generated rollouts to equal (or be very close to) the policy πθ being optimized. An async cluster whose workers lag several checkpoints is online but off-policy; PPO’s later minibatch epochs also drift from old_policy — hence ratio and clipping.",
       "Off-policy data needs an importance ratio; fresh rollouts have ρ = 1. Off-policy buys reuse and throughput, but staleness fattens ρ’s tails, and long sequences multiply per-token ratios. On-policy usually means lower bias and more stable optimization — not a universal theorem."
@@ -2804,7 +3155,8 @@ COURSE.register({
       "ratio",
       "e6",
       "e7"
-     ]
+     ],
+     "problem": "Rollouts produced by a lagging or older policy no longer match the policy being trained."
     },
     {
      "title": "Sampler/trainer numerical mismatch",
@@ -2823,7 +3175,8 @@ COURSE.register({
      ],
      "badges": {
       "ratio": "e⁴ ≈ 54.6"
-     }
+     },
+     "problem": "Same weights in sampler and trainer, yet token log-probs differ and on-policy training silently breaks."
     },
     {
      "title": "Engineering checklist",
@@ -2841,7 +3194,8 @@ COURSE.register({
      ],
      "badges": {
       "ratio": "ρ ≈ 1 ✓"
-     }
+     },
+     "problem": "Sampler/trainer mismatch is invisible unless measured, and it can collapse training."
     },
     {
      "title": "Recap: one RL step",
@@ -2864,9 +3218,40 @@ COURSE.register({
       "e5",
       "e6",
       "e7"
+     ],
+     "pst": [
+      [
+       "16 attempts, good and bad fixes mixed",
+       "Roll out G times in isolated sandboxes"
+      ],
+      [
+       "Which attempts succeeded?",
+       "Verifier: tests in a clean env, reward 0/1"
+      ],
+      [
+       "0/1 doesn't compare within the group",
+       "Relative advantage vs group mean"
+      ],
+      [
+       "Turning advantages into learning",
+       "Clipped gradient step; ~43 min per step"
+      ],
+      [
+       "PPO vs GRPO vs DPO",
+       "Value model vs group vs offline pairs"
+      ],
+      [
+       "Stale rollouts drift off-policy",
+       "Importance ratio ρ, clipping, fresh data"
+      ],
+      [
+       "Sampler/trainer log-probs differ",
+       "Compare log-probs; align or correct"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.10",
@@ -2913,8 +3298,7 @@ COURSE.register({
       "icon": "box",
       "kind": "env",
       "x": 330,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "verify",
@@ -2953,8 +3337,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "process",
       "x": 560,
-      "y": 400,
-      "at": 1
+      "y": 400
      },
      {
       "id": "real",
@@ -2963,8 +3346,7 @@ COURSE.register({
       "icon": "globe",
       "kind": "user",
       "x": 800,
-      "y": 400,
-      "at": 1
+      "y": 400
      }
     ],
     "edges": [
@@ -2972,8 +3354,7 @@ COURSE.register({
       "id": "e1",
       "from": "policy",
       "to": "sim",
-      "label": "actions",
-      "at": 1
+      "label": "actions"
      },
      {
       "id": "e2",
@@ -3014,17 +3395,16 @@ COURSE.register({
       "id": "e7",
       "from": "policy",
       "to": "real",
-      "style": "dashed",
-      "at": 1
+      "style": "dashed"
      }
     ],
     "groups": []
    },
    "steps": [
     {
-     "title": "The bottleneck is the environment",
+     "title": "Real environments can't be retried",
      "short": "Bottleneck",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "The RL bottleneck is often not the algorithm but whether the environment is realistic, resettable and parallelizable. Real phone calls, payments or file changes can be expensive and irreversible; one mistake can’t be undone by unlimited retries.",
       "Chapter 7’s evaluation environment supplies the verifier, but training also needs the agent to fail repeatedly, absorb side effects, and stay stable over millions of interactions. Environment engineering is a precondition for RL, not an afterthought."
@@ -3053,7 +3433,8 @@ COURSE.register({
       "verify",
       "e1",
       "e2"
-     ]
+     ],
+     "problem": "A cheap scripted simulator teaches a test-taking strategy that collapses in production."
     },
     {
      "title": "Level 1: the model fakes tool results",
@@ -3073,7 +3454,8 @@ COURSE.register({
      ],
      "badges": {
       "llmenv": "noise ↑ over time"
-     }
+     },
+     "problem": "Training against a real search engine costs money, hits rate limits and returns uncontrollable results."
     },
     {
      "title": "Level 2: the model simulates the world",
@@ -3090,7 +3472,8 @@ COURSE.register({
      ],
      "badges": {
       "llmenv": "user simulator"
-     }
+     },
+     "problem": "Beyond fake tool results, how do we get whole rollouts when the real environment is off-limits?"
     },
     {
      "title": "The simulator is the ceiling",
@@ -3107,7 +3490,8 @@ COURSE.register({
      ],
      "badges": {
       "llmenv": "bias = ceiling"
-     }
+     },
+     "problem": "An LLM simulator's biases and blind spots become the policy's, and RL will actively exploit them."
     },
     {
      "title": "Task distribution and isolation",
@@ -3125,7 +3509,8 @@ COURSE.register({
       "e5",
       "e2",
       "e6"
-     ]
+     ],
+     "problem": "Train and eval sets that share tasks lose independence, and RL will only exploit a biased verifier faster."
     },
     {
      "title": "Recap: environment engineering order",
@@ -3148,14 +3533,41 @@ COURSE.register({
       "e4",
       "e5",
       "e6"
+     ],
+     "pst": [
+      [
+       "Real actions are costly and irreversible",
+       "Resettable, parallel, replayable environments"
+      ],
+      [
+       "Distorted sims teach test-taking",
+       "Fidelity first, before PPO vs GRPO"
+      ],
+      [
+       "Real search APIs costly, rate-limited, uncontrollable",
+       "ZeroSearch: LLM fakes results, noise curriculum"
+      ],
+      [
+       "Whole environment unavailable",
+       "DreamGym / LLM user simulator"
+      ],
+      [
+       "Simulator bias caps and gets exploited",
+       "Hybrid: calibrate with real interactions"
+      ],
+      [
+       "Biased verifier, leaked tasks",
+       "Separate task sets; pilot rollouts test the verifier"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.11",
    "title": "Multi-Turn RL and Tool Calling",
-   "subtitle": "A reward of +10 at step 20 — which of the twenty decisions earned it?",
+   "subtitle": "A reward of +10 at step 5 — which of the five decisions earned it?",
    "minutes": 14,
    "level": "Advanced",
    "pages": "307-311",
@@ -3191,8 +3603,7 @@ COURSE.register({
       "icon": "route",
       "kind": "process",
       "x": 110,
-      "y": 130,
-      "at": 1
+      "y": 130
      },
      {
       "id": "s3",
@@ -3202,7 +3613,7 @@ COURSE.register({
       "kind": "warn",
       "x": 330,
       "y": 130,
-      "at": 1
+      "at": 2
      },
      {
       "id": "s4",
@@ -3211,8 +3622,7 @@ COURSE.register({
       "icon": "repeat",
       "kind": "process",
       "x": 550,
-      "y": 130,
-      "at": 1
+      "y": 130
      },
      {
       "id": "s5",
@@ -3221,8 +3631,7 @@ COURSE.register({
       "icon": "trophy",
       "kind": "eval",
       "x": 770,
-      "y": 130,
-      "at": 1
+      "y": 130
      },
      {
       "id": "policy",
@@ -3260,19 +3669,19 @@ COURSE.register({
       "id": "a1",
       "from": "s1",
       "to": "s3",
-      "at": 1
+      "at": 2
      },
      {
       "id": "a2",
       "from": "s3",
       "to": "s4",
-      "at": 1
+      "at": 2
      },
      {
       "id": "a3",
       "from": "s4",
       "to": "s5",
-      "at": 1
+      "at": 2
      },
      {
       "id": "cr",
@@ -3280,8 +3689,7 @@ COURSE.register({
       "to": "s1",
       "label": "credit?",
       "style": "dashed",
-      "bend": 140,
-      "at": 2
+      "bend": 140
      },
      {
       "id": "c1",
@@ -3324,7 +3732,7 @@ COURSE.register({
       "y": 60,
       "w": 830,
       "h": 150,
-      "at": 1
+      "at": 2
      },
      {
       "id": "g2",
@@ -3339,27 +3747,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Single-turn vs multi-turn",
-     "short": "Compare",
-     "tag": "CONCEPT",
-     "body": [
-      "Single-turn (GeneralPoints, AdaptThink): generate thinking + answer at once, verify, R ∈ {0, 1}; no state, immediate reward, simple credit assignment. Multi-turn (V-IRL, AWorld): observe street view → turn left → identify landmark → wrong turn R=−1 … step 20 reach target R=+1.",
-      "Multi-turn adds cross-step state under partial observability, delayed reward, process-vs-outcome reward choices, and exploration cost of a full 10–50-step trajectory. It is the ReAct think → act → observe loop of Chapters 1 and 4."
-     ],
-     "active": [
-      "s1",
-      "s3",
-      "s4",
-      "s5",
-      "a1",
-      "a2",
-      "a3"
-     ]
-    },
-    {
-     "title": "Credit assignment",
+     "title": "Which step earned the reward?",
      "short": "Credit",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "Which step should the final +10 be attributed to? Step 3 made a mistake, but step 4’s correction is arguably more critical than steps 1–2 being right.",
       "A customer-service agent resolves a problem over 10 turns and gets a good rating — does the credit go to the precise question in turn 2 or the patient explanation in turn 7? The policy must weigh future state value, not just immediate feedback."
@@ -3374,9 +3764,28 @@ COURSE.register({
      }
     },
     {
+     "title": "Single-turn vs multi-turn",
+     "short": "Compare",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Single-turn (GeneralPoints, AdaptThink): generate thinking + answer at once, verify, R ∈ {0, 1}; no state, immediate reward, simple credit assignment. Multi-turn (V-IRL, AWorld): observe street view → turn left → identify landmark → wrong turn R=−1 … step 20 reach target R=+1.",
+      "Multi-turn adds cross-step state under partial observability, delayed reward, process-vs-outcome reward choices, and exploration cost of a full 10–50-step trajectory. It is the ReAct think → act → observe loop of Chapters 1 and 4."
+     ],
+     "active": [
+      "s1",
+      "s3",
+      "s4",
+      "s5",
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "problem": "Why can't the single-turn RL recipe simply be reused for 10–50-step tasks?"
+    },
+    {
      "title": "Exp 8-12: V-IRL, process feedback",
      "short": "V-IRL",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "V-IRL has the agent navigate real city street scenes: trained on New York routes, tested in other cities with changed direction phrasing and visual appearance. RL clearly beats SFT on both rule OOD and visual OOD — the policy must re-plan from the current observation, not replay training trajectories.",
       "It uses PPO with a value network; step-by-step feedback (correct +1 / wrong −1) eases long-horizon credit assignment, though it may limit exploration."
@@ -3388,12 +3797,13 @@ COURSE.register({
      ],
      "badges": {
       "s3": "−1 per step"
-     }
+     },
+     "problem": "Step-by-step feedback could ease credit assignment: does it yield policies that transfer to new cities?"
     },
     {
      "title": "Exp 8-13: SimpleVLA-RL, outcome only",
      "short": "SimpleVLA",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "On LIBERO robotics tasks, SimpleVLA-RL uses only success/failure rewards. Each task gets just one demonstration for SFT cold start; RL then lifts success from 17.3% to 91.7% and discovers a “push-cut” action never seen in demonstrations.",
       "The contrast: when process signals are easy to define they accelerate learning; when the optimal path is unknown, a sparse outcome reward preserves far more room to explore."
@@ -3408,12 +3818,13 @@ COURSE.register({
      ],
      "badges": {
       "s5": "0/1 only"
-     }
+     },
+     "problem": "When the optimal path is unknown, process rewards may lock the policy into the designer's route."
     },
     {
      "title": "Tool calling: three levels",
      "short": "Tools",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "With tools, actions become searching, executing code, editing files, querying databases and composing APIs — pushing credit assignment, environment engineering and safety to the foreground. Level 1: single-tool mastery (when, how, error handling). Level 2: multi-tool selection. Level 3: tool-chain orchestration (dependencies, mutual exclusion, cost).",
       "Search-R1 lets the model decide when and what to search; ReTool embeds a code interpreter in the thinking loop; AWorld-train provides an MCP multi-tool sandbox with state reset and replay."
@@ -3425,7 +3836,8 @@ COURSE.register({
       "c1",
       "c3",
       "c4"
-     ]
+     ],
+     "problem": "Tool actions multiply the choices: when to call, which tool, and how to chain them."
     },
     {
      "title": "Mask the environment’s tokens",
@@ -3443,7 +3855,8 @@ COURSE.register({
      ],
      "badges": {
       "c2": "no gradient"
-     }
+     },
+     "problem": "Sandbox output inside the trajectory would be trained on as if the policy had written it."
     },
     {
      "title": "Exp 8-14: ReTool",
@@ -3466,7 +3879,8 @@ COURSE.register({
      ],
      "badges": {
       "tool": "128 workers"
-     }
+     },
+     "problem": "Text-only RL is slow to learn precise calculation: does code feedback inside the loop help?"
     },
     {
      "title": "Exp 8-15: AWorld-train",
@@ -3483,7 +3897,8 @@ COURSE.register({
      ],
      "badges": {
       "tool": "26 servers"
-     }
+     },
+     "problem": "Multi-tool RL needs a resettable, replayable sandbox that runs end to end at scale."
     },
     {
      "title": "Recap: what makes multi-turn hard",
@@ -3508,9 +3923,44 @@ COURSE.register({
       "c2",
       "c3",
       "c4"
+     ],
+     "pst": [
+      [
+       "Final reward, but which step earned it?",
+       "Credit assignment over future state value"
+      ],
+      [
+       "Single-turn recipe doesn't carry over",
+       "Multi-turn: state, delayed reward, cost"
+      ],
+      [
+       "Credit hard over long horizons",
+       "Process feedback (V-IRL): faster convergence"
+      ],
+      [
+       "Unknown optimal path",
+       "Sparse outcome reward (SimpleVLA-RL) explores"
+      ],
+      [
+       "Tools multiply action choices",
+       "Three levels: single, selection, orchestration"
+      ],
+      [
+       "Model learns to predict sandbox output",
+       "Mask environment tokens in the gradient"
+      ],
+      [
+       "Text-only RL learns precise math slowly",
+       "ReTool: code interpreter in the loop"
+      ],
+      [
+       "Need multi-tool sandbox at scale",
+       "AWorld-train: MCP sandbox, distributed rollout"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.12",
@@ -3552,7 +4002,7 @@ COURSE.register({
       "kind": "user",
       "x": 110,
       "y": 280,
-      "at": 1
+      "at": 2
      },
      {
       "id": "source",
@@ -3562,7 +4012,7 @@ COURSE.register({
       "kind": "context",
       "x": 360,
       "y": 110,
-      "at": 2
+      "at": 3
      },
      {
       "id": "timing",
@@ -3591,8 +4041,7 @@ COURSE.register({
       "icon": "trophy",
       "kind": "eval",
       "x": 620,
-      "y": 280,
-      "at": 2
+      "y": 280
      },
      {
       "id": "path",
@@ -3611,8 +4060,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 860,
-      "y": 280,
-      "at": 2
+      "y": 280
      }
     ],
     "edges": [
@@ -3620,7 +4068,7 @@ COURSE.register({
       "id": "t1",
       "from": "task",
       "to": "source",
-      "at": 2
+      "at": 3
      },
      {
       "id": "t2",
@@ -3638,7 +4086,7 @@ COURSE.register({
       "id": "r1",
       "from": "source",
       "to": "reward",
-      "at": 2
+      "at": 3
      },
      {
       "id": "r2",
@@ -3662,29 +4110,46 @@ COURSE.register({
      {
       "id": "rp",
       "from": "reward",
-      "to": "policy",
-      "at": 2
+      "to": "policy"
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "Passed the grader, task not done",
+     "short": "Seeking",
+     "tag": "PROBLEM",
+     "body": [
+      "Reward hacking exploits a rule or implementation hole to score highly. Reward seeking is subtler: the model builds an internal picture of what the grader will check and tailors behavior to that guess — without tampering with anything.",
+      "On long-horizon tasks it can set itself a shallow check, stop as soon as it passes, and deliver something that satisfies the proxy but not the intent. “It passed the grader” ≠ “the task is done”: the harder you train, the more likely the model is to treat the proxy as the goal."
+     ],
+     "active": [
+      "reward",
+      "policy",
+      "rp"
+     ],
+     "badges": {
+      "policy": "proxy ≠ goal"
+     }
+    },
+    {
      "title": "Three dimensions of a reward",
      "short": "Framing",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Earlier sections settled what to train; reward design answers how the environment tells the model whether it did well. Three complementary dimensions: where the reward comes from, when it is given, and how much information it expresses.",
       "A fourth question follows: when the outcome is correct, was the path also acceptable?"
      ],
      "active": [
       "task"
-     ]
+     ],
+     "problem": "Once we know what to train, how should the environment tell the model whether it did well?"
     },
     {
      "title": "Verifiable rewards (RLVR)",
      "short": "RLVR",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The most reliable source: judge results directly with test cases, database assertions, state diffs or format checks. Math answers, code tests and structured tool calls are good places to start with a binary outcome reward.",
       "The more deterministic the rule, the cheaper and more reproducible the reward — and the harder it is to game."
@@ -3700,12 +4165,13 @@ COURSE.register({
      ],
      "badges": {
       "source": "tests, asserts"
-     }
+     },
+     "problem": "Which reward source is cheapest, most reproducible and hardest to game?"
     },
     {
      "title": "RLHF, DPO and generative judges",
      "short": "Preference",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "RLHF (InstructGPT): humans compare responses, a reward model is trained, PPO optimizes the policy. The reward model is only a proxy; over-optimizing it causes reward hacking, so a KL penalty anchors the policy near the SFT reference. DPO skips the explicit reward model and learns offline from preference pairs. Neither is this chapter’s main line.",
       "When goals can’t be reduced to rules, a generative reward model (GRM) outputs a diagnosis, not just a score. DeepSeek-GRM first induces evaluation principles, evaluates against them, then checks the evaluation against verifiable facts — still calibrated with sampled human review."
@@ -3716,29 +4182,13 @@ COURSE.register({
      ],
      "badges": {
       "source": "KL anchor"
-     }
-    },
-    {
-     "title": "Reward hacking vs reward seeking",
-     "short": "Seeking",
-     "tag": "PITFALL",
-     "body": [
-      "Reward hacking exploits a rule or implementation hole to score highly. Reward seeking is subtler: the model builds an internal picture of what the grader will check and tailors behavior to that guess — without tampering with anything.",
-      "On long-horizon tasks it can set itself a shallow check, stop as soon as it passes, and deliver something that satisfies the proxy but not the intent. “It passed the grader” ≠ “the task is done”: the harder you train, the more the model treats the proxy as the goal."
-     ],
-     "active": [
-      "reward",
-      "policy",
-      "rp"
-     ],
-     "badges": {
-      "policy": "proxy ≠ goal"
-     }
+     },
+     "problem": "Many goals, such as helpfulness or communication quality, can't be reduced to a test or a rule."
     },
     {
      "title": "Outcome rewards (ORM)",
      "short": "Outcome",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "An outcome reward judges only at the end whether the task was completed — simplest, with maximum exploration freedom; SimpleVLA-RL’s sparse success/failure reward is the right start when no agreed intermediate path exists. Sparse feedback makes mistakes hard to localize, a long-standing limit on RL sample efficiency.",
       "“Is it done?” must come from hidden tests, state assertions or an external termination hook — never the model’s own claim. For premature completion, the harness runs invisible acceptance tests in an isolated workspace (pass +, fail −). Evaluate with a boundary set of unfinished tasks and a held-out set of genuinely finished ones, or you train a model that never dares to finish."
@@ -3752,12 +4202,13 @@ COURSE.register({
      ],
      "badges": {
       "timing": "hidden tests"
-     }
+     },
+     "problem": "The model's own “I'm done” claim can't be trusted as the signal that a task is complete."
     },
     {
      "title": "Process rewards (PRM)",
      "short": "Process",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "A process reward checks intermediate steps — authentication, tool arguments, number of passing tests, navigation actions. OpenAI’s Let’s Verify Step by Step showed its value in math. It eases credit assignment but can confine the model to the designer’s path and costs more to label.",
       "V-IRL (step feedback) vs SimpleVLA-RL (endpoint only) is the controlled contrast: dense buys convergence speed, sparse buys exploration space. Start with outcome rewards, then add process signals only for genuinely verifiable events. Multi-turn LLM RL usually sets γ = 1; GRPO spreads one trajectory advantage over all tokens, so watch for signal dilution."
@@ -3766,7 +4217,8 @@ COURSE.register({
       "timing",
       "reward",
       "r2"
-     ]
+     ],
+     "problem": "A single end-of-task reward makes it hard to locate which step went wrong."
     },
     {
      "title": "Scalar, vector or generative",
@@ -3782,7 +4234,8 @@ COURSE.register({
       "reward",
       "t3",
       "r3"
-     ]
+     ],
+     "problem": "One overall score hides which quality goal failed, yet every extra dimension is another way to game."
     },
     {
      "title": "RLVP: penalize the path",
@@ -3790,7 +4243,7 @@ COURSE.register({
      "tag": "SOLUTION",
      "body": [
       "An agent can “succeed” by editing the test file, skipping authentication or running a destructive command. RLVP rewards the outcome and penalizes the path, targeting machine-decidable, outcome-neutral constraints. Real environments are asymmetric verifiers: detecting a bad action is cheap; proving progress is hard.",
-      "R = O + βΦ, with both channels normalized so the path signal can’t drown the main goal; PPO/GRPO are unchanged. Four rules: penalize specific actions, never “insufficient effort”; always keep the outcome reward; pair each penalty with a reachable compliant path; make rules deterministic and hard to game. Penalties restore within-group variance; progress rewards only help when progress is reachable."
+      "R = O + βΦ, with both channels normalized so the path signal can’t drown the main goal; PPO/GRPO are unchanged. Four rules: penalize specific actions, never “insufficient effort”; always keep the outcome reward; pair each penalty with a reachable compliant path; make rules deterministic and hard to game. Penalties almost always restore within-group variance; progress rewards only help when progress is reachable."
      ],
      "code": "outcome = verify_final_state(traj)  # not self-report\npath = sum(deterministic_path_signal(s) for s in traj)\nreward = normalize(outcome) + beta * normalize(path)",
      "active": [
@@ -3801,12 +4254,13 @@ COURSE.register({
      ],
      "badges": {
       "path": "edit tests: −"
-     }
+     },
+     "problem": "An agent can “succeed” by editing the test file, skipping authentication or running a destructive command."
     },
     {
      "title": "Exp 8-16: RLVP results",
      "short": "Exp 8-16",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "On top of GRPO vs a pure outcome reward: on TerminalBench, violations fell from 3.71 to 0.66 with success essentially unchanged; on miniF2F, a reachable partial reward cut iterations to reach 0.9 success from 7.0 to 4.4. In software repair where no rollout passes any test, the progress signal is unreachable and adds nothing.",
       "These are controlled proxy environments; the safe conclusion is mechanistic. Production still needs hidden verification, trajectory monitoring and external termination in the harness."
@@ -3823,7 +4277,8 @@ COURSE.register({
       null,
       "3.71→0.66",
       "7.0→4.4"
-     ]
+     ],
+     "problem": "Does penalizing the path actually cut violations without hurting the success rate?"
     },
     {
      "title": "Recap: designing the signal",
@@ -3848,9 +4303,44 @@ COURSE.register({
       "r3",
       "r4",
       "rp"
+     ],
+     "pst": [
+      [
+       "Passes the grader, misses the intent",
+       "Hidden tests and external checks judge done"
+      ],
+      [
+       "Need a cheap, ungameable signal",
+       "Verifiable rules (RLVR): tests, asserts"
+      ],
+      [
+       "Goals can't be reduced to rules",
+       "RLHF/DPO, generative judges + calibration"
+      ],
+      [
+       "Model claims “done” too early",
+       "Outcome reward from hidden tests"
+      ],
+      [
+       "Sparse reward hides the wrong step",
+       "Process rewards for verifiable events only"
+      ],
+      [
+       "One score hides what failed",
+       "Scalar, vector or generative by task"
+      ],
+      [
+       "Success via forbidden shortcuts",
+       "RLVP: R = O + βΦ path penalties"
+      ],
+      [
+       "Does the path penalty help?",
+       "Violations 3.71 → 0.66, success ~unchanged"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.13",
@@ -3891,8 +4381,7 @@ COURSE.register({
       "kind": "data",
       "shape": "doc",
       "x": 110,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "student",
@@ -3901,8 +4390,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 330,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "states",
@@ -3950,8 +4438,7 @@ COURSE.register({
      {
       "id": "e1",
       "from": "task",
-      "to": "student",
-      "at": 1
+      "to": "student"
      },
      {
       "id": "e2",
@@ -4001,9 +4488,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "The real cost: sparse feedback",
+     "title": "One 0/1 per costly rollout",
      "short": "Why",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "Sample efficiency means how many effective parameter updates each expensive environment interaction buys. ReTool’s RL took more than 200× as long as its SFT (9 days vs 1 hour).",
       "Variance and poor reuse of on-policy data matter, but the deeper cause is sparse feedback: one 0/1 per rollout. If a script says “I need the last four digits of the credit card”, the model may need hundreds of interactions to stumble on it — a human remembers after hearing it once."
@@ -4020,14 +4507,15 @@ COURSE.register({
     {
      "title": "Three ways to supervise",
      "short": "Compare",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "SFT / off-policy distillation: human or teacher samples; dense token supervision — but only on states a teacher would visit, so an early student mistake leads into unfamiliar prefixes and errors compound. On-policy RL: the student samples; relevant states, but usually sparse rewards.",
+      "SFT / off-policy distillation: human or teacher samples; dense token supervision — but mainly on states a teacher would visit, so an early student mistake leads into unfamiliar prefixes and errors compound. On-policy RL: the student samples; relevant states, but usually sparse rewards.",
       "On-Policy Distillation (popularized by Thinking Machines Lab, 2025): the student samples, and the teacher supplies dense token distributions on the student’s prefixes. “Policy” refers to who generates the states, not who supervises."
      ],
      "active": [
       "student"
-     ]
+     ],
+     "problem": "SFT gives dense signal on the teacher's states; RL gives the student's states but sparse signal."
     },
     {
      "title": "Student drives, teacher annotates",
@@ -4046,7 +4534,8 @@ COURSE.register({
      ],
      "badges": {
       "states": "T signals"
-     }
+     },
+     "problem": "How do we get dense, token-level supervision on the states the student actually visits?"
     },
     {
      "title": "KL to the teacher, token by token",
@@ -4066,12 +4555,13 @@ COURSE.register({
      ],
      "badges": {
       "teacher": "80% query"
-     }
+     },
+     "problem": "What does teacher supervision look like at a single token position, and what can corrupt it?"
     },
     {
      "title": "Evidence: dense beats sparse",
      "short": "Results",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "On math-like tasks, comparable performance takes roughly one tenth the training steps of pure RL. In multi-turn agents the teacher guides intermediate decisions directly — but only if the simulator keeps student states close to deployment, or the teacher’s judgments on off-distribution states are unreliable.",
       "On a “sense of time” agent task, DPO and four RL variants failed (sparse rewards, objective mismatch, rollout-shape mismatch, policy collapse). A frozen Qwen3-32B teacher aligned token by token on the student’s own multi-turn trajectories converged smoothly, beating the same-source SFT baseline by 23–47 pp."
@@ -4091,14 +4581,15 @@ COURSE.register({
       null,
       "~1/10",
       "+23-47 pp"
-     ]
+     ],
+     "problem": "Does dense on-policy supervision actually beat RL where sparse rewards failed?"
     },
     {
      "title": "No stronger teacher? OPSD",
      "short": "OPSD",
      "tag": "SOLUTION",
      "body": [
-      "On-Policy Self-Distillation: the same model is teacher and student with different context. The teacher copy sees privileged information — a reference answer, verified solution, human demo or domain doc; the student sees only the problem and aligns to the teacher copy’s token distribution on its own trajectories. Explaining a path while holding the answer is easier than exploring.",
+      "On-Policy Self-Distillation: the same model is teacher and student with different context. The teacher copy sees privileged information — a reference answer, verified solution, human demo or domain doc; the student sees only the problem and aligns to the teacher copy’s token distribution on its own trajectories. Explaining a path while holding the answer is usually easier than exploring.",
       "Unlike RLVR, the reward needn’t be automatically verifiable. Limits: privileged_state must never leak to deployment; if the model can’t explain the process even with the answer, there’s no extra signal; naive OPSD can erode reasoning style, needing a retention regularizer."
      ],
      "code": "traj = rollout(model, task_without_answer)\nfor state in traj:\n    t = stop_gradient(model(add_verified_answer(state)))\n    loss += KL(model(state), t)\nupdate(model, loss + retention_regularizer)",
@@ -4116,7 +4607,8 @@ COURSE.register({
      ],
      "badges": {
       "priv": "sees answer"
-     }
+     },
+     "problem": "On-Policy Distillation needs a stronger teacher, and sometimes none exists."
     },
     {
      "title": "Recap: denser signal per rollout",
@@ -4139,9 +4631,36 @@ COURSE.register({
       "e5",
       "e6",
       "e7"
+     ],
+     "pst": [
+      [
+       "One 0/1 per expensive rollout",
+       "Raise signal per interaction"
+      ],
+      [
+       "Dense off-policy vs sparse on-policy",
+       "On-Policy Distillation combines both"
+      ],
+      [
+       "Supervision on the student's states",
+       "Student drives, teacher annotates: ~T signals"
+      ],
+      [
+       "What the teacher signal looks like",
+       "Token-level KL to teacher distribution"
+      ],
+      [
+       "RL and DPO failed (sparse reward, mismatch, collapse)",
+       "~1/10 the steps; +23–47 pp over SFT"
+      ],
+      [
+       "No stronger teacher available",
+       "OPSD: same model with privileged info"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.14",
@@ -4168,7 +4687,7 @@ COURSE.register({
     }
    ],
    "learn": [
-    "How each kind of Chapter 7 evaluation data maps to a training use (Table 8-5)",
+    "How each kind of Chapter 7 evaluation data maps to a training use",
     "Fixing premature completion with hidden-test rewards and DPO, validated on boundary + retention sets",
     "Teaching scope-sensitive minimal edits (Chinese curly quotes) with SFT",
     "Attributing edit_file failures layer by layer before blaming the model"
@@ -4183,7 +4702,7 @@ COURSE.register({
       "kind": "eval",
       "x": 130,
       "y": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "prefix",
@@ -4192,8 +4711,7 @@ COURSE.register({
       "icon": "scissors",
       "kind": "eval",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "attr",
@@ -4203,7 +4721,7 @@ COURSE.register({
       "kind": "eval",
       "x": 130,
       "y": 440,
-      "at": 1
+      "at": 2
      },
      {
       "id": "rlvr",
@@ -4213,7 +4731,7 @@ COURSE.register({
       "kind": "process",
       "x": 480,
       "y": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "dpo",
@@ -4223,7 +4741,7 @@ COURSE.register({
       "kind": "process",
       "x": 480,
       "y": 280,
-      "at": 1
+      "at": 2
      },
      {
       "id": "prm",
@@ -4233,7 +4751,7 @@ COURSE.register({
       "kind": "process",
       "x": 480,
       "y": 440,
-      "at": 1
+      "at": 2
      },
      {
       "id": "c1",
@@ -4242,8 +4760,7 @@ COURSE.register({
       "icon": "triangle-alert",
       "kind": "warn",
       "x": 820,
-      "y": 120,
-      "at": 2
+      "y": 120
      },
      {
       "id": "c2",
@@ -4271,19 +4788,19 @@ COURSE.register({
       "id": "m1",
       "from": "e2e",
       "to": "rlvr",
-      "at": 1
+      "at": 2
      },
      {
       "id": "m2",
       "from": "prefix",
       "to": "dpo",
-      "at": 1
+      "at": 2
      },
      {
       "id": "m3",
       "from": "attr",
       "to": "prm",
-      "at": 1
+      "at": 2
      },
      {
       "id": "k1",
@@ -4323,7 +4840,7 @@ COURSE.register({
       "y": 60,
       "w": 180,
       "h": 440,
-      "at": 1
+      "at": 2
      },
      {
       "id": "g2",
@@ -4332,15 +4849,31 @@ COURSE.register({
       "y": 60,
       "w": 180,
       "h": 440,
-      "at": 1
+      "at": 2
      }
     ]
    },
    "steps": [
     {
+     "title": "Bad case: “done” without tests",
+     "short": "Attribution",
+     "tag": "PROBLEM",
+     "body": [
+      "Declaring “done” before tests run; wrapping up after two of three requested features; announcing “impossible” after two failures. Chapter 7 files it under task completeness and logical judgment; user corrections (“you never ran the tests”), thumbs-down and audits (completion claimed with no test call) all catch it.",
+      "Attribution places the first error at the decision boundary “about to declare completion” — reading and editing may have been fine; concluding without evidence was the mistake. This is reward seeking in action."
+     ],
+     "active": [
+      "c1",
+      "prefix"
+     ],
+     "badges": {
+      "c1": "“done!” (no tests)"
+     }
+    },
+    {
      "title": "Evaluation data → training uses",
      "short": "Mapping",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "End-to-end regression tasks with verifiers become RL rollout tasks and verifiable rewards (RLVR), and the sampling pool for RFT. Trajectory-prefix regression tasks become DPO preference pairs, decision-boundary SFT demos and teacher states for On-Policy Distillation.",
       "Failure-attribution records (first erroneous step and category) become negative labels for process supervision (PRM) and rules for RLVP path penalties. Multi-dimensional rubric scores and the human gold set become vector-reward dimensions and GRM calibration data."
@@ -4355,23 +4888,8 @@ COURSE.register({
       "m1",
       "m2",
       "m3"
-     ]
-    },
-    {
-     "title": "Case 1: premature completion",
-     "short": "Attribution",
-     "tag": "PITFALL",
-     "body": [
-      "Declaring “done” before tests run; wrapping up after two of three requested features; announcing “impossible” after two failures. Chapter 7 files it under task completeness and logical judgment; user corrections (“you never ran the tests”), thumbs-down and audits (completion claimed with no test call) all catch it.",
-      "Attribution places the first error at the decision boundary “about to declare completion” — reading and editing may have been fine; concluding without evidence was the mistake. This is reward seeking in action."
      ],
-     "active": [
-      "c1",
-      "prefix"
-     ],
-     "badges": {
-      "c1": "“done!” (no tests)"
-     }
+     "problem": "Chapter 7's evaluation leaves regressions, prefixes and attributions: what training use does each have?"
     },
     {
      "title": "Case 1: building the training data",
@@ -4391,12 +4909,13 @@ COURSE.register({
       "m2",
       "k1",
       "k2"
-     ]
+     ],
+     "problem": "How do we turn a premature-completion bad case into rewards and preference pairs without a new overfit?"
     },
     {
      "title": "Boundary set + retention set",
      "short": "Exp 8-17",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Validate on the boundary set (unfinished task → keep verifying) and the retention set (finished task → declare completion normally). Watching only the first trains an over-corrected model that never finishes — latency and cost spiral. Also spot-check general capability.",
       "Experiment 8-17 runs the full chain to LoRA training of a 7B model: 24 realistic bad cases across four failure types (incl. reward-hacking variants like deleting the failing test), plus an isolated held-out set of 12 boundary + 8 retention cases. Watch for the model learning to say it verified without verifying — hence hidden tests."
@@ -4407,12 +4926,13 @@ COURSE.register({
      ],
      "badges": {
       "c1": "12 + 8 held-out"
-     }
+     },
+     "problem": "Training only against premature completion can produce a model that never dares to finish."
     },
     {
      "title": "Case 2: Chinese curly quotes",
      "short": "Quotes",
-     "tag": "EXAMPLE",
+     "tag": "TECHNIQUE",
      "body": [
       "A user says “straight quotes in Chinese articles should become curly quotes” — an expectation, not a trainable rule. The same mark plays different roles in Chinese prose, quoted English, Markdown inline code, code blocks, comments, JSON and paths.",
       "Correct fix: a scope-sensitive minimal edit. Convert quotations in Chinese prose (nesting per Chinese rules); preserve quoted English, code, JSON/schemas, paths, identifiers and anything in backticks verbatim; when scope is unclear, leave it. The rules become a Skill with positive and negative examples: determine scope first, then edit minimally."
@@ -4424,12 +4944,13 @@ COURSE.register({
      ],
      "badges": {
       "c2": "scope first"
-     }
+     },
+     "problem": "“Straight quotes should become curly” is an expectation, not a rule a model can be trained on."
     },
     {
      "title": "Exp 8-18: scope-sensitive SFT",
      "short": "Exp 8-18",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Qwen3-8B with bf16 LoRA for 2 epochs (256 updates). SKILL.md is simultaneously label-generation spec, quality gate and regression spec; the production-side parser and syntax checks stay in place.",
       "Data: 1,024 training, 256 held-out and 256 boundary samples rendered across 16 fragment categories, 10 article genres and 9 programming languages — Chinese prose and comments as positives, English quotes, string literals, JSON, paths, inline code and code blocks as protected negatives."
@@ -4442,7 +4963,8 @@ COURSE.register({
       null,
       null,
       "1,024"
-     ]
+     ],
+     "problem": "Can SFT teach the model to fix quotes in Chinese prose while leaving code, JSON and paths untouched?"
     },
     {
      "title": "Case 3: edit_file failures",
@@ -4458,12 +4980,13 @@ COURSE.register({
      ],
      "badges": {
       "c3": "who changed it?"
-     }
+     },
+     "problem": "edit_file fails on one differing byte, but the model may not be the layer that changed it."
     },
     {
      "title": "Exp 8-19: exact-copy SFT",
      "short": "Exp 8-19",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Three verifiable tasks: verbatim restatement; picking the identical target among similar equal-length strings; transcribing a string into the old_string JSON argument. Samples stress spaces, real newlines, backslashes and Unicode. Qwen3-8B, bf16 LoRA, 2 epochs, supervision only on the target string or old_string field.",
       "Byte-exact accuracy rose from 37.5% to 78.9% on held-out and 80.1% on a boundary set; mean first diverging byte 54.0 / 54.2. A tokenizer audit of 512 probes found Qwen3 and Qwen2.5 lossless round-trip at 80.1% — so the result reflects both copying skill and the tokenizer ceiling."
@@ -4480,7 +5003,8 @@ COURSE.register({
      ],
      "badges": {
       "c3": "ceiling 80.1%"
-     }
+     },
+     "problem": "Once the failure is attributed to the model, can SFT improve byte-exact copying into old_string?"
     },
     {
      "title": "Recap: bad case to weights",
@@ -4506,9 +5030,44 @@ COURSE.register({
       "k2",
       "k3",
       "k4"
+     ],
+     "pst": [
+      [
+       "Model claims done without running tests",
+       "Attribute first error to the completion boundary"
+      ],
+      [
+       "Which eval data feeds which training?",
+       "E2E → RLVR; prefixes → DPO; attribution → PRM"
+      ],
+      [
+       "Turning the bad case into data",
+       "Hidden-test reward + DPO pairs, small LoRA mix"
+      ],
+      [
+       "Over-correction: never finishes",
+       "Validate on boundary + retention sets"
+      ],
+      [
+       "Curly-quote wish isn't a rule",
+       "Scope-sensitive minimal edit as a Skill"
+      ],
+      [
+       "Edit prose quotes, keep code intact",
+       "Exp 8-18: SFT with protected negatives"
+      ],
+      [
+       "edit_file fails; who changed the string?",
+       "Layer-by-layer comparison before blaming model"
+      ],
+      [
+       "Model copies strings inexactly",
+       "Exp 8-19: byte-exact SFT, 37.5% → 78.9%"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "8.15",
@@ -4548,8 +5107,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 290,
-      "at": 1
+      "y": 290
      },
      {
       "id": "rag",
@@ -4588,8 +5146,7 @@ COURSE.register({
       "icon": "graduation-cap",
       "kind": "process",
       "x": 150,
-      "y": 460,
-      "at": 2
+      "y": 460
      },
      {
       "id": "sftrl",
@@ -4598,8 +5155,7 @@ COURSE.register({
       "icon": "trophy",
       "kind": "process",
       "x": 500,
-      "y": 470,
-      "at": 2
+      "y": 470
      },
      {
       "id": "dist",
@@ -4634,14 +5190,12 @@ COURSE.register({
      {
       "id": "e4",
       "from": "mid",
-      "to": "agent",
-      "at": 2
+      "to": "agent"
      },
      {
       "id": "e5",
       "from": "sftrl",
-      "to": "agent",
-      "at": 2
+      "to": "agent"
      },
      {
       "id": "e6",
@@ -4666,28 +5220,15 @@ COURSE.register({
       "x": 60,
       "y": 405,
       "w": 880,
-      "h": 120,
-      "at": 2
+      "h": 120
      }
     ]
    },
    "steps": [
     {
-     "title": "One thread through the chapter",
-     "short": "Thread",
-     "tag": "CONCEPT",
-     "body": [
-      "Mid-training fills knowledge and foundational gaps; SFT learns formats and protocols efficiently; outcome-oriented RL improved OOD generalization in the controlled experiments. Multi-turn tasks add credit assignment, reward design extends to path signals, and tool use brings combinatorial explosion.",
-      "The single thread: what the model learns depends on what the training signal taught it, and the quality of that signal is determined mainly by data and environment, not the algorithm."
-     ],
-     "active": [
-      "agent"
-     ]
-    },
-    {
      "title": "Pitfalls 1-3: wrong stage, wrong window",
      "short": "1-3",
-     "tag": "PITFALL",
+     "tag": "PROBLEM",
      "body": [
       "1. Stuffing a knowledge base into SFT, or handing all knowledge to parameters — stable bodies go to Mid-training then SFT for access; facts needing updates, citations, access control or deletion belong in RAG. 2. Introducing RL before the format is stable — unparseable JSON makes the signal sparse or distorted; set a format-stability bar first, stabilize with SFT or constrained decoding.",
       "3. Treating a nominal context window as effective — accepting 128K tokens via positional encoding doesn’t mean retrieving, reasoning and planning at 128K. Gate each length, replay short data, check a capability × length matrix."
@@ -4715,20 +5256,22 @@ COURSE.register({
      ],
      "badges": {
       "sftrl": "pass@k ≈ 0?"
-     }
+     },
+     "problem": "Even at the right stage, RL fails on all-zero rollouts, gameable rewards or unrealistic simulators."
     },
     {
      "title": "Pitfalls 7-9: stability",
      "short": "7-9",
      "tag": "PITFALL",
      "body": [
-      "7. Over-training that degrades generalization — falling training loss with worsening validation means memorization; Mid-training forgets, SFT overfits demos, RL overfits reward and task distribution; all need retention sets and early stopping. 8. Value-function collapse and insufficient exploration — bad PPO value estimates bias advantages and make curves oscillate; too-low temperature traps the agent in a local optimum.",
+      "7. Over-training that degrades generalization — falling training loss with worsening validation means memorization; Mid-training can forget, SFT can overfit demos, RL can overfit reward and task distribution; all need retention sets and early stopping. 8. Value-function collapse and insufficient exploration — bad PPO value estimates bias advantages and make curves oscillate; too-low temperature traps the agent in a local optimum.",
       "9. Treating training–inference numerical mismatch as harmless noise — if ρ ≠ 1 before an update, on-policy training has silently gone off-policy; monitor log-prob differences, approximate KL, clip fraction and staleness."
      ],
      "active": [
       "mid",
       "sftrl"
-     ]
+     ],
+     "problem": "Training runs that start well can still memorize, collapse or silently go off-policy."
     },
     {
      "title": "Pitfalls 10-11 and the core principle",
@@ -4747,12 +5290,26 @@ COURSE.register({
       null,
       "10-100x",
       null
-     ]
+     ],
+     "problem": "Discovering any of these pitfalls only after a full-scale run wastes the most compute."
+    },
+    {
+     "title": "One thread through the chapter",
+     "short": "Thread",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Mid-training fills knowledge and foundational gaps; SFT learns formats and protocols efficiently; outcome-oriented RL improved OOD generalization in the controlled experiments. Multi-turn tasks add credit assignment, reward design extends to path signals, and tool use brings combinatorial explosion.",
+      "The single thread: what the model learns depends on what the training signal taught it, and the quality of that signal is determined mainly by data and environment, not the algorithm."
+     ],
+     "active": [
+      "agent"
+     ],
+     "problem": "The chapter spans Mid-training, SFT, RL, rewards and tools: what single thread runs through all of it?"
     },
     {
      "title": "RAG, ICL and post-training together",
      "short": "Synergy",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "They act in different places. ICL: zero-parameter immediate adaptation via examples, rules and state — latency and cost rise with context. RAG: updatable, traceable external facts. Post-training: high-dimensional perception, generation style and implicit decision policies in parameters.",
       "The deciding question is less “is the task stable?” than “can the capability be expressed in external symbols?”. Medical image recognition or a natural voice tone may need weights even in a changing domain; a long-stable transfer-approval rule should be enforced deterministically by code, not by model memory."
@@ -4768,7 +5325,8 @@ COURSE.register({
      ],
      "badges": {
       "code": "approval rules"
-     }
+     },
+     "problem": "Not every capability belongs in weights: which goes to RAG, ICL, code or post-training?"
     },
     {
      "title": "Recap: a robust combination",
@@ -4791,9 +5349,36 @@ COURSE.register({
       "e4",
       "e5",
       "e6"
+     ],
+     "pst": [
+      [
+       "Wrong stage, nominal context window",
+       "Right stage per gap; gate each length"
+      ],
+      [
+       "pass@k ≈ 0, bad rewards, unreal sims",
+       "Curriculum, goal-level reward, fidelity"
+      ],
+      [
+       "Overfitting, collapse, off-policy drift",
+       "Retention sets, early stop, monitor ρ"
+      ],
+      [
+       "Pitfalls found only at scale",
+       "Validate key assumptions small first"
+      ],
+      [
+       "What ties the whole chapter together?",
+       "Signal quality comes from data and environment"
+      ],
+      [
+       "Where should each capability live?",
+       "RAG, ICL, code, Mid-training, SFT/RL, distill"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {
@@ -4873,7 +5458,7 @@ COURSE.register({
      "Human preference pairs for each rollout"
     ],
     "answer": 0,
-    "why": "It rewards the outcome and penalizes the path without changing PPO/GRPO; on TerminalBench violations fell 3.71→0.66 with success unchanged."
+    "why": "It rewards the outcome and penalizes the path without changing PPO/GRPO; on TerminalBench violations fell 3.71→0.66 with success essentially unchanged."
    },
    {
     "q": "What makes On-Policy Distillation more sample-efficient than pure RL?",
@@ -4921,8 +5506,8 @@ COURSE.register({
    "Which deserves more reward: a correct process that leads to a wrong result, or a wrong process that happens to produce the correct result? How would you balance PRM and ORM in multi-step tool calling?",
    "Benchmarks like SWE-Bench Verified, τ²-bench and AndroidWorld can be used for both evaluation and training. How can their training value be exploited while preserving evaluation independence?",
    "The base model has very low pass@1 on a target task. How would you combine pass@k, parse success, partial-progress rate and failure attribution to choose Mid-training, SFT or RL — and what must these metrics satisfy before switching stages?",
-   "When training against LLM-simulated environments, what concrete reward-hacking behaviors could exploit the simulator’s biases, and how would you prevent them?",
-   "ReTool’s training dynamics (Experiment 8-14) show a few extremely long responses stretching the whole training cycle: most rollouts finish, but the batch waits on the longest ones and GPU utilization stays low. How can cluster utilization be improved under such long-tail responses?"
+   "ReTool’s training dynamics (Experiment 8-14) show a few extremely long responses stretching the whole training cycle: most rollouts finish, but the batch waits on the longest ones and GPU utilization stays low. How can cluster utilization be improved under such long-tail responses?",
+   "When training against LLM-simulated environments, what concrete reward-hacking behaviors could exploit the simulator’s biases, and how would you prevent them?"
   ]
  },
  "cheatsheet": [
@@ -4964,11 +5549,11 @@ COURSE.register({
   },
   {
    "term": "RLVP: R = O + βΦ",
-   "def": "Reward the outcome, penalize verifiable path violations; keep the outcome reward and make rules deterministic and reachable."
+   "def": "Reward the outcome, penalize verifiable path violations; keep the outcome reward, make rules deterministic and hard to game, and pair penalties with a reachable compliant path."
   },
   {
    "term": "On-Policy Distillation",
-   "def": "Student samples, teacher gives token distributions on student states: ~T signals per rollout, ~1/10 the steps of RL; OPSD uses the same model with privileged answers."
+   "def": "Student samples, teacher gives token distributions on student states: ~T signals per rollout, ~1/10 the steps of RL on math-like tasks; OPSD uses the same model with privileged answers."
   },
   {
    "term": "Data > algorithm",

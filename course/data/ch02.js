@@ -6,7 +6,7 @@ COURSE.register({
   {
    "id": "2.1",
    "title": "Context Determines Capability",
-   "subtitle": "A brilliant new hire with no background wastes most of their intelligence. So does an Agent.",
+   "subtitle": "A brilliant new hire with no background wastes much of their intelligence. So does an Agent.",
    "minutes": 10,
    "level": "Beginner",
    "pages": "47-49",
@@ -42,8 +42,7 @@ COURSE.register({
       "icon": "user",
       "kind": "user",
       "x": 620,
-      "y": 95,
-      "at": 1
+      "y": 95
      },
      {
       "id": "ct",
@@ -53,8 +52,7 @@ COURSE.register({
       "kind": "context",
       "shape": "doc",
       "x": 620,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "llm",
@@ -63,8 +61,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 860,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "code",
@@ -124,15 +121,13 @@ COURSE.register({
       "from": "task",
       "to": "ct",
       "label": "request",
-      "at": 1,
       "bend": 0
      },
      {
       "id": "e_ctllm",
       "from": "ct",
       "to": "llm",
-      "label": "c_t",
-      "at": 1
+      "label": "c_t"
      },
      {
       "id": "e_code",
@@ -202,9 +197,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Benchmarks vs. the real business",
-     "short": "The gap",
-     "tag": "CONCEPT",
+     "title": "Strong on benchmarks, weak on real tasks",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "LLMs score well on standardized benchmarks but often disappoint in real business settings. Concrete tasks need background the general model simply does not know: product architecture, business rules, internal conventions.",
       "Picture a highly capable engineer joining a new team. Deep theory, strong coding skills, but no idea of the architecture, business logic, technical debt or team norms. If key decisions live only in people's heads, even an exceptional engineer struggles. Today's Agents face exactly this problem."
@@ -221,7 +216,7 @@ COURSE.register({
     {
      "title": "Category 1: code context",
      "short": "Code",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Give a Coding Agent the instruction 'Help me fix this bug'. Whether it succeeds depends on the context it receives.",
       "Code context means codebase structure, module responsibilities, core data structures and coding standards. Without it, the Agent may produce code that is syntactically correct but inconsistent with the project's style or architecture."
@@ -236,12 +231,13 @@ COURSE.register({
       "code",
       "e_code",
       "ct"
-     ]
+     ],
+     "problem": "Without code context, the Agent may write code that is syntactically correct but ignores the project's style and architecture."
     },
     {
      "title": "Category 2: process requirements",
      "short": "Process",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Process requirements cover the Git branching strategy, commit conventions, review process and CI/CD requirements.",
       "Without them, the Agent may happily commit untested code directly to the main branch."
@@ -256,12 +252,13 @@ COURSE.register({
       "process",
       "e_proc",
       "ct"
-     ]
+     ],
+     "problem": "Without the team's process rules, the Agent may commit untested code straight to the main branch."
     },
     {
      "title": "Category 3: environment configuration",
      "short": "Env config",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Environment configuration: development setup, test database connection strings, test-environment deployment procedures, API key management. Without it, a fix that works locally may fail immediately in the test environment.",
       "Code, process and environment form the minimum context an Agent needs. Note that what enters the context is an observation, description or configuration of the Environment, not the Environment itself."
@@ -277,12 +274,13 @@ COURSE.register({
       "envcfg",
       "e_env",
       "ct"
-     ]
+     ],
+     "problem": "Without the environment's configuration, a fix that works locally may fail immediately in the test environment."
     },
     {
      "title": "Context quality beats raw model power",
      "short": "Quality",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "The model's inherent capability is only the foundation. A moderately capable model with well-organized context can often outperform a stronger model operating with insufficient context.",
       "So context engineering is not 'adding more text to a prompt'. It is systematically designing, organizing and providing the background knowledge the model needs to complete a task."
@@ -295,7 +293,8 @@ COURSE.register({
       "e_code",
       "e_proc",
       "e_env"
-     ]
+     ],
+     "problem": "It is tempting to buy a stronger model instead of supplying the background the task needs."
     },
     {
      "title": "An organizational problem, too",
@@ -317,7 +316,8 @@ COURSE.register({
       "e_d1",
       "e_d2",
       "e_d3"
-     ]
+     ],
+     "problem": "Critical knowledge lives in senior engineers' heads and private chats, where no Agent can read it."
     },
     {
      "title": "\"If someone else had all my context…\"",
@@ -333,12 +333,13 @@ COURSE.register({
      ],
      "badges": {
       "ct": "complete + precise"
-     }
+     },
+     "problem": "Teamwork breaks on inconsistent context, and AI and humans do not share the same environment."
     },
     {
      "title": "ReAct's formal definition of context",
      "short": "ReAct c_t",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The ReAct paper opens with: at time step t, an agent receives an observation o_t from the environment and takes an action a_t following a policy π(a_t | c_t), where c_t = (o1, a1, …, o_{t-1}, a_{t-1}, o_t) is the context.",
       "For an LLM Agent, user messages and tool results are observations; model replies and tool-call requests are actions. They alternate and accumulate into the interaction history. The next action depends on the whole accumulated context, not just the latest input."
@@ -356,12 +357,13 @@ COURSE.register({
       "e_obs",
       "ct",
       "e_ctllm"
-     ]
+     ],
+     "problem": "What exactly is the context the Agent acts on at time step t?"
     },
     {
      "title": "Stateless APIs: rebuild c_t every call",
      "short": "Stateless",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "A real API request places the system prompt and tool definitions before this history. Because model APIs are stateless, the Agent framework must reconstruct sufficient context for every call.",
       "The lossless approach is to include the full message history. Production systems may summarize and compress, but must not silently drop information needed to determine the next action."
@@ -376,7 +378,8 @@ COURSE.register({
      ],
      "badges": {
       "ct": "rebuilt each call"
-     }
+     },
+     "problem": "Model APIs remember nothing between calls, so c_t must come from somewhere on every request."
     },
     {
      "title": "Recap: context sets the ceiling",
@@ -394,9 +397,44 @@ COURSE.register({
       "ct",
       "llm",
       "env"
+     ],
+     "pst": [
+      [
+       "General models lack business background",
+       "Context engineering"
+      ],
+      [
+       "Code clashes with project style",
+       "Code context"
+      ],
+      [
+       "Untested commits to main",
+       "Process requirements"
+      ],
+      [
+       "Works locally, fails in test env",
+       "Environment configuration"
+      ],
+      [
+       "Tempted to just buy a bigger model",
+       "Context quality beats raw model power"
+      ],
+      [
+       "Knowledge trapped in heads and chats",
+       "Documented, public team knowledge"
+      ],
+      [
+       "What the Agent acts on",
+       "c_t = accumulated observations + actions"
+      ],
+      [
+       "Stateless API forgets everything",
+       "Rebuild c_t on every call"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "2.2",
@@ -404,7 +442,7 @@ COURSE.register({
    "subtitle": "Four message roles, a tools field, and a loop that resends everything every time.",
    "minutes": 14,
    "level": "Beginner",
-   "pages": "49-59",
+   "pages": "49-60",
    "stats": [
     {
      "icon": "messages-square",
@@ -430,7 +468,7 @@ COURSE.register({
    "learn": [
     "The four message roles plus the tools field and how they map to Chapter 1's five context components",
     "The full JSON of a two-call tool-use exchange (Vancouver time and weather)",
-    "How the Agent core loop is written in about 20 lines of Python",
+    "How the Agent core loop is written as a single Python while loop",
     "The 'static prefix + trajectory' layout every later technique builds on"
    ],
    "diagram": {
@@ -442,8 +480,7 @@ COURSE.register({
       "icon": "user",
       "kind": "user",
       "x": 110,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "fw",
@@ -452,8 +489,7 @@ COURSE.register({
       "icon": "workflow",
       "kind": "process",
       "x": 340,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "tooldefs",
@@ -464,7 +500,7 @@ COURSE.register({
       "shape": "doc",
       "x": 340,
       "y": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "api",
@@ -474,7 +510,7 @@ COURSE.register({
       "kind": "llm",
       "x": 600,
       "y": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "t1",
@@ -484,7 +520,7 @@ COURSE.register({
       "kind": "tool",
       "x": 850,
       "y": 270,
-      "at": 5
+      "at": 6
      },
      {
       "id": "t2",
@@ -494,7 +530,7 @@ COURSE.register({
       "kind": "tool",
       "x": 850,
       "y": 440,
-      "at": 5
+      "at": 6
      },
      {
       "id": "msgs",
@@ -505,7 +541,7 @@ COURSE.register({
       "shape": "doc",
       "x": 340,
       "y": 450,
-      "at": 6
+      "at": 7
      },
      {
       "id": "final",
@@ -515,7 +551,7 @@ COURSE.register({
       "kind": "eval",
       "x": 850,
       "y": 110,
-      "at": 7
+      "at": 8
      }
     ],
     "edges": [
@@ -523,21 +559,20 @@ COURSE.register({
       "id": "e_user",
       "from": "user",
       "to": "fw",
-      "label": "question",
-      "at": 1
+      "label": "question"
      },
      {
       "id": "e_tools",
       "from": "tooldefs",
       "to": "fw",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_req",
       "from": "fw",
       "to": "api",
       "label": "request",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_resp",
@@ -545,44 +580,59 @@ COURSE.register({
       "to": "fw",
       "label": "tool_calls",
       "bend": 50,
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_x1",
       "from": "fw",
       "to": "t1",
       "label": "execute",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_x2",
       "from": "fw",
       "to": "t2",
       "label": "execute",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_app",
       "from": "fw",
       "to": "msgs",
       "label": "append",
-      "at": 6
+      "at": 7
      },
      {
       "id": "e_fin",
       "from": "api",
       "to": "final",
       "label": "text",
-      "at": 7
+      "at": 8
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "A question the model can't answer alone",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "The user asks 'What's the current time and weather in Vancouver?'. The model cannot know 'now' or the weather. It has to request tools, and something else has to run them and report the results back.",
+      "On top of that, each API call is stateless: the model keeps nothing from the previous call unless the request carries it again. The framework has to turn a stateless text API into a loop of tool requests, executions and new calls."
+     ],
+     "key": "The model decides; the framework executes and resends everything.",
+     "active": [
+      "user",
+      "e_user",
+      "fw"
+     ]
+    },
+    {
      "title": "The message list and its four roles",
      "short": "Roles",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Chat Completions-style APIs take a message list (messages). Each message has a role: system (developer rules, high priority, usually once at the start), user (end-user input), assistant (previous model outputs, including tool-call requests) and tool (results the framework produced, linked by tool_call_id).",
       "Tool definitions are not messages. They go in a separate top-level tools field. Four roles + the tools field exactly cover Chapter 1's five context components: system prompt, user messages, assistant messages, tool results and tool definitions."
@@ -593,7 +643,8 @@ COURSE.register({
       "fw",
       "tooldefs",
       "e_tools"
-     ]
+     ],
+     "problem": "What goes into an API request, and where do the tool definitions live?"
     },
     {
      "title": "Single turn: the simplest call",
@@ -610,7 +661,8 @@ COURSE.register({
       "fw",
       "e_req",
       "api"
-     ]
+     ],
+     "problem": "What does the simplest request look like, and what must it contain when the API keeps no state?"
     },
     {
      "title": "First call: question plus tool menu",
@@ -629,12 +681,13 @@ COURSE.register({
      ],
      "badges": {
       "api": "call #1"
-     }
+     },
+     "problem": "The model can't know the time or the weather, so the request must offer it tools."
     },
     {
      "title": "Model answers with tool_calls, not text",
      "short": "tool_calls",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The response has content: null and two tool_calls: call_abc123 → get_current_time(timezone='America/Vancouver') and call_def456 → get_weather(city='Vancouver', unit='celsius').",
       "This is the central division of labor in Agent architecture: the model decides which tool to call and with what arguments; the framework actually calls APIs, runs code and returns results."
@@ -645,15 +698,16 @@ COURSE.register({
       "api",
       "e_resp",
       "fw"
-     ]
+     ],
+     "problem": "How does the model ask for actions it cannot perform itself?"
     },
     {
      "title": "No dependency, so run them in parallel",
      "short": "Parallel",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Both tools' arguments can be determined up front, and the weather service does not need the time tool's output. So the framework executes the two calls in parallel, cutting latency.",
-      "If a later tool's arguments had to come from an earlier tool's result, the model would request it in a subsequent round and the tools would run serially. Note the figure's 'two calls' are two calls to the model API, not two sequential tool calls."
+      "If a later tool's arguments had to come from an earlier tool's result, the model would request it in a subsequent round and the tools would run serially. Note that 'two calls' here means two calls to the model API, not two sequential tool calls."
      ],
      "changes": [
       {
@@ -671,12 +725,13 @@ COURSE.register({
      "badges": {
       "t1": "05:18 Sat",
       "t2": "13.2°C clear"
-     }
+     },
+     "problem": "Running two independent tool calls one after another adds latency for nothing."
     },
     {
      "title": "Second call: resend the full history",
      "short": "Call #2",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The framework sends back the system message, the user message, the first assistant message inserted verbatim, and two tool messages carrying the results.",
       "Three key details: (1) the full history is included because the API is stateless; (2) the assistant message is reinserted verbatim so the model sees its previous decisions; (3) each tool message carries a tool_call_id linking it to its request."
@@ -697,7 +752,8 @@ COURSE.register({
      ],
      "badges": {
       "api": "call #2"
-     }
+     },
+     "problem": "The stateless API has forgotten call #1: how does the model see its own decision and the results?"
     },
     {
      "title": "No tool_calls means stop",
@@ -711,7 +767,8 @@ COURSE.register({
       "api",
       "e_fin",
       "final"
-     ]
+     ],
+     "problem": "How does the Agent know when to stop calling the model?"
     },
     {
      "title": "The core loop in code",
@@ -731,12 +788,13 @@ COURSE.register({
       "e_x2",
       "e_app",
       "msgs"
-     ]
+     ],
+     "problem": "The exchange must run as a loop, and an Agent can get stuck repeating the same tool calls forever."
     },
     {
      "title": "Static prefix + growing trajectory",
      "short": "Layout",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "System prompt and tool definitions stay unchanged throughout the conversation: the static prefix. User messages, model replies and tool results form the trajectory, which grows with each interaction.",
       "This layout underpins everything later: keep the prefix stable for the KV Cache, place current state at the tail, and compress older trajectory segments when the token budget nears."
@@ -750,7 +808,8 @@ COURSE.register({
      "badges": {
       "tooldefs": "static prefix",
       "msgs": "trajectory"
-     }
+     },
+     "problem": "Which parts of the request stay fixed and which keep growing, and why does that matter later?"
     },
     {
      "title": "Experiment 2-1: a 0.6B model calls tools",
@@ -768,7 +827,8 @@ COURSE.register({
      ],
      "badges": {
       "api": "Qwen3-0.6B"
-     }
+     },
+     "problem": "Does reliable tool calling need a huge cloud model?"
     },
     {
      "title": "Recap: the API skeleton",
@@ -787,14 +847,49 @@ COURSE.register({
       "t2",
       "msgs",
       "final"
+     ],
+     "pst": [
+      [
+       "Model can't know time or weather",
+       "Declare tools in the tools field"
+      ],
+      [
+       "Where context goes in a request",
+       "4 roles + tools field = 5 components"
+      ],
+      [
+       "Model can't act by itself",
+       "tool_calls: model requests, framework runs"
+      ],
+      [
+       "Independent calls add latency",
+       "Execute them in parallel"
+      ],
+      [
+       "Stateless API forgets call #1",
+       "Resend full history, link by tool_call_id"
+      ],
+      [
+       "When to stop",
+       "No tool_calls means final answer"
+      ],
+      [
+       "Loop may repeat forever",
+       "while loop with max_iterations"
+      ],
+      [
+       "What stays fixed vs grows",
+       "Static prefix + growing trajectory"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "2.3",
    "title": "KV Cache-Friendly Context Design",
-   "subtitle": "One timestamp line made every conversation 6-10x slower. The fix: never rewrite the prefix.",
+   "subtitle": "One timestamp line pushed TTFT from 0.5 s to 3-5 s. The fix: never rewrite the prefix.",
    "minutes": 18,
    "level": "Advanced",
    "pages": "60-70",
@@ -836,8 +931,7 @@ COURSE.register({
       "icon": "file-text",
       "kind": "context",
       "x": 130,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "tools",
@@ -846,8 +940,7 @@ COURSE.register({
       "icon": "wrench",
       "kind": "context",
       "x": 330,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "hist",
@@ -857,7 +950,7 @@ COURSE.register({
       "kind": "data",
       "x": 530,
       "y": 140,
-      "at": 1
+      "at": 2
      },
      {
       "id": "tail",
@@ -867,7 +960,7 @@ COURSE.register({
       "kind": "user",
       "x": 760,
       "y": 140,
-      "at": 1
+      "at": 2
      },
      {
       "id": "cache",
@@ -877,8 +970,7 @@ COURSE.register({
       "kind": "memory",
       "shape": "cyl",
       "x": 420,
-      "y": 420,
-      "at": 1
+      "y": 420
      },
      {
       "id": "llm",
@@ -888,7 +980,7 @@ COURSE.register({
       "kind": "llm",
       "x": 680,
       "y": 420,
-      "at": 1
+      "at": 2
      },
      {
       "id": "ts",
@@ -898,8 +990,7 @@ COURSE.register({
       "shape": "chip",
       "x": 230,
       "y": 275,
-      "w": 130,
-      "at": 2
+      "w": 130
      },
      {
       "id": "tmpl",
@@ -909,7 +1000,7 @@ COURSE.register({
       "kind": "process",
       "x": 130,
       "y": 420,
-      "at": 6
+      "at": 7
      }
     ],
     "edges": [
@@ -917,55 +1008,53 @@ COURSE.register({
       "id": "e_s1",
       "from": "sys",
       "to": "tools",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_s2",
       "from": "tools",
       "to": "hist",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_s3",
       "from": "hist",
       "to": "tail",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_reuse",
       "from": "tools",
       "to": "cache",
-      "label": "prefix K,V",
-      "at": 1
+      "label": "prefix K,V"
      },
      {
       "id": "e_read",
       "from": "cache",
       "to": "llm",
       "label": "read back",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_new",
       "from": "tail",
       "to": "llm",
       "label": "compute new",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_ts",
       "from": "ts",
       "to": "sys",
       "label": "injected",
-      "style": "dashed",
-      "at": 2
+      "style": "dashed"
      },
      {
       "id": "e_tmpl",
       "from": "tmpl",
       "to": "sys",
       "label": "linear tokens",
-      "at": 6
+      "at": 7
      }
     ],
     "groups": [
@@ -976,7 +1065,7 @@ COURSE.register({
       "y": 78,
       "w": 375,
       "h": 124,
-      "at": 1
+      "at": 2
      },
      {
       "id": "g_tr",
@@ -985,37 +1074,15 @@ COURSE.register({
       "y": 78,
       "w": 400,
       "h": 124,
-      "at": 1
+      "at": 2
      }
     ]
    },
    "steps": [
     {
-     "title": "Intuition: reuse what you computed",
-     "short": "Intuition",
-     "tag": "CONCEPT",
-     "body": [
-      "Each new token must refer back to intermediate results of all preceding tokens. Recomputing them every round gets more expensive as context grows. The KV Cache stores those key-value states so later computation can reuse them.",
-      "The prerequisite: the token prefix you want to reuse must stay unchanged. If the sequence first differs at some position, the KV states from that token onward are recomputed; everything before it is unaffected. Across requests, providers call this Prompt Cache."
-     ],
-     "active": [
-      "sys",
-      "tools",
-      "e_reuse",
-      "cache",
-      "e_read",
-      "llm",
-      "e_new",
-      "tail"
-     ],
-     "badges": {
-      "cache": "HIT"
-     }
-    },
-    {
      "title": "Incident: one harmless timestamp",
-     "short": "Incident",
-     "tag": "PITFALL",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "A customer service Agent handled 100,000 conversations a day. An engineer added 'Current time: {{now}}' to the system prompt. Next day TTFT jumped from 0.5 s to 3-5 s for every conversation, and the monthly inference bill nearly doubled.",
       "The code looked correct and the model had not changed. But the timestamp made the token sequence differ from that point on every request. Sitting near the start, it forced recomputation of most input tokens."
@@ -1048,6 +1115,186 @@ COURSE.register({
      "badges": {
       "sys": "changes every request"
      }
+    },
+    {
+     "title": "Intuition: reuse what you computed",
+     "short": "Intuition",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Each new token must refer back to intermediate results of all preceding tokens. Recomputing them every round gets more expensive as context grows. The KV Cache stores those key-value states so later computation can reuse them.",
+      "The prerequisite: the token prefix you want to reuse must stay unchanged. If the sequence first differs at some position, the KV states from that token onward are recomputed; everything before it is unaffected. Across requests, providers call this Prompt Cache."
+     ],
+     "active": [
+      "sys",
+      "tools",
+      "e_reuse",
+      "cache",
+      "e_read",
+      "llm",
+      "e_new",
+      "tail"
+     ],
+     "badges": {
+      "cache": "HIT"
+     },
+     "problem": "Why would one timestamp line slow every conversation from 0.5 s to 3-5 s time to first token?"
+    },
+    {
+     "title": "Attention: Query, Key, Value",
+     "short": "Q, K, V",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Example 北京的天气怎么样 ('How's the weather in Beijing?'). The current word 怎么样 ('how is it') emits a Query: which earlier word matters to me? Each word has a Key (its label: Beijing ≈ place name, weather ≈ meteorology) and a Value (its content).",
+      "Query · Key dot products give scores, softmax turns them into weights, and a weighted sum of Values builds the representation. Weights: weather 0.55, Beijing 0.35, the particle 的 0.05, itself 0.05. All sum to 1."
+     ],
+     "code": "Query: \"how is it?\"  →  scores vs. each Key\n  Beijing  0.35\n  's       0.05\n  weather  0.55   ← dominant\n  itself   0.05   (sum = 1.00)",
+     "key": "Every new token matches its Query against the Keys of all preceding tokens, so caching K and V avoids recomputing them.",
+     "active": [
+      "llm",
+      "cache"
+     ],
+     "problem": "What exactly gets cached, and why can K and V be reused for later tokens?"
+    },
+    {
+     "title": "What the heatmap reveals",
+     "short": "Heatmap",
+     "tag": "TECHNIQUE",
+     "body": [
+      "The attention heatmap is triangular: each token sees only itself and earlier tokens. Experiment 2-2 shows an Attention Sink: the first token often absorbs an abnormally large share of attention (sometimes over 70%), because softmax forces weights to sum to 100% and leftover mass needs a stable home.",
+      "Chain of thought shows a reasoning triangle (attending to earlier reasoning and tool definitions), the answer an output triangle. Position bias ('Lost in the Middle'): recall is best at the beginning and end, so put critical information there."
+     ],
+     "active": [
+      "llm",
+      "sys",
+      "tail"
+     ],
+     "badges": {
+      "sys": "sink + strong recall",
+      "tail": "strong recall",
+      "hist": "middle: weaker"
+     },
+     "problem": "Where in the context should critical information go so the model actually attends to it?"
+    },
+    {
+     "title": "KV Cache mechanics, step by step",
+     "short": "Mechanics",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Context [A, B, C, D], generating E: D's Query is compared to the Keys of A-D, and their Values are summed. Without caching, every new token recomputes K,V for the whole prefix, so cumulative work grows with N². With caching, each token's K,V is computed once and read back afterward.",
+      "Decoding still scans all cached K,V linearly, so long contexts slow down and cache memory/bandwidth become the bottleneck. Because stacked layers feed each other, a change at token k alters representations from k onward in every layer: reuse stops at the first difference."
+     ],
+     "active": [
+      "cache",
+      "e_read",
+      "llm",
+      "tail",
+      "e_new"
+     ],
+     "badges": {
+      "llm": "only new K,V"
+     },
+     "problem": "Why does a change at one token invalidate everything after it, in every layer?"
+    },
+    {
+     "title": "KV Cache vs. Prompt Cache",
+     "short": "Two levels",
+     "tag": "TECHNIQUE",
+     "body": [
+      "KV Cache lives inside the model during one inference pass, speeding up token generation within a request. Prompt Cache is an inference-engine optimization that reuses computation for identical prefixes across API requests.",
+      "Reading from cache costs far less than computing fresh: roughly one-tenth the price with Anthropic, DeepSeek and GPT-5. Some providers enable it automatically, others need configuration."
+     ],
+     "stats": [
+      null,
+      "~1/10",
+      null,
+      null
+     ],
+     "active": [
+      "cache",
+      "e_reuse",
+      "e_read"
+     ],
+     "problem": "Does reuse help only within one request, or across API calls and on the bill too?"
+    },
+    {
+     "title": "Chat Template: the envelope",
+     "short": "Template",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Structured API messages are converted into one linear token stream by the Chat Template, an envelope format. For Qwen: <|im_start|>system … <|im_end|> <|im_start|>user … <|im_end|> <|im_start|>assistant, where generation begins.",
+      "Families (Qwen, Llama, Gemma) use different envelopes; vLLM or Ollama apply them automatically. The template turns system message and tool definitions into a fixed token sequence near the start, which is exactly why one extra space there breaks reuse."
+     ],
+     "code": "<|im_start|>system\nYou are an assistant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\n(the model starts generating here)",
+     "changes": [
+      {
+       "t": "+",
+       "text": "Chat Template linearizes messages"
+      }
+     ],
+     "active": [
+      "tmpl",
+      "e_tmpl",
+      "sys"
+     ],
+     "problem": "Why can one extra space in the system prompt break reuse when we send structured messages?"
+    },
+    {
+     "title": "Why roles matter for reasoning",
+     "short": "CoT roles",
+     "tag": "PITFALL",
+     "body": [
+      "Qwen3's template keeps prior <think> reasoning across multi-turn tool calls, like scratch paper. When it sees a new user query it assumes a topic change and clears the reasoning. Passing tool results as user messages triggers this reset mid-calculation.",
+      "Vendors differ and change fast: DeepSeek R1 said strip all historical reasoning; DeepSeek V4 reversed it, requiring reasoning_content passed back verbatim whenever tools is present (else a 400 error), as do Kimi K2 and GLM-5. Claude requires thinking blocks passed back with signatures bound to their prefix."
+     ],
+     "key": "Use the standard roles: mislabeling a tool result as a user message can wipe the model's scratch paper.",
+     "active": [
+      "tmpl",
+      "hist"
+     ],
+     "badges": {
+      "hist": "tool ≠ user"
+     },
+     "problem": "Passing tool results as user messages can wipe the model's reasoning in the middle of a calculation."
+    },
+    {
+     "title": "Experiment 2-3: five harmful patterns",
+     "short": "Exp 2-3",
+     "tag": "PITFALL",
+     "body": [
+      "Dynamic system prompt (timestamps like 10:30:45.123456). Dynamic user configuration (remaining API calls, balance) embedded in context. Dynamic tool sorting by usage frequency; a fixed order barely affects selection accuracy but greatly improves performance.",
+      "Sliding window history: breaks prefix consistency and drops results; a file read in round 2 is gone by round 15, and Agents fell into loops repeating tool calls. Text formatting ('USER: … ASSISTANT: …'): the main damage is leaving the trained format, causing repeated operations, ignored tool results and parsing errors."
+     ],
+     "changes": [
+      {
+       "t": "-",
+       "text": "Timestamps in prefix"
+      },
+      {
+       "t": "-",
+       "text": "Reordered tools"
+      },
+      {
+       "t": "-",
+       "text": "Sliding window"
+      },
+      {
+       "t": "-",
+       "text": "Flattened text roles"
+      }
+     ],
+     "active": [
+      "sys",
+      "tools",
+      "hist"
+     ],
+     "down": [
+      "e_reuse"
+     ],
+     "badges": {
+      "tools": "don't reorder",
+      "hist": "don't slide"
+     },
+     "problem": "Which everyday context-building habits silently break caching or reasoning?"
     },
     {
      "title": "Three rules to remember",
@@ -1087,157 +1334,8 @@ COURSE.register({
      ],
      "badges": {
       "tail": "time goes here"
-     }
-    },
-    {
-     "title": "Attention: Query, Key, Value",
-     "short": "Q, K, V",
-     "tag": "CONCEPT",
-     "body": [
-      "Example 北京的天气怎么样 ('How's the weather in Beijing?'). The current word 怎么样 ('how is it') emits a Query: which earlier word matters to me? Each word has a Key (its label: Beijing ≈ place name, weather ≈ meteorology) and a Value (its content).",
-      "Query · Key dot products give scores, softmax turns them into weights, and a weighted sum of Values builds the representation. Weights: weather 0.55, Beijing 0.35, the particle 的 0.05, itself 0.05. All sum to 1."
-     ],
-     "code": "Query: \"how is it?\"  →  scores vs. each Key\n  Beijing  0.35\n  's       0.05\n  weather  0.55   ← dominant\n  itself   0.05   (sum = 1.00)",
-     "key": "Every new token matches its Query against the Keys of all preceding tokens, so caching K and V avoids recomputing them.",
-     "active": [
-      "llm",
-      "cache"
-     ]
-    },
-    {
-     "title": "What the heatmap reveals",
-     "short": "Heatmap",
-     "tag": "CONCEPT",
-     "body": [
-      "The attention heatmap is triangular: each token sees only itself and earlier tokens. Experiment 2-2 shows an Attention Sink: the first token often absorbs an abnormally large share of attention (sometimes over 70%), because softmax forces weights to sum to 100% and leftover mass needs a stable home.",
-      "Chain of thought shows a reasoning triangle (attending to earlier reasoning and tool definitions), the answer an output triangle. Position bias ('Lost in the Middle'): recall is best at the beginning and end, so put critical information there."
-     ],
-     "active": [
-      "llm",
-      "sys",
-      "tail"
-     ],
-     "badges": {
-      "sys": "sink + strong recall",
-      "tail": "strong recall",
-      "hist": "middle: weaker"
-     }
-    },
-    {
-     "title": "Chat Template: the envelope",
-     "short": "Template",
-     "tag": "CONCEPT",
-     "body": [
-      "Structured API messages are converted into one linear token stream by the Chat Template, an envelope format. For Qwen: <|im_start|>system … <|im_end|> <|im_start|>user … <|im_end|> <|im_start|>assistant, where generation begins.",
-      "Families (Qwen, Llama, Gemma) use different envelopes; vLLM or Ollama apply them automatically. The template turns system message and tool definitions into a fixed token sequence near the start, which is exactly why one extra space there breaks reuse."
-     ],
-     "code": "<|im_start|>system\nYou are an assistant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\n(the model starts generating here)",
-     "changes": [
-      {
-       "t": "+",
-       "text": "Chat Template linearizes messages"
-      }
-     ],
-     "active": [
-      "tmpl",
-      "e_tmpl",
-      "sys"
-     ]
-    },
-    {
-     "title": "Why roles matter for reasoning",
-     "short": "CoT roles",
-     "tag": "PITFALL",
-     "body": [
-      "Qwen3's template keeps prior <think> reasoning across multi-turn tool calls, like scratch paper. When it sees a new user query it assumes a topic change and clears the reasoning. Passing tool results as user messages triggers this reset mid-calculation.",
-      "Vendors differ and change fast: DeepSeek R1 said strip all historical reasoning; DeepSeek V4 reversed it, requiring reasoning_content passed back verbatim whenever tools is present (else a 400 error), as do Kimi K2 and GLM-5. Claude requires thinking blocks passed back with signatures bound to their prefix."
-     ],
-     "key": "Use the standard roles: mislabeling a tool result as a user message can wipe the model's scratch paper.",
-     "active": [
-      "tmpl",
-      "hist"
-     ],
-     "badges": {
-      "hist": "tool ≠ user"
-     }
-    },
-    {
-     "title": "KV Cache mechanics, step by step",
-     "short": "Mechanics",
-     "tag": "CONCEPT",
-     "body": [
-      "Context [A, B, C, D], generating E: D's Query is compared to the Keys of A-D, and their Values are summed. Without caching, every new token recomputes K,V for the whole prefix, so cumulative work grows with N². With caching, each token's K,V is computed once and read back afterward.",
-      "Decoding still scans all cached K,V linearly, so long contexts slow down and cache memory/bandwidth become the bottleneck. Because stacked layers feed each other, a change at token k alters representations from k onward in every layer: reuse stops at the first difference."
-     ],
-     "active": [
-      "cache",
-      "e_read",
-      "llm",
-      "tail",
-      "e_new"
-     ],
-     "badges": {
-      "llm": "only new K,V"
-     }
-    },
-    {
-     "title": "Experiment 2-3: five harmful patterns",
-     "short": "Exp 2-3",
-     "tag": "PITFALL",
-     "body": [
-      "Dynamic system prompt (timestamps like 10:30:45.123456). Dynamic user configuration (remaining API calls, balance) embedded in context. Dynamic tool sorting by usage frequency; a fixed order barely affects selection accuracy but greatly improves performance.",
-      "Sliding window history: breaks prefix consistency and drops results; a file read in round 2 is gone by round 15, and Agents fell into loops repeating tool calls. Text formatting ('USER: … ASSISTANT: …'): the main damage is leaving the trained format, causing repeated operations, ignored tool results and parsing errors."
-     ],
-     "changes": [
-      {
-       "t": "-",
-       "text": "Timestamps in prefix"
-      },
-      {
-       "t": "-",
-       "text": "Reordered tools"
-      },
-      {
-       "t": "-",
-       "text": "Sliding window"
-      },
-      {
-       "t": "-",
-       "text": "Flattened text roles"
-      }
-     ],
-     "active": [
-      "sys",
-      "tools",
-      "hist"
-     ],
-     "down": [
-      "e_reuse"
-     ],
-     "badges": {
-      "tools": "don't reorder",
-      "hist": "don't slide"
-     }
-    },
-    {
-     "title": "KV Cache vs. Prompt Cache",
-     "short": "Two levels",
-     "tag": "CONCEPT",
-     "body": [
-      "KV Cache lives inside the model during one inference pass, speeding up token generation within a request. Prompt Cache is an inference-engine optimization that reuses computation for identical prefixes across API requests.",
-      "Reading from cache costs far less than computing fresh: roughly one-tenth the price with Anthropic, DeepSeek and GPT-5. Some providers enable it automatically, others need configuration."
-     ],
-     "stats": [
-      null,
-      "~1/10",
-      null,
-      null
-     ],
-     "active": [
-      "cache",
-      "e_reuse",
-      "e_read"
-     ]
+     },
+     "problem": "How do we stop a harmless-looking edit from slowing the whole pipeline again?"
     },
     {
      "title": "Caching as an architectural constraint",
@@ -1264,7 +1362,8 @@ COURSE.register({
      "badges": {
       "sys": "cache boundary",
       "tail": "append only"
-     }
+     },
+     "problem": "Conditions in the prefix multiply cache keys, and preserved thinking breaks if the prefix changes."
     },
     {
      "title": "Recap (plus a research outlook)",
@@ -1285,9 +1384,48 @@ COURSE.register({
      ],
      "dim": [
       "ts"
+     ],
+     "pst": [
+      [
+       "Timestamp in prefix: TTFT 0.5 s → 3-5 s",
+       "Reuse an unchanged prefix (KV Cache)"
+      ],
+      [
+       "Why K,V can be reused",
+       "Query matches earlier Keys; cache K,V"
+      ],
+      [
+       "Key facts lost in the middle",
+       "Put critical info at start and end"
+      ],
+      [
+       "One changed token breaks the rest",
+       "Reuse stops at the first difference"
+      ],
+      [
+       "Repeated prefixes across requests",
+       "Prompt Cache: ~1/10 the price"
+      ],
+      [
+       "Why an extra space breaks reuse",
+       "Chat Template makes a fixed token stream"
+      ],
+      [
+       "Tool result as user wipes reasoning",
+       "Use the standard roles"
+      ],
+      [
+       "Five harmful context patterns",
+       "Stable prefix, dynamic tail, std format"
+      ],
+      [
+       "Cache keys multiply; thinking bound",
+       "Cache boundary; append, never rewrite"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "2.4",
@@ -1335,8 +1473,7 @@ COURSE.register({
       "shape": "chip",
       "x": 170,
       "y": 90,
-      "w": 170,
-      "at": 2
+      "w": 170
      },
      {
       "id": "struct",
@@ -1346,8 +1483,7 @@ COURSE.register({
       "shape": "chip",
       "x": 170,
       "y": 186,
-      "w": 170,
-      "at": 3
+      "w": 170
      },
      {
       "id": "sop",
@@ -1357,8 +1493,7 @@ COURSE.register({
       "shape": "chip",
       "x": 170,
       "y": 282,
-      "w": 170,
-      "at": 4
+      "w": 170
      },
      {
       "id": "rules",
@@ -1368,8 +1503,7 @@ COURSE.register({
       "shape": "chip",
       "x": 170,
       "y": 378,
-      "w": 170,
-      "at": 5
+      "w": 170
      },
      {
       "id": "shots",
@@ -1379,8 +1513,7 @@ COURSE.register({
       "shape": "chip",
       "x": 170,
       "y": 474,
-      "w": 170,
-      "at": 7
+      "w": 170
      },
      {
       "id": "sysp",
@@ -1391,7 +1524,7 @@ COURSE.register({
       "shape": "doc",
       "x": 440,
       "y": 282,
-      "at": 1
+      "at": 2
      },
      {
       "id": "tooldef",
@@ -1401,8 +1534,7 @@ COURSE.register({
       "kind": "tool",
       "shape": "doc",
       "x": 440,
-      "y": 440,
-      "at": 8
+      "y": 440
      },
      {
       "id": "agent",
@@ -1412,7 +1544,7 @@ COURSE.register({
       "kind": "llm",
       "x": 680,
       "y": 282,
-      "at": 1
+      "at": 2
      },
      {
       "id": "ext",
@@ -1430,31 +1562,31 @@ COURSE.register({
       "id": "e_tone",
       "from": "tone",
       "to": "sysp",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_struct",
       "from": "struct",
       "to": "sysp",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_sop",
       "from": "sop",
       "to": "sysp",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_rules",
       "from": "rules",
       "to": "sysp",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_shots",
       "from": "shots",
       "to": "sysp",
-      "at": 7,
+      "at": 8,
       "bend": 25
      },
      {
@@ -1462,14 +1594,14 @@ COURSE.register({
       "from": "sysp",
       "to": "agent",
       "label": "role: system",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_td",
       "from": "tooldef",
       "to": "agent",
       "label": "tools",
-      "at": 8
+      "at": 9
      },
      {
       "id": "e_inj",
@@ -1484,164 +1616,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "The system prompt is the manual",
-     "short": "Manual",
-     "tag": "CONCEPT",
-     "body": [
-      "Prompt engineering focuses on the system prompt, the role: 'system' message. It is the Agent's operating manual: identity, behavioral rules, constraints and workflow.",
-      "Litmus test: an LLM is like a highly capable new team member unfamiliar with your workflows. If that person, after reading your system prompt, still doesn't know what to do, neither will the Agent."
-     ],
-     "active": [
-      "sysp",
-      "e_sys",
-      "agent"
-     ]
-    },
-    {
-     "title": "Tone and style frame behavior",
-     "short": "Tone",
-     "tag": "CONCEPT",
-     "body": [
-      "Instructions like 'You MUST answer concisely with fewer than 4 lines' shape user experience. When a task can't be done, 'keep your response to 1-2 sentences' and 'do not explain why you cannot do something' stop lengthy self-justification.",
-      "Uppercase ('NEVER do X') increases salience more than 'Please avoid doing X', but overuse dilutes it. Reserve it for truly critical constraints."
-     ],
-     "changes": [
-      {
-       "t": "+",
-       "text": "Behavioral framing"
-      }
-     ],
-     "active": [
-      "tone",
-      "e_tone",
-      "sysp"
-     ]
-    },
-    {
-     "title": "XML for models, Markdown for humans",
-     "short": "Structure",
-     "tag": "SOLUTION",
-     "body": [
-      "Models are sensitive to structured input from training data. An XML tag like <working_directory> carries semantics directly; 'Current directory: /Users/project/src' makes the model infer the relationship across the colon.",
-      "Markdown headings let humans see the hierarchy; XML tags give precise, machine-parseable semantics. Together: readable for people, precise for the model."
-     ],
-     "code": "# Tool Usage Guidelines\n## File Operations\n<file_operation>\n- Check whether the path exists before reading a file\n- Create a backup before writing a file\n</file_operation>\n## Network Requests\n<network_request>\n- Set the timeout to 30 seconds\n- Retry at most 3 times after a failure\n</network_request>",
-     "changes": [
-      {
-       "t": "+",
-       "text": "Two-layer structure"
-      }
-     ],
-     "active": [
-      "struct",
-      "e_struct",
-      "sysp"
-     ]
-    },
-    {
-     "title": "Process-driven beats rule stacking",
-     "short": "SOP",
-     "tag": "SOLUTION",
-     "body": [
-      "Hundreds of scattered rules with no flowchart or priorities confuse even capable people: which rule wins when several apply, and what about uncovered cases?",
-      "A process-driven prompt is a Standard Operating Procedure. The model tracks which stage it is in, what the step aims for and what comes next; on exceptions it responds based on the current stage instead of searching a long list."
-     ],
-     "code": "Step 1: Validation  - file exists? if not → log error and stop\nStep 2: Classification - type by extension and content\nStep 3: Preprocessing  - config → backup; >1MB → stream\nStep 4: Execution      - core logic per file type\nStep 5: Verification   - ensure integrity",
-     "changes": [
-      {
-       "t": "+",
-       "text": "Ordered workflow"
-      }
-     ],
-     "active": [
-      "sop",
-      "e_sop",
-      "sysp"
-     ]
-    },
-    {
-     "title": "Business rules must be executable",
-     "short": "Rules",
-     "tag": "EXAMPLE",
-     "body": [
-      "A phone Agent negotiates bills for users. The PM's goal: 'refund the service fee if the task is unsuccessful'. Three billing models: commission on savings (e.g., 20% of money saved), fixed service fee (e.g., restaurant booking), and non-refundable prepayment for very hard tasks.",
-      "A vague rule ('choose the appropriate billing type') makes behavior unstable: is returning last month's clothes 'saving money'? Is cancelling Netflix? The fix is explicit: commission only when an existing bill is reduced through negotiation, and 'NEVER use percentage_based_one_time for refunds and service cancellations. Use fixed_fee instead.'"
-     ],
-     "changes": [
-      {
-       "t": "+",
-       "text": "Precise billing decision rules"
-      }
-     ],
-     "active": [
-      "rules",
-      "e_rules",
-      "sysp"
-     ],
-     "badges": {
-      "rules": "NEVER % for refunds"
-     }
-    },
-    {
-     "title": "Precision down to the dollar",
-     "short": "Precision",
-     "tag": "EXAMPLE",
-     "body": [
-      "Success rate estimation follows a fixed process mapped to billing: e.g., estimated success above 60% → refundable model, below 30% → reject. Amounts need granularity: calls billed at $0.05/minute, total rounded to the nearest dollar. 'Savings' count only against the existing bill.",
-      "Otherwise the model reasons: 'If the price rises to $180 next year and I keep it at $150, that saves $30', counting an avoided increase. In mature teams product managers design these prompts from production data; engineers encode them accurately without inventing business logic."
-     ],
-     "key": "LLMs follow complex instructions well, but should not get discretion over business rules. A clear framework frees their reasoning for what truly needs it.",
-     "active": [
-      "rules",
-      "sysp",
-      "agent"
-     ]
-    },
-    {
-     "title": "Few-shot examples: when and where",
-     "short": "Few-shot",
-     "tag": "CONCEPT",
-     "body": [
-      "When the target is hard to specify by rules (a copywriting style, a report format, customer-service tone), two or three high-quality input-output examples beat long abstract descriptions. For tasks the model already handles with easily stated rules, examples waste tokens.",
-      "Place them in the system prompt (static prefix for all requests) or as synthetic user/assistant messages in the first round. Either way they sit early, so keep them byte-stable: production systems prepare a fixed set per task type rather than retrieving 'most relevant' examples per request."
-     ],
-     "key": "Two or three examples covering boundary cases beat ten near-duplicates, which dilute attention to the rules.",
-     "changes": [
-      {
-       "t": "+",
-       "text": "Fixed example set per task type"
-      }
-     ],
-     "active": [
-      "shots",
-      "e_shots",
-      "sysp"
-     ]
-    },
-    {
-     "title": "Tool definitions are manuals too",
-     "short": "Tool defs",
-     "tag": "SOLUTION",
-     "body": [
-      "Claude Code's tool descriptions include usage boundaries ('NEVER invoke grep or rg as a Bash command'), concrete examples (timezone: 'America/New_York'), performance tips ('Batch your tool calls together') and tool relationships ('Use the Read tool at least once before editing').",
-      "Since 2026, APIs support progressive disclosure: OpenAI's tool_search with defer_loading: true, Anthropic's Tool Search via tool_reference blocks, Claude Code deferring MCP tools, Codex CLI using BM25. Full schemas are appended to the end once, which doesn't break the cache because causal attention never lets later tokens alter earlier K,V. Only newer models (GPT-5.4+, Claude 4.5+) are trained for mid-conversation tool definitions."
-     ],
-     "changes": [
-      {
-       "t": "+",
-       "text": "Tool definitions in static prefix"
-      }
-     ],
-     "active": [
-      "tooldef",
-      "e_td",
-      "agent"
-     ]
-    },
-    {
-     "title": "Experiment 2-4: Tau-Bench ablation",
-     "short": "Ablation",
-     "tag": "EXAMPLE",
+     "title": "Experiment 2-4: what breaks an Agent",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Tau-Bench simulates airline and retail customer service. Baseline: structured prompt, full tool descriptions, neutral tone; change one factor at a time.",
       "Tone (default, 'Trump style', casual with emojis): limited effect on completion. Information organization (same rules, hierarchy removed): success dropped over 30%, e.g., the Agent refunded without identity verification. Tool descriptions removed (signatures kept): tool-call errors rose 45%."
@@ -1664,6 +1641,169 @@ COURSE.register({
      }
     },
     {
+     "title": "The system prompt is the manual",
+     "short": "Manual",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Prompt engineering focuses on the system prompt, the role: 'system' message. It is the Agent's operating manual: identity, behavioral rules, constraints and workflow.",
+      "Litmus test: an LLM is like a highly capable new team member unfamiliar with your workflows. If that person, after reading your system prompt, still doesn't know what to do, neither will the Agent."
+     ],
+     "active": [
+      "sysp",
+      "e_sys",
+      "agent"
+     ],
+     "problem": "Who tells the Agent its identity, rules, constraints and workflow, and how do we know it is enough?"
+    },
+    {
+     "title": "Tone and style frame behavior",
+     "short": "Tone",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Instructions like 'You MUST answer concisely with fewer than 4 lines' shape user experience. When a task can't be done, 'keep your response to 1-2 sentences' and 'do not explain why you cannot do something' stop lengthy self-justification.",
+      "Uppercase ('NEVER do X') increases salience more than 'Please avoid doing X', but overuse dilutes it. Reserve it for truly critical constraints."
+     ],
+     "changes": [
+      {
+       "t": "+",
+       "text": "Behavioral framing"
+      }
+     ],
+     "active": [
+      "tone",
+      "e_tone",
+      "sysp"
+     ],
+     "problem": "When a task can't be done, the Agent rambles and justifies itself at length."
+    },
+    {
+     "title": "XML for models, Markdown for humans",
+     "short": "Structure",
+     "tag": "SOLUTION",
+     "body": [
+      "Models are sensitive to structured input from training data. An XML tag like <working_directory> carries semantics directly; 'Current directory: /Users/project/src' makes the model infer the relationship across the colon.",
+      "Markdown headings let humans see the hierarchy; XML tags give precise, machine-parseable semantics. Together: readable for people, precise for the model."
+     ],
+     "code": "# Tool Usage Guidelines\n## File Operations\n<file_operation>\n- Check whether the path exists before reading a file\n- Create a backup before writing a file\n</file_operation>\n## Network Requests\n<network_request>\n- Set the timeout to 30 seconds\n- Retry at most 3 times after a failure\n</network_request>",
+     "changes": [
+      {
+       "t": "+",
+       "text": "Two-layer structure"
+      }
+     ],
+     "active": [
+      "struct",
+      "e_struct",
+      "sysp"
+     ],
+     "problem": "'Current directory: /Users/project/src' makes the model infer a relationship that a tag would state directly."
+    },
+    {
+     "title": "Process-driven beats rule stacking",
+     "short": "SOP",
+     "tag": "SOLUTION",
+     "body": [
+      "Hundreds of scattered rules with no flowchart or priorities confuse even capable people: which rule wins when several apply, and what about uncovered cases?",
+      "A process-driven prompt is a Standard Operating Procedure. The model tracks which stage it is in, what the step aims for and what comes next; on exceptions it responds based on the current stage instead of searching a long list."
+     ],
+     "code": "Step 1: Validation  - file exists? if not → log error and stop\nStep 2: Classification - type by extension and content\nStep 3: Preprocessing  - config → backup; >1MB → stream\nStep 4: Execution      - core logic per file type\nStep 5: Verification   - ensure integrity",
+     "changes": [
+      {
+       "t": "+",
+       "text": "Ordered workflow"
+      }
+     ],
+     "active": [
+      "sop",
+      "e_sop",
+      "sysp"
+     ],
+     "problem": "Hundreds of scattered rules leave unclear which wins when several apply, and what to do in uncovered cases."
+    },
+    {
+     "title": "Business rules must be executable",
+     "short": "Rules",
+     "tag": "EXAMPLE",
+     "body": [
+      "A phone Agent negotiates bills for users. The PM's goal: 'refund the service fee if the task is unsuccessful'. Three billing models: commission on savings (e.g., 20% of money saved), fixed service fee (e.g., restaurant booking), and non-refundable prepayment for very hard tasks.",
+      "A vague rule ('choose the appropriate billing type') makes behavior unstable: is returning last month's clothes 'saving money'? Is cancelling Netflix? The fix is explicit: commission only when an existing bill is reduced through negotiation, and 'NEVER use percentage_based_one_time for refunds and service cancellations. Use fixed_fee instead.'"
+     ],
+     "changes": [
+      {
+       "t": "+",
+       "text": "Precise billing decision rules"
+      }
+     ],
+     "active": [
+      "rules",
+      "e_rules",
+      "sysp"
+     ],
+     "badges": {
+      "rules": "NEVER % for refunds"
+     },
+     "problem": "A vague rule like 'choose the appropriate billing type' makes a bill-negotiating Agent behave unstably."
+    },
+    {
+     "title": "Precision down to the dollar",
+     "short": "Precision",
+     "tag": "EXAMPLE",
+     "body": [
+      "Success rate estimation follows a fixed process mapped to billing: e.g., estimated success above 60% → refundable model, below 30% → reject. Amounts need granularity: calls billed at $0.05/minute, total rounded to the nearest dollar. 'Savings' count only against the existing bill.",
+      "Otherwise the model reasons: 'If the price rises to $180 next year and I keep it at $150, that saves $30', counting an avoided increase. In mature teams product managers often design these prompts from production data; engineers encode them accurately without inventing business logic."
+     ],
+     "key": "LLMs follow complex instructions well, but should not get excessive discretion over business rules. A clear framework frees their reasoning for what truly needs it.",
+     "active": [
+      "rules",
+      "sysp",
+      "agent"
+     ],
+     "problem": "Without precise rules the model counts an avoided price increase as 'savings'."
+    },
+    {
+     "title": "Few-shot examples: when and where",
+     "short": "Few-shot",
+     "tag": "TECHNIQUE",
+     "body": [
+      "When the target is hard to specify by rules (a copywriting style, a report format, customer-service tone), two or three high-quality input-output examples beat long abstract descriptions. For tasks the model already handles with easily stated rules, examples waste tokens.",
+      "Place them in the system prompt (static prefix for all requests) or as synthetic user/assistant messages in the first round. Either way they sit early, so keep them byte-stable: production systems prepare a fixed set per task type rather than retrieving 'most relevant' examples per request."
+     ],
+     "key": "Two or three examples covering boundary cases beat ten near-duplicates, which dilute attention to the rules.",
+     "changes": [
+      {
+       "t": "+",
+       "text": "Fixed example set per task type"
+      }
+     ],
+     "active": [
+      "shots",
+      "e_shots",
+      "sysp"
+     ],
+     "problem": "Some targets, like a copywriting style or a report format, are hard to specify with rules."
+    },
+    {
+     "title": "Tool definitions are manuals too",
+     "short": "Tool defs",
+     "tag": "SOLUTION",
+     "body": [
+      "Claude Code's tool descriptions include usage boundaries ('NEVER invoke grep or rg as a Bash command'), concrete examples (timezone: 'America/New_York'), performance tips ('Batch your tool calls together') and tool relationships ('Use the Read tool at least once before editing').",
+      "Since 2026, APIs support progressive disclosure: OpenAI's tool_search with defer_loading: true, Anthropic's Tool Search via tool_reference blocks, Claude Code deferring MCP tools, Codex CLI using BM25. Full schemas are appended to the end once, which doesn't break the cache because causal attention never lets later tokens alter earlier K,V. Only newer models (GPT-5.4+, Claude 4.5+) are trained for mid-conversation tool definitions."
+     ],
+     "changes": [
+      {
+       "t": "+",
+       "text": "Tool definitions in static prefix"
+      }
+     ],
+     "active": [
+      "tooldef",
+      "e_td",
+      "agent"
+     ],
+     "problem": "Bare tool signatures leave the model guessing usage boundaries, and loading every schema up front bloats the prefix."
+    },
+    {
      "title": "Prompt injection hijacks context",
      "short": "Injection",
      "tag": "PITFALL",
@@ -1684,7 +1824,8 @@ COURSE.register({
      ],
      "badges": {
       "ext": "hidden instruction"
-     }
+     },
+     "problem": "Text hidden in external content can pose as instructions, and an Agent has tools to act on it."
     },
     {
      "title": "Defenses: separate instructions from data",
@@ -1704,14 +1845,15 @@ COURSE.register({
      "badges": {
       "ext": "<external_content>",
       "agent": "data ≠ instructions"
-     }
+     },
+     "problem": "The model can't tell which content has authority to direct it and which is merely material."
     },
     {
      "title": "Recap: writing the manual well",
      "short": "Recap",
      "tag": "RECAP",
      "body": [
-      "Use tone sparingly, structure with XML + Markdown, organize as an SOP, make business rules executable, add a fixed small set of examples, and write tool definitions like manuals.",
+      "Set tone with concrete limits, reserve uppercase for critical rules, structure with XML + Markdown, organize as an SOP, make business rules executable, add a fixed small set of examples, and write tool definitions like manuals.",
       "Then defend the context: tag sources, respect roles, sanitize, and back it up with execution-level controls."
      ],
      "active": [
@@ -1724,9 +1866,44 @@ COURSE.register({
       "tooldef",
       "agent",
       "ext"
+     ],
+     "pst": [
+      [
+       "Unordered rules: success drops 30%+",
+       "Structure the prompt as an operating manual"
+      ],
+      [
+       "Rambling self-justification",
+       "Tone/style limits (e.g., 1-2 sentences)"
+      ],
+      [
+       "Model infers structure from prose",
+       "XML for models, Markdown for humans"
+      ],
+      [
+       "Scattered rules conflict",
+       "Process-driven SOP"
+      ],
+      [
+       "Vague business policy",
+       "Executable, precise decision rules"
+      ],
+      [
+       "Style hard to specify by rules",
+       "2-3 fixed, byte-stable few-shot examples"
+      ],
+      [
+       "Bare tools: +45% call errors",
+       "Tool definitions written as manuals"
+      ],
+      [
+       "Hidden instructions in external data",
+       "Source tags, proper roles, sanitizing"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "2.5",
@@ -1772,8 +1949,7 @@ COURSE.register({
       "icon": "triangle-alert",
       "kind": "warn",
       "x": 130,
-      "y": 120,
-      "at": 1
+      "y": 120
      },
      {
       "id": "user",
@@ -1782,8 +1958,7 @@ COURSE.register({
       "icon": "user",
       "kind": "user",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "agent",
@@ -1792,8 +1967,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 370,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "catalog",
@@ -1854,16 +2028,14 @@ COURSE.register({
       "id": "e_user",
       "from": "user",
       "to": "agent",
-      "label": "task",
-      "at": 1
+      "label": "task"
      },
      {
       "id": "e_bad",
       "from": "bad",
       "to": "agent",
       "label": "all rules",
-      "style": "dashed",
-      "at": 1
+      "style": "dashed"
      },
      {
       "id": "e_cat",
@@ -1915,9 +2087,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "The bloated system prompt problem",
+     "title": "The bloated system prompt",
      "short": "Problem",
-     "tag": "PITFALL",
+     "tag": "PROBLEM",
      "body": [
       "As an Agent covers more scenarios, its system prompt grows: refund rules for customer service, coding standards, documentation formats…",
       "Putting all of it in one prompt causes wasted tokens (most content irrelevant to the current task) and diluted attention (irrelevant content pulls focus from key content, which the chapter later calls context rot)."
@@ -1934,7 +2106,7 @@ COURSE.register({
     {
      "title": "Skills: knowledge loaded on demand",
      "short": "Skills",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The natural evolution from static to dynamic prompts: instead of loading all knowledge at once, let the Agent load it when needed. Agent Skills modularize capabilities into independent, loadable knowledge packages, each a set of prompts and files acting as an operating manual for a specific task.",
       "Skills use Progressive Disclosure: show a table-of-contents summary first, load full content only when needed, like a directory from which the Agent retrieves the relevant manual."
@@ -1957,14 +2129,15 @@ COURSE.register({
       "user",
       "e_user",
       "agent"
-     ]
+     ],
+     "problem": "One prompt for every scenario wastes tokens on irrelevant rules and dilutes attention."
     },
     {
      "title": "Layer 1: the metadata catalog",
      "short": "Metadata",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "Each Skill's SKILL.md starts with YAML frontmatter (delimited by ---) holding name and description. The catalog is visible before any body loads, so the Agent can judge relevance without paying the full cost; Figure 2-11 sizes it at about 300 tokens.",
+      "Each Skill's SKILL.md starts with YAML frontmatter (delimited by ---) holding name and description. The catalog is visible before any body loads, so the Agent can judge relevance without paying the full cost; it is typically about 300 tokens.",
       "E.g., {name: 'PPTX', desc: 'Create PowerPoint presentations from content'}, {name: 'PDF', desc: 'Extract and analyze PDF documents'}."
      ],
      "code": "---\nname: pptx\ndescription: Create PowerPoint presentations from content.\n  Use when ... Do not use when ...\n---",
@@ -1984,7 +2157,8 @@ COURSE.register({
       "~300 tok",
       null,
       null
-     ]
+     ],
+     "problem": "How can the Agent know which knowledge exists without paying the full cost of loading it?"
     },
     {
      "title": "Descriptions are routing conditions",
@@ -2001,12 +2175,13 @@ COURSE.register({
      ],
      "badges": {
       "catalog": "Use when / Don't"
-     }
+     },
+     "problem": "A vague description like 'Help with backend' activates on almost any backend task."
     },
     {
      "title": "Layer 2: SKILL.md core workflow",
      "short": "SKILL.md",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Once a Skill is needed, the full SKILL.md (~2K tokens) loads. Two triggers: the user types a slash command like /pptx and the client expands it locally (no tool call), or the model reads the catalog and calls the Skill tool (one extra ReAct round trip).",
       "In Claude Code both land the body as a user message at the invocation point; on the model path the tool_result is just a placeholder ('Launching skill: pptx'). Runtimes without a Skill tool read SKILL.md with a file-read tool. The PPTX Skill covers markitdown text extraction, unzipping to XML, editing slide{N}.xml and repackaging."
@@ -2022,12 +2197,13 @@ COURSE.register({
       "agent",
       "e_load",
       "skillmd"
-     ]
+     ],
+     "problem": "Once a Skill is relevant, how does its full workflow actually get into context?"
     },
     {
      "title": "Layer 3: selective deep dives",
      "short": "Sub-docs",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "SKILL.md references deeper files: html2pptx.md (full HTML-template → PPT workflow), reference.md (XML format details), and scripts/ such as thumbnail.py. The Agent reads only the ones its task needs.",
       "Skills can bundle executable code and templates, e.g., slide templates and presentation-parsing scripts."
@@ -2044,12 +2220,13 @@ COURSE.register({
       "subdocs",
       "e_run",
       "scripts"
-     ]
+     ],
+     "problem": "A Skill's full reference material is too much to load for every task that uses the Skill."
     },
     {
      "title": "Skills in the trajectory and cache",
      "short": "Cache",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Both the skill listing (~300 tokens) and the skill content (~2K) are emit-once: paid as cache_creation once, then permanently part of the cached prefix. Turn 1 (load PPTX skill) ≈ 2.5k tokens of cache creation; turn 2 (read PDF) ≈ 0.5k; turn 3 (write HTML) ≈ 0.4k.",
       "Message positions never move; new content only appends. But 'KV Cache-friendly' is not 'zero cost': the catalog and each body must be processed the first time they appear."
@@ -2068,7 +2245,8 @@ COURSE.register({
      ],
      "badges": {
       "cache": "2.5k → 0.5k → 0.4k"
-     }
+     },
+     "problem": "Does loading Skills mid-conversation break the KV cache, and is it free?"
     },
     {
      "title": "How to write a usable Skill",
@@ -2084,12 +2262,13 @@ COURSE.register({
      ],
      "badges": {
       "skillmd": "role · principles · don'ts · refs"
-     }
+     },
+     "problem": "A Skill that is only a growing list of banned words doesn't tell the Agent how to judge."
     },
     {
      "title": "Skills, tools and the ecosystem",
      "short": "Ecosystem",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "With a Skill + generic executor model the tool set stays small (Chapter 5 shows only seven core tools) while Skill content loads on demand without touching the cached prefix. Skills can be developed, tested, versioned and shared like pip or npm packages; Anthropic's repository covers PPTX, PDF, DOCX, data analysis and more.",
       "Experiment 2-6: generate a 10-15 slide deck from a paper PDF with the PPTX Skill. The Agent finds the Skill in the catalog, loads SKILL.md, then html2pptx.md, then uses scripts. Principle: align with the interaction modes vendors train their models for."
@@ -2100,7 +2279,8 @@ COURSE.register({
       "subdocs",
       "scripts",
       "agent"
-     ]
+     ],
+     "problem": "Adding a special tool for every capability makes the tool set and cached prefix keep growing."
     },
     {
      "title": "Recap: catalog first, body on demand",
@@ -2121,14 +2301,49 @@ COURSE.register({
      ],
      "dim": [
       "bad"
+     ],
+     "pst": [
+      [
+       "Monolithic prompt wastes tokens",
+       "Skills loaded on demand"
+      ],
+      [
+       "Knowing what exists, cheaply",
+       "L1: ~300-token metadata catalog"
+      ],
+      [
+       "Skills trigger on the wrong tasks",
+       "Descriptions as Use when / Don't rules"
+      ],
+      [
+       "Getting the workflow in",
+       "L2: SKILL.md via slash command or tool"
+      ],
+      [
+       "Reference material too large",
+       "L3: sub-docs and scripts read selectively"
+      ],
+      [
+       "Mid-session loading vs cache",
+       "Append once; prefix untouched"
+      ],
+      [
+       "Skills that don't guide judgment",
+       "Role, principles, prohibitions, refs"
+      ],
+      [
+       "Ever-growing tool set",
+       "Small tools + Skills as packages"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "2.6",
    "title": "The Agent Status Bar",
-   "subtitle": "Don't make the model recount three phone calls from a 10,000-token history. Tell it.",
+   "subtitle": "Don't make the model recount three phone calls from thousands of tokens of history. Tell it.",
    "minutes": 14,
    "level": "Intermediate",
    "pages": "82-88",
@@ -2172,7 +2387,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 130,
       "y": 280,
-      "at": 1
+      "at": 2
      },
      {
       "id": "llm",
@@ -2181,8 +2396,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 860,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "phone",
@@ -2191,8 +2405,7 @@ COURSE.register({
       "icon": "phone",
       "kind": "tool",
       "x": 860,
-      "y": 120,
-      "at": 1
+      "y": 120
      },
      {
       "id": "counter",
@@ -2254,14 +2467,13 @@ COURSE.register({
       "to": "llm",
       "label": "scan & recount",
       "style": "dashed",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_call",
       "from": "llm",
       "to": "phone",
-      "label": "call",
-      "at": 1
+      "label": "call"
      },
      {
       "id": "e_c1",
@@ -2313,43 +2525,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Agents lose track of their own state",
-     "short": "Problem",
-     "tag": "CONCEPT",
-     "body": [
-      "Complex tasks expose failure modes: infinite loops, loss of state, goal drift. The root cause is often that the model lacks a clear view of environment state and task progress.",
-      "The Agent Status Bar is like a phone's status bar (time, battery, signal, notifications): not the app's main content, but a state summary the framework injects at the end of context: 'You have made 3 calls', 'Current time is 10:30', '2 TODO items remaining'."
-     ],
-     "active": [
-      "traj",
-      "e_raw",
-      "llm",
-      "e_call",
-      "phone"
-     ]
-    },
-    {
-     "title": "Retrieval-like, with no distillation layer",
-     "short": "Theory",
-     "tag": "CONCEPT",
-     "body": [
-      "In one forward pass, in-context learning is more retrieval-like than reasoning-like. Attention can pull raw records out of thousands of tokens, a lightweight RAG on every pass. (This does not deny multi-step reasoning via chain of thought.)",
-      "What's missing is automatic distillation: the context is never counted, indexed or summarized in place. Any conclusion (how many items, limit exceeded, how far along) must be recomputed from raw records, and that cost rises as the context grows."
-     ],
-     "key": "Attention retrieves; it doesn't aggregate for free.",
-     "active": [
-      "traj",
-      "e_raw",
-      "llm"
-     ],
-     "badges": {
-      "llm": "recounting…"
-     }
-    },
-    {
      "title": "The fourth phone call",
-     "short": "4th call",
-     "tag": "PITFALL",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "The system prompt says: call each merchant at most three times. After three calls the Agent often miscounts, makes a fourth call, or loops calling the same number.",
       "'How many times have I called?' is scattered across raw call records in the KV Cache, interleaved with web searches. Each decision spends extra reasoning tokens to rescan and recount, inefficient and error-prone."
@@ -2370,6 +2548,42 @@ COURSE.register({
      "badges": {
       "phone": "call #4 ✗"
      }
+    },
+    {
+     "title": "Idea: a status bar for the model",
+     "short": "Status bar",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Complex tasks expose failure modes: infinite loops, loss of state, goal drift. The root cause is often that the model lacks a clear view of environment state and task progress.",
+      "The Agent Status Bar is like a phone's status bar (time, battery, signal, notifications): not the app's main content, but a state summary the framework injects at the end of context: 'You have made 3 calls', 'Current time is 10:30', '2 TODO items remaining'."
+     ],
+     "active": [
+      "traj",
+      "e_raw",
+      "llm",
+      "e_call",
+      "phone"
+     ],
+     "problem": "Infinite loops, lost state and goal drift often come from the model lacking a clear view of task progress."
+    },
+    {
+     "title": "Retrieval-like, with no distillation layer",
+     "short": "Theory",
+     "tag": "TECHNIQUE",
+     "body": [
+      "In one forward pass, in-context learning is more retrieval-like than reasoning-like. Attention can pull raw records out of thousands of tokens, a lightweight RAG on every pass. (This does not deny multi-step reasoning via chain of thought.)",
+      "What's missing is automatic distillation: the context is never counted, indexed or summarized in place. Any conclusion (how many items, limit exceeded, how far along) must be recomputed from raw records, and that cost rises as the context grows."
+     ],
+     "key": "Attention retrieves; it doesn't aggregate for free.",
+     "active": [
+      "traj",
+      "e_raw",
+      "llm"
+     ],
+     "badges": {
+      "llm": "recounting…"
+     },
+     "problem": "Why does the model miscount when every call record is right there in its context?"
     },
     {
      "title": "Distill implicit state into explicit facts",
@@ -2400,7 +2614,8 @@ COURSE.register({
      ],
      "badges": {
       "bar": "3/3 reached"
-     }
+     },
+     "problem": "Rescanning raw call records on every decision is slow and error-prone."
     },
     {
      "title": "Experiment 2-8: watch the attention",
@@ -2418,12 +2633,13 @@ COURSE.register({
      ],
      "badges": {
       "llm": "obeys 3/3"
-     }
+     },
+     "problem": "Does a bar really change where the model looks, and does a small model then obey the limit?"
     },
     {
      "title": "What goes in the status bar",
      "short": "Contents",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Task planning: a TODO list at the end of the trajectory keeps reminding the model of the original request, core constraints and remaining work. Side-channel information: per-event metadata such as precise time, location, time since the last reply.",
       "Current environment observation summary: system time, working directory, abnormal-operation alerts ('This tool has been called N times repeatedly'). Side-channel info is appended with its event; plan and environment are updated continuously."
@@ -2445,7 +2661,8 @@ COURSE.register({
       "envs",
       "e_env",
       "bar"
-     ]
+     ],
+     "problem": "Besides counters, which states does the model keep losing in a long trajectory?"
     },
     {
      "title": "Inject at the tail as a user message",
@@ -2471,12 +2688,13 @@ COURSE.register({
      ],
      "badges": {
       "prefix": "cache HIT"
-     }
+     },
+     "problem": "Showing state by editing the system message would invalidate the cache and sit far from generation."
     },
     {
      "title": "Replace each round or append forever?",
      "short": "Updates",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Implementation 1, replace each round: remove the old status, append the new one. Only one status in context, but removal invalidates the cache after its position, usually just the last round. Implementation 2, persistent append: old statuses stay (Claude Code's <system-reminder>); fully cache-friendly, but stale statuses accumulate.",
       "With S tokens per status, R tokens added between updates, N updates and cached price α: C_replace ≈ (N−1)(1−α)R, C_append ≈ αSN(N−1)/2. Prefer appending when αSN/2 < (1−α)R (small status, long gaps, bounded session); otherwise replace."
@@ -2488,7 +2706,8 @@ COURSE.register({
      ],
      "badges": {
       "bar": "replace vs append"
-     }
+     },
+     "problem": "Removing old statuses breaks the cache; keeping them lets stale statuses pile up."
     },
     {
      "title": "Experiment 2-9: five techniques",
@@ -2513,7 +2732,8 @@ COURSE.register({
      "badges": {
       "todo": "15 vs 21 iters",
       "envs": "cwd, OS, time"
-     }
+     },
+     "problem": "Which status-bar techniques pay off in practice, and by how much?"
     },
     {
      "title": "Maintain it with code; don't over-trust it",
@@ -2530,7 +2750,8 @@ COURSE.register({
      ],
      "badges": {
       "bar": "trusted blindly"
-     }
+     },
+     "problem": "Models trust the bar blindly, and it covers only the dimensions you foresaw."
     },
     {
      "title": "Recap: a phone status bar for the model",
@@ -2548,9 +2769,40 @@ COURSE.register({
       "bar",
       "llm",
       "prefix"
+     ],
+     "pst": [
+      [
+       "Fourth call despite a 3-call limit",
+       "Agent Status Bar"
+      ],
+      [
+       "Attention retrieves, aggregates poorly",
+       "Distill implicit state into explicit facts"
+      ],
+      [
+       "Recounting raw records each step",
+       "Code-maintained counter at the tail"
+      ],
+      [
+       "Losing plan, time and environment",
+       "TODO, side-channel info, env summary"
+      ],
+      [
+       "Editing system prompt breaks cache",
+       "Tail user message in <agent_status>"
+      ],
+      [
+       "Stale statuses vs cache misses",
+       "Replace vs append by break-even formula"
+      ],
+      [
+       "Buggy or poisoned bar trusted",
+       "Maintain with code; keep raw records"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "2.7",
@@ -2562,7 +2814,7 @@ COURSE.register({
    "stats": [
     {
      "icon": "archive",
-     "label": "BEST TOKENS (CTX-AWARE)",
+     "label": "TOKENS USED",
      "value": "40,157"
     },
     {
@@ -2598,7 +2850,7 @@ COURSE.register({
       "kind": "eval",
       "x": 130,
       "y": 120,
-      "at": 4
+      "at": 5
      },
      {
       "id": "raw",
@@ -2608,8 +2860,7 @@ COURSE.register({
       "kind": "data",
       "shape": "cyl",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "disk",
@@ -2660,8 +2911,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 860,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "sub",
@@ -2707,7 +2957,7 @@ COURSE.register({
       "from": "trig",
       "to": "raw",
       "label": "trigger",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_disk",
@@ -2736,81 +2986,12 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Three reasons to compress",
-     "short": "Why",
-     "tag": "CONCEPT",
-     "body": [
-      "Length and cost: windows are limited (e.g., 128K), tool results run to tens of thousands of characters, and a few rounds can fill the window. More tokens also mean higher cost and latency.",
-      "Reasoning quality: even if it fits, a dozen raw search results scattered through context disperse attention; a structured summary ('Known so far: A is…, B is…, still missing C') is more usable. Context anxiety: a model that thinks its window is nearly full may wrap up early, so compressing well before the limit can improve decisions."
-     ],
-     "active": [
-      "raw",
-      "main"
-     ],
-     "badges": {
-      "main": "window filling"
-     }
-    },
-    {
-     "title": "Retrieval, not reasoning: the pet store",
-     "short": "Cats",
-     "tag": "EXAMPLE",
-     "body": [
-      "A log lists 100 cages: 'Cage 1: Black cat. Cage 2: White cat…' (90 black, 10 white). Without chain of thought, 'Which cat is in cage 37?' is easy (lookup), but 'How many black cats?' is hard: aggregation requires traversing everything and keeping a count.",
-      "CoT can count, but restarts from scratch each time it's asked. Writing 'Current statistics: 90 black cats, 10 white cats' once turns a reasoning task into a retrieval. The status bar adds computed conclusions; compression replaces bloated raw records with them."
-     ],
-     "key": "Compression turns conclusions that require reasoning into knowledge that can be retrieved directly.",
-     "active": [
-      "raw",
-      "main"
-     ],
-     "badges": {
-      "raw": "90 black / 10 white?"
-     }
-    },
-    {
-     "title": "Context rot: it fits but can't be found",
-     "short": "Rot",
-     "tag": "PITFALL",
-     "body": [
-      "Overflow means 'cannot fit anymore'; context rot means 'fits but cannot be found'. It's more insidious: the Agent looks fine while decision quality quietly degrades, missing key facts or re-solving solved problems. Attention spreads thinner; irrelevant content dominates. Like finding one book in a library full of irrelevant ones.",
-      "In-context learning acts like temporary customization (similar to a small training session without changing weights), which is why few-shot works, and why it doesn't carry over to the next session."
-     ],
-     "key": "Don't make the model search passively through raw material; provide refined, structured knowledge.",
-     "active": [
-      "main"
-     ],
-     "badges": {
-      "main": "rot: quietly worse"
-     }
-    },
-    {
-     "title": "Compression and the KV Cache",
-     "short": "vs Cache",
-     "tag": "CONCEPT",
-     "body": [
-      "Compression happens between API calls when the framework preprocesses the message list. System prompt and tools are never touched. Replacing a tool result with a summary invalidates the cache after that point only. It's a conscious trade: without compression the task fails outright.",
-      "So compress in batches when nearing a threshold, not every round. If thinking is bound to the prefix, 'summarize old turns, keep recent verbatim' invalidates the retained thinking. Anthropic recommends compressing the whole session into one summary (no old thinking), or server-side compaction, which doesn't count as a prefix change."
-     ],
-     "changes": [
-      {
-       "t": "+",
-       "text": "Threshold-triggered batch compression"
-      }
-     ],
-     "active": [
-      "trig",
-      "e_trig",
-      "raw"
-     ]
-    },
-    {
-     "title": "Experiment 2-10: no compression fails",
-     "short": "No comp.",
-     "tag": "EXAMPLE",
+     "title": "Experiment 2-10: without compression, fail",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Task: track the employment status of OpenAI co-founders. Model: Kimi K3 (native ~1M tokens), deliberately limited to a 128K window.",
-      "Strategy 1, no compression: 7 tool calls returned ~367,000 characters (~52,000 each). By iteration 5 the context hit ~165,000 tokens (102.1% of budget), overflow protection fired, and the task failed."
+      "Strategy 1, no compression: 7 tool calls returned ~367,000 characters (~52,000 each). By iteration 5 the context passed the 128K limit (~165,000 tokens), overflow protection fired, and the task failed."
      ],
      "stats": [
       "166,043",
@@ -2830,6 +3011,79 @@ COURSE.register({
      }
     },
     {
+     "title": "Three reasons to compress",
+     "short": "Why",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Length and cost: windows are limited (e.g., 128K), tool results run to tens of thousands of characters, and a few rounds can fill the window. More tokens also mean higher cost and latency.",
+      "Reasoning quality: even if it fits, a dozen raw search results scattered through context disperse attention; a structured summary ('Known so far: A is…, B is…, still missing C') is more usable. Context anxiety: a model that thinks its window is nearly full may wrap up early, so compressing well before the limit can improve decisions."
+     ],
+     "active": [
+      "raw",
+      "main"
+     ],
+     "badges": {
+      "main": "window filling"
+     },
+     "problem": "Is overflow the only reason to compress, or does raw context hurt even when it fits?"
+    },
+    {
+     "title": "Retrieval, not reasoning: the pet store",
+     "short": "Cats",
+     "tag": "EXAMPLE",
+     "body": [
+      "A log lists 100 cages: 'Cage 1: Black cat. Cage 2: White cat…' (90 black, 10 white). Without chain of thought, 'Which cat is in cage 37?' is easy (lookup), but 'How many black cats?' is hard: aggregation requires traversing everything and keeping a count.",
+      "CoT can count, but restarts from scratch each time it's asked. Writing 'Current statistics: 90 black cats, 10 white cats' once turns a reasoning task into a retrieval. The status bar adds computed conclusions; compression replaces bloated raw records with them."
+     ],
+     "key": "Compression turns conclusions that require reasoning into knowledge that can be retrieved directly.",
+     "active": [
+      "raw",
+      "main"
+     ],
+     "badges": {
+      "raw": "90 black / 10 white?"
+     },
+     "problem": "Aggregating over raw records forces the model to recount from scratch every time it is asked."
+    },
+    {
+     "title": "Context rot: it fits but can't be found",
+     "short": "Rot",
+     "tag": "PITFALL",
+     "body": [
+      "Overflow means 'cannot fit anymore'; context rot means 'fits but cannot be found'. It's more insidious: the Agent looks fine while decision quality quietly degrades, missing key facts or re-solving solved problems. Attention spreads thinner; irrelevant content dominates. Like finding one book in a library full of irrelevant ones.",
+      "In-context learning acts like temporary customization (similar to a small training session without changing weights), which is why few-shot works, and why it doesn't carry over to the next session."
+     ],
+     "key": "Don't make the model search passively through raw material; provide refined, structured knowledge.",
+     "active": [
+      "main"
+     ],
+     "badges": {
+      "main": "rot: quietly worse"
+     },
+     "problem": "Even when everything fits, key facts get lost among irrelevant content."
+    },
+    {
+     "title": "Compression and the KV Cache",
+     "short": "vs Cache",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Compression happens between API calls when the framework preprocesses the message list. System prompt and tools are never touched. Replacing a tool result with a summary invalidates the cache after that point only. It's a conscious trade: without compression the task fails outright.",
+      "So compress in batches when nearing a threshold, not every round. If thinking is bound to the prefix, 'summarize old turns, keep recent verbatim' invalidates the retained thinking. Anthropic recommends compressing the whole session into one summary (no old thinking), or server-side compaction, which doesn't count as a prefix change."
+     ],
+     "changes": [
+      {
+       "t": "+",
+       "text": "Threshold-triggered batch compression"
+      }
+     ],
+     "active": [
+      "trig",
+      "e_trig",
+      "raw"
+     ],
+     "problem": "Replacing old messages with summaries changes the context, which can invalidate the cache and preserved thinking."
+    },
+    {
      "title": "Non-task-aware summaries",
      "short": "Naive",
      "tag": "EXAMPLE",
@@ -2845,7 +3099,7 @@ COURSE.register({
      ],
      "stats": [
       "93,449",
-      null,
+      "—",
       "10",
       null
      ],
@@ -2857,7 +3111,8 @@ COURSE.register({
       "summ",
       "e_sm",
       "main"
-     ]
+     ],
+     "problem": "Do generic summaries, one per result or one combined, solve the overflow?"
     },
     {
      "title": "Context-aware compression wins",
@@ -2888,7 +3143,8 @@ COURSE.register({
       "summ",
       "e_sm",
       "main"
-     ]
+     ],
+     "problem": "Generic summaries don't know what the task needs, so they fragment or truncate."
     },
     {
      "title": "Citations and adaptive windowing",
@@ -2900,7 +3156,7 @@ COURSE.register({
      ],
      "stats": [
       "174,601",
-      null,
+      "—",
       "7",
       "80%"
      ],
@@ -2913,7 +3169,8 @@ COURSE.register({
      "badges": {
       "summ": "+ URLs",
       "trig": "102,400 tok"
-     }
+     },
+     "problem": "Summaries lose the way back to sources, and compressing every round throws away raw detail early."
     },
     {
      "title": "Production: five-layer compression",
@@ -2936,12 +3193,13 @@ COURSE.register({
       "disk",
       "comp",
       "summ"
-     ]
+     ],
+     "problem": "In production, different kinds of information stay useful for very different lengths of time."
     },
     {
      "title": "Four design principles",
      "short": "Principles",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Non-uniform value: decision points (personnel lists) > supporting evidence (news details) > noise (nav bars, footer ads). Semantic integrity: 'Sutskever left OpenAI in May 2024' must not become 'Sutskever left'. Task relevance: same content compresses differently for 'find the founders' vs 'learn their background'. Compression is understanding: the compressor should be close to the main model.",
       "Compression most easily loses early architectural decisions, reasons behind constraints and failed paths, so the Agent should save progress in documents, not only in its execution history."
@@ -2953,7 +3211,8 @@ COURSE.register({
      ],
      "badges": {
       "comp": "keep dates & names"
-     }
+     },
+     "problem": "Compression easily drops dates, names, early decisions, reasons behind constraints and failed paths."
     },
     {
      "title": "Isolation over compression",
@@ -2975,7 +3234,8 @@ COURSE.register({
       "e_del",
       "sub",
       "e_back"
-     ]
+     ],
+     "problem": "Exploration floods the main context with dozens of files before compression can help."
     },
     {
      "title": "Recap: distill, batch, isolate",
@@ -2994,9 +3254,48 @@ COURSE.register({
       "summ",
       "main",
       "sub"
+     ],
+     "pst": [
+      [
+       "Raw tool results overflow the window",
+       "Compress the context"
+      ],
+      [
+       "Raw text hurts reasoning even if it fits",
+       "Distill: aggregation becomes retrieval"
+      ],
+      [
+       "Context rot: fits but can't be found",
+       "Refined, structured knowledge"
+      ],
+      [
+       "Compression vs KV Cache and thinking",
+       "Batch near threshold; whole-session summary"
+      ],
+      [
+       "Generic summaries fragment/truncate",
+       "Context-aware compression (−76% tokens)"
+      ],
+      [
+       "Lost sources; raw detail cut too early",
+       "Citations and adaptive windowing"
+      ],
+      [
+       "Info useful for different durations",
+       "Five-layer production compression"
+      ],
+      [
+       "Losing dates, decisions, failures",
+       "Four design principles + progress docs"
+      ],
+      [
+       "Exploration floods main context",
+       "Isolate it in a sub-agent"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {

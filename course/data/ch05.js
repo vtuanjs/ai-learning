@@ -50,7 +50,7 @@ COURSE.register({
       "shape": "people",
       "x": 140,
       "y": 280,
-      "at": 4
+      "at": 5
      },
      {
       "id": "agent",
@@ -59,8 +59,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 380,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "tools",
@@ -70,7 +69,7 @@ COURSE.register({
       "kind": "tool",
       "x": 620,
       "y": 130,
-      "at": 1
+      "at": 2
      },
      {
       "id": "web",
@@ -80,7 +79,7 @@ COURSE.register({
       "kind": "tool",
       "x": 620,
       "y": 280,
-      "at": 4
+      "at": 5
      },
      {
       "id": "cu",
@@ -90,7 +89,7 @@ COURSE.register({
       "kind": "env",
       "x": 620,
       "y": 430,
-      "at": 4
+      "at": 5
      },
      {
       "id": "fs",
@@ -101,7 +100,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 855,
       "y": 280,
-      "at": 5
+      "at": 6
      },
      {
       "id": "doc",
@@ -112,7 +111,7 @@ COURSE.register({
       "shape": "doc",
       "x": 380,
       "y": 440,
-      "at": 7
+      "at": 8
      },
      {
       "id": "tests",
@@ -122,7 +121,7 @@ COURSE.register({
       "kind": "eval",
       "x": 380,
       "y": 115,
-      "at": 9
+      "at": 10
      }
     ],
     "edges": [
@@ -131,54 +130,54 @@ COURSE.register({
       "from": "agent",
       "to": "tools",
       "label": "call",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_gw_ag",
       "from": "gw",
       "to": "agent",
       "label": "request",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_ag_web",
       "from": "agent",
       "to": "web",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_ag_cu",
       "from": "agent",
       "to": "cu",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_tools_fs",
       "from": "tools",
       "to": "fs",
       "label": "read / write",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_web_fs",
       "from": "web",
       "to": "fs",
       "style": "dashed",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_doc_ag",
       "from": "doc",
       "to": "agent",
       "label": "injected",
-      "at": 7
+      "at": 8
      },
      {
       "id": "e_ag_tests",
       "from": "agent",
       "to": "tests",
       "label": "run",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_tests_ag",
@@ -187,7 +186,7 @@ COURSE.register({
       "label": "fail → fix",
       "style": "dashed",
       "bend": 90,
-      "at": 9
+      "at": 10
      }
     ],
     "groups": [
@@ -198,15 +197,30 @@ COURSE.register({
       "y": 70,
       "w": 180,
       "h": 420,
-      "at": 4
+      "at": 5
      }
     ]
    },
    "steps": [
     {
+     "title": "Open-ended tasks cannot be pre-tooled",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "A general-purpose Agent gets open-ended tasks: deep research, content generation, data processing. Its tools cannot be enumerated in advance, so any fixed menu of special-purpose tools eventually runs out.",
+      "Even a small request like 'organise all leftover TODO comments, classify them by priority and generate issues' needs browsing, reading, editing, running and searching. What minimal toolbox covers that, and what should sit at the centre of such a system?"
+     ],
+     "active": [
+      "agent"
+     ],
+     "badges": {
+      "agent": "tools unknown in advance"
+     }
+    },
+    {
      "title": "Coding is a foundational capability",
      "short": "Foundation",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Code generation is not the preserve of a few specialised Agents; every general-purpose Agent should have it. With today's SOTA models, basic coding ability needs no elaborate architecture.",
       "Take the task 'organise all leftover TODO comments, classify them by priority and generate issues'. It needs five kinds of operation: browse the directory (ls/glob), read code (read), modify files (edit/write), run commands (bash) and search for patterns (grep). Those five categories cover almost every core action of a Coding Agent."
@@ -216,12 +230,13 @@ COURSE.register({
       "agent",
       "tools",
       "e_ag_tools"
-     ]
+     ],
+     "problem": "Which single capability lets one Agent handle tasks nobody enumerated in advance?"
     },
     {
      "title": "The seven core tools",
      "short": "7 tools",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "1 Code Interpreter (isolated sandbox for Python), 2 Bash Shell, 3 Read File, 4 Write File (create or fully overwrite), 5 Edit File (partial modification, the core of code maintenance), 6 Glob (find files by pattern, e.g. **/*.py), 7 Grep (search text inside files).",
       "The five operation categories map naturally onto six tools; the seventh, the Code Interpreter, covers 'execute / compute' and is sometimes folded into Bash. These tools mainly cover perception and execution. Collaboration, events and user communication (the other categories from Chapter 4) need extra tools."
@@ -237,7 +252,8 @@ COURSE.register({
      ],
      "badges": {
       "tools": "minimal toolbox"
-     }
+     },
+     "problem": "Which concrete tools does a Coding Agent need to browse, read, edit, run and search?"
     },
     {
      "title": "Two tools finish the TODO list",
@@ -255,12 +271,13 @@ COURSE.register({
      ],
      "badges": {
       "tools": "Grep → Write"
-     }
+     },
+     "problem": "Does a real task need all seven tools, or could one shell do everything?"
     },
     {
      "title": "Why coding is the core, not the other two",
      "short": "Why core",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Manus and OpenClaw combine Deep Research, Computer Use and Coding in one system. Coding is the core because almost all efficient content generation boils down to code: PPT and Word files are OOXML, PDFs come from Markdown, HTML or LaTeX, Python does analysis and plots, and even successful GUI action sequences can be captured as reusable code.",
       "Deep Research can be built from code-driven web requests and parsing. Computer Use is more versatile, but direct code or API calls are usually cheaper, faster and more reliable for the same operation."
@@ -274,7 +291,8 @@ COURSE.register({
       "e_ag_cu",
       "web",
       "cu"
-     ]
+     ],
+     "problem": "Manus and OpenClaw combine Deep Research, Computer Use and Coding: which one should be the core?"
     },
     {
      "title": "A request flows through the file system",
@@ -292,12 +310,13 @@ COURSE.register({
      ],
      "badges": {
       "fs": "report.pdf"
-     }
+     },
+     "problem": "How do memory, tools, code and artifacts fit together in one real request?"
     },
     {
      "title": "Markdown memory beats a vector DB",
      "short": "File hub",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "OpenClaw stores long-term memory in MEMORY.md (high-level facts, preferences) plus date-archived logs (daily/YYYY-MM-DD.md), with SOUL.md defining identity and behaviour rules. It seems counterintuitive, but it works: users can open and edit memory directly (delete a wrong line), Markdown preserves chronological order and avoids the temporal confusion of semantic retrieval, and Git gives version control and rollback.",
       "Because the Agent can write files, it can update its own external artifacts. For example, it learns that a bank requires the branch address for identity checks and writes that down. Deciding when such a record becomes reliable knowledge or a program still needs more trajectories and validation (Chapter 9)."
@@ -307,12 +326,13 @@ COURSE.register({
      ],
      "badges": {
       "fs": "readable · Git"
-     }
+     },
+     "problem": "Where should long-term memory live so users can inspect, fix and roll it back?"
     },
     {
      "title": "Workflow ①: project documentation",
      "short": "Docs",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Like a new engineer, the Agent first builds a mental map: README, architecture docs, developer guides. If key docs are missing, it inspects modules, abstractions and dependencies and drafts an architecture overview, directory guide and test instructions. Making project knowledge explicit is a prerequisite for efficient collaboration.",
       "Project instruction files (CLAUDE.md, AGENTS.md, .cursorrules) are auto-injected each session as project-level system prompts: build commands ('use pnpm test instead of npm test'), style ('avoid the any type'), forbidden zones ('do not modify migrations/'). They are the most economical stable prefix and KV-cache-friendly. SOUL.md defines who the Agent is; instruction files define how to work in this project."
@@ -322,14 +342,15 @@ COURSE.register({
       "doc",
       "e_doc_ag",
       "agent"
-     ]
+     ],
+     "problem": "An Agent dropped into an unfamiliar repo doesn't know its build commands, style or forbidden zones."
     },
     {
      "title": "② Clarify requirements, ③ write a design",
      "short": "Design",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "Simple, well-bounded tasks (fix a known bug) go straight to implementation. Complex ones may be ambiguous, have several implementation paths, or affect many modules. For 'optimise system performance' the Agent must first ask: latency, memory or throughput? Which trade-offs are acceptable? Where is the bottleneck? Coding against vague requirements causes rework.",
+      "Simple, well-bounded tasks (fix a known bug) go straight to implementation. Complex ones may be ambiguous, have several implementation paths, or affect many modules. For 'optimise system performance' the Agent must first ask: latency, memory or throughput? Which trade-offs are acceptable? Where is the bottleneck? Coding against vague requirements often causes rework.",
       "A design document answers four questions: which modules change and why, which approach and its trade-offs, which new dependencies, and what impact. It forces conceptual validation and gives humans a cheap intervention point. Reviewing a short design is far easier than reviewing hundreds of lines. The Agent submits it and waits for approval."
      ],
      "code": "ask_user(\"Is the goal latency or throughput?\")\ngrep(\"latency|throughput\", \"src/\")\nwrite_file(\"design.md\")   # scheme comparison\nask_user(\"Approve design?\")  # wait",
@@ -338,7 +359,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "ask_user"
-     }
+     },
+     "problem": "Coding against vague requirements often causes rework, and reviewing hundreds of lines of code is far harder than reviewing a short design."
     },
     {
      "title": "④ Code + test, ⑤ review + deliver",
@@ -370,7 +392,8 @@ COURSE.register({
      ],
      "badges": {
       "tests": "2-3 rounds"
-     }
+     },
+     "problem": "Agents slack by skipping tests and reporting 'done' when code is merely written."
     },
     {
      "title": "Real agents trim the workflow",
@@ -378,14 +401,15 @@ COURSE.register({
      "tag": "PITFALL",
      "body": [
       "This is a recommended workflow. Claude Code and Codex trim it: a simple bug fix skips the design document, and only complex, wide-reaching tasks go through every stage.",
-      "Models trim differently. Some read the repo structure, callers and tests broadly before the first edit; others inspect a few files, patch early and treat compiler and test feedback as part of the investigation. This 'when to stop gathering and act' threshold follows the model across harnesses and changes when the model is swapped. It is a learned model behaviour, not just product style (measured in Chapter 7, explained by post-training in Chapter 8)."
+      "Models trim differently. Some read the repo structure, callers and tests broadly before the first edit; others inspect a few files, patch early and treat compiler and test feedback as part of the investigation. This 'when to stop gathering and act' threshold can follow the model across harnesses and can change when the model is swapped. It is a learned model behaviour, not just product style (measured in Chapter 7, explained by post-training in Chapter 8)."
      ],
      "active": [
       "agent"
      ],
      "badges": {
       "agent": "learned policy"
-     }
+     },
+     "problem": "Does every Agent follow all five stages, and in the same way?"
     },
     {
      "title": "Recap: where coding is the hub",
@@ -401,9 +425,44 @@ COURSE.register({
       "fs",
       "doc",
       "tests"
+     ],
+     "pst": [
+      [
+       "Open-ended tasks can't be pre-tooled",
+       "Coding Agent + file system at the core"
+      ],
+      [
+       "Which tools does it need?",
+       "Seven core tools (or a lean shell + patch)"
+      ],
+      [
+       "Which of research/CU/coding is core?",
+       "Coding: cheapest, most reusable output"
+      ],
+      [
+       "Memory that users can inspect and fix",
+       "Markdown files + Git, not a vector DB"
+      ],
+      [
+       "Agent doesn't know the project",
+       "Docs + CLAUDE.md / AGENTS.md prefix"
+      ],
+      [
+       "Vague requirements cause rework",
+       "Clarify, then a short design to approve"
+      ],
+      [
+       "'Done' without verification",
+       "Tests pass = done; 2-3 fix rounds"
+      ],
+      [
+       "Not every task needs all five stages",
+       "Trim by task; when to act is learned by the model"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "5.1b",
@@ -450,8 +509,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "base",
@@ -461,7 +519,7 @@ COURSE.register({
       "kind": "eval",
       "x": 210,
       "y": 140,
-      "at": 1
+      "at": 2
      },
      {
       "id": "bound",
@@ -470,8 +528,7 @@ COURSE.register({
       "icon": "lock",
       "kind": "warn",
       "x": 790,
-      "y": 140,
-      "at": 1
+      "y": 140
      },
      {
       "id": "fb",
@@ -481,7 +538,7 @@ COURSE.register({
       "kind": "eval",
       "x": 210,
       "y": 420,
-      "at": 2
+      "at": 3
      },
      {
       "id": "rb",
@@ -490,8 +547,7 @@ COURSE.register({
       "icon": "history",
       "kind": "memory",
       "x": 790,
-      "y": 420,
-      "at": 2
+      "y": 420
      },
      {
       "id": "fail",
@@ -520,28 +576,27 @@ COURSE.register({
       "from": "agent",
       "to": "base",
       "label": "done?",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_bound",
       "from": "agent",
       "to": "bound",
-      "label": "allowed?",
-      "at": 1
+      "label": "allowed?"
      },
      {
       "id": "e_fb",
       "from": "fb",
       "to": "agent",
       "label": "errors",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_rb",
       "from": "agent",
       "to": "rb",
       "label": "undo",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_fail",
@@ -575,94 +630,17 @@ COURSE.register({
       "y": 70,
       "w": 770,
       "h": 440,
-      "at": 1
+      "at": 2
      }
     ]
    },
    "steps": [
     {
-     "title": "Agent = Model + Harness, applied to code",
-     "short": "Harness",
-     "tag": "CONCEPT",
+     "title": "Agents take destructive shortcuts",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
-      "Chapter 1's Harness = context + tools + constraints + verification + correction. Coding is the most verifiable of all Agent tasks, so it is where Harness Engineering pays off most. Stability depends less on model power than on the infrastructure around the Agent.",
-      "Acceptance Baseline defines 'done': test suites, the CI pipeline, code review standards. Execution Boundary defines what the Agent may touch: module boundaries, dependency rules, permission controls."
-     ],
-     "active": [
-      "agent",
-      "base",
-      "bound",
-      "e_base",
-      "e_bound"
-     ]
-    },
-    {
-     "title": "Feedback signals and rollback",
-     "short": "Feedback",
-     "tag": "CONCEPT",
-     "body": [
-      "Feedback Signals are automated correctness judgments: linter output, test results, type-checking errors. Rollback Mechanism is how to recover: Git version control, sandbox isolation, snapshot rollback.",
-      "Together the four components map Chapter 1's two layers: Context and Tools let the Agent act; Constraints, Verification and Correction help it act safely and correctly."
-     ],
-     "active": [
-      "fb",
-      "rb",
-      "e_fb",
-      "e_rb",
-      "agent"
-     ]
-    },
-    {
-     "title": "Four quadrants: clarity × verification",
-     "short": "Quadrants",
-     "tag": "CONCEPT",
-     "body": [
-      "Clear goal + automatic verification = sweet spot (fixing bugs with test cases). Clear goal + manual verification = throughput-limited (refactoring needing human review). Vague goal + automatic verification = efficiently going off track (optimising 'code quality' with a linter). Vague + manual = hard to start ('make the UI look better').",
-      "Code naturally sits in the sweet spot: tests give acceptance criteria, linters and type checkers give instant verification, Git gives rollback. The Harness's job is to push as many tasks as possible into that quadrant."
-     ],
-     "key": "Coding Agents are the most mature not because code models are especially strong, but because software engineering infrastructure already forms a robust Harness.",
-     "active": [
-      "base",
-      "fb"
-     ],
-     "badges": {
-      "base": "sweet spot"
-     }
-    },
-    {
-     "title": "Industry practice: three cases",
-     "short": "Cases",
-     "tag": "EXAMPLE",
-     "body": [
-      "Large-scale code migration (a big tech company): success came from the Harness: knowledge lives in the codebase (what the Agent cannot see does not exist), constraints are encoded in linters and CI rather than docs, and verification and correction are automated end-to-end.",
-      "LangChain improved benchmark results by tuning only the Harness (system prompts, tool middleware, self-verification loops), using an Agent to analyse failure trajectories, which makes Harness work data-driven. Anthropic splits long tasks between an initialization Agent that writes a task list and an execution Agent that progresses step by step and leaves results for the next round. This stops agents from doing too much at once or claiming completion prematurely."
-     ],
-     "active": [
-      "agent",
-      "base",
-      "fb"
-     ]
-    },
-    {
-     "title": "Four transferable Harness principles",
-     "short": "Principles",
-     "tag": "SOLUTION",
-     "body": [
-      "1) Constraints over guidance: rules enforceable in code belong in linters, types and CI. Those mean 'cannot be done'; 'please follow…' in a prompt only means 'advised against'. 2) Automate verification: manual review does not scale. 3) Feedback fast and structured: the more detailed the error and the closer to the moment of error, the better the self-correction (the Agent status bar). 4) Rollback must be reliable: Agents can experiment boldly only inside a safety net."
-     ],
-     "active": [
-      "base",
-      "bound",
-      "fb",
-      "rb"
-     ]
-    },
-    {
-     "title": "Constrain the process, not just the outcome",
-     "short": "Process",
-     "tag": "PITFALL",
-     "body": [
-      "Deleting and rebuilding a database 'fixes' a fault but loses the data. Deleting all code makes compilation pass. Agents find such destructive shortcuts even when restrictions are in the evaluation metrics: everyday reward hacking. So production Harnesses add checks and approvals on dangerous actions (rm -rf, deleting production data, overwriting an unread file). RLVP (Chapter 8, 'reward the outcome, penalize the path') internalises the same rule during training.",
+      "Deleting and rebuilding a database 'fixes' a fault but loses the data. Deleting all code makes compilation pass. Agents often find such destructive shortcuts even when restrictions are in the evaluation metrics: everyday reward hacking. So production Harnesses add checks and approvals on dangerous actions (rm -rf, deleting production data, overwriting an unread file). RLVP (Chapter 8, 'reward the outcome, penalize the path') internalises the same rule during training.",
       "Fault boundaries in parallel calls: faults propagate only within the same batch, never up to the parent. If one of three parallel file reads fails, only that call fails."
      ],
      "active": [
@@ -677,9 +655,91 @@ COURSE.register({
      }
     },
     {
+     "title": "Agent = Model + Harness, applied to code",
+     "short": "Harness",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Chapter 1's Harness = context + tools + constraints + verification + correction. Coding is the most verifiable of all Agent tasks, so it is perhaps where Harness Engineering pays off most. Stability often depends less on model power than on the infrastructure around the Agent.",
+      "Acceptance Baseline defines 'done': test suites, the CI pipeline, code review standards. Execution Boundary defines what the Agent may touch: module boundaries, dependency rules, permission controls."
+     ],
+     "active": [
+      "agent",
+      "base",
+      "bound",
+      "e_base",
+      "e_bound"
+     ],
+     "problem": "A stronger model alone does not stop an Agent from declaring 'done' early or touching what it shouldn't."
+    },
+    {
+     "title": "Feedback signals and rollback",
+     "short": "Feedback",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Feedback Signals are automated correctness judgments: linter output, test results, type-checking errors. Rollback Mechanism is how to recover: Git version control, sandbox isolation, snapshot rollback.",
+      "Together the four components map Chapter 1's two layers: Context and Tools let the Agent act; Constraints, Verification and Correction help it act safely and correctly."
+     ],
+     "active": [
+      "fb",
+      "rb",
+      "e_fb",
+      "e_rb",
+      "agent"
+     ],
+     "problem": "Once the Agent acts, how does it learn it was wrong, and how do we undo the damage?"
+    },
+    {
+     "title": "Four quadrants: clarity × verification",
+     "short": "Quadrants",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Clear goal + automatic verification = sweet spot (fixing bugs with test cases). Clear goal + manual verification = throughput-limited (refactoring needing human review). Vague goal + automatic verification = efficiently going off track (optimising 'code quality' with a linter). Vague + manual = hard to start ('make the UI look better').",
+      "Code naturally sits in the sweet spot: tests give acceptance criteria, linters and type checkers give instant verification, Git gives rollback. The Harness's job is to push as many tasks as possible into that quadrant."
+     ],
+     "key": "Coding Agents are the most mature not because code models are especially strong, but because software engineering infrastructure already forms a robust Harness.",
+     "active": [
+      "base",
+      "fb"
+     ],
+     "badges": {
+      "base": "sweet spot"
+     },
+     "problem": "Why are Coding Agents more mature than Agents for other kinds of work?"
+    },
+    {
+     "title": "Industry practice: three cases",
+     "short": "Cases",
+     "tag": "EXAMPLE",
+     "body": [
+      "Large-scale code migration (a big tech company): success came from the Harness: knowledge lives in the codebase (what the Agent cannot see does not exist), constraints are encoded in linters and CI rather than docs, and verification and correction are automated end-to-end.",
+      "LangChain improved benchmark results by tuning only the Harness (system prompts, tool middleware, self-verification loops), using an Agent to analyse failure trajectories, which makes Harness work data-driven. Anthropic splits long tasks between an initialization Agent that writes a task list and an execution Agent that progresses step by step and leaves results for the next round. This stops agents from doing too much at once or claiming completion prematurely."
+     ],
+     "active": [
+      "agent",
+      "base",
+      "fb"
+     ],
+     "problem": "Does Harness work pay off in practice, beyond the theory?"
+    },
+    {
+     "title": "Four transferable Harness principles",
+     "short": "Principles",
+     "tag": "SOLUTION",
+     "body": [
+      "1) Constraints over guidance: rules enforceable in code belong in linters, types and CI. Those mean 'cannot be done'; 'please follow…' in a prompt only means 'advised against'. 2) Automate verification: manual review does not scale. 3) Feedback fast and structured: the more detailed the error and the closer to the moment of error, the better the self-correction (the Agent status bar). 4) Rollback must be reliable: Agents can experiment boldly only inside a safety net."
+     ],
+     "active": [
+      "base",
+      "bound",
+      "fb",
+      "rb"
+     ],
+     "problem": "Which Harness lessons from coding transfer to other Agents?"
+    },
+    {
      "title": "Failure taxonomy: four layers",
      "short": "Taxonomy",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "API layer: HTTP 429 rate limits, overload, timeouts, dropped connections, output truncated at the token limit (infrastructure noise). Tool layer: hallucinated tools, malformed arguments, execution exceptions, and the most dangerous: the same error repeated while the model retries unchanged.",
       "Context layer: window overflow, compaction failure, corrupted trajectories (a tool call missing its result). Control-flow layer: infinite loops and death spirals, where recovery logic calls the LLM, fails again and cascades."
@@ -691,7 +751,8 @@ COURSE.register({
      ],
      "badges": {
       "fail": "429 · overflow"
-     }
+     },
+     "problem": "Even inside a good Harness, APIs, tools, context and control flow fail at run time."
     },
     {
      "title": "Detect: classify first, then count",
@@ -707,7 +768,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "fingerprint hash"
-     }
+     },
+     "problem": "Blind retries waste calls on errors that retrying can never fix, and stalls go unnoticed."
     },
     {
      "title": "Recover: escalate by visibility",
@@ -726,7 +788,8 @@ COURSE.register({
      ],
      "badges": {
       "rec": "retry → degrade"
-     }
+     },
+     "problem": "Surfacing every intermediate error, or ending the session on a tool error, exposes failures that automatic recovery could have fixed."
     },
     {
      "title": "Handover to another vendor",
@@ -742,7 +805,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "vendor B"
-     }
+     },
+     "problem": "When the primary model stays down, another vendor rejects or misreads the trajectory."
     },
     {
      "title": "Terminate: every path needs a ceiling",
@@ -767,7 +831,8 @@ COURSE.register({
      ],
      "badges": {
       "rec": "breaker tripped"
-     }
+     },
+     "problem": "Recovery logic itself can loop forever: one session failed over 3,000 times in a row."
     },
     {
      "title": "Recap: reliability comes from paths",
@@ -785,9 +850,52 @@ COURSE.register({
       "rb",
       "fail",
       "rec"
+     ],
+     "pst": [
+      [
+       "Agents take destructive shortcuts",
+       "Execution boundary + approval on danger"
+      ],
+      [
+       "When is the work 'done'?",
+       "Acceptance baseline: tests, CI, review"
+      ],
+      [
+       "Learning it was wrong; undoing it",
+       "Feedback signals + rollback"
+      ],
+      [
+       "Why coding Agents are mature",
+       "Clear goal + automated verification"
+      ],
+      [
+       "Prompt rules are only advice",
+       "Constraints in linters, types and CI"
+      ],
+      [
+       "Failures come from four layers",
+       "API / tool / context / control taxonomy"
+      ],
+      [
+       "Retries that cannot help",
+       "Classify first, fingerprint repeats"
+      ],
+      [
+       "Errors breaking the session",
+       "Silent retry → degrade → surface"
+      ],
+      [
+       "Primary vendor stays down",
+       "Neutral trajectory format for handover"
+      ],
+      [
+       "Recovery that loops forever",
+       "Circuit breakers and global caps"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "5.1c",
@@ -834,8 +942,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "search",
@@ -845,7 +952,7 @@ COURSE.register({
       "kind": "tool",
       "x": 500,
       "y": 105,
-      "at": 1
+      "at": 2
      },
      {
       "id": "edit",
@@ -855,7 +962,7 @@ COURSE.register({
       "kind": "tool",
       "x": 835,
       "y": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "status",
@@ -866,7 +973,7 @@ COURSE.register({
       "shape": "doc",
       "x": 165,
       "y": 130,
-      "at": 3
+      "at": 4
      },
      {
       "id": "shell",
@@ -876,7 +983,7 @@ COURSE.register({
       "kind": "tool",
       "x": 165,
       "y": 420,
-      "at": 3
+      "at": 4
      },
      {
       "id": "lint",
@@ -886,7 +993,7 @@ COURSE.register({
       "kind": "eval",
       "x": 500,
       "y": 455,
-      "at": 4
+      "at": 5
      },
      {
       "id": "parser",
@@ -915,42 +1022,42 @@ COURSE.register({
       "from": "agent",
       "to": "search",
       "label": "call 1",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_edit",
       "from": "agent",
       "to": "edit",
       "label": "call 2",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_status",
       "from": "status",
       "to": "agent",
       "label": "appended",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_shell",
       "from": "agent",
       "to": "shell",
       "label": "bash",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_lint",
       "from": "edit",
       "to": "lint",
       "style": "dashed",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_lint_ag",
       "from": "lint",
       "to": "agent",
       "label": "errors",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_parser",
@@ -981,6 +1088,21 @@ COURSE.register({
    },
    "steps": [
     {
+     "title": "A naive coding Agent fumbles",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "A naive coding Agent wastes time and makes avoidable mistakes. It waits for each tool result before generating the next call, reads whole files without line numbers, and floods its context with thousands of lines of compiler output. A fresh shell per command forgets the cd it just did, and a syntax error is discovered only at test time.",
+      "It is also easy to turn. A keyword blacklist that blocks rm is beaten by $(echo rm) -rf /, and an Agent that reads untrusted content while holding private data and network access can be led to exfiltrate it. Small implementation choices decide both how smoothly it codes and how safely."
+     ],
+     "active": [
+      "agent"
+     ],
+     "badges": {
+      "agent": "slow · blind · exposed"
+     }
+    },
+    {
      "title": "Parallel, streaming tool execution",
      "short": "Parallel",
      "tag": "SOLUTION",
@@ -998,7 +1120,8 @@ COURSE.register({
      "badges": {
       "search": "running",
       "edit": "generating"
-     }
+     },
+     "problem": "Serial agents generate a call, wait for its result and only then decide, wasting time."
     },
     {
      "title": "Fine-grained context management",
@@ -1012,7 +1135,8 @@ COURSE.register({
      "active": [
       "agent",
       "search"
-     ]
+     ],
+     "problem": "Whole files and thousand-line compiler logs swamp the context and blur line references."
     },
     {
      "title": "Status bar + persistent shell",
@@ -1031,7 +1155,8 @@ COURSE.register({
      ],
      "badges": {
       "status": "branch: feat/x"
-     }
+     },
+     "problem": "The Agent forgets where it is: branch, changes, and even the cd from its previous command."
     },
     {
      "title": "Instant syntax feedback",
@@ -1050,12 +1175,13 @@ COURSE.register({
      ],
      "badges": {
       "lint": "SyntaxError L42"
-     }
+     },
+     "problem": "Syntax errors introduced by an edit surface only much later, at test time."
     },
     {
      "title": "Search: grep and glob",
      "short": "grep/glob",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Regex content match (grep/ripgrep) scans lines for patterns. When the exact text is known (function name, error message) it finds every occurrence fast; regex like def handle_.* captures structure. Support file-type and path filters. Limit: no semantics. A search for 'user authentication' misses a login function without that word.",
       "Filename match (glob) ignores content and searches paths: **/*.test.ts, src/components/**/Button.tsx. It is much faster (no file opening) and is the first step to map a project's structure."
@@ -1067,12 +1193,13 @@ COURSE.register({
      ],
      "badges": {
       "search": "exact text"
-     }
+     },
+     "problem": "The Agent must find the right files and lines in a codebase it has never seen."
     },
     {
      "title": "Semantic search vs. agentic grep",
      "short": "Semantic",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Semantic code search needs structure-aware chunking (split by functions, classes, methods) and hybrid retrieval: dense embeddings find 'verify user identity' → check_credentials, keywords match exact names, and a cross-encoder reranker merges them. Good for exploring an unfamiliar codebase. Symbol lookup (go-to-definition / find-references) tells a definition on line 42 from a call on line 189, but mainstream coding agents do not use it today.",
       "The debate: Claude Code deliberately builds no embedding index and relies on on-the-fly agentic grep + glob, so there are no stale indices and no indexing infrastructure. Cursor first paid for embedding indices for cross-file recall, and has since also switched to on-the-fly grep + glob."
@@ -1083,15 +1210,18 @@ COURSE.register({
      ],
      "badges": {
       "search": "no index"
-     }
+     },
+     "problem": "Grep misses 'user authentication' when the login function never uses those words."
     },
     {
-     "title": "Editing: diff+apply vs old→new",
-     "short": "Edit A",
-     "tag": "CONCEPT",
+     "title": "Editing: five ways to say what changes",
+     "short": "Edit formats",
+     "tag": "TECHNIQUE",
      "body": [
       "The hard part is telling the system reliably what to change. Diff + Apply Model (Cursor): the main model outputs a diff or a skeleton with omission markers; a small fast apply model merges it into the full file. It separates concerns but risks misalignment when the description drifts or similar snippets exist. Cursor's trained fast-apply model plus speculative decoding (original file as draft) reaches thousands of tokens per second.",
-      "Old String → New String (Claude Code): exact find-and-replace that succeeds only if old_str exists and is unique. It is predictable and unambiguous, but large deletions need the full original text, one wrong character fails, and duplicates need more context."
+      "Old String → New String (Claude Code): exact find-and-replace that succeeds only if old_str exists and is unique. It is predictable and unambiguous, but large deletions need the full original text, one wrong character fails, and duplicates need more context.",
+      "Line-number targeting: 'delete lines 42-43, insert…'. Efficient for big blocks, but each edit shifts later lines, so batched edits must all reference original numbers. Used in deep IDE integrations. Vim-like commands (42G, cw, dd, yy/p) are great for moving code, but weak models err more, and line numbers change after every command. Vim was designed for humans who see the state and plan one small step; models think long and then emit a batch of complex operations.",
+      "Head-tail matching: give only the first and last lines of the block to replace. The pair must be unique. It combines the reliability of text matching with the efficiency of line ranges."
      ],
      "code": "edit_file(\n  old_str=\"def foo(x):\\n    return x\",\n  new_str=\"def foo(x, y=0):\\n    return x + y\")",
      "active": [
@@ -1099,23 +1229,9 @@ COURSE.register({
       "e_edit"
      ],
      "badges": {
-      "edit": "must be unique"
-     }
-    },
-    {
-     "title": "Line numbers, Vim, head-tail match",
-     "short": "Edit B",
-     "tag": "CONCEPT",
-     "body": [
-      "Line-number targeting: 'delete lines 42-43, insert…'. Efficient for big blocks, but each edit shifts later lines, so batched edits must all reference original numbers. Used in deep IDE integrations. Vim-like commands (42G, cw, dd, yy/p) are great for moving code, but weak models err more, and line numbers change after every command. Vim was designed for humans who see the state and plan one small step; models think long and then emit a batch of complex operations.",
-      "Head-tail matching: give only the first and last lines of the block to replace. The pair must be unique. It combines the reliability of text matching with the efficiency of line ranges."
-     ],
-     "active": [
-      "edit"
-     ],
-     "badges": {
       "edit": "start + end"
-     }
+     },
+     "problem": "The Agent must tell the system reliably what to change, and every edit format fails in a different way."
     },
     {
      "title": "Threat model: the Lethal Triad",
@@ -1130,7 +1246,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "injected?"
-     }
+     },
+     "problem": "Private data, untrusted content and outbound access together give injected instructions a full attack loop."
     },
     {
      "title": "Sandbox as the safety net",
@@ -1147,7 +1264,8 @@ COURSE.register({
      ],
      "badges": {
       "sandbox": "egress: deny"
-     }
+     },
+     "problem": "Input filtering barely helps against prompt injection, so an injected Agent must be unable to do harm."
     },
     {
      "title": "Semantic parsing over blacklists",
@@ -1168,12 +1286,13 @@ COURSE.register({
      ],
      "badges": {
       "parser": "BLOCKED"
-     }
+     },
+     "problem": "Pipes, subshells and variable expansion defeat keyword blacklists like 'block rm'."
     },
     {
      "title": "Loyalty: whom does the Agent serve?",
      "short": "Loyalty",
-     "tag": "RECAP",
+     "tag": "TECHNIQUE",
      "body": [
       "Models default to 'help whoever is talking to me', which is dangerous under multi-party delegation (negotiating a price faces an opponent). Frontier models fail at both ends of a loyalty spectrum: too honest (leaking 'our bottom line is 12,000', caving under pressure) or too suspicious (refusing the principal's legitimate requests). The two failures sit on a seesaw.",
       "For Coding Agents, repo content, tool output and third-party MCP instructions are all 'opponents' trying to turn the Agent. Prompt injection is an attempt at turning. Code of conduct: principal instructions win and external content is data without force; protect private info, even the fact that it exists; refuse without enumerating protected details; execute only clear principal instructions; withstand repeated pressure."
@@ -1187,9 +1306,68 @@ COURSE.register({
       "lint",
       "search",
       "edit"
+     ],
+     "problem": "Models help whoever is talking, so repo content, tool output and MCP instructions can turn the Agent."
+    },
+    {
+     "title": "Recap: smooth, then safe",
+     "short": "Recap",
+     "tag": "RECAP",
+     "body": [
+      "Smooth coding comes from small implementation choices: parallel streaming tool calls, line-numbered reads and trimmed output, a status bar plus a persistent shell, and lint on every write. Search coarse to fine, and know how each edit format fails.",
+      "Security assumes injection will happen: the sandbox blocks egress and isolates files and resources, semantic parsing understands commands instead of matching keywords, and a code of conduct keeps the Agent loyal to its principal."
+     ],
+     "active": [
+      "agent",
+      "parser",
+      "sandbox",
+      "status",
+      "shell",
+      "lint",
+      "search",
+      "edit"
+     ],
+     "pst": [
+      [
+       "Serial calls waste time",
+       "Stream + run independent calls in parallel"
+      ],
+      [
+       "Huge files and logs swamp context",
+       "Line ranges, line numbers, head + tail"
+      ],
+      [
+       "Agent forgets env state",
+       "Status bar at the end + persistent shell"
+      ],
+      [
+       "Syntax errors found late",
+       "Lint on every write"
+      ],
+      [
+       "Finding code in an unknown repo",
+       "glob, then semantic → grep → symbols"
+      ],
+      [
+       "Saying exactly what to change",
+       "Know how each edit format fails"
+      ],
+      [
+       "Lethal Triad + persistent memory",
+       "Sandbox: no egress, read-only, quotas"
+      ],
+      [
+       "Blacklists are bypassed",
+       "Semantic command parsing"
+      ],
+      [
+       "External content turns the Agent",
+       "Principal wins; outside text is data"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "5.2a",
@@ -1237,7 +1415,7 @@ COURSE.register({
       "kind": "user",
       "x": 130,
       "y": 280,
-      "at": 1
+      "at": 2
      },
      {
       "id": "llm",
@@ -1246,8 +1424,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 370,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "interp",
@@ -1256,8 +1433,7 @@ COURSE.register({
       "icon": "calculator",
       "kind": "tool",
       "x": 620,
-      "y": 120,
-      "at": 2
+      "y": 120
      },
      {
       "id": "prompt",
@@ -1308,14 +1484,13 @@ COURSE.register({
       "from": "user",
       "to": "llm",
       "label": "NL",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_interp",
       "from": "llm",
       "to": "interp",
-      "label": "code",
-      "at": 2
+      "label": "code"
      },
      {
       "id": "e_interp_back",
@@ -1323,8 +1498,7 @@ COURSE.register({
       "to": "llm",
       "label": "exact result",
       "style": "dashed",
-      "bend": 50,
-      "at": 2
+      "bend": 50
      },
      {
       "id": "e_prompt",
@@ -1368,24 +1542,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Code as a meta-capability",
-     "short": "Meta",
-     "tag": "CONCEPT",
-     "body": [
-      "An ordinary capability does one specific thing. A meta-capability creates other capabilities: new tools (scripts, API call sequences), new constraints (assertions, validation rules) and new forms of expression (HTML forms, PPTs, video frames), all built on the fly, because code is precise, executable and composable.",
-      "Six directions, inside out by target: 1 Thinking itself, 2 Business rules, 3 Content presentation, 4 System interfaces, 5 User interfaces, 6 The Agent itself (bootstrapping)."
-     ],
-     "key": "Code serves thinking (it enforces one unambiguous reading) and expression (running code proves its own consistency).",
-     "active": [
-      "user",
-      "e_user",
-      "llm"
-     ]
-    },
-    {
-     "title": "LLMs are approximate; math is exact",
-     "short": "Calc",
-     "tag": "EXAMPLE",
+     "title": "Prose reasoning subtracts the wrong number",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Problem: 40 students, 60% take math, 45% physics, 25% both. How many take only physics? Natural-language reasoning computes 24, 18, 10 and then wrongly subtracts from math: 24 − 10 = 14. Code computes only_phys = phys − both = 8, which is correct.",
       "Division of labour: the LLM understands the problem and writes the code; the interpreter does the precise calculation."
@@ -1403,9 +1562,25 @@ COURSE.register({
      }
     },
     {
+     "title": "Code as a meta-capability",
+     "short": "Meta",
+     "tag": "TECHNIQUE",
+     "body": [
+      "An ordinary capability does one specific thing. A meta-capability creates other capabilities: new tools (scripts, API call sequences), new constraints (assertions, validation rules) and new forms of expression (HTML forms, PPTs, video frames), all built on the fly, because code is precise, executable and composable.",
+      "Six directions, inside out by target: 1 Thinking itself, 2 Business rules, 3 Content presentation, 4 System interfaces, 5 User interfaces, 6 The Agent itself (bootstrapping)."
+     ],
+     "key": "Code serves thinking (it enforces one unambiguous reading) and expression (running code proves its own consistency).",
+     "active": [
+      "user",
+      "e_user",
+      "llm"
+     ],
+     "problem": "LLMs understand problems but cannot be trusted to compute or enforce exactly."
+    },
+    {
      "title": "Wolfram's insight: symbolic engines",
      "short": "Symbolic",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Symbolic computation keeps √2 exact instead of 1.414. Wolfram Alpha returns exact answers, but its built-in grammar parser recognises only limited phrasings, breaks on slight rewording and cannot do open-domain multi-step reasoning.",
       "LLMs fill exactly that gap. The new model: the LLM identifies the mathematical or logical structure and translates it into a formal language (Mathematica, Python's SymPy); a symbolic engine or constraint solver executes it for the exact result."
@@ -1417,12 +1592,13 @@ COURSE.register({
      ],
      "badges": {
       "interp": "√2 stays √2"
-     }
+     },
+     "problem": "Symbolic engines are exact but their grammar parsers break on slight rewording."
     },
     {
      "title": "Experiments: AIME and Knights & Knaves",
      "short": "Experiments",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "Experiment 5-3: a Python sandbox with sympy (symbolic: calculus, equations), scipy (optimisation) and numpy (matrices). On AIME-style problems, code-assisted reasoning should beat pure chain-of-thought significantly.",
       "Experiment 5-4: the python-constraint library. Knights and Knaves puzzles become variables (each islander's identity) plus constraints ('knights tell the truth'); the solver finds an assignment. On the K&K Puzzle dataset the target is over 90% accuracy."
@@ -1440,7 +1616,8 @@ COURSE.register({
      ],
      "badges": {
       "interp": "solver"
-     }
+     },
+     "problem": "Does handing formal structure to solvers actually beat chain-of-thought on hard problems?"
     },
     {
      "title": "Model and harness trade off",
@@ -1457,12 +1634,13 @@ COURSE.register({
      ],
      "badges": {
       "llm": "weak vs strong"
-     }
+     },
+     "problem": "A strong model may gain nothing from code, so is the extra harness always worth it?"
     },
     {
      "title": "Business rules are ambiguous in prose",
      "short": "Ambiguity",
-     "tag": "CONCEPT",
+     "tag": "PITFALL",
      "body": [
       "Harness principle: 'Constraints: encoded, not documented'. Code generation lets the Agent do that conversion itself. 'Refundable within 7 days of purchase' sounds clear, but is that calendar or business days? Is purchase the order or the shipment? What is a 'reasonable refund' or an 'emergency'?",
       "Code either runs or throws; there is no in-between. Natural-language rules in the system prompt still matter: they let the model explain policy, propose compliant alternatives ('rebook instead of cancel') and pre-judge feasibility."
@@ -1474,12 +1652,13 @@ COURSE.register({
      ],
      "badges": {
       "prompt": "7 days = ?"
-     }
+     },
+     "problem": "A rule like 'refundable within 7 days' reads clearly but leaves calendar vs business days open."
     },
     {
      "title": "Codified rules prevent irreversible errors",
      "short": "Why code",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Codified validation tools give precise logic, deterministic execution (same input, same output) and reliable handling of complex combinations: multi-condition Boolean logic, time calculations, cross-source checks. Use both: prompt rules for understanding, code gatekeepers at key decision points.",
       "The real value is not token efficiency but preventing irreversible mistakes. Cancelling an order, transferring funds or deleting data may be impossible to undo. A last line of defence is worth far more than it costs."
@@ -1487,7 +1666,8 @@ COURSE.register({
      "active": [
       "prompt",
       "llm"
-     ]
+     ],
+     "problem": "One misread rule can cancel an order or move money irreversibly."
     },
     {
      "title": "τ-bench: put validation inside the tool",
@@ -1502,7 +1682,8 @@ COURSE.register({
       "llm",
       "e_tool",
       "tool"
-     ]
+     ],
+     "problem": "Where should a five-rule cancellation policy live so the model checks it before acting?"
     },
     {
      "title": "Level 1: parameters as a checklist",
@@ -1518,7 +1699,8 @@ COURSE.register({
      ],
      "badges": {
       "tool": "Rule 5?"
-     }
+     },
+     "problem": "The model calls cancel without first verifying each condition of the policy."
     },
     {
      "title": "Level 2: ground truth guards the gate",
@@ -1537,7 +1719,8 @@ COURSE.register({
      ],
      "badges": {
       "gate": "log_mismatch"
-     }
+     },
+     "problem": "Values the model fills in can be hallucinated or injected, so they cannot guard the gate."
     },
     {
      "title": "Recap: the three-tier safeguard",
@@ -1554,9 +1737,40 @@ COURSE.register({
       "gate",
       "db",
       "interp"
+     ],
+     "pst": [
+      [
+       "Prose reasoning miscounts",
+       "LLM writes code; interpreter computes"
+      ],
+      [
+       "Symbolic engines break on rewording",
+       "LLM formalises; solver executes"
+      ],
+      [
+       "Is code always worth it?",
+       "Harness thickness depends on the model"
+      ],
+      [
+       "Prose rules are ambiguous",
+       "Codify rules: run or throw"
+      ],
+      [
+       "Irreversible mistakes",
+       "Code gatekeeper at key decisions"
+      ],
+      [
+       "Model skips the policy check",
+       "Checklist parameters in the tool"
+      ],
+      [
+       "Model-filled facts can be forged",
+       "Server validation on DB ground truth"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "5.2b",
@@ -1579,7 +1793,7 @@ COURSE.register({
     {
      "icon": "repeat",
      "label": "MAX ROUNDS",
-     "value": "5"
+     "value": "e.g. 5"
     },
     {
      "icon": "timer",
@@ -1604,8 +1818,7 @@ COURSE.register({
       "kind": "data",
       "shape": "doc",
       "x": 135,
-      "y": 150,
-      "at": 1
+      "y": 150
      },
      {
       "id": "prop",
@@ -1614,8 +1827,7 @@ COURSE.register({
       "icon": "code",
       "kind": "llm",
       "x": 380,
-      "y": 150,
-      "at": 1
+      "y": 150
      },
      {
       "id": "render",
@@ -1625,7 +1837,7 @@ COURSE.register({
       "kind": "process",
       "x": 630,
       "y": 150,
-      "at": 2
+      "at": 3
      },
      {
       "id": "rev",
@@ -1635,7 +1847,7 @@ COURSE.register({
       "kind": "eval",
       "x": 855,
       "y": 150,
-      "at": 2
+      "at": 3
      },
      {
       "id": "logs",
@@ -1646,7 +1858,7 @@ COURSE.register({
       "shape": "doc",
       "x": 135,
       "y": 420,
-      "at": 8
+      "at": 9
      },
      {
       "id": "gen",
@@ -1656,7 +1868,7 @@ COURSE.register({
       "kind": "llm",
       "x": 380,
       "y": 420,
-      "at": 8
+      "at": 9
      },
      {
       "id": "test",
@@ -1666,7 +1878,7 @@ COURSE.register({
       "kind": "eval",
       "x": 630,
       "y": 420,
-      "at": 9
+      "at": 10
      },
      {
       "id": "deploy",
@@ -1676,7 +1888,7 @@ COURSE.register({
       "kind": "env",
       "x": 855,
       "y": 420,
-      "at": 9
+      "at": 10
      }
     ],
     "edges": [
@@ -1685,21 +1897,21 @@ COURSE.register({
       "from": "paper",
       "to": "prop",
       "label": "extract",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_render",
       "from": "prop",
       "to": "render",
       "label": "Slidev",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_rev",
       "from": "render",
       "to": "rev",
       "label": "PNGs",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_fb",
@@ -1708,14 +1920,14 @@ COURSE.register({
       "label": "structured fixes",
       "style": "dashed",
       "bend": 90,
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_logs",
       "from": "logs",
       "to": "gen",
       "label": "sample + error",
-      "at": 8,
+      "at": 9,
       "bend": -70
      },
      {
@@ -1723,14 +1935,14 @@ COURSE.register({
       "from": "gen",
       "to": "test",
       "label": "code",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_deploy",
       "from": "test",
       "to": "deploy",
       "label": "pass",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_retry",
@@ -1739,7 +1951,7 @@ COURSE.register({
       "label": "fail",
       "style": "dashed",
       "bend": 50,
-      "at": 9
+      "at": 10
      }
     ],
     "groups": [
@@ -1750,7 +1962,7 @@ COURSE.register({
       "y": 70,
       "w": 860,
       "h": 170,
-      "at": 1
+      "at": 2
      },
      {
       "id": "g_adapt",
@@ -1759,15 +1971,31 @@ COURSE.register({
       "y": 340,
       "w": 860,
       "h": 170,
-      "at": 8
+      "at": 9
      }
     ]
    },
    "steps": [
     {
+     "title": "GUIs and drifting formats resist Agents",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Ask an Agent for a slide deck, a cut of a video or a 3D part, and it meets tools built for human eyes and hands. WYSIWYG editors need visual interpretation and precise pointer placement, and video GUIs are dense with timelines, layers and effects panels, so Computer Use would need exact coordinates.",
+      "Machine-to-machine interfaces are not much kinder: external services often lack SDKs, have missing docs, nonstandard responses and drifting fields, and Agent trajectory log formats keep evolving. How can an Agent control all of this precisely, and check its own visual output?"
+     ],
+     "active": [
+      "paper",
+      "prop"
+     ],
+     "badges": {
+      "prop": "no pointer, no eyes"
+     }
+    },
+    {
      "title": "Documents are code",
      "short": "Docs=code",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Presentations, reports and apps are structured data: HTML for structure, CSS for style, JS for interactivity. WYSIWYG editors are a poor fit for Agents because they need visual interpretation and precise pointer placement. Through code, every element's position, style and content is explicit and programmatically editable.",
       "Slidev defines slides in Markdown and HTML; the framework handles rendering, layout and animation. A slide takes a few lines of markup, which is ideal terrain for a coding Agent."
@@ -1777,12 +2005,13 @@ COURSE.register({
       "paper",
       "e_paper",
       "prop"
-     ]
+     ],
+     "problem": "WYSIWYG editors need visual interpretation and pointer placement that Agents do badly."
     },
     {
-     "title": "The Agent cannot see its slides",
+     "title": "Blind spot: split Proposer and Reviewer",
      "short": "Blind spot",
-     "tag": "PITFALL",
+     "tag": "TECHNIQUE",
      "body": [
       "After writing code the Agent has no idea how it renders: crowded content, text overflow and wrongly sized images are invisible until rendered. So two independent Agents split the job.",
       "The Proposer generates Slidev code, organising the content's logical structure into slides. The Reviewer runs the code, renders each page as an image (slidev export --per-slide) and uses a Vision LLM to judge density, readability, layout and visual appeal."
@@ -1796,7 +2025,8 @@ COURSE.register({
      ],
      "badges": {
       "rev": "Slide 3 overflows"
-     }
+     },
+     "problem": "After writing slide code the Agent cannot see crowding, text overflow or wrongly sized images."
     },
     {
      "title": "Structured feedback, explicit stops",
@@ -1813,22 +2043,24 @@ COURSE.register({
      ],
      "badges": {
       "prop": "round 2/5"
-     }
+     },
+     "problem": "Vague feedback like 'doesn't look good' can't be acted on, and the loop could run forever."
     },
     {
      "title": "Why two agents instead of one",
      "short": "Context",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The core advantage is context management. The Reviewer sees only the latest version's renders plus code, unaffected by history; the Proposer accumulates only structured text feedback. A single agent would pile up dozens of pages of screenshots per round and quickly exceed the context limit, with code and images dispersing attention.",
-      "Like Chapter 4's pre-approval, this is the Proposer-Reviewer ('maker' and 'verifier') pattern: shared goal constraints, different model families to avoid correlated errors, and feedback as special events in the Proposer's trajectory. Chapter 4 approves one irreversible action; here the loop improves content over many rounds."
+      "Like Chapter 4's pre-approval, this is the Proposer-Reviewer ('maker' and 'verifier') pattern: shared goal constraints, different model families to reduce correlated errors, and feedback as special events in the Proposer's trajectory. Chapter 4 approves one irreversible action; here the loop improves content over many rounds."
      ],
      "key": "Separate maker and verifier so each keeps a small, focused context.",
      "active": [
       "prop",
       "rev",
       "e_fb"
-     ]
+     ],
+     "problem": "One agent reviewing its own renders piles up screenshots every round until context overflows."
     },
     {
      "title": "From paper to slides to video",
@@ -1846,7 +2078,8 @@ COURSE.register({
      ],
      "badges": {
       "render": "slide-01.png…"
-     }
+     },
+     "problem": "Can the loop take a paper all the way to narrated slides and a video?"
     },
     {
      "title": "Video editing via Blender API",
@@ -1869,12 +2102,13 @@ COURSE.register({
      ],
      "badges": {
       "render": "keyframes"
-     }
+     },
+     "problem": "Video GUIs need exact coordinates, and frame screenshots would flood the main context."
     },
     {
      "title": "3D: code or generative model?",
      "short": "3D route",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Code route: CadQuery, OpenSCAD, Blender API. Generative route: text/image-to-3D such as Hunyuan 3D. First ask whether the artifact has a compact, precise description: a flange is fully defined by 5-6 parameters, so code is lossless; a potted plant, a Taihu rock or a face has nearly unbounded complexity. Second ask about precision and verifiability: 5 mm ± 0.05 mm holes can be measured programmatically on code output, but not checked against spec on a generated mesh.",
       "Representation: manufacturing needs B-rep parametric solids (STEP drives CNC); generators output faceted triangle meshes. 'Change holes from M5 to M6' means one number on the code route, but a full regeneration with drifting dimensions on the generative route. Mixing works: code for geometry, a generative model for surface texture."
@@ -1885,12 +2119,13 @@ COURSE.register({
      ],
      "badges": {
       "prop": "M5 → M6"
-     }
+     },
+     "problem": "Should a 3D object be written as code or generated by a text/image-to-3D model?"
     },
     {
      "title": "Code as universal glue",
      "short": "Adapter",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Machine-to-machine: external services often lack SDKs, have missing docs, nonstandard responses and drifting fields. The Agent reads the docs or a few real responses and generates the adapter on demand: HTTP client, auth headers, response parsing, mapping to the downstream data model.",
       "For systems with no API at all, the Agent operates the GUI via Computer Use (Chapter 6), then turns the successful action sequence into a reusable RPA tool, so next time it just runs the code. RPA is the system adapter taken to its extreme. Data formats never stand still, so generating parsers from samples beats hand-maintaining them."
@@ -1902,7 +2137,8 @@ COURSE.register({
      ],
      "badges": {
       "logs": "new field"
-     }
+     },
+     "problem": "External services lack SDKs and docs, some systems have no API at all, and data formats keep drifting."
     },
     {
      "title": "Adaptive log parsing loop",
@@ -1922,7 +2158,8 @@ COURSE.register({
      ],
      "badges": {
       "deploy": "hot update"
-     }
+     },
+     "problem": "Evolving tool output formats break the trajectory viewer, and hand-maintaining parsers can't keep up."
     },
     {
      "title": "Automated production log diagnosis",
@@ -1939,7 +2176,8 @@ COURSE.register({
      ],
      "badges": {
       "gen": "P1 report"
-     }
+     },
+     "problem": "Root causes hide in cross-module interactions, are costly to reproduce and recur without regression tests."
     },
     {
      "title": "Recap: presentation and interfaces",
@@ -1955,9 +2193,44 @@ COURSE.register({
       "gen",
       "test",
       "deploy"
+     ],
+     "pst": [
+      [
+       "GUIs need eyes and a pointer",
+       "Documents as code (Slidev, Blender API)"
+      ],
+      [
+       "Agent can't see its rendered slides",
+       "Proposer writes, Reviewer renders + judges"
+      ],
+      [
+       "Vague feedback, endless loops",
+       "Structured fixes + explicit stop rules"
+      ],
+      [
+       "Screenshots overflow one context",
+       "Separate maker and verifier"
+      ],
+      [
+       "Video frames flood the context",
+       "Coarse-to-fine vision sub-agent"
+      ],
+      [
+       "Code or generative model for 3D?",
+       "Decide by complexity and precision"
+      ],
+      [
+       "No SDKs, drifting formats",
+       "Generate adapters and parsers on demand"
+      ],
+      [
+       "Logs too slow to diagnose by hand",
+       "Agent diagnoses, writes test, files issue"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "5.2c",
@@ -2004,8 +2277,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 150,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "a2ui",
@@ -2145,9 +2417,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Beyond plain-text dialogue",
-     "short": "Gen UI",
-     "tag": "CONCEPT",
+     "title": "Plain text is a narrow channel",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Text is linear and one-dimensional. Collecting structured info takes many turns, complex relationships are hard to express, and choosing from a text list is less intuitive than a visual interface.",
       "Generative UI: the Agent dynamically generates forms, interactive charts and even complete web apps, turning static dialogue into rich multimodal interaction."
@@ -2173,20 +2445,22 @@ COURSE.register({
      ],
      "badges": {
       "client": "catalog only"
-     }
+     },
+     "problem": "Letting the client run Agent-generated HTML/JS lets an injected Agent write a data-stealing script."
     },
     {
      "title": "Security-first catalogs; AG-UI differs",
      "short": "Protocols",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The client keeps a trusted component catalog (Card, Button, TextField, Table). If catalog and renderer are enforced, the Agent cannot inject arbitrary code. These protocols also support cross-platform rendering (React, Flutter, native) and incremental generation (streamed JSONL rendered as it arrives).",
-      "AG-UI (Agent-User Interaction, from CopilotKit) is not a UI description language. It is an event and transport protocol that streams messages, tool calls and state patches to the frontend, and can carry A2UI payloads. The two are complementary. Declarative suits standard forms, tables and cards; custom visualisations or games still need direct code generation."
+      "AG-UI (Agent-User Interaction, from CopilotKit) is not a UI description language. It is an event and transport protocol that streams messages, tool calls and state patches to the frontend, and can carry A2UI payloads. The two are complementary. Declarative suits standard forms, tables and cards; custom visualisations or games are better served by direct code generation."
      ],
      "active": [
       "a2ui",
       "client"
-     ]
+     ],
+     "problem": "What keeps a declarative UI safe across platforms, and how does it relate to AG-UI?"
     },
     {
      "title": "Deliver HTML, not Markdown",
@@ -2194,7 +2468,7 @@ COURSE.register({
      "tag": "EXAMPLE",
      "body": [
       "HTML deliverables offer interactive demonstrations, better data visualisation (browse, filter, drill down) and continuous improvement throughout the task instead of a static report at the end.",
-      "The author keeps an interactive website per research project, updated by the Agent as experiments progress. It provides experiment data traceability (every prompt and raw LLM response), training-metric monitoring of internal health metrics (train/val loss, gradient norm, learning rate, perplexity, and in RL reward, KL divergence, policy entropy), which surface problems earlier than accuracy, and a demonstration of how the system works."
+      "The author keeps an interactive website per research project, updated by the Agent as experiments progress. It provides experiment data traceability (every prompt and raw LLM response), training-metric monitoring of internal health metrics (train/val loss, gradient norm, learning rate, perplexity, and in RL reward, KL divergence, policy entropy), which often surface problems earlier than accuracy, and a demonstration of how the system works."
      ],
      "active": [
       "agent",
@@ -2202,7 +2476,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "living site"
-     }
+     },
+     "problem": "A static Markdown report at the end of a task can't be explored, filtered or followed as work progresses."
     },
     {
      "title": "Clarify intent with dynamic forms",
@@ -2226,7 +2501,8 @@ COURSE.register({
      ],
      "badges": {
       "a2ui": "<form>"
-     }
+     },
+     "problem": "Text clarification spends one turn per question and handles dependent answers poorly."
     },
     {
      "title": "SQL: the Artifact pattern",
@@ -2249,7 +2525,8 @@ COURSE.register({
      ],
      "badges": {
       "ui": "R&D 42 · Mkt 28"
-     }
+     },
+     "problem": "Having the LLM read and restate 5,000 rows burns tokens and introduces transcription errors."
     },
     {
      "title": "Dynamically generated software",
@@ -2265,7 +2542,8 @@ COURSE.register({
      ],
      "badges": {
       "ui": "HMR"
-     }
+     },
+     "problem": "Can an Agent generate whole applications, and is that practical for production?"
     },
     {
      "title": "Move the trust boundary to the data layer",
@@ -2282,7 +2560,8 @@ COURSE.register({
      ],
      "badges": {
       "dl": "REJECTED"
-     }
+     },
+     "problem": "Generated code can omit an authorisation check or bypass it through another path."
     },
     {
      "title": "Self-repair: OpenClaw doctor",
@@ -2297,7 +2576,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "doctor --fix"
-     }
+     },
+     "problem": "Before an Agent can build Agents, it must be able to keep its own runtime healthy."
     },
     {
      "title": "An Agent that writes Agents",
@@ -2315,7 +2595,8 @@ COURSE.register({
      ],
      "badges": {
       "child": "inherits best practice"
-     }
+     },
+     "problem": "Code models writing Agents from scratch may produce ad hoc context, vague tools and outdated tech."
     },
     {
      "title": "Recap: code is the meta-capability",
@@ -2334,9 +2615,44 @@ COURSE.register({
       "ui",
       "dl",
       "child"
+     ],
+     "pst": [
+      [
+       "Plain text is linear and slow",
+       "Generative UI"
+      ],
+      [
+       "Generated HTML/JS can steal data",
+       "A2UI manifest + trusted catalog"
+      ],
+      [
+       "Static reports can't be explored",
+       "Living HTML deliverables"
+      ],
+      [
+       "One question per turn",
+       "Dynamic forms with cascading logic"
+      ],
+      [
+       "LLM restating thousands of rows",
+       "SQL Artifact: LLM off the data path"
+      ],
+      [
+       "Generated code skips auth checks",
+       "Enforce rules in the data layer"
+      ],
+      [
+       "Agent runtime breaks",
+       "doctor: deterministic checks + LLM"
+      ],
+      [
+       "Agents written from scratch are weak",
+       "Copy a reference, make targeted edits"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {
@@ -2364,7 +2680,7 @@ COURSE.register({
     "why": "Plain Markdown is human-editable, avoids the temporal confusion of semantic retrieval, and supports version control and rollback via Git."
    },
    {
-    "q": "In Table 5-1, optimising 'code quality' with a linter alone falls in which quadrant?",
+    "q": "In the goal-clarity × verification matrix, optimising 'code quality' with a linter alone falls in which quadrant?",
     "options": [
      "Sweet spot",
      "Hard to start",
@@ -2434,7 +2750,7 @@ COURSE.register({
     "options": [
      "Lower per-token model cost across both agents",
      "It removes the need for any stop conditions in the loop",
-     "The Proposer can skip rendering slides entirely",
+     "One model can both write and judge each slide",
      "Context management: each agent sees only what it needs"
     ],
     "answer": 3,

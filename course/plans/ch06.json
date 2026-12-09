@@ -1,0 +1,145 @@
+{
+  "chapter": 6,
+  "lessons": [
+    {
+      "id": "6.1",
+      "steps": [
+        { "from": 3, "tag": "PROBLEM", "short": "Problem" },
+        { "from": 6, "tag": "PITFALL", "title": "The real world does not wait its turn", "problem": "Synchronous rounds assume nothing happens between the question and the answer." },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "If the world won't take turns, what can we change when the model itself is fixed?" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "What have earlier chapters already changed about the two spaces, and what did they leave untouched?" },
+        { "from": 4, "tag": "TECHNIQUE", "problem": "Text-only observation and token-only action cannot hear a voice, see a screen or move a joint." },
+        { "from": 5, "tag": "TECHNIQUE", "problem": "An Agent that must fetch every observation and finish every action within one turn cannot be interrupted." },
+        { "from": 7, "tag": "EXAMPLE", "problem": "How do the two axes play out when events arrive over days, or speech over milliseconds?" },
+        { "from": 8, "tag": "EXAMPLE", "problem": "What changes when the screen moves between frames, or sensors stream every millisecond?" },
+        { "from": 9, "pst": [
+          ["The world doesn't freeze while it thinks", "Drop the turn-taking premise"],
+          ["Turn-taking is just an interface habit", "Native async + sync compatibility"],
+          ["Model is fixed", "Redefine observation and action spaces"],
+          ["Ch. 2-5 grew only the content", "Add two more axes"],
+          ["Text in, tokens out", "Modality: voice, screen, sensors, motion"],
+          ["One turn, no interruptions", "Timing: pushed, interruptible, preemptible"],
+          ["Four scenarios, four timescales", "One control skeleton, shared primitives"]
+        ] }
+      ]
+    },
+    {
+      "id": "6.2",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "A checkout counter can't be a secretary", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "Polling for new messages is inefficient, and a synchronous loop has no place for events that arrive mid-task." },
+        { "from": 3, "tag": "EXAMPLE", "problem": "Time-driven Heartbeat polling gives a live phone call no immediate path in, so the user may be alerted too late and the rep hangs up." },
+        { "from": 4, "tag": "TECHNIQUE", "problem": "Which tools let the world wake the Agent instead of the Agent burning tokens checking?" },
+        { "from": 5, "tag": "TECHNIQUE", "problem": "In a plain ReAct session the Agent can only answer, never reach the user on its own." },
+        { "from": 6, "problem": "An Agent running the user's own accounts exposes the user's whole digital identity on one error." },
+        { "from": 7, "tag": "TECHNIQUE", "problem": "A synchronous interface can't take events at any moment, and unlabelled inputs invite prompt injection." },
+        { "from": 8, "problem": "Should a new event stop the current task, wait for it, or run alongside it?" },
+        { "from": 9, "problem": "Interfaces that demand every tool call get its result break when an interruption arrives mid-tool." },
+        { "from": 10, "tag": "EXAMPLE", "problem": "A tool named phone_call implies the call is done, and models tend to answer only the last event in a batch." },
+        { "from": 11, "tag": "TECHNIQUE", "problem": "Placeholders are a workaround: what changes when the model natively supports async calls and steering?" },
+        { "from": 12, "pst": [
+          ["One-at-a-time checkout counter", "Event-driven, interruptible secretary"],
+          ["Polling misses and wastes", "Event stream + queue + router"],
+          ["Time-driven only (Cron, Heartbeat)", "Real-time channels push events"],
+          ["World can't wake the Agent", "set_timer, monitor_shell, connect_channel"],
+          ["Agent can't reach the user", "Messaging tools by urgency"],
+          ["Personal accounts at risk", "Virtual identity + isolated VMs"],
+          ["Mid-round events; inputs confused", "Structured events, safe points"],
+          ["Cancel, queue or parallel?", "Urgency router picks the strategy"],
+          ["Sync format breaks mid-tool", "Placeholders and task handles"],
+          ["Native async ≠ reliable use", "Check ownership, resumption, all updates"]
+        ] }
+      ]
+    },
+    {
+      "id": "6.3",
+      "steps": [
+        { "new": {
+          "title": "Voice Agents lag and misjudge turns",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Speaking is roughly four times faster than typing, and in a voice conversation the user may interrupt at any moment. Yet most commercial voice assistants still run a serial pipeline in which each stage waits for the one before: even with no load a short reply takes about 0.95-2.3 s, and production queueing multiplies that 2-5x.",
+            "Deciding who has the floor is a guess too. A pause while the user reads out a string of digits can be mistaken for end of turn, acknowledgments are not interrupts, and noise is misread as speech. How can a voice Agent respond in time, hand over naturally, and still think hard enough to be right?"
+          ],
+          "active": ["user"],
+          "badges": { "user": "waits ~1-2.3 s" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "Treating voice as text read aloud ignores interruptions, timing and mid-call tool use." },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "Which architecture should carry a voice conversation, given latency, cost and observability?" },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "How do most commercial voice assistants work today, and where does waiting creep in?" },
+        { "from": 4, "problem": "Roughly how much latency does a serial pipeline add, before and after real load?" },
+        { "from": 5, "problem": "Serial perception stacks latency, loses hesitation and emotion, and splits names across chunks." },
+        { "from": 6, "tag": "TECHNIQUE", "problem": "Whisper's encoder needs a complete audio segment, so truly streaming ASR needs model-level support." },
+        { "from": 7, "tag": "TECHNIQUE", "problem": "Cascades lose tone, emotion and ambient sound when audio becomes plain text." },
+        { "from": 8, "tag": "TECHNIQUE", "problem": "Omni models still rely on VAD turns, so pauses, backchannels and noise are misread." },
+        { "from": 9, "problem": "A model fast enough to keep the conversation alive is not smart enough for hard questions." },
+        { "from": 10, "tag": "SOLUTION", "problem": "Two separately thinking brains contradict each other or pass advice only indirectly." },
+        { "from": 11, "problem": "TTS that is too smooth, with too few pauses, sounds artificial." },
+        { "from": 12, "pst": [
+          ["Voice ≠ text read aloud", "Continuous, interruptible loop"],
+          ["Which architecture?", "Cascade vs Omni vs full-duplex"],
+          ["Serial waits stack: 0.95-2.3 s idle", "Streaming ASR, speculative LLM, chunked TTS"],
+          ["Whisper can't truly stream", "Streaming audio models emit events"],
+          ["Text loses tone and emotion", "End-to-end Omni models"],
+          ["VAD misjudges turns", "Full-duplex: floor is a model decision"],
+          ["Fast model isn't smart enough", "Fast foreground + slow background"],
+          ["Two brains contradict", "Advisor via status bar, or unified model"],
+          ["Speech sounds artificial", "Control markers drive TTS prosody"]
+        ] }
+      ]
+    },
+    {
+      "id": "6.4",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "Understanding a screen ≠ completing a task", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "A model that understands a screenshot still needs a defined way to move the mouse and type." },
+        { "from": 3, "problem": "Not everything is a click: commands and file edits need their own tools, and each screenshot-think-click cycle is slow." },
+        { "from": 4, "tag": "TECHNIQUE", "problem": "The model must say where to click, and naming exact coordinates is hard." },
+        { "from": 5, "problem": "Segmentation-based marks can miss elements or add false positives." },
+        { "from": 6, "problem": "Coordinate predictions shift systematically when the screen resolution differs from training." },
+        { "from": 7, "problem": "With DOM indexing, visual marks and coordinates all available, which should an Agent use where?" },
+        { "from": 8, "tag": "TECHNIQUE", "problem": "An Agent that looks every 3-5 s with no ears misses video, short notifications and meeting audio." },
+        { "from": 9, "problem": "Even successful Agents take more steps and wait longer than people, because they re-plan after every click." },
+        { "from": 10, "problem": "Why hasn't Computer Use taken over phones, where everyone already taps through apps?" },
+        { "from": 11, "pst": [
+          ["Seeing ≠ completing the task", "Perceive-Think-Act loop, re-confirm"],
+          ["How does the model act?", "computer + bash + editor tools"],
+          ["Where to click?", "Set-of-Mark: grounding as multiple choice"],
+          ["Segmentation misses elements", "DOM / accessibility indexing"],
+          ["Coordinates shift with resolution", "Aspect-ratio-aware scaling"],
+          ["Misses what happens between frames", "AOI: keyframes + gated audio"],
+          ["Re-planning after every click", "World model predicts next state"],
+          ["Mobile apps block Agents", "Business-model conflict; no short-term fix"]
+        ] }
+      ]
+    },
+    {
+      "id": "6.5",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "Every action changes the next frame", "short": "Problem" },
+        { "from": 2, "problem": "When a robot fails the desk task, is the cheap arm or the algorithm to blame?" },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "High-level latency drags down control, and control detail floods the planner." },
+        { "from": 4, "problem": "'Tidy up the desk' cannot go straight to an action model, and one failed grasp shouldn't restart everything." },
+        { "from": 5, "problem": "Can a model loop replace the human teleoperator, and what does it still lack?" },
+        { "from": 6, "tag": "TECHNIQUE", "problem": "A pick(red_cup) call names the desired state change, not the motion that achieves it." },
+        { "from": 7, "problem": "A model infers 1-10 times per second, while a controller may update tens to thousands of times." },
+        { "from": 8, "problem": "Why can't a VLA alone handle a cup it has never seen, or foresee what its action will cause?" },
+        { "from": 9, "problem": "A VLA answers 'what to do now' but cannot judge what may happen afterwards." },
+        { "from": 10, "problem": "Does checking or predicting actually beat generating the whole action sequence once?" },
+        { "from": 11, "tag": "PITFALL", "problem": "Lighting, friction, noise and latency on the real robot can break motions that were stable in simulation." },
+        { "from": 12, "pst": [
+          ["Every action changes the next frame", "Keep closing the loop"],
+          ["Hardware or algorithm?", "Teleop + ideal simulator set the ceiling"],
+          ["Planning and control interfere", "Layer the stack by timescale"],
+          ["Long tasks, local failures", "Plan with checkpoints, bounded skills"],
+          ["Turning a skill into motion", "VLA: tokens vs continuous trajectories"],
+          ["Inference slower than control", "Action chunking (smooth vs reactive)"],
+          ["VLA can't foresee consequences", "World model ranks candidate actions"],
+          ["Open-loop carries failures to the end", "Re-observe; fresh verify_state decides"],
+          ["Sim success ≠ real success", "Visual variation + real calibration"]
+        ] }
+      ]
+    }
+  ]
+}

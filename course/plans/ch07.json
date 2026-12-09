@@ -1,0 +1,292 @@
+{
+  "chapter": 7,
+  "lessons": [
+    {
+      "id": "7.1",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "Building an Agent doesn't mean it works", "short": "Problem" },
+        { "from": 2, "problem": "Real users don't volunteer the cause of a fault, so a simulated user must not either." },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "A simulated user that follows the Agent's lead will confirm a fix that never happened." },
+        { "from": 4, "tag": "TECHNIQUE", "problem": "How do you plant a fault that the Agent cannot find just by querying its own database?" },
+        { "from": 5, "tag": "TECHNIQUE", "problem": "What exactly counts as success for this ticket, and which checks enter the reward?" },
+        { "from": 6, "problem": "What does a real run look like when both the Agent and the user hold tools?" },
+        { "from": 7, "problem": "A run that scores 1.0 can still break the policy it was given." },
+        { "from": 8, "problem": "Why does a failed run fail when the correcting evidence is already in context?" },
+        { "from": 9, "pst": [
+          ["Does the Agent actually work?", "Evaluate model + Harness; swap models"],
+          ["Users don't volunteer the cause", "known_info as a knowledge boundary"],
+          ["Simulator agrees with the Agent", "Grounded behavioral spec"],
+          ["Fault visible from the database", "Initial state partitioned by side"],
+          ["What counts as success?", "Four layers, reward_basis per task"],
+          ["Only the Agent can act", "Dual control: the user has tools too"],
+          ["1.0 hides a policy violation", "Production evals must also locate the fault"],
+          ["Evidence read but ignored", "Inspect failed trajectories"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.2",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "How do we credit an Agent that can succeed in principle but not every time?" },
+        { "from": 3, "problem": "When is a single success out of many attempts already valuable?" },
+        { "from": 4, "problem": "Can products win with low success rates on complex tasks?" },
+        { "from": 5, "tag": "TECHNIQUE", "problem": "A refund Agent that succeeds once in k tries still fails real users on the other tries." },
+        { "from": 6, "problem": "How far apart can the two metrics be for the same Agent?" },
+        { "from": 7, "problem": "'Run k times' is ambiguous, and retrying actions with side effects is not harmless." },
+        { "from": 8, "pst": [
+          ["0.8 means nothing on its own", "Define success by business tolerance"],
+          ["Showing what's possible", "Pass@k any pass; Best@k best score"],
+          ["Ceilings for discovery and demos", "A human picks the best of k"],
+          ["Business needs zero slips", "Pass^k: every run passes"],
+          ["Same p, very different numbers", "1 − (1 − p)^k vs p^k"],
+          ["Ambiguous k, side-effect retries", "State k; sample in a sandbox"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.3",
+      "steps": [
+        { "new": {
+          "title": "A test you can't rerun proves nothing",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Once the metric is settled, a score still means nothing unless the run can be repeated. If the database and the device do not start from the same point each time, or if the simulated user is improvised by ad-hoc prompting, two runs of the same Agent are not comparable, and a difference between two Agents is not evidence. And if one high-level tool quietly solves the whole task, the score no longer tests the Agent's planning at all.",
+            "The telecom task already contains everything a repeatable environment needs. What are those parts, and what breaks when one of them is missing?"
+          ],
+          "active": ["agent"],
+          "badges": { "agent": "same input, same result?" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "What turns a one-off demo run into an experiment you can run again?" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "If the simulated user is improvised by prompt instead of defined in the test record, runs don't face the same counterpart." },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "Leftover database and device changes make each run start from a different point." },
+        { "from": 4, "problem": "A tool that does too much absorbs the planning and reasoning you meant to test." },
+        { "from": 5, "tag": "TECHNIQUE", "problem": "Without fixed checks and a termination rule, a run has no defined score or end." },
+        { "from": 6, "tag": "TECHNIQUE", "problem": "Coding, data analysis and math tasks have no conversational counterpart to simulate." },
+        { "from": 7, "tag": "TECHNIQUE", "problem": "Environments differ in whether state persists across turns and whether isolation is needed." },
+        { "from": 8, "problem": "Checking state alone misses whether the Agent told the user the right thing." },
+        { "from": 9, "pst": [
+          ["A run you can't repeat proves nothing", "A repeatable apparatus"],
+          ["Improvised counterpart", "Dataset: one record = one test case"],
+          ["Runs start from different points", "Resettable state (initialization_actions)"],
+          ["One tool solves the task", "Atomic tools on both sides"],
+          ["No defined score or end", "Rubric + interaction protocol"],
+          ["No user to simulate", "Tool-only environments"],
+          ["State and isolation needs differ", "Verifiers' four environment types"],
+          ["State hides what was said", "Verify action and guidance"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.4",
+      "steps": [
+        { "new": {
+          "title": "A careless dataset gives misleading scores",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "The environment is the stage; the dataset is the script, and building a high-quality script is very hard. An Agent can claim success when nothing happened, tasks can leak into training data, and vague instructions or too strict or too lenient checks creep in: SWE-bench Verified ended up eliminating 71% of tasks, and OSWorld surfaced 300+ issues in 15 months.",
+            "Even a clean public score is not a product decision: +2 points on GAIA bears no necessary relation to your refund success rate. How should tasks be sourced, verified, tiered, protected and maintained?"
+          ],
+          "active": ["evalset"],
+          "badges": { "evalset": "score ≠ signal" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "Which design choices (task source, environment, verifier) set one benchmark apart from another?" },
+        { "from": 2, "problem": "An Agent can write an expansive report claiming success when nothing happened." },
+        { "from": 3, "problem": "A file that exists or a claim of completion is not proof the work actually took effect." },
+        { "from": 4, "problem": "A single-difficulty set goes stale as models improve and says little about why failures happen." },
+        { "from": 5, "problem": "Easy, uniform tasks don't test hard skills or whether the Agent holds firm under pressure." },
+        { "from": 6, "problem": "Public tasks end up in training data, so a model can recall answers instead of solving them." },
+        { "from": 7, "problem": "Even a carefully built benchmark ships flaws that show up only after release." },
+        { "from": 8, "problem": "How much does quality control cost, and is it worth it?" },
+        { "from": 9, "problem": "Public benchmark scores rarely translate into decisions about your own product." },
+        { "from": 10, "pst": [
+          ["Headline scores hide dataset flaws", "Borrow benchmark design techniques"],
+          ["Benchmarks differ in design", "Compare source, env and verifier"],
+          ["Agent claims success falsely", "Verify facts: FAIL_TO_PASS + PASS_TO_PASS"],
+          ["Superficial artifacts look done", "Deep state checks (OSWorld, T-Bench)"],
+          ["Sets go stale, failures opaque", "Diagnostic difficulty tiers"],
+          ["No pressure or misdirection tests", "Wide ranges + trap tasks"],
+          ["Tasks leak into training", "Unretrievable answers, templates, canary"],
+          ["Flaws found after release", "Repeated repair rounds; QC filtering"],
+          ["Public scores ≠ product decisions", "In-house set + production regressions"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.5",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "A 0 score doesn't say what went wrong", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "Many production judgments, like whether a complaint reply is well worded, can't be written as assertions." },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "Open-ended outputs have no standard answer, and human review doesn't scale." },
+        { "from": 4, "problem": "Vague criteria let judges reward length or keyword stuffing instead of correctness." },
+        { "from": 5, "problem": "Does rubric judging actually separate competing systems and explain why one loses?" },
+        { "from": 6, "problem": "An Agent judged by its own model family may learn that judge's preferences and blind spots, so its scores look fine." },
+        { "from": 7, "tag": "TECHNIQUE", "problem": "In a failed trajectory, later errors are often just chain reactions of the first error that sent it off course." },
+        { "from": 8, "problem": "A one-sentence 'reason for failure' can't be checked, aggregated or traced to its true origin." },
+        { "from": 9, "problem": "State-only assertions miss runs where the actions were right but the report was wrong." },
+        { "from": 10, "problem": "End-to-end replays are close to production but can't isolate the decision that failed." },
+        { "from": 11, "tag": "TECHNIQUE", "problem": "When even the scoring dimensions resist definition, how do we rank systems?" },
+        { "from": 12, "pst": [
+          ["A 0 doesn't say why", "Shift right along the verifiability spectrum"],
+          ["Judgments that can't be asserted", "Assert what you can; judge the rest"],
+          ["No standard answer, review can't scale", "LLM-as-a-Judge against a Rubric"],
+          ["Judges favor length, keywords", "Rubric principles + hallucination veto"],
+          ["Judge shares the Agent's blind spots", "Multi-source heterogeneous judges"],
+          ["Errors cascade from one cause", "Attribute the first error"],
+          ["Prose failure reasons", "Structured records, rules first"],
+          ["Right actions, wrong report", "Check communication, not just state"],
+          ["E2E can't localize", "Trajectory-prefix regression tasks"],
+          ["No absolute standard", "Pairwise comparison + Elo"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.6",
+      "steps": [
+        { "from": 9, "tag": "PROBLEM", "title": "A cheaper model beats yours on benchmarks", "short": "Problem" },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "Throughput and latency figures are tangled, and long thinking can make a model feel slow." },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "Average latency hides the minority of requests that suffer severe slowdowns." },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "A cheap per-token price can still cost more per task through retries." },
+        { "from": 4, "problem": "Rate limits and robustness also matter, and a single score at a fixed budget can't show long-horizon ability." },
+        { "from": 6, "tag": "TECHNIQUE", "problem": "Two models with similar scores can still behave differently: explore first or edit early." },
+        { "from": 7, "tag": "TECHNIQUE", "problem": "Agent costs grow faster than the number of rounds." },
+        { "from": 8, "problem": "Do cost optimizations like caching and compression add up when combined?" },
+        { "from": 5, "problem": "Routing 'simple-looking' requests to a light model can produce wrong decisions." },
+        { "from": 10, "pst": [
+          ["New model wins public benchmarks", "Rerun your own eval set in hours"],
+          ["Latency numbers are tangled", "Prefill → TTFT, decode → tokens/s"],
+          ["Averages hide slow requests", "Measure p95 and thinking latency"],
+          ["Cheap tokens, costly tasks", "Cost per task + right success metric"],
+          ["Scores omit limits and long horizons", "Rate limits + budget curves"],
+          ["Same score, different behavior", "Measure the action threshold"],
+          ["Costs grow non-linearly", "Account for resent context and tools"],
+          ["Savings don't add up", "Measure combined levers end to end"],
+          ["Router misroutes easy-looking asks", "Validate the model mix"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.7",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "73% vs 70% may be pure noise", "short": "Problem" },
+        { "from": 2, "problem": "Subtracting two independent success rates leaves task-difficulty variance in the comparison." },
+        { "from": 3, "problem": "How does a paired comparison look in code?" },
+        { "from": 4, "tag": "TECHNIQUE", "problem": "One run per configuration, or a few dozen tasks, can't separate a 2-3 point gain from noise." },
+        { "from": 5, "problem": "Test many variants at once and one may look significant by chance alone." },
+        { "from": 6, "pst": [
+          ["73% vs 70% may be noise", "Standard error and confidence interval"],
+          ["Task difficulty swamps the diff", "Paired analysis: McNemar / bootstrap"],
+          ["Single runs vary", "3-5 seeds; report mean and spread"],
+          ["Small gains on small sets", "Enlarge n: SE shrinks as 1/√n"],
+          ["Many variants, false positives", "Tighter threshold; independent rerun"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.8",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "You can't open an Agent and watch it", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "Without recorded runs, teams guess at failures and can't spot the costly outliers." },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "What data model captures a branching run of LLM calls, tool calls and retrievals?" },
+        { "from": 4, "problem": "Traces in one vendor's own format lock analysis to that vendor." },
+        { "from": 5, "problem": "Traces alone don't close the loop from spotting an issue to A/B testing and versioning the fix." },
+        { "from": 6, "problem": "A static eval set drifts away from what real users actually do." },
+        { "from": 7, "pst": [
+          ["The Agent's run is opaque", "Infer from logs, metrics and traces"],
+          ["Guessing at failures and cost", "Replayable traces show where and why"],
+          ["Branching runs are hard to record", "Trace = tree of spans"],
+          ["Vendor lock-in", "OpenTelemetry + OpenInference"],
+          ["Traces don't close the loop", "Platforms: dashboards, A/B, prompts"],
+          ["Eval set drifts from reality", "Anonymized failures → regression tests"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.9",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "A drop may be the evaluator, not the Agent", "short": "Problem" },
+        { "from": 2, "problem": "An 88% headline hides which tasks fail and why." },
+        { "from": 3, "problem": "Is the Wi-Fi failure a navigation-knowledge gap that more instructions can fix?" },
+        { "from": 4, "problem": "If the prompt isn't the bottleneck, is the Agent missing what it needs to see?" },
+        { "from": 5, "problem": "The full UI tree fixed success but cost about 2.5× the tokens." },
+        { "from": 6, "tag": "TECHNIQUE", "problem": "Why could each round's result be attributed to one cause, and what does that teach?" },
+        { "from": 7, "problem": "4/4 on a four-task slice tempts you to claim system-wide success." },
+        { "from": 8, "pst": [
+          ["A drop may be the evaluator's fault", "Check the eval system first"],
+          ["88% hides a failing cluster", "Read failure clusters, replay traces"],
+          ["Is it missing knowledge?", "H1 prompt: 25% → 25%, no gain"],
+          ["Is it missing observation?", "H5 UI tree: 25% → 100%"],
+          ["Fix costs 2.5× tokens", "H5C compact tree: tokens halved"],
+          ["Attributing each change", "One variable per round"],
+          ["Slice success over-claimed", "Gate on a full 116-task rerun"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.10",
+      "steps": [
+        { "new": {
+          "title": "Which change actually made it better?",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "External evaluation says how good an Agent product is, but not which change made it better. A product ships thinking mode, context compression, automatic memory and background tasks, and its system prompt changes from commit to commit. Does each feature truly improve the experience, or just feel useful? Did the last prompt edit help or hurt?",
+            "Answering needs experiments built into the product itself, and data to run them on, even though Agents handle sensitive content."
+          ],
+          "active": ["product"],
+          "badges": { "product": "which change helped?" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "Outside-in evaluation can't attribute a gain or loss to one feature or change." },
+        { "from": 2, "problem": "Features that once helped may no longer be needed as models evolve, yet nobody checks." },
+        { "from": 3, "tag": "TECHNIQUE", "problem": "An offline set can't show a change's effect on real users, and with/without hides the best dose." },
+        { "from": 4, "problem": "Optimizing what you change, like plan length, can hurt what you care about, like session cost." },
+        { "from": 5, "problem": "Experiments, gradual rollout and emergency shutoff can't wait for a redeploy." },
+        { "from": 6, "problem": "The system prompt drives behavior yet often lacks version control and regression tests." },
+        { "from": 7, "problem": "Evaluation needs data, but Agents handle sensitive content such as code and file paths." },
+        { "from": 8, "pst": [
+          ["Which change helped?", "Internal, in-product evaluation"],
+          ["Features may be dead weight", "Ablation switch → bare-model baseline"],
+          ["Effect on real users unknown", "A/B with progressive variants"],
+          ["Optimizing the wrong metric", "Target metric + guardrails"],
+          ["Experiments need redeploys", "Compile-time + runtime feature flags"],
+          ["Prompt changes go untested", "Renderable, versioned prompts in CI"],
+          ["Data collection risks privacy", "Typed, audited analytics values"]
+        ] }
+      ]
+    },
+    {
+      "id": "7.11",
+      "steps": [
+        { "new": {
+          "title": "Training can't practice on the real world",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Post-training (Chapter 8) needs the Agent to practice the same kinds of tasks over and over. The real world cannot host that: it has perfect fidelity but is non-resettable, and hitting real APIs brings bans and side effects.",
+            "An evaluation set needs only a few thousand runs to draw conclusions; training must feed millions of interactions, each from a clean state, without letting the Agent simply memorize the configurations. What must an evaluation environment become to serve training?"
+          ],
+          "active": ["sim"],
+          "badges": { "sim": "millions of episodes?" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE", "problem": "Evaluation environments run thousands of times; training needs a place to practice millions of times." },
+        { "from": 2, "tag": "TECHNIQUE", "problem": "Reinforcement learning needs an automatic score for every episode." },
+        { "from": 3, "problem": "Residual state between episodes contaminates gradients, and slow environments make training infeasible." },
+        { "from": 4, "tag": "TECHNIQUE", "problem": "Higher fidelity costs throughput: where on the spectrum should training run?" },
+        { "from": 5, "problem": "Real APIs bring bans and side effects, and serial execution is far too slow." },
+        { "from": 6, "problem": "What does a simulation environment look like for physical manipulation?" },
+        { "from": 7, "problem": "Policies trained in one fixed simulation break under real lighting, physics and latency." },
+        { "from": 8, "pst": [
+          ["Can't practice on the real world", "Simulation environments"],
+          ["Training needs a reward", "The validator is the reward (RLVR)"],
+          ["Dirty state, slow episodes", "Clean resets + massive throughput"],
+          ["Fidelity vs scalability", "Place the env deliberately on the spectrum"],
+          ["Real APIs: bans, side effects", "Replayable MCP sandbox (AWorld)"],
+          ["Physical manipulation", "Physics-engine sim (RoboTwin2)"],
+          ["Sim-to-real gap", "Moderate domain randomization"]
+        ] }
+      ]
+    }
+  ]
+}

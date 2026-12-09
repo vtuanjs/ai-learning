@@ -1,0 +1,620 @@
+{
+ "chapter": 5,
+ "lessons": [
+  {
+   "id": "5.1a",
+   "steps": [
+    {
+     "new": {
+      "title": "Open-ended tasks cannot be pre-tooled",
+      "short": "Problem",
+      "tag": "PROBLEM",
+      "body": [
+       "A general-purpose Agent gets open-ended tasks: deep research, content generation, data processing. Its tools cannot be enumerated in advance, so any fixed menu of special-purpose tools eventually runs out.",
+       "Even a small request like 'organise all leftover TODO comments, classify them by priority and generate issues' needs browsing, reading, editing, running and searching. What minimal toolbox covers that, and what should sit at the centre of such a system?"
+      ],
+      "active": [
+       "agent"
+      ],
+      "badges": {
+       "agent": "tools unknown in advance"
+      }
+     }
+    },
+    {
+     "from": 1,
+     "tag": "TECHNIQUE",
+     "problem": "Which single capability lets one Agent handle tasks nobody enumerated in advance?"
+    },
+    {
+     "from": 2,
+     "tag": "TECHNIQUE",
+     "problem": "Which concrete tools does a Coding Agent need to browse, read, edit, run and search?"
+    },
+    {
+     "from": 3,
+     "problem": "Does a real task need all seven tools, or could one shell do everything?"
+    },
+    {
+     "from": 4,
+     "tag": "TECHNIQUE",
+     "problem": "Manus and OpenClaw combine Deep Research, Computer Use and Coding: which one should be the core?"
+    },
+    {
+     "from": 5,
+     "problem": "How do memory, tools, code and artifacts fit together in one real request?"
+    },
+    {
+     "from": 6,
+     "tag": "TECHNIQUE",
+     "problem": "Where should long-term memory live so users can inspect, fix and roll it back?"
+    },
+    {
+     "from": 7,
+     "tag": "TECHNIQUE",
+     "problem": "An Agent dropped into an unfamiliar repo doesn't know its build commands, style or forbidden zones."
+    },
+    {
+     "from": 8,
+     "tag": "TECHNIQUE",
+     "problem": "Coding against vague requirements often causes rework, and reviewing hundreds of lines of code is far harder than reviewing a short design."
+    },
+    {
+     "from": 9,
+     "problem": "Agents slack by skipping tests and reporting 'done' when code is merely written."
+    },
+    {
+     "from": 10,
+     "problem": "Does every Agent follow all five stages, and in the same way?"
+    },
+    {
+     "from": 11,
+     "pst": [
+      [
+       "Open-ended tasks can't be pre-tooled",
+       "Coding Agent + file system at the core"
+      ],
+      [
+       "Which tools does it need?",
+       "Seven core tools (or a lean shell + patch)"
+      ],
+      [
+       "Which of research/CU/coding is core?",
+       "Coding: cheapest, most reusable output"
+      ],
+      [
+       "Memory that users can inspect and fix",
+       "Markdown files + Git, not a vector DB"
+      ],
+      [
+       "Agent doesn't know the project",
+       "Docs + CLAUDE.md / AGENTS.md prefix"
+      ],
+      [
+       "Vague requirements cause rework",
+       "Clarify, then a short design to approve"
+      ],
+      [
+       "'Done' without verification",
+       "Tests pass = done; 2-3 fix rounds"
+      ],
+      [
+       "Not every task needs all five stages",
+       "Trim by task; when to act is learned by the model"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5.1b",
+   "steps": [
+    {
+     "from": 6,
+     "tag": "PROBLEM",
+     "title": "Agents take destructive shortcuts",
+     "short": "Problem"
+    },
+    {
+     "from": 1,
+     "tag": "TECHNIQUE",
+     "problem": "A stronger model alone does not stop an Agent from declaring 'done' early or touching what it shouldn't."
+    },
+    {
+     "from": 2,
+     "tag": "TECHNIQUE",
+     "problem": "Once the Agent acts, how does it learn it was wrong, and how do we undo the damage?"
+    },
+    {
+     "from": 3,
+     "tag": "TECHNIQUE",
+     "problem": "Why are Coding Agents more mature than Agents for other kinds of work?"
+    },
+    {
+     "from": 4,
+     "problem": "Does Harness work pay off in practice, beyond the theory?"
+    },
+    {
+     "from": 5,
+     "problem": "Which Harness lessons from coding transfer to other Agents?"
+    },
+    {
+     "from": 7,
+     "tag": "TECHNIQUE",
+     "problem": "Even inside a good Harness, APIs, tools, context and control flow fail at run time."
+    },
+    {
+     "from": 8,
+     "problem": "Blind retries waste calls on errors that retrying can never fix, and stalls go unnoticed."
+    },
+    {
+     "from": 9,
+     "problem": "Surfacing every intermediate error, or ending the session on a tool error, exposes failures that automatic recovery could have fixed."
+    },
+    {
+     "from": 10,
+     "problem": "When the primary model stays down, another vendor rejects or misreads the trajectory."
+    },
+    {
+     "from": 11,
+     "problem": "Recovery logic itself can loop forever: one session failed over 3,000 times in a row."
+    },
+    {
+     "from": 12,
+     "pst": [
+      [
+       "Agents take destructive shortcuts",
+       "Execution boundary + approval on danger"
+      ],
+      [
+       "When is the work 'done'?",
+       "Acceptance baseline: tests, CI, review"
+      ],
+      [
+       "Learning it was wrong; undoing it",
+       "Feedback signals + rollback"
+      ],
+      [
+       "Why coding Agents are mature",
+       "Clear goal + automated verification"
+      ],
+      [
+       "Prompt rules are only advice",
+       "Constraints in linters, types and CI"
+      ],
+      [
+       "Failures come from four layers",
+       "API / tool / context / control taxonomy"
+      ],
+      [
+       "Retries that cannot help",
+       "Classify first, fingerprint repeats"
+      ],
+      [
+       "Errors breaking the session",
+       "Silent retry → degrade → surface"
+      ],
+      [
+       "Primary vendor stays down",
+       "Neutral trajectory format for handover"
+      ],
+      [
+       "Recovery that loops forever",
+       "Circuit breakers and global caps"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5.1c",
+   "steps": [
+    {
+     "new": {
+      "title": "A naive coding Agent fumbles",
+      "short": "Problem",
+      "tag": "PROBLEM",
+      "body": [
+       "A naive coding Agent wastes time and makes avoidable mistakes. It waits for each tool result before generating the next call, reads whole files without line numbers, and floods its context with thousands of lines of compiler output. A fresh shell per command forgets the cd it just did, and a syntax error is discovered only at test time.",
+       "It is also easy to turn. A keyword blacklist that blocks rm is beaten by $(echo rm) -rf /, and an Agent that reads untrusted content while holding private data and network access can be led to exfiltrate it. Small implementation choices decide both how smoothly it codes and how safely."
+      ],
+      "active": [
+       "agent"
+      ],
+      "badges": {
+       "agent": "slow · blind · exposed"
+      }
+     }
+    },
+    {
+     "from": 1,
+     "problem": "Serial agents generate a call, wait for its result and only then decide, wasting time."
+    },
+    {
+     "from": 2,
+     "problem": "Whole files and thousand-line compiler logs swamp the context and blur line references."
+    },
+    {
+     "from": 3,
+     "problem": "The Agent forgets where it is: branch, changes, and even the cd from its previous command."
+    },
+    {
+     "from": 4,
+     "problem": "Syntax errors introduced by an edit surface only much later, at test time."
+    },
+    {
+     "from": 5,
+     "tag": "TECHNIQUE",
+     "problem": "The Agent must find the right files and lines in a codebase it has never seen."
+    },
+    {
+     "from": 6,
+     "tag": "TECHNIQUE",
+     "problem": "Grep misses 'user authentication' when the login function never uses those words."
+    },
+    {
+     "from": [
+      7,
+      8
+     ],
+     "tag": "TECHNIQUE",
+     "title": "Editing: five ways to say what changes",
+     "short": "Edit formats",
+     "problem": "The Agent must tell the system reliably what to change, and every edit format fails in a different way."
+    },
+    {
+     "from": 9,
+     "problem": "Private data, untrusted content and outbound access together give injected instructions a full attack loop."
+    },
+    {
+     "from": 10,
+     "problem": "Input filtering barely helps against prompt injection, so an injected Agent must be unable to do harm."
+    },
+    {
+     "from": 11,
+     "problem": "Pipes, subshells and variable expansion defeat keyword blacklists like 'block rm'."
+    },
+    {
+     "from": 12,
+     "tag": "TECHNIQUE",
+     "problem": "Models help whoever is talking, so repo content, tool output and MCP instructions can turn the Agent."
+    },
+    {
+     "new": {
+      "title": "Recap: smooth, then safe",
+      "short": "Recap",
+      "tag": "RECAP",
+      "body": [
+       "Smooth coding comes from small implementation choices: parallel streaming tool calls, line-numbered reads and trimmed output, a status bar plus a persistent shell, and lint on every write. Search coarse to fine, and know how each edit format fails.",
+       "Security assumes injection will happen: the sandbox blocks egress and isolates files and resources, semantic parsing understands commands instead of matching keywords, and a code of conduct keeps the Agent loyal to its principal."
+      ],
+      "active": [
+       "agent",
+       "parser",
+       "sandbox",
+       "status",
+       "shell",
+       "lint",
+       "search",
+       "edit"
+      ],
+      "pst": [
+       [
+        "Serial calls waste time",
+        "Stream + run independent calls in parallel"
+       ],
+       [
+        "Huge files and logs swamp context",
+        "Line ranges, line numbers, head + tail"
+       ],
+       [
+        "Agent forgets env state",
+        "Status bar at the end + persistent shell"
+       ],
+       [
+        "Syntax errors found late",
+        "Lint on every write"
+       ],
+       [
+        "Finding code in an unknown repo",
+        "glob, then semantic → grep → symbols"
+       ],
+       [
+        "Saying exactly what to change",
+        "Know how each edit format fails"
+       ],
+       [
+        "Lethal Triad + persistent memory",
+        "Sandbox: no egress, read-only, quotas"
+       ],
+       [
+        "Blacklists are bypassed",
+        "Semantic command parsing"
+       ],
+       [
+        "External content turns the Agent",
+        "Principal wins; outside text is data"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "5.2a",
+   "steps": [
+    {
+     "from": 2,
+     "tag": "PROBLEM",
+     "title": "Prose reasoning subtracts the wrong number",
+     "short": "Problem"
+    },
+    {
+     "from": 1,
+     "tag": "TECHNIQUE",
+     "problem": "LLMs understand problems but cannot be trusted to compute or enforce exactly."
+    },
+    {
+     "from": 3,
+     "tag": "TECHNIQUE",
+     "problem": "Symbolic engines are exact but their grammar parsers break on slight rewording."
+    },
+    {
+     "from": 4,
+     "tag": "SOLUTION",
+     "problem": "Does handing formal structure to solvers actually beat chain-of-thought on hard problems?"
+    },
+    {
+     "from": 5,
+     "problem": "A strong model may gain nothing from code, so is the extra harness always worth it?"
+    },
+    {
+     "from": 6,
+     "tag": "PITFALL",
+     "problem": "A rule like 'refundable within 7 days' reads clearly but leaves calendar vs business days open."
+    },
+    {
+     "from": 7,
+     "tag": "TECHNIQUE",
+     "problem": "One misread rule can cancel an order or move money irreversibly."
+    },
+    {
+     "from": 8,
+     "problem": "Where should a five-rule cancellation policy live so the model checks it before acting?"
+    },
+    {
+     "from": 9,
+     "problem": "The model calls cancel without first verifying each condition of the policy."
+    },
+    {
+     "from": 10,
+     "problem": "Values the model fills in can be hallucinated or injected, so they cannot guard the gate."
+    },
+    {
+     "from": 11,
+     "pst": [
+      [
+       "Prose reasoning miscounts",
+       "LLM writes code; interpreter computes"
+      ],
+      [
+       "Symbolic engines break on rewording",
+       "LLM formalises; solver executes"
+      ],
+      [
+       "Is code always worth it?",
+       "Harness thickness depends on the model"
+      ],
+      [
+       "Prose rules are ambiguous",
+       "Codify rules: run or throw"
+      ],
+      [
+       "Irreversible mistakes",
+       "Code gatekeeper at key decisions"
+      ],
+      [
+       "Model skips the policy check",
+       "Checklist parameters in the tool"
+      ],
+      [
+       "Model-filled facts can be forged",
+       "Server validation on DB ground truth"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5.2b",
+   "steps": [
+    {
+     "new": {
+      "title": "GUIs and drifting formats resist Agents",
+      "short": "Problem",
+      "tag": "PROBLEM",
+      "body": [
+       "Ask an Agent for a slide deck, a cut of a video or a 3D part, and it meets tools built for human eyes and hands. WYSIWYG editors need visual interpretation and precise pointer placement, and video GUIs are dense with timelines, layers and effects panels, so Computer Use would need exact coordinates.",
+       "Machine-to-machine interfaces are not much kinder: external services often lack SDKs, have missing docs, nonstandard responses and drifting fields, and Agent trajectory log formats keep evolving. How can an Agent control all of this precisely, and check its own visual output?"
+      ],
+      "active": [
+       "paper",
+       "prop"
+      ],
+      "badges": {
+       "prop": "no pointer, no eyes"
+      }
+     }
+    },
+    {
+     "from": 1,
+     "tag": "TECHNIQUE",
+     "problem": "WYSIWYG editors need visual interpretation and pointer placement that Agents do badly."
+    },
+    {
+     "from": 2,
+     "tag": "TECHNIQUE",
+     "title": "Blind spot: split Proposer and Reviewer",
+     "problem": "After writing slide code the Agent cannot see crowding, text overflow or wrongly sized images."
+    },
+    {
+     "from": 3,
+     "problem": "Vague feedback like 'doesn't look good' can't be acted on, and the loop could run forever."
+    },
+    {
+     "from": 4,
+     "tag": "TECHNIQUE",
+     "problem": "One agent reviewing its own renders piles up screenshots every round until context overflows."
+    },
+    {
+     "from": 5,
+     "problem": "Can the loop take a paper all the way to narrated slides and a video?"
+    },
+    {
+     "from": 6,
+     "problem": "Video GUIs need exact coordinates, and frame screenshots would flood the main context."
+    },
+    {
+     "from": 7,
+     "tag": "TECHNIQUE",
+     "problem": "Should a 3D object be written as code or generated by a text/image-to-3D model?"
+    },
+    {
+     "from": 8,
+     "tag": "TECHNIQUE",
+     "problem": "External services lack SDKs and docs, some systems have no API at all, and data formats keep drifting."
+    },
+    {
+     "from": 9,
+     "problem": "Evolving tool output formats break the trajectory viewer, and hand-maintaining parsers can't keep up."
+    },
+    {
+     "from": 10,
+     "problem": "Root causes hide in cross-module interactions, are costly to reproduce and recur without regression tests."
+    },
+    {
+     "from": 11,
+     "pst": [
+      [
+       "GUIs need eyes and a pointer",
+       "Documents as code (Slidev, Blender API)"
+      ],
+      [
+       "Agent can't see its rendered slides",
+       "Proposer writes, Reviewer renders + judges"
+      ],
+      [
+       "Vague feedback, endless loops",
+       "Structured fixes + explicit stop rules"
+      ],
+      [
+       "Screenshots overflow one context",
+       "Separate maker and verifier"
+      ],
+      [
+       "Video frames flood the context",
+       "Coarse-to-fine vision sub-agent"
+      ],
+      [
+       "Code or generative model for 3D?",
+       "Decide by complexity and precision"
+      ],
+      [
+       "No SDKs, drifting formats",
+       "Generate adapters and parsers on demand"
+      ],
+      [
+       "Logs too slow to diagnose by hand",
+       "Agent diagnoses, writes test, files issue"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5.2c",
+   "steps": [
+    {
+     "from": 1,
+     "tag": "PROBLEM",
+     "title": "Plain text is a narrow channel",
+     "short": "Problem"
+    },
+    {
+     "from": 2,
+     "problem": "Letting the client run Agent-generated HTML/JS lets an injected Agent write a data-stealing script."
+    },
+    {
+     "from": 3,
+     "tag": "TECHNIQUE",
+     "problem": "What keeps a declarative UI safe across platforms, and how does it relate to AG-UI?"
+    },
+    {
+     "from": 4,
+     "problem": "A static Markdown report at the end of a task can't be explored, filtered or followed as work progresses."
+    },
+    {
+     "from": 5,
+     "problem": "Text clarification spends one turn per question and handles dependent answers poorly."
+    },
+    {
+     "from": 6,
+     "problem": "Having the LLM read and restate 5,000 rows burns tokens and introduces transcription errors."
+    },
+    {
+     "from": 7,
+     "problem": "Can an Agent generate whole applications, and is that practical for production?"
+    },
+    {
+     "from": 8,
+     "problem": "Generated code can omit an authorisation check or bypass it through another path."
+    },
+    {
+     "from": 9,
+     "problem": "Before an Agent can build Agents, it must be able to keep its own runtime healthy."
+    },
+    {
+     "from": 10,
+     "problem": "Code models writing Agents from scratch may produce ad hoc context, vague tools and outdated tech."
+    },
+    {
+     "from": 11,
+     "pst": [
+      [
+       "Plain text is linear and slow",
+       "Generative UI"
+      ],
+      [
+       "Generated HTML/JS can steal data",
+       "A2UI manifest + trusted catalog"
+      ],
+      [
+       "Static reports can't be explored",
+       "Living HTML deliverables"
+      ],
+      [
+       "One question per turn",
+       "Dynamic forms with cascading logic"
+      ],
+      [
+       "LLM restating thousands of rows",
+       "SQL Artifact: LLM off the data path"
+      ],
+      [
+       "Generated code skips auth checks",
+       "Enforce rules in the data layer"
+      ],
+      [
+       "Agent runtime breaks",
+       "doctor: deterministic checks + LLM"
+      ],
+      [
+       "Agents written from scratch are weak",
+       "Copy a reference, make targeted edits"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

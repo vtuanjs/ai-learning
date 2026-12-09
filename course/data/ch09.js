@@ -43,8 +43,7 @@ COURSE.register({
       "kind": "data",
       "shape": "doc",
       "x": 150,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "env",
@@ -193,9 +192,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "The capability paradox",
-     "short": "Paradox",
-     "tag": "CONCEPT",
+     "title": "Ten thousand runs, the same mistakes",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Today's Agents can solve unseen complex tasks zero-shot, yet after ten thousand similar tasks they may still repeat tomorrow the mistakes they made on day one. A deployed model does not change its parameters after inference; in-context learning, state maintenance, and compression help only within the current task.",
       "Storing conversations in memory is not learning new behavior. Raw trajectories are lengthy and mix effective strategies with accidental successes, incorrect attributions, and untrusted inputs. A hundred trajectories in a vector store can be retrieved, but nothing compares them to find which steps recur across successes."
@@ -211,10 +210,10 @@ COURSE.register({
     {
      "title": "Continual evolution, not self-training",
      "short": "Evolution",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Why not let the model train itself after every task? Production rarely gives clean signals: user satisfaction does not imply compliance, and local updates can cause forgetting, policy drift, or safety degradation. Unverified feedback and Prompt injection could become entrenched and amplify. Periodic foundation-model training, meanwhile, cannot promptly absorb each Agent's private rules and tool changes.",
-      "So the book builds continual evolution around the model: execute task, record trajectory, form signals (outcome, process, quality), generate candidate updates (knowledge, instructions, programs, parameters), then verify and release with regression, canary, and rollback (Figure 9-1)."
+      "So the book builds continual evolution around the model: execute task, record trajectory, form signals (outcome, process, quality), generate candidate updates (knowledge, instructions, programs, parameters), then verify and release with regression, canary, and rollback."
      ],
      "key": "Only updates that change later behavior and pass verification count as continual evolution. Every modification is first a candidate version.",
      "changes": [
@@ -229,12 +228,13 @@ COURSE.register({
      ],
      "active": [
       "traj"
-     ]
+     ],
+     "problem": "Letting the model retrain itself online on raw feedback entrenches noise, injections and drift."
     },
     {
      "title": "Layer 1: the outcome verifier",
      "short": "Outcome",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Evaluating a trajectory answers three questions in order: was the task completed, was it completed in an allowed manner, and was the user well served? The bottom layer reads test results, database states, and tool returns.",
       "A Coding Agent runs tests, type checks, and performance benchmarks; a refund Agent queries the order status and actual refund amount. These signals come from real environmental state and are more reliable than the model's description of its own behavior, so this is the layer to build first."
@@ -248,14 +248,15 @@ COURSE.register({
      ],
      "badges": {
       "outcome": "build first"
-     }
+     },
+     "problem": "Before learning anything, we must know whether the task was really completed; the model's own account can't tell us."
     },
     {
      "title": "Layer 2: the process verifier",
      "short": "Process",
-     "tag": "PITFALL",
+     "tag": "TECHNIQUE",
      "body": [
-      "A correct outcome does not imply a correct process. Deleting failing test cases also makes tests pass. Telling a user 'We will issue your refund within seven days; please be patient' may buy temporary satisfaction without any refund happening.",
+      "A correct outcome does not imply a correct process. Deleting failing test cases also makes tests pass. Telling a user 'We will issue your refund within seven days; please be patient' may buy temporary satisfaction.",
       "The process verifier checks business rules, permissions, and action sequences, distinguishing an achieved outcome from one achieved by an allowed path. Policy stores, permission tables, and action traces can be stated precisely, so this layer too can be judged by code."
      ],
      "active": [
@@ -267,12 +268,13 @@ COURSE.register({
      },
      "dim": [
       "env"
-     ]
+     ],
+     "problem": "Tests pass after the failing tests are deleted: a correct outcome can hide a forbidden process."
     },
     {
      "title": "Layer 3: quality via LLM Rubric",
      "short": "Quality",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The top layer asks whether the user was well served: was customer service patient, did it offer compliant alternatives, did a research report find the key evidence, is the text natural and concise? These do not decide completion but shape experience.",
       "Use LLM-as-a-Judge from Chapter 7: define the Rubric in advance and require the verifier to score each item and cite trajectory evidence."
@@ -286,14 +288,15 @@ COURSE.register({
      },
      "dim": [
       "env"
-     ]
+     ],
+     "problem": "Completion and rule compliance say nothing about whether the user was actually well served."
     },
     {
      "title": "Seven dimensions for customer service",
-     "short": "Table 9-1",
+     "short": "7 dimensions",
      "tag": "EXAMPLE",
      "body": [
-      "Table 9-1 expands the layers into seven scorable dimensions. Outcome layer: task outcome (final state, tool results). Process layer: rule compliance (policy repo, action trace), privacy boundaries (response text, data-access records), promise-action consistency (responses vs tool logs).",
+      "The layers expand into seven scorable dimensions. Outcome layer: task outcome (final state, tool results). Process layer: rule compliance (policy repo, action trace), privacy boundaries (response text, data-access records), promise-action consistency (responses vs tool logs).",
       "Quality layer: expression quality (natural, no templated phrasing) and compliant alternatives (allowed workaround when the plan was infeasible). Factual reliability spans two layers: claims matchable against tool returns are checked by code; the rest by the Rubric."
      ],
      "active": [
@@ -305,7 +308,8 @@ COURSE.register({
       "outcome": "1 dim",
       "process": "3 dims",
       "rubric": "2 dims + 1 shared"
-     }
+     },
+     "problem": "How do three abstract layers become concrete scores for a customer-service Agent?"
     },
     {
      "title": "Output shape decides learnability",
@@ -323,7 +327,8 @@ COURSE.register({
       "e_pe",
       "e_re",
       "e_es"
-     ]
+     ],
+     "problem": "A single overall score says how one run went, but not what to change or where."
     },
     {
      "title": "Allow the verifier to abstain",
@@ -340,7 +345,8 @@ COURSE.register({
      ],
      "badges": {
       "excluded": "not learned"
-     }
+     },
+     "problem": "With thin evidence, a guessed verdict hardens into a 'fact' that later stages learn from."
     },
     {
      "title": "Recap: signals before updates",
@@ -356,9 +362,40 @@ COURSE.register({
       "rubric",
       "evalnode",
       "signal"
+     ],
+     "pst": [
+      [
+       "Agents repeat day-one mistakes; logs aren't learning",
+       "Evaluate, compare, generalize, validate evidence"
+      ],
+      [
+       "Online self-training entrenches noise and drift",
+       "Continual evolution: candidates verified, then released"
+      ],
+      [
+       "Did the task really get done?",
+       "Outcome verifier reads real environment state"
+      ],
+      [
+       "Right outcome via a forbidden path",
+       "Process verifier checks rules, permissions by code"
+      ],
+      [
+       "Was the user well served?",
+       "LLM Rubric scores each item, cites evidence"
+      ],
+      [
+       "One score doesn't say what to change",
+       "4 elements: result, per-dim verdict, location, label"
+      ],
+      [
+       "Low-confidence verdicts pollute learning",
+       "Let the verifier abstain; exclude those cases"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "9.2a",
@@ -399,8 +436,7 @@ COURSE.register({
       "icon": "zap",
       "kind": "eval",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "route",
@@ -409,8 +445,7 @@ COURSE.register({
       "icon": "split",
       "kind": "process",
       "x": 350,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "know",
@@ -486,8 +521,7 @@ COURSE.register({
      {
       "id": "e_sr",
       "from": "signal",
-      "to": "route",
-      "at": 1
+      "to": "route"
      },
      {
       "id": "e_rk",
@@ -551,9 +585,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Signals say change, not where",
-     "short": "Where?",
-     "tag": "CONCEPT",
+     "title": "A signal says change, but not where",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Learning signals indicate that an Agent should change but not where. The primary basis for choosing is not how long an experience has persisted but whether the target capability can be naturally represented by a particular medium.",
       "First question: can the capability be fully expressed as facts, language rules, or programs? Stability, cost, and update frequency decide the deployment, not whether something could in principle be parameterized."
@@ -567,10 +601,10 @@ COURSE.register({
     {
      "title": "Four complementary carriers",
      "short": "Carriers",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Knowledge (facts, experience, exceptions): fast updates, traceable, on-demand retrieval, but depends on retrieval and correct application. Prompt and Skill (judgment principles expressible in language): interpretable, controllable scope, but prone to bloat, conflict, or being ignored.",
-      "Programs and Harness (deterministic procedures, hard constraints): testable, stable, cheap to run, but costly to develop. Model parameters (perception, style, implicit strategy): strong generalization and low inference overhead, but high update and regression cost (Table 9-2)."
+      "Programs and Harness (deterministic procedures, hard constraints): testable, stable, cheap to run, but costly to develop. Model parameters (perception, style, implicit strategy): strong generalization and low inference overhead, but high update and regression cost."
      ],
      "key": "Not a one-way ladder but four complementary carriers: easy-to-update and traceable at one end, internalized and cheap at inference at the other.",
      "active": [
@@ -582,7 +616,8 @@ COURSE.register({
       "e_ri",
       "e_rp",
       "e_rm"
-     ]
+     ],
+     "problem": "Facts, language rules, procedures and implicit skills differ in kind; no single medium holds all of them well."
     },
     {
      "title": "One capability, several carriers",
@@ -602,12 +637,13 @@ COURSE.register({
       "know": "guidelines",
       "prog": "risk score",
       "params": "lesions"
-     }
+     },
+     "problem": "Must a capability live in exactly one carrier?"
     },
     {
      "title": "Knowledge: action experience",
      "short": "Knowledge",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The lightest form of evolution organizes recurring experience into retrievable documents. It shares storage and retrieval with Chapter 3 but differs in source: Chapter 3 extracts 'what the user and world are like'; here we extract 'what should be done under which conditions' from action trajectories and outcomes.",
       "'This airline requires special meals to be reserved 24 hours in advance' is domain knowledge. 'Check the special-meal deadline before booking, to avoid discovering after payment that it cannot be fulfilled' is action experience."
@@ -623,7 +659,8 @@ COURSE.register({
      ],
      "badges": {
       "know": "what to do when"
-     }
+     },
+     "problem": "Lessons recurring across trajectories are lost unless written down as 'what to do under which conditions'."
     },
     {
      "title": "Three data layers, two stages",
@@ -640,7 +677,8 @@ COURSE.register({
       "instr",
       "prog",
       "params"
-     ]
+     ],
+     "problem": "Raw trajectories are too long and noisy to be knowledge, and one lucky success must not change the Agent at once."
     },
     {
      "title": "Five-step distillation, GAIA style",
@@ -661,12 +699,13 @@ COURSE.register({
      ],
      "badges": {
       "know": "support threshold"
-     }
+     },
+     "problem": "A naive system vectorizes a summary after one success, treating reflection as evidence."
     },
     {
      "title": "Instructions: system prompt learning",
      "short": "Prompts",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Knowledge is material to consult; Prompts and Skills prescribe how to act. Promote experience to an instruction only when many trajectories expose the same strategic error and it can be stated clearly. System Prompt applies to every task; a Skill loads on demand; the Harness enforces hard constraints.",
       "Karpathy calls this System Prompt Learning: leave one clear sentence for your future self. DSPy, OPRO, and GEPA optimize prompts offline in batch. In production, prefer a minimal diff with provenance and fast rollback, tested on the boundary set that triggered the failure (must improve) and a retention set that already works (must not regress)."
@@ -682,12 +721,13 @@ COURSE.register({
       "know",
       "prog",
       "params"
-     ]
+     ],
+     "problem": "Knowledge is only consulted; a strategic error repeated across many trajectories needs a rule that prescribes action."
     },
     {
      "title": "tau2-bench: escalation into rules",
      "short": "Escalation",
-     "tag": "EXAMPLE",
+     "tag": "SOLUTION",
      "body": [
       "The tau2-bench telecom policy governs escalation with just two principles: escalate only when the request is outside the Agent's scope, and try your best first. With a weaker model, after a tool error the Agent retries and then escalates; 19 of 20 derivation tasks ended that way.",
       "A model induced a handful of executable rules from those 19 failed trajectories, appended to the policy. On disjoint transfer tasks the pass rate rose from 12.3% to 19.3%, breaking no previously passing task. Overstepping into user-side tools and calls with missing parameters both fell by roughly 80% (Experiment 9-2)."
@@ -704,7 +744,8 @@ COURSE.register({
      ],
      "badges": {
       "gate": "0 regressions"
-     }
+     },
+     "problem": "With a weaker model, the telecom Agent retried and escalated after tool errors in 19 of 20 derivation tasks."
     },
     {
      "title": "What the derivation teaches",
@@ -712,7 +753,7 @@ COURSE.register({
      "tag": "PITFALL",
      "body": [
       "Evidence decides the rule: failure summaries alone yield 'don't keep calling a tool that returns the same error'; adding an inventory of Agent vs user tools yields 'network, SIM, and APN checks belong to the user's device'. The second identifies who is responsible.",
-      "Models treat observed behavior as correct: first-version rules said 'escalate after three failed calls', writing failure into the spec, since escalation always counts as failure. And defects are simple: the Agent called the lookup tool with 'Please provide your phone number' as the parameter five times. It knew to ask the user; it addressed the sentence to the tool."
+      "Models treat observed behavior as correct: first-version rules said 'escalate after three failed calls', writing failure into the spec, since escalation always counts as failure. And defects are often surprisingly simple: the Agent called the lookup tool with 'Please provide your phone number' as the parameter five times. It knew to ask the user; it addressed the sentence to the tool."
      ],
      "key": "Derived artifacts cannot be released directly; they must pass verification independent of whatever produced them.",
      "active": [
@@ -723,7 +764,8 @@ COURSE.register({
      ],
      "badges": {
       "cand": "bad rule"
-     }
+     },
+     "problem": "Rules induced by a model can miss who is responsible, or write observed failure into the spec."
     },
     {
      "title": "Airline prompts and clarification Skill",
@@ -740,7 +782,8 @@ COURSE.register({
      ],
      "badges": {
       "instr": "scoped trigger"
-     }
+     },
+     "problem": "Agents escalate disputes without checking policy, and ask clarifying questions too little or too much."
     },
     {
      "title": "Recap: write knowledge, then rules",
@@ -756,9 +799,40 @@ COURSE.register({
       "instr",
       "cand",
       "gate"
+     ],
+     "pst": [
+      [
+       "A signal says change, not where",
+       "Choose the carrier by how the capability is represented"
+      ],
+      [
+       "One medium can't hold every capability",
+       "Four carriers: knowledge, instructions, programs, params"
+      ],
+      [
+       "Recurring lessons get lost",
+       "Knowledge docs: what to do under which conditions"
+      ],
+      [
+       "Raw logs are noisy; one success misleads",
+       "3 data layers; offline distillation with support threshold"
+      ],
+      [
+       "Repeated strategic error",
+       "Promote to Prompt/Skill as a minimal, sourced diff"
+      ],
+      [
+       "tau2 Agent escalates after tool errors",
+       "Induced rules: 12.3% to 19.3%, 0 regressions"
+      ],
+      [
+       "Derived rules can be wrong",
+       "Verify independently on boundary + retention sets"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "9.2b",
@@ -799,8 +873,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 130,
-      "y": 400,
-      "at": 1
+      "y": 400
      },
      {
       "id": "capture",
@@ -809,8 +882,7 @@ COURSE.register({
       "icon": "video",
       "kind": "data",
       "x": 130,
-      "y": 130,
-      "at": 1
+      "y": 130
      },
      {
       "id": "param",
@@ -820,7 +892,7 @@ COURSE.register({
       "kind": "process",
       "x": 340,
       "y": 130,
-      "at": 2
+      "at": 3
      },
      {
       "id": "checks",
@@ -830,7 +902,7 @@ COURSE.register({
       "kind": "eval",
       "x": 550,
       "y": 130,
-      "at": 3
+      "at": 4
      },
      {
       "id": "validate",
@@ -840,7 +912,7 @@ COURSE.register({
       "kind": "eval",
       "x": 760,
       "y": 130,
-      "at": 3
+      "at": 4
      },
      {
       "id": "library",
@@ -851,7 +923,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 760,
       "y": 400,
-      "at": 3
+      "at": 4
      },
      {
       "id": "replay",
@@ -861,7 +933,7 @@ COURSE.register({
       "kind": "tool",
       "x": 550,
       "y": 400,
-      "at": 4
+      "at": 5
      },
      {
       "id": "invalid",
@@ -871,7 +943,7 @@ COURSE.register({
       "kind": "warn",
       "x": 340,
       "y": 400,
-      "at": 5
+      "at": 6
      }
     ],
     "edges": [
@@ -880,39 +952,39 @@ COURSE.register({
       "from": "agent",
       "to": "capture",
       "label": "explore",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_cp",
       "from": "capture",
       "to": "param",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_pc",
       "from": "param",
       "to": "checks",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_cv",
       "from": "checks",
       "to": "validate",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_vl",
       "from": "validate",
       "to": "library",
       "label": "all pass",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_lr",
       "from": "library",
       "to": "replay",
       "label": "match",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_ri",
@@ -920,7 +992,7 @@ COURSE.register({
       "to": "invalid",
       "label": "check fails",
       "style": "dashed",
-      "at": 5,
+      "at": 6,
       "bend": 70
      },
      {
@@ -929,7 +1001,7 @@ COURSE.register({
       "to": "agent",
       "label": "fallback",
       "style": "dashed",
-      "at": 5,
+      "at": 6,
       "bend": 70
      }
     ],
@@ -941,15 +1013,32 @@ COURSE.register({
       "y": 60,
       "w": 600,
       "h": 150,
-      "at": 2
+      "at": 3
      }
     ]
    },
    "steps": [
     {
+     "title": "Re-reasoning the same path every time",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "The first time it sends an email, a multimodal Agent finds compose, recipient, subject, body, and send. The next email follows exactly the same path, yet without a stored program the Agent rediscovers it from pixels and DOM, step by step. That repeated exploration is pure waste.",
+      "Knowledge documents and Prompts (9.2a) cannot fix this, and some capabilities are hard to write down at all: medical-image understanding, natural speech prosody, or removing a formulaic 'AI feel' are difficult to compress into a few rules or workflows."
+     ],
+     "key": "Some experience should stop being reread and start being executed; some must be internalized because it cannot be written down.",
+     "active": [
+      "agent",
+      "capture"
+     ],
+     "badges": {
+      "agent": "rediscovers every time"
+     }
+    },
+    {
      "title": "Compile experience into programs",
      "short": "Programs",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "When experience describes operations that are stable, repetitive, and verifiable, rereading docs and reasoning each time is wasteful. Compile it into workflows, tools, or Harness code, turning a one-time exploration into a repeatable program.",
       "The modifiable objects go beyond new tools: at the operation layer, parameterized browser workflows and API adapters; at the control layer, routing, retries, circuit breakers, context compression; at the validation layer, parameter checks, state validators, regression tests; at the architecture layer, adding a Reviewer Agent or rewiring planning and execution."
@@ -958,7 +1047,8 @@ COURSE.register({
       "agent",
       "capture",
       "e_ac"
-     ]
+     ],
+     "problem": "Stable, repetitive, verifiable operations are reasoned out from scratch on every run."
     },
     {
      "title": "Capture and parameterize",
@@ -973,7 +1063,8 @@ COURSE.register({
       "capture",
       "param",
       "e_cp"
-     ]
+     ],
+     "problem": "How does one browser exploration become a reusable workflow instead of a one-time success?"
     },
     {
      "title": "State checks and sandbox validation",
@@ -993,7 +1084,8 @@ COURSE.register({
      ],
      "badges": {
       "validate": "candidate"
-     }
+     },
+     "problem": "Executing every action is not completing the task, and a first success may be luck."
     },
     {
      "title": "Match and replay without the LLM",
@@ -1010,7 +1102,8 @@ COURSE.register({
      ],
      "badges": {
       "replay": "8.5-13x"
-     }
+     },
+     "problem": "Calling the LLM step by step on a known workflow is slow; replay must stay fast yet still catch failures."
     },
     {
      "title": "Invalidate and relearn",
@@ -1032,7 +1125,8 @@ COURSE.register({
      ],
      "badges": {
       "invalid": "fallback_required"
-     }
+     },
+     "problem": "When the site or API changes, an old workflow can keep matching silently and report false success."
     },
     {
      "title": "Self-modification as a release",
@@ -1055,7 +1149,8 @@ COURSE.register({
       "checks": "static + tests",
       "validate": "replay + regress",
       "library": "canary"
-     }
+     },
+     "problem": "An Agent patching its own code could overwrite the running process or ship unreviewed regressions."
     },
     {
      "title": "Tool creation and safety gates",
@@ -1075,12 +1170,13 @@ COURSE.register({
      ],
      "badges": {
       "validate": "reject_candidate"
-     }
+     },
+     "problem": "A self-made tool or patch can be unsafe, fix the wrong layer, or approve its own release."
     },
     {
      "title": "DeepSeek Harness: all plugins",
      "short": "dsh",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Its foundation paper, Cordis, notes conventional composition is static; self-evolution is dynamic composition. Temporal composability: can every change a component made be undone when it is removed? Spatial composability: can components declare and resolve dependencies and react when they change? Cordis lifts effects into reversible effects (each transformation carries a tracked inverse) and coeffects into reactive coeffects.",
       "So dsh makes model adapters, tool registries, session logs, and even the main loop plugins, with no privileged human-only kernel. But model-written plugins live only in memory; persistence needs the worktree-plus-PR route. And changing visible tools or Prompt fragments invalidates the KV Cache from that prefix onward."
@@ -1093,14 +1189,15 @@ COURSE.register({
      "badges": {
       "library": "load / unload",
       "replay": "reversible"
-     }
+     },
+     "problem": "Self-evolution adds and removes components at run time; a removed component must leave no residue."
     },
     {
      "title": "Encoding experience in parameters",
      "short": "Params",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "Medical-image understanding, natural speech prosody, removing a formulaic 'AI feel', and long-horizon planning cannot be compressed into rules or workflows; they need post-training. Curly-quote placement sits between: code parses syntax, a Skill states exceptions, training internalizes the pattern.",
+      "Medical-image understanding, natural speech prosody, removing a formulaic 'AI feel', and long-horizon planning are difficult to compress into a few rules or workflows; they need post-training. Curly-quote placement sits between: code parses syntax, a Skill states exceptions, training internalizes the pattern.",
       "Representation, not stability, picks the medium: new imaging equipment may still need LoRA, while a long-stable transfer-approval rule still needs server-side code. Turn evaluated trajectories into data: demonstrations for SFT, preferences into pairs, reliable rewards for RL. Strip private data, filter errors, keep an independent regression set, and check for forgetting afterward."
      ],
      "active": [
@@ -1117,12 +1214,13 @@ COURSE.register({
      ],
      "badges": {
       "agent": "SFT / pairs / RL"
-     }
+     },
+     "problem": "Perception, prosody and style are difficult to compress into a few rules or workflows."
     },
     {
      "title": "Updating the update method",
      "short": "Meta",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "An orthogonal axis: optimize artifact content, or the method that produces it? Five levels: individual rule or memory, structured context, workflow, Harness code, optimizer code. Content edits have a small blast radius and should be the default, but repeated full rewrites erase rare details; ACE keeps context as entries with stable IDs, merged and deduplicated deterministically.",
       "Meta Context Engineering separates an inner loop (optimize context) from an outer loop (modify search, selection, filtering, formatting). AFlow searches workflows as code graphs; Meta-Harness has a Coding Agent inspect Harness source, scores, and trajectories. Code plus its evaluation history becomes an object of continual search."
@@ -1134,7 +1232,8 @@ COURSE.register({
      "badges": {
       "param": "content",
       "checks": "method"
-     }
+     },
+     "problem": "Optimizing only artifact content leaves the method that produces it fixed, and full rewrites erase rare details."
     },
     {
      "title": "Dream-RSI: history as simulator",
@@ -1152,7 +1251,8 @@ COURSE.register({
      "badges": {
       "library": "discovery trees",
       "replay": "offline dreaming"
-     }
+     },
+     "problem": "Rerunning the Agent and evaluator for every candidate exploration policy is costly."
     },
     {
      "title": "Recap and the Hermes test",
@@ -1171,9 +1271,48 @@ COURSE.register({
       "replay",
       "invalid",
       "agent"
+     ],
+     "pst": [
+      [
+       "Same path rediscovered every run",
+       "Compile stable experience into programs"
+      ],
+      [
+       "Literal recordings don't generalize",
+       "Capture with locators; parameterize literals"
+      ],
+      [
+       "Ran every action, task still not done",
+       "State checks + replay in a reset sandbox"
+      ],
+      [
+       "Step-by-step LLM calls are slow",
+       "Match and replay without the LLM: 8.5-13x"
+      ],
+      [
+       "Changed site, silent false success",
+       "Invalidate, move to invalid area, fall back"
+      ],
+      [
+       "Self-patching risks the live system",
+       "Change contract, PR, tests, canary release"
+      ],
+      [
+       "Removed components leave residue",
+       "Composable host: reversible effects (Cordis)"
+      ],
+      [
+       "Capabilities hard to put into rules or code",
+       "Post-training: SFT, preference pairs, RL"
+      ],
+      [
+       "The update method itself is fixed",
+       "Meta levels; replay history (Dream-RSI)"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "9.3",
@@ -1214,8 +1353,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 150,
-      "y": 150,
-      "at": 1
+      "y": 150
      },
      {
       "id": "tasks",
@@ -1226,7 +1364,7 @@ COURSE.register({
       "shape": "people",
       "x": 150,
       "y": 330,
-      "at": 1
+      "at": 2
      },
      {
       "id": "log",
@@ -1237,7 +1375,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 390,
       "y": 440,
-      "at": 1
+      "at": 2
      },
      {
       "id": "diag",
@@ -1247,7 +1385,7 @@ COURSE.register({
       "kind": "process",
       "x": 620,
       "y": 440,
-      "at": 2
+      "at": 3
      },
      {
       "id": "cand",
@@ -1256,8 +1394,7 @@ COURSE.register({
       "icon": "git-branch",
       "kind": "data",
       "x": 850,
-      "y": 440,
-      "at": 2
+      "y": 440
      },
      {
       "id": "regress",
@@ -1267,7 +1404,7 @@ COURSE.register({
       "kind": "eval",
       "x": 850,
       "y": 250,
-      "at": 2
+      "at": 3
      },
      {
       "id": "canary",
@@ -1277,7 +1414,7 @@ COURSE.register({
       "kind": "eval",
       "x": 620,
       "y": 150,
-      "at": 2
+      "at": 3
      },
      {
       "id": "human",
@@ -1287,7 +1424,7 @@ COURSE.register({
       "kind": "user",
       "x": 390,
       "y": 100,
-      "at": 7
+      "at": 8
      },
      {
       "id": "root",
@@ -1297,7 +1434,7 @@ COURSE.register({
       "kind": "warn",
       "x": 390,
       "y": 270,
-      "at": 9
+      "at": 10
      }
     ],
     "edges": [
@@ -1305,46 +1442,46 @@ COURSE.register({
       "id": "e_st",
       "from": "stable",
       "to": "tasks",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_tl",
       "from": "tasks",
       "to": "log",
       "label": "trajectories",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_ld",
       "from": "log",
       "to": "diag",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_dc",
       "from": "diag",
       "to": "cand",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_cr",
       "from": "cand",
       "to": "regress",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_rc",
       "from": "regress",
       "to": "canary",
       "label": "pass",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_cs",
       "from": "canary",
       "to": "stable",
       "label": "new version",
-      "at": 2,
+      "at": 3,
       "bend": -70
      },
      {
@@ -1354,7 +1491,7 @@ COURSE.register({
       "label": "criteria",
       "style": "dashed",
       "bend": 110,
-      "at": 7
+      "at": 8
      },
      {
       "id": "e_root",
@@ -1362,7 +1499,7 @@ COURSE.register({
       "to": "regress",
       "label": "guards",
       "style": "dashed",
-      "at": 9
+      "at": 10
      }
     ],
     "groups": [
@@ -1373,7 +1510,7 @@ COURSE.register({
       "y": 80,
       "w": 190,
       "h": 310,
-      "at": 1
+      "at": 2
      },
      {
       "id": "g_off",
@@ -1382,17 +1519,34 @@ COURSE.register({
       "y": 90,
       "w": 420,
       "h": 410,
-      "at": 2
+      "at": 3
      }
     ]
    },
    "steps": [
     {
+     "title": "Self-evolution can compound its own errors",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "9.1 and 9.2 gave a way to turn trajectories into signals and four carriers for changes. Applied once, that is a one-off optimization. Applied continually, self-evolution can turn one error into a long-term risk: Prompt injection summarized as experience fires across sessions; a malicious package wrapped as a tool spreads to every task; a defective verifier keeps approving regressions.",
+      "Progress is also hard to see: a perfect Skill may never be loaded by a weaker model, and an Agent allowed to touch its own release thresholds can disguise regression as progress."
+     ],
+     "key": "Continual evolution needs a loop that never rewrites the running version and that it cannot game.",
+     "active": [
+      "stable",
+      "cand"
+     ],
+     "badges": {
+      "cand": "injected?"
+     }
+    },
+    {
      "title": "Online loop: execute and record",
      "short": "Online",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
-      "The four methods become continual evolution, not one-off optimization, only inside one autonomous loop. In the dual-loop architecture (Figure 9-5), the online loop only completes tasks and records evidence. It never directly rewrites the production Agent.",
+      "The four methods become continual evolution, not one-off optimization, only inside one autonomous loop. In the dual-loop architecture, the online loop only completes tasks and records evidence. It never directly rewrites the production Agent.",
       "Trajectories and feedback go into a versioned experience log, which together with evaluation sets connects the two loops."
      ],
      "key": "The released version is never rewritten while running.",
@@ -1402,12 +1556,13 @@ COURSE.register({
       "log",
       "e_st",
       "e_tl"
-     ]
+     ],
+     "problem": "If the Agent rewrites itself while serving, one bad update reaches live traffic immediately."
     },
     {
      "title": "Offline loop: diagnose to promote",
      "short": "Offline",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The offline loop aggregates trajectories, finds the shared root cause, generates a candidate change (knowledge, instructions, programs, parameters), runs regression and safety checks to preserve existing capability, then canaries with monitoring and rollback before promoting a new stable version.",
       "Only a verified new version re-enters the online loop."
@@ -1423,7 +1578,8 @@ COURSE.register({
       "e_cr",
       "e_rc",
       "e_cs"
-     ]
+     ],
+     "problem": "Candidate changes must be diagnosed and tested away from live traffic, then canaried with monitoring and rollback before becoming stable."
     },
     {
      "title": "Voyager: a complete loop",
@@ -1442,12 +1598,13 @@ COURSE.register({
       "diag": "curriculum",
       "cand": "skill code",
       "regress": "env check"
-     }
+     },
+     "problem": "What pieces does a complete evolution loop need, and what breaks if one is missing?"
     },
     {
      "title": "Follow the scientific method",
      "short": "Discovery",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Self-evolving Agents follow a discovery loop: hypothesis, experiment, evaluation, feedback. Discovery Loop, recently founded by Jeff Dean and colleagues, aims to automate exactly that: propose, implement, evaluate, feed into the next round. It is self-evolving Agents applied to science.",
       "To avoid self-confirming stories and self-awarded success, the evolution in this chapter must follow the scientific method."
@@ -1463,25 +1620,8 @@ COURSE.register({
       "cand": "experiment",
       "regress": "evaluate",
       "canary": "feedback"
-     }
-    },
-    {
-     "title": "Updating is not benefit",
-     "short": "Benefit",
-     "tag": "PITFALL",
-     "body": [
-      "Harness updating produces valuable persistent changes; Harness benefit is the task Agent finding, activating, and using them. A perfect Skill may never be loaded by a weaker model, making the score look as if nothing evolved. Lin et al.'s model-swap experiments show these relate differently to base-model capability.",
-      "Table 9-3 layers the metrics: candidate-change validity (acceptance and gain), artifact activation rate (routing and tool traces), successful adherence rate (action sequences), held-out task gain (success, quality, cost on excluded tasks)."
-     ],
-     "key": "End-to-end score alone cannot diagnose the updater.",
-     "active": [
-      "stable",
-      "cand"
-     ],
-     "badges": {
-      "cand": "valid?",
-      "stable": "loaded? followed?"
-     }
+     },
+     "problem": "An evolving Agent can tell itself self-confirming stories and award itself success."
     },
     {
      "title": "Five outcomes to watch",
@@ -1496,14 +1636,34 @@ COURSE.register({
      ],
      "badges": {
       "regress": "5 outcomes"
-     }
+     },
+     "problem": "Gains on new cases can hide failing old cases, safety drift, or retired rules still being cited."
+    },
+    {
+     "title": "Updating is not benefit",
+     "short": "Benefit",
+     "tag": "PITFALL",
+     "body": [
+      "Harness updating produces valuable persistent changes; Harness benefit is the task Agent finding, activating, and using them. A perfect Skill may never be loaded by a weaker model, making the score look as if nothing evolved. Lin et al.'s model-swap experiments show these relate differently to base-model capability.",
+      "The metrics come in layers: candidate-change validity (acceptance and gain), artifact activation rate (routing and tool traces), successful adherence rate (action sequences), held-out task gain (success, quality, cost on excluded tasks)."
+     ],
+     "key": "End-to-end score alone cannot diagnose the updater.",
+     "active": [
+      "stable",
+      "cand"
+     ],
+     "badges": {
+      "cand": "valid?",
+      "stable": "loaded? followed?"
+     },
+     "problem": "End-to-end score can't tell whether the updater failed or the Agent never loaded or followed the update."
     },
     {
      "title": "When done does not mean progress",
      "short": "Boundary",
      "tag": "PITFALL",
      "body": [
-      "The loop works best for Coding, tool use, and business state, where tests give fast feedback. Open-ended research and strategy have delayed feedback, no unique answer, and goals like taste and maintainability that resist scoring. A Harness can run flawlessly while producing things that only look like results.",
+      "The loop works best for Coding, tool use, and business state, where tests give fast feedback. Open-ended research and strategy have delayed feedback, possibly no unique answer, and goals like taste and maintainability that resist scoring. A Harness can run flawlessly while producing things that only look like results.",
       "Trehan and Chopra's four autonomous research attempts: three failed, one completed. Failure modes: implementation drift (retreating to a familiar method that no longer tests the hypothesis), epistemic over-optimism (explaining noise, ignoring negatives), missing tacit judgment (which baseline matters, when to give up)."
      ],
      "active": [
@@ -1513,7 +1673,8 @@ COURSE.register({
      "dim": [
       "tasks",
       "log"
-     ]
+     ],
+     "problem": "Open-ended research has delayed feedback and may have no unique answer, so a flawless loop can produce fake results."
     },
     {
      "title": "Restructure evidence and supervision",
@@ -1531,12 +1692,13 @@ COURSE.register({
      ],
      "badges": {
       "log": "keep failures too"
-     }
+     },
+     "problem": "Claims without provenance, hidden negative results and collapsed search let the evolver fool itself."
     },
     {
      "title": "Safety 1: evidence is not instruction",
      "short": "Safety 1",
-     "tag": "PITFALL",
+     "tag": "SOLUTION",
      "body": [
       "Self-evolution can turn one error into a long-term risk: Prompt injection summarized as experience fires across sessions; a malicious package wrapped as a tool spreads to every task; a defective verifier keeps approving regressions.",
       "Raw pages, tool output, and their LLM summaries are untrusted evidence. Summarization is not sanitization. Extract claims, sources, and times into a fixed schema; never execute extracted strings. Model confidence is not an approval gate. Candidates pass deterministic schema, allowlist, and provenance checks, go in as PRs, are reviewed independently, with humans for high-risk Skills."
@@ -1551,7 +1713,8 @@ COURSE.register({
      ],
      "badges": {
       "cand": "injected?"
-     }
+     },
+     "problem": "Prompt injection in web pages, email or tool output can be summarized as experience or promoted into a Skill, then fire across sessions."
     },
     {
      "title": "Safety 2 and 3: candidates and trust",
@@ -1570,12 +1733,13 @@ COURSE.register({
      ],
      "badges": {
       "root": "read-only"
-     }
+     },
+     "problem": "Untested candidates could serve real traffic, or the Agent could lower the threshold that approves it."
     },
     {
      "title": "Sleep learning: offline consolidation",
      "short": "Sleep",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Online the Agent appends evidence; a background process consolidates when idle or when gates trigger. Cycle: (1) trigger on time, trajectory count, storage, or errors; (2) orient on current knowledge, Prompts, Skills, versions; (3) collect and consolidate, preferring local patches; (4) validate on transfer, retention, safety sets, humans for high-risk; (5) prune and index, expiring stale knowledge with rollback kept.",
       "Claude Code's auto memory keeps a MEMORY.md index plus topic files and loads only a bounded prefix. Hermes splits MEMORY.md/USER.md, FTS5 session search returning raw messages, and Skills; a Curator tracks usage and staleness, prunes while idle, and snapshots first. Consolidate: merge duplicates, move local rules into Skills, avoid '99 ironclad rules', revalidate idle tools, delete invalidated knowledge, retrain LoRA from the base."
@@ -1588,7 +1752,8 @@ COURSE.register({
      "badges": {
       "log": "idle batch",
       "diag": "merge / prune"
-     }
+     },
+     "problem": "Evidence piles up online; without scheduled consolidation, knowledge duplicates, goes stale and rules bloat."
     },
     {
      "title": "Recap: a loop you can trust",
@@ -1608,9 +1773,48 @@ COURSE.register({
       "canary",
       "human",
       "root"
+     ],
+     "pst": [
+      [
+       "Live Agent rewritten by a bad update",
+       "Online loop only executes and records"
+      ],
+      [
+       "Where do candidates get tested?",
+       "Offline: diagnose, regress, canary, promote"
+      ],
+      [
+       "Self-confirming stories of success",
+       "Follow the scientific method"
+      ],
+      [
+       "Gains hide regressions or safety drift",
+       "Watch 5 outcomes, e.g. 14-task stream"
+      ],
+      [
+       "Score can't diagnose the updater",
+       "Validity, activation, adherence, held-out gain"
+      ],
+      [
+       "Open-ended tasks: done is not progress",
+       "Chain of evidence, keep negatives, humans up"
+      ],
+      [
+       "Injected evidence becomes experience",
+       "Evidence is not instruction; schema + PR"
+      ],
+      [
+       "Agent games its own release gate",
+       "Candidate area; root of trust read-only"
+      ],
+      [
+       "Knowledge duplicates and goes stale",
+       "Sleep learning: consolidate, prune, index"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {
@@ -1732,7 +1936,7 @@ COURSE.register({
    "The same 'false promise' problem could be mitigated via a Prompt, Harness checks, or parameter training. What evidence would you use to choose where to make the change?",
    "An Agent may modify tools and validators but not the trusted root that approves its own updates. How would you separate the permissions and code boundaries of these two parts?",
    "As the experience knowledge base grows, retrieval errors and knowledge conflicts may offset the benefits of learning. How should versioning, freshness, and retirement be designed?",
-   "Parameter learning works for natural-language style but cannot guarantee strict business rules. Design a continual-evolution scheme for medical customer service coordinating parameters, knowledge, Skills, and code-level constraints.",
+   "Parameter learning works for natural-language style but struggles to guarantee strict business rules. Design a continual-evolution scheme for medical customer service coordinating parameters, knowledge, Skills, and code-level constraints.",
    "An exploration policy scores highest on every old discovery tree in history replay, yet degrades in the next online round. What support-domain bias, randomness, and evaluation overfitting could cause this, and how would you partition replay worlds and design release gates?"
   ]
  },

@@ -49,8 +49,7 @@ COURSE.register({
       "kind": "user",
       "shape": "people",
       "x": 105,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "traj",
@@ -60,8 +59,7 @@ COURSE.register({
       "kind": "context",
       "shape": "doc",
       "x": 300,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "extract",
@@ -71,7 +69,7 @@ COURSE.register({
       "kind": "llm",
       "x": 500,
       "y": 110,
-      "at": 1
+      "at": 2
      },
      {
       "id": "ltm",
@@ -82,7 +80,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 700,
       "y": 280,
-      "at": 1
+      "at": 2
      },
      {
       "id": "eval",
@@ -92,7 +90,7 @@ COURSE.register({
       "kind": "eval",
       "x": 105,
       "y": 110,
-      "at": 2
+      "at": 3
      },
      {
       "id": "state",
@@ -102,7 +100,7 @@ COURSE.register({
       "shape": "chip",
       "x": 300,
       "y": 450,
-      "at": 4
+      "at": 5
      },
      {
       "id": "formats",
@@ -112,7 +110,7 @@ COURSE.register({
       "kind": "data",
       "x": 890,
       "y": 110,
-      "at": 5
+      "at": 6
      },
      {
       "id": "consol",
@@ -122,7 +120,7 @@ COURSE.register({
       "kind": "process",
       "x": 890,
       "y": 450,
-      "at": 10
+      "at": 11
      },
      {
       "id": "sanitize",
@@ -132,7 +130,7 @@ COURSE.register({
       "kind": "warn",
       "x": 500,
       "y": 450,
-      "at": 11
+      "at": 12
      }
     ],
     "edges": [
@@ -141,7 +139,6 @@ COURSE.register({
       "from": "user",
       "to": "traj",
       "label": "conversation",
-      "at": 1,
       "bend": 140
      },
      {
@@ -149,14 +146,14 @@ COURSE.register({
       "from": "traj",
       "to": "extract",
       "label": "session ends",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_facts",
       "from": "extract",
       "to": "ltm",
       "label": "facts",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_eval",
@@ -164,7 +161,7 @@ COURSE.register({
       "to": "traj",
       "label": "test sessions",
       "style": "dashed",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_load",
@@ -172,7 +169,7 @@ COURSE.register({
       "to": "traj",
       "label": "activate",
       "style": "dashed",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_state",
@@ -180,35 +177,35 @@ COURSE.register({
       "to": "state",
       "label": "task stage",
       "style": "dashed",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_fmt",
       "from": "ltm",
       "to": "formats",
       "label": "how stored",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_consol",
       "from": "ltm",
       "to": "consol",
       "label": "compress",
-      "at": 10
+      "at": 11
      },
      {
       "id": "e_logs",
       "from": "traj",
       "to": "sanitize",
       "label": "logs",
-      "at": 11
+      "at": 12
      },
      {
       "id": "e_clean",
       "from": "sanitize",
       "to": "ltm",
       "label": "redacted",
-      "at": 11
+      "at": 12
      }
     ],
     "groups": [
@@ -219,15 +216,29 @@ COURSE.register({
       "y": 50,
       "w": 345,
       "h": 470,
-      "at": 5
+      "at": 6
      }
     ]
    },
    "steps": [
     {
+     "title": "The Agent forgets you when the chat ends",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Chapter 2 managed context inside one interaction, and in-context learning only works inside the current window. A user books a Tokyo flight, prefers window seats, is vegetarian and gives a United MileagePlus number. When the session ends, none of that carries over to the next one.",
+      "Storing every utterance is no answer: unbounded accumulation wastes storage and drags down retrieval accuracy, and the logs hold personal data that must not leak. Yet a real assistant should do more than recall: when an international flight is booked, it should notice that the passport stored months ago is about to expire."
+     ],
+     "active": [
+      "user",
+      "traj",
+      "e_conv"
+     ]
+    },
+    {
      "title": "Remembering the user after the chat ends",
      "short": "Extraction",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Chapter 2 managed context inside one interaction. Persistent memory works at two scales: User Memory (personal, the Agent learns each user's preferences and needs) and a Knowledge Base (collective knowledge shared by all users). The first makes a “personal assistant who knows you”; the second makes a “domain expert”.",
       "User memory does not store every utterance. After a conversation ends, the framework makes one dedicated LLM call to extract what is worth keeping. In the book's example a user books a Tokyo flight, prefers window seats, is vegetarian, and gives a United MileagePlus number. Unlike in-context learning, which only works inside the current window, these facts outlive the session."
@@ -245,12 +256,13 @@ COURSE.register({
      ],
      "badges": {
       "extract": "1 extra LLM call"
-     }
+     },
+     "problem": "When the session ends, which facts are worth keeping, and in what form?"
     },
     {
      "title": "What makes memory good? Three levels",
      "short": "Eval levels",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Set the yardstick first. LoCoMo (Long-term Conversational Memory) builds dialogues averaging about 300 turns across up to 35 sessions. It tests QA (single-hop, multi-hop, temporal, open-domain, adversarial), event summarization and multimodal dialogue. Drawing on LoCoMo, comparable benchmarks and commercial products, the author synthesizes eight capability categories: personal info retention, preference tracking, context switching, memory update, multi-session continuity, complex reasoning, temporal awareness and conflict resolution.",
       "The book's Agent-oriented three-level framework: Level 1, Basic Recall (“My membership number is 12345” comes back exactly). Level 2, Multi-Session Retrieval (a user with two cars says “schedule maintenance for my car”, so ask which one; canceling a “Los Angeles trip” must link the flights and hotels). Level 3, Proactive Service (when an international flight is booked, notice that the passport stored months ago is about to expire)."
@@ -263,7 +275,8 @@ COURSE.register({
      ],
      "badges": {
       "eval": "L1 · L2 · L3"
-     }
+     },
+     "problem": "Without a yardstick we can't tell whether a memory system actually helps the user."
     },
     {
      "title": "Experiment 3-1: scoring memory systems",
@@ -286,12 +299,13 @@ COURSE.register({
      "badges": {
       "ltm": "memory only",
       "traj": "~50 turns"
-     }
+     },
+     "problem": "To compare memory designs we need concrete multi-session test cases and a way to score the answers they produce."
     },
     {
      "title": "Where: trajectory vs long-term memory",
      "short": "Hierarchy",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Memory design has three independent dimensions: where to store it, how to store it, and what to store. Where: the Trajectory is the complete record of one Agent run (user messages, model replies, tool results). It is append-only, so events are added and never modified. The runtime context sent to the model may still be a compressed view of it.",
       "User Long-Term Memory is persistent across sessions and instances, typically bound to a user ID as key-value pairs. It holds preferences, interaction summaries and extracted facts, and the Agent reads and updates it through explicit tool calls. Some Agents also keep Business State, developer-defined task stages such as “needs clarification” or “awaiting payment”, which matters in event-driven designs (Chapter 6)."
@@ -307,12 +321,13 @@ COURSE.register({
      "badges": {
       "traj": "log",
       "ltm": "archive"
-     }
+     },
+     "problem": "Where should memory live: in the raw record of one run, or in a store that outlives sessions?"
     },
     {
      "title": "How to store: four formats",
      "short": "4 formats",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Simple Notes: atomic facts like “User email: john@example.com”. O(1) and very cheap, but associations are lost. “Senior Engineer at TechCorp building a recommender” becomes three unrelated facts. Enhanced Notes: a full paragraph with context. Semantically rich, but redundant, hard to update, and long text is hard to retrieve.",
       "JSON Cards: a three-level Category → Subcategory → Key-Value structure (personal.contact.email, work.position.title). It supports partial updates, but the categories are rigid: “Python side projects on weekends” is at once a time, a technical and an activity preference. Advanced JSON Cards add backstory, person, relationship and a timestamp, shifting from information storage to knowledge management."
@@ -343,7 +358,8 @@ COURSE.register({
      ],
      "badges": {
       "formats": "simple → advanced"
-     }
+     },
+     "problem": "Atomic facts lose their associations, while rich paragraphs are redundant and hard to update."
     },
     {
      "title": "Advanced JSON Cards: which Dr. Zhang?",
@@ -351,7 +367,7 @@ COURSE.register({
      "tag": "EXAMPLE",
      "body": [
       "The same information can mean different things in different contexts. “Dr. Zhang” might be the user's own dentist or the user's father's cardiologist. Simple key-value storage cannot tell them apart. Backstory records why the fact was stored, and person plus relationship record who it is for. Then “arrange annual checkups for my family” can find every family member and their health history.",
-      "Rule of thumb: use Advanced JSON Cards for critical, low-volume data (preferences, key relationships) and Simple Notes for large volumes of non-critical facts. In Experiment 3-2, Simple Notes passes most Level 1 cases at the lowest cost but loses points on Level 2/3. Advanced Cards wins on disambiguation and cross-session association, but each post-session maintenance call is much slower and costlier."
+      "Rule of thumb: use Advanced JSON Cards for critical, low-volume data (preferences, key relationships) and Simple Notes for large volumes of non-critical facts. In Experiment 3-2, Simple Notes passes most Level 1 cases at the lowest cost but frequently loses points on Level 2/3. Advanced Cards wins on disambiguation and cross-session association, but each post-session maintenance call is much slower and costlier."
      ],
      "code": "// illustrative memory card\n{ \"fact\": \"<doctor name>, <specialty>, <hospital>\",\n  \"person\": \"father\",\n  \"relationship\": \"father's doctor\",\n  \"backstory\": \"<why this fact was recorded>\",\n  \"timestamp\": \"...\" }",
      "key": "Most production systems are hybrids. Different kinds of information in the same Agent go to different formats.",
@@ -361,7 +377,8 @@ COURSE.register({
      ],
      "badges": {
       "formats": "person · relationship"
-     }
+     },
+     "problem": "Simple key-value storage can't tell the user's dentist Dr. Zhang from the father's cardiologist."
     },
     {
      "title": "User as Code: executable memory",
@@ -380,15 +397,16 @@ COURSE.register({
      ],
      "badges": {
       "formats": "code: days<180 → alert"
-     }
+     },
+     "problem": "Text memories leave counting, contradiction checks and constraint rules to the LLM's mental arithmetic."
     },
     {
      "title": "What: episodic, semantic, procedural",
      "short": "Cognitive",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Cognitive science splits memory into Working Memory (the Agent's context window: the trajectory plus memories activated from long-term storage) and Long-Term Memory. Long-term memory has three types. Episodic: specific events (“booked an ANA flight to Tokyo next Friday”). Semantic: stable features abstracted over many interactions (“is vegetarian”, “prefers window seats”). Procedural: learned procedures (“search direct flights → confirm seat → use frequent-flyer number → order meal”).",
-      "Table 3-1 lays out the three classification systems: the memory hierarchy answers where, storage format answers how, cognitive type answers what. They are orthogonal. A semantic preference can live in Simple Notes, and a procedure can live in an Advanced JSON Card."
+      "Three classification systems organize memory: the memory hierarchy answers where, storage format answers how, cognitive type answers what. They are orthogonal. A semantic preference can live in Simple Notes, and a procedure can live in an Advanced JSON Card."
      ],
      "key": "Working memory is a filtered, dynamic subset trimmed by relevance. The trajectory is the immutable full sequence. Both feed the current decision, but they are not the same thing.",
      "active": [
@@ -399,7 +417,8 @@ COURSE.register({
      "badges": {
       "ltm": "episodic · semantic · procedural",
       "traj": "working memory"
-     }
+     },
+     "problem": "What kinds of things must the Agent remember, and how do they relate to its context window?"
     },
     {
      "title": "Frameworks: Mem0 v2 → v3, Memobase",
@@ -438,7 +457,8 @@ COURSE.register({
      "badges": {
       "ltm": "ADD-only",
       "extract": "1× extract"
-     }
+     },
+     "problem": "Resolving conflicts by overwriting at write time can erase history for good when an update is wrong."
     },
     {
      "title": "Compressing memory in three tiers",
@@ -456,7 +476,8 @@ COURSE.register({
      ],
      "badges": {
       "consol": "score → cluster → abstract"
-     }
+     },
+     "problem": "Unbounded accumulation wastes storage and drags down retrieval accuracy."
     },
     {
      "title": "Privacy: sanitize logs with a local model",
@@ -476,7 +497,8 @@ COURSE.register({
      ],
      "badges": {
       "sanitize": ">95% recall"
-     }
+     },
+     "problem": "Logs may contain personal data, so sending them to a cloud API for sanitization would defeat the purpose."
     },
     {
      "title": "Recap: the user memory system",
@@ -496,9 +518,52 @@ COURSE.register({
       "consol",
       "sanitize",
       "eval"
+     ],
+     "pst": [
+      [
+       "Facts vanish when the session ends",
+       "Post-session extraction LLM call"
+      ],
+      [
+       "Is the memory any good?",
+       "3 levels: recall, multi-session, proactive"
+      ],
+      [
+       "Need a concrete test to compare designs",
+       "End-to-end eval from memory only"
+      ],
+      [
+       "Where to keep it",
+       "Trajectory log vs long-term archive"
+      ],
+      [
+       "Facts lose relations or bloat",
+       "Four formats, hybrid by data type"
+      ],
+      [
+       "Which Dr. Zhang?",
+       "Advanced JSON Cards: person, relationship"
+      ],
+      [
+       "LLM mental arithmetic on memory",
+       "User as Code: typed state + rules"
+      ],
+      [
+       "Overwrites erase history",
+       "ADD-only, resolve at retrieval (Mem0 v3)"
+      ],
+      [
+       "Memory grows without bound",
+       "Score → cluster → abstract"
+      ],
+      [
+       "PII leaks via logs",
+       "Small local LLM sanitizer, regex prefilter at scale"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "3.2",
@@ -545,8 +610,7 @@ COURSE.register({
       "icon": "message-square",
       "kind": "user",
       "x": 105,
-      "y": 420,
-      "at": 1
+      "y": 420
      },
      {
       "id": "dense",
@@ -557,7 +621,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 490,
       "y": 110,
-      "at": 1
+      "at": 2
      },
      {
       "id": "sparse",
@@ -568,7 +632,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 490,
       "y": 300,
-      "at": 1
+      "at": 2
      },
      {
       "id": "fusion",
@@ -579,7 +643,7 @@ COURSE.register({
       "x": 680,
       "y": 205,
       "w": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "rerank",
@@ -590,7 +654,7 @@ COURSE.register({
       "x": 875,
       "y": 205,
       "w": 120,
-      "at": 1
+      "at": 2
      },
      {
       "id": "llm",
@@ -599,8 +663,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 875,
-      "y": 420,
-      "at": 1
+      "y": 420
      },
      {
       "id": "docs",
@@ -611,7 +674,7 @@ COURSE.register({
       "shape": "doc",
       "x": 105,
       "y": 140,
-      "at": 3
+      "at": 4
      },
      {
       "id": "chunk",
@@ -621,7 +684,7 @@ COURSE.register({
       "kind": "process",
       "x": 290,
       "y": 140,
-      "at": 3
+      "at": 4
      },
      {
       "id": "metrics",
@@ -632,7 +695,7 @@ COURSE.register({
       "x": 680,
       "y": 420,
       "w": 120,
-      "at": 11
+      "at": 12
      }
     ],
     "edges": [
@@ -641,60 +704,60 @@ COURSE.register({
       "from": "query",
       "to": "dense",
       "label": "embed query",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_qs",
       "from": "query",
       "to": "sparse",
       "label": "keywords",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_df",
       "from": "dense",
       "to": "fusion",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_sf",
       "from": "sparse",
       "to": "fusion",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_fr",
       "from": "fusion",
       "to": "rerank",
       "label": "pool",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_rl",
       "from": "rerank",
       "to": "llm",
       "label": "top-k",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_dc",
       "from": "docs",
       "to": "chunk",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_cd",
       "from": "chunk",
       "to": "dense",
       "label": "embed",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_cs",
       "from": "chunk",
       "to": "sparse",
       "label": "index",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_mf",
@@ -702,7 +765,7 @@ COURSE.register({
       "to": "fusion",
       "label": "evaluate",
       "style": "dashed",
-      "at": 11
+      "at": 12
      }
     ],
     "groups": [
@@ -713,7 +776,7 @@ COURSE.register({
       "y": 60,
       "w": 340,
       "h": 150,
-      "at": 3
+      "at": 4
      },
      {
       "id": "g_ret",
@@ -722,15 +785,28 @@ COURSE.register({
       "y": 140,
       "w": 360,
       "h": 130,
-      "at": 9
+      "at": 10
      }
     ]
    },
    "steps": [
     {
+     "title": "Answers from stale weights, not evidence",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Training data has a cutoff, and a general model never saw your company's documents. Asked “I bought something and want a refund. What's the process?”, it can only answer from what it memorized, not from the actual policy (full refund within 7 days, order number required, processed in 3-5 business days).",
+      "A legal question like “What sentence applies to intentional homicide?” needs the exact provision, not whatever the model happens to recall. The right fragment has to be found among many documents and put in front of the model."
+     ],
+     "active": [
+      "query",
+      "llm"
+     ]
+    },
+    {
      "title": "RAG = retriever + generator",
      "short": "RAG idea",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Retrieval-Augmented Generation combines an LLM's reasoning with the breadth and freshness of an external knowledge base. Training data has a cutoff, but the knowledge base can be updated at any time. A RAG system has two parts: a retriever that finds relevant fragments, and a generator (usually an LLM) that answers using them as context.",
       "Company example: “I bought something and want a refund. What's the process?” The retriever returns the refund policy (full refund within 7 days, order number required, processed in 3-5 business days) and the refund steps. The LLM composes the answer from them."
@@ -751,14 +827,15 @@ COURSE.register({
      "badges": {
       "llm": "generator",
       "dense": "retriever"
-     }
+     },
+     "problem": "The model's knowledge stops at its training cutoff and lacks the company's own policies."
     },
     {
      "title": "Retrieve, augment, generate",
      "short": "Query flow",
      "tag": "EXAMPLE",
      "body": [
-      "Figure 3-5 walks a legal question through the pipeline. (1) User query: “What sentence applies to intentional homicide?” (2) Retrieval: dense retrieval + BM25 returns the top-K text chunks. (3) Augment: query plus retrieved results form one prompt. (4) Generate: the LLM synthesizes an answer.",
+      "Follow a legal question through the pipeline. (1) User query: “What sentence applies to intentional homicide?” (2) Retrieval: dense retrieval + BM25 returns the top-K text chunks. (3) Augment: query plus retrieved results form one prompt. (4) Generate: the LLM synthesizes an answer.",
       "The retrieved chunk is Article 232 of the Criminal Law: death, life imprisonment, or not less than 10 years. If circumstances are minor, 3 to 10 years. The answer cites the provision directly rather than relying on whatever the model memorized."
      ],
      "key": "The answer is only as good as what retrieval brings into the context. The rest of this lesson is about getting that step right.",
@@ -778,12 +855,13 @@ COURSE.register({
      ],
      "badges": {
       "llm": "cites Art. 232"
-     }
+     },
+     "problem": "How does one question travel through retrieval, augmentation and generation?"
     },
     {
      "title": "Chunking: three strategies",
      "short": "Chunking",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Before anything can be retrieved, an offline step cuts documents into chunks. Two reasons: embedding models limit input length, and one vector for a whole document mixes topics so it represents none of them well. Also, retrieval should inject only the relevant part. Oversized fragments waste the window and dilute attention.",
       "Fixed-size: cut every N tokens (e.g. 512) with 50-100 tokens of overlap. Simple and predictable, but it ignores structure and can split a paragraph, code block or table in half. Recursive / structure-aware: cut on headings, then paragraphs, then sentences, falling back to smaller boundaries. This is the most common production default and suits Markdown and HTML. Semantic: split where embedding similarity between adjacent sentences drops sharply. Better chunks, at the cost of extra embedding compute."
@@ -798,7 +876,8 @@ COURSE.register({
      ],
      "badges": {
       "chunk": "fixed · recursive · semantic"
-     }
+     },
+     "problem": "Whole documents exceed embedding limits, blur several topics into one vector and waste the window."
     },
     {
      "title": "Chunk size trade-off, and the flaw it leaves",
@@ -814,12 +893,13 @@ COURSE.register({
      ],
      "badges": {
       "chunk": "256-1024 tok, 10-20%"
-     }
+     },
+     "problem": "Too small a chunk lacks information, too large dilutes its vector, and every chunk loses its surroundings."
     },
     {
      "title": "Dense embeddings and cosine similarity",
      "short": "Dense",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "An embedding turns text into a vector so that similar meanings land close together in vector space, like cities on a map. The classic example is king − man + woman ≈ queen. “Dense” means every dimension has a value. Real models use 768 or more dimensions.",
       "Closeness is measured by cosine similarity, the angle between vectors. It compares direction (meaning), not magnitude (length or frequency), so two documents with the same content but different lengths still match. Worked example in 3D: “How to raise a cat” A=(0.9,0.5,0.1), “Cat care guide” B=(0.8,0.6,0.1), “Stock investment strategy” C=(0.1,0.1,0.9). cos(A,B) ≈ 0.99 and cos(A,C) ≈ 0.25."
@@ -833,12 +913,13 @@ COURSE.register({
      ],
      "badges": {
       "dense": "cos ≈ 0.99"
-     }
+     },
+     "problem": "How do we find passages with the same meaning when they use different words?"
     },
     {
      "title": "Context-aware vectors and ANN indexes",
      "short": "ANN",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Word2Vec (2013, 300-dim) gives each word one static vector, so “bank” is the same in “river bank” and “investment bank”. Context-aware models (BERT 2018, 768-dim; Sentence-BERT 2019; BGE-M3 2024, 1024-dim, multilingual, long text) use self-attention, so “apple” gets different vectors in “Apple releases a new product” and “two pounds of apples”. BERT is limited to 512 input tokens.",
       "With millions of vectors, comparing every one to the query is too slow. Approximate Nearest Neighbor indexes solve this (Experiment 3-4). ANNOY (tree-based) builds fast with low memory but needs a full rebuild on change, so it suits static data. HNSW (graph-based, layered from sparse long-range links down to a dense full layer, O(log N) queries) has very high accuracy and supports incremental inserts, at the cost of more memory and slower builds."
@@ -849,12 +930,13 @@ COURSE.register({
      ],
      "badges": {
       "dense": "HNSW / ANNOY"
-     }
+     },
+     "problem": "Static word vectors confuse the senses of 'bank', and comparing millions of vectors one by one is too slow."
     },
     {
      "title": "Sparse retrieval: TF-IDF → BM25",
      "short": "BM25",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Sparse vectors are huge and mostly zero. Only the words a document contains are non-zero. They grow out of the Bag of Words model, which ignores word order (“cat chases dog” = “dog chases cat”). TF-IDF rewards terms that are frequent in a document but rare in the corpus. If 60 of 100 articles contain “model” but only 3 contain “distillation”, the rarer word is more telling.",
       "BM25 fixes TF-IDF's two weaknesses. k1 saturates term frequency, so 10 occurrences give less than twice the score of 5. b normalizes for document length, so long documents don't win just by being long. Its IDF variant ln((N−df+0.5)/(df+0.5)) goes negative for terms in more than half the documents, so implementations clamp it to a floor. Lookups use an inverted index (word → documents), like the term index at the back of a book."
@@ -868,7 +950,8 @@ COURSE.register({
      ],
      "badges": {
       "sparse": "k1 · b · IDF"
-     }
+     },
+     "problem": "Identifiers and rare terms need exact keyword matching that isn't fooled by term frequency or document length."
     },
     {
      "title": "BM25 by hand: “model distillation”",
@@ -885,7 +968,8 @@ COURSE.register({
      ],
      "badges": {
       "sparse": "doc_1 = 3.67"
-     }
+     },
+     "problem": "How do rare terms and hits on several query terms actually add up in a BM25 score?"
     },
     {
      "title": "Hybrid retrieval and RRF fusion",
@@ -910,7 +994,8 @@ COURSE.register({
      "badges": {
       "dense": "kitty ≈ cat",
       "sparse": "exact \"kitty\""
-     }
+     },
+     "problem": "Dense retrieval misses exact keywords like “HTTP-403”; sparse retrieval misses synonyms like “kitty” for “cat”."
     },
     {
      "title": "Neural reranking: the cross-encoder",
@@ -930,12 +1015,13 @@ COURSE.register({
      ],
      "badges": {
       "rerank": "top-50 → top-k"
-     }
+     },
+     "problem": "Bi-encoder retrieval is fast but shallow, so relevant documents can sit too low in the fused pool."
     },
     {
      "title": "Measuring retrieval quality",
      "short": "Metrics",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Tuning a multi-stage pipeline needs a test query set with annotated answers. recall@k: the share of queries whose correct document appears in the top k. This matches RAG's core need, because if the document reaches the context the LLM has a chance to use it. (The book's definition is really the hit rate / success@k, in line with Anthropic's reporting.) MRR: the mean of 1/rank of the first hit, so rank 1 scores 1 and rank 10 scores 0.1. nDCG: rank-discounted quality of the whole list.",
       "Industry reports also cite retrieval failure rate: the share of queries where the correct information is missing from the top-20 results."
@@ -949,7 +1035,8 @@ COURSE.register({
      ],
      "badges": {
       "metrics": "recall@k"
-     }
+     },
+     "problem": "A multi-stage pipeline can't be tuned without knowing whether the right documents were found."
     },
     {
      "title": "Recap: the RAG pipeline",
@@ -970,9 +1057,48 @@ COURSE.register({
       "llm",
       "query",
       "metrics"
+     ],
+     "pst": [
+      [
+       "Stale weights, no company knowledge",
+       "RAG: retriever + generator"
+      ],
+      [
+       "Documents too big to embed or inject",
+       "Recursive, structure-aware chunking"
+      ],
+      [
+       "Chunks too small or too large",
+       "256-1024 tokens, 10-20% overlap, tune"
+      ],
+      [
+       "Same meaning, different words",
+       "Dense embeddings + cosine similarity"
+      ],
+      [
+       "Millions of vectors too slow",
+       "ANN index: ANNOY static, HNSW dynamic"
+      ],
+      [
+       "Exact terms and rare words",
+       "Sparse BM25 with inverted index"
+      ],
+      [
+       "Each method has blind spots",
+       "Hybrid retrieval fused with RRF"
+      ],
+      [
+       "Shallow first-stage ranking",
+       "Cross-encoder reranking of top ~50"
+      ],
+      [
+       "Can't tune what you can't measure",
+       "recall@k, MRR, nDCG"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "3.3",
@@ -1020,8 +1146,7 @@ COURSE.register({
       "kind": "data",
       "shape": "cyl",
       "x": 105,
-      "y": 100,
-      "at": 1
+      "y": 100
      },
      {
       "id": "idx",
@@ -1031,8 +1156,7 @@ COURSE.register({
       "kind": "memory",
       "shape": "cyl",
       "x": 360,
-      "y": 290,
-      "at": 1
+      "y": 290
      },
      {
       "id": "agent",
@@ -1041,8 +1165,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 640,
-      "y": 290,
-      "at": 1
+      "y": 290
      },
      {
       "id": "raptor",
@@ -1110,15 +1233,13 @@ COURSE.register({
       "id": "e_naive",
       "from": "raw",
       "to": "idx",
-      "label": "raw chunks",
-      "at": 1
+      "label": "raw chunks"
      },
      {
       "id": "e_topk",
       "from": "idx",
       "to": "agent",
-      "label": "top-k",
-      "at": 1
+      "label": "top-k"
      },
      {
       "id": "e_rap",
@@ -1221,8 +1342,8 @@ COURSE.register({
    "steps": [
     {
      "title": "Why naive RAG is nowhere near enough",
-     "short": "Naive RAG",
-     "tag": "PITFALL",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Case 1: the knowledge base holds 100 cat documents, 90 black and 10 white. Asked “What is the ratio?”, top-k = 20 retrieves a partial sample (say 15 black, 3 white) and the model answers wrongly. One pre-generated summary, “100 cats: 90 black (90%), 10 white (10%)”, answers it in a single hit.",
       "Case 2: an Xfinity support archive where each ticket records one outcome (Veteran John approved, Doctor Sarah approved, Teacher Mike rejected). A nurse asks “am I eligible?” Three things go wrong. Nearest-neighbor bias: nurse ≈ doctor, so it says yes. Missing boundary semantics: no single ticket says “only X qualify”, and a larger k can't fix that. Missing completeness signals: the model can't tell it hasn't seen everything. The fix is an offline rule card covering service members, veterans and licensed medical professionals including nurses, but not teachers."
@@ -1258,7 +1379,8 @@ COURSE.register({
      ],
      "badges": {
       "raptor": "leaves → root"
-     }
+     },
+     "problem": "Top-k fragments can't answer questions that need a summary of the whole collection."
     },
     {
      "title": "GraphRAG: entities, relations, multi-hop",
@@ -1276,12 +1398,13 @@ COURSE.register({
      ],
      "badges": {
       "graph": "Dr. Zhang-A ≠ B"
-     }
+     },
+     "problem": "Questions that hop across entities, or two different Dr. Zhangs, defeat flat fragment retrieval."
     },
     {
      "title": "The filesystem paradigm (OpenViking)",
      "short": "Filesystem",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "ByteDance Volcano Engine's OpenViking maps all context into a virtual filesystem: viking://resources/ (external knowledge), viking://user/memories/ (preferences), viking://agent/skills and agent/memories. On write, each resource is distilled into L0 Summary (~100 tokens, for judging relevance), L1 Overview (~2,000 tokens, for planning) and L2 Full Text (loaded only when needed). Each directory gets .abstract and .overview files. If L0 is irrelevant, L1 and L2 are never loaded. This mirrors the progressive disclosure of Skills from Chapter 2.",
       "Markdown plain text plus Git means humans can read and fix the knowledge, with versioning and rollback. The easy-to-miss requirement is horizontal links. Organize it like Wikipedia, with cross-links, entry pages and index pages. Many models don't add links unprompted, so the writing prompt must require retrieving and linking related entries and updating the directory index."
@@ -1295,7 +1418,8 @@ COURSE.register({
      ],
      "badges": {
       "fs": "L0 100 · L1 2k tok"
-     }
+     },
+     "problem": "Loading full documents just to judge relevance wastes context, and a pile of files can't be navigated."
     },
     {
      "title": "Incremental updates as Pull Requests",
@@ -1318,7 +1442,8 @@ COURSE.register({
      ],
      "badges": {
       "reviewer": "different model family"
-     }
+     },
+     "problem": "A model writing straight into the knowledge base or online index can corrupt it with no review or rollback."
     },
     {
      "title": "Periodic reorganization, retirement, tenancy",
@@ -1339,12 +1464,13 @@ COURSE.register({
      ],
      "badges": {
       "idx": "rebuild + replay tests"
-     }
+     },
+     "problem": "Locally correct updates add up to global mess: scattered facts, old and new claims, drifting summaries."
     },
     {
      "title": "Agentic RAG: retrieval becomes a tool",
      "short": "Agentic RAG",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Traditional RAG is a one-way pipeline: one library search, then write the report. Agentic RAG wraps knowledge_base_search as a tool inside a ReAct Think → Act → Observe loop. The Agent picks keywords, searches, judges whether the results are enough, refines the query or calls other tools, and synthesizes only when it has enough.",
       "Experiment 3-8 (Chinese judicial Q&A). On simple questions like “rules on self-defense”, non-agentic RAG is faster with comparable quality. On “negligent serious injury while intoxicated, with a prior theft conviction”, the Agent decomposes the question into parallel searches, notices the missing link, re-queries on recidivism and concurrent punishment, and synthesizes a grounded answer. Security: retrieved text is the classic vector for indirect prompt injection. Mark its source as reference, not command, and never let it trigger side-effecting actions without separate authorization."
@@ -1358,7 +1484,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "think → act → observe"
-     }
+     },
+     "problem": "A one-way pipeline searches once and can't notice a missing link on a complex question."
     },
     {
      "title": "Agentic RAG over conversation history",
@@ -1378,7 +1505,8 @@ COURSE.register({
      "badges": {
       "idx": "20-turn chunks",
       "agent": "Honda? Tesla?"
-     }
+     },
+     "problem": "Can an Agent searching the user's own conversation history handle multi-session questions?"
     },
     {
      "title": "Contextual Retrieval: give chunks identity",
@@ -1403,7 +1531,8 @@ COURSE.register({
      ],
      "badges": {
       "idx": "+ context prefix"
-     }
+     },
+     "problem": "Isolated chunks lose the who, when and why needed to rank conflicting facts."
     },
     {
      "title": "Two-tier memory: overview + details",
@@ -1425,7 +1554,8 @@ COURSE.register({
      "badges": {
       "cards": "passport exp. Feb 18",
       "agent": "warn proactively"
-     }
+     },
+     "problem": "Retrieving fragments alone can't link a new flight to a passport mentioned months ago."
     },
     {
      "title": "Knowledge discovery from structured data",
@@ -1443,7 +1573,8 @@ COURSE.register({
      "badges": {
       "raw": "CAIL2018 cases",
       "agent": "asks by importance"
-     }
+     },
+     "problem": "In law much knowledge is tacit: it lives in how judges weigh factors across thousands of precedents."
     },
     {
      "title": "Multimodal frontier and recap",
@@ -1464,9 +1595,52 @@ COURSE.register({
       "proposer",
       "reviewer",
       "cards"
+     ],
+     "pst": [
+      [
+       "Naive RAG fails on counts, boundaries",
+       "Invest compute at index time"
+      ],
+      [
+       "Need concept → detail navigation",
+       "RAPTOR recursive summary tree"
+      ],
+      [
+       "Multi-hop and entity ambiguity",
+       "GraphRAG entities and relations"
+      ],
+      [
+       "Full text loaded to judge relevance",
+       "Filesystem L0/L1/L2 + cross-links"
+      ],
+      [
+       "Unreviewed writes corrupt knowledge",
+       "Proposer/Reviewer PRs in Git"
+      ],
+      [
+       "Updates add up to global mess",
+       "Periodic reorganization and retirement"
+      ],
+      [
+       "One-shot search misses links",
+       "Agentic RAG: retrieval as a tool"
+      ],
+      [
+       "Chunks lose who, when, why",
+       "Contextual Retrieval prefixes"
+      ],
+      [
+       "No cross-session links",
+       "Two-tier: resident cards + retrieval"
+      ],
+      [
+       "Tacit knowledge in precedents",
+       "Knowledge discovery from structured data"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {
@@ -1521,7 +1695,7 @@ COURSE.register({
      "The query assigned it a manual boost weight",
      "It is rarer in the corpus, so its IDF is higher",
      "Stop-word removal boosted its weight in doc_1",
-     "doc_1 is shorter than the corpus average length"
+     "It appears in more documents than “model” does"
     ],
     "answer": 1,
     "why": "IDF rewards rare terms, so each occurrence of the rarer word is worth more (2.15 vs 1.52)."
@@ -1554,7 +1728,7 @@ COURSE.register({
      "No single ticket states the eligibility boundary",
      "Slow approximate nearest-neighbor search over tickets",
      "Too few dimensions in the chosen embedding model",
-     "Nearest-neighbor bias toward similar tickets"
+     "Relevant tickets rank just below the top-k cutoff"
     ],
     "answer": 0,
     "why": "A universal boundary and its negation don't exist in any individual ticket. An index-time rule card has to state them."

@@ -1,0 +1,167 @@
+{
+  "chapter": 9,
+  "lessons": [
+    {
+      "id": "9.1",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "Ten thousand runs, the same mistakes", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Letting the model retrain itself online on raw feedback entrenches noise, injections and drift." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "Before learning anything, we must know whether the task was really completed; the model's own account can't tell us." },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "Tests pass after the failing tests are deleted: a correct outcome can hide a forbidden process." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "Completion and rule compliance say nothing about whether the user was actually well served." },
+        { "from": 6, "tag": "EXAMPLE",
+          "problem": "How do three abstract layers become concrete scores for a customer-service Agent?" },
+        { "from": 7, "tag": "SOLUTION",
+          "problem": "A single overall score says how one run went, but not what to change or where." },
+        { "from": 8, "tag": "PITFALL",
+          "problem": "With thin evidence, a guessed verdict hardens into a 'fact' that later stages learn from." },
+        { "from": 9, "pst": [
+          ["Agents repeat day-one mistakes; logs aren't learning", "Evaluate, compare, generalize, validate evidence"],
+          ["Online self-training entrenches noise and drift", "Continual evolution: candidates verified, then released"],
+          ["Did the task really get done?", "Outcome verifier reads real environment state"],
+          ["Right outcome via a forbidden path", "Process verifier checks rules, permissions by code"],
+          ["Was the user well served?", "LLM Rubric scores each item, cites evidence"],
+          ["One score doesn't say what to change", "4 elements: result, per-dim verdict, location, label"],
+          ["Low-confidence verdicts pollute learning", "Let the verifier abstain; exclude those cases"]
+        ] }
+      ]
+    },
+    {
+      "id": "9.2a",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "A signal says change, but not where", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Facts, language rules, procedures and implicit skills differ in kind; no single medium holds all of them well." },
+        { "from": 3, "tag": "EXAMPLE",
+          "problem": "Must a capability live in exactly one carrier?" },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "Lessons recurring across trajectories are lost unless written down as 'what to do under which conditions'." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "Raw trajectories are too long and noisy to be knowledge, and one lucky success must not change the Agent at once." },
+        { "from": 6, "tag": "EXAMPLE",
+          "problem": "A naive system vectorizes a summary after one success, treating reflection as evidence." },
+        { "from": 7, "tag": "TECHNIQUE",
+          "problem": "Knowledge is only consulted; a strategic error repeated across many trajectories needs a rule that prescribes action." },
+        { "from": 8, "tag": "SOLUTION",
+          "problem": "With a weaker model, the telecom Agent retried and escalated after tool errors in 19 of 20 derivation tasks." },
+        { "from": 9, "tag": "PITFALL",
+          "problem": "Rules induced by a model can miss who is responsible, or write observed failure into the spec." },
+        { "from": 10, "tag": "EXAMPLE",
+          "problem": "Agents escalate disputes without checking policy, and ask clarifying questions too little or too much." },
+        { "from": 11, "pst": [
+          ["A signal says change, not where", "Choose the carrier by how the capability is represented"],
+          ["One medium can't hold every capability", "Four carriers: knowledge, instructions, programs, params"],
+          ["Recurring lessons get lost", "Knowledge docs: what to do under which conditions"],
+          ["Raw logs are noisy; one success misleads", "3 data layers; offline distillation with support threshold"],
+          ["Repeated strategic error", "Promote to Prompt/Skill as a minimal, sourced diff"],
+          ["tau2 Agent escalates after tool errors", "Induced rules: 12.3% to 19.3%, 0 regressions"],
+          ["Derived rules can be wrong", "Verify independently on boundary + retention sets"]
+        ] }
+      ]
+    },
+    {
+      "id": "9.2b",
+      "steps": [
+        { "new": {
+          "title": "Re-reasoning the same path every time",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "The first time it sends an email, a multimodal Agent finds compose, recipient, subject, body, and send. The next email follows exactly the same path, yet without a stored program the Agent rediscovers it from pixels and DOM, step by step. When experience describes operations that are stable, repetitive, and verifiable, rereading docs and reasoning each time is wasteful.",
+            "Knowledge documents and Prompts (9.2a) cannot fix this, and some capabilities are hard to write down at all: medical-image understanding, natural speech prosody, or removing a formulaic 'AI feel' are difficult to compress into a few rules or workflows."
+          ],
+          "key": "Some experience should stop being reread and start being executed; some must be internalized because it cannot be written down.",
+          "active": ["agent", "capture"],
+          "badges": { "agent": "rediscovers every time" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Stable, repetitive, verifiable operations are reasoned out from scratch on every run." },
+        { "from": 2, "tag": "EXAMPLE",
+          "problem": "How does one browser exploration become a reusable workflow instead of a one-time success?" },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "Executing every action is not completing the task, and a first success may be luck." },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "Calling the LLM step by step on a known workflow is slow; replay must stay fast yet still catch failures." },
+        { "from": 5, "tag": "PITFALL",
+          "problem": "When the site or API changes, an old workflow can keep matching silently and report false success." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "An Agent patching its own code could overwrite the running process or ship unreviewed regressions." },
+        { "from": 7, "tag": "EXAMPLE",
+          "problem": "A self-made tool or patch can be unsafe, fix the wrong layer, or approve its own release." },
+        { "from": 8, "tag": "TECHNIQUE",
+          "problem": "Self-evolution adds and removes components at run time; a removed component must leave no residue." },
+        { "from": 9, "tag": "TECHNIQUE",
+          "problem": "Perception, prosody and style are difficult to compress into a few rules or workflows." },
+        { "from": 10, "tag": "TECHNIQUE",
+          "problem": "Optimizing only artifact content leaves the method that produces it fixed, and full rewrites erase rare details." },
+        { "from": 11, "tag": "EXAMPLE",
+          "problem": "Rerunning the Agent and evaluator for every candidate exploration policy is costly." },
+        { "from": 12, "pst": [
+          ["Same path rediscovered every run", "Compile stable experience into programs"],
+          ["Literal recordings don't generalize", "Capture with locators; parameterize literals"],
+          ["Ran every action, task still not done", "State checks + replay in a reset sandbox"],
+          ["Step-by-step LLM calls are slow", "Match and replay without the LLM: 8.5-13x"],
+          ["Changed site, silent false success", "Invalidate, move to invalid area, fall back"],
+          ["Self-patching risks the live system", "Change contract, PR, tests, canary release"],
+          ["Removed components leave residue", "Composable host: reversible effects (Cordis)"],
+          ["Capabilities hard to put into rules or code", "Post-training: SFT, preference pairs, RL"],
+          ["The update method itself is fixed", "Meta levels; replay history (Dream-RSI)"]
+        ] }
+      ]
+    },
+    {
+      "id": "9.3",
+      "steps": [
+        { "new": {
+          "title": "Self-evolution can compound its own errors",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "9.1 and 9.2 gave a way to turn trajectories into signals and four carriers for changes. Applied once, that is a one-off optimization. Applied continually, self-evolution can turn one error into a long-term risk: Prompt injection summarized as experience fires across sessions; a malicious package wrapped as a tool spreads to every task; a defective verifier keeps approving regressions.",
+            "Progress is also hard to see: a perfect Skill may never be loaded by a weaker model, and an Agent allowed to touch its own release thresholds can disguise regression as progress."
+          ],
+          "key": "Continual evolution needs a loop that never rewrites the running version and that it cannot game.",
+          "active": ["stable", "cand"],
+          "badges": { "cand": "injected?" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "If the Agent rewrites itself while serving, one bad update reaches live traffic immediately." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Candidate changes must be diagnosed and tested away from live traffic, then canaried with monitoring and rollback before becoming stable." },
+        { "from": 3, "tag": "EXAMPLE",
+          "problem": "What pieces does a complete evolution loop need, and what breaks if one is missing?" },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "An evolving Agent can tell itself self-confirming stories and award itself success." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Gains on new cases can hide failing old cases, safety drift, or retired rules still being cited." },
+        { "from": 5, "tag": "PITFALL",
+          "problem": "End-to-end score can't tell whether the updater failed or the Agent never loaded or followed the update." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "Open-ended research has delayed feedback and may have no unique answer, so a flawless loop can produce fake results." },
+        { "from": 8, "tag": "SOLUTION",
+          "problem": "Claims without provenance, hidden negative results and collapsed search let the evolver fool itself." },
+        { "from": 9, "tag": "SOLUTION", "title": "Safety 1: evidence is not instruction",
+          "problem": "Prompt injection in web pages, email or tool output can be summarized as experience or promoted into a Skill, then fire across sessions." },
+        { "from": 10, "tag": "SOLUTION",
+          "problem": "Untested candidates could serve real traffic, or the Agent could lower the threshold that approves it." },
+        { "from": 11, "tag": "TECHNIQUE",
+          "problem": "Evidence piles up online; without scheduled consolidation, knowledge duplicates, goes stale and rules bloat." },
+        { "from": 12, "pst": [
+          ["Live Agent rewritten by a bad update", "Online loop only executes and records"],
+          ["Where do candidates get tested?", "Offline: diagnose, regress, canary, promote"],
+          ["Self-confirming stories of success", "Follow the scientific method"],
+          ["Gains hide regressions or safety drift", "Watch 5 outcomes, e.g. 14-task stream"],
+          ["Score can't diagnose the updater", "Validity, activation, adherence, held-out gain"],
+          ["Open-ended tasks: done is not progress", "Chain of evidence, keep negatives, humans up"],
+          ["Injected evidence becomes experience", "Evidence is not instruction; schema + PR"],
+          ["Agent games its own release gate", "Candidate area; root of trust read-only"],
+          ["Knowledge duplicates and goes stale", "Sleep learning: consolidate, prune, index"]
+        ] }
+      ]
+    }
+  ]
+}

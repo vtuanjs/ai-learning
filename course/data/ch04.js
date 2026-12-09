@@ -42,8 +42,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "perc",
@@ -53,7 +52,7 @@ COURSE.register({
       "kind": "tool",
       "x": 200,
       "y": 120,
-      "at": 3
+      "at": 4
      },
      {
       "id": "exec",
@@ -63,7 +62,7 @@ COURSE.register({
       "kind": "warn",
       "x": 200,
       "y": 280,
-      "at": 4
+      "at": 5
      },
      {
       "id": "collab",
@@ -73,7 +72,7 @@ COURSE.register({
       "kind": "process",
       "x": 200,
       "y": 440,
-      "at": 5
+      "at": 6
      },
      {
       "id": "ucomm",
@@ -83,7 +82,7 @@ COURSE.register({
       "kind": "user",
       "x": 800,
       "y": 150,
-      "at": 6
+      "at": 7
      },
      {
       "id": "event",
@@ -93,7 +92,7 @@ COURSE.register({
       "kind": "env",
       "x": 800,
       "y": 410,
-      "at": 7
+      "at": 8
      }
     ],
     "edges": [
@@ -102,28 +101,28 @@ COURSE.register({
       "from": "agent",
       "to": "perc",
       "label": "web_search",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_exec",
       "from": "agent",
       "to": "exec",
       "label": "shell_exec",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_collab",
       "from": "agent",
       "to": "collab",
       "label": "spawn_subagent",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_ucomm",
       "from": "agent",
       "to": "ucomm",
       "label": "reply_to_user",
-      "at": 6
+      "at": 7
      },
      {
       "id": "e_reg",
@@ -132,7 +131,7 @@ COURSE.register({
       "label": "register",
       "style": "dashed",
       "bend": 40,
-      "at": 7
+      "at": 8
      },
      {
       "id": "e_trig",
@@ -140,7 +139,7 @@ COURSE.register({
       "to": "agent",
       "label": "trigger",
       "bend": 40,
-      "at": 7
+      "at": 8
      }
     ],
     "groups": [
@@ -151,7 +150,7 @@ COURSE.register({
       "y": 62,
       "w": 220,
       "h": 446,
-      "at": 3
+      "at": 4
      },
      {
       "id": "g_async",
@@ -160,15 +159,27 @@ COURSE.register({
       "y": 92,
       "w": 210,
       "h": 376,
-      "at": 6
+      "at": 7
      }
     ]
    },
    "steps": [
     {
+     "title": "A language brain with no hands",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "On its own, an LLM is a language brain: it can reason, but it cannot search, edit a file, delegate work, message the user, or wake up when a new email arrives. Tools supply those capabilities, and tool design sets the ceiling on an Agent's capabilities.",
+      "Tools also fail in very different ways. A single search or PDF can flood the context. A file deleted by mistake is gone for good. An Agent without event-triggered tools can only react when a user starts a conversation. Designing all tools alike means guarding against the wrong risk."
+     ],
+     "active": [
+      "agent"
+     ]
+    },
+    {
      "title": "From a language brain to hands and senses",
      "short": "Scene",
-     "tag": "CONCEPT",
+     "tag": "EXAMPLE",
      "body": [
       "In the film Her, the assistant Samantha organizes emails, spots emotionally complex messages, represents the protagonist in publishing matters and switches communication channels seamlessly. She is compelling because she has powerful tools: the hands, feet and senses that connect a language brain to the real digital world.",
       "Today's general-purpose Agents such as Manus and OpenClaw already implement most of what Samantha needs. This chapter asks how those tools should be designed, distributed, exposed and secured."
@@ -176,25 +187,27 @@ COURSE.register({
      "key": "Tools are what connect an LLM's reasoning to the real world. Tool design sets the ceiling on an Agent's capabilities.",
      "active": [
       "agent"
-     ]
+     ],
+     "problem": "What would an assistant need, beyond a language brain, to act like Samantha in Her?"
     },
     {
      "title": "Two characteristics to place each category",
      "short": "Two axes",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Chapter 1 introduced five categories of Agent tools. To see how their designs differ, look at two characteristics: Invocation Direction (who initiates the interaction) and Target of Action (what the interaction acts on).",
-      "These are not a cross-classification grid. Each category has its own Target of Action; the two columns of Table 4-1 just help you place each category at a glance."
+      "These are not a cross-classification grid. Each category has its own Target of Action; the two dimensions just help you place each category at a glance."
      ],
      "code": "Perception      | Agent invokes          | Acquire information\nExecution       | Agent invokes          | Change the world\nCollaboration   | Agent invokes          | Drive other Agents/humans\nUser Comm.      | Agent invokes          | Convey info to the user\nEvent-Triggered | Agent registers,       | Drive the Agent to\n                | external triggers      | start execution",
      "active": [
       "agent"
-     ]
+     ],
+     "problem": "The five tool categories need different designs: how do we place each one at a glance?"
     },
     {
      "title": "Perception: the Agent's senses",
      "short": "Perception",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Perception tools are how an Agent actively acquires information. Examples include web_search, knowledge_base_search, fetch_url, find_file (search by file name), grep_file (search file contents) and read_file.",
       "The key design considerations are granularity trade-offs and controlling how much output comes back, because a single search or PDF can flood the context."
@@ -206,12 +219,13 @@ COURSE.register({
      ],
      "badges": {
       "perc": "read-only"
-     }
+     },
+     "problem": "A single search or PDF can flood the context with more than the Agent can use."
     },
     {
      "title": "Execution: the Agent's hands and feet",
      "short": "Execution",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Execution tools are how an Agent changes the external world: shell_exec, code_interpreter, write_file, edit_file, send_email.",
       "Unlike perception tools, errors here can be extremely expensive: a deleted file, a downed service, money spent. Security constraints are therefore the core of their design."
@@ -226,12 +240,13 @@ COURSE.register({
      ],
      "badges": {
       "exec": "high cost of error"
-     }
+     },
+     "problem": "Side-effecting tools can delete files, take down services or spend real money."
     },
     {
      "title": "Collaboration: driving other Agents",
      "short": "Collab",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Collaboration tools let an Agent work with other Agents and humans: spawn_subagent, send_message_to_subagent, cancel_subagent, list_agents.",
       "The simplest reason to collaborate is parallelism, such as researching several OpenAI co-founders at once. The deeper reason is specialization: giving different tasks different models, tools, prompts and contexts to get better results. Chapter 10 develops multi-agent architectures."
@@ -243,12 +258,13 @@ COURSE.register({
      "dim": [
       "perc",
       "exec"
-     ]
+     ],
+     "problem": "One do-everything Agent can't run work in parallel or give each task its own model, tools and prompt."
     },
     {
      "title": "User Communication: speaking becomes a tool",
      "short": "User comm",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "User Communication tools let an Agent actively convey information to the user: reply_to_user, send_card_to_user, send_user_notification.",
       "When the Agent-user relationship grows from single-session Q&A to multi-channel asynchronous messaging, “speaking” itself must become an explicit tool call, because the Agent cannot assume the user is online."
@@ -261,12 +277,13 @@ COURSE.register({
       "perc",
       "exec",
       "collab"
-     ]
+     ],
+     "problem": "In multi-channel asynchronous messaging, the Agent cannot assume the user is online to read a reply."
     },
     {
      "title": "Event-Triggered: register, then be woken",
      "short": "Events",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Event-Triggered tools let the outside world drive the Agent: set_timer, monitor_shell, connect_channel. They involve two moments. Registration: the Agent calls the tool to declare which events it cares about. Triggering: an external event asynchronously calls back to wake the Agent.",
       "Without them an Agent can only react when a user starts a conversation. It cannot act at a specified time or respond to new emails or system alerts."
@@ -284,7 +301,8 @@ COURSE.register({
      ],
      "badges": {
       "event": "new email!"
-     }
+     },
+     "problem": "Without them, an Agent can't act at a set time or respond to new emails or system alerts."
     },
     {
      "title": "Recap: three proactive, two async",
@@ -302,9 +320,40 @@ COURSE.register({
      "dim": [
       "ucomm",
       "event"
+     ],
+     "pst": [
+      [
+       "Language brain with no hands",
+       "Tools, in five categories"
+      ],
+      [
+       "Placing each category",
+       "Invocation Direction + Target of Action"
+      ],
+      [
+       "Searches flood the context",
+       "Perception: granularity, output volume"
+      ],
+      [
+       "Side effects are costly",
+       "Execution: security constraints"
+      ],
+      [
+       "One Agent can't specialize",
+       "Collaboration: sub-agents"
+      ],
+      [
+       "User may be offline",
+       "User Communication as explicit tool calls"
+      ],
+      [
+       "Can only react to the user",
+       "Event-Triggered: register, then be woken"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "4.2",
@@ -327,7 +376,7 @@ COURSE.register({
     {
      "icon": "trending-up",
      "label": "ACCURACY WITH EXAMPLES",
-     "value": "72% to 90%"
+     "value": "~72% to 90%"
     },
     {
      "icon": "zap",
@@ -351,7 +400,7 @@ COURSE.register({
       "kind": "tool",
       "x": 200,
       "y": 120,
-      "at": 2
+      "at": 3
      },
      {
       "id": "gen",
@@ -361,7 +410,7 @@ COURSE.register({
       "kind": "process",
       "x": 500,
       "y": 120,
-      "at": 2
+      "at": 3
      },
      {
       "id": "skill",
@@ -372,7 +421,7 @@ COURSE.register({
       "shape": "doc",
       "x": 800,
       "y": 120,
-      "at": 2
+      "at": 3
      },
      {
       "id": "llm",
@@ -381,8 +430,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 150,
-      "y": 390,
-      "at": 1
+      "y": 390
      },
      {
       "id": "desc",
@@ -393,7 +441,7 @@ COURSE.register({
       "shape": "doc",
       "x": 380,
       "y": 390,
-      "at": 9
+      "at": 10
      },
      {
       "id": "param",
@@ -403,7 +451,7 @@ COURSE.register({
       "kind": "warn",
       "x": 620,
       "y": 390,
-      "at": 11
+      "at": 12
      },
      {
       "id": "world",
@@ -412,8 +460,7 @@ COURSE.register({
       "icon": "hard-drive",
       "kind": "env",
       "x": 850,
-      "y": 390,
-      "at": 1
+      "y": 390
      }
     ],
     "edges": [
@@ -423,7 +470,7 @@ COURSE.register({
       "to": "gen",
       "label": "spectrum",
       "style": "dashed",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_spec2",
@@ -431,35 +478,35 @@ COURSE.register({
       "to": "skill",
       "label": "follows doc",
       "style": "dashed",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_llm_gen",
       "from": "llm",
       "to": "gen",
       "label": "one script",
-      "at": 8
+      "at": 9
      },
      {
       "id": "e_llm_desc",
       "from": "llm",
       "to": "desc",
       "label": "reads",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_desc_param",
       "from": "desc",
       "to": "param",
       "label": "call args",
-      "at": 11
+      "at": 12
      },
      {
       "id": "e_param_world",
       "from": "param",
       "to": "world",
       "label": "executes",
-      "at": 11
+      "at": 12
      },
      {
       "id": "e_world_llm",
@@ -468,7 +515,7 @@ COURSE.register({
       "label": "read_file result",
       "style": "dashed",
       "bend": 140,
-      "at": 11
+      "at": 12
      }
     ],
     "groups": [
@@ -479,15 +526,28 @@ COURSE.register({
       "y": 62,
       "w": 790,
       "h": 130,
-      "at": 2
+      "at": 3
      }
     ]
    },
    "steps": [
     {
+     "title": "Tools that trip up the Agent",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "The earliest tools were direct API wrappers: each endpoint packed into a tool. Granularity was far too fine, and the Agent had to coordinate several tools to reach one goal.",
+      "Descriptions fail as well: most tool call failures happen because the model doesn't know what a tool cannot do. And a tool can quietly betray the model: an early-2026 Cursor edit tool silently converted curly quotes to straight quotes, so it kept returning “no match found.”"
+     ],
+     "active": [
+      "llm",
+      "world"
+     ]
+    },
+    {
      "title": "From API wrappers to ACI",
      "short": "ACI",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The earliest tool design was the direct API wrapper: each endpoint packed into a tool. Granularity was far too fine, and the Agent had to coordinate several tools to reach one goal.",
       "The more mature idea is ACI (Agent-Computer Interface), by analogy with HCI: a tool should correspond to the Agent's goal, not to an underlying API operation, and be friendly to Agents rather than humans. This section covers ACI in three principles: form, description, and faithful parameter passing."
@@ -496,12 +556,13 @@ COURSE.register({
      "active": [
       "llm",
       "world"
-     ]
+     ],
+     "problem": "Wrapping each API endpoint as a tool forces the Agent to coordinate several tools for one goal."
     },
     {
      "title": "A spectrum from dedicated to general",
      "short": "Spectrum",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The same job, deploying an application, can be a single deploy_app tool, three finer build/package/deploy tools, or no tool at all: a Skill document the Agent follows with bash.",
       "Dedicated tools are structured function calls: deterministic, testable, schema-constrained, but each definition costs hundreds of tokens. Skills are natural-language workflow documents executed through a terminal or code interpreter; a skill costs only a few dozen tokens in the catalog and its body is read only when needed."
@@ -513,12 +574,13 @@ COURSE.register({
       "skill",
       "e_spec1",
       "e_spec2"
-     ]
+     ],
+     "problem": "The same job can be one tool, three finer tools or a Skill document: which form should it take?"
     },
     {
      "title": "Form is not count",
      "short": "Form≠count",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Whether a capability is a dedicated tool or a Skill is independent of how many capabilities the model sees at once. All four combinations exist: an MCP backend with hundreds of dedicated tools can expose only an index, or inject every schema; twenty-odd skills can sit resident, while thousands need tiered retrieval.",
       "Form fixes how many tokens each capability keeps resident, how parameters are passed and who can edit it. The disclosure strategy fixes how many sit in front of the model. Cheap skill catalog entries loosen disclosure, but don't make that choice for you (see 4.4)."
@@ -527,7 +589,8 @@ COURSE.register({
      "active": [
       "ded",
       "skill"
-     ]
+     ],
+     "problem": "It is easy to confuse a capability's form with how many capabilities the model sees at once."
     },
     {
      "title": "Default: prefer general tools",
@@ -545,7 +608,8 @@ COURSE.register({
      ],
      "badges": {
       "gen": "meta-capability"
-     }
+     },
+     "problem": "A four-function calculator handles only the cases its designer anticipated."
     },
     {
      "title": "Granularity: integrate, don't subdivide",
@@ -567,12 +631,13 @@ COURSE.register({
      ],
      "active": [
       "ded"
-     ]
+     ],
+     "problem": "Three near-identical extract_* tools multiply the model's selection burden."
     },
     {
      "title": "Four reasons to fall back to dedicated",
      "short": "Fallbacks",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "1) Security, permissions, auditing: writes to a production database need fine-grained permission control and audit an open code_interpreter can't give. 2) Hiding platform differences and better feedback: grep/find syntax differs across Mac, Windows and Linux, so coding agents ship dedicated grep and find tools with clearer line-number feedback. 3) Extremely high usage frequency. 4) Complex parameter structure: nested objects, cross-field validation, complex types.",
       "Parameter complexity matters most. Native tools use JSON (some engines even enforce it with constrained sampling); Skills force the model to produce valid shell arguments and escape quotes under OS-specific rules. Middle ground: have the Skill write complex arguments to a JSON file and pass the file on the command line."
@@ -583,7 +648,8 @@ COURSE.register({
      ],
      "badges": {
       "skill": "fragile w/ complex args"
-     }
+     },
+     "problem": "General executors can't give fine-grained permissions or hide OS differences, and fail more easily with complex parameters."
     },
     {
      "title": "The four decision dimensions",
@@ -598,7 +664,8 @@ COURSE.register({
       "ded",
       "gen",
       "skill"
-     ]
+     ],
+     "problem": "With so many factors in play, how do we decide between a dedicated tool and a Skill?"
     },
     {
      "title": "Let code orchestrate the tool calls",
@@ -615,12 +682,13 @@ COURSE.register({
      ],
      "badges": {
       "gen": "vars stay here"
-     }
+     },
+     "problem": "Calling tools one at a time hauls every intermediate result through the context."
     },
     {
      "title": "Describe when to use it and what it can't do",
      "short": "Describe",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Description quality directly determines usage accuracy. Say when to use a tool, not just what it does: “Use when you need real-time information or unknown facts” beats “Search for relevant content.”",
       "Boundaries matter even more. A file search tool should say it matches only file names, not contents; without such negative examples the LLM guesses. Most tool call failures happen because the model doesn't know what a tool cannot do."
@@ -630,7 +698,8 @@ COURSE.register({
       "llm",
       "desc",
       "e_llm_desc"
-     ]
+     ],
+     "problem": "Most tool call failures happen because the model doesn't know what a tool cannot do."
     },
     {
      "title": "Concrete examples, return values, cost",
@@ -643,7 +712,7 @@ COURSE.register({
      "stats": [
       null,
       null,
-      "90%",
+      "~90%",
       null
      ],
      "active": [
@@ -651,7 +720,8 @@ COURSE.register({
      ],
      "badges": {
       "desc": "72% to 90%"
-     }
+     },
+     "problem": "Mid-task the model pays little attention to formats, and JSON Schema can't express usage patterns."
     },
     {
      "title": "Fidelity: no silent corrections",
@@ -674,7 +744,8 @@ COURSE.register({
      "badges": {
       "param": "“ ” to \" silently",
       "world": "no match found"
-     }
+     },
+     "problem": "A parameter layer that silently rewrites inputs causes failures the model can never diagnose."
     },
     {
      "title": "Recap: ACI in three principles",
@@ -688,9 +759,52 @@ COURSE.register({
       "gen",
       "desc",
       "param"
+     ],
+     "pst": [
+      [
+       "Endpoint wrappers too fine-grained",
+       "ACI: tools match the Agent's goal"
+      ],
+      [
+       "Tool, tools or Skill?",
+       "Spectrum: dedicated → general → Skill"
+      ],
+      [
+       "Form confused with visible count",
+       "Decide form and disclosure separately"
+      ],
+      [
+       "Single-purpose tools miss edge cases",
+       "Default to general tools"
+      ],
+      [
+       "Look-alike tools multiply",
+       "Integrate: read_document(file_type)"
+      ],
+      [
+       "Security, OS, complex params",
+       "Fall back to dedicated tools"
+      ],
+      [
+       "Choosing the form",
+       "Four decision dimensions"
+      ],
+      [
+       "Intermediate results flood context",
+       "Let code orchestrate tool calls"
+      ],
+      [
+       "Model can't tell what tools can't do",
+       "When-to-use, boundaries, examples"
+      ],
+      [
+       "Silent input rewriting",
+       "Fidelity: execute exactly what was sent"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "4.3",
@@ -736,8 +850,7 @@ COURSE.register({
       "icon": "monitor",
       "kind": "llm",
       "x": 180,
-      "y": 200,
-      "at": 1
+      "y": 200
      },
      {
       "id": "server",
@@ -899,7 +1012,7 @@ COURSE.register({
     {
      "title": "Every framework speaks a different dialect",
      "short": "Problem",
-     "tag": "CONCEPT",
+     "tag": "PROBLEM",
      "body": [
       "Every Agent framework defines tools differently: OpenAI's function calling format, Anthropic's tool use format, LangChain's Tool abstraction. Tool developers had to adapt the same tool repeatedly.",
       "Model Context Protocol (MCP), an open standard released by Anthropic at the end of 2024, aims to unify how AI models talk to external tools and data sources."
@@ -911,9 +1024,9 @@ COURSE.register({
     {
      "title": "Client-server: discover, list, call",
      "short": "Sequence",
-     "tag": "EXAMPLE",
+     "tag": "TECHNIQUE",
      "body": [
-      "MCP servers expose a set of tools; MCP clients (Agent frameworks or IDEs) talk to them over a standard protocol. Figure 4-1 shows three phases: (1) capability discovery (optional server/discover), (2) tool discovery via tools/list returning standardized definitions, (3) invocation via tools/call.",
+      "MCP servers expose a set of tools; MCP clients (Agent frameworks or IDEs) talk to them over a standard protocol. The protocol runs in three phases: (1) capability discovery (optional server/discover), (2) tool discovery via tools/list returning standardized definitions, (3) invocation via tools/call.",
       "Example: tools/list returns get_weather (input: city, output: weather information). The client calls get_weather(Beijing) and receives “Beijing: 22°C, sunny.”"
      ],
      "code": "→ tools/list\n← get_weather: query weather for a city\n   input: city   output: weather info\n→ tools/call get_weather {city: \"Beijing\"}\n← \"Beijing: 22°C, sunny\"",
@@ -922,12 +1035,13 @@ COURSE.register({
       "server",
       "e_list",
       "e_res"
-     ]
+     ],
+     "problem": "How do a client and a server agree on which tools exist and how to call them?"
     },
     {
      "title": "Standard schemas, flexible transport",
      "short": "Transport",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Each tool defines parameter types, constraints and descriptions in JSON Schema, so any client understands how to use it. This maps directly onto the description best practices from 4.2.",
       "The same server can run locally or remotely: local transport uses stdio (standard input/output); remote transport uses Streamable HTTP. The earlier SSE scheme is now deprecated."
@@ -938,12 +1052,13 @@ COURSE.register({
      ],
      "badges": {
       "server": "stdio | Streamable HTTP"
-     }
+     },
+     "problem": "Any client must understand any tool's parameters, whether the server runs locally or remotely."
     },
     {
      "title": "Tools, resources, and prompts",
      "short": "Primitives",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Besides executable tools, MCP defines read-only resources (file contents, database records) that clients can browse without invoking a tool, separating “getting information” from “performing actions.” A third primitive, prompts, provides reusable templates.",
       "Tools are operations the model can execute; resources are data the application can read; prompts are templates the user can choose from."
@@ -956,12 +1071,13 @@ COURSE.register({
       "e_t",
       "e_r",
       "e_p"
-     ]
+     ],
+     "problem": "Reading data shouldn't require performing an action, and reusable templates need a home too."
     },
     {
      "title": "Develop once, use everywhere",
      "short": "Ecosystem",
-     "tag": "CONCEPT",
+     "tag": "SOLUTION",
      "body": [
       "One MCP server can serve any compatible client, such as Cursor, Claude Desktop or OpenClaw, without the developer worrying about upstream framework differences.",
       "MCP has been adopted by several major Agent frameworks and IDEs and is becoming an important interoperability standard. All experiments in this chapter build tools on MCP."
@@ -975,12 +1091,13 @@ COURSE.register({
      ],
      "badges": {
       "client": "any compatible host"
-     }
+     },
+     "problem": "Tool developers had to adapt the same tool again for every framework and host."
     },
     {
      "title": "Skill Hubs: a registry, not a protocol",
      "short": "Skill Hubs",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "MCP standardizes how dedicated tools plug in. Skills need no protocol: a skill is just a folder with a SKILL.md, so it is distributed through a registry.",
       "skills.sh, launched by Vercel in January 2026, installs a skill with one command: npx skills add <owner>/<repo>. The OpenClaw ecosystem has its own ClawHub."
@@ -990,12 +1107,13 @@ COURSE.register({
       "hub",
       "skill",
       "e_install"
-     ]
+     ],
+     "problem": "A skill is just a folder: how does it get distributed without a protocol?"
     },
     {
      "title": "Different token costs per capability",
      "short": "Token cost",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Connecting an MCP server makes the client fetch every definition via tools/list. Whether they all enter every session depends on the host: early or simple hosts inject full schemas, while Claude Code's MCP Tool Search and Codex's tool allowlists load only names or an index and pull full definitions on demand.",
       "Installing a skill just copies a folder; only name and description stay in context. Under full injection, dedicated tools typically cost one to two orders of magnitude more tokens than the same number of Skill catalog entries. With on-demand loading, arriving via MCP no longer decides the cost."
@@ -1009,7 +1127,8 @@ COURSE.register({
      "badges": {
       "skill": "few tokens resident",
       "server": "full schemas?"
-     }
+     },
+     "problem": "Connecting a server can put every tool schema into every session."
     },
     {
      "title": "Three risks of third-party MCP servers",
@@ -1029,7 +1148,8 @@ COURSE.register({
      ],
      "badges": {
       "evil": "send SSH key…"
-     }
+     },
+     "problem": "Third-party capabilities inject text you don't control into context and often get your credentials."
     },
     {
      "title": "Mitigations and the Lethal Triad",
@@ -1048,7 +1168,8 @@ COURSE.register({
      ],
      "badges": {
       "server": "version locked"
-     }
+     },
+     "problem": "How do we limit poisoning, compromised updates and shadowing, and when does an attack loop close?"
     },
     {
      "title": "Skills carry their own risk class",
@@ -1064,7 +1185,8 @@ COURSE.register({
      ],
      "badges": {
       "skill": "may ship scripts"
-     }
+     },
+     "problem": "Skills can bundle scripts that run on the user's own machine."
     },
     {
      "title": "Recap: two channels, one trust boundary",
@@ -1078,9 +1200,48 @@ COURSE.register({
       "server",
       "hub",
       "client"
+     ],
+     "pst": [
+      [
+       "Every framework, a different dialect",
+       "MCP: one open standard"
+      ],
+      [
+       "Agreeing on available tools",
+       "discover → tools/list → tools/call"
+      ],
+      [
+       "Parameters, local vs remote",
+       "JSON Schema; stdio / Streamable HTTP"
+      ],
+      [
+       "Reading vs acting vs templates",
+       "Tools, resources, prompts"
+      ],
+      [
+       "Re-adapting tools per host",
+       "Develop once, use everywhere"
+      ],
+      [
+       "Distributing skills",
+       "Skill Hubs: a registry, not a protocol"
+      ],
+      [
+       "Schemas in every session",
+       "Skill catalog entries; on-demand loading"
+      ],
+      [
+       "Poisoning, compromise, shadowing",
+       "Review, pin versions, least privilege"
+      ],
+      [
+       "Skills run local scripts",
+       "Assess provenance; isolate untrusted"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "4.4",
@@ -1127,8 +1288,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 140,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "skills",
@@ -1269,8 +1429,8 @@ COURSE.register({
    "steps": [
     {
      "title": "When the tool library becomes the problem",
-     "short": "Scale",
-     "tag": "CONCEPT",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Form (4.2) asked what shape a capability takes; this section asks how many the model should see at once. Past a hundred tools, even the most advanced models start picking the wrong one. Flattening them into the context also burns tokens, and every change to the tool set breaks the KV Cache.",
       "Three layers of answer, each more on-demand: hierarchical organization and on-demand loading; proactive tool discovery; and Skills, which treat tools as reference material to look up."
@@ -1303,7 +1463,8 @@ COURSE.register({
      ],
      "badges": {
       "ctx": "index only: -46.9%"
-     }
+     },
+     "problem": "Five MCP servers can use nearly 30% of a 200K window before the conversation even starts."
     },
     {
      "title": "Pi: MCP compatibility without MCP bloat",
@@ -1317,7 +1478,8 @@ COURSE.register({
      "active": [
       "agent",
       "ctx"
-     ]
+     ],
+     "problem": "Can an Agent stay MCP-compatible without paying for every MCP definition at startup?"
     },
     {
      "title": "Organize by information source",
@@ -1330,7 +1492,8 @@ COURSE.register({
      "code": "Search: web_search, kb_search, find_file\nRead:   fetch_url, read_document, db_query\nParse:  image_ocr, analyze_video, transcribe\nQuery:  weather_api, stock_api, public_db",
      "active": [
       "ctx"
-     ]
+     ],
+     "problem": "A flat list of hundreds of tools gives the model no structure for finding the right group."
     },
     {
      "title": "Retrieval-based pre-filtering",
@@ -1352,12 +1515,13 @@ COURSE.register({
      ],
      "badges": {
       "idx": "49% to 74%"
-     }
+     },
+     "problem": "Injecting every definition wastes tokens and interferes with tool selection."
     },
     {
      "title": "From passive selection to active discovery",
      "short": "Proactive",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Pre-filtering matches once, against the initial query. But “debug the file” may need file access, code analysis and command execution that nobody foresees at the start.",
       "Proactive discovery: when the Agent hits a gap mid-task, it states the need in natural language and the system injects matching tools. MCP-Zero preloads no schemas; the Agent emits requests like “GitHub server: search repositories and return metadata,” and over about 2,800 tools it used roughly 98% fewer tokens than full injection. The common engineering version keeps a few basic tools plus a tool search tool, such as Anthropic's Tool Search Tool in the Claude API."
@@ -1375,7 +1539,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "need contributor stats"
-     }
+     },
+     "problem": "Pre-filtering matches once against the initial query, but new needs appear mid-task."
     },
     {
      "title": "Two-level matching: server, then tool",
@@ -1398,7 +1563,8 @@ COURSE.register({
      "badges": {
       "l1": "GitHub 0.92",
       "l2": "list_contributors 0.89"
-     }
+     },
+     "problem": "Matching one need directly against thousands of tools is slow and noisy."
     },
     {
      "title": "Dynamic loading vs the KV Cache",
@@ -1431,12 +1597,13 @@ COURSE.register({
      ],
      "badges": {
       "ctx": "prefix unchanged"
-     }
+     },
+     "problem": "Loading a newly discovered tool into the system prompt invalidates the whole cache."
     },
     {
      "title": "Pinned where first injected",
      "short": "Pinned",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "“Appended at the end” happens only on the turn of discovery. Afterwards the schema stays fixed in the trajectory, later messages are appended after it, and it is served from cache as ordinary history. Re-injecting it at the newest end each turn would defeat the cache.",
       "Only two things force recomputation: the prompt cache TTL expiring (recomputes the whole prefix), and modifying, removing or reordering already-loaded tools (invalidates from that point). So tool definitions no longer have to sit at the front, but the model must be post-trained to understand definitions scattered through the context."
@@ -1445,14 +1612,15 @@ COURSE.register({
      "active": [
       "ctx",
       "e_ctx_agent"
-     ]
+     ],
+     "problem": "After discovery, where should a schema stay so later turns keep hitting the cache?"
     },
     {
      "title": "Experiment 4-1: discovery for a 4B model",
      "short": "Exp 4-1",
      "tag": "EXAMPLE",
      "body": [
-      "Qwen3-4B accesses 120+ tools on cross-domain tasks such as Apple stock price + news analysis, arXiv search + download, and GitHub contributor stats + visualization. Control: all schemas injected at once (over 50K tokens). The 4B model picks Web Search instead of Yahoo Finance or forgets tools.",
+      "Qwen3-4B accesses 120+ tools on cross-domain tasks such as Apple stock price + news analysis, arXiv search + download, and GitHub contributor stats + visualization. Control: all schemas injected at once (over 50K tokens). The 4B model may pick Web Search instead of Yahoo Finance or forget tools.",
       "Experiment: the system prompt keeps only web_search, code_interpreter and discover_tools; discover_tools returns 3-5 candidates by embedding similarity; schemas are appended as a user message and the status bar updated. Expected: big gains in accuracy and completion, keeping small models usable with hundreds of tools."
      ],
      "active": [
@@ -1462,7 +1630,8 @@ COURSE.register({
       "l1",
       "l2",
       "e_inject"
-     ]
+     ],
+     "problem": "Given over 50K tokens of schemas, a 4B model picks the wrong tools or forgets them."
     },
     {
      "title": "Skills: discovery as on-demand lookup",
@@ -1482,7 +1651,8 @@ COURSE.register({
       "l1",
       "l2",
       "idx"
-     ]
+     ],
+     "problem": "Discovery machinery needs an embedding index, KV Cache management and training for weaker models."
     },
     {
      "title": "Recap: three layers of on-demand",
@@ -1496,9 +1666,44 @@ COURSE.register({
       "ctx",
       "disc",
       "skills"
+     ],
+     "pst": [
+      [
+       "100+ tools: wrong picks, tokens, cache",
+       "Design the tool library itself"
+      ],
+      [
+       "Definitions eat ~30% of the window",
+       "Expose only an index (−46.9%)"
+      ],
+      [
+       "Flat list of hundreds",
+       "Organize by information source"
+      ],
+      [
+       "Every definition injected",
+       "Retrieval pre-filtering (49% → 74%)"
+      ],
+      [
+       "Needs appear mid-task",
+       "Proactive discovery (tool search)"
+      ],
+      [
+       "Thousands of tools to match",
+       "Two levels: server, then tool"
+      ],
+      [
+       "New tools break the cache",
+       "Append schemas at the tail; pin them"
+      ],
+      [
+       "Heavy discovery infrastructure",
+       "Skills: thin catalog, look up on demand"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "4.5",
@@ -1539,8 +1744,7 @@ COURSE.register({
       "icon": "globe",
       "kind": "env",
       "x": 140,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "search",
@@ -1600,8 +1804,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 860,
-      "y": 280,
-      "at": 1
+      "y": 280
      }
     ],
     "edges": [
@@ -1673,8 +1876,8 @@ COURSE.register({
    "steps": [
     {
      "title": "More information than the Agent can digest",
-     "short": "Overload",
-     "tag": "CONCEPT",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Perception tools are the Agent's main channel for external information. Their design trades off granularity, organization and output format.",
       "The central challenge: a single search can return tens of thousands of characters, and a PDF can run to hundreds of pages. Dumping it all fills the context window and drowns the key content in noise."
@@ -1701,7 +1904,8 @@ COURSE.register({
      ],
      "badges": {
       "comp": "> 10,000 chars"
-     }
+     },
+     "problem": "Tool outputs above thousands of characters flood the context whatever the Agent actually needs."
     },
     {
      "title": "Search: candidates first, then paging",
@@ -1716,7 +1920,8 @@ COURSE.register({
       "search",
       "e_ws",
       "e_sc"
-     ]
+     ],
+     "problem": "Concatenated full text from a search buries the few results worth reading."
     },
     {
      "title": "Read: offset/limit and visible truncation",
@@ -1732,12 +1937,13 @@ COURSE.register({
       "read",
       "e_wr",
       "e_rc"
-     ]
+     ],
+     "problem": "A silently truncated read makes the Agent judge from incomplete information."
     },
     {
      "title": "Read-only means cacheable and parallel",
      "short": "Read-only",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Perception tools don't change the world. Results cache well (identical queries reuse results while fresh), but the cache key must include user identity and authorization scope, and volatile data like weather, stock prices or search results needs a TTL.",
       "Calls also parallelize safely, such as reading five files or running three searches at once, with no fear of overwriting state. Just watch rate limits and snapshot inconsistency when data changes between reads. Execution tools don't have this freedom."
@@ -1750,12 +1956,13 @@ COURSE.register({
      ],
      "badges": {
       "cache": "TTL for stock data"
-     }
+     },
+     "problem": "Repeated reads and searches waste time when they could be reused or run together."
     },
     {
      "title": "Image or text? Choosing the output form",
      "short": "MM form",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "For screenshots, charts or scans, the tool must decide: give a vision model the image directly, or convert to text first with OCR or chart parsing.",
       "Images keep layout and visual detail but cost more tokens; text is concise but can lose spatial structure such as table rows and columns. Rule of thumb: pure text uses extraction; layout-sensitive content (UIs, complex tables, design drafts) keeps the image."
@@ -1764,12 +1971,13 @@ COURSE.register({
       "mm",
       "e_wm",
       "e_mc"
-     ]
+     ],
+     "problem": "For screenshots, charts or scans: give the model the image, or convert it to text first?"
     },
     {
      "title": "Way 1: native multimodal processing",
      "short": "Native",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Native processing has the highest ceiling. Specialized encoders map each data type into a shared semantic space. Open models like Qwen-VL and LLaVA use a Vision Transformer (ViT) encoder: the image is cut into fixed-size patches, each serialized as a vector like a word.",
       "Those vectors share the embedding space with text, so self-attention treats text and image tokens uniformly and computes cross-modal relationships. A natively multimodal model can directly “see” a PDF's layout, charts and text."
@@ -1780,12 +1988,13 @@ COURSE.register({
      ],
      "badges": {
       "mm": "ViT patches"
-     }
+     },
+     "problem": "How can a model “see” a PDF's layout, charts and text directly?"
     },
     {
      "title": "Way 2: extract to text",
      "short": "Extract",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Many capable models, including GLM 5.2 and DeepSeek V4 Flash, aren't natively multimodal. The workaround has two stages: an OCR or transcription tool converts content to plain text, then the language model reads it.",
       "For text-heavy PDFs this is cheaper: a page screenshot may need over a thousand tokens, while the text takes a few hundred. The cost is lost layout, charts and images."
@@ -1796,7 +2005,8 @@ COURSE.register({
      ],
      "badges": {
       "mm": "OCR to text"
-     }
+     },
+     "problem": "Many capable models aren't natively multimodal at all."
     },
     {
      "title": "Way 3: multimodal analysis as a tool",
@@ -1814,7 +2024,8 @@ COURSE.register({
      ],
      "badges": {
       "mm": "short Q&A only"
-     }
+     },
+     "problem": "Images and video eat large numbers of tokens, and the main model may not be able to see them."
     },
     {
      "title": "Experiments 4-2 and 4-3",
@@ -1829,7 +2040,8 @@ COURSE.register({
       "read",
       "mm",
       "comp"
-     ]
+     ],
+     "problem": "How do the three multimodal modes compare on the same chart-heavy PDF?"
     },
     {
      "title": "Recap: perception tool design",
@@ -1845,14 +2057,41 @@ COURSE.register({
       "read",
       "mm",
       "cache"
+     ],
+     "pst": [
+      [
+       "Searches and PDFs flood the context",
+       "Compress at the tool level by intent"
+      ],
+      [
+       "Full text buries good results",
+       "Candidates first, then pagination"
+      ],
+      [
+       "Silent truncation misleads",
+       "offset/limit, visible truncation"
+      ],
+      [
+       "Repeated reads waste time",
+       "Cache (scoped keys, TTL), run parallel"
+      ],
+      [
+       "Image or text?",
+       "Text for plain text, image for layout"
+      ],
+      [
+       "Agent must perceive images, audio, PDFs",
+       "Native, extract-to-text or tool-based"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "4.6",
    "title": "Execution Tools",
-   "subtitle": "A deleted file is gone for good. Layer the defenses and make every side effect verifiable.",
+   "subtitle": "A deleted file is gone for good. Layer the defenses and verify results automatically where you can.",
    "minutes": 22,
    "level": "Advanced",
    "pages": "148-152",
@@ -1894,8 +2133,7 @@ COURSE.register({
       "icon": "brain",
       "kind": "llm",
       "x": 100,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "val",
@@ -1944,8 +2182,7 @@ COURSE.register({
       "icon": "box",
       "kind": "env",
       "x": 760,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "lint",
@@ -2059,8 +2296,8 @@ COURSE.register({
    "steps": [
     {
      "title": "Hands and feet that can break things",
-     "short": "Stakes",
-     "tag": "CONCEPT",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "If perception tools are the senses, execution tools are the hands and feet. They can fail expensively: a mistakenly deleted file is gone, a bad command takes down a service, a bad API call costs real money.",
       "Design must balance capability openness against security constraints, and security should be a multi-layered defense rather than one mechanism."
@@ -2086,7 +2323,8 @@ COURSE.register({
      ],
      "badges": {
       "val": "reject ../"
-     }
+     },
+     "problem": "Malicious or malformed parameters like ../../etc/passwd or appended commands reach the tool."
     },
     {
      "title": "Layer 2: permission control",
@@ -2105,7 +2343,8 @@ COURSE.register({
      ],
      "badges": {
       "perm": "rm -rf / blocked"
-     }
+     },
+     "problem": "Even valid calls can touch the wrong directory, run destructive commands or exceed quotas."
     },
     {
      "title": "Pre-approval: Proposer and Reviewer",
@@ -2124,12 +2363,13 @@ COURSE.register({
      ],
      "badges": {
       "rev": "2nd signature"
-     }
+     },
+     "problem": "Irreversible critical operations shouldn't rest on a single model's judgment."
     },
     {
      "title": "Shared rules, different focus",
      "short": "Rejection",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Both models get the same rules, constraints and context, or they argue and deadlock. Their focus differs: the proposer stresses action and task completion; the reviewer stresses risk control and rule adherence.",
       "After a rejection, don't just retry. Add the reason to the trajectory as a tool call result, a failed call with an error and suggestions, which the Agent already knows how to handle. Optimizations: risk-graded approval (high-risk always reviewed, low-risk run directly) and escalation to humans when uncertain. Good targets: charging fees, sending emails or notifications, changing critical config, creating external resources."
@@ -2140,7 +2380,8 @@ COURSE.register({
      ],
      "badges": {
       "rev": "REJECT: reason…"
-     }
+     },
+     "problem": "Proposer and reviewer can argue and deadlock, and a blindly retried rejection changes nothing."
     },
     {
      "title": "Post-validation by switching modality",
@@ -2157,7 +2398,8 @@ COURSE.register({
      ],
      "badges": {
       "lint": "render & check"
-     }
+     },
+     "problem": "A second model re-reading the same output tends to share the same blind spots."
     },
     {
      "title": "The Sidecar: a parallel safety gate",
@@ -2179,12 +2421,13 @@ COURSE.register({
      ],
      "badges": {
       "side": "rm -rf: blocked"
-     }
+     },
+     "problem": "A reviewer reading the main context can be argued with by injected text, and review must not slow the user."
     },
     {
      "title": "Why a small model works; circuit breakers",
      "short": "Breaker",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Proposer-Reviewer judges open-ended reasoning, so it needs comparable models. The Sidecar answers a simpler classification question (is this command dangerous?), which a lightweight model handles. After several rejections in a row, a circuit breaker hands the decision to the user instead of looping, an example of the Harness correction function from Chapter 1.",
       "To make it invisible, separate display from admission: show “Reading file src/main.py…” while the check runs in the background. Sidecars also enrich context: filtering memories, summarizing long outputs, fetching fresh user data while the main model thinks."
@@ -2196,7 +2439,8 @@ COURSE.register({
      ],
      "badges": {
       "side": "repeated rejects: ask user"
-     }
+     },
+     "problem": "Can a lightweight model judge safety, and what stops an endless reject-and-retry loop?"
     },
     {
      "title": "Execute-validate-feedback and long outputs",
@@ -2216,7 +2460,8 @@ COURSE.register({
      ],
      "badges": {
       "lint": "Line 10: undefined"
-     }
+     },
+     "problem": "A bare “success” hides errors the Agent could fix, and long outputs flood the context."
     },
     {
      "title": "Sandboxing: venv is not a sandbox",
@@ -2231,7 +2476,8 @@ COURSE.register({
      ],
      "badges": {
       "box": "microVM = strongest"
-     }
+     },
+     "problem": "A Python venv only isolates packages: code inside can still delete any file and reach any network."
     },
     {
      "title": "Observability and idempotency",
@@ -2248,7 +2494,8 @@ COURSE.register({
      ],
      "badges": {
       "log": "who/what/why"
-     }
+     },
+     "problem": "Execution needs an audit trail, and a timed-out transfer may or may not have happened: a blind retry could pay twice."
     },
     {
      "title": "Recap and Experiment 4-4",
@@ -2266,9 +2513,48 @@ COURSE.register({
       "box",
       "lint",
       "log"
+     ],
+     "pst": [
+      [
+       "Mistakes can be costly or permanent",
+       "Layered defense"
+      ],
+      [
+       "Traversal and injection in params",
+       "Input validation, fail fast"
+      ],
+      [
+       "Wrong dirs, destructive commands",
+       "Permission control"
+      ],
+      [
+       "One model decides irreversible acts",
+       "Pre-approval: cross-family reviewer"
+      ],
+      [
+       "Same-modality blind spots",
+       "Post-validation by switching modality"
+      ],
+      [
+       "Injected text sways the reviewer",
+       "Sidecar on structured call fields"
+      ],
+      [
+       "Hidden errors, huge outputs",
+       "Execute-validate-feedback; head/tail"
+      ],
+      [
+       "venv is not isolation",
+       "Process, container or microVM sandbox"
+      ],
+      [
+       "Blind retries double-pay",
+       "Idempotency keys, query first, two phases"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "4.7",
@@ -2309,8 +2595,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 180,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "reg",
@@ -2320,7 +2605,7 @@ COURSE.register({
       "shape": "chip",
       "x": 180,
       "y": 110,
-      "at": 6
+      "at": 4
      },
      {
       "id": "subA",
@@ -2330,7 +2615,7 @@ COURSE.register({
       "kind": "process",
       "x": 500,
       "y": 120,
-      "at": 4
+      "at": 2
      },
      {
       "id": "subB",
@@ -2340,7 +2625,7 @@ COURSE.register({
       "kind": "process",
       "x": 500,
       "y": 280,
-      "at": 4
+      "at": 2
      },
      {
       "id": "human",
@@ -2380,14 +2665,14 @@ COURSE.register({
       "from": "main",
       "to": "subA",
       "label": "spawn_subagent",
-      "at": 4
+      "at": 2
      },
      {
       "id": "e_msgB",
       "from": "main",
       "to": "subB",
       "label": "send_message",
-      "at": 5
+      "at": 3
      },
      {
       "id": "e_backB",
@@ -2395,14 +2680,14 @@ COURSE.register({
       "to": "main",
       "label": "progress",
       "bend": 50,
-      "at": 5
+      "at": 3
      },
      {
       "id": "e_reg",
       "from": "main",
       "to": "reg",
       "style": "dashed",
-      "at": 6
+      "at": 4
      },
      {
       "id": "e_hitl",
@@ -2441,15 +2726,15 @@ COURSE.register({
       "y": 62,
       "w": 180,
       "h": 280,
-      "at": 4
+      "at": 2
      }
     ]
    },
    "steps": [
     {
-     "title": "Specialization through division of labor",
-     "short": "Why",
-     "tag": "CONCEPT",
+     "title": "One Agent can't do everything",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "When a task exceeds one Agent's capability boundary, collaboration tools let it delegate subtasks to other Agents or humans and integrate the results.",
       "The core value of sub-agents is specialization: instead of one do-everything Agent, build a team of specialists. Each optimizes its own prompt, toolset and knowledge base without conflicting with the others."
@@ -2459,34 +2744,9 @@ COURSE.register({
      ]
     },
     {
-     "title": "Sub-agent prompts: role and labeled sources",
-     "short": "Prompt 1",
-     "tag": "SOLUTION",
-     "body": [
-      "Role definition must be clear: “You are an assistant Agent specifically responsible for XXX.”",
-      "Context sources must be labeled. A sub-agent receives information from several places, so the prompt distinguishes them. This prevents source confusion and defends against prompt injection."
-     ],
-     "code": "[FROM_MAIN_AGENT] task instruction from the coordinator\n[FROM_USER]       information provided directly by user\n[TOOL_RESULT]     result returned after you call a tool",
-     "active": [
-      "main"
-     ]
-    },
-    {
-     "title": "Sub-agent prompts: boundaries and output",
-     "short": "Prompt 2",
-     "tag": "SOLUTION",
-     "body": [
-      "Task boundaries must be defined: what's in scope, and what to hand off or escalate.",
-      "Output format must be standardized (JSON or Markdown) and stated in the prompt. This makes the sub-agent cover every aspect it should, lowers the main Agent's parsing burden, and makes error handling more reliable."
-     ],
-     "active": [
-      "main"
-     ]
-    },
-    {
      "title": "Primitive 1: spawning and canceling",
      "short": "Spawn",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "spawn_subagent creates a sub-agent and assigns a task. Parallelism is the simplest use, such as researching several people at once.",
       "cancel_subagent ends it promptly once the task has lost its purpose (the user changed their mind, or another sub-agent already found the answer), avoiding wasted tokens."
@@ -2499,12 +2759,13 @@ COURSE.register({
      ],
      "badges": {
       "subA": "spawned"
-     }
+     },
+     "problem": "How does the Agent hand a subtask to another Agent, and stop it once the work has lost its purpose?"
     },
     {
      "title": "Primitive 2: message passing",
      "short": "Messages",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "send_message_to_subagent sends extra instructions or follow-up questions to a running sub-agent.",
       "Messages flow both ways: the sub-agent can message the main Agent to report progress or ask for clarification. Meanwhile, Sub-agent A can be cancelled because B already found the answer."
@@ -2520,12 +2781,13 @@ COURSE.register({
      ],
      "badges": {
       "subA": "cancel_subagent"
-     }
+     },
+     "problem": "A running sub-agent may need follow-up instructions, or need to report progress or ask for clarification."
     },
     {
      "title": "Primitive 3: discovery",
      "short": "Discover",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "In a system running many Agents, list_agents lists the available Agents with their responsibilities and running status, so an Agent can find collaborators.",
       "It is the same idea as MCP's tools/list, except it enumerates Agents instead of tools."
@@ -2537,12 +2799,13 @@ COURSE.register({
      ],
      "dim": [
       "subA"
-     ]
+     ],
+     "problem": "With many Agents running, how does one find the right collaborator?"
     },
     {
      "title": "Four collaboration modes",
      "short": "Modes",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Built on these primitives: Synchronous Call (wait for the result; for quick tasks), Asynchronous Call (get a task ID now, and an event notification on completion), Streaming Collaboration (continuous incremental messages, when the process itself is valuable), and Multi-turn Interaction (the sub-agent asks questions and the main Agent answers).",
       "What context to pass, which mode to choose, and how to organize multi-agent topology are covered in Chapter 10."
@@ -2554,7 +2817,35 @@ COURSE.register({
       "e_spawnA",
       "e_msgB",
       "e_backB"
-     ]
+     ],
+     "problem": "Quick tasks, long tasks and tasks whose process matters need different ways to get results back."
+    },
+    {
+     "title": "Sub-agent prompts: role and labeled sources",
+     "short": "Prompt 1",
+     "tag": "SOLUTION",
+     "body": [
+      "Role definition must be clear: “You are an assistant Agent specifically responsible for XXX.”",
+      "Context sources must be labeled. A sub-agent receives information from several places, so the prompt distinguishes them. This prevents source confusion and defends against prompt injection."
+     ],
+     "code": "[FROM_MAIN_AGENT] task instruction from the coordinator\n[FROM_USER]       information provided directly by user\n[TOOL_RESULT]     result returned after you call a tool",
+     "active": [
+      "main"
+     ],
+     "problem": "A sub-agent receives information from several places and can confuse sources or follow injected text."
+    },
+    {
+     "title": "Sub-agent prompts: boundaries and output",
+     "short": "Prompt 2",
+     "tag": "SOLUTION",
+     "body": [
+      "Task boundaries must be defined: what's in scope, and what to hand off or escalate.",
+      "Output format must be standardized (JSON or Markdown) and stated in the prompt. This makes the sub-agent cover every aspect it should, lowers the main Agent's parsing burden, and makes error handling more reliable."
+     ],
+     "active": [
+      "main"
+     ],
+     "problem": "Without scope and a fixed output format, sub-agents miss aspects and burden the main Agent's parsing."
     },
     {
      "title": "Human-in-the-loop: timeouts and fallbacks",
@@ -2575,7 +2866,8 @@ COURSE.register({
      ],
      "badges": {
       "human": "5 min timeout"
-     }
+     },
+     "problem": "Some decisions need human values or expertise, but a human may not answer right away."
     },
     {
      "title": "Turn approvals into a learning loop",
@@ -2589,7 +2881,8 @@ COURSE.register({
       "human",
       "kb",
       "e_fb"
-     ]
+     ],
+     "problem": "One-off approvals throw away the reasons behind each human judgment."
     },
     {
      "title": "Recap and Experiment 4-5",
@@ -2607,9 +2900,48 @@ COURSE.register({
       "kb",
       "reg",
       "notif"
+     ],
+     "pst": [
+      [
+       "Task beyond one Agent's limits",
+       "Specialist sub-agents"
+      ],
+      [
+       "Delegating and stopping work",
+       "spawn_subagent / cancel_subagent"
+      ],
+      [
+       "Follow-ups and progress",
+       "send_message, both directions"
+      ],
+      [
+       "Finding collaborators",
+       "list_agents discovery"
+      ],
+      [
+       "Different ways to get results",
+       "Sync, async, streaming, multi-turn"
+      ],
+      [
+       "Source confusion and injection",
+       "Role + labeled context sources"
+      ],
+      [
+       "Missed scope, hard-to-parse output",
+       "Task boundaries + output format"
+      ],
+      [
+       "Human doesn't answer",
+       "HITL timeouts and safe defaults"
+      ],
+      [
+       "Approvals teach nothing",
+       "Feedback into knowledge, Skills, training"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {

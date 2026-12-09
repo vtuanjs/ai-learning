@@ -95,3 +95,14 @@ bar-chart-3, target, repeat, zap, key, lock, mail, bell, list-checks, image, fla
 puzzle, sparkles, filter, box, message-square, messages-square, hard-drive, network, workflow, scissors, archive,
 gauge, graduation-cap, lightbulb, map, phone, radio, scale, scroll-text, send, timer, trending-up, video, volume-2,
 hand, sliders-horizontal, package, plug, route, split, merge, recycle, notebook-pen, calculator, binary, history
+
+## Problem → Technique → Solution structure
+
+Every lesson teaches from a problem. Restructure with `node tools/pst.js plans/chNN.json` (see the header of `tools/pst.js` for the plan format); it refuses to write unless every original paragraph, key idea and code block survives verbatim.
+
+- **Step 1 is `PROBLEM`**: a concrete pain the lesson resolves (an incident, a failing naive approach, a task a simpler system cannot do). Use facts already in the lesson or the book; never invent numbers, products or incidents.
+- **Middle steps**: `TECHNIQUE` (a mechanism or idea), `SOLUTION` (applying it to fix the problem, with measured results), `PITFALL` (where it still breaks), `EXAMPLE` (a worked case). `CONCEPT` is allowed but should be rare.
+- Every `TECHNIQUE`, `SOLUTION` and `CONCEPT` step has `problem`: one sentence (≤160 chars) naming the specific problem it answers. It is shown as a red “THE PROBLEM” box above the body. Order steps so each problem follows naturally from the previous step.
+- **Last step is `RECAP`** with `pst: [["problem", "technique / solution"], …]` (2–10 rows, each cell ≤60 chars), shown as a two-column table.
+- 6–13 steps. Add a new opening step only if no existing step can serve as the problem; otherwise retag and lightly retitle an existing one.
+- Diagram reveal order (`at`) is recomputed by the tool from the new step order.

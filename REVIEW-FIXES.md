@@ -133,3 +133,32 @@ All data files were normalized to JSON-formatted `COURSE.register(...)` and ever
 - The validator now also checks: ids referenced before their `at` step, stat overrides, caption length (≤24), per-line label length (≤14), and edges appearing before their nodes. Result: 0 issues.
 - 6.1 keeps 10 nodes by decision (see C24; SCHEMA.md now allows 4–10).
 - Edge labels: the renderer no longer puts labels at the midpoint. It places each one at a clear spot along its edge, so a midpoint-based heuristic over-reports. The placement-aware check (same `geom.js` the page uses) reports 0 label clashes.
+
+---
+
+## Third pass: full re-verification after the Problem → Technique → Solution restructure (2026-12-09)
+
+Every visible string (lessons, problem lines, recap tables, stats, badges, diagram labels, quiz, thought questions, cheatsheets) was re-checked against the PDF text, with extra scrutiny on the ~1,300 strings the restructure added. Every finding below was confirmed against a quoted passage of the book before it was applied. Fixes were applied by script: each replacement had to match exactly once, and the same edit was mirrored into `plans/chNN.json`.
+
+**Clean:** every quiz answer key, every number and named product/person, all thought-question sets, and all `pages` fields except the two below.
+
+**High (1)**
+- 2.7 step 1: "~165,000 tokens (102.1% of budget)". 102.1% is the compression-ratio column of Figure 2-16 (PDF p.90), not a share of the budget; ~165K is ~129% of the 128K limit. → "passed the 128K limit (~165,000 tokens)".
+
+**Medium (14)**
+- 2.7 stat cards: overrides carry forward, so step 8 showed "BEST TOKENS (CTX-AWARE) 174,601 · TOKEN REDUCTION 76%" (174,601 is Adaptive Window). Label → "TOKENS USED"; steps 6/8 reduction → "—".
+- 1.1 recap: "Widen observation / action spaces first" → book says find the bottleneck first (p.19, p.45).
+- 3.2 recap: "Chunk size and lost surroundings" paired with chunk size, but lost surroundings is fixed by Contextual Retrieval (p.108).
+- 5.1c recap: search order "glob → grep → semantic → symbols" reversed the book's semantic → regex → symbol (p.171).
+- ch05 quiz Q9 option C was true per the book (Proposer only receives suggestions, p.180) → replaced.
+- 6.3 step 7 problem: "a cascade cannot truly stream" → the limit is on the ASR model, and streaming perception works inside a cascade (p.214).
+- 7.8 step 5 problem said raw traces don't surface cost spikes; the book says tracing does (p.263) → reframed around the closed loop.
+- 8.1 step 9 problem ("can never teach"), 8.4 subtitle ("no amount of demos or rewards helps"), 8.5 step 1 ("cannot be requested reliably at all") overstated the book (p.280, p.278/298, p.294).
+- 8.10 step 6 problem invented "leaked task set gets exploited… faster than anything else" (p.307); 8.12 step 2 problem presented the three reward dimensions as a cure for proxy-chasing (p.311–312); 8.13 recap said RL and DPO "failed on sparse rewards" (four different failure modes, p.316).
+- Afterword step 8 problem ("is Harness work wasted?") made the body's "yes" read as the opposite of the book's view (p.383).
+
+**Low (177):** mostly hedges dropped in new problem lines and recap cells ("may", "often", "usually", "not merely", "in some benchmarks"), plus: 2.2 pages 49-59 → 49-60; 6.1 pages + 230-231 (its control-skeleton step is from 6.6); ch08 thought questions 12/13 swapped back to book order; 2.6 subtitle invented "10,000-token"; 2.2 learn "about 20 lines of Python" (no line count in book); 10.6 "John Lin the pharmacist" → pharmacy owner (p.374); 10.2 "SWARM VS SOLO" → independent Agents (p.348); 8.11 subtitle merged two figures (+10 at step 5, not 20); 5.2b "MAX ROUNDS 5" → "e.g. 5"; 4.2 accuracy stat → "~72% to 90%".
+
+**Reviewed and kept:** ch04 quiz Q10 key (the book introduces idempotency keys with exactly this transfer-timeout example, p.152); 7.7's "task-difficulty variance" explanation of paired analysis (correct statistics, consistent with the book's recommendation).
+
+Totals: 192 findings, 188 applied (199 text replacements + 4 structural edits), 4 kept as-is.

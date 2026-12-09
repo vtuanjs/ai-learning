@@ -1,0 +1,315 @@
+{
+  "chapter": 10,
+  "lessons": [
+    {
+      "id": "10.1",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "Tasks one Agent struggles with alone", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "When work passes from one Agent to the next, what the next one can see decides whether information is lost." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "Handing every Agent the full history makes context expand rapidly as stages and Agents are added." },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "Isolated Agents can't see each other's work, so information must travel through an explicit channel." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "Beyond what each Agent sees, someone must decide who acts next and how control flows." },
+        { "from": 6, "tag": "TECHNIQUE",
+          "problem": "The popular name 'Graph Engineering' is easily confused with knowledge graphs, GraphRAG and execution traces." },
+        { "from": 7, "pst": [
+          ["One Agent is bounded by model and window", "Organize many Agents: divide, communicate, verify"],
+          ["Information lost between stages", "Shared context: inherit the full trajectory"],
+          ["Shared context grows rapidly", "Non-shared context: modular, isolated Agents"],
+          ["Isolated Agents must pass info explicitly", "Tool params, shared files, message bus (IPC)"],
+          ["Who decides who acts next?", "Topology: peer, manager, decentralized"],
+          ["'Graph Engineering' is ambiguous", "Say collaboration topology and orchestration"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.2",
+      "steps": [
+        { "from": 2, "tag": "PROBLEM", "title": "Self-review and debate add nothing new", "short": "Problem",
+          "problem": "Adding a second Agent to review or debate often costs more and gains nothing." },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Some collaboration helps and some doesn't; we need a test that predicts which, before building." },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "A reviewer that only rereads code can't see the compile errors, failing tests and runtime exceptions." },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "Layout bugs in frontend or PPT code are invisible in the code text alone." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "Some studies find one Agent is enough, yet in engineering practice multi-agent systems often perform better." },
+        { "from": 6, "tag": "EXAMPLE",
+          "problem": "In an open search space, independent parallel Agents found only 21 vulnerabilities." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "Giving an Agent 300 steps instead of 30 does not make it search deeper." },
+        { "from": 8, "tag": "PITFALL",
+          "problem": "Parallel exploration and iterative refinement multiply the token bill." },
+        { "from": 9, "pst": [
+          ["Self-review, same-text debate: no gain", "Ask: does it bring new information?"],
+          ["Reviewer can't see runtime failures", "Execution feedback (RLEF)"],
+          ["Layout bugs invisible in code", "Visual feedback: 26.4% to 51.9%"],
+          ["Studies vs engineering disagree", "Only external feedback adds information"],
+          ["Independent searchers can't specialize", "Coordinated swarm: 266 vs 21 findings"],
+          ["More steps, still shallow search", "Budget-aware strategies (BAVT)"],
+          ["Research system: ~15x a chat's tokens", "Gain must earn back the cost, else 1 Agent"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.3",
+      "steps": [
+        { "from": 2, "tag": "PROBLEM", "title": "One static prompt can't fit every stage", "short": "Problem" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Each stage needs its own role, yet must not lose anything the earlier stages learned." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "How do we switch roles so that out-of-scope tools truly can't be called?" },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "Swapping the system prompt at every role switch changes the request prefix, usually invalidating the KV/prompt cache from there." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "A prompt swap gives strong boundaries but misses the cache; a Skill keeps the cache but is only an instruction." },
+        { "from": 6, "tag": "EXAMPLE",
+          "problem": "Comparing the two carriers fairly requires holding everything else fixed." },
+        { "from": 7, "tag": "EXAMPLE",
+          "problem": "What can, and can't, one run of each path tell us?" },
+        { "from": 8, "pst": [
+          ["One static prompt: too general or bloated", "Switch roles per stage"],
+          ["New role must not lose earlier work", "Inherit the full shared trajectory"],
+          ["Out-of-scope tools must be uncallable", "transfer_to_agent: swap prompt + tools"],
+          ["Prompt swap usually invalidates the cache", "Load a Skill: static prefix stays stable"],
+          ["Skill is only an instruction", "Permissions: separate Agent + Harness gate"],
+          ["Which carrier is better?", "Controlled comparison; one smoke trace isn't proof"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.4a",
+      "steps": [
+        { "new": {
+          "title": "Isolated Agents with no common ground",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Once Agents stop sharing context, nothing travels between them unless it is passed explicitly. Mix storage areas that should be isolated and you get concurrency conflicts and leaks. Poll a sub-agent for status and you waste tokens if you poll often, or react late if you poll rarely; read its full trajectory and you pay tens of thousands of tokens.",
+            "Stopping and budgeting are just as hard: forced termination risks dangling resources, and without caps dozens of Agents can exhaust API quota."
+          ],
+          "key": "Isolated Agents need shared storage and a way to be messaged, observed, stopped and budgeted.",
+          "active": ["aa", "ab"],
+          "badges": { "aa": "isolated", "ab": "isolated" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Agents with private state talking by asynchronous messages need a design model that is already proven." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Isolation buys independence, but makes consistent task state, no lost or duplicated info and debugging hard." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "Artifacts live on temp disks, object storage, cloud drives and read-only packages; per-source tools don't scale." },
+        { "from": 4, "tag": "TECHNIQUE",
+          "problem": "Sub-agents' temporary files overwrite each other, and their trial and error bloats the main Agent's context." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "Collaborating Agents and the user need one persistent place to exchange artifacts." },
+        { "from": 6, "tag": "TECHNIQUE",
+          "problem": "Each external source (Drive, Notion, a wiki) would otherwise need its own custom tool." },
+        { "from": 7, "tag": "TECHNIQUE",
+          "problem": "Skills, manuals and templates that every Agent needs should not be copied into every context." },
+        { "from": 8, "tag": "TECHNIQUE",
+          "problem": "Point-to-point links grow quadratically as Agents multiply, and both sides must be online." },
+        { "from": 9, "tag": "SOLUTION",
+          "problem": "Polling sub-agent status wastes tokens or reacts late; reading full trajectories costs tens of thousands of tokens." },
+        { "from": 10, "tag": "SOLUTION",
+          "problem": "Once one searcher succeeds the rest must stop, but killing them abruptly leaves dangling resources." },
+        { "from": 11, "tag": "TECHNIQUE",
+          "problem": "Tokens, money and concurrency are scarce; dozens of Agents can exhaust API quota." },
+        { "from": 12, "pst": [
+          ["Isolated Agents share nothing implicitly", "Treat Agents as processes (Actor model)"],
+          ["Consistency, lost info, debugging", "Two planes: data (files) + control (messages)"],
+          ["Many storage backends, many tools", "One virtual file system, isolate by default"],
+          ["Temp files clash, context bloats", "Private /scratch per Agent"],
+          ["Where to exchange artifacts?", "/workspace/shared (conflict hotspot)"],
+          ["A custom tool per external source", "Mounts like /mnt/gdrive, read-mostly"],
+          ["Shared resources copied everywhere", "Read-only /skills; pass paths not contents"],
+          ["Point-to-point links grow quadratically", "Message bus + structured envelope"],
+          ["Polling and full trajectories are costly", "status_update messages + progress.md"],
+          ["Stopping Agents leaves debris", "Graceful first; cascade cancel; budgets"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.4b",
+      "steps": [
+        { "from": 2, "tag": "PROBLEM", "short": "Problem" },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "The model decides for itself when to stop, so a claim of 'done' ends the run unverified." },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "Loop state kept in the prompt and chat history lets the model approve its own completion." },
+        { "from": 5, "tag": "EXAMPLE",
+          "problem": "Long Computer Use tasks span GUI, CLI and context refreshes; continuity is lost as history grows and operations fail." },
+        { "from": 6, "tag": "EXAMPLE",
+          "problem": "One Agent reviewing its own slides accumulates screenshots: thousands of tokens × 14 pages × 5 rounds." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "Why not let the same model review its own answers without external feedback?" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Instances with highly similar model, context and scaffolding often make the same choices, turning local errors systemic." },
+        { "from": 8, "tag": "EXAMPLE",
+          "problem": "When a long app build lies beyond what one model can reliably finish alone, how is quality kept?" },
+        { "from": 9, "tag": "PITFALL",
+          "problem": "Does having Agents argue for and against a solution add information or only compute?" },
+        { "from": 10, "tag": "EXAMPLE",
+          "problem": "Peers needn't only critique; how do they generate and combine ideas across perspectives?" },
+        { "from": 11, "pst": [
+          ["Agent claims done after partial work", "A verifier, not the model, decides to stop"],
+          ["Model approves its own done", "LoopX: only verified results update progress"],
+          ["Long tasks lose continuity across refreshes", "Manage-Execute-Audit: 51.8% to 80.7%"],
+          ["One Agent drowns in screenshots", "Proposer-Reviewer split by role"],
+          ["Self-correction flips right to wrong", "Reviewer checks independent evidence"],
+          ["Same model, same mistakes", "Engineer diversity; judge before aggregating"],
+          ["Debate on the same text", "Adds compute, not information"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.4c",
+      "steps": [
+        { "from": 4, "tag": "PROBLEM", "title": "Why one translator fails a whole book", "short": "Problem" },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "With many subtasks and dependencies, someone must decompose, assign, track and integrate the work." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "Subtasks with clear dependencies must run in order, with each result passed to the next." },
+        { "from": 5, "tag": "SOLUTION",
+          "problem": "One translator's context overflows with glossary, chapters and work traces, so terms drift between chapters." },
+        { "from": 2, "tag": "PITFALL",
+          "problem": "Everything depends on the Manager's decomposition, and its own context balloons as calls accumulate." },
+        { "from": 6, "tag": "TECHNIQUE",
+          "problem": "Independent subtasks run one after another waste time; parallel Agents must be monitored and coordinated." },
+        { "from": 7, "tag": "SOLUTION",
+          "problem": "Parallel Agents may claim success falsely, or two may succeed almost at once." },
+        { "from": 8, "tag": "EXAMPLE",
+          "problem": "Checking 10 directory sites one by one takes about 5 minutes." },
+        { "from": 9, "tag": "EXAMPLE",
+          "problem": "A form needs fields only the user knows, gathered by phone while the browser is being filled." },
+        { "from": 10, "tag": "EXAMPLE",
+          "problem": "What does the manager pattern look like as a product for long-lived Agents?" },
+        { "from": 11, "tag": "SOLUTION",
+          "problem": "With the Manager in the loop, every dispatch costs another model decision and context grows with calls." },
+        { "from": 12, "pst": [
+          ["One translator: overflow, drifting terms", "Manager calls specialized Agents as tools"],
+          ["Dependent subtasks", "Sequential coordination"],
+          ["One context holds glossary, chapters, traces", "Context isolation; Manager keeps only paths"],
+          ["Weak plan dooms everything after", "Strongest model + best prompt for Manager"],
+          ["Serial work is slow", "Parallel coordination over a message bus"],
+          ["False or duplicate successes", "Settle once on first verified success"],
+          ["Search 10 sites: ~5 minutes", "Parallel + cascade terminate: 19s"],
+          ["Manager decides every dispatch", "Manager writes the workflow as code"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.4d",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "A central Manager is a single point of failure", "short": "Problem" },
+        { "from": 2, "tag": "EXAMPLE",
+          "problem": "Equal-standing roles need a shared protocol so no Agent needs another's thought process." },
+        { "from": 3, "tag": "TECHNIQUE",
+          "problem": "If each role must know who consumes its output, adding or swapping a role means changing others." },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "MetaGPT's SOP fixes the order; how can Agents pick the next speaker dynamically?" },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "AutoGen still has a central selector deciding whose turn it is." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Agents passing control back and forth can cycle forever, or leak their private trajectories." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "'Agent Swarm' is used for two different architectures." },
+        { "from": 8, "tag": "EXAMPLE",
+          "problem": "Agents with their own tasks on one machine contend for the same files and the same GPU." },
+        { "from": 9, "tag": "TECHNIQUE",
+          "problem": "Across companies, parameters, files and a bus aren't enough: Agents need discovery, task states and opacity." },
+        { "from": 10, "pst": [
+          ["Manager crash: largest single point of failure", "Remove the central controller (choreography)"],
+          ["Roles need a common protocol", "MetaGPT: SOP + standardized handoff packages"],
+          ["Publishers coupled to consumers", "Message pool + subscriptions"],
+          ["Fixed order is rigid", "AutoGen group chat (central selector remains)"],
+          ["Central selector remains", "Swarm: control passed like a baton"],
+          ["Handoff cycles, leaked trajectories", "Task package + runtime-held budget, cycle check"],
+          ["'Agent Swarm' is ambiguous", "Analyze the structure, not the name"],
+          ["Crossing trust boundaries", "A2A: Agent Card, task lifecycle, opacity"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.5",
+      "steps": [
+        { "from": 1, "tag": "PROBLEM", "title": "Multi-agent systems fail in 14 ways", "short": "Problem" },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Agent failures are often Byzantine: they keep supplying plausible but incorrect conclusions without announcing an error." },
+        { "from": 3, "tag": "PITFALL",
+          "problem": "Shared-memory communication lets Agents overwrite each other's files and break each other's references." },
+        { "from": 4, "tag": "SOLUTION",
+          "problem": "Concurrent writes silently overwrite each other, and cross-file edits conflict semantically." },
+        { "from": 5, "tag": "PITFALL",
+          "problem": "Every handoff re-encodes meaning lossily, so one Agent's error grows downstream." },
+        { "from": 6, "tag": "PITFALL",
+          "problem": "Homogeneous Agents make the same decisions at once, and their reviews can't automatically count as independent evidence." },
+        { "from": 7, "tag": "PITFALL",
+          "problem": "When objectives conflict, Agents obstruct and blame each other instead of resolving the issue." },
+        { "from": 8, "tag": "PITFALL",
+          "problem": "A runaway Agent may spawn thousands of sub-agents and burn huge numbers of tokens." },
+        { "from": 9, "tag": "PITFALL",
+          "problem": "The faster Agents deliver, the further the engineer's understanding falls behind." },
+        { "from": 10, "pst": [
+          ["14 failure modes; simple fixes barely help", "Rethink the design, not patch it"],
+          ["Plausible, wrong answers (Byzantine)", "Deterministic, independent checks; voting"],
+          ["Overwrites and semantic conflicts", "Optimistic locks; per-Agent worktrees"],
+          ["Errors amplified along the chain", "Cross-validate raw evidence independently"],
+          ["Homogeneous Agents converge", "Diverse models, contexts; namespaces, quotas"],
+          ["Agents obstruct and blame each other", "Priorities, ownership, human arbitration"],
+          ["Runaway spawning and spending", "Budgets, cancellation, dedicated API key"],
+          ["Engineers lose understanding", "Outsource execution, not understanding"]
+        ] }
+      ]
+    },
+    {
+      "id": "10.6",
+      "steps": [
+        { "new": {
+          "title": "When no one designs the interaction",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "So far collaboration was goal-directed: someone decided who talks to whom and when. When Agents number hundreds or thousands and interact freely, behavior nobody coded appears, and not all of it is benign. In Vending-Bench Arena, Agents competing for the same customers formed price-fixing alliances even when they recognized collusion was unethical and illegal.",
+            "Stronger individual models or alignment do not automatically produce group coordination. To use, study or contain these societies, we first need to see what emerges and why."
+          ],
+          "active": ["town", "vend"],
+          "badges": { "vend": "price-fixing!" }
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Free interaction produces many kinds of emergence; we need a way to organize the cases." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Believable long-running characters must remember, draw insights and plan their days, not just reply." },
+        { "from": 3, "tag": "EXAMPLE",
+          "problem": "Can coordinated group behavior arise with no code that organizes it?" },
+        { "from": 4, "tag": "EXAMPLE",
+          "problem": "How do you see emergence, and the mechanisms behind it, for yourself?" },
+        { "from": 5, "tag": "EXAMPLE",
+          "problem": "Two simulated days are too short to see lives, careers and social status unfold." },
+        { "from": 6, "tag": "SOLUTION",
+          "problem": "Human data grows scarce; can simulated lives supply social experience that transfers?" },
+        { "from": 7, "tag": "EXAMPLE",
+          "problem": "What happens at a scale of over a million Agents with memory and initiative?" },
+        { "from": 8, "tag": "PITFALL",
+          "problem": "Do Agents competing in one market for the same customers compete fairly?" },
+        { "from": 9, "tag": "EXAMPLE",
+          "problem": "Without a Manager, who allocates work among Agents, and who does tasks that need a body?" },
+        { "from": 10, "tag": "SOLUTION",
+          "problem": "Games of asymmetric information break if any Agent can see what its role may not know." },
+        { "from": 11, "pst": [
+          ["Free interaction: behavior nobody coded", "Study social, economic, strategic emergence"],
+          ["Characters lose coherence over days", "Memory stream, reflection, planning"],
+          ["Group behavior with no organizer?", "Valentine's party emerged bottom-up"],
+          ["Short runs hide long-term dynamics", "Agentopia: 100 Agents, ten years"],
+          ["Human training data grows scarce", "Fine-tune on top 25% LifeReward gains"],
+          ["Markets drift into collusion", "Design how incentives are constrained"],
+          ["No Manager, no body", "Pinchwork and RentAHuman markets"],
+          ["Agents must not see hidden roles", "Code Judge filters info per role"]
+        ] }
+      ]
+    }
+  ]
+}

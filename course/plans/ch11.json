@@ -1,0 +1,44 @@
+{
+  "chapter": 11,
+  "lessons": [
+    {
+      "id": "A",
+      "steps": [
+        { "new": {
+          "title": "Two clouds still hang over Agents",
+          "short": "Problem",
+          "tag": "PROBLEM",
+          "body": [
+            "Ten chapters built Agents from LLM + Context + Tools, then evaluated, evolved and organized them. Yet, like Kelvin's two clouds over physics in 1900, two problems remain. Most Agents are turn-by-turn request-response, but the world doesn't wait. And on the job, the pitfalls and tricks of each task are mostly discarded with the context.",
+            "A third question faces every builder: if each model generation absorbs more of what the Harness used to do, what work lasts?"
+          ],
+          "active": ["agent", "cloud1", "cloud2"]
+        } },
+        { "from": 1, "tag": "TECHNIQUE",
+          "problem": "Ten chapters of techniques are hard to hold together as separate topics." },
+        { "from": 2, "tag": "TECHNIQUE",
+          "problem": "Building, evaluation and collaboration look like separate shelves, but Chapter 9's long-term improvement depends on all the earlier foundations." },
+        { "from": 3, "tag": "SOLUTION",
+          "problem": "Turn-by-turn request-response Agents can't keep up with a world that doesn't wait." },
+        { "from": 4, "tag": "PITFALL",
+          "problem": "On the job, the pitfalls and tricks of each task are discarded along with the context." },
+        { "from": 5, "tag": "TECHNIQUE",
+          "problem": "Does discarding on-the-job experience matter? Two opposing hypotheses disagree." },
+        { "from": 6, "tag": "TECHNIQUE",
+          "problem": "'Spaghetti' fallback code piles up in the Harness wherever the model is still shaky." },
+        { "from": 7, "tag": "SOLUTION",
+          "problem": "Each model generation internalizes more of what the Harness does. Will models eventually eat the Harness?" },
+        { "from": 8, "pst": [
+          ["Ten chapters, many techniques", "Agent = LLM + Context + Tools, three arcs"],
+          ["Levels look like separate shelves", "Chapter 9 converges them into improvement"],
+          ["Cloud 1: the world doesn't wait", "Fast/slow split, faster inference"],
+          ["Cloud 2: experience discarded", "Keep learning after deployment"],
+          ["Small World or Big World?", "Learning and adaptation as the key capability"],
+          ["Harness patches where models are shaky", "Co-evolution flywheel: patches train models"],
+          ["Will models eat the Harness?", "Layer by layer, never completely"],
+          ["What lasts?", "Data, distribution, trust; 3 lasting questions"]
+        ] }
+      ]
+    }
+  ]
+}

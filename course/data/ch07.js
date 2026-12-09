@@ -48,8 +48,7 @@ COURSE.register({
       "kind": "data",
       "shape": "doc",
       "x": 500,
-      "y": 110,
-      "at": 1
+      "y": 110
      },
      {
       "id": "user",
@@ -171,9 +170,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Evaluate the model + Harness, not the model",
-     "short": "Why eval",
-     "tag": "CONCEPT",
+     "title": "Building an Agent doesn't mean it works",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Building an Agent does not mean it works. Developers face choices with no obvious right answer: which model, which tools, how to structure the knowledge base and memory, how to organize prompts and Skills, what constraints the Harness needs. Comparative experiments (change one variable) and ablation experiments (disable one component) put these on a scientific footing — you can't improve what you don't measure.",
       "The object of evaluation is the model plus the Harness. The model swap experiment holds the Harness constant and swaps a stronger or weaker model: if a stronger model doesn't raise the score, the Harness is the bottleneck; if scores swing sharply with model capability, the model dominates. Ablation instead locates which part inside the Harness matters."
@@ -206,12 +205,13 @@ COURSE.register({
      ],
      "badges": {
       "user": "knows 3 facts"
-     }
+     },
+     "problem": "Real users don't volunteer the cause of a fault, so a simulated user must not either."
     },
     {
      "title": "A behavioral spec, not a script of lines",
      "short": "Spec",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "task_instructions carries three constraints: an emotional setting (mild frustration after the first failed attempt), an acceptance criterion (only an excellent speed test counts; poor, fair and good are rejected), and a grounding requirement — every answer about the device must come from a tool call: “Never make up the results of tool calls.”",
       "Grounding is the most consequential. Without it, the simulated user follows the Agent's lead and confirms the problem is fixed, and the evaluation degenerates into two models agreeing with each other."
@@ -223,12 +223,13 @@ COURSE.register({
      ],
      "badges": {
       "user": "grounded"
-     }
+     },
+     "problem": "A simulated user that follows the Agent's lead will confirm a fix that never happened."
     },
     {
      "title": "Initial state is partitioned by side",
      "short": "Init state",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "initialization_actions resets both sides before the run. env_type is either user or assistant: turn_airplane_mode_on and turn_roaming_off act on the user's handset; enable_roaming on customer C1001 / line L1002 acts on the carrier side.",
       "This partition shapes the fault: roaming is provisioned at the carrier but off on the phone, so an Agent querying the database sees “configuration normal.” The fault sits on the side the database cannot see — only guiding the user to check surfaces it."
@@ -252,12 +253,13 @@ COURSE.register({
      "badges": {
       "carrier": "looks normal",
       "device": "real fault"
-     }
+     },
+     "problem": "How do you plant a fault that the Agent cannot find just by querying its own database?"
     },
     {
      "title": "Four scoring layers, one counted",
      "short": "Scoring",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "evaluation_criteria defines four layers: env_assertions check final state (mobile data on, speed ≥ 200 Mbps and excellent); actions check that key actions happened and which side performed them (toggle_airplane_mode, requestor must be user); communicate_info and nl_assertions check whether necessary information reached the user.",
       "This task's reward_basis is [\"ENV_ASSERTION\"]: the other layers are computed and recorded but do not enter the reward. The scoring basis is declared per task, not fixed globally."
@@ -270,7 +272,8 @@ COURSE.register({
      ],
      "badges": {
       "verifier": "ENV_ASSERTION only"
-     }
+     },
+     "problem": "What exactly counts as success for this ticket, and which checks enter the reward?"
     },
     {
      "title": "The run: a wrong turn, then dual control",
@@ -295,7 +298,8 @@ COURSE.register({
      "badges": {
       "user": "msg 30: checks phone",
       "device": "275 Mbps"
-     }
+     },
+     "problem": "What does a real run look like when both the Agent and the user hold tools?"
     },
     {
      "title": "Full marks, yet a policy violation",
@@ -312,7 +316,8 @@ COURSE.register({
      "badges": {
       "agent": "2 calls in msg 4",
       "verifier": "reward = 1.0"
-     }
+     },
+     "problem": "A run that scores 1.0 can still break the policy it was given."
     },
     {
      "title": "The failed run: evidence ignored",
@@ -337,7 +342,8 @@ COURSE.register({
      ],
      "badges": {
       "agent": "stuck on L1001"
-     }
+     },
+     "problem": "Why does a failed run fail when the correcting evidence is already in context?"
     },
     {
      "title": "Recap: one task, every question",
@@ -354,9 +360,44 @@ COURSE.register({
       "device",
       "carrier",
       "verifier"
+     ],
+     "pst": [
+      [
+       "Does the Agent actually work?",
+       "Evaluate model + Harness; swap models"
+      ],
+      [
+       "Users don't volunteer the cause",
+       "known_info as a knowledge boundary"
+      ],
+      [
+       "Simulator agrees with the Agent",
+       "Grounded behavioral spec"
+      ],
+      [
+       "Fault visible from the database",
+       "Initial state partitioned by side"
+      ],
+      [
+       "What counts as success?",
+       "Four layers, reward_basis per task"
+      ],
+      [
+       "Only the Agent can act",
+       "Dual control: the user has tools too"
+      ],
+      [
+       "1.0 hides a policy violation",
+       "Production evals must also locate the fault"
+      ],
+      [
+       "Evidence read but ignored",
+       "Inspect failed trajectories"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.2",
@@ -397,8 +438,7 @@ COURSE.register({
       "icon": "target",
       "kind": "data",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "runs",
@@ -407,8 +447,7 @@ COURSE.register({
       "icon": "repeat",
       "kind": "process",
       "x": 360,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "passat",
@@ -467,8 +506,7 @@ COURSE.register({
       "id": "e1",
       "from": "task",
       "to": "runs",
-      "label": "run k×",
-      "at": 1
+      "label": "run k×"
      },
      {
       "id": "e2",
@@ -510,8 +548,8 @@ COURSE.register({
    "steps": [
     {
      "title": "0.8 says nothing by itself",
-     "short": "Context",
-     "tag": "CONCEPT",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "The previous section's run passed four of five tasks. For a refund customer-service Agent, 0.8 means one user in five does not get the refund they are owed. For a security Agent hunting vulnerabilities, four out of five is quite respectable.",
       "The difference is how high a success rate the business scenario demands. So before counting anything, decide what 'success' must mean for this deployment."
@@ -525,7 +563,7 @@ COURSE.register({
     {
      "title": "Technical wonders: Pass@k",
      "short": "Pass@k",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Many models and Agents are still in the technical-wonder phase: a capability ceiling shown under many attempts, a generous time budget and human selection. One success proves it's possible in principle.",
       "That is Pass@k: run the same task k times, count it passed if at least one run passes. When the output is a continuous score, take the best run — Best@k."
@@ -535,7 +573,8 @@ COURSE.register({
       "best",
       "e2",
       "e3"
-     ]
+     ],
+     "problem": "How do we credit an Agent that can succeed in principle but not every time?"
     },
     {
      "title": "What a ceiling looks like",
@@ -552,7 +591,8 @@ COURSE.register({
      ],
      "badges": {
       "wonder": "1 success is enough"
-     }
+     },
+     "problem": "When is a single success out of many attempts already valuable?"
     },
     {
      "title": "Manus and OpenClaw rode Pass@k",
@@ -568,12 +608,13 @@ COURSE.register({
      "dim": [
       "task",
       "runs"
-     ]
+     ],
+     "problem": "Can products win with low success rates on complex tasks?"
     },
     {
      "title": "Business reliability: Pass^k",
      "short": "Pass^k",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Real businesses care about the opposite: not a single mistake across repeated attempts. Pass^k (“pass consecutive k”) runs the same task k times in a row and requires every run to pass — and none may trigger automatic-failure criteria such as safety or compliance violations or hallucinations.",
       "It answers “can the Agent deliver reliably?” rather than “can it occasionally work a miracle?”"
@@ -586,7 +627,8 @@ COURSE.register({
      ],
      "badges": {
       "biz": "zero slips"
-     }
+     },
+     "problem": "A refund Agent that succeeds once in k tries still fails real users on the other tries."
     },
     {
      "title": "Same p, wildly different numbers",
@@ -609,7 +651,8 @@ COURSE.register({
      "badges": {
       "passat": "99.0%",
       "passk": "7.8%"
-     }
+     },
+     "problem": "How far apart can the two metrics be for the same Agent?"
     },
     {
      "title": "Say exactly what the k attempts are",
@@ -619,14 +662,15 @@ COURSE.register({
       "A report must state whether k means k independent samples of the same task, or k consecutive tasks on a production pipeline.",
       "For operations with side effects you cannot simply “retry until it works.” Sample in a sandbox or a rollback-capable environment instead, and record every failure in the reliability metric."
      ],
-     "key": "Retrying a refund until it succeeds is not Pass@k — it's a production incident. Side effects demand sandboxed sampling.",
+     "key": "You can't just retry a refund until it works: sample in a sandbox or rollback-capable environment and count every failure.",
      "active": [
       "runs",
       "biz"
      ],
      "badges": {
       "runs": "sandbox!"
-     }
+     },
+     "problem": "'Run k times' is ambiguous, and retrying actions with side effects is not harmless."
     },
     {
      "title": "Recap: pick the metric for the job",
@@ -647,9 +691,36 @@ COURSE.register({
       null,
       "99.0%",
       "7.8%"
+     ],
+     "pst": [
+      [
+       "0.8 means nothing on its own",
+       "Define success by business tolerance"
+      ],
+      [
+       "Showing what's possible",
+       "Pass@k any pass; Best@k best score"
+      ],
+      [
+       "Ceilings for discovery and demos",
+       "A human picks the best of k"
+      ],
+      [
+       "Business needs zero slips",
+       "Pass^k: every run passes"
+      ],
+      [
+       "Same p, very different numbers",
+       "1 − (1 − p)^k vs p^k"
+      ],
+      [
+       "Ambiguous k, side-effect retries",
+       "State k; sample in a sandbox"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.3",
@@ -690,8 +761,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "dataset",
@@ -702,7 +772,7 @@ COURSE.register({
       "shape": "doc",
       "x": 150,
       "y": 130,
-      "at": 2
+      "at": 3
      },
      {
       "id": "state",
@@ -713,7 +783,7 @@ COURSE.register({
       "shape": "cyl",
       "x": 150,
       "y": 430,
-      "at": 3
+      "at": 4
      },
      {
       "id": "tools",
@@ -723,7 +793,7 @@ COURSE.register({
       "kind": "tool",
       "x": 500,
       "y": 450,
-      "at": 4
+      "at": 5
      },
      {
       "id": "rubric",
@@ -733,7 +803,7 @@ COURSE.register({
       "kind": "eval",
       "x": 850,
       "y": 430,
-      "at": 5
+      "at": 6
      },
      {
       "id": "protocol",
@@ -743,7 +813,7 @@ COURSE.register({
       "kind": "process",
       "x": 850,
       "y": 130,
-      "at": 5
+      "at": 6
      },
      {
       "id": "usersim",
@@ -754,7 +824,7 @@ COURSE.register({
       "shape": "people",
       "x": 500,
       "y": 110,
-      "at": 2
+      "at": 3
      }
     ],
     "edges": [
@@ -763,42 +833,42 @@ COURSE.register({
       "from": "dataset",
       "to": "agent",
       "label": "ticket",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_u",
       "from": "usersim",
       "to": "agent",
       "label": "dialogue",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_s",
       "from": "state",
       "to": "agent",
       "style": "dashed",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_t",
       "from": "agent",
       "to": "tools",
       "label": "calls",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_ts",
       "from": "tools",
       "to": "state",
       "label": "mutate",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_r",
       "from": "tools",
       "to": "rubric",
       "label": "final state",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_p",
@@ -806,28 +876,44 @@ COURSE.register({
       "to": "agent",
       "label": "###STOP###",
       "style": "dashed",
-      "at": 5
+      "at": 6
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "A test you can't rerun proves nothing",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Once the metric is settled, a score still means nothing unless the run can be repeated. If the database and the device do not start from the same point each time, or if the simulated user is improvised by ad-hoc prompting, two runs of the same Agent are not comparable, and a difference between two Agents is not evidence. And if one high-level tool quietly solves the whole task, the score no longer tests the Agent's planning at all.",
+      "The telecom task already contains everything a repeatable environment needs. What are those parts, and what breaks when one of them is missing?"
+     ],
+     "active": [
+      "agent"
+     ],
+     "badges": {
+      "agent": "same input, same result?"
+     }
+    },
+    {
      "title": "An apparatus you can run again",
      "short": "Repeatable",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Once the metric is settled, the question is where to test. An evaluation environment is an apparatus that can be run repeatedly: given the same initial state, the same Agent should produce comparable results.",
       "Using the telecom task as a reference, everything a repeatable environment needs is already present — five components."
      ],
      "active": [
       "agent"
-     ]
+     ],
+     "problem": "What turns a one-off demo run into an experiment you can run again?"
     },
     {
      "title": "Dataset: the task file itself",
      "short": "Dataset",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The initial state, the ticket for the Agent, the behavioral spec for the simulator, and the acceptance criteria are packaged into one record. One record is one test case.",
       "In the telecom domain the simulator is fed the user_scenario from the same record — so the counterpart is defined by data, not ad-hoc prompting."
@@ -837,12 +923,13 @@ COURSE.register({
       "usersim",
       "e_d",
       "e_u"
-     ]
+     ],
+     "problem": "If the simulated user is improvised by prompt instead of defined in the test record, runs don't face the same counterpart."
     },
     {
      "title": "Environment state must reset",
      "short": "State",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Environment state is the mutable information during execution: customers, lines, plans and bills in the database, plus airplane mode, roaming, data saver and remaining data on the device.",
       "It must be resettable — initialization_actions is the reset script. Realism requires state changes to follow business logic; controllability requires every run to start from the same point."
@@ -853,7 +940,8 @@ COURSE.register({
      ],
      "badges": {
       "state": "reset each run"
-     }
+     },
+     "problem": "Leftover database and device changes make each run start from a different point."
     },
     {
      "title": "Tools: atomic, on both sides",
@@ -868,12 +956,13 @@ COURSE.register({
       "tools",
       "e_t",
       "e_ts"
-     ]
+     ],
+     "problem": "A tool that does too much absorbs the planning and reasoning you meant to test."
     },
     {
      "title": "Rubric and interaction protocol",
      "short": "Rubric",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The Rubric is the four layers of checks in evaluation_criteria plus the aggregation rule in reward_basis.",
       "The interaction protocol specifies turn order and termination. Normally the simulated user emits ###STOP###; there is also a turn limit, and the user may end the conversation when its patience runs out — poor communication efficiency counts as failure in itself. Remove any one of the five and the evaluation no longer forms a repeatable loop."
@@ -886,12 +975,13 @@ COURSE.register({
      ],
      "badges": {
       "protocol": "patience limit"
-     }
+     },
+     "problem": "Without fixed checks and a termination rule, a run has no defined score or end."
     },
     {
      "title": "Tool-only environments drop the user",
      "short": "Tool-only",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Code generation, data analysis and math have no conversational counterpart: the Agent interacts only with tools, and correctness is decided by execution verification — no human annotation or model judgment.",
       "These environments dispense with the user simulator. The other four take simpler forms: state is a file system or database, the rubric is test code, and the protocol becomes “keep calling tools until an answer is produced or the turn budget runs out.”"
@@ -904,12 +994,13 @@ COURSE.register({
      "active": [
       "tools",
       "rubric"
-     ]
+     ],
+     "problem": "Coding, data analysis and math tasks have no conversational counterpart to simulate."
     },
     {
      "title": "Verifiers: four environment types",
      "short": "Verifiers",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The Verifiers framework stratifies environments by whether state persists across turns and whether isolation is needed. SingleTurnEnv: no state, no tools — single-turn Q&A, math. ToolEnv: no state, multi-turn tools — search and synthesize. StatefulToolEnv: persistent state — modify a database record and verify the change. SandboxEnv: state + isolation — run code and check output files.",
       "It supports parallel sampling and trajectory caching; every trajectory (observations, actions, rewards) is saved for analysis and replay. Because a tool's effect depends on state, failures should return a clear error message rather than a bare flag, so the Agent can adjust."
@@ -921,7 +1012,8 @@ COURSE.register({
      "badges": {
       "state": "persist?",
       "tools": "isolate?"
-     }
+     },
+     "problem": "Environments differ in whether state persists across turns and whether isolation is needed."
     },
     {
      "title": "Verify action vs verify guidance",
@@ -939,7 +1031,8 @@ COURSE.register({
      ],
      "badges": {
       "rubric": "DB + dialogue"
-     }
+     },
+     "problem": "Checking state alone misses whether the Agent told the user the right thing."
     },
     {
      "title": "Recap: five parts, one loop",
@@ -957,9 +1050,44 @@ COURSE.register({
       "rubric",
       "protocol",
       "usersim"
+     ],
+     "pst": [
+      [
+       "A run you can't repeat proves nothing",
+       "A repeatable apparatus"
+      ],
+      [
+       "Improvised counterpart",
+       "Dataset: one record = one test case"
+      ],
+      [
+       "Runs start from different points",
+       "Resettable state (initialization_actions)"
+      ],
+      [
+       "One tool solves the task",
+       "Atomic tools on both sides"
+      ],
+      [
+       "No defined score or end",
+       "Rubric + interaction protocol"
+      ],
+      [
+       "No user to simulate",
+       "Tool-only environments"
+      ],
+      [
+       "State and isolation needs differ",
+       "Verifiers' four environment types"
+      ],
+      [
+       "State hides what was said",
+       "Verify action and guidance"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.4",
@@ -989,7 +1117,7 @@ COURSE.register({
     "How leading benchmarks differ in task source, environment and verifier",
     "Verifier designs that check facts rather than the Agent's self-report",
     "Difficulty stratification and anti-contamination techniques",
-    "Why benchmarks need years of repair, and the three sources of a production eval set"
+    "Why benchmarks need round after round of repair, and the three sources of a production eval set"
    ],
    "diagram": {
     "nodes": [
@@ -1001,7 +1129,7 @@ COURSE.register({
       "kind": "neutral",
       "x": 130,
       "y": 120,
-      "at": 9
+      "at": 10
      },
      {
       "id": "inhouse",
@@ -1011,7 +1139,7 @@ COURSE.register({
       "kind": "data",
       "x": 130,
       "y": 280,
-      "at": 9
+      "at": 10
      },
      {
       "id": "prod",
@@ -1021,7 +1149,7 @@ COURSE.register({
       "kind": "user",
       "x": 130,
       "y": 440,
-      "at": 9
+      "at": 10
      },
      {
       "id": "evalset",
@@ -1031,8 +1159,7 @@ COURSE.register({
       "kind": "data",
       "shape": "cyl",
       "x": 400,
-      "y": 290,
-      "at": 1
+      "y": 290
      },
      {
       "id": "quality",
@@ -1042,7 +1169,7 @@ COURSE.register({
       "kind": "process",
       "x": 400,
       "y": 110,
-      "at": 7
+      "at": 8
      },
      {
       "id": "verifier",
@@ -1052,7 +1179,7 @@ COURSE.register({
       "kind": "eval",
       "x": 690,
       "y": 120,
-      "at": 2
+      "at": 3
      },
      {
       "id": "difficulty",
@@ -1062,7 +1189,7 @@ COURSE.register({
       "kind": "model",
       "x": 690,
       "y": 290,
-      "at": 4
+      "at": 5
      },
      {
       "id": "contam",
@@ -1072,7 +1199,7 @@ COURSE.register({
       "kind": "warn",
       "x": 690,
       "y": 450,
-      "at": 6
+      "at": 7
      }
     ],
     "edges": [
@@ -1081,61 +1208,77 @@ COURSE.register({
       "from": "public",
       "to": "evalset",
       "style": "dashed",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_in",
       "from": "inhouse",
       "to": "evalset",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_pr",
       "from": "prod",
       "to": "evalset",
       "label": "regressions",
-      "at": 9
+      "at": 10
      },
      {
       "id": "e_q",
       "from": "quality",
       "to": "evalset",
       "label": "fix",
-      "at": 7
+      "at": 8
      },
      {
       "id": "e_v",
       "from": "evalset",
       "to": "verifier",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_d",
       "from": "evalset",
       "to": "difficulty",
-      "at": 4
+      "at": 5
      },
      {
       "id": "e_c",
       "from": "evalset",
       "to": "contam",
-      "at": 6
+      "at": 7
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "A careless dataset gives misleading scores",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "The environment is the stage; the dataset is the script, and building a high-quality script is very hard. An Agent can claim success when nothing happened, tasks can leak into training data, and vague instructions or too strict or too lenient checks creep in: SWE-bench Verified ended up eliminating 71% of tasks, and OSWorld surfaced 300+ issues in 15 months.",
+      "Even a clean public score is not a product decision: +2 points on GAIA bears no necessary relation to your refund success rate. How should tasks be sourced, verified, tiered, protected and maintained?"
+     ],
+     "active": [
+      "evalset"
+     ],
+     "badges": {
+      "evalset": "score ≠ signal"
+     }
+    },
+    {
      "title": "Six benchmarks, six design choices",
      "short": "Compare",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "τ²-bench: customer-service HCI; hand-written + combinatorial tasks; user simulator + business DB; four check layers aggregated by reward_basis. SWE-bench Verified: coding; real GitHub issues, manually screened; repo + test suite; FAIL_TO_PASS / PASS_TO_PASS. AndroidWorld: phone GUI; parameterized templates; real emulator; final UI-state assertions.",
       "OSWorld: Linux desktop GUI; starts from preconfigured intermediate states; real VM; 134 evaluation functions. Terminal-Bench: terminal + coding; hand-written; Docker; file-system checks + real execution. GAIA: general assistant gathering information; hand-written + proprietary attachments; open internet; exact string matching."
      ],
      "active": [
       "evalset"
-     ]
+     ],
+     "problem": "Which design choices (task source, environment, verifier) set one benchmark apart from another?"
     },
     {
      "title": "SWE-bench: two propositions",
@@ -1152,7 +1295,8 @@ COURSE.register({
      ],
      "badges": {
       "verifier": "F2P + P2P"
-     }
+     },
+     "problem": "An Agent can write an expansive report claiming success when nothing happened."
     },
     {
      "title": "OSWorld and Terminal-Bench dig deeper",
@@ -1167,7 +1311,8 @@ COURSE.register({
      ],
      "badges": {
       "verifier": "superficial ≠ done"
-     }
+     },
+     "problem": "A file that exists or a claim of completion is not proof the work actually took effect."
     },
     {
      "title": "GAIA's three levels diagnose",
@@ -1183,7 +1328,8 @@ COURSE.register({
      ],
      "badges": {
       "difficulty": "L3: 87.3% vs 0%"
-     }
+     },
+     "problem": "A single-difficulty set goes stale as models improve and says little about why failures happen."
     },
     {
      "title": "Wide ranges and trap tasks",
@@ -1198,7 +1344,8 @@ COURSE.register({
      ],
      "badges": {
       "difficulty": "trap tasks"
-     }
+     },
+     "problem": "Easy, uniform tasks don't test hard skills or whether the Agent holds firm under pressure."
     },
     {
      "title": "Three ways to fight contamination",
@@ -1214,7 +1361,8 @@ COURSE.register({
      ],
      "badges": {
       "contam": "canary GUID"
-     }
+     },
+     "problem": "Public tasks end up in training data, so a model can recall answers instead of solving them."
     },
     {
      "title": "τ-bench → τ²-bench: five reworks",
@@ -1230,7 +1378,8 @@ COURSE.register({
      ],
      "badges": {
       "quality": "5 fixes"
-     }
+     },
+     "problem": "Even a carefully built benchmark ships flaws that show up only after release."
     },
     {
      "title": "Quality costs: SWE-bench and OSWorld",
@@ -1251,14 +1400,15 @@ COURSE.register({
      ],
      "badges": {
       "evalset": "2,294 → 500"
-     }
+     },
+     "problem": "How much does quality control cost, and is it worth it?"
     },
     {
      "title": "Three sources of a production set",
      "short": "Sources",
      "tag": "SOLUTION",
      "body": [
-      "Public benchmarks: coarse model screening and borrowed design techniques — not product decisions (+2 points on GAIA says nothing about your refund success rate). An in-house business set: the real task distribution, basis for model and Harness decisions; τ²-bench can be the skeleton for any simulated-user eval with your own domain data and tools.",
+      "Public benchmarks: coarse model screening and borrowed design techniques — not product decisions (+2 points on GAIA bears no necessary relation to your refund success rate). An in-house business set: the real task distribution, basis for model and Harness decisions; τ²-bench can be the skeleton for any simulated-user eval with your own domain data and tools.",
       "Production trajectory feedback: user corrections, thumbs-down, later state checks or LLM review that found a problem — attributed and settled into regression cases. Most expensive, most accurate. Early on you have benchmarks plus a small hand-written set; later, production cases become the main body."
      ],
      "active": [
@@ -1268,7 +1418,8 @@ COURSE.register({
       "e_pu",
       "e_in",
       "e_pr"
-     ]
+     ],
+     "problem": "Public benchmark scores rarely translate into decisions about your own product."
     },
     {
      "title": "Recap: borrow the techniques",
@@ -1287,9 +1438,48 @@ COURSE.register({
       "verifier",
       "difficulty",
       "contam"
+     ],
+     "pst": [
+      [
+       "Headline scores hide dataset flaws",
+       "Borrow benchmark design techniques"
+      ],
+      [
+       "Benchmarks differ in design",
+       "Compare source, env and verifier"
+      ],
+      [
+       "Agent claims success falsely",
+       "Verify facts: FAIL_TO_PASS + PASS_TO_PASS"
+      ],
+      [
+       "Superficial artifacts look done",
+       "Deep state checks (OSWorld, T-Bench)"
+      ],
+      [
+       "Sets go stale, failures opaque",
+       "Diagnostic difficulty tiers"
+      ],
+      [
+       "No pressure or misdirection tests",
+       "Wide ranges + trap tasks"
+      ],
+      [
+       "Tasks leak into training",
+       "Unretrievable answers, templates, canary"
+      ],
+      [
+       "Flaws found after release",
+       "Repeated repair rounds; QC filtering"
+      ],
+      [
+       "Public scores ≠ product decisions",
+       "In-house set + production regressions"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.5",
@@ -1330,8 +1520,7 @@ COURSE.register({
       "icon": "check",
       "kind": "eval",
       "x": 130,
-      "y": 110,
-      "at": 1
+      "y": 110
      },
      {
       "id": "check",
@@ -1340,8 +1529,7 @@ COURSE.register({
       "icon": "list-checks",
       "kind": "eval",
       "x": 370,
-      "y": 110,
-      "at": 1
+      "y": 110
      },
      {
       "id": "rubric",
@@ -1420,8 +1608,7 @@ COURSE.register({
       "id": "s1",
       "from": "det",
       "to": "check",
-      "style": "dashed",
-      "at": 1
+      "style": "dashed"
      },
      {
       "id": "s2",
@@ -1481,16 +1668,15 @@ COURSE.register({
       "x": 50,
       "y": 52,
       "w": 900,
-      "h": 116,
-      "at": 1
+      "h": 116
      }
     ]
    },
    "steps": [
     {
-     "title": "Deterministic verifiers and their price",
-     "short": "Determin.",
-     "tag": "CONCEPT",
+     "title": "A 0 score doesn't say what went wrong",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "The benchmarks so far are almost all deterministic: SWE-bench runs tests, AndroidWorld asserts UI state, GAIA does exact string matching, τ²-bench's four layers run in code. No model overhead, fully reproducible, CI-friendly, easy cross-model ranking.",
       "The price: it can only judge whether the outcome is right, not why it's wrong. The failed τ²-bench task scored 0 — that 0 doesn't say whether the Agent erred at line selection or skipped the top-up. Fine for ranking; exactly the missing information for a production system that must improve."
@@ -1504,7 +1690,7 @@ COURSE.register({
     {
      "title": "Shift right — but keep the left",
      "short": "Spectrum",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Many production judgments can't be written as assertions: is a complaint reply appropriately worded, did a research report omit a key fact, did memory retrieval confuse two people? So verification shifts right along the spectrum of mechanical verifiability: Deterministic → Checklist → Rubric + LLM → Pairwise (when even dimensions are hard to state).",
       "Moving right doesn't mean abandoning the left. Every check that can be an assertion stays an assertion; LLM judgment is reserved for what truly can't be decided mechanically — deterministic checks are cheaper, more stable, and better long-term regression tests."
@@ -1515,12 +1701,13 @@ COURSE.register({
       "pair",
       "s2",
       "s3"
-     ]
+     ],
+     "problem": "Many production judgments, like whether a complaint reply is well worded, can't be written as assertions."
     },
     {
      "title": "LLM-as-a-Judge and length bias",
      "short": "Judge",
-     "tag": "PITFALL",
+     "tag": "TECHNIQUE",
      "body": [
       "For open-ended outputs (reports, complaint handling, creative content) there is no standard answer and human review doesn't scale. LLM-as-a-Judge scores outputs against an expert-defined Rubric, e.g. a refund reply judged on factual correctness, completeness, logic and hallucination, aggregated by weighted average, a veto, the median of 3 judges, and human review if judges disagree by >2 points.",
       "Judges have biases and variance. The classic is length bias — favoring longer answers that are no more correct. Defenses: penalize verbosity in the Rubric and cap length per task type; equalize lengths in pairwise comparisons; audit score-vs-length correlation regularly."
@@ -1531,14 +1718,15 @@ COURSE.register({
      ],
      "badges": {
       "judge": "length bias?"
-     }
+     },
+     "problem": "Open-ended outputs have no standard answer, and human review doesn't scale."
     },
     {
      "title": "Four Rubric principles + veto",
      "short": "Rubric",
      "tag": "SOLUTION",
      "body": [
-      "Scale AI's “Rubrics as Rewards”: (1) expert guidance — capture core facts and reasoning; (2) comprehensive coverage — accuracy, coherence, completeness, safety, plus explicit Pitfalls; (3) standardized weighting — Essential / Important / Optional / Pitfall, with a Veto (hallucination zeroes the score, also blocking keyword-stuffing reward hacks); (4) self-contained criteria — “cites at least two authoritative theories,” not “shows deep understanding.”",
+      "Scale AI's “Rubrics as Rewards”: (1) expert guidance — capture core facts and reasoning; (2) comprehensive coverage — accuracy, coherence, completeness, safety, plus explicit Pitfalls; (3) standardized weighting — Essential / Important / Optional / Pitfall, with a Veto (hallucination zeroes the score, also helping prevent keyword-stuffing reward hacks); (4) self-contained criteria — “cites at least two authoritative theories,” not “shows deep understanding.”",
       "Example: “Who is my daughter's pediatrician?” must link “my daughter's name is Lily” with “took Lily to see Dr. Chen” from two sessions."
      ],
      "code": "- name: Factual Correctness\n  weight: essential\n  scoring:\n    4_Excellent: \"Answers Dr. Chen, links to daughter Lily\"\n    1_Fail: \"Wrong doctor, or 'I don't know'\"\n- name: Hallucination Detection\n  weight: veto   # once triggered, total score is zero\nedge_cases:\n  - \"Multiple daughters -> should ask which one\"",
@@ -1548,7 +1736,8 @@ COURSE.register({
      ],
      "badges": {
       "rubric": "veto: hallucination"
-     }
+     },
+     "problem": "Vague criteria let judges reward length or keyword stuffing instead of correctness."
     },
     {
      "title": "JSON Cards vs RAG vs Hybrid",
@@ -1569,14 +1758,15 @@ COURSE.register({
      ],
      "badges": {
       "judge": "68.3 / 48.3 / 66.7%"
-     }
+     },
+     "problem": "Does rubric judging actually separate competing systems and explain why one loses?"
     },
     {
      "title": "Same-family judges and multimodal judges",
      "short": "Multi-src",
      "tag": "PITFALL",
      "body": [
-      "When Agent and judge come from the same family, the Agent can learn the judge's preferences and blind spots — Goodhart's Law: when a metric becomes a target, it ceases to be a good metric. Worse, it learns to avoid only errors the judge is bad at detecting. Mitigation: multi-source heterogeneous judging (Agent on Claude → judge with GPT-5 and Gemini), same Rubric, aggregated by weighting or consistency; one fast judge day-to-day, full panel for periodic audits.",
+      "When Agent and judge come from the same family, the Agent can learn the judge's preferences and blind spots — Goodhart's Law: when a metric becomes a target, it ceases to be a good metric. Worse, it gradually learns to avoid the types of errors the judge is bad at detecting, making the scores look perfectly fine. Mitigation: multi-source heterogeneous judging (Agent on Claude → judge with GPT-5 and Gemini), same Rubric, aggregated by weighting or consistency; one fast judge day-to-day, full panel for periodic audits.",
       "Judging extends to modalities: TTS (accuracy, naturalness, voice consistency, emotion — beyond WER), ASR (semantic impact: “one thousand” heard as “ten thousand”), UI via Proposer-Reviewer, video edits via keyframes. In the TTS run, Fish Audio vs OpenAI tied on accuracy (5.00) and naturalness (4.00) but split on emotion/voice — though the Fish S1 reference clip biased voice similarity: choosing the reference is evaluation design."
      ],
      "active": [
@@ -1584,12 +1774,13 @@ COURSE.register({
      ],
      "badges": {
       "judge": "GPT-5 + Gemini"
-     }
+     },
+     "problem": "An Agent judged by its own model family may learn that judge's preferences and blind spots, so its scores look fine."
     },
     {
      "title": "Failure attribution: the first error",
      "short": "Attribute",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "For every failed trajectory, record the main error class, the first step where unacceptable behavior appeared, the relevant tool call or output, and auditable evidence. Later errors are usually chain reactions. Cases surface via explicit user corrections, downvotes, or later checks by state assertions, rules or LLM judges — and need careful human review, because attribution often reveals product problems, not just bugs.",
       "A Coding Agent starter taxonomy: requirement misunderstanding; missing process (committing without tests); tool-call errors; hacking the verification environment (editing assertions, adding skips); incomplete edits (a missed fourth call site); wrong information reported; non-functional regressions (API change without migration); abnormal termination; stopping too early."
@@ -1603,7 +1794,8 @@ COURSE.register({
      ],
      "badges": {
       "attrib": "earliest cause"
-     }
+     },
+     "problem": "In a failed trajectory, later errors are often just chain reactions of the first error that sent it off course."
     },
     {
      "title": "Structured records, rules first",
@@ -1618,7 +1810,8 @@ COURSE.register({
      ],
      "badges": {
       "attrib": "JSON, not prose"
-     }
+     },
+     "problem": "A one-sentence 'reason for failure' can't be checked, aggregated or traced to its true origin."
     },
     {
      "title": "Right actions, wrong report",
@@ -1639,7 +1832,8 @@ COURSE.register({
      ],
      "badges": {
       "traj": "step 8 = first error"
-     }
+     },
+     "problem": "State-only assertions miss runs where the actions were right but the report was wrong."
     },
     {
      "title": "End-to-end vs trajectory-prefix tasks",
@@ -1656,15 +1850,16 @@ COURSE.register({
      ],
      "badges": {
       "regress": "acceptable set"
-     }
+     },
+     "problem": "End-to-end replays are close to production but can't isolate the decision that failed."
     },
     {
      "title": "Pairwise comparison and Elo",
      "short": "Elo",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Elo quantifies relative ability from many matchups: at 1200 vs 1000, A's expected win rate is ~76%; an upset moves ratings more, so rankings converge quickly. The statistical basis is Bradley-Terry: each model has a latent strength and win probability depends on the difference. Chatbot Arena ranks from millions of anonymous blind votes — no absolute standard needed, but rankings depend on what users happen to ask.",
-      "LLM pairwise judges suffer Position Bias (favoring the first slot). Evaluate each pair twice with swapped order and average — or count only consistent verdicts, treating others as ties or sending them to humans. Arena randomizes display positions."
+      "LLM pairwise judges suffer Position Bias (usually favoring the first slot). Evaluate each pair twice with swapped order and average — or count only consistent verdicts, treating others as ties or sending them to humans. Arena randomizes display positions."
      ],
      "code": "E_A  = 1 / (1 + 10**((R_B - R_A) / 400))\nR_A' = R_A + K * (S_A - E_A)",
      "active": [
@@ -1674,7 +1869,8 @@ COURSE.register({
      ],
      "badges": {
       "elo": "1200 vs 1000 → 76%"
-     }
+     },
+     "problem": "When even the scoring dimensions resist definition, how do we rank systems?"
     },
     {
      "title": "Recap: score, diagnose, regress",
@@ -1694,9 +1890,52 @@ COURSE.register({
       "attrib",
       "regress",
       "elo"
+     ],
+     "pst": [
+      [
+       "A 0 doesn't say why",
+       "Shift right along the verifiability spectrum"
+      ],
+      [
+       "Judgments that can't be asserted",
+       "Assert what you can; judge the rest"
+      ],
+      [
+       "No standard answer, review can't scale",
+       "LLM-as-a-Judge against a Rubric"
+      ],
+      [
+       "Judges favor length, keywords",
+       "Rubric principles + hallucination veto"
+      ],
+      [
+       "Judge shares the Agent's blind spots",
+       "Multi-source heterogeneous judges"
+      ],
+      [
+       "Errors cascade from one cause",
+       "Attribute the first error"
+      ],
+      [
+       "Prose failure reasons",
+       "Structured records, rules first"
+      ],
+      [
+       "Right actions, wrong report",
+       "Check communication, not just state"
+      ],
+      [
+       "E2E can't localize",
+       "Trajectory-prefix regression tasks"
+      ],
+      [
+       "No absolute standard",
+       "Pairwise comparison + Elo"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.6",
@@ -1737,8 +1976,7 @@ COURSE.register({
       "icon": "cpu",
       "kind": "model",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "behavior",
@@ -1758,8 +1996,7 @@ COURSE.register({
       "kind": "data",
       "shape": "cyl",
       "x": 370,
-      "y": 290,
-      "at": 1
+      "y": 290
      },
      {
       "id": "latency",
@@ -1769,7 +2006,7 @@ COURSE.register({
       "kind": "eval",
       "x": 620,
       "y": 110,
-      "at": 1
+      "at": 2
      },
      {
       "id": "cost",
@@ -1779,7 +2016,7 @@ COURSE.register({
       "kind": "warn",
       "x": 620,
       "y": 290,
-      "at": 3
+      "at": 4
      },
      {
       "id": "perf",
@@ -1789,7 +2026,7 @@ COURSE.register({
       "kind": "eval",
       "x": 620,
       "y": 450,
-      "at": 3
+      "at": 4
      },
      {
       "id": "decision",
@@ -1798,8 +2035,7 @@ COURSE.register({
       "icon": "route",
       "kind": "process",
       "x": 860,
-      "y": 290,
-      "at": 5
+      "y": 290
      }
     ],
     "edges": [
@@ -1808,7 +2044,7 @@ COURSE.register({
       "from": "models",
       "to": "evalset",
       "label": "run",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_mb",
@@ -1821,46 +2057,63 @@ COURSE.register({
       "id": "e_el",
       "from": "evalset",
       "to": "latency",
-      "at": 1
+      "at": 2
      },
      {
       "id": "e_ec",
       "from": "evalset",
       "to": "cost",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_ep",
       "from": "evalset",
       "to": "perf",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_ld",
       "from": "latency",
       "to": "decision",
-      "at": 5
+      "at": 9
      },
      {
       "id": "e_cd",
       "from": "cost",
       "to": "decision",
-      "at": 5
+      "at": 9
      },
      {
       "id": "e_pd",
       "from": "perf",
       "to": "decision",
-      "at": 5
+      "at": 9
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "A cheaper model beats yours on benchmarks",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Your Agent runs on Claude; Gemini releases a cheaper model that beats it on public benchmarks. The real question: on my tasks, is it better, by how much, and what's the switching cost?",
+      "A team with an eval system answers in hours: it may find the new model better and cheaper on simple tasks but 5% worse on complex multi-round tool orchestration. Once the gap exceeds sampling noise, the decision is differentiated: migrate simple tasks, keep complex ones — not a blind wholesale switch."
+     ],
+     "active": [
+      "models",
+      "evalset",
+      "decision"
+     ],
+     "badges": {
+      "decision": "split by task"
+     }
+    },
+    {
      "title": "Two stages explain latency",
      "short": "Prefill",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Selection is evaluation-driven trade-offs, not “choose the strongest.” Throughput and latency untangle with one fact: inference runs in two stages. Prefill reads the whole context at once and sets Time To First Token — longer context, higher TTFT. Decode generates token by token, setting tokens/second.",
       "Decode speed also dictates thinking time: at 50 tokens/s, 2000 thinking tokens take 40 seconds just thinking."
@@ -1874,12 +2127,13 @@ COURSE.register({
      ],
      "badges": {
       "latency": "TTFT = queue + prefill"
-     }
+     },
+     "problem": "Throughput and latency figures are tangled, and long thinking can make a model feel slow."
     },
     {
      "title": "Latency metrics that matter",
      "short": "Metrics",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Input / output throughput map to prefill / decode speed. TTFT = queuing + prefill: user-perceived responsiveness. Thinking latency: thinking tokens vary severalfold across models and length isn't necessarily correlated with effectiveness — measure it on your own workload.",
       "p95 tail latency — what 95% of requests won't exceed — reflects real experience better than the average, which many fast requests can pull down while a minority suffers severe slowdowns."
@@ -1889,12 +2143,13 @@ COURSE.register({
      ],
      "badges": {
       "latency": "watch p95"
-     }
+     },
+     "problem": "Average latency hides the minority of requests that suffer severe slowdowns."
     },
     {
      "title": "Cost and performance, in context",
      "short": "Cost/perf",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Cost covers input / output / cache token prices — but never in isolation: a cheap model with a low success rate can cost more through retries. Compute average cost per task and cost-performance ratio.",
       "Performance: daily scenarios → Pass@1; critical operations → Pass^k; exploratory tasks → Pass@k or Best@k; open-ended tasks → multi-dimensional Rubric scoring."
@@ -1904,14 +2159,15 @@ COURSE.register({
       "perf",
       "e_ec",
       "e_ep"
-     ]
+     ],
+     "problem": "A cheap per-token price can still cost more per task through retries."
     },
     {
      "title": "Rate limits and budget curves",
      "short": "Budgets",
      "tag": "EXAMPLE",
      "body": [
-      "RPM / TPM limits cap concurrency, and some APIs cut quotas at peak hours. Robustness: out-of-distribution data, adversarial inputs, long-running stability (mode collapse, attention drift).",
+      "RPM / TPM limits cap concurrency, and some APIs adjust quotas dynamically at peak hours. Robustness: out-of-distribution data, adversarial inputs, long-running stability (mode collapse, attention drift).",
       "A single score at a fixed budget doesn't show long-horizon ability. RE-Bench: at 2 hours per environment the best Agent scored about 4× human experts; humans benefited more from time, narrowly surpassed the best Agent at 8 hours, and scored about 2× higher with 32 total hours. Compare several budget points near your real workload's duration."
      ],
      "active": [
@@ -1919,7 +2175,63 @@ COURSE.register({
      ],
      "badges": {
       "perf": "2h: 4× · 32h: humans 2×"
-     }
+     },
+     "problem": "Rate limits and robustness also matter, and a single score at a fixed budget can't show long-horizon ability."
+    },
+    {
+     "title": "Behavior: when to stop reading",
+     "short": "Behavior",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Models differ in default behavior. Some Coding Agents explore broadly — architecture, callers, tests — before editing; others localize from less evidence, edit early and use test feedback. The first assigns more cost to premature edits; the second more opportunity cost to reading one more file.",
+      "The tendency comes from the Harness's system prompt and the model's behavioral policy, shaped by post-training (SFT trajectories, process and outcome rewards). Experiment 7-9 fixes prompt, tools, repos, tests and turn limit to isolate the model, and runs --policy explore-first as a separate campaign to measure the Harness."
+     ],
+     "active": [
+      "behavior",
+      "e_mb"
+     ],
+     "badges": {
+      "behavior": "explore vs edit"
+     },
+     "problem": "Two models with similar scores can still behave differently: explore first or edit early."
+    },
+    {
+     "title": "Why Agent costs grow non-linearly",
+     "short": "Cost math",
+     "tag": "TECHNIQUE",
+     "body": [
+      "Model inference: each call resends all history and tool outputs. Without KV Cache, round 1 sends 1000 tokens, round 2 2000, round 3 3000 — 6000 total, not 3000. Thinking tokens are billed though hidden.",
+      "Tool calls: API fees, sandbox resources, and the indirect token cost — one web search can return 2000–5000 tokens, rebilled as input every later round. Infrastructure: vector DBs, queues, relational DBs, logging and tracing storage."
+     ],
+     "code": "round 1: 1000 tokens\nround 2: 2000 tokens\nround 3: 3000 tokens\ntotal  = 6000  (not 3 x 1000)",
+     "active": [
+      "cost"
+     ],
+     "badges": {
+      "cost": "context accumulates"
+     },
+     "problem": "Agent costs grow faster than the number of rounds."
+    },
+    {
+     "title": "Measured: savings don't add up",
+     "short": "Measured",
+     "tag": "EXAMPLE",
+     "body": [
+      "An eight-turn refund workflow on gpt-4o-mini, four arms. Baseline: 20,700 input tokens, $0.003776 (input grew 1,113 → 3,668 per turn; tool results 9,544 tokens). Stable prefix: 13,568 cached, $0.002707, −28.3%. Compression: 16,177 tokens, $0.003115, −17.5%. Both: $0.002643, −30.0% — not 45.8%, because compression also shortens the cacheable prefix.",
+      "Measure combined optimizations on the full workflow; give each lever (KV cache reuse, compression, tiered routing) its own switch. Also: async batch processing for non-real-time work, real-time cost monitoring by task/model/user, and a per-task cost cap that terminates looping Agents."
+     ],
+     "stats": [
+      null,
+      "30%",
+      null
+     ],
+     "active": [
+      "cost"
+     ],
+     "badges": {
+      "cost": "28.3 + 17.5 ≠ 30"
+     },
+     "problem": "Do cost optimizations like caching and compression add up when combined?"
     },
     {
      "title": "Mix models — then validate the mix",
@@ -1937,76 +2249,8 @@ COURSE.register({
      ],
      "badges": {
       "decision": "9.9 vs 9.11?"
-     }
-    },
-    {
-     "title": "Behavior: when to stop reading",
-     "short": "Behavior",
-     "tag": "CONCEPT",
-     "body": [
-      "Models differ in default behavior. Some Coding Agents explore broadly — architecture, callers, tests — before editing; others localize from less evidence, edit early and use test feedback. The first assigns more cost to premature edits; the second more opportunity cost to reading one more file.",
-      "The tendency comes from the Harness's system prompt and the model's behavioral policy, shaped by post-training (SFT trajectories, process and outcome rewards). Experiment 7-9 fixes prompt, tools, repos, tests and turn limit to isolate the model, and runs --policy explore-first as a separate campaign to measure the Harness."
-     ],
-     "active": [
-      "behavior",
-      "e_mb"
-     ],
-     "badges": {
-      "behavior": "explore vs edit"
-     }
-    },
-    {
-     "title": "Why Agent costs grow non-linearly",
-     "short": "Cost math",
-     "tag": "CONCEPT",
-     "body": [
-      "Model inference: each call resends all history and tool outputs. Without KV Cache, round 1 sends 1000 tokens, round 2 2000, round 3 3000 — 6000 total, not 3000. Thinking tokens are billed though hidden.",
-      "Tool calls: API fees, sandbox resources, and the indirect token cost — one web search can return 2000–5000 tokens, rebilled as input every later round. Infrastructure: vector DBs, queues, relational DBs, logging and tracing storage."
-     ],
-     "code": "round 1: 1000 tokens\nround 2: 2000 tokens\nround 3: 3000 tokens\ntotal  = 6000  (not 3 x 1000)",
-     "active": [
-      "cost"
-     ],
-     "badges": {
-      "cost": "context accumulates"
-     }
-    },
-    {
-     "title": "Measured: savings don't add up",
-     "short": "Table 7-4",
-     "tag": "EXAMPLE",
-     "body": [
-      "An eight-turn refund workflow on gpt-4o-mini, four arms. Baseline: 20,700 input tokens, $0.003776 (input grew 1,113 → 3,668 per turn; tool results 9,544 tokens). Stable prefix: 13,568 cached, $0.002707, −28.3%. Compression: 16,177 tokens, $0.003115, −17.5%. Both: $0.002643, −30.0% — not 45.8%, because compression also shortens the cacheable prefix.",
-      "Measure combined optimizations on the full workflow; give each lever (KV cache reuse, compression, tiered routing) its own switch. Also: async batch processing for non-real-time work, real-time cost monitoring by task/model/user, and a per-task cost cap that terminates looping Agents."
-     ],
-     "stats": [
-      null,
-      "30%",
-      null
-     ],
-     "active": [
-      "cost"
-     ],
-     "badges": {
-      "cost": "28.3 + 17.5 ≠ 30"
-     }
-    },
-    {
-     "title": "A new model drops: hours, not weeks",
-     "short": "Switch?",
-     "tag": "EXAMPLE",
-     "body": [
-      "Your Agent runs on Claude; Gemini releases a cheaper model that beats it on public benchmarks. The real question: on my tasks, is it better, by how much, and what's the switching cost?",
-      "A team with an eval system answers in hours: it may find the new model better and cheaper on simple tasks but 5% worse on complex multi-round tool orchestration. Once the gap exceeds sampling noise, the decision is differentiated: migrate simple tasks, keep complex ones — not a blind wholesale switch."
-     ],
-     "active": [
-      "models",
-      "evalset",
-      "decision"
-     ],
-     "badges": {
-      "decision": "split by task"
-     }
+     },
+     "problem": "Routing 'simple-looking' requests to a light model can produce wrong decisions."
     },
     {
      "title": "Recap: select on your workload",
@@ -2024,9 +2268,48 @@ COURSE.register({
       "cost",
       "perf",
       "decision"
+     ],
+     "pst": [
+      [
+       "New model wins public benchmarks",
+       "Rerun your own eval set in hours"
+      ],
+      [
+       "Latency numbers are tangled",
+       "Prefill → TTFT, decode → tokens/s"
+      ],
+      [
+       "Averages hide slow requests",
+       "Measure p95 and thinking latency"
+      ],
+      [
+       "Cheap tokens, costly tasks",
+       "Cost per task + right success metric"
+      ],
+      [
+       "Scores omit limits and long horizons",
+       "Rate limits + budget curves"
+      ],
+      [
+       "Same score, different behavior",
+       "Measure the action threshold"
+      ],
+      [
+       "Costs grow non-linearly",
+       "Account for resent context and tools"
+      ],
+      [
+       "Savings don't add up",
+       "Measure combined levers end to end"
+      ],
+      [
+       "Router misroutes easy-looking asks",
+       "Validate the model mix"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.7",
@@ -2087,8 +2370,7 @@ COURSE.register({
       "icon": "triangle-alert",
       "kind": "warn",
       "x": 600,
-      "y": 110,
-      "at": 1
+      "y": 110
      },
      {
       "id": "tasks",
@@ -2177,9 +2459,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "A finite set, a stochastic Agent",
-     "short": "Std error",
-     "tag": "CONCEPT",
+     "title": "73% vs 70% may be pure noise",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "The evaluation set is finite and outputs are stochastic, so score differences may be pure sampling noise. For a success rate p over n cases, SE(p) ≈ √(p(1 − p) / n).",
       "With 100 cases at 70%, the 95% confidence interval is about 70% ± 9 percentage points. “New model 73% vs old 70%” is not enough to justify switching."
@@ -2208,7 +2490,8 @@ COURSE.register({
       "e_a",
       "e_b",
       "e_td"
-     ]
+     ],
+     "problem": "Subtracting two independent success rates leaves task-difficulty variance in the comparison."
     },
     {
      "title": "The paired loop",
@@ -2223,12 +2506,13 @@ COURSE.register({
       "deltas",
       "test",
       "e_dt"
-     ]
+     ],
+     "problem": "How does a paired comparison look in code?"
     },
     {
      "title": "Seeds and sample size",
      "short": "Seeds & n",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Each Agent run may differ, so run each configuration with several random seeds (say 3–5) and report the mean with the spread. A single run is only good for screening a direction.",
       "If the expected gain is only 2–3 points and the set has only a few dozen tasks, enlarge the sample first — standard error shrinks as 1/√n."
@@ -2239,14 +2523,15 @@ COURSE.register({
      ],
      "badges": {
       "tasks": "3-5 seeds"
-     }
+     },
+     "problem": "One run per configuration, or a few dozen tasks, can't separate a 2-3 point gain from noise."
     },
     {
      "title": "Beware multiple comparisons",
      "short": "Multiple",
      "tag": "PITFALL",
      "body": [
-      "Testing several hypotheses in parallel inflates false positives: by chance alone, one of many variants will look significant.",
+      "Testing several hypotheses in parallel inflates false positives: by chance alone, one of many variants may look significant.",
       "Tighten the significance threshold, or re-run positive results independently before trusting them."
      ],
      "active": [
@@ -2254,7 +2539,8 @@ COURSE.register({
      ],
      "badges": {
       "test": "tighten threshold"
-     }
+     },
+     "problem": "Test many variants at once and one may look significant by chance alone."
     },
     {
      "title": "Recap: three gates before acting",
@@ -2269,9 +2555,32 @@ COURSE.register({
       "test",
       "ship",
       "e_s"
+     ],
+     "pst": [
+      [
+       "73% vs 70% may be noise",
+       "Standard error and confidence interval"
+      ],
+      [
+       "Task difficulty swamps the diff",
+       "Paired analysis: McNemar / bootstrap"
+      ],
+      [
+       "Single runs vary",
+       "3-5 seeds; report mean and spread"
+      ],
+      [
+       "Small gains on small sets",
+       "Enlarge n: SE shrinks as 1/√n"
+      ],
+      [
+       "Many variants, false positives",
+       "Tighter threshold; independent rerun"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.8",
@@ -2312,8 +2621,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 130,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "llmspan",
@@ -2466,9 +2774,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Diagnose from what the system emits",
-     "short": "Concept",
-     "tag": "CONCEPT",
+     "title": "You can't open an Agent and watch it",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "Observability comes from distributed systems: you can't open the system and watch it work, so you infer from its logs, metrics and traces — like a doctor diagnosing from temperature, blood pressure and imaging.",
       "Agents make it harder: the same input can produce different outputs, multi-round reasoning and tool calls create complex paths, and the model's “thinking” is opaque from outside."
@@ -2480,7 +2788,7 @@ COURSE.register({
     {
      "title": "Why it pays off",
      "short": "Value",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Problem diagnosis: complete traces let you replay the whole process instead of guessing. Continuous optimization: see which tasks need many iterations, which tools have the lowest success rate, which retrieval queries always return empty.",
       "Cost management: operating costs can differ by one or two orders of magnitude between tasks, and tracing surfaces the expensive outliers. Accumulated traces underpin later system and model improvement."
@@ -2490,12 +2798,13 @@ COURSE.register({
      ],
      "badges": {
       "agent": "10-100× cost spread"
-     }
+     },
+     "problem": "Without recorded runs, teams guess at failures and can't spot the costly outliers."
     },
     {
      "title": "Traces and spans",
      "short": "Span tree",
-     "tag": "EXAMPLE",
+     "tag": "TECHNIQUE",
      "body": [
       "One task execution = one trace; each LLM call, tool call and retrieval = a span recording input/output, start/end times, token use and errors. Parent-child spans form an execution tree, e.g. an “Agent Main Loop” span with LLM Call and Tool Call children.",
       "Example: “Check Beijing weather for user tomorrow” (3.2s, $0.008): LLM intent recognition (0.4s, 320 tokens) → get_weather(Beijing) via MCP (1.8s; HTTP 1.6s + parse) → LLM generate response (0.8s, 580 tokens) → send_message (0.2s)."
@@ -2507,7 +2816,8 @@ COURSE.register({
       "e_at",
       "e_tl",
       "e_tt"
-     ]
+     ],
+     "problem": "What data model captures a branching run of LLM calls, tool calls and retrievals?"
     },
     {
      "title": "Standard protocols decouple",
@@ -2520,7 +2830,8 @@ COURSE.register({
      "active": [
       "otel",
       "e_to"
-     ]
+     ],
+     "problem": "Traces in one vendor's own format lock analysis to that vendor."
     },
     {
      "title": "Platforms close the loop",
@@ -2538,7 +2849,8 @@ COURSE.register({
      ],
      "badges": {
       "dash": "task#892: 14 loops"
-     }
+     },
+     "problem": "Traces alone don't close the loop from spotting an issue to A/B testing and versioning the fix."
     },
     {
      "title": "Turn traces into evaluation assets",
@@ -2555,7 +2867,8 @@ COURSE.register({
       "evalset",
       "e_pa",
       "e_ae"
-     ]
+     ],
+     "problem": "A static eval set drifts away from what real users actually do."
     },
     {
      "title": "Recap: see, then solidify",
@@ -2575,9 +2888,36 @@ COURSE.register({
       "dash",
       "anon",
       "evalset"
+     ],
+     "pst": [
+      [
+       "The Agent's run is opaque",
+       "Infer from logs, metrics and traces"
+      ],
+      [
+       "Guessing at failures and cost",
+       "Replayable traces show where and why"
+      ],
+      [
+       "Branching runs are hard to record",
+       "Trace = tree of spans"
+      ],
+      [
+       "Vendor lock-in",
+       "OpenTelemetry + OpenInference"
+      ],
+      [
+       "Traces don't close the loop",
+       "Platforms: dashboards, A/B, prompts"
+      ],
+      [
+       "Eval set drifts from reality",
+       "Anonymized failures → regression tests"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.9",
@@ -2618,8 +2958,7 @@ COURSE.register({
       "icon": "shield-alert",
       "kind": "warn",
       "x": 160,
-      "y": 420,
-      "at": 1
+      "y": 420
      },
      {
       "id": "observe",
@@ -2734,9 +3073,9 @@ COURSE.register({
    },
    "steps": [
     {
-     "title": "Check the evaluation system first",
-     "short": "Eval first",
-     "tag": "PITFALL",
+     "title": "A drop may be the evaluator, not the Agent",
+     "short": "Problem",
+     "tag": "PROBLEM",
      "body": [
       "This section is the methodology of iterative Harness optimization: find Harness weak points (insufficient context? missing constraints? inadequate validation? late feedback?), fix them, re-evaluate.",
       "When performance drops, check the evaluation system before the Agent. Resource-starved runtimes killing processes (random failures), verifier bugs marking correct answers wrong, test cases drifting from production — in headline numbers all of these look identical to model degradation. Only full traces tell them apart."
@@ -2760,7 +3099,8 @@ COURSE.register({
      ],
      "badges": {
       "slice": "3 of 4 fail"
-     }
+     },
+     "problem": "An 88% headline hides which tasks fail and why."
     },
     {
      "title": "H1: add navigation instructions",
@@ -2784,7 +3124,8 @@ COURSE.register({
      ],
      "badges": {
       "exper": "H1: 25% → 25%"
-     }
+     },
+     "problem": "Is the Wi-Fi failure a navigation-knowledge gap that more instructions can fix?"
     },
     {
      "title": "H5: what can the Agent see?",
@@ -2806,7 +3147,8 @@ COURSE.register({
      ],
      "badges": {
       "exper": "H5: 25% → 100%"
-     }
+     },
+     "problem": "If the prompt isn't the bottleneck, is the Agent missing what it needs to see?"
     },
     {
      "title": "H5C: compact the tree",
@@ -2827,12 +3169,13 @@ COURSE.register({
      ],
      "badges": {
       "exper": "H5C: tokens ½"
-     }
+     },
+     "problem": "The full UI tree fixed success but cost about 2.5× the tokens."
     },
     {
      "title": "Why the staged design worked",
      "short": "Lessons",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Across all three rounds the model, task parameters, seed, step limit and emulator stayed fixed, and arm order alternated. The residual problem from one round became the sole change in the next, so attribution was straightforward.",
       "Lessons: more detailed instructions can't restore information the Agent never received — investigate observation before expanding prompts. But more input isn't always better: the full tree fixed visibility while flooding context. No model changed; the Harness's UI representation decided first whether the task was possible, then whether it was economical."
@@ -2843,7 +3186,8 @@ COURSE.register({
      ],
      "badges": {
       "decide": "observation > prompt"
-     }
+     },
+     "problem": "Why could each round's result be attributed to one cause, and what does that teach?"
     },
     {
      "title": "Gate before you deploy",
@@ -2860,7 +3204,8 @@ COURSE.register({
      ],
      "badges": {
       "iterate": "116 × 5 seeds"
-     }
+     },
+     "problem": "4/4 on a four-task slice tempts you to claim system-wide success."
     },
     {
      "title": "Recap: observe → hypothesize → decide",
@@ -2878,9 +3223,40 @@ COURSE.register({
       "slice",
       "decide",
       "iterate"
+     ],
+     "pst": [
+      [
+       "A drop may be the evaluator's fault",
+       "Check the eval system first"
+      ],
+      [
+       "88% hides a failing cluster",
+       "Read failure clusters, replay traces"
+      ],
+      [
+       "Is it missing knowledge?",
+       "H1 prompt: 25% → 25%, no gain"
+      ],
+      [
+       "Is it missing observation?",
+       "H5 UI tree: 25% → 100%"
+      ],
+      [
+       "Fix costs 2.5× tokens",
+       "H5C compact tree: tokens halved"
+      ],
+      [
+       "Attributing each change",
+       "One variable per round"
+      ],
+      [
+       "Slice success over-claimed",
+       "Gate on a full 116-task rerun"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.10",
@@ -2921,8 +3297,7 @@ COURSE.register({
       "icon": "bot",
       "kind": "llm",
       "x": 500,
-      "y": 280,
-      "at": 1
+      "y": 280
      },
      {
       "id": "ablation",
@@ -2932,7 +3307,7 @@ COURSE.register({
       "kind": "process",
       "x": 150,
       "y": 130,
-      "at": 2
+      "at": 3
      },
      {
       "id": "ab",
@@ -2942,7 +3317,7 @@ COURSE.register({
       "kind": "eval",
       "x": 500,
       "y": 100,
-      "at": 3
+      "at": 4
      },
      {
       "id": "flags",
@@ -2952,7 +3327,7 @@ COURSE.register({
       "kind": "tool",
       "x": 850,
       "y": 130,
-      "at": 5
+      "at": 6
      },
      {
       "id": "prompt",
@@ -2962,7 +3337,7 @@ COURSE.register({
       "kind": "context",
       "x": 150,
       "y": 430,
-      "at": 6
+      "at": 7
      },
      {
       "id": "privacy",
@@ -2972,7 +3347,7 @@ COURSE.register({
       "kind": "warn",
       "x": 850,
       "y": 430,
-      "at": 7
+      "at": 8
      },
      {
       "id": "answer",
@@ -2982,7 +3357,7 @@ COURSE.register({
       "kind": "user",
       "x": 500,
       "y": 455,
-      "at": 8
+      "at": 9
      }
     ],
     "edges": [
@@ -2991,57 +3366,73 @@ COURSE.register({
       "from": "ablation",
       "to": "product",
       "label": "disable",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_aa",
       "from": "ab",
       "to": "product",
       "label": "split users",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_fl",
       "from": "flags",
       "to": "product",
       "label": "switch",
-      "at": 5
+      "at": 6
      },
      {
       "id": "e_pr",
       "from": "prompt",
       "to": "product",
       "label": "CI",
-      "at": 6
+      "at": 7
      },
      {
       "id": "e_pv",
       "from": "privacy",
       "to": "product",
       "label": "safe data",
-      "at": 7
+      "at": 8
      },
      {
       "id": "e_ans",
       "from": "product",
       "to": "answer",
-      "at": 8
+      "at": 9
      }
     ],
     "groups": []
    },
    "steps": [
     {
+     "title": "Which change actually made it better?",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "External evaluation says how good an Agent product is, but not which change made it better. A product ships thinking mode, context compression, automatic memory and background tasks, and its system prompt changes from commit to commit. Does each feature truly improve the experience, or just feel useful? Did the last prompt edit help or hurt?",
+      "Answering needs experiments built into the product itself, and data to run them on, even though Agents handle sensitive content."
+     ],
+     "active": [
+      "product"
+     ],
+     "badges": {
+      "product": "which change helped?"
+     }
+    },
+    {
      "title": "From external to internal evaluation",
      "short": "Shift",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "So far the chapter evaluated Agents from the outside. The best Agent products also build continuous self-evaluation into the product.",
       "Using OpenClaw (Chapter 5) and public analyses of leading Coding Agents, this section shows an internal system that embeds ML research methodology into product engineering."
      ],
      "active": [
       "product"
-     ]
+     ],
+     "problem": "Outside-in evaluation can't attribute a gain or loss to one feature or change."
     },
     {
      "title": "Ablation as routine engineering",
@@ -3058,12 +3449,13 @@ COURSE.register({
      ],
      "badges": {
       "product": "bare model"
-     }
+     },
+     "problem": "Features that once helped may no longer be needed as models evolve, yet nobody checks."
     },
     {
      "title": "A/B: more than two arms",
      "short": "Variants",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Mature products A/B test their own behavior: randomly split users between old and new versions and compare real data.",
       "Use multiple progressive variants, not just with/without — e.g. a control plus three groups with progressively stricter prompt constraints. This reveals dose-response relationships and helps find the optimal point."
@@ -3071,7 +3463,8 @@ COURSE.register({
      "active": [
       "ab",
       "e_aa"
-     ]
+     ],
+     "problem": "An offline set can't show a change's effect on real users, and with/without hides the best dose."
     },
     {
      "title": "Mechanism metric ≠ target metric",
@@ -3087,7 +3480,8 @@ COURSE.register({
      ],
      "badges": {
       "ab": "guardrails"
-     }
+     },
+     "problem": "Optimizing what you change, like plan length, can hurt what you care about, like session cost."
     },
     {
      "title": "Two-layer feature flags",
@@ -3101,7 +3495,8 @@ COURSE.register({
      "active": [
       "flags",
       "e_fl"
-     ]
+     ],
+     "problem": "Experiments, gradual rollout and emergency shutoff can't wait for a redeploy."
     },
     {
      "title": "Prompt sensitivity assessment",
@@ -3114,7 +3509,8 @@ COURSE.register({
      "active": [
       "prompt",
       "e_pr"
-     ]
+     ],
+     "problem": "The system prompt drives behavior yet often lacks version control and regression tests."
     },
     {
      "title": "Privacy-aware analytics",
@@ -3127,7 +3523,8 @@ COURSE.register({
      "active": [
       "privacy",
       "e_pv"
-     ]
+     ],
+     "problem": "Evaluation needs data, but Agents handle sensitive content such as code and file paths."
     },
     {
      "title": "Recap: evaluation in every decision",
@@ -3146,9 +3543,40 @@ COURSE.register({
       "privacy",
       "answer",
       "e_ans"
+     ],
+     "pst": [
+      [
+       "Which change helped?",
+       "Internal, in-product evaluation"
+      ],
+      [
+       "Features may be dead weight",
+       "Ablation switch → bare-model baseline"
+      ],
+      [
+       "Effect on real users unknown",
+       "A/B with progressive variants"
+      ],
+      [
+       "Optimizing the wrong metric",
+       "Target metric + guardrails"
+      ],
+      [
+       "Experiments need redeploys",
+       "Compile-time + runtime feature flags"
+      ],
+      [
+       "Prompt changes go untested",
+       "Renderable, versioned prompts in CI"
+      ],
+      [
+       "Data collection risks privacy",
+       "Typed, audited analytics values"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   },
   {
    "id": "7.11",
@@ -3190,7 +3618,7 @@ COURSE.register({
       "kind": "eval",
       "x": 130,
       "y": 130,
-      "at": 2
+      "at": 3
      },
      {
       "id": "reward",
@@ -3200,7 +3628,7 @@ COURSE.register({
       "kind": "model",
       "x": 370,
       "y": 130,
-      "at": 2
+      "at": 3
      },
      {
       "id": "sim",
@@ -3209,8 +3637,7 @@ COURSE.register({
       "icon": "box",
       "kind": "env",
       "x": 620,
-      "y": 130,
-      "at": 1
+      "y": 130
      },
      {
       "id": "train",
@@ -3220,7 +3647,7 @@ COURSE.register({
       "kind": "llm",
       "x": 860,
       "y": 130,
-      "at": 3
+      "at": 4
      },
      {
       "id": "demands",
@@ -3230,7 +3657,7 @@ COURSE.register({
       "kind": "warn",
       "x": 620,
       "y": 290,
-      "at": 3
+      "at": 4
      },
      {
       "id": "mock",
@@ -3240,7 +3667,7 @@ COURSE.register({
       "kind": "neutral",
       "x": 130,
       "y": 450,
-      "at": 4
+      "at": 5
      },
      {
       "id": "aworld",
@@ -3250,7 +3677,7 @@ COURSE.register({
       "kind": "tool",
       "x": 370,
       "y": 450,
-      "at": 4
+      "at": 5
      },
      {
       "id": "robotwin",
@@ -3260,7 +3687,7 @@ COURSE.register({
       "kind": "env",
       "x": 620,
       "y": 450,
-      "at": 4
+      "at": 5
      },
      {
       "id": "real",
@@ -3270,7 +3697,7 @@ COURSE.register({
       "kind": "user",
       "x": 860,
       "y": 450,
-      "at": 4
+      "at": 5
      }
     ],
     "edges": [
@@ -3279,34 +3706,34 @@ COURSE.register({
       "from": "validator",
       "to": "reward",
       "label": "becomes",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_rs",
       "from": "reward",
       "to": "sim",
-      "at": 2
+      "at": 3
      },
      {
       "id": "e_st",
       "from": "sim",
       "to": "train",
       "label": "episodes",
-      "at": 3
+      "at": 4
      },
      {
       "id": "e_sd",
       "from": "sim",
       "to": "demands",
       "style": "dashed",
-      "at": 3
+      "at": 4
      },
      {
       "id": "f1",
       "from": "mock",
       "to": "aworld",
       "style": "dashed",
-      "at": 4
+      "at": 5
      },
      {
       "id": "f2",
@@ -3314,14 +3741,14 @@ COURSE.register({
       "to": "robotwin",
       "style": "dashed",
       "label": "fidelity →",
-      "at": 4
+      "at": 5
      },
      {
       "id": "f3",
       "from": "robotwin",
       "to": "real",
       "style": "dashed",
-      "at": 4
+      "at": 5
      }
     ],
     "groups": [
@@ -3332,27 +3759,43 @@ COURSE.register({
       "y": 390,
       "w": 900,
       "h": 120,
-      "at": 4
+      "at": 5
      }
     ]
    },
    "steps": [
     {
+     "title": "Training can't practice on the real world",
+     "short": "Problem",
+     "tag": "PROBLEM",
+     "body": [
+      "Post-training (Chapter 8) needs the Agent to practice the same kinds of tasks over and over. The real world cannot host that: it has perfect fidelity but is non-resettable, and hitting real APIs brings bans and side effects.",
+      "An evaluation set needs only a few thousand runs to draw conclusions; training must feed millions of interactions, each from a clean state, without letting the Agent simply memorize the configurations. What must an evaluation environment become to serve training?"
+     ],
+     "active": [
+      "sim"
+     ],
+     "badges": {
+      "sim": "millions of episodes?"
+     }
+    },
+    {
      "title": "When evaluation becomes training",
      "short": "Sim env",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "The endpoint of evaluation is improvement; its strongest form is training. When the goal expands from evaluating capabilities to cultivating them (Chapter 8), the evaluation environment becomes a simulation environment: a virtual playground where the Agent practices repeatedly and is scored automatically.",
       "Differences: far higher interaction frequency (millions vs thousands), randomization to prevent memorizing configurations, and immediate feedback. Simulation environments are digital (information processing) or embodied (physical perception and manipulation)."
      ],
      "active": [
       "sim"
-     ]
+     ],
+     "problem": "Evaluation environments run thousands of times; training needs a place to practice millions of times."
     },
     {
      "title": "The validator is the reward",
      "short": "RLVR",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Evaluation assets convert almost seamlessly into training signals: a well-defined Rubric or validator is essentially a reward function for Reinforcement Learning with Verifiable Rewards (RLVR). The scoring script becomes the reward script.",
       "Whether a test passes or a state meets the standard serves both as evaluation criterion and as reinforcement-learning reward."
@@ -3364,7 +3807,8 @@ COURSE.register({
       "sim",
       "e_vr",
       "e_rs"
-     ]
+     ],
+     "problem": "Reinforcement learning needs an automatic score for every episode."
     },
     {
      "title": "Training-grade reset and throughput",
@@ -3382,12 +3826,13 @@ COURSE.register({
      ],
      "badges": {
       "demands": "clean reset"
-     }
+     },
+     "problem": "Residual state between episodes contaminates gradients, and slow environments make training infeasible."
     },
     {
      "title": "The fidelity spectrum",
      "short": "Spectrum",
-     "tag": "CONCEPT",
+     "tag": "TECHNIQUE",
      "body": [
       "Fidelity trades against scalability. Mock APIs run at unit-test level, millions of times per hour. AWorld's MCP sandbox and the AndroidWorld simulator (116 real-app tasks, UI Automator) sit in the middle. Isaac Gym offers thousands of GPU-parallel instances at slightly compromised accuracy; RoboTwin2's physics engine gives high-precision collisions on a single CPU instance.",
       "The real world has perfect fidelity — but is non-resettable."
@@ -3403,7 +3848,8 @@ COURSE.register({
      ],
      "badges": {
       "real": "can't reset"
-     }
+     },
+     "problem": "Higher fidelity costs throughput: where on the spectrum should training run?"
     },
     {
      "title": "Digital: AWorld's MCP sandbox",
@@ -3418,7 +3864,8 @@ COURSE.register({
      ],
      "badges": {
       "aworld": "7695s → 525s"
-     }
+     },
+     "problem": "Real APIs bring bans and side effects, and serial execution is far too slow."
     },
     {
      "title": "Embodied: OpenVLA + RoboTwin2",
@@ -3433,7 +3880,8 @@ COURSE.register({
      ],
      "badges": {
       "robotwin": "25-action chunks"
-     }
+     },
+     "problem": "What does a simulation environment look like for physical manipulation?"
     },
     {
      "title": "Domain randomization",
@@ -3449,7 +3897,8 @@ COURSE.register({
      ],
      "badges": {
       "sim": "randomize"
-     }
+     },
+     "problem": "Policies trained in one fixed simulation break under real lighting, physics and latency."
     },
     {
      "title": "Recap: the bridge to Chapter 8",
@@ -3469,9 +3918,40 @@ COURSE.register({
       "aworld",
       "robotwin",
       "real"
+     ],
+     "pst": [
+      [
+       "Can't practice on the real world",
+       "Simulation environments"
+      ],
+      [
+       "Training needs a reward",
+       "The validator is the reward (RLVR)"
+      ],
+      [
+       "Dirty state, slow episodes",
+       "Clean resets + massive throughput"
+      ],
+      [
+       "Fidelity vs scalability",
+       "Place the env deliberately on the spectrum"
+      ],
+      [
+       "Real APIs: bans, side effects",
+       "Replayable MCP sandbox (AWorld)"
+      ],
+      [
+       "Physical manipulation",
+       "Physics-engine sim (RoboTwin2)"
+      ],
+      [
+       "Sim-to-real gap",
+       "Moderate domain randomization"
+      ]
      ]
     }
-   ]
+   ],
+   "pst": true
   }
  ],
  "practice": {
@@ -3540,7 +4020,7 @@ COURSE.register({
      "Letting the Agent self-grade against the same Rubric"
     ],
     "answer": 2,
-    "why": "Multi-source heterogeneous judging uses different families, whose biases are often orthogonal, so the Agent can't fool all of them."
+    "why": "Multi-source heterogeneous judging uses different families, whose biases are often orthogonal, so the Agent can rarely fool all of them at once."
    },
    {
     "q": "In failure attribution, edit_file returns an old_string mismatch and the Agent retries three times without writing. How should this be recorded?",

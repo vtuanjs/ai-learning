@@ -1,0 +1,193 @@
+{
+ "chapter": 1,
+ "lessons": [
+  {
+   "id": "1.2",
+   "steps": [
+    {
+     "from": 1,
+     "tag": "PROBLEM",
+     "title": "The demo works; the product is fragile",
+     "short": "Problem"
+    },
+    {
+     "from": 2,
+     "tag": "TECHNIQUE",
+     "title": "The five Harness elements",
+     "problem": "A Harness that only builds context and exposes tools cannot stop bad calls, catch wrong results or recover."
+    },
+    {
+     "from": 3,
+     "tag": "EXAMPLE",
+     "problem": "Where does a production Harness actually spend its code: on tools, or on safeguards?"
+    },
+    {
+     "from": 4,
+     "tag": "TECHNIQUE",
+     "problem": "If model capability converges, where can an Agent still gain ground without changing the model?"
+    },
+    {
+     "from": 5,
+     "tag": "TECHNIQUE",
+     "problem": "Extra layers become debugging blind spots, and a vague tool interface amplifies into systemic errors."
+    },
+    {
+     "from": 6,
+     "tag": "TECHNIQUE",
+     "problem": "Leaderboards alone don't show tool-calling ability on your tasks, and a hosting policy can refuse work the model could do."
+    },
+    {
+     "from": 7,
+     "tag": "PITFALL",
+     "title": "Over-structure: start simple instead",
+     "problem": "A fixed topology adds a node for every exception and hard-codes judgments the model could make itself."
+    },
+    {
+     "from": 8,
+     "tag": "TECHNIQUE",
+     "problem": "Some steps must never happen out of order, such as a booking before payment."
+    },
+    {
+     "from": 9,
+     "tag": "TECHNIQUE",
+     "problem": "A fixed workflow can only take a preset branch or go to a human when a flight is cancelled mid-task."
+    },
+    {
+     "from": 10,
+     "tag": "SOLUTION",
+     "problem": "Autonomy compounds errors and lets jailbreaks and prompt injection steer what the Agent sees and does."
+    },
+    {
+     "from": 11,
+     "tag": "SOLUTION",
+     "problem": "Some failures exceed the retry and operation caps, and some high-risk actions need a human until the Agent's reliability is trusted."
+    },
+    {
+     "from": 12,
+     "tag": "RECAP",
+     "pst": [
+      [
+       "Demos hallucinate, mis-pick, can't recover",
+       "Agent = Model + Harness"
+      ],
+      [
+       "No way to stop, check or undo actions",
+       "Constrain, Verify, Correct"
+      ],
+      [
+       "Same model, need better results",
+       "Engineer outside the model (Harness, Loop)"
+      ],
+      [
+       "Layers and vague tools amplify errors",
+       "Simple, transparent, poka-yoke ACI"
+      ],
+      [
+       "Leaderboards alone can't pick the model",
+       "Evaluate on your own tasks; keep fallbacks"
+      ],
+      [
+       "Over-built pipelines",
+       "Start simple; hard-code only boundaries"
+      ],
+      [
+       "Steps that must stay in order",
+       "Workflow: deterministic orchestration"
+      ],
+      [
+       "Open-ended, changing tasks",
+       "Autonomous Agent loop with exit conditions"
+      ],
+      [
+       "Injection, jailbreaks, risky actions",
+       "Guardrails: context, execution, data"
+      ],
+      [
+       "Beyond caps or too risky",
+       "Human-in-the-loop handoff"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "steps": [
+    {
+     "new": {
+      "title": "Every change to an Agent can go wrong",
+      "short": "Problem",
+      "tag": "PROBLEM",
+      "body": [
+       "Later chapters keep changing an Agent system: knowledge updates, tool calls, code patches, prompt and program updates. The same few risks come up across these chapters, and so do the patterns the book uses to answer them.",
+       "The model reviews its own work and misses its blind spots. Everything is put into context at once, wasting budget and hurting selection. An edit early in the prefix invalidates the cache. A fix tested only on what it targeted is overfitting mistaken for progress. A wholesale rewrite breaks something and nobody can trace which change caused it."
+      ],
+      "key": "The same problems recur, so the patterns that answer them are named once and reused.",
+      "active": [
+       "proposer",
+       "diff",
+       "e1"
+      ]
+     }
+    },
+    {
+     "from": 1,
+     "tag": "TECHNIQUE",
+     "title": "A shared vocabulary of patterns",
+     "problem": "The same problems recur across later chapters, so each needs one named, reusable answer."
+    },
+    {
+     "from": 3,
+     "tag": "TECHNIQUE",
+     "problem": "Loading everything into context at once wastes the budget and makes the right item harder to select."
+    },
+    {
+     "from": 2,
+     "tag": "TECHNIQUE",
+     "problem": "A model may struggle to see its own blind spots or notice that its context was compromised."
+    },
+    {
+     "from": 5,
+     "tag": "TECHNIQUE",
+     "problem": "Testing only what a change targets mistakes overfitting for progress; testing only the rest hides ineffective changes."
+    },
+    {
+     "from": 4,
+     "tag": "TECHNIQUE",
+     "problem": "Revising state in place breaks the KV cache, and loses the ability to replay and audit what happened."
+    },
+    {
+     "from": 6,
+     "tag": "SOLUTION",
+     "problem": "When a large rewrite breaks something, nobody can tell which part of it caused the failure."
+    },
+    {
+     "from": 7,
+     "tag": "RECAP",
+     "pst": [
+      [
+       "Self-review misses blind spots",
+       "Proposer-Reviewer in separate contexts"
+      ],
+      [
+       "Everything loaded at once",
+       "Progressive Disclosure: catalogue first"
+      ],
+      [
+       "Overfitting looks like progress",
+       "Boundary set + Retention set"
+      ],
+      [
+       "In-place edits break cache and audit",
+       "Append-only state"
+      ],
+      [
+       "Breakage can't be attributed",
+       "Minimal Diff, Reversible"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

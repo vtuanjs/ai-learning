@@ -17,6 +17,8 @@
   --mint: #dff0de;
   --red: #c4473b;
   --red-soft: #f7d4cd;
+  --red-ink: #9e2f24;
+  --amber-ink: #7a4a00;
   --orange: #e8955a;
   --packet: #f2a868;
   --packet-resp: #9fd17f;
@@ -30,7 +32,7 @@
   :root:not([data-theme="light"]) {
     --bg: #171613; --panel: #211f1b; --panel-2: #29271f; --ink: #f0ece2; --ink-2: #c9c4b8; --muted: #8f897d;
     --line: #d9d3c6; --soft-line: #3b3830; --grid: #24221e; --green: #3c5a2b; --green-ink: #bfe3a1;
-    --purple: #322b4a; --purple-line: #54497a; --amber: #4a3d20; --blue: #243349; --mint: #263a26; --red-soft: #4a2420;
+    --purple: #322b4a; --purple-line: #54497a; --amber: #4a3d20; --blue: #243349; --mint: #263a26; --red-soft: #4a2420; --red-ink: #ffb3a7; --amber-ink: #f3cd84;
     --shadow: 1.5px 2.5px 0 #000; --card-shadow: 0 10px 22px -16px #000;
     color-scheme: dark;
   }
@@ -38,7 +40,7 @@
 :root[data-theme="dark"] {
   --bg: #171613; --panel: #211f1b; --panel-2: #29271f; --ink: #f0ece2; --ink-2: #c9c4b8; --muted: #8f897d;
   --line: #d9d3c6; --soft-line: #3b3830; --grid: #24221e; --green: #3c5a2b; --green-ink: #bfe3a1;
-  --purple: #322b4a; --purple-line: #54497a; --amber: #4a3d20; --blue: #243349; --mint: #263a26; --red-soft: #4a2420;
+  --purple: #322b4a; --purple-line: #54497a; --amber: #4a3d20; --blue: #243349; --mint: #263a26; --red-soft: #4a2420; --red-ink: #ffb3a7; --amber-ink: #f3cd84;
   --shadow: 1.5px 2.5px 0 #000; --card-shadow: 0 10px 22px -16px #000;
   color-scheme: dark;
 }
@@ -210,7 +212,7 @@ h1 { font-size: 30px; line-height: 1.15; margin: 4px 0 0; font-weight: 800; lett
 .changes li i { font-style: normal; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 4px; font-size: 11px; font-weight: 800; flex: none; }
 .changes li i.add { background: var(--green); color: var(--green-ink); }
 .changes li i.del { background: var(--red-soft); color: var(--red); }
-.changes li i.mod { background: var(--amber); color: #8a5a00; }
+.changes li i.mod { background: var(--amber); color: var(--amber-ink); }
 .step-nav { display: flex; gap: 10px; margin-top: 12px; }
 .step-nav .btn { padding: 11px 16px; }
 .hints { text-align: center; font-size: 11px; color: var(--muted); margin-top: 10px; }
@@ -276,7 +278,7 @@ h1 { font-size: 30px; line-height: 1.15; margin: 4px 0 0; font-weight: 800; lett
 .step-scroll.in > * { animation: guide-in .36s ease-out both; }
 .step-scroll.in > .step-body { animation-delay: .05s; }
 @keyframes guide-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.tag.CONCEPT { background: var(--blue); } .tag.EXAMPLE { background: var(--amber); } .tag.PITFALL { background: var(--red-soft); color: #9e2f24; }
+.tag.CONCEPT { background: var(--blue); } .tag.EXAMPLE { background: var(--amber); } 
 .tag.SOLUTION { background: var(--green); } .tag.RECAP { background: var(--ink); color: var(--panel); }
 
 /* ---------- practice / cheatsheets ---------- */
@@ -356,3 +358,24 @@ h1 { font-size: 30px; line-height: 1.15; margin: 4px 0 0; font-weight: 800; lett
 @media (max-width: 720px) { .stats { flex-wrap: wrap; } }
 .g-node .ink .lbl-pill text { fill: var(--ink); stroke: none; }
 .stat small { font-size: 9px; letter-spacing: .4px; }
+
+/* problem → technique → solution */
+.tag.PROBLEM { background: var(--red-soft); color: var(--red-ink); }
+.tag.TECHNIQUE { background: var(--blue); }
+.tag.PITFALL { background: var(--amber); color: var(--amber-ink); }
+.problem { border-left: 3px solid var(--red); background: color-mix(in srgb, var(--red-soft) 55%, var(--panel)); border-radius: 0 10px 10px 0; padding: 9px 12px; margin: 0 0 12px; font-size: 13px; line-height: 1.5; font-weight: 600; }
+.problem small { display: block; font-size: 10px; letter-spacing: .8px; color: var(--red-ink); font-weight: 700; margin-bottom: 2px; }
+.tl-step i::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 3px; margin-left: -6px; border-radius: 2px; background: transparent; }
+.tl-step[data-tag="PROBLEM"] i::after { background: var(--red); }
+.tl-step[data-tag="TECHNIQUE"] i::after, .tl-step[data-tag="CONCEPT"] i::after { background: #6f93cf; }
+.tl-step[data-tag="SOLUTION"] i::after { background: #6fae55; }
+.tl-step[data-tag="PITFALL"] i::after { background: #e0a43a; }
+.tl-step[data-tag="EXAMPLE"] i::after { background: #c9b48a; }
+.tl-step[data-tag="RECAP"] i::after { background: var(--ink); }
+.tl-step span { margin-top: 3px; }
+.pst { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 6px 4px; align-items: stretch; margin: 0 0 14px; font-size: 12.5px; line-height: 1.4; }
+.pst-p, .pst-s { padding: 7px 9px; border-radius: 8px; }
+.pst-p { background: color-mix(in srgb, var(--red-soft) 60%, var(--panel)); border-left: 3px solid var(--red); }
+.pst-s { background: color-mix(in srgb, var(--green) 60%, var(--panel)); border-left: 3px solid #6fae55; font-weight: 600; }
+.pst-a { display: grid; place-items: center; color: var(--muted); }
+.pst-a svg.lucide { width: 14px; height: 14px; }
