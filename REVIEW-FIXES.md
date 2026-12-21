@@ -296,3 +296,4 @@ The course moved from `course/` (one diagram per lesson, English only) to the "s
 - VI dates in upd/ch02 and upd/ch03 spelled as month words, to match EN numbers.
 - upd/ch09: removed duplicate RL's Razor step under 9-2b (already covered under 8-8 in upd/ch08).
 - upd/ch11: removed METR time-horizon step under A (duplicate of upd/ch07 7-2).
+
