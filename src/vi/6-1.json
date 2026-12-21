@@ -1,0 +1,163 @@
+{
+ "id": "6-1",
+ "m": 6,
+ "t": "Hai trục: phương thức và nhịp thời gian",
+ "sub": "Thế giới không chờ đến lượt mình. Chương 2-5 đã mở rộng những gì Agent thấy và làm; chương này thay đổi hình thức và nhịp của chúng.",
+ "min": 8,
+ "lv": "Cơ bản",
+ "pg": "197-198, 230-231",
+ "chips": [["Hướng mở rộng","3"],["Thang nhanh nhất","ms"],["Kịch bản","4"]],
+ "learn": ["Vì sao luân phiên lượt là quy ước của giao diện, không phải thuộc tính của môi trường","Phương thức và nhịp thời gian mở rộng không gian quan sát và không gian hành động ra ngoài phạm vi nội dung như thế nào","Bốn kịch bản tương tác của chương này và thang thời gian của từng kịch bản","Bộ khung điều khiển chung và các cơ chế nền tảng lặp lại ở mọi thang thời gian"],
+ "gt": {
+  "n": {
+   "obs": ["Không gian\nquan sát","những gì Agent thấy"],
+   "agent": ["Agent","model cố định"],
+   "act": ["Không gian\nhành động","những gì Agent làm được"],
+   "content": ["Nội dung","Chương 2-5"],
+   "modality": ["Phương thức","giọng · màn hình · lực"],
+   "timing": ["Nhịp thời gian","đẩy đến · ngắt"],
+   "async": ["Bất đồng bộ","giây - ngày"],
+   "voice": ["Giọng nói","10 ms - 1 s"],
+   "cu": ["Computer Use","dưới 1 giây - vài giây"],
+   "robot": ["Robot","mili giây"]
+  },
+  "e": {"e1":"quan sát","e2":"hành động"},
+  "g": {"g1":"CHƯƠNG NÀY"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Tiền đề ngầm: luân phiên lượt",
+   "b": ["Tất cả những mở rộng đó có chung một tiền đề không được viết ra: Agent và thế giới luân phiên nhau lên tiếng. Người dùng nói xong một câu, Agent suy nghĩ, gọi vài tool rồi trả lời — và trong lúc Agent suy nghĩ, thế giới được giả định là đứng yên.","Tiền đề này tự nhiên đến mức hiếm khi được viết ra như một giả định. Chương này gỡ bỏ chính tiền đề đó."],
+   "key": "Tương tác theo lượt ngầm giả định rằng thế giới đóng băng trong lúc Agent suy nghĩ.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"thế giới đóng băng?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Quy ước",
+   "t": "Thế giới thực không chờ đến lượt",
+   "p": "Các vòng đồng bộ giả định rằng không có gì xảy ra giữa câu hỏi và câu trả lời.",
+   "b": ["Các giao diện gọi tool thời kỳ đầu thường tổ chức tin nhắn thành các vòng đồng bộ: câu hỏi, câu trả lời, và kết quả tool phải được cung cấp trước khi suy luận tiếp tục. Nhưng môi trường thực không chờ: email đến trong lúc model đang suy nghĩ, người dùng chen ngang giữa câu, trang web thay đổi giữa hai lần chụp màn hình, một chiếc cốc bị đổ trong lúc cánh tay robot đang với tới.","Bản thân quy ước này cũng đang thay đổi: tính đến tháng 9/2026, GPT-6 Astra hỗ trợ gốc gọi tool bất đồng bộ và cho phép bổ sung chỉ dẫn của người dùng giữa lượt. Vì vậy chương này đề cập cả hỗ trợ gốc lẫn khả năng tương thích với các giao diện đồng bộ hiện có."],
+   "gs": {
+    "a": ["agent","timing"],
+    "d": [],
+    "m": [],
+    "bd": {"timing":"GPT-6 Astra"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Đòn bẩy",
+   "t": "Đòn bẩy: định nghĩa lại cái Agent thấy và làm",
+   "p": "Nếu thế giới không chịu luân phiên, ta có thể thay đổi gì khi bản thân model là cố định?",
+   "b": ["Chương 1 đã đưa ra nhận định: khi model nền tảng là cố định, đòn bẩy kỹ thuật hệ thống hiệu quả nhất để cải thiện hiệu năng tác vụ thường là định nghĩa lại hoặc mở rộng không gian quan sát (observation space) và không gian hành động (action space) của Agent.","Mọi thứ cho đến giờ đều là ứng dụng của nhận định đó: những gì Agent quan sát được đi vào, model ra quyết định, và hành động của nó đi ra thế giới."],
+   "key": "Với một model cố định, bạn cải thiện Agent chủ yếu bằng cách thay đổi những gì nó quan sát được và những gì nó làm được.",
+   "gs": {
+    "a": ["obs","agent","act","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nội dung",
+   "t": "Chương 2-5 đã mở rộng nội dung",
+   "p": "Các chương trước đã thay đổi gì ở hai không gian, và còn để nguyên điều gì?",
+   "b": ["Kỹ thuật ngữ cảnh (context engineering) quyết định cái gì đi vào phần quan sát; bộ nhớ và cơ sở tri thức kéo dài phần quan sát qua nhiều phiên. Ở phía hành động, tool định nghĩa những gì Agent làm được, còn sinh mã (code generation) cho phép nó tự tạo ra hành động mới.","Tất cả những điều này đều mở rộng NỘI DUNG (content) của hai không gian: nhiều thông tin hơn, tốt hơn đi vào; nhiều hành động hơn, phong phú hơn đi ra."],
+   "ch": [["+","Nội dung quan sát: ngữ cảnh, bộ nhớ, cơ sở tri thức"],["+","Nội dung hành động: tool, sinh mã"]],
+   "gs": {
+    "a": ["content","obs","act"],
+    "d": [],
+    "m": [],
+    "bd": {"content":"Chương 2-5"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phương thức",
+   "t": "Trục 1 — Phương thức: hình thức",
+   "p": "Quan sát chỉ bằng văn bản và hành động chỉ bằng token thì không thể nghe giọng nói, nhìn màn hình hay cử động khớp.",
+   "b": ["Phương thức (modality) quyết định HÌNH THỨC của quan sát và hành động. Agent chỉ đọc văn bản, hay còn nghe được âm thanh, nhìn được màn hình và cảm nhận được mô-men lực? Nó chỉ phát ra token, hay còn nói, nhấp chuột và điều khiển khớp?","Ở phía quan sát, chương này bổ sung giọng nói, màn hình và cảm biến vật lý; ở phía hành động, bổ sung nói, nhấp chuột và cử động khớp."],
+   "ch": [["+","Quan sát: giọng nói, điểm ảnh màn hình, cảm biến vật lý"],["+","Hành động: nói, nhấp chuột/gõ phím, cử động khớp"]],
+   "gs": {
+    "a": ["modality","e3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nhịp",
+   "t": "Trục 2 — Nhịp thời gian: nhịp điệu",
+   "p": "Một Agent phải tự đi lấy mọi quan sát và hoàn tất mọi hành động trong một lượt thì không thể bị ngắt.",
+   "b": ["Nhịp thời gian (timing) quyết định NHỊP của quan sát và hành động. Agent tự đi lấy quan sát, hay thế giới đẩy quan sát đến? Một hành động phải xong trong một lượt, hay có thể kéo dài qua nhiều lượt, bị ngắt giữa chừng, và bị một việc khẩn cấp hơn giành quyền ưu tiên (preempt)?","Quan sát mở rộng thành “thế giới đẩy đến, luồng liên tục”; hành động mở rộng thành “xuyên lượt, có thể ngắt, có thể bị giành quyền”."],
+   "key": "Nội dung cho biết CÁI GÌ đi qua; phương thức cho biết dưới HÌNH THỨC nào; nhịp thời gian cho biết KHI NÀO và có thể bị ngắt ra sao.",
+   "gs": {
+    "a": ["timing","e4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Hướng","Không gian quan sát","Không gian hành động"],"r":[["Nội dung (Chương 2-5)","Kỹ thuật ngữ cảnh, bộ nhớ, cơ sở tri thức","Tool, sinh mã"],["Phương thức","Giọng nói, màn hình, cảm biến vật lý","Nói, nhấp chuột, cử động khớp"],["Nhịp thời gian","Thế giới đẩy đến, luồng liên tục","Xuyên lượt, có thể ngắt, có thể bị giành quyền"]],"hi":[1,2],"cap":"Các chương trước mở rộng nội dung; chương này mở rộng phương thức và nhịp thời gian."}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Async/giọng",
+   "t": "Thang chậm hơn: sự kiện bất đồng bộ và giọng nói",
+   "p": "Hai trục thể hiện ra sao khi sự kiện đến sau nhiều ngày, hoặc lời nói diễn ra trong vài mili giây?",
+   "b": ["Bất đồng bộ và hướng sự kiện (giây đến ngày): thế giới đánh thức Agent qua email, bộ hẹn giờ, callback; hành động kéo dài qua nhiều lượt — bắt đầu bây giờ, hoàn thành sau khi có sự kiện. Phương thức vẫn là văn bản; chỉ nhịp thời gian thay đổi.","Giọng nói (10 ms đến 1 s): vừa nghe vừa nói mà không chờ trọn câu; vừa nói vừa nghĩ, có thể bị ngắt và sửa giữa chừng."],
+   "gs": {
+    "a": ["async","voice"],
+    "d": [],
+    "m": [],
+    "bd": {"async":"thế giới đánh thức Agent","voice":"nghe + nói"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Bất đồng bộ &amp; hướng sự kiện · giây-ngày","li":["Quan sát: thế giới đánh thức Agent (email, hẹn giờ, callback)","Hành động: xuyên lượt — bắt đầu bây giờ, xong sau khi có sự kiện","Phương thức vẫn là văn bản; chỉ nhịp thời gian thay đổi"],"t":"bl"},{"h":"Giọng nói · 10 ms-1 s","li":["Quan sát: vừa nghe vừa nói, không chờ trọn câu","Hành động: vừa nói vừa nghĩ, có thể bị ngắt, sửa giữa chừng"],"t":"pu"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "CU/robot",
+   "t": "Thang nhanh hơn: màn hình và robot",
+   "p": "Điều gì thay đổi khi màn hình biến đổi giữa các khung hình, hoặc cảm biến truyền dữ liệu về từng mili giây?",
+   "b": ["Computer Use (dưới một giây đến vài giây): màn hình liên tục thay đổi giữa các khung hình, và sau khi hành động, phải xác nhận lại thực tế so với kế hoạch.","Robot (mili giây): cảm biến liên tục truyền dữ liệu về; hành động được chia khúc — lên kế hoạch từng chút một, và luôn có thể bị giành quyền."],
+   "gs": {
+    "a": ["cu","robot","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"cu":"xác nhận lại","robot":"chia khúc"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Computer Use · dưới 1 giây-vài giây","li":["Quan sát: màn hình liên tục thay đổi giữa các khung hình","Hành động: sau khi làm, xác nhận lại thực tế so với kế hoạch"],"t":"te"},{"h":"Robot · mili giây","li":["Quan sát: cảm biến liên tục truyền dữ liệu về","Hành động: chia khúc — lên kế hoạch từng chút, luôn có thể bị giành quyền"],"t":"or"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Một bộ khung, nhiều thang thời gian",
+   "b": ["Cả bốn kịch bản dùng chung một bộ khung điều khiển: liên tục cảm nhận → đánh giá trạng thái và thời điểm hiện tại → chọn câu trả lời hoặc hành động → để đầu ra đi vào môi trường → quan sát phản hồi → tiếp tục, sửa, thử lại, dừng hoặc lập kế hoạch lại.","Chúng cũng dùng chung các cơ chế nền tảng (primitive) — đánh thức, điểm an toàn, hủy, giành quyền ưu tiên và tách nhanh/chậm — được hiện thực khác nhau ở mỗi thang thời gian."],
+   "key": "Sau chương này, không gian quan sát và không gian hành động đã được mở rộng theo cả ba hướng: nội dung, phương thức và nhịp thời gian.",
+   "gs": {
+    "a": ["async","voice","cu","robot","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["keep perceiving"," -&gt; judge state and timing"," -&gt; choose reply or action"," -&gt; output enters environment"," -&gt; observe feedback"," -&gt; continue | correct | retry | stop | replan"]
+   }
+  }
+ ]
+}

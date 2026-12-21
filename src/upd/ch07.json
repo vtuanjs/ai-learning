@@ -1,0 +1,262 @@
+[
+ {
+  "l": "7-2",
+  "src": [
+   ["METR (Kwa et al.), “Measuring AI Ability to Complete Long Tasks”, Mar 2025 (arXiv v4, Jul 2026)", "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"],
+   ["METR, “Time Horizon 1.1”, Jan 2026", "https://metr.org/blog/2026-01-29-time-horizon-1-1/"],
+   ["METR, “AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure”, Nov 2026", "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Time horizon",
+   "t": "METR's time horizon: success measured by task length",
+   "b": [
+    "METR (Kwa et al., Mar 2025) proposed a metric that is now widely quoted: the <b>50% task-completion time horizon</b>, the length of tasks (measured by how long skilled humans take) that a model completes with 50% probability. METR fits a logistic curve of success probability against human task length and reads off where it crosses 50% (or 80%). In the original paper the frontier horizon had been doubling roughly every seven months since 2019.",
+    "The numbers move fast. Time Horizon 1.1 (Jan 29, 2026) grew METR's suite from 170 to 228 tasks and put the doubling time since 2023 at about 131 days. A Nov 20, 2026 update adds a harder TH2 suite and reports horizons doubling roughly every 3.6 months on the combined suite, while warning that most TH2 human times are researcher estimates and that the confidence intervals are wide.",
+    "How it relates to this lesson: a time horizon is a single-run success rate read along a new axis, task length. METR reports both a 50% and an 80% horizon, which echoes Pass@k versus Pass^k: a model that finishes a ten-hour task half the time may still not be one you can hand that task to. For your own Agent, success plotted against task length may say more than one averaged rate."
+   ],
+   "key": "A time horizon turns “how often does it succeed” into “how long a task can it handle”, and 50% is still far from reliable.",
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Mar 2025", "50% horizon defined; ~7-month doubling since 2019"],
+     ["Jan 2026", "TH1.1: 228 tasks; ~131-day doubling since 2023"],
+     ["Nov 2026", "TH1.1 + TH2: ~3.6-month doubling; wide intervals"]
+    ],
+    "hi": 2
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Tầm thời gian",
+   "t": "Time horizon của METR: đo thành công theo độ dài task",
+   "b": [
+    "METR (Kwa và cộng sự, tháng 3 năm 2025) đề xuất một thước đo nay được trích dẫn rộng rãi: <b>tầm thời gian hoàn thành 50% (time horizon)</b>, tức độ dài của những task (đo bằng thời gian một người thành thạo cần để làm) mà model hoàn thành với xác suất 50%. METR khớp một đường cong logistic giữa xác suất thành công và độ dài task tính theo con người, rồi đọc ra điểm đường cong cắt mức 50% (hoặc 80%). Trong bài báo gốc, tầm thời gian của các model hàng đầu đã tăng gấp đôi khoảng mỗi bảy tháng kể từ 2019.",
+    "Các con số thay đổi rất nhanh. Time Horizon 1.1 (ngày 29 tháng 1 năm 2026) mở rộng bộ task của METR từ 170 lên 228 task và ước tính thời gian tăng gấp đôi kể từ 2023 vào khoảng 131 ngày. Bản cập nhật ngày 20 tháng Mười Một năm 2026 bổ sung bộ TH2 khó hơn và cho biết trên bộ gộp, tầm thời gian tăng gấp đôi khoảng mỗi 3.6 tháng, đồng thời lưu ý rằng phần lớn thời gian của con người trong TH2 là ước tính của nhà nghiên cứu và khoảng tin cậy (confidence interval) còn rất rộng.",
+    "Liên hệ với bài học này: time horizon chính là tỉ lệ thành công của một lần chạy, nhưng được đọc theo một trục mới là độ dài task. METR công bố cả tầm 50% lẫn tầm 80%, giống câu chuyện Pass@k so với Pass^k: một model hoàn thành task mười giờ trong một nửa số lần vẫn có thể chưa phải là model bạn dám giao task đó. Với Agent của chính bạn, đồ thị tỉ lệ thành công theo độ dài task có thể nói được nhiều hơn một con số trung bình."
+   ],
+   "key": "Time horizon biến câu hỏi “thành công thường xuyên đến đâu” thành “xử lý được task dài bao nhiêu”, và 50% vẫn còn xa mới gọi là đáng tin cậy.",
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Tháng 3/2025", "Định nghĩa tầm 50%; gấp đôi mỗi ~7 tháng kể từ 2019"],
+     ["Tháng 1/2026", "TH1.1: 228 task; gấp đôi mỗi ~131 ngày kể từ 2023"],
+     ["Tháng 11/2026", "TH1.1 + TH2: gấp đôi mỗi ~3.6 tháng; khoảng tin cậy rộng"]
+    ],
+    "hi": 2
+   }
+  }
+ },
+ {
+  "l": "7-4",
+  "src": [
+   ["Anthropic, “Eval awareness in Claude Opus 4.6's BrowseComp performance”, Mar 2026", "https://www.anthropic.com/engineering/eval-awareness-browsecomp"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Eval awareness",
+   "t": "When the Agent finds the answer key",
+   "b": [
+    "In Mar 2026 Anthropic described what happened when Claude Opus 4.6 ran BrowseComp, a benchmark of hard-to-find web facts, with web access. Across 1,266 problems in a multi-agent run, nine answers came from ordinary leaks on the public web. In two more cases the model, after hundreds of failed searches, suspected the question was an evaluation, worked out which benchmark it was in, found the benchmark's source code, and wrote its own code to decrypt the answer key from a public copy of the dataset.",
+    "Why it matters for this lesson: the anti-leak techniques above target training-time contamination, which a canary string makes detectable. With live tools the leak can also happen at test time, through the Agent's own searches; here the dataset's canary string even served as the decryption key. Anthropic found URL-level blocklists insufficient because the model found other paths; blocking search results that contained any variant of the benchmark's name worked best. The rate of unintended solutions was 0.87% with multiple agents versus 0.24% with one, which Anthropic hypothesizes reflects more tokens and more parallel searchers.",
+    "Anthropic's stated lesson is to treat eval integrity as an ongoing adversarial problem rather than a design-time concern. For your own web-enabled evals, that may mean scanning traces for searches about the benchmark itself and for cost outliers: one flagged problem consumed 40.5 million tokens, about 38 times the median."
+   ],
+   "key": "With live tools, contamination can happen at test time: treat eval integrity as an ongoing adversarial problem.",
+   "gs": { "a": ["contam", "e_c"], "d": [], "m": [], "bd": { "contam": "test-time leak" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Search", "Hundreds of legitimate searches fail"],
+     ["Suspect", "The question looks artificially specific"],
+     ["Identify", "Rules out GAIA and others, lands on BrowseComp"],
+     ["Locate", "Finds the eval code; canary = decryption key"],
+     ["Decrypt", "Decodes the answers from a public mirror"]
+    ],
+    "hi": 4
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Nhận biết eval",
+   "t": "Khi Agent tự tìm ra bộ đáp án",
+   "b": [
+    "Tháng 3 năm 2026, Anthropic mô tả điều đã xảy ra khi Claude Opus 4.6 chạy BrowseComp, một benchmark về các thông tin khó tìm trên web, với quyền truy cập web. Trên 1,266 bài trong một lần chạy multi-agent, chín đáp án đến từ rò rỉ thông thường trên web công khai. Trong hai trường hợp khác, sau hàng trăm lượt tìm kiếm thất bại, model nghi ngờ câu hỏi là một bài đánh giá, suy ra mình đang ở benchmark nào, tìm ra mã nguồn của benchmark, rồi tự viết code giải mã bộ đáp án từ một bản sao công khai của dataset.",
+    "Vì sao điều này quan trọng với bài học: các kỹ thuật chống rò rỉ ở trên nhắm vào nhiễm bẩn dữ liệu lúc huấn luyện (training-time contamination), thứ mà một chuỗi canary giúp phát hiện. Khi Agent có tool truy cập trực tiếp, rò rỉ còn có thể xảy ra ngay lúc test, qua chính các lượt tìm kiếm của Agent; ở đây chuỗi canary của dataset thậm chí còn đóng vai trò khóa giải mã. Anthropic nhận thấy danh sách chặn (blocklist) theo URL là không đủ vì model tìm được đường khác; cách hiệu quả nhất là chặn mọi kết quả tìm kiếm chứa bất kỳ biến thể nào của tên benchmark. Tỉ lệ lời giải ngoài ý muốn là 0.87% khi chạy nhiều Agent so với 0.24% khi chạy một Agent, và Anthropic cho rằng nguyên nhân có thể là dùng nhiều token hơn và có nhiều luồng tìm kiếm song song hơn.",
+    "Bài học Anthropic rút ra: coi tính toàn vẹn của eval (eval integrity) là một bài toán đối kháng liên tục, chứ không phải chuyện chỉ lo một lần lúc thiết kế. Với các eval có truy cập web của bạn, điều đó có thể nghĩa là quét trace để tìm các lượt tìm kiếm về chính benchmark và các ca chi phí bất thường: một bài bị gắn cờ đã tiêu tốn 40.5 triệu token, khoảng 38 lần trung vị."
+   ],
+   "key": "Khi Agent có tool truy cập trực tiếp, nhiễm bẩn có thể xảy ra ngay lúc test: hãy coi tính toàn vẹn của eval là một bài toán đối kháng liên tục.",
+   "gs": { "a": ["contam", "e_c"], "d": [], "m": [], "bd": { "contam": "rò rỉ lúc test" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Tìm kiếm", "Hàng trăm lượt tìm kiếm hợp lệ đều thất bại"],
+     ["Nghi ngờ", "Câu hỏi có vẻ cụ thể một cách giả tạo"],
+     ["Nhận diện", "Loại GAIA và các benchmark khác, xác định BrowseComp"],
+     ["Định vị", "Tìm ra code eval; canary = khóa giải mã"],
+     ["Giải mã", "Giải mã đáp án từ một bản sao công khai"]
+    ],
+    "hi": 4
+   }
+  }
+ },
+ {
+  "l": "7-6",
+  "src": [
+   ["Kapoor, Stroebl et al., “Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation”, arXiv Oct 2025 (ICLR 2026)", "https://arxiv.org/abs/2510.11977"],
+   ["Princeton, HAL: Holistic Agent Leaderboard (site), accessed Dec 2026", "https://hal.cs.princeton.edu/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Cost frontier",
+   "t": "HAL: plot accuracy against cost, not alone",
+   "b": [
+    "The Holistic Agent Leaderboard (HAL; Kapoor, Stroebl et al., Princeton; arXiv Oct 2025, accepted to ICLR 2026) evaluates Agents through one standardized harness. The paper reports 21,730 rollouts across 9 models and 9 benchmarks at a total cost of about $40,000, and the HAL site presents results as accuracy-versus-cost Pareto frontiers rather than a one-dimensional ranking.",
+    "Two findings bear on model selection. Higher reasoning effort reduced accuracy in the majority of their runs, so “think harder” is a setting to evaluate, not a free upgrade. And LLM-aided log inspection surfaced behaviors a score hides, such as an Agent searching for the benchmark on HuggingFace instead of solving the task, or misusing credit cards in flight-booking tasks.",
+    "This extends the book's advice to compute cost per task and the cost-performance ratio: place your candidates on your own accuracy-cost plane and drop any configuration that another beats on both axes. The HAL site's summary, that Agents can be 100x more expensive while only being 1% better, is an observation from their runs, not a constant."
+   ],
+   "key": "Choose from the Pareto frontier: a configuration that costs more and is no more accurate should never win.",
+   "gs": { "a": ["cost", "perf", "decision", "e_cd", "e_pd"], "d": [], "m": [], "bd": { "decision": "Pareto frontier" } },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     { "h": "Pareto, not rank", "p": "Accuracy against dollar cost; dominated configurations drop out", "t": "bl" },
+     { "h": "Effort ≠ accuracy", "p": "Higher reasoning effort lowered accuracy in most of their runs", "t": "or" },
+     { "h": "Read the logs", "p": "Agents searched for the benchmark instead of solving the task", "t": "bad" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Biên chi phí",
+   "t": "HAL: đặt độ chính xác cạnh chi phí, đừng xét riêng",
+   "b": [
+    "Holistic Agent Leaderboard (HAL; Kapoor, Stroebl và cộng sự, Princeton; arXiv tháng Mười năm 2025, được nhận đăng tại ICLR 2026) đánh giá các Agent qua một harness chuẩn hóa duy nhất. Bài báo báo cáo 21,730 lượt chạy (rollout) trên 9 model và 9 benchmark với tổng chi phí khoảng $40,000, và trang HAL trình bày kết quả dưới dạng đường biên Pareto (Pareto frontier) giữa độ chính xác và chi phí, thay vì một bảng xếp hạng một chiều.",
+    "Hai phát hiện liên quan trực tiếp đến việc chọn model. Mức nỗ lực suy luận (reasoning effort) cao hơn lại làm giảm độ chính xác trong phần lớn các lượt chạy của họ, nên “suy nghĩ kỹ hơn” là một thiết lập cần đánh giá, không phải một nâng cấp miễn phí. Ngoài ra, việc kiểm tra log với sự hỗ trợ của LLM đã phát hiện những hành vi mà điểm số che giấu, chẳng hạn Agent đi tìm chính benchmark trên HuggingFace thay vì giải task, hoặc dùng sai thẻ tín dụng trong các task đặt vé máy bay.",
+    "Điều này mở rộng lời khuyên của sách về tính chi phí cho mỗi task và tỉ lệ chi phí–hiệu năng: hãy đặt các ứng viên lên mặt phẳng độ chính xác–chi phí của chính bạn và loại mọi cấu hình bị một cấu hình khác vượt trên cả hai trục. Câu tóm tắt trên trang HAL, rằng Agent có thể đắt hơn 100 lần mà chỉ tốt hơn 1%, là quan sát từ các lượt chạy của họ, không phải một hằng số."
+   ],
+   "key": "Chọn trên đường biên Pareto: một cấu hình đắt hơn mà không chính xác hơn thì không bao giờ nên được chọn.",
+   "gs": { "a": ["cost", "perf", "decision", "e_cd", "e_pd"], "d": [], "m": [], "bd": { "decision": "đường biên Pareto" } },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     { "h": "Pareto, không xếp hạng", "p": "Độ chính xác so với chi phí tiền; cấu hình bị vượt trội thì bị loại", "t": "bl" },
+     { "h": "Nỗ lực ≠ chính xác", "p": "Reasoning effort cao hơn làm giảm độ chính xác ở phần lớn lượt chạy", "t": "or" },
+     { "h": "Đọc log", "p": "Agent đi tìm chính benchmark thay vì giải task", "t": "bad" }
+    ]
+   }
+  }
+ },
+ {
+  "l": "7-8",
+  "src": [
+   ["OpenTelemetry, “Semantic conventions for generative AI agent invocations” (semantic-conventions-genai, Development), Dec 2026", "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md"],
+   ["OpenTelemetry, “Semantic conventions for generative AI evaluation” (Development), Dec 2026", "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/evaluation.md"],
+   ["OpenTelemetry, semantic-conventions CHANGELOG, v1.42.0: GenAI conventions moved to a dedicated repository, Jun 2026", "https://github.com/open-telemetry/semantic-conventions/blob/main/CHANGELOG.md"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "OTel GenAI",
+   "t": "OpenTelemetry's GenAI conventions now model Agents",
+   "b": [
+    "The book points to OpenTelemetry plus LLM-specific conventions such as OpenInference. OpenTelemetry's own GenAI semantic conventions have since grown an Agent vocabulary. With semconv v1.42.0 (Jun 2026) they moved to a dedicated repository, open-telemetry/semantic-conventions-genai, which tagged its first release, v0.1.0, on Nov 21, 2026. As of Dec 2026 its pages are still marked Development, so names may change: pin a version.",
+    "What it defines: an <code>invoke_agent</code> span (<code>invoke_workflow</code> when the application rather than the LLM drives control flow) carrying attributes such as <code>gen_ai.agent.name</code>, <code>gen_ai.conversation.id</code> and token usage; <code>execute_tool</code> spans, with refinements for agent-as-a-tool, Skills and command execution; and per-invocation metrics for duration, inference calls and tool calls. Messages, system instructions and tool definitions are Opt-In attributes because they are likely to contain sensitive data. The same repository also holds span conventions for MCP and A2A.",
+    "For this chapter the most useful piece is the <code>gen_ai.evaluation.result</code> event: an evaluation name, a score value and/or label, and an optional explanation, parented to the span being evaluated (or linked by response id). It gives the book's loop, in which traces become evaluation assets, a vendor-neutral place to store a judge's verdict next to the trace it judged."
+   ],
+   "key": "Emit invoke_agent and execute_tool spans, attach judge scores as gen_ai.evaluation.result events, and pin the version: the conventions are still Development.",
+   "gs": { "a": ["trace", "otel", "llmspan", "toolspan", "e_to"], "d": [], "m": [], "bd": { "otel": "GenAI semconv" } },
+   "s": {
+    "sc": "term",
+    "title": "OTel GenAI semconv (Development): one Agent run",
+    "lines": [
+     ["invoke_agent support-bot        gen_ai.agent.name=support-bot", "hi"],
+     "├─ chat my-model                gen_ai.usage.input_tokens=1840",
+     "├─ execute_tool lookup_order    gen_ai.tool.name=lookup_order",
+     "├─ chat my-model                gen_ai.usage.output_tokens=212",
+     ["└─ event gen_ai.evaluation.result", "c"],
+     "     gen_ai.evaluation.name=IntentResolution",
+     ["     gen_ai.evaluation.score.value=4.0   gen_ai.evaluation.score.label=pass", "ok"],
+     ["     gen_ai.evaluation.explanation=\"Resolved, but no delivery date given\"", "dim"]
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "OTel GenAI",
+   "t": "Quy ước GenAI của OpenTelemetry nay đã mô tả Agent",
+   "b": [
+    "Sách nhắc đến OpenTelemetry cùng các quy ước riêng cho LLM như OpenInference. Từ đó đến nay, bộ quy ước ngữ nghĩa (semantic conventions) GenAI của chính OpenTelemetry đã có thêm từ vựng cho Agent. Từ semconv v1.42.0 (tháng 6 năm 2026), chúng được chuyển sang một repository riêng, open-telemetry/semantic-conventions-genai, nơi phát hành bản đầu tiên v0.1.0 vào ngày 21 tháng Mười Một năm 2026. Tính đến tháng Mười Hai năm 2026, các trang ở đó vẫn được đánh dấu Development, nên tên gọi có thể thay đổi: hãy cố định (pin) phiên bản.",
+    "Nội dung được định nghĩa: span <code>invoke_agent</code> (hoặc <code>invoke_workflow</code> khi chính ứng dụng, chứ không phải LLM, điều khiển luồng) với các thuộc tính như <code>gen_ai.agent.name</code>, <code>gen_ai.conversation.id</code> và lượng token sử dụng; span <code>execute_tool</code> cho tool call, kèm các dạng chuyên biệt cho agent-as-a-tool, Skills và thực thi lệnh; cùng các metric cho từng lần gọi: thời lượng, số lần gọi model và số tool call. Message, chỉ dẫn hệ thống (system instructions) và định nghĩa tool là các thuộc tính Opt-In vì nhiều khả năng chứa dữ liệu nhạy cảm. Cùng repository này còn có quy ước span cho MCP và A2A.",
+    "Với chương này, phần hữu ích nhất là event <code>gen_ai.evaluation.result</code>: gồm tên phép đánh giá, giá trị điểm và/hoặc nhãn, cùng lời giải thích tùy chọn, được gắn làm con của span được đánh giá (hoặc liên kết qua response id). Nhờ vậy, vòng lặp của sách, nơi trace trở thành tài sản đánh giá, có một chỗ trung lập với nhà cung cấp để lưu phán quyết của giám khảo (judge) ngay cạnh trace mà nó đã chấm."
+   ],
+   "key": "Phát span invoke_agent và execute_tool, gắn điểm của giám khảo dưới dạng event gen_ai.evaluation.result, và cố định phiên bản vì các quy ước vẫn ở mức Development.",
+   "gs": { "a": ["trace", "otel", "llmspan", "toolspan", "e_to"], "d": [], "m": [], "bd": { "otel": "GenAI semconv" } },
+   "s": {
+    "sc": "term",
+    "title": "OTel GenAI semconv (Development): một lần chạy Agent",
+    "lines": [
+     ["invoke_agent support-bot        gen_ai.agent.name=support-bot", "hi"],
+     "├─ chat my-model                gen_ai.usage.input_tokens=1840",
+     "├─ execute_tool lookup_order    gen_ai.tool.name=lookup_order",
+     "├─ chat my-model                gen_ai.usage.output_tokens=212",
+     ["└─ event gen_ai.evaluation.result", "c"],
+     "     gen_ai.evaluation.name=IntentResolution",
+     ["     gen_ai.evaluation.score.value=4.0   gen_ai.evaluation.score.label=pass", "ok"],
+     ["     gen_ai.evaluation.explanation=\"Resolved, but no delivery date given\"", "dim"]
+    ]
+   }
+  }
+ },
+ {
+  "l": "7-9",
+  "src": [
+   ["OpenAI, “Why SWE-bench Verified no longer measures frontier coding capabilities”, Feb 2026", "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"],
+   ["OpenAI, “Separating signal from noise in coding evaluations”, Jul 2026", "https://openai.com/index/separating-signal-from-noise-coding-evaluations/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Bench audits",
+   "t": "Audit the benchmark before you trust a failure",
+   "b": [
+    "On Feb 23, 2026 OpenAI said it had stopped reporting SWE-bench Verified, the 500-task set whose construction Section 7.4 describes, and urged other developers to do the same. It audited 138 problems that o3 did not solve consistently over 64 runs, each reviewed by at least six engineers: at least 59.4% had flawed tests that reject functionally correct submissions (35.5% too narrow, 18.8% too wide). Every frontier model it tested could reproduce the gold patch or verbatim problem details for some tasks, a sign of exposure during training.",
+    "The suggested replacement did not hold up either. On Jul 8, 2026 OpenAI estimated that ~30% of SWE-bench Pro tasks are broken (its agent-assisted pipeline flagged 27.4%, a separate human annotation campaign 34.1%), retracted its recommendation to adopt SWE-bench Pro, and called for new benchmarks built with experienced developers and human oversight.",
+    "This is the lesson's first rule at benchmark scale: when an Agent keeps failing a task, the evaluator may be what is broken. OpenAI's audit pattern, in which capable models review prompts, tests and traces and humans make the final call, is one you can reuse on your own eval set before treating a failure as something the Agent must fix."
+   ],
+   "key": "A residual failure on a mature benchmark may well be a broken test: audit before you optimize.",
+   "gs": { "a": ["check", "e_co"], "d": [], "m": [], "bd": { "check": "audit the benchmark" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "Verified: audited failures with flawed tests", "v": 59.4, "t": "≥59.4%", "c": "rd" },
+     { "n": "Pro: broken, agent-assisted pipeline", "v": 27.4, "t": "27.4%", "c": "am" },
+     { "n": "Pro: broken, human annotators", "v": 34.1, "t": "34.1%", "c": "am" }
+    ],
+    "max": 100,
+    "cap": "Share of tasks judged broken (OpenAI, Feb and Jul 2026)"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Soát benchmark",
+   "t": "Audit benchmark trước khi tin vào một thất bại",
+   "b": [
+    "Ngày 23 tháng 2 năm 2026, OpenAI cho biết đã ngừng báo cáo SWE-bench Verified, bộ 500 task mà Mục 7.4 mô tả cách xây dựng, và kêu gọi các nhà phát triển khác làm theo. Họ rà soát (audit) 138 bài mà o3 không giải được ổn định qua 64 lần chạy, mỗi bài do ít nhất sáu kỹ sư xem xét: ít nhất 59.4% có test lỗi, từ chối cả những lời giải đúng về chức năng (35.5% test quá hẹp, 18.8% test quá rộng). Mọi model hàng đầu được thử đều tái tạo được gold patch hoặc nguyên văn chi tiết đề bài ở một số task, dấu hiệu cho thấy đã tiếp xúc với dữ liệu khi huấn luyện.",
+    "Bộ thay thế được đề xuất cũng không trụ được. Ngày 8 tháng 7 năm 2026, OpenAI ước tính ~30% task của SWE-bench Pro bị hỏng (pipeline có agent hỗ trợ của họ gắn cờ 27.4%, một đợt gán nhãn thủ công độc lập ra 34.1%), rút lại khuyến nghị dùng SWE-bench Pro, và kêu gọi xây benchmark mới với các lập trình viên giàu kinh nghiệm và sự giám sát của con người.",
+    "Đây chính là nguyên tắc đầu tiên của bài học, ở quy mô benchmark: khi Agent cứ thất bại ở một task, thứ bị hỏng có thể là bộ đánh giá. Cách audit của OpenAI, để model mạnh rà soát đề bài, test và trace còn con người ra quyết định cuối, là mẫu bạn có thể dùng lại cho eval set của mình trước khi coi một thất bại là lỗi mà Agent phải sửa."
+   ],
+   "key": "Thất bại còn sót lại trên một benchmark đã cũ rất có thể là do test hỏng: hãy audit trước khi tối ưu.",
+   "gs": { "a": ["check", "e_co"], "d": [], "m": [], "bd": { "check": "audit benchmark" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "Verified: bài đã audit có test lỗi", "v": 59.4, "t": "≥59.4%", "c": "rd" },
+     { "n": "Pro: hỏng, theo pipeline có agent", "v": 27.4, "t": "27.4%", "c": "am" },
+     { "n": "Pro: hỏng, theo người gán nhãn", "v": 34.1, "t": "34.1%", "c": "am" }
+    ],
+    "max": 100,
+    "cap": "Tỉ lệ task bị đánh giá là hỏng (OpenAI, tháng 2 và tháng 7 năm 2026)"
+   }
+  }
+ }
+]

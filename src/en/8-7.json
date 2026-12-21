@@ -1,0 +1,156 @@
+{
+ "id": "8-7",
+ "m": 8,
+ "t": "Choosing Mid-training, SFT or RL",
+ "sub": "Is the missing piece the foundation, the protocol, or the policy? Don’t treat every failure as a need for RL.",
+ "min": 11,
+ "lv": "Intermediate",
+ "pg": "297-299",
+ "chips": [["Decision steps","4"],["Key metric","pass@k"],["Train if prompt works","No"]],
+ "learn": ["A four-step decision order for whether and how to train","Which observed behavior maps to Mid-training, SFT or RL","The gate conditions for moving to the next stage","Why “Mid-training → SFT → RL” is not a ritual"],
+ "gt": {
+  "n": {
+   "fail": ["Model failure","observed behavior"],
+   "nonw": ["Weight-free?","prompt, tools, RAG"],
+   "notrain": ["Don’t train",""],
+   "measure": ["Measure","pass@1, pass@k, parse"],
+   "mid": ["Mid-training","foundation gap"],
+   "sft": ["SFT","protocol gap"],
+   "rl": ["RL","policy gap"]
+  },
+  "e": {"e0":"solved","e2":"still failing","em":"pass@k ≈ 0","es":"format unstable","er":"success > 0"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "The model fails, so train it with RL?",
+   "b": ["When an Agent's model keeps failing, the reflex is to reach for training, and often straight for RL. But if the output is unstructured, the JSON cannot be parsed, the reward function returns NaN and the gradients are all zero. If every rollout fails, PPO/GRPO usually only burns sampling budget.","Some failures need no training at all: prompts, tools, code constraints or context management fix them. The real problem is deciding whether the missing piece is the foundation, the protocol, or the policy, before spending anything."],
+   "key": "Don't treat every failure as a need for RL.",
+   "gs": {
+    "a": ["fail"],
+    "d": [],
+    "m": [],
+    "bd": {"fail":"train? which way?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Diagnose",
+   "t": "Diagnose before you train",
+   "p": "Failures look alike from outside, but a missing foundation, protocol or policy each needs a different fix.",
+   "b": ["First decide whether the missing piece is the foundation, the protocol, or the policy. The classic recipe has two phases after Mid-training: Phase 1 SFT formatting (goal: parseable JSON/tool calls, thousands of demos, stop when the format is stable — overtraining collapses the model to the training distribution); Phase 2 RL shaping strategy (maximize task reward once rewards are computable).","The switch point: when no matter how many demonstrations you add, new scenarios still perform poorly."],
+   "gs": {
+    "a": ["fail"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Mid-training","Precedes the two behavioral phases"],["Phase 1 · SFT formatting","Parseable JSON/tool calls; stop when the format is stable"],["Phase 2 · RL shaping strategy","Maximize task reward once rewards are computable"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "No weights",
+   "t": "Step 1: rule out weight-free fixes",
+   "p": "Training is the most expensive lever, yet many failures can be fixed with prompts, tools or code.",
+   "b": ["If prompts, tools, code constraints or context management solve the behavior, do not train. Prefer RAG for facts that need frequent updates, citations or deletion.","Training is the most expensive lever in Agent = LLM + Context + Tools; the cheaper levers come first."],
+   "gs": {
+    "a": ["fail","nonw","notrain","e1","e0"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Measure",
+   "t": "Step 2: measure capability support",
+   "p": "Greedy pass@1 alone can't tell whether the model lacks knowledge, format or policy.",
+   "b": ["Don’t look only at greedy pass@1. Under a fixed sampling setup on a target held-out set, also measure pass@k, partial-progress rate and parse rate, and manually audit failure causes.","These numbers route the decision: near-zero pass@k with knowledge-type failures points one way; occasional success with broken formatting points another."],
+   "gs": {
+    "a": ["nonw","measure","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"measure":"audit failures"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Mid",
+   "t": "Foundation gap → Mid-training",
+   "p": "pass@k stays near zero: the model doesn't know the domain concepts, the language or basic operations.",
+   "b": ["Observed: the model doesn’t know domain concepts, the language or basic operations; pass@k stays near zero under reasonable sampling. Main gap: knowledge and capability outside the base model’s effective support. Method: Mid-training; RAG for dynamic facts.","Gate to move on: held-out domain results improve, general retention stays acceptable, and the target task begins to yield verifiably correct or partially correct trajectories. Then remeasure."],
+   "gs": {
+    "a": ["measure","mid","em"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "SFT",
+   "t": "Protocol gap → SFT",
+   "p": "The model is sometimes right, but its format or tool schema is too unstable to parse and score.",
+   "b": ["Observed: occasionally correct, but format, tool schema, tone or fixed procedure is unstable. Method: SFT or constrained decoding — use demos to solidify JSON schemas, tool calls, terminology, procedures and style, not to stuff in a knowledge base.","Why not jump straight to RL? Unstructured output → cannot parse JSON → reward function returns NaN → gradients all zero → training fails. Gate: parse success stabilizes and a verifier can reliably score key actions."],
+   "gs": {
+    "a": ["measure","sft","es"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"parse rate ↑"}
+   },
+   "s": {"sc":"tline","items":[["Unstructured output","straight from the base model"],["Cannot parse JSON","no fields to check"],["Reward returns NaN","nothing to score"],["Gradients all zero","no learning signal"],["Training fails","solidify the protocol first"]],"hi":4}
+  },
+  {
+   "k": "Solution",
+   "sh": "RL",
+   "t": "Policy gap → RL (and the 4th row)",
+   "p": "Success is nonzero and rewards are reliable, but good policies are rare and OOD generalization is weak.",
+   "b": ["Observed: success is nonzero and rewards are reliable, but good policies have low probability or long-horizon decisions and OOD generalization are weak. Method: RL. Gate: reward agrees with the real objective, rollout groups show reward variation, and independent test performance improves during training.","Fourth row: only a few stable demonstrations and no interactive environment → SFT, RFT or offline preference optimization; establish a baseline before deciding whether building an RL environment is worth it. PPO/GRPO on all-zero rollouts usually only burns sampling budget."],
+   "gs": {
+    "a": ["measure","rl","er"],
+    "d": [],
+    "m": [],
+    "bd": {"rl":"reward variance > 0"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Policy gap → RL","li":["Seen: nonzero success, reliable reward, but rare good policies and weak OOD","Gate: reward agrees with the real objective, rollout groups vary, independent tests improve"],"t":"pu"},{"h":"Few demos, no environment","li":["Use SFT, RFT or offline preference optimization","Establish a baseline first, then decide whether an RL environment is worth building"],"t":"or"}]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "No ritual",
+   "t": "Not a ritual pipeline",
+   "p": "Teams run Mid → SFT → RL by habit, even when a stage isn't needed.",
+   "b": ["Not every project runs all three in order. A strong base model may enter RL directly; a format-only task may need only SFT; stable domain knowledge may need Mid-training followed by reuse of the model’s existing alignment.","What matters is that every transition has a measurable entry condition."],
+   "key": "Every stage change needs a measured gate — not a habit of “Mid → SFT → RL”.",
+   "gs": {
+    "a": ["mid","sft","rl","ms","sr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the decision order",
+   "b": ["1) Rule out weight-free fixes. 2) Measure pass@1, pass@k, partial progress, parse rate. 3) pass@k ≈ 0 with knowledge-type failures → Mid-training; format unstable → SFT; nonzero success with reliable reward → RL. 4) Use RL only when there is something to explore."],
+   "gs": {
+    "a": ["fail","nonw","measure","mid","sft","rl","e1","e2","em","es","er"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Every failure treated as a need for RL","Diagnose: foundation, protocol or policy?"],["Training is the costliest lever","Rule out prompts, tools, code, RAG first"],["pass@1 hides the cause","Measure pass@k, partial progress, parse rate"],["pass@k ≈ 0, domain unknown","Mid-training (RAG for dynamic facts)"],["Unstable format, reward returns NaN","SFT or constrained decoding"],["Rare good policies, weak OOD","RL once reward varies within groups"],["Stages run by habit","A measured gate for every transition"]]
+   }
+  }
+ ]
+}

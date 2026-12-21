@@ -1,0 +1,224 @@
+{
+ "id": "2-3",
+ "m": 2,
+ "t": "Thiết kế ngữ cảnh thân thiện với KV Cache",
+ "sub": "Một dòng timestamp đẩy TTFT từ 0.5 s lên 3-5 s. Cách sửa: không bao giờ viết lại prefix.",
+ "min": 18,
+ "lv": "Nâng cao",
+ "pg": "60-70",
+ "chips": [["TTFT khi hit / miss","0.5s / 3-5s"],["Giá đọc từ cache","~1/10"],["Hội thoại mỗi ngày","100K"],["3 cờ nhị phân → khóa","8"]],
+ "learn": ["Vector Query, Key và Value hoạt động thế nào và vì sao K/V có thể được cache","Vì sao mọi thay đổi trong prefix làm vô hiệu mọi thứ sau token khác biệt đầu tiên","Chat Template là gì và vì sao tự nối tin nhắn thủ công lại gây hại","Năm mẫu ngữ cảnh (context) có hại và ba quy tắc khắc phục chúng","Vì sao caching (và preserved thinking) là một ràng buộc kiến trúc"],
+ "gt": {
+  "n": {
+   "sys": ["System\nPrompt","cố định"],
+   "tools": ["Định nghĩa\ntool","thứ tự cố định"],
+   "hist": ["Lịch sử","chỉ nối thêm"],
+   "tail": ["Token mới","phần đuôi động"],
+   "cache": ["KV Cache","K,V được dùng lại"],
+   "llm": ["Transformer","prefill + decode"],
+   "ts": ["Time: {{now}}",""],
+   "tmpl": ["Chat\nTemplate","token <|im_start|>"]
+  },
+  "e": {
+   "e_reuse": "K,V của prefix",
+   "e_read": "đọc lại",
+   "e_new": "tính mới",
+   "e_ts": "chèn vào",
+   "e_tmpl": "token tuyến tính"
+  },
+  "g": {"g_pre":"PREFIX TĨNH","g_tr":"QUỸ ĐẠO"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Sự cố: một timestamp tưởng vô hại",
+   "b": ["Một Agent chăm sóc khách hàng xử lý 100,000 cuộc hội thoại mỗi ngày. Một kỹ sư thêm dòng 'Current time: {{now}}' vào system prompt. Hôm sau, TTFT của mọi cuộc hội thoại tăng từ 0.5 s lên 3-5 s, và hóa đơn suy luận hằng tháng gần như tăng gấp đôi.","Code trông vẫn đúng và model không hề thay đổi. Nhưng timestamp khiến chuỗi token khác đi kể từ vị trí đó ở mọi request. Vì nằm gần đầu, nó thường buộc phải tính lại phần lớn token đầu vào phía sau."],
+   "key": "Một dòng code tưởng vô hại có thể làm chậm cả pipeline suy luận đi một bậc độ lớn.",
+   "ch": [["+","Timestamp động trong system prompt"],["-","Tái sử dụng cache của prefix"]],
+   "cv": ["3-5s",null,null,null],
+   "gs": {
+    "a": ["ts","e_ts"],
+    "d": ["cache","e_reuse"],
+    "m": [],
+    "bd": {"sys":"đổi ở mọi request"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Trực giác",
+   "t": "Trực giác: tái sử dụng những gì đã tính",
+   "p": "Vì sao một dòng timestamp lại làm thời gian đến token đầu tiên của mọi cuộc hội thoại chậm từ 0.5 s lên 3-5 s?",
+   "b": ["Mỗi token mới phải tham chiếu lại kết quả trung gian của tất cả token trước đó. Tính lại chúng ở mỗi vòng sẽ ngày càng tốn kém khi ngữ cảnh dài ra. KV Cache lưu các trạng thái key-value đó để lần tính sau dùng lại.","Điều kiện tiên quyết: prefix token mà bạn muốn tái sử dụng phải giữ nguyên. Nếu chuỗi token khác đi lần đầu tại một vị trí nào đó, các trạng thái KV từ token đó trở đi phải tính lại; mọi thứ trước nó không bị ảnh hưởng. Khi tái sử dụng giữa các request, nhà cung cấp thường gọi đây là Prompt Cache."],
+   "gs": {
+    "a": ["sys","tools","e_reuse","cache","e_read","llm","e_new","tail"],
+    "d": [],
+    "m": [],
+    "bd": {"cache":"HIT"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Q, K, V",
+   "t": "Attention: Query, Key, Value",
+   "p": "Chính xác thì cái gì được cache, và vì sao K và V có thể dùng lại cho các token sau?",
+   "b": ["Ví dụ 北京的天气怎么样 (“Thời tiết ở Bắc Kinh thế nào?”). Từ hiện tại 怎么样 (“thế nào”) phát ra một Query: từ nào phía trước quan trọng với tôi? Mỗi từ có một Key (nhãn của nó: Bắc Kinh ≈ địa danh, thời tiết ≈ khí tượng) và một Value (nội dung của nó).","Tích vô hướng Query · Key cho ra điểm số, softmax biến chúng thành trọng số, và tổng có trọng số của các Value tạo nên biểu diễn. Trọng số: thời tiết 0.55, Bắc Kinh 0.35, trợ từ 的 0.05, chính nó 0.05. Tổng bằng 1."],
+   "key": "Mỗi token mới so Query của nó với Key của tất cả token trước đó, nên cache K và V giúp tránh phải tính lại chúng.",
+   "gs": {
+    "a": ["llm","cache"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Query: \"how is it?\"  →  scores vs. each Key","  Beijing  0.35","  's       0.05","  weather  0.55   ← dominant","  itself   0.05   (sum = 1.00)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Heatmap",
+   "t": "Heatmap cho thấy điều gì",
+   "p": "Nên đặt thông tin then chốt ở đâu trong ngữ cảnh để model thực sự chú ý tới nó?",
+   "b": ["Heatmap của cơ chế chú ý (attention) có dạng tam giác: mỗi token chỉ thấy chính nó và các token trước đó. Thí nghiệm 2-2 cho thấy hiện tượng Attention Sink: token đầu tiên thường hút một phần attention lớn bất thường (có lúc hơn 70%), vì softmax buộc tổng trọng số bằng 100% và phần dư cần một chỗ ổn định để đặt vào.","Chain of thought cho thấy một tam giác suy luận (chú ý tới phần suy luận trước đó và định nghĩa tool), còn câu trả lời là một tam giác output. Thiên lệch vị trí (position bias, “Lost in the Middle”): khả năng nhớ lại tốt nhất ở đầu và cuối, nên hãy đặt thông tin then chốt ở đó."],
+   "gs": {
+    "a": ["llm","sys","tail"],
+    "d": [],
+    "m": [],
+    "bd": {"sys":"sink + nhớ tốt","tail":"nhớ tốt","hist":"ở giữa: nhớ kém hơn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cơ chế",
+   "t": "Cơ chế KV Cache, từng bước một",
+   "p": "Vì sao thay đổi tại một token làm vô hiệu mọi thứ sau nó, ở mọi tầng (layer)?",
+   "b": ["Ngữ cảnh [A, B, C, D], đang sinh E: Query của D được so với Key của A-D, rồi các Value của chúng được cộng có trọng số. Không có cache, mỗi token mới phải tính lại K,V cho toàn bộ prefix, nên tổng khối lượng tính toán tăng theo N². Có cache, K,V của mỗi token chỉ tính một lần rồi được đọc lại về sau.","Bước decode vẫn phải quét tuyến tính toàn bộ K,V đã cache, nên ngữ cảnh dài làm chậm dần, và bộ nhớ/băng thông của cache trở thành nút cổ chai. Vì các tầng xếp chồng và nối tiếp nhau, thay đổi tại token k làm biến đổi biểu diễn từ k trở đi ở mọi tầng: việc tái sử dụng dừng lại ở điểm khác biệt đầu tiên."],
+   "gs": {
+    "a": ["cache","e_read","llm","tail","e_new"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"chỉ K,V mới"}
+   },
+   "s": {"sc":"ba","al":"Không có KV Cache","a":"Mỗi token mới tính lại K,V cho toàn bộ prefix: N token → N bộ, tổng khối lượng ∝ N².","bl":"Có KV Cache","b":"K,V của mỗi token chỉ tính một lần rồi đọc lại; decode vẫn quét tuyến tính mọi K,V đã cache."}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hai cấp",
+   "t": "KV Cache và Prompt Cache",
+   "p": "Việc tái sử dụng chỉ có ích trong một request, hay cả giữa các lần gọi API và trên hóa đơn?",
+   "b": ["KV Cache nằm bên trong model trong một lượt suy luận, giúp sinh token nhanh hơn trong một request. Prompt Cache là một tối ưu ở tầng inference engine, tái sử dụng phần tính toán cho các prefix giống hệt nhau giữa các request API.","Đọc từ cache rẻ hơn nhiều so với tính mới: khoảng một phần mười giá với Anthropic, DeepSeek và GPT-5. Một số nhà cung cấp tự bật tính năng này, số khác cần cấu hình."],
+   "cv": [null,"~1/10",null,null],
+   "gs": {
+    "a": ["cache","e_reuse","e_read"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Khía cạnh","KV Cache","Prompt Cache"],"r":[["Nằm ở","Bên trong model","Inference engine / nhà cung cấp API"],["Phạm vi","Một lượt suy luận, trong một request","Prefix giống hệt nhau giữa các request API"],["Tăng tốc","Sinh token","Tính toán prefix; đọc từ cache giá ~1/10"],["Điều kiện","Prefix ổn định","Prefix ổn định"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Template",
+   "t": "Chat Template: chiếc phong bì",
+   "p": "Vì sao chỉ một dấu cách thừa trong system prompt cũng phá vỡ việc tái sử dụng, khi ta gửi tin nhắn có cấu trúc?",
+   "b": ["Tin nhắn API có cấu trúc được Chat Template, một định dạng “phong bì”, chuyển thành một luồng token tuyến tính. Với Qwen: &lt;|im_start|&gt;system … &lt;|im_end|&gt; &lt;|im_start|&gt;user … &lt;|im_end|&gt; &lt;|im_start|&gt;assistant, nơi bắt đầu sinh token.","Các họ model (Qwen, Llama, Gemma) dùng phong bì khác nhau; vLLM hay Ollama áp dụng chúng tự động. Template biến tin nhắn system và định nghĩa tool thành một chuỗi token cố định gần đầu, chính vì vậy một dấu cách thừa ở đó cũng phá vỡ việc tái sử dụng."],
+   "ch": [["+","Chat Template tuyến tính hóa tin nhắn"]],
+   "gs": {
+    "a": ["tmpl","e_tmpl","sys"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["&lt;|im_start|&gt;system","You are an assistant&lt;|im_end|&gt;","&lt;|im_start|&gt;user","Hello&lt;|im_end|&gt;","&lt;|im_start|&gt;assistant","(the model starts generating here)"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Vai trò & CoT",
+   "t": "Vì sao vai trò quan trọng với suy luận",
+   "p": "Gửi kết quả tool dưới dạng tin nhắn user có thể xóa sạch phần suy luận của model giữa chừng một phép tính.",
+   "b": ["Template của Qwen3 giữ lại phần suy luận &lt;think&gt; trước đó qua các lượt gọi tool nhiều vòng, như giấy nháp. Khi thấy một truy vấn user mới, nó cho rằng chủ đề đã đổi và xóa phần suy luận. Gửi kết quả tool dưới dạng tin nhắn user sẽ kích hoạt lần reset này giữa chừng phép tính.","Các nhà cung cấp khác nhau và thay đổi nhanh: DeepSeek R1 yêu cầu bỏ toàn bộ suy luận cũ; DeepSeek V4 đảo ngược, yêu cầu gửi lại nguyên văn reasoning_content bất cứ khi nào có tools (nếu không sẽ lỗi 400), Kimi K2 và GLM-5 cũng vậy. Claude yêu cầu gửi lại các thinking block kèm chữ ký gắn với prefix của chúng."],
+   "key": "Hãy dùng đúng các vai trò chuẩn: gắn nhầm kết quả tool thành tin nhắn user có thể xóa mất giấy nháp của model.",
+   "gs": {
+    "a": ["tmpl","hist"],
+    "d": [],
+    "m": [],
+    "bd": {"hist":"tool ≠ user"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Thí nghiệm 2-3",
+   "t": "Thí nghiệm 2-3: năm mẫu có hại",
+   "p": "Những thói quen dựng ngữ cảnh hằng ngày nào âm thầm phá cache hoặc phá suy luận?",
+   "b": ["System prompt động (timestamp như 10:30:45.123456). Cấu hình người dùng động (số lần gọi API còn lại, số dư) nhúng trong ngữ cảnh. Sắp xếp tool động theo tần suất sử dụng; thứ tự cố định gần như không ảnh hưởng độ chính xác khi chọn tool nhưng cải thiện hiệu năng rất nhiều.","Lịch sử dạng cửa sổ trượt (sliding window): phá tính nhất quán của prefix và làm rơi kết quả; một file đọc ở vòng 2 đã biến mất khi tới vòng 15, và Agent thường rơi vào vòng lặp gọi lại cùng tool. Định dạng văn bản ('USER: … ASSISTANT: …'): thiệt hại chính là rời khỏi định dạng đã huấn luyện, gây thao tác lặp lại, bỏ qua kết quả tool và lỗi parse."],
+   "ch": [["-","Timestamp trong prefix"],["-","Tool bị sắp xếp lại"],["-","Cửa sổ trượt"],["-","Vai trò bị làm phẳng thành văn bản"]],
+   "gs": {
+    "a": ["sys","tools","hist"],
+    "d": ["e_reuse"],
+    "m": [],
+    "bd": {"tools":"đừng đổi thứ tự","hist":"đừng trượt cửa sổ"}
+   },
+   "s": {"sc":"table","h":["Mẫu có hại","Hậu quả"],"r":[["✗ System prompt động","Timestamp làm prefix thay đổi ở mọi request"],["✗ Cấu hình người dùng động","Số lần gọi API còn lại, số dư nhúng trong ngữ cảnh làm hỏng cache"],["✗ Sắp xếp tool động","Đổi thứ tự phá tái sử dụng; thứ tự cố định gần như không ảnh hưởng độ chính xác khi chọn tool"],["✗ Lịch sử cửa sổ trượt","Phá prefix và làm rơi kết quả; Agent thường rơi vào vòng lặp"],["✗ Định dạng văn bản","Rời định dạng đã huấn luyện: thao tác lặp lại, bỏ qua kết quả tool"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "3 quy tắc",
+   "t": "Ba quy tắc cần nhớ",
+   "p": "Làm sao để một chỉnh sửa trông vô hại không làm chậm cả pipeline thêm lần nữa?",
+   "b": ["1) Khi system prompt và định nghĩa tool đã chốt, đừng thay đổi chúng; chỉ thêm một dấu cách cũng có thể phá vỡ tái sử dụng kể từ token khác biệt đầu tiên, và thay đổi càng sớm thì thiệt hại thường càng lớn. 2) Luôn nối thông tin động (timestamp, trạng thái người dùng) vào cuối dưới dạng tin nhắn mới. 3) Dùng định dạng API chuẩn; đừng tự nối tin nhắn thủ công.","Chuỗi 'USER: … ASSISTANT: …' tự nối lệch khỏi định dạng huấn luyện và làm yếu khả năng suy luận nhiều bước. Tuy vậy, caching chỉ phụ thuộc vào byte: một prefix nối thủ công nhưng ổn định từng byte vẫn được cache."],
+   "key": "Prefix ổn định, phần đuôi động, định dạng chuẩn.",
+   "ch": [["-","Bỏ timestamp khỏi prefix"],["+","Thời gian được nối vào cuối"]],
+   "cv": ["0.5s",null,null,null],
+   "gs": {
+    "a": ["sys","tools","e_reuse","cache","tail","e_new"],
+    "d": [],
+    "m": ["ts"],
+    "bd": {"tail":"thời gian đặt ở đây"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Kiến trúc",
+   "t": "Caching là một ràng buộc kiến trúc",
+   "p": "Các điều kiện trong prefix nhân số khóa cache lên, và preserved thinking sẽ hỏng nếu prefix thay đổi.",
+   "b": ["Claude Code chia system prompt bằng một dấu mốc ranh giới cache (cache boundary): nội dung trước nó được cache toàn cục; thông tin riêng của người dùng/phiên đặt sau. Mỗi điều kiện nhị phân đặt trước ranh giới làm số khóa cache tăng gấp đôi: N điều kiện → 2^N, nên 3 cờ (OS, chế độ, ngôn ngữ) → 8. Sub-agent kế thừa ngữ cảnh phải khớp với Agent cha từng byte; chuỗi thay thế cho output tool lớn được đóng băng ngay lần dùng đầu.","Preserved thinking (từ Claude Fable 5.1 và Opus 5.5) gắn chữ ký của mỗi thinking block với prefix của nó; đổi prefix là thinking đó bị vô hiệu (lỗi 400, hoặc bị âm thầm bỏ đi). Cách sửa: nối thay đổi vào cuối, thêm tool qua một message block, không bao giờ sửa mảng tools."],
+   "key": "Một khi suy luận đã gắn với prefix, “chỉ nối thêm, không bao giờ viết lại” trở thành yêu cầu về tính đúng đắn, không chỉ là mẹo hiệu năng.",
+   "cv": [null,null,null,"8"],
+   "gs": {
+    "a": ["sys","tools","hist","tail","cache"],
+    "d": [],
+    "m": [],
+    "bd": {"sys":"ranh giới cache","tail":"chỉ nối thêm"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt (kèm một hướng nghiên cứu)",
+   "b": ["Độ ổn định của prefix quyết định độ trễ và chi phí: đóng băng system prompt và tool, nối dữ liệu động vào cuối, dùng vai trò chuẩn qua Chat Template, tránh năm mẫu có hại, và thiết kế kiến trúc quanh ranh giới cache.","Hướng nghiên cứu (tùy chọn): model “ghi chú” trong giai đoạn prefill; KV của chính một trường thường đóng góp dưới 1% vào quyết định. Điều đó gợi ý cache có thể chỉnh sửa và ghép nối (dời vị trí bằng RoPE, ghép O(L²) → O(L), tỉ lệ hit ~98.5% trong một prototype trên vLLM). Đây vẫn là nghiên cứu; ba quy tắc vẫn là mặc định."],
+   "gs": {
+    "a": ["sys","tools","hist","tail","cache","llm","tmpl"],
+    "d": [],
+    "m": ["ts"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Timestamp trong prefix: TTFT 0.5 s → 3-5 s","Tái sử dụng prefix không đổi (KV Cache)"],["Vì sao K,V dùng lại được","Query khớp Key phía trước; cache K,V"],["Thông tin then chốt lạc ở giữa","Đặt thông tin quan trọng ở đầu và cuối"],["Một token đổi phá phần còn lại","Tái sử dụng dừng ở điểm khác biệt đầu tiên"],["Prefix lặp lại giữa các request","Prompt Cache: giá ~1/10"],["Vì sao một dấu cách thừa phá tái sử dụng","Chat Template tạo chuỗi token cố định"],["Kết quả tool gửi dạng user xóa suy luận","Dùng các vai trò chuẩn"],["Năm mẫu ngữ cảnh có hại","Prefix ổn định, đuôi động, định dạng chuẩn"],["Khóa cache nhân lên; thinking bị ràng buộc","Ranh giới cache; nối thêm, không viết lại"]]
+   }
+  }
+ ]
+}

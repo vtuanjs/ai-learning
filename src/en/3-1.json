@@ -1,0 +1,250 @@
+{
+ "id": "3-1",
+ "m": 3,
+ "t": "User Memory System",
+ "sub": "An Agent that remembers you doesn't store every word. It extracts, compresses and vets the facts worth keeping.",
+ "min": 16,
+ "lv": "Intermediate",
+ "pg": "96-105",
+ "chips": [["Eval levels","3"],["Storage formats","4"],["Cognitive types","3"],["Mem0 v3 LoCoMo","92.5"]],
+ "learn": ["How a post-session LLM call extracts lasting memories (selectivity, abstraction, structure)","The three-level evaluation framework: basic recall, multi-session retrieval, proactive service","Where, how and what to store: memory hierarchy, four storage formats, cognitive memory types","How Mem0 and Memobase make different trade-offs, and how memories are compressed","Why PII sanitization of logs should run on a local model"],
+ "gt": {
+  "n": {
+   "user": ["User","chats across sessions"],
+   "traj": ["Trajectory","append-only log"],
+   "extract": ["Extractor\nLLM","post-session call"],
+   "ltm": ["Long-Term\nMemory","keyed by user ID"],
+   "eval": ["3-Level Eval","recall→multi→proactive"],
+   "state": ["Business State",""],
+   "formats": ["Storage\nFormats","notes → JSON → code"],
+   "consol": ["Compress &\nConsolidate","score·cluster·abstract"],
+   "sanitize": ["PII Sanitizer","local Qwen3 0.6B"]
+  },
+  "e": {
+   "e_conv": "conversation",
+   "e_ext": "session ends",
+   "e_facts": "facts",
+   "e_eval": "test sessions",
+   "e_load": "activate",
+   "e_state": "task stage",
+   "e_fmt": "how stored",
+   "e_consol": "compress",
+   "e_logs": "logs",
+   "e_clean": "redacted"
+  },
+  "g": {"g_ltm":"CROSS-SESSION LAYER"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "The Agent forgets you when the chat ends",
+   "b": ["Chapter 2 managed context inside one interaction, and in-context learning only works inside the current window. A user books a Tokyo flight, prefers window seats, is vegetarian and gives a United MileagePlus number. When the session ends, none of that carries over to the next one.","Storing every utterance is no answer: unbounded accumulation wastes storage and drags down retrieval accuracy, and the logs may hold personal data that must not leak. Yet a real assistant should do more than recall: when an international flight is booked, it should notice that the passport stored months ago is about to expire."],
+   "gs": {
+    "a": ["user","traj","e_conv"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Extraction",
+   "t": "Remembering the user after the chat ends",
+   "p": "When the session ends, which facts are worth keeping, and in what form?",
+   "b": ["Chapter 2 managed context inside one interaction. Persistent memory works at two scales: User Memory (personal, the Agent learns each user's preferences and needs) and a Knowledge Base (collective knowledge shared by all users). The first makes a “personal assistant who knows you”; the second makes a “domain expert”.","User memory does not store every utterance. After a conversation ends, the framework makes one dedicated LLM call to extract what is worth keeping. In the book's example a user books a Tokyo flight, prefers window seats, is vegetarian, and gives a United MileagePlus number. Unlike in-context learning, which only works inside the current window, these facts outlive the session."],
+   "key": "Extraction follows three rules at once. Selectivity drops short-lived detail like “the search returned 3 options”. Abstraction turns one window-seat choice into a lasting preference. Structure stores facts in fields that can be retrieved.",
+   "gs": {
+    "a": ["user","traj","extract","ltm","e_conv","e_ext","e_facts"],
+    "d": [],
+    "m": [],
+    "bd": {"extract":"1 extra LLM call"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Extracted memories:","- User prefers window seats (preference)","- User is vegetarian, needs special meals (dietary)","- United MileagePlus number: 12345678 (loyalty)","- User has travel plans to Tokyo (recent activity)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Eval levels",
+   "t": "What makes memory good? Three levels",
+   "p": "Without a yardstick we can't tell whether a memory system actually helps the user.",
+   "b": ["Set the yardstick first. LoCoMo (Long-term Conversational Memory) builds dialogues averaging about 300 turns across up to 35 sessions. It tests QA (single-hop, multi-hop, temporal, open-domain, adversarial), event summarization and multimodal dialogue. Drawing on LoCoMo, comparable benchmarks and commercial products, the author synthesizes eight capability categories: personal info retention, preference tracking, context switching, memory update, multi-session continuity, complex reasoning, temporal awareness and conflict resolution.","The book's Agent-oriented three-level framework: Level 1, Basic Recall (“My membership number is 12345” comes back exactly). Level 2, Multi-Session Retrieval (a user with two cars says “schedule maintenance for my car”, so ask which one; canceling a “Los Angeles trip” must link the flights and hotels). Level 3, Proactive Service (when an international flight is booked, notice that the passport stored months ago is about to expire)."],
+   "key": "Level 3 is the real test of an assistant. It finds deep connections between memories that look unrelated and acts before anyone asks.",
+   "gs": {
+    "a": ["eval","e_eval","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"eval":"L1 · L2 · L3"}
+   },
+   "s": {"sc":"layers","items":[["Level 1 · Basic Recall","“My membership number is 12345” comes back exactly"],["Level 2 · Multi-Session Retrieval","Two cars: ask which one. Cancel a trip: link flights and hotels"],["Level 3 · Proactive Service","New international flight: warn that the stored passport is about to expire"]],"hi":2}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 3-1",
+   "t": "Experiment 3-1: scoring memory systems",
+   "p": "To compare memory designs we need concrete multi-session test cases and a way to score the answers they produce.",
+   "b": ["The evaluation set has 20 test cases per level. Level 1 cases are usually a single session. Level 2 and 3 cases span multiple sessions across different times and entities, about 50 turns per case.","The Agent under test builds memories from the first session, then revises them after each later session. From then on it sees only its memory, never the original history. Finally it answers a new user question from memory. An LLM-as-a-judge compares that answer with a reference answer to produce a reward score. Experiments 3-9 and 3-11 later reuse this set (the user-memory project)."],
+   "key": "The test is end to end. It scores whether the answers that come out of memory are correct, not whether the memory file looks good.",
+   "gs": {
+    "a": ["eval","traj","extract","ltm","e_eval","e_ext","e_facts"],
+    "d": [],
+    "m": [],
+    "bd": {"ltm":"memory only","traj":"~50 turns"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Hierarchy",
+   "t": "Where: trajectory vs long-term memory",
+   "p": "Where should memory live: in the raw record of one run, or in a store that outlives sessions?",
+   "b": ["Memory design has three independent dimensions: where to store it, how to store it, and what to store. Where: the Trajectory is the complete record of one Agent run (user messages, model replies, tool results). It is append-only, so events are added and never modified. The runtime context sent to the model may still be a compressed view of it.","User Long-Term Memory is persistent across sessions and instances, typically bound to a user ID as key-value pairs. It holds preferences, interaction summaries and extracted facts, and the Agent reads and updates it through explicit tool calls. Some Agents also keep Business State, developer-defined task stages such as “needs clarification” or “awaiting payment”, which matters in event-driven designs (Chapter 6)."],
+   "key": "The trajectory is a log: raw, chronological, never rewritten. Long-term memory is an archive: distilled across sessions and repeatedly rewritten, merged and pruned.",
+   "gs": {
+    "a": ["traj","ltm","state","e_load","e_state"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"log","ltm":"archive"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "4 formats",
+   "t": "How to store: four formats",
+   "p": "Atomic facts lose their associations, while rich paragraphs are redundant and hard to update.",
+   "b": ["Simple Notes: atomic facts like “User email: john@example.com”. O(1) and very cheap, but associations are lost. “Senior Engineer at TechCorp building a recommender” becomes three unrelated facts. Enhanced Notes: a full paragraph with context. Semantically rich, but redundant, hard to update, and long text is hard to retrieve.","JSON Cards: a three-level Category → Subcategory → Key-Value structure (personal.contact.email, work.position.title). It supports partial updates, but the categories are rigid: “Python side projects on weekends” is at once a time, a technical and an activity preference. Advanced JSON Cards add backstory, person, relationship and a timestamp, shifting from information storage to knowledge management."],
+   "key": "Moving from Simple Notes to Advanced JSON Cards trades simplicity for expressiveness at every step.",
+   "ch": [["+","Simple Notes: O(1), loses relations"],["+","Enhanced Notes: rich but redundant"],["+","JSON Cards: partial updates, rigid"],["+","Advanced Cards: backstory/person/relationship"]],
+   "gs": {
+    "a": ["ltm","formats","e_fmt"],
+    "d": [],
+    "m": [],
+    "bd": {"formats":"simple → advanced"}
+   },
+   "s": {"sc":"table","h":["Format","Strength","Weakness"],"r":[["Simple Notes","✓ Atomic facts, O(1), very cheap","✗ Associations between facts are lost"],["Enhanced Notes","✓ Full paragraph, semantically rich","✗ Redundant, hard to update, hard to retrieve"],["JSON Cards","✓ Three-level structure, partial updates","✗ Rigid categories"],["Advanced JSON Cards","✓ Backstory, person, relationship, timestamp","✗ Costlier to generate and maintain"]],"hi":3,"cap":"Simplicity → expressiveness"}
+  },
+  {
+   "k": "Example",
+   "sh": "Disambiguate",
+   "t": "Advanced JSON Cards: which Dr. Zhang?",
+   "p": "Simple key-value storage can't tell the user's dentist Dr. Zhang from the father's cardiologist.",
+   "b": ["The same information can mean different things in different contexts. “Dr. Zhang” might be the user's own dentist or the user's father's cardiologist. Simple key-value storage cannot tell them apart. Backstory records why the fact was stored, and person plus relationship record who it is for. Then “arrange annual checkups for my family” can find every family member and their health history.","Rule of thumb: use Advanced JSON Cards for critical, low-volume data (preferences, key relationships) and Simple Notes for large volumes of non-critical facts. In Experiment 3-2, Simple Notes passes most Level 1 cases at the lowest cost but frequently loses points on Level 2/3. Advanced Cards wins on disambiguation and cross-session association, but each post-session maintenance call is much slower and costlier."],
+   "key": "Most production systems are hybrids. Different kinds of information in the same Agent go to different formats.",
+   "gs": {
+    "a": ["formats","ltm"],
+    "d": [],
+    "m": [],
+    "bd": {"formats":"person · relationship"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["// illustrative memory card","c"],"{ \"fact\": \"&lt;doctor name&gt;, &lt;specialty&gt;, &lt;hospital&gt;\",","  \"person\": \"father\",","  \"relationship\": \"father's doctor\",","  \"backstory\": \"&lt;why this fact was recorded&gt;\",","  \"timestamp\": \"...\" }"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "As code",
+   "t": "User as Code: executable memory",
+   "p": "Text memories leave counting, contradiction checks and constraint rules to the LLM's mental arithmetic.",
+   "b": ["All four formats are text. They recall single facts well but leave aggregation, contradiction detection and constraint enforcement to the LLM's “mental arithmetic”. User as Code turns user state into typed, executable objects (PassportInfo, Trip) and writes rules as ordinary functions.","It borrows the write-ahead log plus checkpoint idea. After each session, facts are appended to an append-only log, and the typed state is periodically rebuilt from the full log. Deterministic code can then count international trips in 2025 (=&gt; 2), cross-check medications against allergy drug classes, and raise an alert whenever an international trip departs fewer than 180 days before passport expiry."],
+   "key": "Representation and reasoning share one verifiable medium. The raw log stays as evidence, and the derived state can be queried and executed.",
+   "gs": {
+    "a": ["ltm","formats","e_fmt"],
+    "d": [],
+    "m": [],
+    "bd": {"formats":"code: days<180 → alert"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["def check():","  for trip in state.trips:","    if trip.is_international:","      days = date_difference(state.passport.expiry_date,","                             trip.departure_date)","      if days &lt; 180:","        alert(\"passport expires too soon\", trip, days)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Cognitive",
+   "t": "What: episodic, semantic, procedural",
+   "p": "What kinds of things must the Agent remember, and how do they relate to its context window?",
+   "b": ["Cognitive science splits memory into Working Memory (the Agent's context window: the trajectory plus memories activated from long-term storage) and Long-Term Memory. Long-term memory has three types. Episodic: specific events (“booked an ANA flight to Tokyo next Friday”). Semantic: stable features abstracted over many interactions (“is vegetarian”, “prefers window seats”). Procedural: learned procedures (“search direct flights → confirm seat → use frequent-flyer number → order meal”).","Three classification systems organize memory: the memory hierarchy answers where, storage format answers how, cognitive type answers what. They are orthogonal. A semantic preference can live in Simple Notes, and a procedure can live in an Advanced JSON Card."],
+   "key": "Working memory is a filtered, dynamic subset trimmed by relevance. The trajectory is the immutable full sequence. Both feed the current decision, but they are not the same thing.",
+   "gs": {
+    "a": ["ltm","traj","e_load"],
+    "d": [],
+    "m": [],
+    "bd": {"ltm":"episodic · semantic · procedural","traj":"working memory"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Mem0",
+   "t": "Frameworks: Mem0 v2 → v3, Memobase",
+   "p": "Resolving conflicts by overwriting at write time can erase history for good when an update is wrong.",
+   "b": ["Mem0 v2 (2025 paper) resolved conflicts at write time. An LLM extracted candidate facts, a vector search found nearby memories, and a second LLM picked ADD / UPDATE / DELETE / NOOP. “Lives in Beijing” was overwritten to “lives in Shanghai”. The store stayed concise, but a bad update could erase history for good, and each candidate cost a retrieval plus a second LLM call.","Mem0 v3 (April 2026) does one extraction call, writes ADD only, and keeps both dated facts. At query time it resolves conflicts with hybrid retrieval: semantic + BM25 + entity matching + temporal ranking. Reported gains: LoCoMo 71.4 → 92.5 (+21.1), LongMemEval 67.8 → 94.4 (+26.6). Memobase takes another approach: configurable User Profile slots (topic → subtopic) plus a timeline Event Memory, with buffered batch extraction to amortize LLM cost."],
+   "key": "Moving conflict resolution from write time to retrieval time keeps the evidence intact and lets several retrieval signals surface the current fact.",
+   "ch": [["-","v2: UPDATE/DELETE at write time"],["+","v3: ADD-only, history preserved"],["~","Conflicts resolved at retrieval time"]],
+   "cv": [null,null,null,"92.5"],
+   "gs": {
+    "a": ["extract","ltm","e_facts"],
+    "d": [],
+    "m": [],
+    "bd": {"ltm":"ADD-only","extract":"1× extract"}
+   },
+   "s": {"sc":"ba","al":"v2 · 2025 paper","a":"Extract candidates → vector search → a second LLM picks ADD / UPDATE / DELETE / NOOP. “Lives in Beijing” is overwritten to “lives in Shanghai”.","at":["UPDATE / DELETE at write time","History can be lost"],"bl":"v3 · April 2026","b":"One extraction call, ADD only: both dated facts are kept. Hybrid retrieval (semantic + BM25 + entity + time) resolves the conflict at query time.","bt":["LoCoMo 71.4 → 92.5","LongMemEval 67.8 → 94.4"]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Compress",
+   "t": "Compressing memory in three tiers",
+   "p": "Unbounded accumulation wastes storage and drags down retrieval accuracy.",
+   "b": ["Unbounded accumulation wastes storage and drags down retrieval accuracy. Tier 1 filters by importance score, built from access frequency, time decay, emotional intensity and uniqueness. A memory accessed 5 times, 3 days old, with a strong emotional marker and no duplicates scores high. One accessed once, 90 days old, with no emotion and three near-duplicates may drop below the threshold.","Tier 2 clusters similar memories into a representative summary (“frequently asks about the weather, especially rain”) and archives the originals to secondary storage. Tier 3 abstracts episodes into semantic or procedural memory, for example learning from many shopping chats that the user “prefers cost-effective products and values user reviews”."],
+   "key": "Compression follows the cognitive types. Specific episodes are gradually distilled into general semantic and procedural knowledge.",
+   "gs": {
+    "a": ["ltm","consol","e_consol"],
+    "d": [],
+    "m": [],
+    "bd": {"consol":"score → cluster → abstract"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Privacy",
+   "t": "Privacy: sanitize logs with a local model",
+   "p": "Logs may contain personal data, so sending them to a cloud API for sanitization would defeat the purpose.",
+   "b": ["Personal data must power personalization without leaking into the LLM context or system logs. Experiment 3-3 runs Qwen3 0.6B locally through Ollama (switchable to qwen3:1.7b or 4b) for PII detection. Sending logs to a cloud API for sanitization would defeat the purpose, because the logs themselves may contain sensitive information.","It catches structured data (ID and bank card numbers), semi-structured data (addresses) and natural-language secrets (“My password is abc123”). It returns type, location and confidence as JSON Schema output. Compared with regex, it reaches over 95% recall with far fewer false positives. For very high throughput, regex filters the obvious patterns first and the LLM analyzes the rest."],
+   "key": "Sanitize before anything leaves your trust boundary. Let regex handle the cheap cases and a small local LLM handle the subtle ones.",
+   "gs": {
+    "a": ["traj","sanitize","ltm","e_logs","e_clean"],
+    "d": [],
+    "m": [],
+    "bd": {"sanitize":">95% recall"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the user memory system",
+   "b": ["A post-session LLM call extracts selective, abstracted, structured facts. They are judged by a three-level framework (recall → multi-session → proactive), stored in a hierarchy (trajectory log vs long-term archive), in one of four formats or as executable code, and classified as episodic, semantic or procedural.","Frameworks like Mem0 (ADD-only plus hybrid retrieval) and Memobase (profiles plus events) cover parts of this design space. Tiered compression keeps memory bounded, and local sanitization keeps it private. The open problem is retrieval: with thousands of memories, how do you find the right few? That is what RAG answers next."],
+   "key": "Where, how and what to store are independent choices. Retrieval is the next bottleneck.",
+   "gs": {
+    "a": ["user","traj","extract","ltm","formats","consol","sanitize","eval"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Facts vanish when the session ends","Post-session extraction LLM call"],["Is the memory any good?","3 levels: recall, multi-session, proactive"],["Need a concrete test to compare designs","End-to-end eval from memory only"],["Where to keep it","Trajectory log vs long-term archive"],["Facts lose relations or bloat","Four formats, hybrid by data type"],["Which Dr. Zhang?","Advanced JSON Cards: person, relationship"],["LLM mental arithmetic on memory","User as Code: typed state + rules"],["Overwrites erase history","ADD-only, resolve at retrieval (Mem0 v3)"],["Memory grows without bound","Score → cluster → abstract"],["PII leaks via logs","Small local LLM sanitizer, regex prefilter at scale"]]
+   }
+  }
+ ]
+}

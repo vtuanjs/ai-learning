@@ -1,0 +1,205 @@
+{
+ "id": "5-2c",
+ "m": 5,
+ "t": "Generative UI &amp; Agent tự khởi tạo",
+ "sub": "Agent dựng giao diện ngay khi cần, và thậm chí có thể dựng Agent kế tiếp từ chính code của mình.",
+ "min": 16,
+ "lv": "Nâng cao",
+ "pg": "186-194",
+ "chips": [["Vòng hỏi đáp text","10"],["Lần gửi form","1"],["Câu hỏi ERP","10"],["Loại lỗi doctor","3"]],
+ "learn": ["Vì sao các giao thức UI khai báo như A2UI an toàn hơn HTML/JS được sinh thô (và AG-UI khác ở đâu)","Dùng sản phẩm bàn giao dạng HTML và form động thay cho báo cáo Markdown và hỏi đáp bằng text","Mẫu SQL Artifact: dữ liệu đi từ DB tới UI mà không qua LLM","Vì sao phần mềm động phải dời ranh giới tin cậy xuống tầng dữ liệu","OpenClaw doctor và cách để một Agent viết Agent bằng cách sao chép và sửa một bản tham chiếu"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","sinh code / spec"],
+   "a2ui": ["Manifest\nA2UI","JSON, không có code"],
+   "client": ["Catalog\nphía client","Card · Button · Table"],
+   "sql": ["SQL Artifact","chỉ SELECT"],
+   "db": ["Cơ sở dữ liệu","credential chỉ đọc"],
+   "ui": ["Frontend","bảng + biểu đồ"],
+   "dl": ["Phân quyền\ntầng dữ liệu","RLS · access context"],
+   "child": ["Agent mới","sao chép + sửa"]
+  },
+  "e": {
+   "e_a2ui": "mô tả",
+   "e_client": "render an toàn",
+   "e_sql": "viết truy vấn",
+   "e_db": "thực thi",
+   "e_ui": "các dòng",
+   "e_dl": "mọi lần đọc/ghi",
+   "e_child": "bootstrap"
+  },
+  "g": {"g_bypass":"ĐƯỜNG DỮ LIỆU BỎ QUA LLM"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Text thuần là một kênh hẹp",
+   "b": ["Text tuyến tính và một chiều. Thu thập thông tin có cấu trúc tốn nhiều lượt, các quan hệ phức tạp khó diễn đạt, và chọn từ một danh sách text kém trực quan hơn một giao diện trực quan.","Generative UI: Agent sinh động các form, biểu đồ tương tác và thậm chí cả ứng dụng web hoàn chỉnh, biến hội thoại tĩnh thành tương tác đa phương thức phong phú."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "A2UI",
+   "t": "A2UI: gọi món theo thực đơn",
+   "p": "Cho client chạy HTML/JS do Agent sinh nghĩa là một Agent bị chèn lệnh có thể viết script đánh cắp dữ liệu.",
+   "b": ["Để client thực thi HTML/JS do Agent sinh là rủi ro. Prompt injection (nguyên nhân) có thể khiến Agent viết một script đánh cắp dữ liệu. Tác động phía trình duyệt giống XSS, nhưng không nên đơn giản gọi cả cuộc tấn công là XSS.","Các giao thức khai báo như A2UI (Agent-to-User Interface): Agent chỉ xuất một manifest UI dạng JSON (“một bảng 3 hàng × 2 cột, tiêu đề Sales Data”) và client render nó bằng các component an toàn được định sẵn của mình. Giống thực đơn nhà hàng: khách gọi các món có trong thực đơn nhưng không được vào bếp."],
+   "gs": {
+    "a": ["agent","e_a2ui","a2ui","e_client","client"],
+    "d": [],
+    "m": [],
+    "bd": {"client":"chỉ trong catalog"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Giao thức",
+   "t": "Catalog đặt bảo mật lên đầu; AG-UI thì khác",
+   "p": "Điều gì giữ cho UI khai báo an toàn trên nhiều nền tảng, và nó liên quan thế nào tới AG-UI?",
+   "b": ["Client giữ một catalog component tin cậy (Card, Button, TextField, Table). Nếu catalog và renderer được thực thi đúng, Agent không thể chèn code tùy ý. Các giao thức này còn hỗ trợ render đa nền tảng (React, Flutter, native) và sinh tăng dần (JSONL được stream và render ngay khi tới).","AG-UI (Agent-User Interaction, của CopilotKit) không phải ngôn ngữ mô tả UI. Nó là một giao thức sự kiện và truyền tải, stream message, tool call và state patch tới frontend, và có thể mang payload A2UI. Hai thứ này bổ sung cho nhau. Cách khai báo hợp với form, bảng và thẻ tiêu chuẩn; trực quan hóa tùy biến hay trò chơi thì sinh code trực tiếp phù hợp hơn."],
+   "gs": {
+    "a": ["a2ui","client"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"A2UI: UI khai báo","li":["Manifest JSON, không có code","Client render từ một catalog tin cậy: Card, Button, TextField, Table","Đa nền tảng, sinh tăng dần (JSONL được stream)"],"t":"good"},{"h":"AG-UI: sự kiện + truyền tải","li":["Của CopilotKit; không phải ngôn ngữ mô tả UI","Stream các message, tool call và state patch","Có thể mang payload A2UI"],"t":"bl"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "HTML",
+   "t": "Bàn giao HTML, không phải Markdown",
+   "p": "Một báo cáo Markdown tĩnh ở cuối tác vụ không thể khám phá, lọc hay theo dõi khi công việc đang tiến triển.",
+   "b": ["Sản phẩm bàn giao dạng HTML cho phép minh họa tương tác, trực quan hóa dữ liệu tốt hơn (duyệt, lọc, đi sâu vào chi tiết) và cải thiện liên tục trong suốt tác vụ thay vì một báo cáo tĩnh ở cuối.","Tác giả duy trì một website tương tác cho mỗi dự án nghiên cứu, được Agent cập nhật khi các thí nghiệm tiến triển. Nó cung cấp khả năng truy vết dữ liệu thí nghiệm (mọi prompt và phản hồi thô của LLM), theo dõi các chỉ số sức khỏe nội tại khi huấn luyện (train/val loss, gradient norm, learning rate, perplexity, và trong RL là reward, KL divergence, policy entropy), vốn thường làm lộ vấn đề sớm hơn độ chính xác, và một bản minh họa cách hệ thống hoạt động."],
+   "gs": {
+    "a": ["agent","client"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"website sống"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Truy vết dữ liệu","p":"Mọi prompt và phản hồi thô của LLM, cho từng thí nghiệm.","t":"bl"},{"h":"Sức khỏe huấn luyện","p":"Loss, gradient norm, learning rate, perplexity; trong RL là reward, KL divergence, policy entropy.","t":"pu"},{"h":"Cách hệ thống chạy","p":"Một bản minh họa cách hệ thống hoạt động.","t":"te"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Form",
+   "t": "Làm rõ ý định bằng form động",
+   "p": "Làm rõ bằng text tốn một lượt cho mỗi câu hỏi và xử lý kém các câu trả lời phụ thuộc nhau.",
+   "b": ["Làm rõ bằng text (ví dụ OpenAI Deep Research) tốn một lượt cho mỗi câu hỏi, nên mười điểm cần mười vòng, và xử lý kém sự phụ thuộc (điểm đến ràng buộc phương tiện di chuyển). Thay vào đó, Agent sinh một form HTML với ô text, dropdown, checkbox và bộ chọn ngày, cùng logic JS dạng cascade.","Thí nghiệm 5-12: “Tôi muốn đặt vé máy bay đi Bắc Kinh” → thành phố khởi hành, ngày khởi hành, loại chuyến (một chiều / khứ hồi) và ngày về, chỉ hiện ra khi chọn khứ hồi. Một lần gửi trả về JSON, và Agent gọi search_flights với đầy đủ tham số."],
+   "cv": ["10","1",null,null],
+   "gs": {
+    "a": ["agent","e_a2ui","a2ui"],
+    "d": [],
+    "m": [],
+    "bd": {"a2ui":"<form>"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"from\": \"Shanghai\","," \"depart\": \"2025-08-15\","," \"type\": \"Round Trip\","," \"return\": \"2025-08-22\"}"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Artifact",
+   "t": "SQL: mẫu Artifact",
+   "p": "Bắt LLM đọc và thuật lại 5,000 dòng vừa đốt token vừa gây lỗi chép dữ liệu.",
+   "b": ["Agent có nên chạy truy vấn rồi mô tả kết quả? Một bảng lớn trả về hàng nghìn dòng; bắt LLM đọc và thuật lại 5,000 dòng thì tốn token và thời gian, mà LLM lại dễ sai khi chép dữ liệu. Thay vào đó, Agent xuất câu SQL thành một artifact độc lập chạy được (Artifact pattern); hệ thống chạy nó và render thành bảng. Một artifact thứ hai (code biểu đồ cột) có thể dùng kết quả đó: DB → frontend → trực quan hóa, hoàn toàn bỏ qua LLM.","An toàn vẫn phải có: credential chỉ đọc, parse và chỉ cho phép các câu SELECT đã được duyệt (không DDL, DML hay truy vấn nhiều câu lệnh), tham số ràng buộc phía server, và giới hạn thời gian, số dòng, bảng và khoảng ngày. Code trực quan hóa chạy trong sandbox cô lập khỏi mạng và hệ thống file."],
+   "key": "LLM viết code nhưng không bao giờ nằm trên đường đi của dữ liệu.",
+   "gs": {
+    "a": ["agent","e_sql","sql","e_db","db","e_ui","ui"],
+    "d": [],
+    "m": [],
+    "bd": {"ui":"R&D 42 · Mkt 28"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["build_artifact(type=\"sql\",","  code=\"SELECT dept, COUNT(*) AS cnt","        FROM employees GROUP BY dept\")","build_artifact(type=\"chart\", code=\"bar(data)\")"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "App động",
+   "t": "Phần mềm được sinh động",
+   "p": "Agent có thể sinh ra cả ứng dụng không, và điều đó có thực tế cho production không?",
+   "b": ["Thí nghiệm 5-13: một Agent ERP trên các bảng nhân viên và lương trong PostgreSQL trả lời 10 câu hỏi, từ thâm niên trung bình tới phát hiện lương chưa trả. “Imagine with Claude” của Anthropic cho thấy tuyến đầu (frontier) của hướng này: phần mềm được sinh từ con số không theo thời gian thực và tiến hóa khi người dùng tương tác. Nó tốn kém và chậm, hợp để trình diễn hơn là cho production.","Hướng thực dụng: bán tùy biến. Giữ một ứng dụng nền ổn định và để người dùng nói “đổi nút sang màu xanh dương” hay “chuyển sang font dễ đọc hơn”; Agent sửa code frontend và HMR (Hot Module Replacement) áp dụng thay đổi mà không cần tải lại toàn trang. Thí nghiệm 5-14 làm điều này trên React + FastAPI với hot reload."],
+   "gs": {
+    "a": ["agent","ui"],
+    "d": [],
+    "m": [],
+    "bd": {"ui":"HMR"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Phân quyền DL",
+   "t": "Dời ranh giới tin cậy xuống tầng dữ liệu",
+   "p": "Code được sinh có thể bỏ sót một bước kiểm tra phân quyền hoặc né nó bằng một đường khác.",
+   "b": ["Trong phần mềm động, code phân quyền ở tầng ứng dụng có thể bị viết lại bất cứ lúc nào. Code được sinh có thể bỏ sót một bước kiểm tra, để lộ một trường bị ẩn hoặc né kiểm tra qua một đường khác, dù do lỗi thông thường hay do prompt injection. Mục tiêu không phải “AI viết đúng mọi bước kiểm tra” mà là “ràng buộc không thể bị vượt qua kể cả khi AI viết code sai”.","Thực thi quy tắc ở một tầng dữ liệu ổn định, được con người review: bảo mật mức dòng (row-level security) theo tenant, ràng buộc và validator, view và stored procedure có kiểm soát, và một runtime tin cậy gắn ngữ cảnh truy cập (access context: người dùng, tenant, vai trò, danh tính Agent) vào mọi lần đọc và ghi. Code được sinh chỉ nhận danh tính đã giới hạn phạm vi và không có credential đặc quyền nào. Thí nghiệm 5-15: bỏ qua một bước chuyển trạng thái tuyển dụng, ghi mức lương ngoài khoảng cho phép hay đọc chéo tenant đều bị từ chối."],
+   "gs": {
+    "a": ["db","e_dl","dl"],
+    "d": [],
+    "m": [],
+    "bd": {"dl":"BỊ TỪ CHỐI"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "doctor",
+   "t": "Tự sửa: OpenClaw doctor",
+   "p": "Trước khi một Agent dựng được Agent, nó phải giữ được runtime của chính mình ở trạng thái khỏe mạnh.",
+   "b": ["Tự khởi tạo (bootstrapping) đòi hỏi khả năng tự sửa. doctor phát hiện bất thường cấu hình (OAuth token hết hạn, định dạng cũ, xung đột cổng), vấn đề trạng thái (file khóa phiên cũ, thiếu dependency của plugin) và vấn đề sức khỏe dịch vụ (gateway không chạy, thiếu sandbox image). Bản sửa an toàn chạy tự động; thao tác rủi ro (khởi động lại dịch vụ, ghi đè cưỡng bức) cần người dùng xác nhận.","Đừng thổi phồng: các vấn đề tần suất cao được xử lý bằng kiểm tra tất định, giống một script vận hành; LLM lo phần đuôi dài bằng cách đọc log và config để suy ra nguyên nhân gốc. Điều làm nó thành “Agent sửa Agent” là nó làm việc trên chính runtime của mình."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"doctor --fix"}
+   },
+   "s": {"sc":"table","h":["Loại vấn đề","Ví dụ doctor phát hiện"],"r":[["Bất thường cấu hình","OAuth token hết hạn, định dạng cũ, xung đột cổng"],["Vấn đề trạng thái","File khóa phiên cũ, thiếu dependency của plugin"],["Sức khỏe dịch vụ","Gateway không chạy, thiếu sandbox image"]],"cap":"Bản sửa an toàn chạy tự động; thao tác rủi ro (khởi động lại dịch vụ, ghi đè cưỡng bức) cần người dùng xác nhận."}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Bootstrap",
+   "t": "Một Agent viết ra Agent",
+   "p": "Code model viết Agent từ đầu có thể tạo ra quản lý ngữ cảnh tùy tiện, tool mơ hồ và công nghệ lỗi thời.",
+   "b": ["Code model viết Agent từ đầu có thể mắc bốn lỗi: quản lý ngữ cảnh (context) tùy tiện (quỹ đạo dạng text thuần, không có cấu trúc thân thiện với KV cache, bug trong vòng lặp tool), thiết kế tool không chuẩn (mô tả mơ hồ, không có ranh giới hay ví dụ), lựa chọn công nghệ lỗi thời (model và API cũ từ dữ liệu huấn luyện; khắc phục bằng một knowledge base SOTA hoặc khả năng tìm kiếm) và tách rời hệ sinh thái (thư viện đã bị deprecate).","Cách sửa: sao chép một bản hiện thực tham chiếu đã được kiểm chứng (kể cả code của chính nó) rồi sửa có mục tiêu. Đổi system prompt (quy tắc hãng bay → quy tắc hoàn tiền thương mại điện tử), thay tool (cancel_order → refund_order), và giữ vòng lặp agent, định dạng message và tối ưu KV. Đây là sao chép kèm đột biến, nhưng có định hướng, khác với 3.7 tỷ năm thử sai mù quáng của DNA."],
+   "gs": {
+    "a": ["agent","e_child","child"],
+    "d": [],
+    "m": [],
+    "bd": {"child":"kế thừa thực hành tốt"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["cp -r reference/ new_agent/     # keep loop + message format","edit system_prompt.md            # e-commerce refund rules","add  tools/refund.py","bash python agent.py             # send test messages"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: code là năng lực meta",
+   "b": ["Generative UI thay text bằng manifest, form, sản phẩm HTML và SQL artifact. Giữ LLM ngoài đường đi của dữ liệu và giữ phân quyền ở một tầng dữ liệu mà code được sinh không thể viết lại.","Tự khởi tạo khép lại sáu hướng: code sửa runtime của chính Agent và tạo Agent mới từ các ví dụ đã được kiểm chứng. Code vừa là cách hoàn thành tác vụ, vừa là cơ chế tích lũy tri thức, tạo tool và tự cải thiện."],
+   "gs": {
+    "a": ["agent","a2ui","client","sql","db","ui","dl","child"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Text thuần tuyến tính và chậm","Generative UI"],["HTML/JS được sinh có thể đánh cắp dữ liệu","Manifest A2UI + catalog tin cậy"],["Báo cáo tĩnh không khám phá được","Sản phẩm HTML “sống”"],["Mỗi lượt chỉ một câu hỏi","Form động với logic cascade"],["LLM thuật lại hàng nghìn dòng","SQL Artifact: LLM ngoài đường dữ liệu"],["Code được sinh bỏ qua kiểm tra quyền","Thực thi quy tắc ở tầng dữ liệu"],["Runtime của Agent hỏng","doctor: kiểm tra tất định + LLM"],["Agent viết từ đầu thì yếu","Sao chép bản tham chiếu, sửa có mục tiêu"]]
+   }
+  }
+ ]
+}

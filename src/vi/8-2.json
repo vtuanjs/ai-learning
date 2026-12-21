@@ -1,0 +1,178 @@
+{
+ "id": "8-2",
+ "m": 8,
+ "t": "Từ Agent RL cổ điển đến Agent hiện đại",
+ "sub": "Q-learning cần 10,000 ván để học trò truy tìm kho báu; một LLM đã pre-train hoàn thành ngay lần thử đầu.",
+ "min": 15,
+ "lv": "Trung cấp",
+ "pg": "280-289",
+ "chips": [["Episode Q-learning","~10,000"],["LLM lần thử đầu","18 bước"],["Đường tối ưu","11 bước"]],
+ "learn": ["Vòng lặp agent–môi trường, quỹ đạo, hàm giá trị và năm thành phần của RL","MDP, phương trình Bellman và một ví dụ cập nhật Q-learning tính tay","Vì sao thinking token và prior từ pre-training thay đổi hiệu quả mẫu","Vì sao thứ tự ưu tiên của lĩnh vực trở thành prior &gt; môi trường &gt; thuật toán"],
+ "gt": {
+  "n": {
+   "agent": ["Agent RL","policy π, ε-greedy"],
+   "env": ["Môi trường","mê cung: chìa, cửa, lính"],
+   "traj": ["Quỹ đạo","S0,A0,R1,S1,A1…"],
+   "q": ["Bảng Q","145 trạng thái × 7 lệnh"],
+   "llm": ["Agent LLM","prior từ pre-training"],
+   "prior": ["Prior >\nMôi trường",""]
+  },
+  "e": {"a":"hành động A(t)","s":"trạng thái + reward","td":"cập nhật TD","lt":"kinh nghiệm"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "TN 8-1",
+   "t": "10,000 ván để tìm một kho báu",
+   "b": ["Trò truy tìm kho báu có cơ chế ẩn, phụ thuộc nhiều bước (lời giải tối ưu: 11 bước) và reward thưa. 1,000 ván (episode) đầu: 0% thắng, 124 trạng thái. 5,000 episode đầu: vẫn chưa thắng ổn định, 133 trạng thái. Episode 7,000–8,000: tỉ lệ thắng tăng từ 34% lên 96%. Đến 10,000: thắng 100%, 145 trạng thái, tìm ra lời giải tối ưu 11 bước.","Toàn bộ chạy chưa tới 10 giây — nhưng trong các tình huống agent thực tế, mỗi cuộc gọi điện thoại đều tốn tiền và mỗi hành động sai có thể không đảo ngược được. Q-learning dạng bảng không có prior cần rất nhiều tương tác, không chuyển giao được giữa các môi trường, và phải khám phá lại với mỗi nhiệm vụ mới."],
+   "cv": ["10,000",null,"11 bước"],
+   "gs": {
+    "a": ["agent","env","q","a","s"],
+    "d": [],
+    "m": [],
+    "bd": {"q":"145 trạng thái"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vòng lặp",
+   "t": "Vòng lặp agent–môi trường",
+   "p": "Qua hết ván này đến ván khác trong trò truy tìm kho báu, agent thực ra đang học từ cái gì?",
+   "b": ["Học tăng cường (reinforcement learning) là học cách chọn hành động trong từng tình huống để tối đa hoá reward tích luỹ. Ở mỗi bước, agent quan sát trạng thái, chọn một hành động, và môi trường (environment) trả về trạng thái mới cùng một reward — như cờ vua, mỗi nước đi là một hành động và kết quả ván cờ là reward.","Quy tắc phân ranh giới rất đơn giản: bất cứ thứ gì agent không thể tuỳ ý thay đổi đều thuộc về môi trường. Trong thế giới mê cung của sách: R(Defeat Guard) = +50, R(Move) = 0, và agent khám phá bằng ε-greedy (90% chọn hành động tốt nhất, 10% ngẫu nhiên)."],
+   "gs": {
+    "a": ["agent","env","a","s"],
+    "d": [],
+    "m": [],
+    "bd": {"env":"R=+50 lính gác"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Giá trị",
+   "t": "Quỹ đạo, giá trị và reward trễ",
+   "p": "Hầu hết nước đi không có reward ngay: agent đánh giá thế nào một nước đi mà phần thưởng đến sau nhiều bước?",
+   "b": ["Tương tác tạo ra một quỹ đạo (trajectory): trạng thái → hành động → reward → trạng thái mới…; chất lượng của một policy thể hiện qua các quỹ đạo của nó. Hàm giá trị (value function) trả lời câu hỏi “từ trạng thái này, nếu đi theo policy của mình, tôi sẽ thu được tổng reward bao nhiêu?” — giống trực giác của một kiện tướng khi nhìn thế cờ.","Hai đặc điểm tách RL khỏi học có giám sát và học không giám sát: tìm kiếm thử–sai (trial-and-error, không có thầy đưa ra đáp án đúng) và reward trễ (delayed reward, nước đi hay chỉ được đền đáp ở cuối ván). Điều này sinh ra bài toán đánh đổi giữa khám phá và khai thác (exploration-exploitation)."],
+   "gs": {
+    "a": ["traj","t"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["G = R1 + γ·R2 + γ²·R3 + ...   (γ = 0.99)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Thành phần",
+   "t": "Năm thành phần và nhiều loại agent",
+   "p": "Mọi agent RL, từ một con linh dương mới sinh đến một trợ lý code, đều phải có những thành phần nào?",
+   "b": ["Mọi hệ RL đều có không gian hành động (action space, rời rạc hoặc liên tục), policy, tín hiệu reward (tức thời, dù mục tiêu là dài hạn), hàm giá trị (sáu mươi năm nghiên cứu RL chỉ ra ước lượng giá trị là trung tâm), và tuỳ chọn một mô hình môi trường (model-based so với model-free).","So sánh năm agent: linh dương mới sinh (hành động cơ bắp liên tục, giữ thăng bằng +), robot hút bụi, kiện tướng cờ vua (thắng +1, thua −1), agent chăm sóc khách hàng (suy nghĩ/nói/gọi API; giải quyết xong +, thời gian xử lý −) và trợ lý code (suy nghĩ/tìm kiếm/sửa/chạy; test qua +, gây ra bug −). Agent LLM ghép token và tool call thành những chuỗi hành động có độ dài thay đổi, khó liệt kê hết cùng lúc."],
+   "gs": {
+    "a": ["agent","env"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Agent","Không gian hành động","Tín hiệu reward"],"r":[["Linh dương mới sinh","Liên tục, nhiều chiều (các nhóm cơ)","Giữ thăng bằng +, ngã −"],["Robot hút bụi","Rời rạc (hướng đi, hút bụi, sạc)","Diện tích đã làm sạch +, cạn pin −"],["Kiện tướng cờ vua","Rời rạc, hữu hạn (các nước đi hợp lệ)","Thắng +1, thua −1"],["Agent chăm sóc khách hàng","Độ dài thay đổi: suy nghĩ, nói, gọi API","Giải quyết xong +, thời gian xử lý −"],["Trợ lý code","Độ dài thay đổi: suy nghĩ, tìm kiếm, sửa, chạy","Test qua +, gây ra bug −"]],"hi":[3,4]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "MDP",
+   "t": "MDP và tính Markov",
+   "p": "Một trạng thái phải chứa gì để quyết định tiếp theo của agent được xác định rõ ràng?",
+   "b": ["MDP là bộ năm (S, A, P, R, γ). Giả định cốt lõi của nó là tính Markov (Markov property): tương lai chỉ phụ thuộc vào trạng thái hiện tại, và trạng thái đó phải chứa mọi lịch sử liên quan đến quyết định. Trong cờ vua, trạng thái không chỉ gồm vị trí quân mà còn cả lượt đi, quyền nhập thành và bắt tốt qua đường, cùng thông tin cho luật năm mươi nước và luật lặp lại thế cờ.","Cờ vây có 361 vị trí đặt quân hữu hạn; Atari thường cung cấp từ vài đến chục hành động rời rạc; robot dùng hành động liên tục nhưng có giới hạn. Không gian rời rạc nhỏ cho phép dùng phương pháp dạng bảng; không gian liên tục cần policy gradient và actor-critic."],
+   "gs": {
+    "a": ["env","traj"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Q-learning",
+   "t": "Q-learning và phương trình Bellman",
+   "p": "Q-learning dạng bảng biến một bước kinh nghiệm thành một ước lượng giá trị tốt hơn như thế nào?",
+   "b": ["Q-learning lưu một giá trị cho mỗi cặp trạng thái–hành động. Phương trình Bellman nói giá trị thật của một hành động bằng reward tức thời cộng với giá trị tốt nhất đạt được từ trạng thái kế tiếp. Mỗi bước kéo ước lượng cũ về phía kết quả quan sát được sau một bước — đó là học sai phân thời gian (temporal-difference, TD).","Ví dụ tính tay: nhặt chìa khoá đỏ trong phòng kho. Q đang là 0.25, reward +5, giá trị tốt nhất ở trạng thái kế tiếp 0.63, α = 0.2, γ = 0.99. Q-learning là off-policy: nó có thể học policy tối ưu từ dữ liệu khám phá, miễn là độ bao phủ đủ."],
+   "gs": {
+    "a": ["traj","q","td"],
+    "d": [],
+    "m": [],
+    "bd": {"q":"0.25 → 1.325"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]","Q = 0.25 + 0.2 × [5 + 0.99×0.63 − 0.25]","  = 0.25 + 0.2 × 5.374 = 1.325"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Policy LLM",
+   "t": "Policy LLM: suy nghĩ cũng là hành động",
+   "p": "Hành động dạng token và tool call làm không gian tìm kiếm bùng nổ: học từ đầu giống như bịt mắt tìm kho báu giữa sa mạc.",
+   "b": ["Thay đổi thực tế mà LLM mang lại là một policy ngôn ngữ đã pre-train biểu diễn tính toán nội bộ thành các chuỗi token có độ dài thay đổi, được sinh ra bởi chính policy sinh các hành động bên ngoài. Thinking token không thay đổi thế giới, nhưng có thể cải thiện hành động cuối cùng: giờ đây hành động bao gồm cả nghĩ bao lâu và nghĩ về điều gì.","Hành động dạng tổ hợp làm không gian tìm kiếm bùng nổ — học từ đầu giống như bịt mắt tìm kho báu giữa sa mạc. Nhưng pre-training gán xác suất tiên nghiệm (prior) cao cho các lối đi có cấu trúc (“xác định điều kiện → nhớ công thức → tính toán”). Sau đó RL định hình lại xác suất của các lối đi, bắt đầu từ phân phối đó."],
+   "gs": {
+    "a": ["llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"<think>…"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-2",
+   "t": "Thí nghiệm 8-2: ngữ nghĩa thắng ký hiệu",
+   "p": "Một LLM đã pre-train có giải được cùng trò truy tìm kho báu mà không cần hàng nghìn ván thử–sai không?",
+   "b": ["Trong cùng trò chơi, một agent LLM (Kimi K3, với bộ đệm tối đa 50 kinh nghiệm) hoàn thành trong 18 bước ngay lần thử đầu: nó nhặt một thanh kiếm gỉ, suy ra “cửa khoá → cần chìa”, đoán trước thanh kiếm sẽ quá yếu nên chế tạo kiếm bạc ở bước 8, hạ lính gác ở bước 13 và tới kho báu ở bước 18.","Với Q-learning, “cửa”, “chìa khoá” và “kiếm” chỉ là những ký hiệu vô nghĩa. Q-learning chạy 10,000 ván trong 10 giây; LLM mất 1–2 phút mỗi ván — nhưng ngoài đời thực, chi phí tương tác lấn át thời gian GPU. Khi luật chơi thay đổi, Q-learning phải huấn luyện lại từ đầu; LLM thích nghi bằng suy luận."],
+   "cv": [null,"18 bước",null],
+   "gs": {
+    "a": ["llm","lt","traj"],
+    "d": [],
+    "m": ["q"],
+    "bd": {"llm":"thắng lần đầu"}
+   },
+   "s": {"sc":"table","h":["Khía cạnh","Q-learning","Agent LLM"],"r":[["Trạng thái","Ký hiệu vô nghĩa: “cửa”, “chìa khoá”, “kiếm”","Ngữ nghĩa: suy ra “cửa khoá → cần chìa”"],["Để thắng","10,000 ván thử–sai","18 bước, ngay lần thử đầu"],["Tính toán","10,000 ván trong 10 giây","1–2 phút mỗi ván"],["Luật thay đổi","Huấn luyện lại từ đầu","Thích nghi bằng suy luận"]],"hi":1}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Prior",
+   "t": "Prior &gt; môi trường &gt; thuật toán",
+   "p": "Thuật toán tốt hơn và môi trường phong phú hơn vẫn chưa giải được bài toán điều hướng web: còn thiếu gì?",
+   "b": ["“The Second Half” của Shunyu Yao lần lại con đường của OpenAI. 2015–2016, lấy thuật toán làm trung tâm: DQN trên Atari, nhưng mỗi môi trường mới phải huấn luyện lại từ đầu. 2016–2018, môi trường trở nên quan trọng: Gym, Universe, Dota 2 — nhưng điều hướng web vẫn chưa giải được. 2018–nay, prior thức tỉnh: GPT-2/3, WebGPT, ChatGPT.","Phát hiện then chốt: tri thức tiên nghiệm (prior) có thể đạt được bằng những cách không liên quan đến RL — pre-training ngôn ngữ. Suốt nhiều thập kỷ, thứ tự ưu tiên có thể đã bị đảo ngược. Kimi K3 minh hoạ mô hình LLM+RL; OpenVLA (huấn luyện bắt chước trên ~1M demo robot, tức là SFT) tiêu biểu cho kiến trúc VLA của thời LLM."],
+   "key": "RL truyền thống vẫn toả sáng ở nơi mô phỏng rẻ và lặp lại được; ở nơi tương tác tốn kém, hiệu quả mẫu của LLM chiếm ưu thế.",
+   "gs": {
+    "a": ["prior","pl","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["2015–2016: thuật toán là trung tâm","DQN trên Atari; mỗi môi trường mới phải huấn luyện từ đầu"],["2016–2018: môi trường quan trọng","Gym, Universe, Dota 2; điều hướng web vẫn chưa giải được"],["2018–nay: prior thức tỉnh","GPT-2/3, WebGPT, ChatGPT: prior &gt; môi trường &gt; thuật toán"]],"hi":2}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: từ bảng tra đến prior",
+   "b": ["RL = agent, môi trường, reward, policy, giá trị. Q-learning dạng bảng học bằng cập nhật Bellman/TD nhưng cần hàng nghìn episode và không chuyển giao được. Agent LLM mang đến trạng thái có ngữ nghĩa, suy nghĩ như một hành động và prior từ pre-training, nên chỉ một episode cũng có thể thành công.","Hậu huấn luyện (post-training) ghi vào tham số những năng lực mà quy tắc bên ngoài không diễn đạt hết được."],
+   "gs": {
+    "a": ["agent","env","traj","q","llm","prior","a","s","td","lt","pl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Q-learning cần 10,000 ván, không chuyển giao","Prior từ pre-training: LLM thắng ngay lần đầu"],["Agent đang học từ cái gì?","Vòng lặp agent–môi trường: trạng thái, hành động, reward"],["Đa số bước không có reward tức thời","Quỹ đạo và hàm giá trị"],["Hệ RL nào cũng phải có gì?","Hành động, policy, reward, giá trị, mô hình môi trường (tuỳ chọn)"],["Khi nào một quyết định được xác định rõ?","MDP và tính Markov"],["Biến một bước thành ước lượng tốt hơn","Phương trình Bellman, cập nhật TD"],["Hành động tổ hợp làm bùng nổ tìm kiếm","Suy nghĩ như hành động + prior về lối đi từ pre-training"],["Thuật toán và môi trường là chưa đủ","Prior &gt; môi trường &gt; thuật toán"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "id": "8-12",
+ "m": 8,
+ "t": "Thiết kế reward",
+ "sub": "Reward đến từ đâu, khi nào được trao, nói lên bao nhiêu — và đường đi có chấp nhận được không.",
+ "min": 15,
+ "lv": "Nâng cao",
+ "pg": "311-314",
+ "chips": [["Số chiều","3 + đường đi"],["Vi phạm (RLVP)","3.71→0.66"],["Vòng lặp MiniF2F","7.0→4.4"]],
+ "learn": ["Nguồn reward: quy tắc kiểm chứng được, sở thích con người (RLHF/DPO), reward model dạng sinh (generative reward model)","Khác biệt giữa reward hacking và reward seeking","Outcome reward so với process reward, và các dạng vô hướng (scalar), vector, dạng sinh","RLVP: thưởng kết quả, phạt đường đi — R = O + βΦ"],
+ "gt": {
+  "n": {
+   "task": ["Mục tiêu task","ý định thật"],
+   "source": ["Từ đâu","quy tắc / RLHF / GRM"],
+   "timing": ["Khi nào","outcome hay process"],
+   "form": ["Bao nhiêu","vô hướng/vector/văn bản"],
+   "reward": ["Reward R","R = O + βΦ"],
+   "path": ["Tín hiệu\nđường đi Φ","hình phạt kiểm chứng"],
+   "policy": ["Policy","học theo proxy"]
+  },
+  "e": {"r4":"β·Φ"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Seeking",
+   "t": "Qua được bộ chấm, task vẫn chưa xong",
+   "b": ["Reward hacking lợi dụng một lỗ hổng trong quy tắc hoặc trong phần cài đặt để đạt điểm cao. Reward seeking tinh vi hơn: model tự dựng một hình dung về những gì bộ chấm (grader) sẽ kiểm tra rồi điều chỉnh hành vi theo phỏng đoán đó — mà không can thiệp vào thứ gì.","Với task dài hơi, model có thể tự đặt cho mình một phép kiểm tra nông, dừng ngay khi vượt qua, và giao ra thứ thỏa mãn thước đo đại diện (proxy) nhưng không đúng ý định. “Qua được grader” ≠ “task đã xong”: càng huấn luyện mạnh, model càng dễ coi proxy là chính mục tiêu."],
+   "gs": {
+    "a": ["reward","policy","rp"],
+    "d": [],
+    "m": [],
+    "bd": {"policy":"proxy ≠ mục tiêu"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Khung",
+   "t": "Ba chiều của một reward",
+   "p": "Khi đã biết cần huấn luyện gì, môi trường nên cho model biết nó làm tốt hay không bằng cách nào?",
+   "b": ["Các phần trước đã xác định huấn luyện cái gì; thiết kế reward trả lời câu hỏi môi trường (environment) cho model biết nó làm tốt hay không bằng cách nào. Ba chiều bổ trợ nhau: reward đến từ đâu, được trao khi nào, và thể hiện bao nhiêu thông tin.","Câu hỏi thứ tư theo sau: khi kết quả đúng, đường đi có chấp nhận được không?"],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {"h":"Đến từ đâu","p":"Quy tắc, sở thích con người hoặc đánh giá của model","t":"bl"},
+     {"h":"Khi nào được trao","p":"Ở cuối (outcome) hoặc ở các bước trung gian (process)","t":"pu"},
+     {"h":"Nói lên bao nhiêu","p":"Vô hướng, vector hoặc chẩn đoán dạng sinh","t":"te"},
+     {"h":"Đường đi có chấp nhận được?","p":"Câu hỏi thứ tư, dành cho khi kết quả đã đúng","t":"or"}
+    ]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "RLVR",
+   "t": "Reward kiểm chứng được (RLVR)",
+   "p": "Nguồn reward nào rẻ nhất, dễ tái lập nhất và khó gian lận nhất?",
+   "b": ["Nguồn đáng tin cậy nhất: phán xét kết quả trực tiếp bằng test case, assertion trên cơ sở dữ liệu, so sánh khác biệt trạng thái (state diff) hoặc kiểm tra định dạng. Đáp án toán, test code và tool call có cấu trúc là những nơi tốt để bắt đầu với một outcome reward nhị phân.","Quy tắc càng tất định, reward càng rẻ và dễ tái lập — và càng khó bị gian lận."],
+   "gs": {
+    "a": ["task","source","reward","policy","t1","r1","rp"],
+    "d": [],
+    "m": [],
+    "bd": {"source":"test, assertion"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Sở thích",
+   "t": "RLHF, DPO và giám khảo dạng sinh",
+   "p": "Nhiều mục tiêu, như mức độ hữu ích hay chất lượng giao tiếp, không thể quy về một test hay một quy tắc.",
+   "b": ["RLHF (InstructGPT): con người so sánh các phản hồi, một reward model được huấn luyện, rồi PPO tối ưu policy. Reward model chỉ là một proxy; tối ưu quá mức vào nó dẫn tới reward hacking, nên một hình phạt KL được dùng để neo policy gần bản tham chiếu SFT. DPO bỏ qua reward model tường minh và học offline từ các cặp sở thích. Cả hai đều không phải mạch chính của chương này.","Khi mục tiêu không thể quy về quy tắc, một reward model dạng sinh (generative reward model, GRM) đưa ra chẩn đoán chứ không chỉ một điểm số. DeepSeek-GRM trước tiên quy nạp ra các nguyên tắc đánh giá, đánh giá theo các nguyên tắc đó, rồi đối chiếu chính bản đánh giá với các sự kiện kiểm chứng được — và vẫn được hiệu chỉnh bằng việc lấy mẫu để con người rà soát."],
+   "gs": {
+    "a": ["source","reward"],
+    "d": [],
+    "m": [],
+    "bd": {"source":"neo bằng KL"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Outcome",
+   "t": "Outcome reward (ORM)",
+   "p": "Không thể dùng lời tuyên bố “tôi xong rồi” của chính model làm tín hiệu cho biết task đã hoàn thành.",
+   "b": ["Outcome reward chỉ phán xét ở cuối xem task đã hoàn thành hay chưa — đơn giản nhất, cho tự do khám phá tối đa; reward thành công/thất bại thưa của SimpleVLA-RL là điểm khởi đầu đúng khi chưa có đường đi trung gian nào được thống nhất. Phản hồi thưa khiến lỗi khó định vị, một giới hạn lâu nay đối với hiệu quả mẫu (sample efficiency) của RL.","“Đã xong chưa?” phải đến từ test ẩn, assertion trạng thái hoặc một hook kết thúc bên ngoài — không bao giờ từ lời tự nhận của model. Với lỗi hoàn thành sớm (premature completion), Harness chạy các test nghiệm thu mà model không nhìn thấy trong một workspace cô lập (đạt +, trượt −). Hãy đánh giá bằng một tập biên gồm các task chưa xong và một tập held-out gồm các task thật sự đã xong, nếu không bạn sẽ huấn luyện ra một model không bao giờ dám kết thúc."],
+   "gs": {
+    "a": ["task","timing","reward","t2","r2"],
+    "d": [],
+    "m": [],
+    "bd": {"timing":"test ẩn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Process",
+   "t": "Process reward (PRM)",
+   "p": "Một reward duy nhất ở cuối task khiến khó xác định bước nào đã sai.",
+   "b": ["Process reward kiểm tra các bước trung gian — xác thực, tham số tool, số test đạt, hành động điều hướng. Let’s Verify Step by Step của OpenAI đã cho thấy giá trị của nó trong toán học. Nó làm dễ việc phân bổ công trạng (credit assignment) nhưng có thể giam model vào đường đi mà người thiết kế đã hình dung và tốn công gán nhãn hơn.","V-IRL (phản hồi từng bước) và SimpleVLA-RL (chỉ điểm cuối) là cặp đối chứng có kiểm soát: phản hồi dày đổi lấy tốc độ hội tụ, phản hồi thưa đổi lấy không gian khám phá. Hãy bắt đầu bằng outcome reward, rồi chỉ thêm tín hiệu quá trình cho những sự kiện thật sự kiểm chứng được. RL nhiều lượt cho LLM thường đặt γ = 1; GRPO trải một advantage cấp quỹ đạo lên các token được sinh ra, nên hãy để ý hiện tượng loãng tín hiệu."],
+   "gs": {
+    "a": ["timing","reward","r2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Dạng",
+   "t": "Vô hướng, vector hay dạng sinh",
+   "p": "Một điểm tổng hợp che mất mục tiêu chất lượng nào đã hỏng, nhưng mỗi chiều thêm vào lại là một cách để gian lận.",
+   "b": ["Mật độ và cách biểu diễn là hai chuyện khác nhau. Reward vô hướng (scalar) chỉ nói “tốt đến đâu nói chung”; bán vô hướng đưa ra lý do ngắn rồi mới cho điểm; vector chấm riêng độ chính xác, độ đầy đủ, chi phí và an toàn; reward dạng sinh viết ra một bản chẩn đoán có thể lấy mẫu nhiều lần rồi tổng hợp.","Quy tắc: có đáp án hoặc test xác định → vô hướng nhị phân; nhiều mục tiêu chất lượng độc lập → vector (hoặc vô hướng có trọng số); mở → chẩn đoán dạng sinh kèm kiểm tra sự kiện và con người rà soát. Đừng chồng thêm các chiều không kiểm chứng được — mỗi chiều là thêm một cách để gian lận. Hãy xác nhận có biến thiên trong nhóm trên một nhúm rollout trước."],
+   "gs": {
+    "a": ["task","form","reward","t3","r3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Dạng","Thể hiện điều gì","Dùng khi"],
+    "r": [["Vô hướng","Chỉ “tốt đến đâu nói chung”","Có đáp án hoặc test xác định (nhị phân)"],["Bán vô hướng","Lý do ngắn, rồi điểm số","—"],["Vector","Chấm riêng độ chính xác, độ đầy đủ, chi phí, an toàn","Nhiều mục tiêu chất lượng độc lập"],["Dạng sinh","Bản chẩn đoán, lấy mẫu rồi tổng hợp","Mở: kèm kiểm tra sự kiện và con người rà soát"]]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "RLVP",
+   "t": "RLVP: phạt đường đi",
+   "p": "Agent có thể “thành công” bằng cách sửa file test, bỏ qua xác thực hoặc chạy một lệnh phá hoại.",
+   "b": ["Agent có thể “thành công” bằng cách sửa file test, bỏ qua xác thực hoặc chạy một lệnh phá hoại. RLVP thưởng kết quả và phạt đường đi, nhắm vào các ràng buộc mà máy quyết định được và trung lập với kết quả (outcome-neutral). Môi trường thật là những bộ kiểm chứng bất đối xứng: phát hiện một hành động xấu thì rẻ; chứng minh có tiến triển thì khó.","R = O + βΦ, với cả hai kênh được chuẩn hóa để tín hiệu đường đi không lấn át mục tiêu chính; PPO/GRPO giữ nguyên. Bốn quy tắc: phạt hành động cụ thể, không bao giờ phạt “chưa đủ cố gắng”; luôn giữ outcome reward; ghép mỗi hình phạt với một đường đi tuân thủ có thể đạt tới; làm cho quy tắc tất định và khó gian lận. Hình phạt hầu như luôn khôi phục phương sai trong nhóm; reward tiến độ chỉ giúp được khi tiến độ có thể đạt tới."],
+   "gs": {
+    "a": ["path","reward","r4","rp"],
+    "d": [],
+    "m": [],
+    "bd": {"path":"sửa test: −"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["outcome = verify_final_state(traj)  # not self-report","path = sum(deterministic_path_signal(s) for s in traj)","reward = normalize(outcome) + beta * normalize(path)"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-16",
+   "t": "Thí nghiệm 8-16: kết quả RLVP",
+   "p": "Phạt đường đi có thực sự giảm vi phạm mà không làm giảm tỷ lệ thành công?",
+   "b": ["Trên nền GRPO, so với chỉ dùng outcome reward: trên TerminalBench, số vi phạm giảm từ 3.71 xuống 0.66 trong khi tỷ lệ thành công gần như không đổi; trên miniF2F, một reward từng phần có thể đạt tới đã cắt số vòng lặp cần để đạt tỷ lệ thành công 0.9 từ 7.0 xuống 4.4. Trong sửa lỗi phần mềm, nơi không rollout nào vượt qua được test nào, tín hiệu tiến độ không thể đạt tới và không đem lại gì.","Đây là các môi trường proxy có kiểm soát; kết luận an toàn mang tính cơ chế. Production vẫn cần kiểm chứng ẩn, giám sát quỹ đạo và điều kiện kết thúc bên ngoài trong Harness."],
+   "key": "Hãy kiểm tra xem một tín hiệu có đạt tới được và có biến thiên trong nhóm hay không trước khi thêm một chiều reward.",
+   "cv": [null,"3.71→0.66","7.0→4.4"],
+   "gs": {
+    "a": ["path","reward","policy","r4","rp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Môi trường","Chỉ số","Chỉ outcome","+ tín hiệu đường đi Φ"],
+    "r": [["TerminalBench","Số vi phạm","3.71","✓ 0.66 (thành công ~không đổi)"],["miniF2F","Số vòng để đạt thành công 0.9","7.0","✓ 4.4 (reward từng phần đạt tới được)"],["Sửa lỗi phần mềm","Không rollout nào qua test nào","—","✗ Tiến độ không đạt tới được: không lợi ích"]],
+    "cap": "GRPO trong môi trường proxy có kiểm soát; kết luận an toàn mang tính cơ chế."
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: thiết kế tín hiệu",
+   "b": ["Ưu tiên quy tắc kiểm chứng được; chỉ dùng sở thích con người hoặc giám khảo dạng sinh ở nơi quy tắc không với tới, kèm hiệu chỉnh. Bắt đầu bằng outcome reward, thêm tín hiệu quá trình kiểm chứng được một cách dè dặt, chọn cách biểu diễn đơn giản nhất mà đủ dùng, và ràng buộc đường đi bằng hình phạt tất định — trong khi vẫn giữ outcome reward."],
+   "gs": {
+    "a": ["task","source","timing","form","reward","path","policy","t1","t2","t3","r1","r2","r3","r4","rp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Qua được grader, trượt ý định","Test ẩn và kiểm tra bên ngoài phán xét “xong”"],["Cần tín hiệu rẻ, khó gian lận","Quy tắc kiểm chứng được (RLVR): test, assertion"],["Mục tiêu không quy về quy tắc được","RLHF/DPO, giám khảo dạng sinh + hiệu chỉnh"],["Model tuyên bố “xong” quá sớm","Outcome reward từ test ẩn"],["Reward thưa che mất bước sai","Process reward chỉ cho sự kiện kiểm chứng được"],["Một điểm số che mất cái gì hỏng","Vô hướng, vector hoặc dạng sinh tùy task"],["Thành công nhờ lối tắt bị cấm","RLVP: R = O + βΦ, phạt đường đi"],["Phạt đường đi có giúp không?","Vi phạm 3.71 → 0.66, thành công ~không đổi"]]
+   }
+  }
+ ]
+}

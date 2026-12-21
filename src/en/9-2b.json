@@ -1,0 +1,224 @@
+{
+ "id": "9-2b",
+ "m": 9,
+ "t": "Programs, Parameters &amp; Meta-Levels",
+ "sub": "Compile stable experience into code, internalize what cannot be written down, and eventually optimize the optimizer itself.",
+ "min": 18,
+ "lv": "Advanced",
+ "pg": "332-338",
+ "chips": [["PreAct speedup","8.5-13x"],["LLM calls on replay","0"],["Optimization levels","5"]],
+ "learn": ["The six-stage lifecycle that turns a browser exploration into a verifiable, invalidatable workflow","How self-modification becomes an auditable release process with change contracts","Temporal and spatial composability in DeepSeek Harness (Cordis)","When capabilities belong in parameters, and the five levels of 'updating the update method' including Dream-RSI"],
+ "gt": {
+  "n": {
+   "agent": ["Full Agent","observe-reason-act"],
+   "capture": ["Capture","actions + locators"],
+   "param": ["Parameterize","{recipient} {subject}"],
+   "checks": ["State\nchecks","before / after / final"],
+   "validate": ["Sandbox\nvalidate","reset + full replay"],
+   "library": ["Capability\nlibrary","validated only"],
+   "replay": ["Replay","Playwright, no LLM"],
+   "invalid": ["Invalid\narea","kept for audit"]
+  },
+  "e": {"e_ac":"explore","e_vl":"all pass","e_lr":"match","e_ri":"check fails","e_ia":"fallback"},
+  "g": {"g_cand":"CANDIDATE PIPELINE"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Re-reasoning the same path every time",
+   "b": ["The first time it sends an email, a multimodal Agent finds compose, recipient, subject, body, and send. The next email follows exactly the same path, yet without a stored program the Agent rediscovers it from pixels and DOM, step by step. There is no need to call the model again to rediscover the whole path.","Knowledge, instructions and programs all assume the capability can be adequately represented outside the model, as text, rules or code. Yet capabilities such as medical-image understanding, natural speech prosody, or removing a formulaic 'AI feel' are difficult to compress into a few rules or workflows."],
+   "key": "Some experience should stop being reread and start being executed; some must be internalized because it cannot be written down.",
+   "gs": {
+    "a": ["agent","capture"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"rediscovers every time"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Programs",
+   "t": "Compile experience into programs",
+   "p": "Stable, repetitive, verifiable operations are reasoned out from scratch on every run.",
+   "b": ["When experience describes operations that are stable, repetitive, and verifiable, rereading docs and reasoning each time is wasteful. Compile it into workflows, tools, or Harness code, turning a one-time exploration into a repeatable program.","The modifiable objects go beyond new tools: at the operation layer, parameterized browser workflows and API adapters; at the control layer, routing, retries, circuit breakers, context compression; at the validation layer, parameter checks, state validators, regression tests; at the architecture layer, adding a Reviewer Agent or rewiring planning and execution."],
+   "gs": {
+    "a": ["agent","capture","e_ac"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Operation layer","p":"Parameterized browser workflows, API adapters","t":"bl"},{"h":"Control layer","p":"Routing, retries, circuit breakers, context compression","t":"te"},{"h":"Validation layer","p":"Parameter checks, state validators, regression tests","t":"pu"},{"h":"Architecture layer","p":"Add a Reviewer Agent, rewire planning and execution","t":"or"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Capture",
+   "t": "Capture and parameterize",
+   "p": "How does one browser exploration become a reusable workflow instead of a one-time success?",
+   "b": ["Like recording a spreadsheet macro: the first time an email is sent, a multimodal Agent finds compose, recipient, subject, body, and send. The next email follows the same path, so there is no need to rediscover it from pixels and DOM.","Capture navigation, clicks, typing, and selection with parameters, URL, and locator evidence (XPath, CSS, id, role, aria-label, data-testid). Locators help find an element again; they do not prove the task was done. Then replace literals like test@example.com with {recipient}, {subject}, {content}, leaving stable actions unchanged."],
+   "gs": {
+    "a": ["capture","param","e_cp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["fill(locator='[aria-label=To]', text='{recipient}')","fill(locator='[name=subject]', text='{subject}')","fill(locator='[role=textbox]', text='{content}')"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Validate",
+   "t": "State checks and sandbox validation",
+   "p": "Executing every action is not completing the task, and a first success may be luck.",
+   "b": ["Add checks before and after actions ('send button visible', 'URL belongs to target site') and a final-state check for the whole workflow ('sent list contains the new message'). Executing an action is not completing the task; the final check must read real page or backend state.","A first success yields only a candidate. Reset the sandbox to an independent initial state and replay fully; publish as validated only if all checks pass. If a side-effecting task (send mail, place order) has no safe reset callback, keep it as an auditable candidate, never validate it by repeating in production."],
+   "gs": {
+    "a": ["checks","validate","library","e_pc","e_cv","e_vl"],
+    "d": [],
+    "m": [],
+    "bd": {"validate":"candidate"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Replay",
+   "t": "Match and replay without the LLM",
+   "p": "Calling the LLM step by step on a known workflow is slow; replay must stay fast yet still catch failures.",
+   "b": ["A new task searches the formal library by intent and keywords, extracts current parameters, and executes with Playwright. Replay needs no step-by-step LLM calls but still waits for elements and runs every state check. In PreAct, such programs gave an 8.5-13x end-to-end speedup on repeated tasks.","Without before-action, after-action, and independent pre-storage validation you get a dangerous illusion: 100 percent replay coverage, every button clicked, yet one field was empty and the task never completed."],
+   "gs": {
+    "a": ["library","replay","e_lr"],
+    "d": [],
+    "m": [],
+    "bd": {"replay":"8.5-13x"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Invalidate",
+   "t": "Invalidate and relearn",
+   "p": "When the site or API changes, an old workflow can keep matching silently and report false success.",
+   "b": ["If an element is missing, a state check fails, the API schema changes, or the final state is wrong: stop subsequent actions at once, move the old version from the searchable library to the invalid area, and fall back to the full Agent for fresh exploration. Keep the old file for audit, but never let it match silently.","Experiment 9-5 runs four stages: explore and capture, validation_reset and replay, reuse with new parameters, then change a locator so the old workflow returns fallback_required=True. A baseline that only checks 'actions ran without exceptions' is compared on false-success rate."],
+   "gs": {
+    "a": ["replay","invalid","agent","e_ri","e_ia"],
+    "d": ["e_ri"],
+    "m": [],
+    "bd": {"invalid":"fallback_required"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Self-mod",
+   "t": "Self-modification as a release",
+   "p": "An Agent patching its own code could overwrite the running process or ship unreviewed regressions.",
+   "b": ["An Agent modifying its code never overwrites the running process. Branch from stable, have a Coding Agent write a minimal patch, run static checks, unit tests, security scans, failure replay, and old-task regression, then canary. A Skill guides worktree, Spec, tests, commits, and a PR; the Harness blocks completion if the Agent committed to main or skipped the PR.","Each request is a falsifiable change contract: failure evidence, root cause, target component, change, expected improvement, possible regressions, tests for both. Agentic Harness Engineering adds component-, experience-, and decision-level observability with predicted impact. Self-Harness also feeds successful behavior to preserve and previously rejected modifications."],
+   "gs": {
+    "a": ["capture","param","checks","validate","library"],
+    "d": [],
+    "m": [],
+    "bd": {
+     "capture": "failure cluster",
+     "param": "minimal patch",
+     "checks": "static + tests",
+     "validate": "replay + regress",
+     "library": "canary"
+    }
+   },
+   "s": {"sc":"tline","items":[["Branch","Candidate branch from the stable version"],["Minimal patch","Written by a Coding Agent"],["Checks","Static checks, unit tests, security scans"],["Replay + regress","Failure replay, old-task regression"],["Canary","Only then a version eligible for canary"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "Tools",
+   "t": "Tool creation and safety gates",
+   "p": "A self-made tool or patch can be unsafe, fix the wrong layer, or approve its own release.",
+   "b": ["Alita: asked for the number after dinosaurs first appear in a YouTube 360 VR video narrated by Gollum's voice actor, the Agent noticed it could not read subtitles, found and tested youtube-transcript-api, wrapped it as a tool, and extracted 100000000. A new tool enters the library only after safety scans, tests, and successful reuse.","Experiment 9-6: errors marked retryable=false were retried repeatedly. Adding a Prompt sentence is the wrong layer; the candidate patches retry_policy.py, must stop non-retryable calls yet keep transient-timeout retries, and may only write to an isolated directory. Experiment 9-7: a gpt-4o-mini confirmation-gate candidate failed replay and one-time-token checks and was rejected."],
+   "key": "The patch-generating Agent must never modify stable code, validators, audit logs, or the gate that approves its own release.",
+   "gs": {
+    "a": ["checks","validate"],
+    "d": ["e_vl"],
+    "m": [],
+    "bd": {"validate":"reject_candidate"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "dsh",
+   "t": "DeepSeek Harness: all plugins",
+   "p": "Self-evolution adds and removes components at run time; a removed component must leave no residue.",
+   "b": ["Its foundation paper, Cordis, notes conventional composition is static; self-evolution is dynamic composition. Temporal composability: can every change a component made be undone when it is removed? Spatial composability: can components declare and resolve dependencies and react when they change? Cordis lifts effects into reversible effects (each transformation carries a tracked inverse) and coeffects into reactive coeffects.","So dsh makes model adapters, tool registries, session logs, and even the main loop plugins, with no privileged human-only kernel. But model-written plugins live only in memory; persistence needs the worktree-plus-PR route. And changing visible tools or Prompt fragments invalidates the KV Cache from that prefix onward."],
+   "key": "The ceiling of self-evolution depends not on how well the model writes code, but on how composable its host system is.",
+   "gs": {
+    "a": ["library","replay"],
+    "d": [],
+    "m": [],
+    "bd": {"library":"load / unload","replay":"reversible"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Params",
+   "t": "Encoding experience in parameters",
+   "p": "Perception, prosody and style are difficult to compress into a few rules or workflows.",
+   "b": ["Medical-image understanding, natural speech prosody, removing a formulaic 'AI feel', and long-horizon planning are difficult to compress into a few rules or workflows; they need post-training. Curly-quote placement sits between: code parses syntax, a Skill states exceptions, training internalizes the pattern.","Representation, not stability, picks the medium: new imaging equipment may still need LoRA, while a long-stable transfer-approval rule still needs server-side code. Turn evaluated trajectories into data: demonstrations for SFT, preferences into pairs, reliable rewards for RL. Strip private data, filter errors, keep an independent regression set, and check for forgetting afterward."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": ["capture","param","checks","validate","library","replay","invalid"],
+    "bd": {"agent":"SFT / pairs / RL"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Meta",
+   "t": "Updating the update method",
+   "p": "Optimizing only artifact content leaves the method that produces it fixed, and full rewrites erase rare details.",
+   "b": ["An orthogonal axis: optimize artifact content, or the method that produces it? Five levels: individual rule or memory, structured context, workflow, Harness code, optimizer code. Content edits have a small blast radius and should be the default, but repeated full rewrites erase rare details; ACE keeps context as entries with stable IDs, merged and deduplicated deterministically.","Meta Context Engineering separates an inner loop (optimize context) from an outer loop (modify search, selection, filtering, formatting). AFlow searches workflows as code graphs; Meta-Harness has a Coding Agent inspect Harness source, scores, and trajectories. Code plus its evaluation history becomes an object of continual search."],
+   "gs": {
+    "a": ["param","checks"],
+    "d": [],
+    "m": [],
+    "bd": {"param":"content","checks":"method"}
+   },
+   "s": {"sc":"layers","items":[["Individual rule or memory","Content edits: small blast radius, the default"],["Structured context","MCE: outer loop edits search, selection, filtering, formatting"],["Workflow","AFlow searches workflows as code graphs"],["Harness code","Meta-Harness: a Coding Agent inspects source, scores, trajectories"],["Optimizer code","The code that generates candidate solutions"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "Dream-RSI",
+   "t": "Dream-RSI: history as simulator",
+   "p": "Rerunning the Agent and evaluator for every candidate exploration policy is costly.",
+   "b": ["Optimizing an exploration policy is costly if each candidate reruns the Agent and evaluator. Dream-RSI stores a finished discovery process as a discovery tree (each node: workspace snapshot, artifact, diagnostics, score) and replays it. The policy uses the online interface and sees only the subtree expanded so far, so it cannot peek ahead.","Loop: online exploration grows trees, the replay world pools them, offline dreaming edits policy code and compares quality, cost, and parallelism. Keeping the current policy guarantees no worse average replay score, but only within that history. It is not a fifth medium: the output is still Harness code."],
+   "gs": {
+    "a": ["library","replay","e_lr"],
+    "d": [],
+    "m": [],
+    "bd": {"library":"discovery trees","replay":"offline dreaming"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap and the Hermes test",
+   "b": ["Programs: capture, parameterize, check state, validate in a reset sandbox, replay, and invalidate on failure. Self-modification is a gated release with a change contract. Parameters hold what text and code cannot. The meta axis optimizes how artifacts are made, using replayable history.","Experiment 9-8 gave Hermes all ten chapters and its own source. It chose to turn outcomes into conservative learning signals; three independent reviews rejected it for data-format, path, and counting mismatches, and the fourth accepted. Rejection was part of the loop. That does not prove better downstream success; that needs an ablation."],
+   "gs": {
+    "a": ["capture","param","checks","validate","library","replay","invalid","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Same path rediscovered every run","Compile stable experience into programs"],["Literal recordings don't generalize","Capture with locators; parameterize literals"],["Ran every action, task still not done","State checks + replay in a reset sandbox"],["Step-by-step LLM calls are slow","Match and replay without the LLM: 8.5-13x"],["Changed site, silent false success","Invalidate, move to invalid area, fall back"],["Self-patching risks the live system","Change contract, PR, tests, canary release"],["Removed components leave residue","Composable host: reversible effects (Cordis)"],["Capabilities hard to put into rules or code","Post-training: SFT, preference pairs, RL"],["The update method itself is fixed","Meta levels; replay history (Dream-RSI)"]]
+   }
+  }
+ ]
+}

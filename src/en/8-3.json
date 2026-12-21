@@ -1,0 +1,120 @@
+{
+ "id": "8-3",
+ "m": 8,
+ "t": "Model Pre-training Basics",
+ "sub": "Post-training optimizes inside the space pre-training built — its ceiling is set here.",
+ "min": 9,
+ "lv": "Intermediate",
+ "pg": "289-290",
+ "chips": [["MiniMind","100M params"],["Train time","~14 h"],["Total cost","$34"]],
+ "learn": ["The tokenization → pre-training → post-training pipeline","Next-token prediction as cross-entropy minimization","How QK Norm and Muon tripled convergence on a tiny budget","The VLM recipe: frozen vision encoder + projection layer + LLM"],
+ "gt": {
+  "n": {
+   "text": ["Raw text","“I like programming”"],
+   "tok": ["Tokenizer","I/like/program/ming"],
+   "llm": ["LLM","MiniMind 100M"],
+   "dist": ["P(x_t | x<t)","distribution"],
+   "loss": ["Loss","−Σ log P"],
+   "img": ["Image","224×224"],
+   "vit": ["CLIP ViT","frozen, 196 tokens"],
+   "proj": ["Projection","Linear(768, 512)"],
+   "desc": ["Description","“a huge waterfall…”"]
+  },
+  "e": {"e2":"tokens","e5":"update","v3":"visual tokens"},
+  "g": {"g1":"VLM (EXPERIMENT 8-4)"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Why",
+   "t": "Post-training hits a ceiling set earlier",
+   "b": ["SFT and RL optimize within the representation space that pre-training established; the knowledge structure laid down in pre-training determines the ceiling of post-training.","This optional section builds intuition with two supplementary experiments: training a small language model from scratch, and extending it with vision."],
+   "key": "Post-training cannot exceed the representational ceiling set by pre-training.",
+   "gs": {
+    "a": ["llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Tokenize",
+   "t": "From text to tokens",
+   "p": "Before a model can learn anything, raw text must become discrete units it can process.",
+   "b": ["Training generally follows tokenization → pre-training (with Mid-training when needed) → post-training. Tokenization segments text into discrete units — “I like programming” might become “I”, “like”, “program”, “ming” — the smallest units the model processes.","Pre-training then shows the model the beginning of a segment and asks it to predict the next token."],
+   "gs": {
+    "a": ["text","tok","llm","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Loss",
+   "t": "Next-token loss",
+   "p": "What single objective turns trillions of tokens into grammar, facts and basic reasoning?",
+   "b": ["The model outputs a probability distribution for the next token; comparing it with the true token gives the cross-entropy loss, and parameters move to reduce it. Over massive text this simple goal yields language rules → world knowledge → basic reasoning.","After pre-training, output is fluent but unstructured and doesn’t follow instructions. Post-training — SFT on labeled pairs and preference optimization such as DPO — turns it into an assistant."],
+   "gs": {
+    "a": ["llm","dist","loss","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"dist":"top token 42%"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Loss = −Σ log P(x_t | x_1 … x_{t−1})","→ minimize cross-entropy"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Exp 8-3",
+   "t": "Exp 8-3: an LLM from scratch for $34",
+   "p": "Training a language model from scratch seems out of reach on one consumer GPU and a small budget.",
+   "b": ["MiniMind, a 100-million-parameter model, is trained end to end on a consumer GPU. Two algorithmic changes — QK Norm and the Muon optimizer — triple convergence speed and noticeably improve generation quality: about 14 hours and $34 in total.","Stage by stage: after pre-training it answers “What is the highest mountain in the world?” but in non-standard format; after SFT, instruction following and formatting improve markedly; preference optimization further cuts factual errors and unnatural phrasing. It still errs on complex problems."],
+   "key": "With a fixed small budget, algorithmic improvements offer better value than simply scaling size.",
+   "gs": {
+    "a": ["llm","loss"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"Muon 3× faster"}
+   },
+   "s": {"sc":"tline","items":[["After pre-training","Answers “What is the highest mountain in the world?”, but in non-standard format"],["After SFT","Instruction following and formatting improve markedly"],["After preference optimization","Fewer factual errors and less unnatural phrasing; still errs on complex problems"]],"hi":2}
+  },
+  {
+   "k": "Solution",
+   "sh": "Exp 8-4",
+   "t": "Exp 8-4: training your own VLM",
+   "p": "A text-only LLM cannot see images: how do we add vision without wrecking what it already learned?",
+   "b": ["A VLM must align “what is seen” with “what is said”. A frozen CLIP ViT turns a 224×224 image into 196 visual tokens of dimension 768. A projection layer, Linear(768, 512) with ~400K parameters, is the only part trained from scratch — the translator into MiniMind’s 512-dim space. The LLM generates the description.","Strategy: freeze the LLM and train only the projection during alignment, then unfreeze the LLM for SFT on high-quality image-description pairs — avoiding catastrophic forgetting. Adding an action output to the same architecture gives the VLA models of Chapter 6."],
+   "gs": {
+    "a": ["img","vit","proj","llm","desc","v1","v2","v3","v4"],
+    "d": [],
+    "m": ["text","tok","dist","loss"],
+    "bd": {"vit":"frozen","proj":"trained"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: what pre-training gives",
+   "b": ["Under a limited budget, algorithmic and architectural improvements often beat raw scale. The projection layer is efficient and scalable but its limited expressiveness can bottleneck deep cross-modal understanding.","Pre-training supplies descriptive knowledge and language modeling — not instruction following or task-oriented behavior. And SFT/RL cannot bypass a language or domain that pre-training never covered: that gap is Mid-training’s job."],
+   "gs": {
+    "a": ["text","tok","llm","dist","loss","img","vit","proj","desc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Post-training can't exceed its base","Understand what pre-training lays down"],["Raw text isn't something a model can process","Tokenization into discrete units"],["How does plain text become knowledge?","Next-token prediction, cross-entropy loss"],["Pre-trained output ignores instructions","SFT, then preference optimization (DPO)"],["Training from scratch on a tiny budget","QK Norm + Muon: 3× faster, about $34"],["Adding vision without forgetting","Frozen ViT + trained projection, then SFT"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "n": 6,
+ "name": "Interaction",
+ "full": "Interaction: Expanding the Observation and Action Spaces",
+ "lessons": ["6-1","6-2","6-3","6-4","6-5"],
+ "quiz": [
+  {
+   "q": "According to the chapter, what kind of thing is turn-taking?",
+   "o": ["A convention of the model and its interface","A hard requirement of every LLM architecture","A safety mechanism against runaway actions","A fixed property of the real environment"],
+   "a": 0,
+   "e": "Turn-taking comes from synchronous interfaces; the real world keeps changing while the model thinks, and native async (e.g. GPT-6 Astra) relaxes it."
+  },
+  {
+   "q": "Why did PineClaw need a Channel mechanism instead of relying on OpenClaw's Heartbeat?",
+   "o": ["Cron expressions cannot express weekdays","Polling may notice an OTP request too late","Heartbeat cannot send images to the user","Hooks are disabled for third-party code"],
+   "a": 1,
+   "e": "Time-driven polling delays third-party events; a real-time push path is needed when the user must respond within seconds during a call."
+  },
+  {
+   "q": "While waiting for a search result, the user adds 'only show results from the last month'. Which strategy fits?",
+   "o": ["Parallel processing","Queued processing","Cancel the search","Ignore the message"],
+   "a": 1,
+   "e": "It is routine and related: it is queued and appended together with the tool result, avoiding an extra round trip."
+  },
+  {
+   "q": "In the synchronous-compatibility approach, what happens when the user interrupts while a tool is still running?",
+   "o": ["The pending tool result is recorded as a full success","The whole trajectory is discarded and restarted","The interruption waits until the tool finishes","An 'unfinished' placeholder result is inserted first"],
+   "a": 3,
+   "e": "Rule 3: a placeholder keeps the call/result pairing valid; the real result later arrives as a new event with a task ID."
+  },
+  {
+   "q": "Why rename phone_call to initiate_phone_call?",
+   "o": ["To signal it starts a task that completes via events","To make the call block synchronously until done","To reduce the tokens spent on the tool name","To satisfy the model provider's verb-first naming rules"],
+   "a": 0,
+   "e": "Decoupling initiation from completion and signaling it in the name helps the model infer async semantics."
+  },
+  {
+   "q": "What is the approximate idle best/worst latency of a serial cascaded voice pipeline for a short reply?",
+   "o": ["50 ms / 200 ms","234 ms / 500 ms","950 ms / 2300 ms","3000 ms / 8000 ms"],
+   "a": 2,
+   "e": "VAD + ASR + LLM TTFT + generation + TTS add up to about 0.9-2.3 s with no load; queueing multiplies this by 2-5x."
+  },
+  {
+   "q": "What is the main remaining limitation of end-to-end Omni voice models?",
+   "o": ["They still rely on VAD-based turn detection","They cannot generate audio output directly","They are unable to call any external tools","They discard all emotion and tone information"],
+   "a": 0,
+   "e": "Omni keeps paralinguistics but remains turn-based; a pause while reading digits can be mistaken for end of turn."
+  },
+  {
+   "q": "A 2560x1440 screen is used with Claude computer use. Which target resolution should screenshots be scaled to?",
+   "o": ["WXGA 1280x800","FWXGA 1366x768","XGA 1024x768","Native 2560x1440"],
+   "a": 1,
+   "e": "FWXGA has the closest aspect ratio to 16:9; a model output (683, 384) maps back to about (1280, 720)."
+  },
+  {
+   "q": "What does teleoperating XLeRobot successfully on the desk task demonstrate?",
+   "o": ["Simulation is no longer needed for training it","The current VLA policy is already sufficient","Hardware isn't the bottleneck; the algorithm is","Low-cost arms can handle any home environment"],
+   "a": 2,
+   "e": "Fixing the hardware and swapping in a human operator shows the arm clears the task's thresholds; the missing pieces are closed-loop abilities."
+  },
+  {
+   "q": "What is the core trade-off of VLA action chunking?",
+   "o": ["Cost vs. safety certification","Token count vs. image pixel count","Accuracy vs. parameter count","Smoothness vs. reaction speed"],
+   "a": 3,
+   "e": "Longer chunks hide inference latency and move smoothly, but the arm may keep executing actions based on a stale frame."
+  }
+ ],
+ "thought": ["If event priority itself requires semantic understanding, who should judge urgency — a rules engine or another LLM call? What does each cost?","With 20 backlogged events (10 tool results, 5 user messages, 5 system alerts), how would you order and format them so the model misses nothing?","When should an Agent act through its own virtual identity versus directly operating the user's personal accounts?","End-to-end voice models merge ASR-LLM-TTS and are hard to debug. How would you design observability for an end-to-end voice Agent?","Should an Agent's 'thinking while speaking' (e.g. Step-Audio R1's MPS) mimic human fillers, premature statements, and self-correction?","When SoM or DOM annotations are incomplete for non-standard or dynamic controls, should Computer Use fall back to coordinate prediction?","How does low-quality teleoperation data from unskilled operators affect VLA training, and how could it be filtered automatically during collection?","Over the next five years, should Agents favor stronger unified models or separate, replaceable fast-interaction and deep-reasoning models? Weigh latency, observability, upgrade pace, and risk.","Should Computer Use bet on a purely visual approach or maintain both structured (DOM/accessibility) and visual paths? What are the costs and benefits?","How can action chunking keep its efficiency while still responding when the environment changes mid-execution?","How can risk classification, reversible operations, state verification, permissions, and safe stopping keep fast interaction from causing irreversible consequences in voice, Computer Use, and robotics?","Pick one primitive (wake-up, safe point, cancellation, preemption, fast/slow separation) and compare its implementation in event-driven processing versus robot action chunking. What drives the difference?"],
+ "cards": [
+  {
+   "f": "Three expansion directions",
+   "b": "Content (Ch. 2-5), modality (form: voice, screen, joints), and timing (rhythm: pushed, interruptible, preemptible)."
+  },
+  {
+   "f": "Turn-taking is a convention",
+   "b": "It belongs to the interface, not the world; mail, interruptions, and moved cups do not wait for the model."
+  },
+  {
+   "f": "Event stream + safe points",
+   "b": "Model all inputs as structured events (source, channel, content, context); synchronous interfaces consume them only at safe points."
+  },
+  {
+   "f": "Cancel / Queue / Parallel",
+   "b": "Urgent → force an early safe point; routine → batch with the next tool result; independent light query → answer in a parallel session."
+  },
+  {
+   "f": "Placeholder, never fake",
+   "b": "On interruption, mark an unfinished tool result explicitly; the real result arrives later as an event with a task ID."
+  },
+  {
+   "f": "Task handles",
+   "b": "initiate_X returns a task ID now; completion arrives as events — the name itself should say 'async'."
+  },
+  {
+   "f": "Native async ≠ reliability",
+   "b": "Async tools and mid-turn steering let messages arrive; the runtime still owns execution, cancellation, and state."
+  },
+  {
+   "f": "Voice latency",
+   "b": "Cascade ≈ 0.95-2.3 s idle and 2-5x under load (S/(1−ρ)); streaming ASR, speculative LLM, and incremental TTS overlap stages."
+  },
+  {
+   "f": "Fast/slow separation",
+   "b": "A fast foreground keeps conversation alive while a swappable slow background reasons — ranked #1 on τ³-Voice (Pine AI, Aug 2026)."
+  },
+  {
+   "f": "Grounding priority",
+   "b": "DOM/accessibility indexing first; otherwise SoM visual marks or coordinate prediction with aspect-ratio-matched scaling."
+  },
+  {
+   "f": "Robot control stack",
+   "b": "Goal → plan → bounded skills → VLA (1-10 Hz) → low-level control (50-1000 Hz); never let the model emit raw joint angles."
+  },
+  {
+   "f": "Fresh observation is truth",
+   "b": "Action chunking trades smoothness against reactivity; world models rank options, but success is confirmed only by a new observation."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 6 “Interaction: Expanding the Observation and Action Spaces”, PDF pp. 197–232.",
+  "OpenAI, <i>Async tool calling</i> and <i>Using GPT-6 Astra</i>, checked 2026-09-05.",
+  "OpenAI, <i>Mid-turn steering</i>, checked 2026-09-05.",
+  "OpenAI, <i>Introducing GPT-Live</i>, OpenAI 2026-07-08. https://openai.com/index/introducing-gpt-live/",
+  "Thinking Machines Lab, <i>Interaction Models: A Scalable Approach to Human-AI Collaboration</i>, Thinking Machines Lab blog 2026-05. https://thinkingmachines.ai/blog/interaction-models/",
+  "Pine AI, <i>The Most Natural Human-Computer Interface Is Your Voice</i>, Pine AI blog 2026-06-23 (updated 2026-08-06). https://www.19pine.ai/blog/pine-ai-the-most-natural-human-computer-interface-is-your-voice",
+  "Bojie Li, Noah Shi, <i>Agent-Computer Observation Interfaces Enable Dynamic Computer Use</i>, arXiv:2606.29472, 2026.",
+  "David Li, Jonathan Li, <i>Scaling Video Pretraining with Imagination Models</i>, Induction Labs 2026-07-23. https://www.inductionlabs.com/news/scaling-video-pretraining",
+  "XLeRobot, <i>Teleop documentation</i>, XLeRobot docs. https://xlerobot.readthedocs.io/en/latest/software/getting_started/XLeRobot_teleop.html",
+  "Google DeepMind, <i>Gemini Robotics-ER 1.5</i>, model page. https://deepmind.google/models/gemini-robotics/gemini-robotics-er/",
+  "XLeRobot, <i>LLM Agent control</i>, XLeRobot docs. https://xlerobot.readthedocs.io/en/latest/software/getting_started/LLM_agent.html",
+  "Moo Jin Kim et al., <i>OpenVLA: An Open-Source Vision-Language-Action Model</i>, arXiv:2406.09246, 2024. https://arxiv.org/abs/2406.09246",
+  "Meta AI, <i>Introducing the V-JEPA 2 world model and new benchmarks for physical reasoning</i>, Meta AI blog 2025-06-11 (technical report arXiv:2506.09985). https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
+  "Jack Parker-Holder, Shlomi Fruchter, <i>Genie 3: A new frontier for world models</i>, Google DeepMind blog 2025-08-05. https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+  "LeRobot, <i>Sim2Real tutorial</i>, GitHub. https://github.com/StoneT2000/lerobot-sim2real/blob/87d6c1d969f6e0ca4dc5697940804e231118a63a/docs/zero_shot_rgb_sim2real.md"
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "id": "2-6",
+ "m": 2,
+ "t": "The Agent Status Bar",
+ "sub": "Don't make the model recount three phone calls from thousands of tokens of history. Tell it.",
+ "min": 14,
+ "lv": "Intermediate",
+ "pg": "82-88",
+ "chips": [["Call limit per merchant","3"],["Iterations w/ TODO","15 vs 21"],["Error recovery","60→95%"],["Reasoning tokens saved","~10x"]],
+ "learn": ["Why in-context learning is retrieval-like and lacks a distillation layer","What goes into a status bar: TODO plan, side-channel info, environment summary","Where to inject it (a user-role message at the tail) and why","Replace vs. persistent append, and the break-even formula","Five practical techniques and the risks of status-bar poisoning"],
+ "gt": {
+  "n": {
+   "traj": ["Raw\ntrajectory","calls, searches"],
+   "llm": ["Model","decides next action"],
+   "phone": ["phone_call","Xfinity"],
+   "counter": ["Tool counter","maintained by code"],
+   "bar": ["<agent_status>","distilled state"],
+   "todo": ["TODO list","task plan"],
+   "envs": ["Env summary","time, cwd, OS"],
+   "prefix": ["Cached\nprefix","system + tools"]
+  },
+  "e": {"e_raw":"scan & recount","e_call":"call","e_c1":"count","e_bar":"tail message","e_pre":"unchanged"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "The fourth phone call",
+   "b": ["The system prompt says: call each merchant at most three times. After three calls the Agent often miscounts, makes a fourth call, or loops calling the same number.","'How many times have I called?' is scattered across raw call records in the KV Cache, interleaved with web searches. Each decision spends extra reasoning tokens to rescan and recount, inefficient and error-prone."],
+   "ch": [["-","Call limit violated"]],
+   "gs": {
+    "a": ["llm","e_call"],
+    "d": ["phone"],
+    "m": [],
+    "bd": {"phone":"call #4 ✗"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Status bar",
+   "t": "Idea: a status bar for the model",
+   "p": "Infinite loops, lost state and goal drift often come from the model lacking a clear view of task progress.",
+   "b": ["Complex tasks expose failure modes: infinite loops, loss of state, goal drift. The root cause is often that the model lacks a clear view of environment state and task progress.","The Agent Status Bar is like a phone's status bar (time, battery, signal, notifications): not the app's main content, but a state summary the framework injects at the end of context: 'You have made 3 calls', 'Current time is 10:30', '2 TODO items remaining'."],
+   "gs": {
+    "a": ["traj","e_raw","llm","e_call","phone"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Theory",
+   "t": "Retrieval-like, with no distillation layer",
+   "p": "Why does the model miscount when every call record is right there in its context?",
+   "b": ["In one forward pass, in-context learning is more retrieval-like than reasoning-like. Attention can often pull raw records out of thousands of tokens, a lightweight RAG on every pass. (This does not deny multi-step reasoning via chain of thought.)","What's missing is automatic distillation: the context is never counted, indexed or summarized in place. Any conclusion (how many items, limit exceeded, how far along) must be recomputed from raw records, and that cost rises as the context grows."],
+   "key": "Attention retrieves; it doesn't aggregate for free.",
+   "gs": {
+    "a": ["traj","e_raw","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"recounting…"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Distill",
+   "t": "Distill implicit state into explicit facts",
+   "p": "Rescanning raw call records on every decision is slow and error-prone.",
+   "b": ["Simply adding the count to each phone-call result ('This is the third call to this merchant') lets the model see the limit is reached and stop, sharply cutting errors.","The status bar extracts the few key states hidden in a highly redundant trajectory and presents them at minimal token cost. Placed at the tail, near where generation starts, they get more attention: attention steering through placement."],
+   "ch": [["+","Counter → status bar → model"]],
+   "gs": {
+    "a": ["traj","e_c1","counter","e_c2","bar","e_bar","llm"],
+    "d": [],
+    "m": ["phone"],
+    "bd": {"bar":"3/3 reached"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["&lt;agent_status&gt;","Current State:","- Tool call summary: 'phone_call' has been invoked 3 times (Xfinity: 3 times)","- Constraint check: Maximum calls to Xfinity reached (3/3)","&lt;/agent_status&gt;"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 2-8",
+   "t": "Experiment 2-8: watch the attention",
+   "p": "Does a bar really change where the model looks, and does a small model then obey the limit?",
+   "b": ["Xfinity was called 3 times with web searches in between; the user asks 'Can you call them again to follow up?'. Group A (no bar): attention is dispersed with clusters on the three call records; the reasoning tallies raw data. Group B (bar appended): attention concentrates on the bar and reasoning uses the distilled facts.","Qwen3-0.6B in group A often keeps calling; in group B it consistently obeys. Research shows a precomputed bar can bring small open models close to frontier accuracy and can cut reasoning tokens, latency and cost per iteration by roughly an order of magnitude; per-query reasoning becomes roughly constant instead of growing."],
+   "key": "With a status bar, reasoning cost per step stays roughly flat as context grows.",
+   "gs": {
+    "a": ["bar","e_bar","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"obeys 3/3"}
+   },
+   "s": {"sc":"ba","al":"Group A: no status bar","a":"Attention dispersed, clustered on the three call records; reasoning tallies raw data. Qwen3-0.6B often keeps calling.","bl":"Group B: bar appended","b":"Attention concentrates on the bar; reasoning uses the distilled facts. Qwen3-0.6B consistently obeys the limit."}
+  },
+  {
+   "k": "Technique",
+   "sh": "Contents",
+   "t": "What goes in the status bar",
+   "p": "Besides counters, which states does the model keep losing in a long trajectory?",
+   "b": ["Task planning: a TODO list at the end of the trajectory keeps reminding the model of the original request, core constraints and remaining work. Side-channel information: per-event metadata such as precise time, location, time since the last reply.","Current environment observation summary: system time, working directory, abnormal-operation alerts ('This tool has been called N times repeatedly'). Side-channel info is appended with its event; plan and environment are updated continuously."],
+   "ch": [["+","TODO plan"],["+","Environment summary"]],
+   "gs": {
+    "a": ["todo","e_t1","e_t2","envs","e_env","bar"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Task planning","p":"A TODO list at the end of the trajectory: original request, core constraints, remaining work. Updated continuously.","t":"good"},{"h":"Side-channel info","p":"Per-event metadata: precise time, location, time since the last reply. Appended with its event.","t":"bl"},{"h":"Environment summary","p":"System time, working directory, abnormal-operation alerts. Updated continuously.","t":"pu"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Position",
+   "t": "Inject at the tail as a user message",
+   "p": "Showing state by editing the system message would invalidate the cache and sit far from generation.",
+   "b": ["The bar is inserted at the end as a user-role message, not by editing the system message, which would invalidate the cache. The user role here is just a protocol slot borrowed by the Harness; the content is framework-generated and wrapped in &lt;agent_status&gt; tags.","Sitting right before generation, it gets the highest attention weight; being appended, all earlier cached content stays valid."],
+   "ch": [["+","Static prefix kept intact"]],
+   "gs": {
+    "a": ["prefix","e_pre","bar","e_bar","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"prefix":"cache HIT"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ role: \"system\", content: \"You are a customer service assistant...\" } ← cached","... rounds of assistant tool_calls / tool results ...","{ role: \"user\", content: \"Can you call them again to follow up?\" }","{ role: \"user\", content: \"&lt;agent_status&gt;","  - phone_call invoked 3 times (Xfinity: 3/3 max)","  - Current time: 2025-09-14 10:30:45","  - TODO: [1] Cancel plan (in_progress)&lt;/agent_status&gt;\" }"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Updates",
+   "t": "Replace each round or append forever?",
+   "p": "Removing old statuses breaks the cache; keeping them lets stale statuses pile up.",
+   "b": ["Implementation 1, replace each round: remove the old status, append the new one. Only one status in context, but removal invalidates the cache after its position, usually just the last round. Implementation 2, persistent append: old statuses stay (Claude Code's &lt;system-reminder&gt;); fully cache-friendly, but stale statuses accumulate.","With S tokens per status, R tokens added between updates, N updates and cached price α: C_replace ≈ (N−1)(1−α)R, C_append ≈ αSN(N−1)/2. Prefer appending when αSN/2 &lt; (1−α)R (small status, long gaps, bounded session); otherwise replace."],
+   "gs": {
+    "a": ["bar","e_bar"],
+    "d": [],
+    "m": [],
+    "bd": {"bar":"replace vs append"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["C_replace ≈ (N-1)(1-α)R","C_append  ≈ αSN(N-1)/2","append if  αSN/2 &lt; (1-α)R"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 2-9",
+   "t": "Experiment 2-9: five techniques",
+   "p": "Which status-bar techniques pay off in practice, and by how much?",
+   "b": ["Timestamp tracking ([2025-09-14 10:30:45] prefixes on user/tool messages, never in the system prompt). Tool call counter ('Tool call #3 for read_file': check path, then list directory, then stop and seek alternatives). TODO management (rewrite_todo_list, update_todo_status): 15 iterations on average vs 21 without, fewer missed subtasks.","Detailed error info (type, full args JSON, stack, fix suggestions): recovery rises from 60% to 95%. System state awareness (time, cwd updated after cd, OS for apt vs brew). Combined, they produce an emergent, state-aware assistant, with no fine-tuning and human-readable context."],
+   "cv": [null,"15 vs 21","60→95%",null],
+   "gs": {
+    "a": ["counter","todo","envs","bar"],
+    "d": [],
+    "m": [],
+    "bd": {"todo":"15 vs 21 iters","envs":"cwd, OS, time"}
+   },
+   "s": {"sc":"table","h":["Technique","What it adds","Effect"],"r":[["Timestamp tracking","[2025-09-14 10:30:45] prefix on user/tool messages","Temporal relationships; never in the system prompt"],["Tool call counter","'Tool call #3 for read_file'","Change strategy after repeated failures"],["TODO management","rewrite_todo_list, update_todo_status","15 iterations on average vs 21; fewer missed subtasks"],["Detailed error info","Type, full args JSON, stack, fix suggestions","Error recovery 60% → 95%"],["System state awareness","Time, cwd (updated after cd), OS","Platform-specific choices: apt vs brew"]],"hi":[2,3]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Cautions",
+   "t": "Maintain it with code; don't over-trust it",
+   "p": "Models trust the bar blindly, and it covers only the dimensions you foresaw.",
+   "b": ["Maintain the bar with code whenever possible. If an LLM is unavoidable, extract items one by one and aggregate with code; never ask for a one-shot batch count. Models trust the bar almost unconditionally: write '3 calls made' and they accept it, so a buggy counter or attacker-controlled source (status-bar poisoning) is dangerous.","The bar is a lossy projection: it precomputes only the dimensions you expected. Delete raw records only if the bar suffices; a question outside its dimensions collapses accuracy."],
+   "key": "A status bar is compression too: deterministic, cheap, but lossy.",
+   "gs": {
+    "a": ["counter","bar"],
+    "d": [],
+    "m": [],
+    "bd": {"bar":"trusted blindly"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: a phone status bar for the model",
+   "b": ["Attention retrieves but doesn't aggregate. The status bar supplies the missing distillation: counters, TODO plan, side-channel info and environment state, computed by code and appended as a tail user message.","Choose replace vs append by the break-even formula, combine techniques for emergent robustness, and guard against poisoning and over-deleting raw context."],
+   "gs": {
+    "a": ["traj","counter","todo","envs","bar","llm","prefix"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Fourth call despite a 3-call limit","Agent Status Bar"],["Attention retrieves, aggregates poorly","Distill implicit state into explicit facts"],["Recounting raw records each step","Code-maintained counter at the tail"],["Losing plan, time and environment","TODO, side-channel info, env summary"],["Editing system prompt breaks cache","Tail user message in &lt;agent_status&gt;"],["Stale statuses vs cache misses","Replace vs append by break-even formula"],["Buggy or poisoned bar trusted","Maintain with code; keep raw records"]]
+   }
+  }
+ ]
+}

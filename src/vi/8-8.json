@@ -1,0 +1,161 @@
+{
+ "id": "8-8",
+ "m": 8,
+ "t": "RL một lượt: ghi nhớ và khái quát hoá",
+ "sub": "Cùng nhiệm vụ, cùng model, cùng ngân sách — chỉ phương pháp huấn luyện thay đổi, và kết quả OOD rẽ hai ngả.",
+ "min": 14,
+ "lv": "Nâng cao",
+ "pg": "299-302",
+ "chips": [["OOD hình ảnh của RL","+17.6 pp"],["OOD hình ảnh của SFT","−9.9 pp"],["Độ dài AdaptThink","−67.9%"]],
+ "learn": ["Trực giác tối thiểu về policy gradient, cơ chế clip của PPO và so sánh trong nhóm của GRPO","AdaptThink học khi nào không cần suy nghĩ ra sao — và các con số của nó thật sự cho thấy gì","Thiết kế GeneralPoints: dịch chuyển phân phối về luật và về hình ảnh","Vì sao SFT giảm còn RL tăng trên OOD, và vì sao RL vẫn cần SFT trước"],
+ "gt": {
+  "n": {
+   "task": ["Lá 7,J,3,5","tính ra 24"],
+   "init": ["Khởi tạo SFT","Llama-3.2-Vision-11B"],
+   "sftb": ["SFT thêm","max Σ log P(y|x)"],
+   "rlb": ["RL (PPO)","max E[R(τ)]"],
+   "ood": ["Test OOD","J=11 Q=12 K=13"],
+   "reward": ["Reward","kiểm đáp án: 0/1"],
+   "adapt": ["AdaptThink",""]
+  },
+  "e": {"o1":"11.5→3.4","o2":"11.5→15.0"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Luật học thuộc sẽ gãy khi luật đổi",
+   "b": ["Huấn luyện một model trên trò chơi bài kiểu 24 điểm, trong đó J/Q/K tính là 10, rồi kiểm thử khi chúng tính là 11/12/13. Dữ liệu SFT hạn chế có thể củng cố khuôn mẫu cố định “J/Q/K = 10”, và hiệu năng SFT giảm khi các giá trị thay đổi.","Một thói quen cứng nhắc thứ hai: các model suy luận như o1 và DeepSeek-R1 viết CoT dài cho mọi thứ, kể cả bài dễ, nơi một cặp &lt;think&gt;&lt;/think&gt; rỗng cho kết quả ngang bằng hoặc tốt hơn. Cả hai đều là hành vi không thích nghi. Liệu phương pháp huấn luyện có quyết định model ghi nhớ hay khái quát hoá?"],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {"task":"J = 10 hay 11?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Bối cảnh",
+   "t": "Vì sao bắt đầu với một lượt",
+   "p": "Một phép so sánh công bằng giữa các phương pháp huấn luyện cần giữ cố định nhiệm vụ, model nền và compute.",
+   "b": ["Một lượt (single-turn): model nhận đầu vào, tạo đầu ra và nhận reward, không có trạng thái xuyên suốt các bước. Điều đó cho ra điều kiện đối chứng sạch — cùng nhiệm vụ, cùng model nền, cùng compute — với phương pháp huấn luyện là biến duy nhất.","Tiếp theo là hai thí nghiệm: AdaptThink học chiến lược bậc cao (meta-strategy) về việc khi nào nên suy nghĩ; GeneralPoints định lượng “SFT ghi nhớ, RL khái quát hoá”."],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "PPO & GRPO",
+   "t": "Trực giác RL tối thiểu",
+   "p": "Reward trên vài câu trả lời được lấy mẫu biến thành cập nhật trọng số như thế nào?",
+   "b": ["Policy gradient: sinh vài câu trả lời cho cùng một bài toán, tăng xác suất của những câu có reward cao và giảm phần còn lại. PPO clip phần lợi thêm khi tỉ số xác suất ra khỏi một khoảng, giúp hạn chế các cập nhật quá lớn (không phải ràng buộc cứng); “PPO với value network” ước lượng một baseline để có lợi thế (advantage) chi tiết hơn.","GRPO không huấn luyện value network: nó so sánh nhiều câu trả lời cho cùng một prompt với nhau để đánh giá chất lượng tương đối."],
+   "gs": {
+    "a": ["rlb","reward","r1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["for prompt in batch:","  group = [rollout(policy, env.reset(prompt)) for _ in range(G)]","  rewards = [verify(t) for t in group]","  adv = normalize_within_group(rewards)  # GRPO","  update(policy, group, adv)"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "AdaptThink",
+   "t": "Thí nghiệm 8-10: AdaptThink",
+   "p": "Model suy luận viết CoT dài kể cả với bài dễ, nơi không suy nghĩ cũng cho kết quả tương đương.",
+   "b": ["Các model suy luận (o1, DeepSeek-R1) viết CoT dài cho mọi thứ. Chế độ NoThinking — một cặp &lt;think&gt;&lt;/think&gt; rỗng — làm ngang bằng hoặc tốt hơn trên bài dễ; suy nghĩ chỉ đáng giá ở bài khó. AdaptThink huấn luyện lựa chọn này bằng RL với một mục tiêu có ràng buộc (khuyến khích NoThinking mà không làm giảm hiệu năng tổng thể).","Importance sampling cân bằng mẫu Thinking và NoThinking để giải quyết khởi động lạnh (cold start): model ban đầu gần như luôn suy nghĩ, nên nhánh NoThinking sẽ có quá ít mẫu. Việc gán lại trọng số “hiệu chỉnh” một phân phối lấy mẫu bị lệch — một ý tưởng được dùng lại trong PPO và DAPO."],
+   "gs": {
+    "a": ["adapt"],
+    "d": [],
+    "m": [],
+    "bd": {"adapt":"<think></think>"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Kết quả",
+   "t": "Đọc trung thực các con số của AdaptThink",
+   "p": "AdaptThink thật sự học được cách nhận biết độ khó, hay chỉ trả lời ngắn hơn?",
+   "b": ["W&amp;B run wubbn5tj, 8×H100, step 0→300: độ chính xác MATH500 0.810→0.818 (+0.80 pp) với độ dài phản hồi 4911→1577 (−67.90%); GSM8K +2.20 pp với độ dài −53.44%; AIME mean@16 −0.42 pp với độ dài −47.17%. Tỉ lệ NoThinking: 83.80%, 84.15%, 56.25% — AIME khó hơn thì suy nghĩ nhiều hơn.","Đó là một tín hiệu định tuyến khớp với độ khó ở cấp độ dataset — không phải “nhận biết độ khó hoàn hảo” hay cải thiện độ chính xác ở mọi nơi. Lần chạy bị crash ở step 410 (36.92 giờ) trên 3,140 step dự kiến. Kết hợp với chưng cất prompt, nó tạo thành một hệ kép nhanh–chậm."],
+   "cv": [null,null,"−67.9%"],
+   "gs": {
+    "a": ["adapt"],
+    "d": [],
+    "m": [],
+    "bd": {"adapt":"AIME bỏ suy nghĩ 56%"}
+   },
+   "s": {"sc":"table","h":["Benchmark","Độ chính xác","Độ dài","NoThinking"],"r":[["MATH500","+0.80 pp","−67.90%","83.80%"],["GSM8K","+2.20 pp","−53.44%","84.15%"],["AIME mean@16","−0.42 pp","−47.17%","56.25%"]],"cap":"AdaptThink, lần chạy W&amp;B wubbn5tj, step 0→300"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thiết lập GP",
+   "t": "Thí nghiệm 8-11: thiết kế GeneralPoints",
+   "p": "Làm sao kiểm tra một phương pháp huấn luyện đã học thuộc luật hay học được một quy trình chuyển giao được?",
+   "b": ["GeneralPoints (Chu và cộng sự) giống trò 24 điểm: dùng mỗi giá trị của bốn lá bài đúng một lần với + − × ÷ để ra 24. Biến thể luật GP-L: J/Q/K tính là 10 khi huấn luyện, nhưng là 11/12/13 khi kiểm thử. Biến thể hình ảnh GP-VL: chất đen ♠♣ khi huấn luyện, chất đỏ ♥♦ khi kiểm thử.","Llama-3.2-Vision-11B trước hết được khởi tạo bằng SFT để làm theo chỉ dẫn; sau đó, với cùng compute, một nhánh tiếp tục SFT và nhánh kia chạy RL (PPO với value network). Cả hai chỉ huấn luyện trên J/Q/K = 10."],
+   "gs": {
+    "a": ["task","init","sftb","rlb","ood","t1","b1","b2"],
+    "d": [],
+    "m": [],
+    "bd": {"ood":"giá trị chưa thấy"}
+   },
+   "s": {"sc":"table","h":["Biến thể","Huấn luyện","Kiểm thử (OOD)"],"r":[["GP-L (luật)","J/Q/K tính là 10","J/Q/K tính là 11/12/13"],["GP-VL (hình ảnh)","Chất đen ♠♣","Chất đỏ ♥♦"]],"cap":"Llama-3.2-Vision-11B: khởi tạo SFT, rồi hai nhánh cùng compute là SFT thêm hoặc RL (PPO)"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "OOD",
+   "t": "Kết quả: SFT giảm, RL tăng",
+   "p": "Với cùng compute và cùng dữ liệu huấn luyện J/Q/K = 10, nhánh nào trụ được trước các giá trị chưa thấy?",
+   "b": ["OOD về luật trên GP-L: RL +3.5 pp (11.5%→15.0%), SFT −8.1 pp (11.5%→3.4%). OOD về luật trên GP-VL: RL +3.0, SFT −5.6. OOD về hình ảnh trên GP-VL: RL +17.6 pp (23.6%→41.2%), SFT −9.9 pp (23.6%→13.7%).","Theo dõi khả năng nhận dạng hình ảnh cho thấy RL đã cải thiện visual encoder bên dưới nhờ tối ưu hướng kết quả; SFT quá khớp các mẫu token trong phần văn bản suy nghĩ và bỏ bê token hình ảnh, nên khả năng nhận dạng giảm."],
+   "cv": ["+17.6 pp","−9.9 pp",null],
+   "gs": {
+    "a": ["o1","o2","ood","rlb"],
+    "d": ["o1"],
+    "m": [],
+    "bd": {"sftb":"học thuộc J=10","rlb":"tính lại"}
+   },
+   "s": {"sc":"bars","items":[{"n":"GP-L, OOD luật · khởi tạo SFT","v":11.5,"t":"11.5%","c":"mu"},{"n":"GP-L, OOD luật · + SFT","v":3.4,"t":"3.4%","c":"rd"},{"n":"GP-L, OOD luật · + RL","v":15.0,"t":"15.0%","c":"ae"},{"n":"GP-VL, OOD hình ảnh · khởi tạo SFT","v":23.6,"t":"23.6%","c":"mu"},{"n":"GP-VL, OOD hình ảnh · + SFT","v":13.7,"t":"13.7%","c":"rd"},{"n":"GP-VL, OOD hình ảnh · + RL","v":41.2,"t":"41.2%","c":"ae"}],"max":45,"cap":"Độ chính xác OOD từ cùng một điểm khởi tạo SFT, cùng compute (Thí nghiệm 8-11)"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Vì sao",
+   "t": "Vì sao — và những lưu ý",
+   "p": "Điều này có nghĩa là chỉ RL là đủ và có thể bỏ SFT?",
+   "b": ["Một cách giải thích hợp lý: dữ liệu SFT hạn chế củng cố khuôn mẫu cố định “J/Q/K = 10”, vẫn còn kích hoạt khi J thành 11; RL huấn luyện theo kết quả củng cố chiến lược tính lại cho đến khi đúng, vẫn hiệu quả sau khi luật thay đổi. Nhiều vòng kiểm chứng hơn có ích: 10 vòng cho +5.99% so với +0.48% của một vòng.","Nhưng RL end-to-end không có SFT đã thất bại hoàn toàn ở đây — model nền 11B không tạo được đầu ra có cấu trúc để chấm điểm. Điều đó chỉ đúng với thiết lập này; các model nền mạnh như DeepSeek-R1-Zero có thể bỏ qua SFT. SFT ổn định định dạng, RL khám phá chiến lược: hai bên bổ trợ nhau."],
+   "key": "“SFT ghi nhớ, RL khái quát hoá” là một xu hướng đo được trong những điều kiện này, không phải định luật.",
+   "gs": {
+    "a": ["init","sftb","rlb"],
+    "d": ["reward"],
+    "m": [],
+    "bd": {"reward":"không SFT → NaN"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: bài học từ RL một lượt",
+   "b": ["RL có thể học các chiến lược bậc cao như khi nào nên suy nghĩ (AdaptThink) và các quy trình chuyển giao được như tính lại (GeneralPoints), trong khi SFT với dữ liệu hạn chế củng cố các mẫu bề mặt. RL vẫn cần một định dạng đầu ra ổn định để tính reward."],
+   "gs": {
+    "a": ["task","init","sftb","rlb","ood","reward","adapt","t1","b1","b2","r1","o1","o2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Luật học thuộc thất bại khi luật đổi","RL huấn luyện theo kết quả có xu hướng tính lại"],["So sánh thiếu công bằng giữa các phương pháp","Một lượt: cùng nhiệm vụ, model, compute"],["Biến reward thành cập nhật","Policy gradient; clip của PPO; nhóm của GRPO"],["CoT dài kể cả với bài dễ","AdaptThink: RL học khi nào không cần suy nghĩ"],["Thổi phồng kết quả của AdaptThink","Đọc số: ngắn hơn, độ chính xác gần như giữ nguyên"],["Kiểm tra ghi nhớ hay khái quát hoá","GeneralPoints với biến thể OOD về luật và hình ảnh"],["Cùng compute: phương pháp nào trụ được OOD?","RL tăng (+17.6 pp hình ảnh); SFT giảm (−9.9)"],["RL không có SFT cho đầu ra không chấm được","SFT ổn định định dạng, RL khám phá"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "id": "10-4b",
+ "m": 10,
+ "t": "Peer Collaboration &amp; Loops",
+ "sub": "Until it is verified, “done” is merely the model's claim, not proof.",
+ "min": 14,
+ "lv": "Advanced",
+ "pg": "355-359",
+ "chips": [["Peer agents","2-3"],["WeaveBench (MEA)","51.8→80.7%"],["PPT issues, 3 rounds","5→0"]],
+ "learn": ["The three forms of premature termination and why a verifier must decide when to stop","Loop Engineering, LoopX's protocol and LongHorizon-Harness's Manage-Execute-Audit loop","The Proposer-Reviewer paradigm and the research on why self-correction fails","Debate, brainstorming and panel-of-experts patterns — and the limits of debate"],
+ "gt": {
+  "n": {
+   "prop": ["Proposer","generates candidate"],
+   "evid": ["Evidence","tests · render · facts"],
+   "rvw": ["Reviewer","independent verdict"],
+   "prem": ["“Done!”","unverified claim"],
+   "loop": ["Loop control","decide · gate · quota"],
+   "prog": ["Verified state","durable progress"]
+  },
+  "e": {
+   "e_pr": "candidate",
+   "e_rp": "findings",
+   "e_pe": "execute / render",
+   "e_er": "evidence",
+   "e_lp": "next task",
+   "e_rl": "pass / veto",
+   "e_lg": "commit"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Premature termination, three ways",
+   "b": ["Claiming completion after partial work: a Coding Agent never runs tests or deploys yet reports “task complete”; Pine AI (the phone-call Agent from the Introduction) does the first of two errands and reports “all taken care of.” Giving up too soon: after one rejected phone call, Pine AI says “this can't be done” instead of switching to the web form or email.","False success: the merchant agrees to a refund on the phone, but the user must still confirm in the app; the Agent says “all set,” the user never learns, the refund never lands. Root cause: until verified, “done” is merely a claim."],
+   "gs": {
+    "a": ["prem","e_pm"],
+    "d": ["prem"],
+    "m": [],
+    "bd": {"prem":"claim ≠ proof"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Loops",
+   "t": "Loop Engineering",
+   "p": "The model decides for itself when to stop, so a claim of 'done' ends the run unverified.",
+   "b": ["Loop Engineering — the last stage of Chapter 1's evolutionary arc — designs a loop that keeps the Agent running (discover next work, execute, verify, record progress) and lets a verifier, not the model, decide when it is safe to stop. The human shifts from prompting operator to loop designer.","Addy Osmani coined the term in June 2026; Boris Cherny, head of Claude Code, put it bluntly: “I don't prompt Claude anymore. My job is to write loops.” The central conclusion: the bottleneck is the verifier, not the model — with unreliable verification, a faster loop just marks bad output complete sooner."],
+   "key": "The bottleneck of the loop is the verifier, not the model.",
+   "gs": {
+    "a": ["loop","rvw","e_rl","e_lp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "LoopX",
+   "t": "LoopX: the model can't approve its own done",
+   "p": "Loop state kept in the prompt and chat history lets the model approve its own completion.",
+   "b": ["LoopX moves the loop out of the prompt and chat history into a durable, runtime-neutral control plane: objective and boundary say why the work exists; gates and todos what may happen now; evidence and quota whether it may continue; handoffs let a later turn or Agent resume.","Only independently verified results update durable progress and spend quota; failures route to repair or replanning; human gates, waits and budgets stop the loop before execution. (v0.4.0 still labels this path experimental — a concrete framework, not evidence of quality uplift.)"],
+   "gs": {
+    "a": ["loop","prog","e_lg","rvw","e_rl"],
+    "d": [],
+    "m": [],
+    "bd": {"prog":"only verified"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["LoopX decides -&gt; Agent executes","  -&gt; independent verifier proves -&gt; LoopX commits"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "MEA",
+   "t": "LongHorizon-Harness: Manage-Execute-Audit",
+   "p": "Long Computer Use tasks span GUI, CLI and context refreshes; continuity is lost as history grows and operations fail.",
+   "b": ["Built for multimodal Computer Use spanning GUI, CLI, several apps and repeated context refreshes. The Manager generates the next bounded subtask from the objective, verified progress, failure evidence and remaining work; the Executor acts via GUI/CLI in a fresh context (Claude Code or Codex CLI via adapters); the Auditor inspects results read-only. Only audited work enters the next round's state.","Fixing Qwen 3.7-Plus and Claude Code and changing only the outer loop: WeaveBench 51.8% → 80.7%, OSWorld 2.0 2.8% → 8.3%, Terminal-Bench 2.1 69.7% → 77.2%. On the first two benchmarks total tokens rose 2.3× and output tokens 3.6× respectively, while token use on Terminal-Bench fell 24%. On WEB_task_16 the baseline looped on Wireshark (0.59); MEA wrote failures back into task state (0.92)."],
+   "cv": [null,"51.8→80.7%",null],
+   "gs": {
+    "a": ["loop","prop","rvw","prog","e_lp","e_rl","e_lg"],
+    "d": [],
+    "m": [],
+    "bd": {"loop":"Manager","prop":"Executor","rvw":"Auditor"}
+   },
+   "s": {"sc":"bars","items":[{"n":"WeaveBench · baseline","v":51.8,"t":"51.8%","c":"mu"},{"n":"WeaveBench · MEA","v":80.7,"t":"80.7%","c":"ae"},{"n":"OSWorld 2.0 · baseline","v":2.8,"t":"2.8%","c":"mu"},{"n":"OSWorld 2.0 · MEA","v":8.3,"t":"8.3%","c":"ae"},{"n":"Terminal-Bench 2.1 · baseline","v":69.7,"t":"69.7%","c":"mu"},{"n":"Terminal-Bench 2.1 · MEA","v":77.2,"t":"77.2%","c":"ae"}],"max":100,"cap":"Qwen 3.7-Plus + Claude Code held fixed; only the outer loop changes"}
+  },
+  {
+   "k": "Example",
+   "sh": "Pro-Rev",
+   "t": "Proposer-Reviewer: the canonical loop",
+   "p": "One Agent reviewing its own slides accumulates screenshots: thousands of tokens × 14 pages × 5 rounds.",
+   "b": ["The Proposer generates code (e.g., Slidev slides from a 2,000-word abstract); the Reviewer renders it to PDF/PNG, evaluates with a vision LLM and returns structured feedback (P3 content dense — High; P7 font too small — Medium; P11 color mismatch — Low). Round 1: 12 pages, 5 issues; round 2: 14 pages, 2 issues; round 3: 14 pages, 0 issues.","Why two Agents? A single Agent accumulates screenshots — thousands of tokens × 14 pages × 5 rounds. With two, the Reviewer sees only the current version and the Proposer accumulates only text feedback. Also used for security review, content moderation and code review."],
+   "cv": [null,null,"5→2→0"],
+   "gs": {
+    "a": ["prop","evid","rvw","e_pe","e_er","e_rp"],
+    "d": [],
+    "m": [],
+    "bd": {"evid":"render → PNG"}
+   },
+   "s": {"sc":"tline","items":[["Round 1","12-page draft · 5 issues"],["Round 2","14 pages · 2 issues"],["Round 3","14 pages · 0 issues"]],"hi":2}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Research",
+   "t": "Why self-correction fails",
+   "p": "Why not let the same model review its own answers without external feedback?",
+   "b": ["Huang et al. (ICLR 2024, “LLMs Cannot Self-Correct Reasoning Yet”): GPT-4 reviewing its own answers without external feedback lost accuracy, flipping correct answers to wrong more often than the reverse. A 2024 TACL survey agreed: without reliable external feedback, self-correction is largely ineffective. CRITIC (ICLR 2024) gained a lot with search and Python verification — and lost most of it when tools were removed.","So the reviewer must examine independent evidence and must not be able to modify the tests, the evidence collector or the release gate, or verification becomes self-approval."],
+   "gs": {
+    "a": ["evid","rvw","e_er"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["candidate = proposer(task, constraints)","evidence = execute_or_render(candidate)","review = independent_reviewer(candidate, evidence)","while review.veto and budget_remaining:","    candidate = proposer.repair(candidate, review.findings)","    evidence = execute_or_render(candidate)","    review = independent_reviewer(candidate, evidence)","publish(...) if review.pass else escalate_or_reject(review)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Peers",
+   "t": "Peers: diversity must be designed",
+   "p": "Instances with highly similar model, context and scaffolding often make the same choices, turning local errors systemic.",
+   "b": ["Peer collaboration is 2-3 Agents of equal standing giving each other feedback over multiple rounds. Its value is independent perspectives — but “multiple instances” are not “multiple ways of thinking.” With the same model, context and scaffolding, Agents often make the same choices, turning local errors into systemic ones.","Genuine diversity comes from varying models, contexts, tools, visible evidence or responsibilities, and from judging independently before aggregating. Peer collaboration is the simplest topology to build — two roles, a channel, a stop condition — ideal for prototypes."],
+   "gs": {
+    "a": ["prop","rvw","e_pr","e_rp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "3 Agents",
+   "t": "Planner-generator-evaluator at Anthropic",
+   "p": "When a long app build lies beyond what one model can reliably finish alone, how is quality kept?",
+   "b": ["Anthropic's 2026 long-running app-development experiment used three Agents. The planner expanded a request into a product spec; generator and evaluator agreed on each round's completion criteria; the generator implemented, and the evaluator exercised the real app with Playwright and filed a defect report. State passed through files.","When a task exceeds what the model can reliably finish alone, independent review grounded in external evidence can trade substantially higher cost for better quality."],
+   "gs": {
+    "a": ["loop","prop","evid","rvw","e_lp","e_pe","e_er"],
+    "d": [],
+    "m": [],
+    "bd": {"loop":"planner","prop":"generator","rvw":"evaluator"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Debate",
+   "t": "Debate: contested value",
+   "p": "Does having Agents argue for and against a solution add information or only compute?",
+   "b": ["In debate, Agent A argues for a solution and Agent B against, rebutting each round — forcing both sides to be developed. But Tran &amp; Kiela (2026) compared a single Agent with five multi-agent architectures (sequential, debate, ensemble, parallel roles, subtask-parallel) on multi-hop reasoning: at equal thinking-token budget, the single Agent matched or beat them.","Explanation: the data processing inequality — debaters process the same text, and each serial transmission of intermediate conclusions can only lose information. Debate gains likely come from more compute. Not covered by this argument: independent sampling plus aggregation (self-consistency, voting) and generation-verification splits exploiting “hard to write, easy to check.”"],
+   "gs": {
+    "a": ["prop","rvw","e_pr","e_rp"],
+    "d": [],
+    "m": ["evid"],
+    "bd": {"prop":"supporter","rvw":"opponent"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Ideation",
+   "t": "Brainstorming and panel of experts",
+   "p": "Peers needn't only critique; how do they generate and combine ideas across perspectives?",
+   "b": ["Brainstorming: Agents generate ideas independently, then build on each other. Agent 1 proposes social sharing; Agent 2 suggests personalized sharing posters; Agent 3 synthesizes a marketplace of user-customizable poster templates. Different “thinking preferences” come from different prompts or models.","Panel of experts: each Agent represents a domain. For a new product, an Engineer Agent judges technical difficulty, a Product Agent market appeal, an Operations Agent cost and resources — complementary rather than adversarial, together revealing cross-domain constraints."],
+   "gs": {
+    "a": ["prop","rvw","evid"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"idea 1","evid":"idea 2","rvw":"synthesis"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Brainstorming","li":["Agent 1: social sharing","Agent 2: personalized sharing posters","Agent 3: a marketplace of user-customizable poster templates"],"t":"pu"},{"h":"Panel of experts","li":["Engineer Agent: technical difficulty","Product Agent: market appeal","Operations Agent: cost and resources"],"t":"bl"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: verify, then stop",
+   "b": ["Peer loops fight premature termination only if a verifier with independent evidence decides when work is done. LoopX and MEA show how to make that a durable, inspectable invariant; Proposer-Reviewer is the canonical form.","Debate on the same text adds compute, not information; diversity must be engineered."],
+   "key": "The model may propose “done,” but it cannot approve its own “done.”",
+   "gs": {
+    "a": ["prop","evid","rvw","loop","prog"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Agent claims done after partial work","A verifier, not the model, decides to stop"],["Model approves its own done","LoopX: only verified results update progress"],["Long tasks lose continuity across refreshes","Manage-Execute-Audit: 51.8% to 80.7%"],["One Agent drowns in screenshots","Proposer-Reviewer split by role"],["Self-correction flips right to wrong","Reviewer checks independent evidence"],["Same model, same mistakes","Engineer diversity; judge before aggregating"],["Debate on the same text","Adds compute, not information"]]
+   }
+  }
+ ]
+}

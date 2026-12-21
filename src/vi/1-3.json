@@ -1,0 +1,153 @@
+{
+ "id": "1-3",
+ "m": 1,
+ "t": "Các mẫu thiết kế xuyên suốt cuốn sách",
+ "sub": "Năm mẫu có tên gọi, lặp lại ở gần như mọi chương sau.",
+ "min": 9,
+ "lv": "Trung cấp",
+ "pg": "44-45",
+ "chips": [["Mẫu thiết kế","5"],["Dùng trong","Chương 2–10"]],
+ "learn": ["Giải thích vì sao bên thẩm định phải làm việc trong một ngữ cảnh tách biệt với bên đề xuất","Dùng tiết lộ dần để tiết kiệm ngân sách ngữ cảnh và cải thiện việc lựa chọn","Biết vì sao trạng thái chỉ nối thêm có thể cache, phát lại và kiểm toán được","Kiểm chứng mọi thay đổi trên một tập biên và một tập duy trì, giữ thay đổi ở mức tối thiểu và đảo ngược được"],
+ "gt": {
+  "n": {
+   "catalog": ["Danh mục","chi tiết khi cần"],
+   "proposer": ["Bên đề xuất","tạo artifact"],
+   "diff": ["Diff tối thiểu","đảo ngược được"],
+   "reviewer": ["Bên thẩm định","đánh giá artifact"],
+   "bset": ["Tập biên","cần thay đổi"],
+   "rset": ["Tập duy trì","không được đổi"],
+   "log": ["Log chỉ\nnối thêm","không bao giờ sửa"]
+  },
+  "e": {"e1":"đề xuất","e2":"artifact","e3":"nạp","e4":"lịch sử","e5":"kiểm thử","e6":"và","e7":"nối thêm"},
+  "g": {"gR":"NGỮ CẢNH TÁCH BIỆT"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Mọi thay đổi với một Agent đều có thể hỏng",
+   "b": ["Các chương sau liên tục thay đổi một hệ thống Agent: cập nhật tri thức, tool call, bản vá code, cập nhật prompt và chương trình. Cùng một vài rủi ro xuất hiện lặp lại qua các chương này, và các mẫu mà cuốn sách dùng để giải quyết chúng cũng vậy.","Model tự duyệt công việc của mình và bỏ sót điểm mù. Mọi thứ được đưa vào ngữ cảnh (context) cùng lúc, lãng phí ngân sách và làm việc lựa chọn kém đi. Một chỉnh sửa ở đầu prefix làm mất hiệu lực cache. Một bản sửa chỉ được kiểm thử trên đúng thứ nó nhắm tới là quá khớp (overfitting) bị tưởng nhầm là tiến bộ. Một lần viết lại toàn bộ làm hỏng thứ gì đó và không ai lần ra được thay đổi nào gây ra."],
+   "key": "Cùng những vấn đề lặp lại, nên các mẫu giải quyết chúng được đặt tên một lần và dùng lại.",
+   "gs": {
+    "a": ["proposer","diff","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mở đầu",
+   "t": "Bộ từ vựng chung về các mẫu",
+   "p": "Cùng những vấn đề lặp lại qua các chương sau, nên mỗi vấn đề cần một lời giải có tên gọi, dùng lại được.",
+   "b": ["Các chương sau liên tục dùng lại cùng một nhóm mẫu thiết kế (design patterns), nên cuốn sách đặt tên và định nghĩa chúng một lần ở đây: Đề xuất – Thẩm định (Proposer-Reviewer), Tiết lộ dần (Progressive Disclosure), Chỉ nối thêm (Append-only), Tập biên + Tập duy trì (Boundary Set + Retention Set), và Diff tối thiểu, đảo ngược được (Minimal Diff + Reversible).","Gộp lại, chúng mô tả cách một thay đổi đi qua hệ thống Agent: được đề xuất chỉ với ngữ cảnh cần thiết, được thẩm định độc lập, được kiểm thử trên đúng mẫu, được ghi lại mà không viết lại lịch sử, và được giữ đủ nhỏ để hoàn tác."],
+   "gs": {
+    "a": ["proposer","diff","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"proposer":"phác thảo thay đổi"}
+   },
+   "s": {
+    "sc": "tline",
+    "items": [["Đề xuất","chỉ với ngữ cảnh cần thiết · Tiết lộ dần"],["Thẩm định","một cách độc lập · Đề xuất – Thẩm định"],["Kiểm thử","trên đúng mẫu · Tập biên + Tập duy trì"],["Ghi lại","không viết lại lịch sử · Chỉ nối thêm"],["Hoàn tác","đủ nhỏ để đảo ngược · Diff tối thiểu, đảo ngược được"]]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tiết lộ dần",
+   "t": "Tiết lộ dần (Progressive Disclosure)",
+   "p": "Nạp mọi thứ vào ngữ cảnh cùng lúc lãng phí ngân sách và khiến việc chọn đúng mục khó hơn.",
+   "b": ["Đừng đưa mọi thứ vào ngữ cảnh cùng lúc. Hãy cung cấp trước một danh mục tìm kiếm được và nạp chi tiết khi cần. Cách này cải thiện hai thứ cùng lúc: ngân sách ngữ cảnh và độ chính xác khi lựa chọn.","Agent Skills (Chương 2) là nguyên mẫu: metadata luôn thường trú, còn phần thân được nạp khi cần. Các biến thể gồm truy xuất phân tầng (Chương 3), khám phá tool chủ động và cắt ngắn kèm phân trang (Chương 4), và khám phá Agent (Chương 10)."],
+   "gs": {
+    "a": ["catalog","e3","proposer"],
+    "d": [],
+    "m": [],
+    "bd": {"catalog":"metadata thường trú","proposer":"phần thân khi cần"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Thẩm định",
+   "t": "Đề xuất – Thẩm định (Proposer-Reviewer)",
+   "p": "Một model có thể khó nhận ra điểm mù của chính mình, hoặc khó nhận ra ngữ cảnh của nó đã bị xâm nhập.",
+   "b": ["Bên tạo và bên thẩm định làm việc trong các ngữ cảnh tách biệt. Bên thẩm định đánh giá chính artifact (kết quả đã render, đầu ra của test, hoặc đối số có cấu trúc của lời gọi), chứ không đánh giá lập luận của bên tạo.","Tiền đề là việc tự thẩm định không đáng tin cậy. Một model có thể khó nhận ra điểm mù của chính mình, hoặc khó phát hiện ngữ cảnh của nó đã bị prompt injection xâm nhập. Mẫu này xuất hiện ở Chương 3 (cập nhật tri thức), Chương 4 (phê duyệt trước và kiểm tra sau cho tool call, với Sidecar là một biến thể chỉ đọc), Chương 5 (các thí nghiệm PPT, video và log), Chương 7 (đánh giá UI), Chương 9 (thẩm định đề xuất cập nhật) và Chương 10 (vì sao một Agent không được tự thẩm định chính mình)."],
+   "key": "Hãy thẩm định artifact, không thẩm định lập luận, và không bao giờ làm việc đó trong chính ngữ cảnh của bên tạo.",
+   "ch": [["+","Bên thẩm định trong ngữ cảnh cô lập"]],
+   "gs": {
+    "a": ["reviewer","e2","diff"],
+    "d": [],
+    "m": [],
+    "bd": {"reviewer":"chỉ thấy đầu ra"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hai tập",
+   "t": "Tập biên + Tập duy trì (Boundary Set + Retention Set)",
+   "p": "Chỉ kiểm thử thứ mà thay đổi nhắm tới thì tưởng nhầm quá khớp là tiến bộ; chỉ kiểm thử phần còn lại thì che giấu các thay đổi vô hiệu.",
+   "b": ["Hãy kiểm chứng mọi thay đổi trên hai tập: các mẫu mà nó được cho là sẽ thay đổi (tập biên) và các mẫu mà nó không được ảnh hưởng tới (tập duy trì).","Nếu chỉ kiểm thử tập biên, bạn sẽ tưởng nhầm quá khớp là tiến bộ. Nếu chỉ kiểm thử tập duy trì, bạn sẽ tưởng nhầm một thay đổi vô hiệu là một thay đổi an toàn. Cặp tập này là nền tảng cho các tác vụ hồi quy (regression tasks) của Chương 7, sự tách biệt huấn luyện/đánh giá của Chương 8, và việc kiểm chứng đề xuất cập nhật của Chương 9."],
+   "key": "Một thay đổi chỉ tốt khi nó sửa được thứ nó nhắm tới và không làm hỏng thứ gì nó không được động vào.",
+   "gs": {
+    "a": ["bset","rset","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"bset":"đã sửa?","rset":"không đổi?"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Kiểm chứng trên","Kết quả"],
+    "r": [["Chỉ tập biên","✗ Tưởng nhầm quá khớp là tiến bộ"],["Chỉ tập duy trì","✗ Tưởng nhầm một thay đổi vô hiệu là an toàn"],["Cả hai tập","✓ Sửa được thứ nhắm tới, không làm hỏng thứ không được động vào"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chỉ nối thêm",
+   "t": "Chỉ nối thêm (Append-only)",
+   "p": "Sửa trạng thái tại chỗ làm vỡ KV cache, và làm mất khả năng phát lại và kiểm toán những gì đã xảy ra.",
+   "b": ["Trạng thái tiến triển bằng cách nối thêm, và không gì đã ghi được sửa tại chỗ. Điều này mang lại khả năng cache, phát lại (replay) và kiểm toán (audit).","Chương 2 cho thấy lợi ích KV cache của một prefix ổn định: thay đổi càng sớm trong prefix càng làm mất hiệu lực nhiều cache hơn. Bộ nhớ dựa trên sự kiện của Chương 3, và cách làm của Chương 4 là nối schema tool mới phát hiện vào quỹ đạo (trajectory) thay vì chèn vào prefix, cũng theo cùng quy tắc. Bản thân quỹ đạo ReAct là một log chỉ nối thêm."],
+   "key": "Chỉnh sửa ở đầu prefix làm mất hiệu lực mọi thứ phía sau; nối thêm giữ cho cache luôn “nóng”.",
+   "gs": {
+    "a": ["log","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"log":"cache · phát lại · kiểm toán"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Diff tối thiểu",
+   "t": "Diff tối thiểu, đảo ngược được (Minimal Diff, Reversible)",
+   "p": "Khi một lần viết lại lớn làm hỏng thứ gì đó, không ai biết phần nào của nó gây ra lỗi.",
+   "b": ["Giữ mỗi thay đổi nhỏ nhất có thể, kèm theo nguồn gốc (provenance), và có thể hoàn tác độc lập thay vì viết lại toàn bộ. Điều đó giúp quy được nguyên nhân: khi có gì đó hỏng, có thể lần ra một thay đổi cụ thể.","Ví dụ: cập nhật tri thức ở Chương 3, bản vá code ở Chương 5, cập nhật prompt và chương trình ở Chương 9. Ba con đường cập nhật từ mục 1.1 (thích ứng trong ngữ cảnh, cập nhật artifact bên ngoài, cập nhật tham số) được sắp xếp từ dễ đảo ngược nhất đến khó đảo ngược nhất."],
+   "gs": {
+    "a": ["diff","e1","log"],
+    "d": [],
+    "m": [],
+    "bd": {"diff":"nhỏ · truy vết được","log":"hoàn tác một mục"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: năm mẫu thiết kế",
+   "b": ["Đề xuất – Thẩm định: ngữ cảnh tách biệt, đánh giá artifact. Tiết lộ dần: danh mục trước, chi tiết khi cần. Chỉ nối thêm: không bao giờ viết lại, để cache, phát lại và kiểm toán. Tập biên + Tập duy trì: kiểm thử thứ cần thay đổi và thứ không được thay đổi. Diff tối thiểu, đảo ngược được: thay đổi nhỏ, có nguồn gốc, hoàn tác được.","Hãy để ý những cái tên này ở các chương sau. Chúng là các khối xây dựng dùng lại được đằng sau cập nhật bộ nhớ, phê duyệt tool, đánh giá, huấn luyện và tự cải tiến."],
+   "gs": {
+    "a": ["catalog","proposer","diff","reviewer","bset","rset","log"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tự thẩm định bỏ sót điểm mù","Đề xuất – Thẩm định trong các ngữ cảnh tách biệt"],["Nạp mọi thứ cùng lúc","Tiết lộ dần: danh mục trước"],["Quá khớp trông như tiến bộ","Tập biên + Tập duy trì"],["Sửa tại chỗ làm vỡ cache và kiểm toán","Trạng thái chỉ nối thêm"],["Không quy được lỗi cho thay đổi nào","Diff tối thiểu, đảo ngược được"]]
+   }
+  }
+ ]
+}

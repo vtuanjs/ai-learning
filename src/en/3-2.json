@@ -1,0 +1,252 @@
+{
+ "id": "3-2",
+ "m": 3,
+ "t": "RAG Basics: Knowledge Pipeline",
+ "sub": "Retrieve the right fragments, inject them into context, and let the LLM answer from evidence instead of stale weights.",
+ "min": 18,
+ "lv": "Intermediate",
+ "pg": "106-115",
+ "chips": [["Chunk tokens","256-1024"],["Retrievers","2"],["RRF k","60"],["Rerank top-n","50"]],
+ "learn": ["The RAG flow: retrieve → augment → generate, with a retriever and a generator","Chunking strategies and the chunk size and overlap trade-off","Dense embeddings, cosine similarity and ANN indexes (ANNOY vs HNSW)","Sparse retrieval from TF-IDF to BM25, with a worked example","Hybrid retrieval with RRF fusion, cross-encoder reranking, and recall@k / MRR / nDCG"],
+ "gt": {
+  "n": {
+   "query": ["User Query","\"Refund process\""],
+   "dense": ["Dense\nIndex","vectors · cosine"],
+   "sparse": ["Sparse\nIndex","BM25 · inverted"],
+   "fusion": ["RRF Fusion","rank-based merge"],
+   "rerank": ["Reranker","cross-encoder"],
+   "llm": ["LLM","augment + generate"],
+   "docs": ["Documents","policies, statutes"],
+   "chunk": ["Chunker","split + overlap"],
+   "metrics": ["Metrics","recall@k · MRR · nDCG"]
+  },
+  "e": {
+   "e_qd": "embed query",
+   "e_qs": "keywords",
+   "e_fr": "pool",
+   "e_rl": "top-k",
+   "e_cd": "embed",
+   "e_cs": "index",
+   "e_mf": "evaluate"
+  },
+  "g": {"g_off":"OFFLINE INDEXING","g_ret":"FUSE + RERANK"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Answers from stale weights, not evidence",
+   "b": ["Training data has a cutoff, and a general model never saw your company's documents. Asked “I bought something and want a refund. What's the process?”, it can only answer from what it memorized, not from the actual policy (full refund within 7 days, order number required, processed in 3-5 business days).","A legal question like “What sentence applies to intentional homicide?” needs the exact provision, not whatever the model happens to recall. The right fragment has to be found among many documents and put in front of the model."],
+   "gs": {
+    "a": ["query","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "RAG idea",
+   "t": "RAG = retriever + generator",
+   "p": "The model's knowledge stops at its training cutoff and lacks the company's own policies.",
+   "b": ["Retrieval-Augmented Generation combines an LLM's reasoning with the breadth and freshness of an external knowledge base. Training data has a cutoff, but the knowledge base can be updated at any time. A RAG system has two parts: a retriever that finds relevant fragments, and a generator (usually an LLM) that answers using them as context.","Company example: “I bought something and want a refund. What's the process?” The retriever returns the refund policy (full refund within 7 days, order number required, processed in 3-5 business days) and the refund steps. The LLM composes the answer from them."],
+   "key": "Core flow: retrieve relevant fragments → inject them into context → the LLM answers from that context.",
+   "gs": {
+    "a": ["query","dense","llm","e_qd"],
+    "d": [],
+    "m": ["sparse","fusion","rerank"],
+    "bd": {"llm":"generator","dense":"retriever"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["results = retriever.search(\"Refund process\", top_k=2)","answer = llm.generate(","  system=\"You are a customer service assistant.\",","  context=results,","  question=\"Refund process\")"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Query flow",
+   "t": "Retrieve, augment, generate",
+   "p": "How does one question travel through retrieval, augmentation and generation?",
+   "b": ["Follow a legal question through the pipeline. (1) User query: “What sentence applies to intentional homicide?” (2) Retrieval: dense retrieval + BM25 returns the top-K text chunks. (3) Augment: query plus retrieved results form one prompt. (4) Generate: the LLM synthesizes an answer.","The retrieved chunk is Article 232 of the Criminal Law: death, life imprisonment, or not less than 10 years. If circumstances are minor, 3 to 10 years. The answer cites the provision directly rather than relying on whatever the model memorized."],
+   "key": "The answer is only as good as what retrieval brings into the context. The rest of this lesson is about getting that step right.",
+   "gs": {
+    "a": ["query","dense","sparse","fusion","rerank","llm","e_qd","e_qs","e_df","e_sf","e_fr","e_rl"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"cites Art. 232"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Chunking",
+   "t": "Chunking: three strategies",
+   "p": "Whole documents exceed embedding limits, blur several topics into one vector and waste the window.",
+   "b": ["Before anything can be retrieved, an offline step cuts documents into chunks. Two reasons: embedding models limit input length, and one vector for a whole document mixes topics so it represents none of them well. Also, retrieval should inject only the relevant part. Oversized fragments waste the window and dilute attention.","Fixed-size: cut every N tokens (e.g. 512) with 50-100 tokens of overlap. Simple and predictable, but it ignores structure and can split a paragraph, code block or table in half. Recursive / structure-aware: cut on headings, then paragraphs, then sentences, falling back to smaller boundaries. This is the most common production default and suits Markdown and HTML. Semantic: split where embedding similarity between adjacent sentences drops sharply. Better chunks, at the cost of extra embedding compute."],
+   "key": "Recursive, structure-aware chunking is the usual default. Use semantic chunking when chunk quality is worth the extra embedding cost.",
+   "gs": {
+    "a": ["docs","chunk","e_dc","e_cd","e_cs"],
+    "d": [],
+    "m": [],
+    "bd": {"chunk":"fixed · recursive · semantic"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Fixed-size","p":"Every N tokens (e.g. 512) with 50-100 tokens of overlap. Simple and predictable, but ignores structure.","t":"mid"},{"h":"Recursive / structure-aware","p":"Headings, then paragraphs, then sentences. The most common production default; suits Markdown and HTML.","t":"good"},{"h":"Semantic","p":"Splits where similarity between adjacent sentences drops sharply. Better chunks, extra embedding compute.","t":"pu"}]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Chunk size",
+   "t": "Chunk size trade-off, and the flaw it leaves",
+   "p": "Too small a chunk lacks information, too large dilutes its vector, and every chunk loses its surroundings.",
+   "b": ["Too small, and a chunk lacks information. “The company's revenue grew by 3%”: which company, which quarter? Too large, and a chunk mixes topics, its vector gets diluted, accuracy falls, and hits drag in irrelevant text.","A common starting point is 256-1024 tokens per chunk with 10-20% overlap, then tune on measured retrieval quality. Whatever the strategy, chunking cuts a fragment off from its original context: who “the company” is, which report the passage came from. That inherent flaw is what Contextual Retrieval addresses later in the chapter."],
+   "key": "Start at 256-1024 tokens with 10-20% overlap, then tune by measurement. Remember that every chunk loses its surrounding context.",
+   "gs": {
+    "a": ["chunk"],
+    "d": [],
+    "m": [],
+    "bd": {"chunk":"256-1024 tok, 10-20%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Dense",
+   "t": "Dense embeddings and cosine similarity",
+   "p": "How do we find passages with the same meaning when they use different words?",
+   "b": ["An embedding turns text into a vector so that similar meanings land close together in vector space, like cities on a map. The classic example is king − man + woman ≈ queen. “Dense” means every dimension has a value. Real models use 768 or more dimensions.","Closeness is measured by cosine similarity, the angle between vectors. It compares direction (meaning), not magnitude (length or frequency), so two documents with the same content but different lengths still match. Worked example in 3D: “How to raise a cat” A=(0.9,0.5,0.1), “Cat care guide” B=(0.8,0.6,0.1), “Stock investment strategy” C=(0.1,0.1,0.9). cos(A,B) ≈ 0.99 and cos(A,C) ≈ 0.25."],
+   "key": "Dense retrieval finds content with the same meaning even when it uses different words.",
+   "gs": {
+    "a": ["dense","e_qd","e_cd"],
+    "d": [],
+    "m": [],
+    "bd": {"dense":"cos ≈ 0.99"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["cos(θ) = (A·B) / (|A| × |B|)","A·B = 0.9×0.8 + 0.5×0.6 + 0.1×0.1 = 1.03","cos(A,B) ≈ 0.99   # very similar","cos(A,C) ≈ 0.25   # very different"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "ANN",
+   "t": "Context-aware vectors and ANN indexes",
+   "p": "Static word vectors confuse the senses of 'bank', and comparing millions of vectors one by one is too slow.",
+   "b": ["Word2Vec (2013, 300-dim) gives each word one static vector, so “bank” is the same in “river bank” and “investment bank”. Context-aware models (BERT 2018, 768-dim; Sentence-BERT 2019; BGE-M3 2024, 1024-dim, multilingual, long text) use self-attention, so “apple” gets different vectors in “Apple releases a new product” and “two pounds of apples”. BERT is limited to 512 input tokens.","With millions of vectors, comparing every one to the query is too slow. Approximate Nearest Neighbor indexes solve this (Experiment 3-4). ANNOY (tree-based) builds fast with low memory but needs a full rebuild on change, so it suits static data. HNSW (graph-based, layered from sparse long-range links down to a dense full layer, O(log N) queries) has very high accuracy and supports incremental inserts, at the cost of more memory and slower builds."],
+   "key": "Choosing the index matters as much as choosing the embedding model. ANNOY suits static corpora, HNSW suits dynamic ones.",
+   "gs": {
+    "a": ["dense"],
+    "d": [],
+    "m": [],
+    "bd": {"dense":"HNSW / ANNOY"}
+   },
+   "s": {"sc":"table","h":["Feature","ANNOY (tree-based)","HNSW (graph-based)"],"r":[["Build","✓ Fast, low memory","⚠ Slower, more memory"],["On change","✗ Full rebuild","✓ Incremental inserts"],["Accuracy","Relatively high","✓ Very high, O(log N) queries"],["Suits","Static corpora","Dynamic corpora"]],"cap":"Experiment 3-4"}
+  },
+  {
+   "k": "Technique",
+   "sh": "BM25",
+   "t": "Sparse retrieval: TF-IDF → BM25",
+   "p": "Identifiers and rare terms need exact keyword matching that isn't fooled by term frequency or document length.",
+   "b": ["Sparse vectors are huge and mostly zero. Only the words a document contains are non-zero. They grow out of the Bag of Words model, which ignores word order (“cat chases dog” = “dog chases cat”). TF-IDF rewards terms that are frequent in a document but rare in the corpus. If 60 of 100 articles contain “model” but only 3 contain “distillation”, the rarer word is more telling.","BM25 fixes TF-IDF's two weaknesses. k1 saturates term frequency, so 10 occurrences usually give less than twice the score of 5. b normalizes for document length, so long documents don't win just by being long. Its IDF variant ln((N−df+0.5)/(df+0.5)) goes negative for terms in more than half the documents, so implementations usually clamp it to a floor. Lookups use an inverted index (word → documents), like the term index at the back of a book."],
+   "key": "BM25 is exact keyword matching, weighted by how rare a term is, with saturation and length normalization.",
+   "gs": {
+    "a": ["sparse","e_qs","e_cs"],
+    "d": [],
+    "m": [],
+    "bd": {"sparse":"k1 · b · IDF"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Score(Q,D) = Σ IDF(qi) · TF·(k1+1)","            / (TF + k1·(1 − b + b·|D|/avgdl))"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "BM25 calc",
+   "t": "BM25 by hand: “model distillation”",
+   "p": "How do rare terms and hits on several query terms actually add up in a BM25 score?",
+   "b": ["Experiment 3-5 builds BM25 from scratch with full logging (N=10, k1=1.5, b=0.75, avgdl=250). “model” appears in 3 docs (IDF 0.76) and “distillation” in 2 (IDF 1.22). In doc_1, “distillation” has lower TF (3) than “model” (5) but contributes more (2.15 vs 1.52) because it is rarer.","doc_1 matches both terms and leads by a wide margin. The strength: exact matches on identifiers and proper names. The weakness: no synonyms. A query term only matches documents that contain that exact word."],
+   "key": "Rare terms dominate, and hits on several query terms add up. That is the core logic of BM25.",
+   "gs": {
+    "a": ["sparse"],
+    "d": [],
+    "m": [],
+    "bd": {"sparse":"doc_1 = 3.67"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"model\"        df=3 IDF=0.76  doc_1 1.52 doc_3 0.82 doc_7 1.68","\"distillation\" df=2 IDF=1.22  doc_1 2.15 doc_5 1.22","Ranking: doc_1 (3.67) &gt; doc_7 (1.68)","         &gt; doc_5 (1.22) &gt; doc_3 (0.82)"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Hybrid",
+   "t": "Hybrid retrieval and RRF fusion",
+   "p": "Dense retrieval misses exact keywords like “HTTP-403”; sparse retrieval misses synonyms like “kitty” for “cat”.",
+   "b": ["Each method has blind spots. Dense retrieval may miss exact keywords: “HTTP-403” may return generic “server error” discussions. Sparse retrieval misses synonyms: “kitty” won't find documents that only say “cat”. Hybrid retrieval runs both in parallel and merges the results.","The difficulty is that the scores aren't comparable: cosine is roughly 0-1, BM25 can run from 0 to tens. Reciprocal Rank Fusion ignores raw scores and uses only ranks: score = Σ 1/(k + rank), with k often 60 to soften the gaps between top positions. It is simple and robust, but it throws away the relevance signal in the original scores."],
+   "key": "Fusion turns two result lists that can't be compared directly into one candidate pool, using ranks instead of scores.",
+   "gs": {
+    "a": ["query","dense","sparse","fusion","e_qd","e_qs","e_df","e_sf"],
+    "d": [],
+    "m": [],
+    "bd": {"dense":"kitty ≈ cat","sparse":"exact \"kitty\""}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["RRF(d) = Σ_over_lists 1 / (60 + rank_list(d))"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Rerank",
+   "t": "Neural reranking: the cross-encoder",
+   "p": "Bi-encoder retrieval is fast but shallow, so relevant documents can sit too low in the fused pool.",
+   "b": ["Retrieval uses a bi-encoder: query and document are embedded separately and compared with vector arithmetic. That is fast enough for screening huge collections but shallow. A cross-encoder concatenates the query and a candidate into one input and compares them word by word, so it is much slower and much more accurate. It scores the top N (say 50) of the fused pool. Example: BAAI/bge-reranker-v2-m3.","Analogy: the bi-encoder is a recruiter skimming resumes, and the cross-encoder is an interviewer talking with each candidate. Reranking does not replace fusion. Fusion builds the candidate pool, and reranking re-orders it. In Experiment 3-6, rank-change stats show the reranker promoting relevant documents that either single method had ranked too low."],
+   "key": "No single retrieval strategy is reliable everywhere. Dense + sparse + rerank is the production recipe.",
+   "gs": {
+    "a": ["fusion","rerank","llm","e_fr","e_rl"],
+    "d": [],
+    "m": [],
+    "bd": {"rerank":"top-50 → top-k"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Metrics",
+   "t": "Measuring retrieval quality",
+   "p": "A multi-stage pipeline can't be tuned without knowing whether the right documents were found.",
+   "b": ["Tuning a multi-stage pipeline needs a test query set with annotated answers. recall@k: the share of queries whose correct document appears in the top k. This matches RAG's core need, because if the document reaches the context the LLM has a chance to use it. (The book's definition is really the hit rate / success@k, in line with Anthropic's reporting.) MRR: the mean of 1/rank of the first hit, so rank 1 scores 1 and rank 10 scores 0.1. nDCG: rank-discounted quality of the whole list.","Industry reports also cite retrieval failure rate: the share of queries where the correct information is missing from the top-20 results."],
+   "key": "Measure first with recall@k (were the right documents found?). Use MRR and nDCG to check the ordering.",
+   "gs": {
+    "a": ["metrics","fusion","rerank","e_mf"],
+    "d": [],
+    "m": [],
+    "bd": {"metrics":"recall@k"}
+   },
+   "s": {"sc":"table","h":["Metric","Question it answers","Scoring"],"r":[["recall@k","Were the right documents found?","Share of queries with the correct document in the top k"],["MRR","How high up was the first hit?","Mean of 1/rank of the first hit: rank 1 → 1, rank 10 → 0.1"],["nDCG","How good is the whole ordered list?","Rank-discounted quality of the whole list"]],"hi":0}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the RAG pipeline",
+   "b": ["Offline: chunk documents (recursive by default, 256-1024 tokens, 10-20% overlap) and index them twice, once as dense vectors (context-aware embeddings, HNSW/ANNOY) and once as sparse BM25 terms (inverted index).","Online: query both indexes in parallel, fuse with RRF (k≈60), rerank the top ~50 with a cross-encoder, then inject the top-k into the LLM prompt. Evaluate with recall@k, MRR and nDCG. Chunking's loss of context remains, and the next lesson fixes it."],
+   "key": "chunk → dense + sparse → fuse → rerank → generate, measured by recall@k.",
+   "gs": {
+    "a": ["docs","chunk","dense","sparse","fusion","rerank","llm","query","metrics"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Stale weights, no company knowledge","RAG: retriever + generator"],["Documents too big to embed or inject","Recursive, structure-aware chunking"],["Chunks too small or too large","256-1024 tokens, 10-20% overlap, tune"],["Same meaning, different words","Dense embeddings + cosine similarity"],["Millions of vectors too slow","ANN index: ANNOY static, HNSW dynamic"],["Exact terms and rare words","Sparse BM25 with inverted index"],["Each method has blind spots","Hybrid retrieval fused with RRF"],["Shallow first-stage ranking","Cross-encoder reranking of top ~50"],["Can't tune what you can't measure","recall@k, MRR, nDCG"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "id": "6-1",
+ "m": 6,
+ "t": "Two Axes: Modality and Timing",
+ "sub": "The world does not wait its turn. Chapters 2-5 grew what the Agent sees and does; this chapter changes its form and rhythm.",
+ "min": 8,
+ "lv": "Beginner",
+ "pg": "197-198, 230-231",
+ "chips": [["Expansion directions","3"],["Fastest scale","ms"],["Scenarios","4"]],
+ "learn": ["Why turn-taking is an interface convention, not a property of the environment","How modality and timing extend the observation and action spaces beyond content","The four interaction scenarios of this chapter and their timescales","The shared control skeleton and primitives that recur at every scale"],
+ "gt": {
+  "n": {
+   "obs": ["Observation\nspace","what the Agent sees"],
+   "agent": ["Agent","fixed model"],
+   "act": ["Action\nspace","what it can do"],
+   "content": ["Content","Chapters 2-5"],
+   "modality": ["Modality","voice · screen · torque"],
+   "timing": ["Timing","push · interrupt"],
+   "async": ["Async","seconds - days"],
+   "voice": ["Voice","10 ms - 1 s"],
+   "cu": ["Computer Use","sub-second - seconds"],
+   "robot": ["Robotics","milliseconds"]
+  },
+  "e": {"e1":"observe","e2":"act"},
+  "g": {"g1":"THIS CHAPTER"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "The hidden premise: taking turns",
+   "b": ["All of those expansions shared one unwritten premise: the Agent and the world take turns speaking. The user finishes a sentence, the Agent thinks, calls a few tools, and replies — and while it is thinking, the world is assumed to stand still.","The premise is so natural that it is rarely written down as an assumption at all. This chapter removes exactly that premise."],
+   "key": "Turn-based interaction quietly assumes the world freezes while the Agent thinks.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"world frozen?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Convention",
+   "t": "The real world does not wait its turn",
+   "p": "Synchronous rounds assume nothing happens between the question and the answer.",
+   "b": ["Early tool-calling interfaces generally organized messages into synchronous rounds: question, answer, and tool results had to be supplied before reasoning continued. But the real environment does not wait: mail arrives while the model is thinking, the user cuts in mid-sentence, a page changes between screenshots, a cup is knocked over while the arm reaches for it.","The convention itself is shifting: as of September 2026, GPT-6 Astra offers native asynchronous tool calling and the ability to add user instructions mid-turn. So the chapter covers both native support and compatibility with existing synchronous interfaces."],
+   "gs": {
+    "a": ["agent","timing"],
+    "d": [],
+    "m": [],
+    "bd": {"timing":"GPT-6 Astra"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "The lever",
+   "t": "Lever: redefine what the Agent sees/does",
+   "p": "If the world won't take turns, what can we change when the model itself is fixed?",
+   "b": ["Chapter 1 claimed that when the underlying model is fixed, the most effective system-engineering lever for improving task performance is usually to redefine or expand the Agent's observation space and action space.","Everything so far has been an application of that claim: what the Agent observes flows in, the model decides, and its actions flow out into the world."],
+   "key": "With a fixed model, you improve the Agent mainly by changing what it can observe and what it can do.",
+   "gs": {
+    "a": ["obs","agent","act","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Content",
+   "t": "Chapters 2-5 expanded the content",
+   "p": "What have earlier chapters already changed about the two spaces, and what did they leave untouched?",
+   "b": ["Context engineering decides what goes into the observation; memory and knowledge bases stretch the observation across sessions. On the action side, tools define what the Agent can do, and code generation lets it create new actions of its own.","All of these expanded the CONTENT of the two spaces: more and better information in, more and richer actions out."],
+   "ch": [["+","Observation content: context, memory, knowledge bases"],["+","Action content: tools, code generation"]],
+   "gs": {
+    "a": ["content","obs","act"],
+    "d": [],
+    "m": [],
+    "bd": {"content":"Ch. 2-5"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Modality",
+   "t": "Axis 1 — Modality: the form",
+   "p": "Text-only observation and token-only action cannot hear a voice, see a screen or move a joint.",
+   "b": ["Modality decides the FORM of observation and action. Does the Agent only read text, or can it also hear sound, see the screen, and sense torque? Can it only emit tokens, or can it also speak, click, and drive joints?","On the observation side this chapter adds voice, screen, and physical sensors; on the action side, speaking, clicking, and joint motion."],
+   "ch": [["+","Observe: voice, screen pixels, physical sensors"],["+","Act: speak, click/type, move joints"]],
+   "gs": {
+    "a": ["modality","e3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Timing",
+   "t": "Axis 2 — Timing: the rhythm",
+   "p": "An Agent that must fetch every observation and finish every action within one turn cannot be interrupted.",
+   "b": ["Timing decides the RHYTHM of observation and action. Does the Agent go and fetch an observation, or does the world push it? Must an action finish within one turn, or may it span turns, be interrupted midway, and be preempted by something more urgent?","Observation expands to 'the world pushes, continuous streams'; action expands to 'across turns, interruptible, preemptible'."],
+   "key": "Content says WHAT flows; modality says in what FORM; timing says WHEN and how it can be interrupted.",
+   "gs": {
+    "a": ["timing","e4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Direction","Observation space","Action space"],"r":[["Content (Ch. 2-5)","Context engineering, memory, knowledge bases","Tools, code generation"],["Modality","Voice, screen, physical sensors","Speaking, clicking, joint motion"],["Timing","The world pushes, continuous streams","Across turns, interruptible, preemptible"]],"hi":[1,2],"cap":"Earlier chapters expanded the content; this chapter expands modality and timing."}
+  },
+  {
+   "k": "Example",
+   "sh": "Async/voice",
+   "t": "Slower scales: async events and voice",
+   "p": "How do the two axes play out when events arrive over days, or speech over milliseconds?",
+   "b": ["Async and event-driven (seconds to days): the world wakes the Agent via mail, timers, callbacks; actions span turns — start now, finish later on an event. The modality stays text; only timing changes.","Voice (10 ms to 1 s): listen while speaking without waiting for a full sentence; think while speaking, be interruptible and revise midway."],
+   "gs": {
+    "a": ["async","voice"],
+    "d": [],
+    "m": [],
+    "bd": {"async":"world wakes Agent","voice":"listen + speak"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Async &amp; event-driven · seconds-days","li":["Observe: the world wakes the Agent (mail, timers, callbacks)","Act: span turns — start now, finish later on an event","Modality stays text; only timing changes"],"t":"bl"},{"h":"Voice · 10 ms-1 s","li":["Observe: listen while speaking, without waiting for a full sentence","Act: think while speaking, interruptible, revise midway"],"t":"pu"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "CU/robots",
+   "t": "Faster scales: screens and robots",
+   "p": "What changes when the screen moves between frames, or sensors stream every millisecond?",
+   "b": ["Computer Use (sub-second to seconds): the screen keeps changing between frames, and after acting, reality must be re-confirmed against the plan.","Robotics (milliseconds): sensors stream back continuously; actions are chunked — plan a little at a time, and stay preemptible."],
+   "gs": {
+    "a": ["cu","robot","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"cu":"re-confirm","robot":"chunked"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Computer Use · sub-second-seconds","li":["Observe: the screen keeps changing between frames","Act: after acting, re-confirm reality against the plan"],"t":"te"},{"h":"Robotics · milliseconds","li":["Observe: sensors stream back continuously","Act: chunked — plan a little at a time, stay preemptible"],"t":"or"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "One skeleton, many timescales",
+   "b": ["All four scenarios share one control skeleton: keep perceiving → judge current state and timing → choose a reply or an action → let the output enter the environment → observe the feedback → continue, correct, retry, stop, or replan.","They also share the same primitives — wake-up, safe points, cancellation, preemption, and fast/slow separation — implemented differently at each timescale."],
+   "key": "After this chapter, observation and action spaces are expanded in all three directions: content, modality, and timing.",
+   "gs": {
+    "a": ["async","voice","cu","robot","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["keep perceiving"," -&gt; judge state and timing"," -&gt; choose reply or action"," -&gt; output enters environment"," -&gt; observe feedback"," -&gt; continue | correct | retry | stop | replan"]
+   }
+  }
+ ]
+}

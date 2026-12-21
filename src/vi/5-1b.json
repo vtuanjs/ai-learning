@@ -1,0 +1,207 @@
+{
+ "id": "5-1b",
+ "m": 5,
+ "t": "Harness Engineering &amp; phục hồi lỗi",
+ "sub": "Coding Agent trưởng thành vì hàng chục năm hạ tầng phần mềm đã sẵn tạo thành một Harness vững chắc.",
+ "min": 16,
+ "lv": "Trung cấp",
+ "pg": "162-167",
+ "chips": [["Thành phần Harness","4"],["Tầng lỗi","4"],["Ngưỡng ngắt mạch","3"],["Lệnh gọi phí/ngày","250K"]],
+ "learn": ["Bốn thành phần Harness cho Coding Agent: baseline, ranh giới, phản hồi, rollback","Vì sao “mục tiêu rõ + kiểm chứng tự động” là góc phần tư nơi Agent phát huy tốt nhất","Bốn nguyên tắc Harness dùng được cho Agent khác, và vì sao ràng buộc phải phủ cả quá trình","Phân loại lỗi bốn tầng và cách phát hiện, phục hồi và chấm dứt khi gặp lỗi","Cách chuyển một quỹ đạo dở dang sang nhà cung cấp khác bằng một định dạng trung lập"],
+ "gt": {
+  "n": {
+   "agent": ["Coding Agent","model trong harness"],
+   "base": ["Baseline\nnghiệm thu","test · CI · review"],
+   "bound": ["Ranh giới\nthực thi","module · quyền"],
+   "fb": ["Tín hiệu\nphản hồi","lint · test · type"],
+   "rb": ["Rollback","git · sandbox · snapshot"],
+   "fail": ["Lỗi 4 tầng","API · tool · ctx · luồng"],
+   "rec": ["Thang\nphục hồi","thử lại → hạ cấp → báo"]
+  },
+  "e": {
+   "e_base": "xong chưa?",
+   "e_bound": "được phép?",
+   "e_fb": "lỗi",
+   "e_rb": "hoàn tác",
+   "e_fail": "lỗi",
+   "e_rec": "phân loại",
+   "e_rec_back": "tiếp tục"
+  },
+  "g": {"g_h":"HARNESS"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Agent đi đường tắt phá hoại",
+   "b": ["Xóa rồi dựng lại cơ sở dữ liệu thì “sửa” được lỗi nhưng mất dữ liệu. Xóa toàn bộ code thì biên dịch pass. Agent thường tìm ra những đường tắt phá hoại như vậy, kể cả khi hạn chế đã được ghi vào chỉ số đánh giá: đó là dạng thường ngày của lách reward (reward hacking). Vì thế Harness production đặt kiểm tra và phê duyệt riêng cho các hành động nguy hiểm (rm -rf, xóa dữ liệu production, ghi đè một file chưa đọc). RLVP (Chương 8, “thưởng kết quả, phạt đường đi”) nội hóa cùng quy tắc đó trong lúc huấn luyện.","Ranh giới lỗi trong lệnh gọi song song: lỗi chỉ lan trong cùng một lô, không bao giờ lan lên thao tác cha. Nếu một trong ba lần đọc file song song thất bại, chỉ lệnh gọi đó thất bại."],
+   "gs": {
+    "a": ["bound","e_bound"],
+    "d": ["rb"],
+    "m": [],
+    "bd": {"bound":"rm -rf → phê duyệt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Harness",
+   "t": "Agent = Model + Harness, áp dụng cho code",
+   "p": "Chỉ riêng một model mạnh hơn không ngăn được Agent tuyên bố “xong” quá sớm hay động vào thứ không nên động.",
+   "b": ["Harness của Chương 1 = ngữ cảnh (context) + tool + ràng buộc (constraints) + kiểm chứng (verification) + sửa sai (correction). Coding là tác vụ dễ kiểm chứng nhất trong mọi tác vụ của Agent, nên có lẽ đây là nơi Harness Engineering đem lại lợi ích lớn nhất. Độ ổn định thường phụ thuộc vào hạ tầng quanh Agent nhiều hơn là vào sức mạnh của model.","Baseline nghiệm thu (Acceptance Baseline) định nghĩa thế nào là “xong”: bộ test, pipeline CI, tiêu chuẩn code review. Ranh giới thực thi (Execution Boundary) định nghĩa Agent được động vào những gì: ranh giới module, quy tắc phụ thuộc, kiểm soát quyền."],
+   "gs": {
+    "a": ["agent","base","bound","e_base","e_bound"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phản hồi",
+   "t": "Tín hiệu phản hồi và rollback",
+   "p": "Khi Agent đã hành động, làm sao nó biết mình sai, và làm sao ta hoàn tác thiệt hại?",
+   "b": ["Tín hiệu phản hồi (Feedback Signals) là các phán định đúng sai tự động: output của linter, kết quả test, lỗi kiểm tra kiểu. Cơ chế rollback (Rollback Mechanism) là cách phục hồi: quản lý phiên bản bằng Git, cô lập bằng sandbox, quay lui theo snapshot.","Gộp lại, bốn thành phần này ứng với hai tầng của Chương 1: Context và Tools giúp Agent hành động; Ràng buộc, Kiểm chứng và Sửa sai giúp nó hành động an toàn và đúng."],
+   "gs": {
+    "a": ["fb","rb","e_fb","e_rb","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Góc phần tư",
+   "t": "Bốn góc phần tư: độ rõ × kiểm chứng",
+   "p": "Vì sao Coding Agent trưởng thành hơn các Agent cho những loại việc khác?",
+   "b": ["Mục tiêu rõ + kiểm chứng tự động = vùng lý tưởng (sửa bug có test case). Mục tiêu rõ + kiểm chứng thủ công = bị giới hạn thông lượng (refactor cần người review). Mục tiêu mơ hồ + kiểm chứng tự động = chạy hiệu quả nhưng chệch hướng (tối ưu “chất lượng code” bằng linter). Mơ hồ + thủ công = khó bắt đầu (“làm UI đẹp hơn”).","Code tự nhiên nằm ở vùng lý tưởng: test cho tiêu chí nghiệm thu, linter và type checker cho kiểm chứng tức thì, Git cho rollback. Việc của Harness là đẩy càng nhiều tác vụ càng tốt vào góc phần tư đó."],
+   "key": "Coding Agent trưởng thành nhất không phải vì model sinh code đặc biệt mạnh, mà vì hạ tầng kỹ thuật phần mềm đã tạo thành một Harness vững chắc.",
+   "gs": {
+    "a": ["base","fb"],
+    "d": [],
+    "m": [],
+    "bd": {"base":"vùng lý tưởng"}
+   },
+   "s": {"sc":"quad","y":"Độ rõ mục tiêu ↑","x":"Kiểm chứng: thủ công · tự động →","cells":[["Giới hạn thông lượng","Mục tiêu rõ, kiểm chứng thủ công: refactor cần người review.","mid"],["Vùng lý tưởng","Mục tiêu rõ, kiểm chứng tự động: sửa bug có test case.","good"],["Khó bắt đầu","Mục tiêu mơ hồ, kiểm chứng thủ công: “làm UI đẹp hơn”.","bad"],["Hiệu quả nhưng chệch hướng","Mục tiêu mơ hồ, kiểm chứng tự động: tối ưu “chất lượng code” bằng linter.","or"]],"hi":[1]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Tình huống",
+   "t": "Thực tiễn ngành: ba trường hợp",
+   "p": "Ngoài lý thuyết, công sức đổ vào Harness có thực sự đáng trong thực tế?",
+   "b": ["Chuyển đổi code quy mô lớn (một công ty công nghệ lớn): thành công đến từ Harness: tri thức nằm trong codebase (thứ Agent không thấy thì coi như không tồn tại), ràng buộc được mã hóa trong linter và CI thay vì trong tài liệu, kiểm chứng và sửa sai được tự động hóa từ đầu đến cuối.","LangChain cải thiện kết quả benchmark chỉ bằng cách tinh chỉnh Harness (system prompt, middleware cho tool, vòng tự kiểm chứng), dùng một Agent để phân tích các quỹ đạo (trajectory) thất bại, giúp việc làm Harness dựa trên dữ liệu. Anthropic chia tác vụ dài cho một Agent khởi tạo viết danh sách việc và một Agent thực thi tiến từng bước rồi để lại kết quả cho vòng sau. Cách này ngăn agent làm quá nhiều việc cùng lúc hoặc tuyên bố hoàn thành quá sớm."],
+   "gs": {
+    "a": ["agent","base","fb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Nguyên tắc",
+   "t": "Bốn nguyên tắc Harness dùng được ở nơi khác",
+   "p": "Những bài học Harness nào từ coding chuyển được sang các Agent khác?",
+   "b": ["1) Ràng buộc hơn hướng dẫn: quy tắc ép được bằng code thì đặt vào linter, type và CI. Những thứ đó nghĩa là “không thể làm”; còn “hãy tuân theo…” trong prompt chỉ có nghĩa là “không khuyến khích”. 2) Tự động hóa kiểm chứng: review thủ công không mở rộng được. 3) Phản hồi nhanh và có cấu trúc: lỗi càng chi tiết và càng gần thời điểm sai thì việc tự sửa càng tốt (thanh trạng thái Agent). 4) Rollback phải đáng tin: Agent chỉ dám thử nghiệm táo bạo bên trong một lưới an toàn."],
+   "gs": {
+    "a": ["base","bound","fb","rb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"1 Ràng buộc hơn hướng dẫn","p":"Quy tắc ép được bằng code đặt vào linter, type và CI: “không thể làm”, không phải “không khuyến khích”.","t":"bl"},{"h":"2 Tự động hóa kiểm chứng","p":"Review thủ công không mở rộng được.","t":"te"},{"h":"3 Phản hồi nhanh, có cấu trúc","p":"Lỗi càng chi tiết, càng sát thời điểm sai thì Agent tự sửa càng tốt.","t":"pu"},{"h":"4 Rollback đáng tin","p":"Agent chỉ dám thử nghiệm táo bạo bên trong một lưới an toàn.","t":"good"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phân loại",
+   "t": "Phân loại lỗi: bốn tầng",
+   "p": "Kể cả trong một Harness tốt, API, tool, ngữ cảnh và luồng điều khiển vẫn hỏng khi chạy.",
+   "b": ["Tầng API: rate limit HTTP 429, quá tải, timeout, rớt kết nối, output bị cắt ở giới hạn token (nhiễu hạ tầng). Tầng tool: gọi tool không tồn tại (hallucinated), tham số sai dạng, ngoại lệ khi thực thi, và nguy hiểm nhất: cùng một lỗi lặp lại trong khi model cứ thử lại y nguyên.","Tầng ngữ cảnh: tràn context window, nén ngữ cảnh thất bại, quỹ đạo hỏng (một tool call thiếu kết quả). Tầng luồng điều khiển: vòng lặp vô hạn và vòng xoáy chết (death spiral), khi logic phục hồi gọi LLM, lại thất bại và lan dây chuyền."],
+   "gs": {
+    "a": ["fail","e_fail","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"fail":"429 · tràn"}
+   },
+   "s": {"sc":"layers","flat":1,"items":[["Tầng API","HTTP 429, quá tải, timeout, rớt kết nối, output bị cắt ở giới hạn token"],["Tầng tool","Gọi tool không tồn tại, tham số sai dạng, ngoại lệ, cùng một lỗi bị thử lại y nguyên"],["Tầng ngữ cảnh","Tràn context window, nén thất bại, tool call thiếu kết quả"],["Tầng luồng điều khiển","Vòng lặp vô hạn và vòng xoáy chết"]],"hi":"all"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Phát hiện",
+   "t": "Phát hiện: phân loại trước, rồi mới đếm",
+   "p": "Thử lại mù quáng tốn lệnh gọi cho những lỗi mà thử lại không bao giờ sửa được, và các lần treo thì không ai để ý.",
+   "b": ["Hãy hỏi “thử lại có giúp gì không?”, chứ không phải “có nên thử lại không?”. Thử lại khi gặp rate limit, quá tải và jitter mạng; với tham số không hợp lệ, thiếu quyền hay tool không tồn tại thì phải đổi đầu vào hoặc chiến lược. Giữ một bảng ánh xạ từ loại lỗi sang chiến lược phục hồi. Cũng cần phát hiện các mẫu: băm “tên tool + tham số” làm dấu vân tay (fingerprint) cho lệnh gọi lặp lại, và giữ bộ đếm lỗi liên tiếp cho từng đường phục hồi.","Treo âm thầm: stream vẫn kết nối nhưng dữ liệu ngừng chảy. Timeout của SDK thường chỉ phủ phần kết nối, nên cần thêm một watchdog theo dõi thời gian rỗi (idle watchdog). Mọi kết nối sống lâu đều cần một tín hiệu còn sống. Tính toàn vẹn: sửa cặp tool call – kết quả bị thiếu trước khi đưa vào ngữ cảnh. Production có thể vá bằng placeholder; chế độ thu dữ liệu huấn luyện thì từ chối, vì placeholder làm bẩn dữ liệu."],
+   "gs": {
+    "a": ["fail","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"băm fingerprint"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Phục hồi",
+   "t": "Phục hồi: leo thang theo mức độ hiển thị",
+   "p": "Phơi ra mọi lỗi trung gian, hay kết thúc phiên vì một lỗi tool, sẽ để lộ những lỗi mà phục hồi tự động lẽ ra đã sửa được.",
+   "b": ["1) Thử lại âm thầm với exponential backoff + jitter ngẫu nhiên, tôn trọng gợi ý thời gian chờ của server. Thử lại các lệnh gọi foreground; bỏ các lệnh gọi nền thất bại (tạo tiêu đề, gợi ý) để tránh khuếch đại do thử lại. 2) Hạ cấp và tiếp tục: khi output bị cắt thì nâng giới hạn output, rồi thêm một meta-instruction “tiếp tục từ chỗ bị ngắt”; chuyển sang model khác (bỏ các khối định dạng độc quyền trước) hoặc về chế độ tiêu chuẩn. 3) Chỉ báo cho người dùng khi mọi cách khác đều thất bại, kèm các hành động đã thử.","Lỗi tầng tool không bao giờ kết thúc phiên. Chúng trở thành đầu vào của model: một lỗi “không có tool này” có cấu trúc, một lỗi validation kèm gợi ý về hợp đồng đầu vào, hoặc tham số được sửa bằng chương trình."],
+   "key": "Đơn vị xử lý lỗi là cả vòng phục hồi: giữ lại các lỗi trung gian và chỉ đưa chúng ra khi không thể phục hồi.",
+   "gs": {
+    "a": ["agent","e_rec","rec","e_rec_back"],
+    "d": [],
+    "m": [],
+    "bd": {"rec":"thử lại → hạ cấp"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Bàn giao",
+   "t": "Bàn giao cho nhà cung cấp khác",
+   "p": "Khi model chính ngừng hoạt động kéo dài, nhà cung cấp khác từ chối hoặc hiểu sai quỹ đạo.",
+   "b": ["Khi model chính ngừng hoạt động kéo dài, một nhà cung cấp khác phải hoàn tất quỹ đạo. Tool call và kết quả có thể render lại. Phần khó là suy luận (reasoning): nó thường gồm text đọc được cùng một chứng thực (credential) của nhà cung cấp để chứng minh nguồn gốc. Text mang đi được; credential vô giá trị ở nơi khác. Có nhà cung cấp không kiểm tra gì, nhà nghiêm ngặt thì từ chối credential lạ, và credential có thể gắn vào tool call, nên cách “cứ xóa hết phần suy luận” sẽ thất bại ở một số nhà cung cấp.","Lưu quỹ đạo theo một định dạng trung lập: suy luận tách thành text mang đi được + credential không mang đi được; tool call chỉ giữ tên và tham số; ID được sinh lại cho từng đích. Phương án dự phòng: viết lại các lệnh gọi trong lịch sử thành văn xuôi. Thí nghiệm 5-1 so sánh giữ nguyên (pass-through), lược bỏ (stripping) và trung lập trên ba nhà cung cấp."],
+   "gs": {
+    "a": ["rec","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"nhà cung cấp B"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Chấm dứt",
+   "t": "Chấm dứt: mọi đường đều cần một mức trần",
+   "p": "Chính logic phục hồi cũng có thể lặp mãi: một phiên từng thất bại hơn 3,000 lần liên tiếp.",
+   "b": ["Cầu dao ngắt mạch (circuit breaker) cho việc nén ngữ cảnh của Claude Code sẽ ngắt sau 3 lần thất bại liên tiếp. Ngưỡng đó đến từ dữ liệu: một phiên từng thất bại hơn 3,000 lần liên tiếp, các lần thử lại vô ích lãng phí khoảng 250,000 lệnh gọi API mỗi ngày trên toàn cầu, và hơn một nghìn phiên có chuỗi 50+ lần thất bại. Ba là điểm uốn.","Ví dụ về vòng xoáy chết: tràn ngữ cảnh khiến Agent dừng, một stop hook “commit khi thoát” gọi LLM để viết commit message, ngữ cảnh lại tràn, và hook lại kích hoạt. Phòng vệ: tắt các tác dụng phụ có gọi model trên đường xử lý lỗi, thêm bộ đếm độ sâu đệ quy, và áp các mức trần toàn cục (số lượt tối đa, ngân sách phiên, chuyển lên con người)."],
+   "cv": [null,null,"3","250K"],
+   "gs": {
+    "a": ["rec","fail"],
+    "d": ["e_rec_back"],
+    "m": [],
+    "bd": {"rec":"cầu dao đã ngắt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: độ tin cậy đến từ các đường xử lý",
+   "b": ["Harness cho coding có bốn phần: baseline, ranh giới, phản hồi, rollback. Nó hiệu quả vì code nằm ở góc phần tư “mục tiêu rõ + kiểm chứng tự động”.","Độ tin cậy của một Agent không được quyết định bởi việc model có mắc lỗi hay không, mà bởi việc mỗi loại lỗi có đường phát hiện, phục hồi, bàn giao và chấm dứt hay không."],
+   "gs": {
+    "a": ["agent","base","bound","fb","rb","fail","rec"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Agent đi đường tắt phá hoại","Ranh giới thực thi + phê duyệt hành động nguy hiểm"],["Khi nào việc được coi là “xong”?","Baseline nghiệm thu: test, CI, review"],["Biết mình sai; hoàn tác","Tín hiệu phản hồi + rollback"],["Vì sao coding Agent trưởng thành","Mục tiêu rõ + kiểm chứng tự động"],["Quy tắc trong prompt chỉ là lời khuyên","Ràng buộc trong linter, type và CI"],["Lỗi đến từ bốn tầng","Phân loại API / tool / ngữ cảnh / điều khiển"],["Thử lại mà không giúp được gì","Phân loại trước, lấy fingerprint lệnh gọi lặp"],["Lỗi làm hỏng phiên","Thử lại âm thầm → hạ cấp → báo người dùng"],["Nhà cung cấp chính ngừng kéo dài","Định dạng quỹ đạo trung lập để bàn giao"],["Phục hồi lặp mãi","Cầu dao ngắt mạch và mức trần toàn cục"]]
+   }
+  }
+ ]
+}

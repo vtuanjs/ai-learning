@@ -1,0 +1,218 @@
+{
+ "id": "6-2",
+ "m": 6,
+ "t": "Agent bất đồng bộ và hướng sự kiện",
+ "sub": "Khi thế giới tự tìm đến bạn: sự kiện đánh thức Agent, hàng đợi sắp xếp chúng, và điểm an toàn quyết định khi nào lắng nghe.",
+ "min": 22,
+ "lv": "Nâng cao",
+ "pg": "198-211",
+ "chips": [["Chiến lược","3"],["Loại tool kích hoạt","3"],["Quy tắc tương thích","5"],["Hỗ trợ gốc","GPT-6 Astra"]],
+ "learn": ["Vì sao một Agent đồng bộ kiểu “quầy thu ngân” thất bại trong các kịch bản trợ lý thực tế","Hooks/Cron/Heartbeat của OpenClaw và vì sao PineClaw cần một Channel thời gian thực","Tool kích hoạt bởi sự kiện, tool giao tiếp với người dùng, và danh tính ảo","Xử lý theo kiểu hủy, xếp hàng đợi và song song — và cách chọn giữa chúng","Kết quả giữ chỗ, task handle và bất đồng bộ gốc (GPT-6 Astra) khi có ngắt"],
+ "gt": {
+  "n": {
+   "src": ["Nguồn sự kiện","mail · hẹn giờ · webhook"],
+   "queue": ["Hàng đợi\nsự kiện","sắp theo ưu tiên"],
+   "router": ["Bộ định tuyến","LLM nhẹ: độ khẩn cấp"],
+   "agent": ["Vòng lặp Agent","quan sát → nghĩ → làm"],
+   "user": ["Người dùng","IM · SMS · email · gọi"],
+   "tools": ["Tools","task handle"],
+   "vm": ["Danh tính\nảo","VM · ĐT ảo · /workspace"]
+  },
+  "e": {
+   "e1": "đẩy",
+   "e3": "chiến lược",
+   "e4": "gọi",
+   "e5": "tool.result",
+   "e6": "thông báo",
+   "e7": "user.input",
+   "e8": "danh nghĩa Agent"
+  },
+  "g": {"g1":"RUNTIME CỦA AGENT"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Quầy thu ngân không thể làm thư ký",
+   "b": ["Một Agent đồng bộ giống như một quầy thu ngân duy nhất: mỗi lần một khách, chỉ gọi số tiếp theo khi đã xong khách hiện tại. Một trợ lý thực thụ giống một người thư ký hơn, với email, cuộc gọi và khách đến cùng chờ trên bàn, chọn việc theo độ khẩn cấp và chuyển việc giữa chừng khi có việc khẩn hơn.","Trợ lý thực tế cần ba năng lực: thực thi bất đồng bộ (asynchronous) là chuẩn mực (tác vụ dài không được chặn tương tác), đánh giá linh hoạt mức ưu tiên của sự kiện (hủy, xếp hàng đợi, hay chạy song song), và ngắt rồi tiếp tục một cách trơn tru."],
+   "key": "Trước hết hãy kiểm tra xem model và API có hỗ trợ nhịp tin nhắn này hay không. Dùng asyncio trong code của bạn không có nghĩa là model có năng lực bất đồng bộ gốc.",
+   "gs": {
+    "a": ["src","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"mỗi lần một việc?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Luồng sự kiện",
+   "t": "Mọi thứ trở thành luồng sự kiện",
+   "p": "Liên tục hỏi vòng (polling) để tìm tin nhắn mới là kém hiệu quả, và một vòng lặp đồng bộ không có chỗ cho sự kiện đến giữa tác vụ.",
+   "b": ["Thay vì liên tục hỏi vòng tìm tin nhắn mới (kém hiệu quả), kiến trúc hướng sự kiện (event-driven) kích hoạt xử lý khi có thứ gì đó đến. Mọi đầu vào, đầu ra, suy nghĩ và tương tác bên ngoài đều được mô hình hóa thành một luồng sự kiện (event stream) — các bản ghi sự kiện sắp xếp trên một trục thời gian.","Các nguồn sự kiện như on_email_reply, on_timer_expire, on_webhook và on_user_message đổ vào một hàng đợi (user.input bình thường, email.reply bình thường, user.interrupt KHẨN CẤP, timer.trigger bình thường). Vòng xử lý lấy một sự kiện ra, để một LLM định tuyến xác định độ khẩn cấp, nối sự kiện vào trace, chạy suy luận LLM, điều phối tool và xử lý kết quả — rồi lặp lại."],
+   "gs": {
+    "a": ["src","queue","router","agent","e1","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"queue":"user.interrupt!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "OpenClaw",
+   "t": "OpenClaw: tự chủ theo thời gian và lỗ hổng của nó",
+   "p": "Cơ chế Heartbeat hỏi vòng theo thời gian không cho cuộc gọi đang diễn ra một lối vào tức thời, nên người dùng có thể được báo quá muộn và nhân viên tổng đài cúp máy.",
+   "b": ["OpenClaw nhận tin nhắn đa kênh qua lớp điều khiển (control plane) Gateway và cung cấp ba cơ chế có sẵn: Hooks (sự kiện vòng đời như tạo/đặt lại phiên), Cron (ví dụ 0 9 * * 5 = 9 giờ sáng mỗi thứ Sáu) và Heartbeat (thức dậy mỗi N phút để kiểm tra việc cần làm). Chỉ Cron và Heartbeat cho phép Agent hành động khi không có tin nhắn từ người dùng, và cả hai đều chạy theo thời gian.","Lỗ hổng: các nguồn bên thứ ba (email mới, callback từ API) không có lối vào tức thời. PineClaw — plugin của Pine AI cho một trợ lý thực hiện cuộc gọi điện thoại thật để đàm phán hóa đơn hay hủy gói đăng ký — cần người dùng NGAY LẬP TỨC để lấy OTP, tham gia cuộc gọi ba bên, hoặc chấp nhận một mức giảm giá. Với Heartbeat hỏi vòng, người dùng có thể không được báo kịp; nhân viên tổng đài cúp máy và cuộc gọi thất bại. Cơ chế Channel của PineClaw đẩy sự kiện cuộc gọi đến Agent ngay lập tức."],
+   "key": "Dịch vụ chủ động thực sự cần sự kiện chủ động báo cho Agent, chứ không chỉ một Agent định kỳ đi kiểm tra.",
+   "gs": {
+    "a": ["src","e1","queue"],
+    "d": [],
+    "m": [],
+    "bd": {"src":"PineClaw Channel"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Kích hoạt",
+   "t": "Tool kích hoạt bởi sự kiện: thế giới đánh thức bạn",
+   "p": "Những tool nào cho phép thế giới đánh thức Agent, thay vì Agent tốn token đi kiểm tra?",
+   "b": ["Bộ hẹn giờ (set_timer): một lần — thứ Bảy người dùng nhờ gọi cho bộ phận vay thế chấp của ngân hàng, nên Agent lên lịch “gọi ngân hàng lúc 10:00 sáng thứ Hai tuần sau”; định kỳ — kiểm tra tình trạng server mỗi giờ, hoặc hỏi vòng những dịch vụ không thể đẩy thông báo. Giám sát tác vụ nền (monitor_shell): thay vì tốn token hỏi vòng một lệnh chạy lâu hoặc bỏ lỡ lúc nó bị treo, monitor tool của Claude Code theo dõi output mới, kể cả các dòng khớp từ khóa. Kênh sự kiện bên ngoài (connect_channel): đẩy email, callback API, tin nhắn IM theo thời gian thực.","Nguyên tắc thiết kế: định nghĩa điều kiện kích hoạt và bộ lọc rõ ràng để sự kiện không liên quan không đánh thức Agent, và đưa đủ ngữ cảnh vào payload để giảm thiểu các truy vấn bổ sung."],
+   "ch": [["+","set_timer — một lần và định kỳ"],["+","monitor_shell — theo dõi output chạy nền"],["+","connect_channel — đẩy sự kiện bên ngoài theo thời gian thực"]],
+   "gs": {
+    "a": ["tools","e4","e5","queue"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"set_timer"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"set_timer","li":["Một lần: “gọi ngân hàng lúc 10:00 sáng thứ Hai tuần sau”","Định kỳ: kiểm tra tình trạng server mỗi giờ","Hỏi vòng các dịch vụ không thể đẩy thông báo"],"t":"bl"},{"h":"monitor_shell","li":["Theo dõi output mới của một lệnh chạy nền lâu","Kể cả các dòng khớp từ khóa","Không tốn token hỏi vòng; không bỏ lỡ lúc bị treo"],"t":"te"},{"h":"connect_channel","li":["Đẩy email, callback API, tin nhắn IM","Theo thời gian thực","Ví dụ: Channel của PineClaw"],"t":"pu"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tìm người dùng",
+   "t": "Tool giao tiếp: chủ động tìm đến người dùng",
+   "p": "Trong một phiên ReAct thông thường, Agent chỉ có thể trả lời, không bao giờ tự tìm đến người dùng.",
+   "b": ["Trong vòng lặp ReAct gốc (Claude Code, Manus), mọi tin nhắn assistant đi thẳng đến người dùng trong một phiên thường để lộ các tool call. OpenClaw phá vỡ điều này: cả hai bên có thể nhắn bất cứ lúc nào, tạo ra một “sự hiện diện giống người” như một thư ký, thông qua các tool nhắn tin chuyên dụng có thể gửi ảnh, tệp và kích hoạt thông báo đẩy theo độ khẩn cấp.","Kênh liên lạc mở rộng sang IM, SMS, email, điện thoại và thông báo đẩy; Agent chọn kênh theo độ khẩn cấp, trạng thái người dùng, nội dung và sở thích. Thông báo còn đóng vai trò kéo người dùng quay lại: báo khi tác vụ dài hoàn thành, và dùng bản tóm tắt định kỳ để hình thành thói quen. Hãy thiết kế cho việc gửi bất đồng bộ (người dùng có thể đang offline), theo dõi đã đọc/chưa đọc, và nhất quán giữa các kênh. Một số Agent cũng thử nghiệm Generative UI."],
+   "gs": {
+    "a": ["user","e6","e7","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"đẩy theo độ khẩn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Danh tính",
+   "t": "Danh tính ảo và môi trường cô lập",
+   "p": "Một Agent điều khiển chính tài khoản của người dùng sẽ làm lộ toàn bộ danh tính số của người dùng chỉ với một lỗi.",
+   "b": ["Agent nên điều khiển tài khoản cá nhân của người dùng, hay có danh tính riêng? Khi quản lý trực tiếp, chỉ một lỗi hoặc một lần bị xâm nhập là lộ toàn bộ danh tính số của người dùng. An toàn hơn: một danh tính ảo (virtual identity) độc lập — như thư ký có điện thoại và hộp thư văn phòng riêng — làm việc dưới một danh tính minh bạch, được khai báo rõ ràng, chạy trên VM/container và trình giả lập Android hoạt động 24/7, có sập cũng vô hại, và không thể tự do đọc tệp cục bộ.","Hai thách thức thực tế: cơ chế chống bot (IP trung tâm dữ liệu bị gắn cờ; proxy dân cư giúp ích) và truy cập tài khoản thật, giải quyết bằng xác thực Human-in-the-Loop qua VNC/RDP rồi tái sử dụng session token. Dữ liệu di chuyển qua một hệ thống tệp dùng chung như /workspace/shared — Agent truyền chuỗi đường dẫn, không truyền nội dung tệp."],
+   "gs": {
+    "a": ["vm","e8"],
+    "d": [],
+    "m": [],
+    "bd": {"vm":"/workspace/shared"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vòng sự kiện",
+   "t": "Vòng lặp sự kiện và sự kiện có cấu trúc",
+   "p": "Giao diện đồng bộ không thể nhận sự kiện tại bất kỳ thời điểm nào, và đầu vào không được gắn nhãn dễ dẫn đến prompt injection.",
+   "b": ["Một Agent bất đồng bộ là một vòng lặp chạy dài hạn: lấy một lô sự kiện khỏi hàng đợi, nối vào quỹ đạo (trajectory), gọi LLM một lần, thực thi tool, quay về chờ — giống một goroutine Go trong for { select { ... } }. Với giao diện đồng bộ, sự kiện chỉ được tiêu thụ tại các ĐIỂM AN TOÀN (safe point): khi kết thúc suy luận, khi tool trả về. Hủy một tool vẫn cần bộ thực thi của nó tôn trọng tín hiệu hủy, như ctx.Done(); một lệnh “stop” không hoàn tác những hành động đã xảy ra.","Mỗi đầu vào được mô hình hóa thành một sự kiện có cấu trúc với Source (ai), Channel (qua kênh nào), Content (nội dung gì) và Context (bối cảnh). Điều này ngăn việc nhầm đầu vào của người dùng với kết quả tool — hoặc nhầm một kết quả tool chứa chỉ dẫn ẩn với lệnh của người dùng (prompt injection). Các trigger kiểu n8n chính là giác quan của Agent."],
+   "gs": {
+    "a": ["queue","router","agent","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{","  \"source\": {\"type\": \"email\", \"sender\": \"client@example.com\"},","  \"channel\": \"gmail_webhook\",","  \"content\": {\"subject\": \"Refund Request\",","              \"body\": \"Order #12345, requesting a refund...\"},","  \"context\": {\"priority\": \"high\", \"customer_tier\": \"vip\",","              \"related_orders\": [\"#12345\"]}","}"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chiến lược",
+   "t": "Ba chiến lược: hủy, xếp hàng, hay song song",
+   "p": "Một sự kiện mới nên dừng tác vụ hiện tại, chờ nó xong, hay chạy song song với nó?",
+   "b": ["Hủy (khẩn cấp, ví dụ “Dừng lại! Tôi nói nhầm rồi”): tạo sớm một điểm an toàn — hủy stream hoặc gửi tín hiệu hủy, rút cạn hàng đợi, nối tất cả cùng sự kiện khẩn, gọi lại LLM. Xếp hàng đợi (thường lệ): đưa vào hàng đợi mà không ngắt, và khi một tool.result trả về thì nối tất cả sự kiện đang chờ cùng một lúc — ví dụ “chỉ hiện kết quả trong tháng gần nhất” đến trong lúc tìm kiếm và được gộp cùng kết quả tìm kiếm. Song song (độc lập, nhẹ, nhanh: “Hôm nay thời tiết thế nào?” trong lúc đang phân tích dữ liệu lâu): trả lời trong một phiên song song rồi nối vào, đánh dấu “được thực thi song song với tác vụ chính”.","Khẩn cấp: user.interrupt, supervisor.instruction, agent.interrupt, các cảnh báo khẩn như thanh toán thất bại. Không khẩn: user.input, agent.input, tool.result, timer.trigger. Vì ngữ nghĩa mới là yếu tố quyết định, hãy dùng một LLM phân loại nhẹ làm bộ định tuyến sự kiện. Thí nghiệm 6-1 xây dựng một Agent email xử lý một lời mời họp, một khiếu nại của khách hàng và một quảng cáo mà không cần người dùng can thiệp."],
+   "key": "Điểm hủy phải là nơi công việc có thể dừng lại an toàn; kết quả tool chưa hoàn thành phải có một kết quả giữ chỗ (placeholder) tường minh và không bao giờ được giả làm thành công.",
+   "gs": {
+    "a": ["router","e3","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"router":"hủy | xếp hàng | song song"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Hủy · khẩn cấp","li":["“Dừng lại! Tôi nói nhầm rồi”","Tạo sớm một điểm an toàn: hủy stream hoặc gửi tín hiệu hủy","Rút cạn hàng đợi, nối tất cả + sự kiện khẩn, gọi lại LLM"],"t":"bad"},{"h":"Xếp hàng · thường lệ","li":["“Chỉ hiện kết quả trong tháng gần nhất”","Đưa vào hàng đợi, không ngắt","Khi một tool.result trả về, nối mọi sự kiện đang chờ cùng lúc"],"t":"mid"},{"h":"Song song · độc lập","li":["“Hôm nay thời tiết thế nào?”","Trả lời trong một phiên song song","Nối vào, đánh dấu “được thực thi song song với tác vụ chính”"],"t":"te"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Giữ chỗ",
+   "t": "Tương thích nhờ kết quả giữ chỗ",
+   "p": "Các giao diện đòi mọi tool call phải có kết quả sẽ hỏng khi có ngắt trong lúc tool đang chạy.",
+   "b": ["Nếu giao diện đòi mọi tool call phải có kết quả trước khi tiếp tục, một lần ngắt trong lúc tool đang chạy sẽ phá vỡ định dạng. Ý tưởng cốt lõi: bình thường cho LLM thấy một quỹ đạo đồng bộ chuẩn; chỉ khi bị ngắt mới chèn kết quả giữ chỗ. Năm quy tắc: (1) ghi lại kịp thời các tin nhắn assistant và tool call đã hoàn tất, giữ nguyên trạng thái suy luận do server quản lý; (2) chỉ ghi kết quả tool khi lời gọi đã hoàn tất; (3) khi bị ngắt, ghi một kết quả giữ chỗ (“Tool đang chạy nền, vui lòng ưu tiên sự kiện mới”); (4) khi không có điều hướng gốc (native steering), hủy phần sinh dở dang và gửi lại — đừng giả định đầu ra một phần có thể đưa lại làm prefix hợp lệ; (5) đưa các sự kiện không cần ngắt vào hàng đợi để nối theo lô.","Ví dụ: search_contacts đang chờ kết quả thì người dùng hỏi thời tiết ngày mai. Một kết quả giữ chỗ ghép cặp với lời gọi, câu hỏi thời tiết được trả lời, rồi kết quả thật đến dưới dạng một sự kiện mới kèm nguồn và task ID."],
+   "key": "Rủi ro: model có thể nhầm “tác vụ đã bắt đầu” với “tác vụ đã hoàn thành”. Đánh giá (evaluation) cần kiểm tra dữ liệu bịa ra khi kết quả chưa đến.",
+   "gs": {
+    "a": ["tools","e5","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"giữ chỗ"}
+   },
+   "s": {"sc":"layers","flat":1,"items":[["1 · Ghi lại kịp thời","Tin nhắn assistant và tool call đã hoàn tất; giữ nguyên trạng thái suy luận do server quản lý"],["2 · Ghi kết quả khi xong","Chỉ ghi kết quả tool khi lời gọi đã hoàn tất"],["3 · Giữ chỗ khi bị ngắt","“Tool đang chạy nền, vui lòng ưu tiên sự kiện mới”"],["4 · Không có native steering?","Hủy phần sinh dở dang và gửi lại; đừng giả định đầu ra một phần là prefix hợp lệ"],["5 · Xếp hàng phần còn lại","Các sự kiện không cần ngắt được nối theo lô"]],"hi":2}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Handle",
+   "t": "Task handle và bẫy “sự kiện cuối cùng”",
+   "p": "Một tool tên phone_call ngụ ý cuộc gọi đã xong, và model có xu hướng chỉ trả lời sự kiện cuối cùng trong một lô.",
+   "b": ["phone_call ngụ ý gọi là xong. Hãy tách ra: initiate_phone_call trả về một task ID và trạng thái (“Đã bắt đầu cuộc gọi, đang quay số…”), còn tiến độ đến dưới dạng sự kiện (phone_call_connected, phone_call_ended). Bản thân tên và mô tả của tool nên thể hiện ngữ nghĩa bất đồng bộ.","Trong một lô, model có xu hướng chỉ trả lời sự kiện cuối cùng. Khắc phục bằng một chỉ dẫn trong prompt cộng với các dấu đánh dấu trên thanh trạng thái (status bar) và một dòng tóm tắt. Thí nghiệm 6-2 chạy ba script với tốc độ 3%, 2%, 1% mỗi giây: khi A xong (~33 s), Agent truy vấn thấy B ≈ 66% và C ≈ 33%, hủy C qua cancel_tool(task_id), và báo cáo A + B kèm bản ghi hủy của C."],
+   "gs": {
+    "a": ["tools","queue","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"queue":"4 chưa xử lý"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["[Unprocessed Event 1/4] Tool result from database_query: ...","[Unprocessed Event 2/4] User supplementary note: Only look at Beijing data","[Unprocessed Event 3/4] System reminder: Report deadline is in 30 minutes","[Unprocessed Event 4/4] User asks: What's the progress?","There are 4 unprocessed events above (1 tool result,","2 user messages, 1 system reminder). Cover all of them."]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Gốc",
+   "t": "Bất đồng bộ gốc trong model: GPT-6 Astra",
+   "p": "Kết quả giữ chỗ chỉ là giải pháp tạm: điều gì thay đổi khi model hỗ trợ gốc lời gọi bất đồng bộ và điều hướng giữa lượt?",
+   "b": ["GPT-6 Astra hỗ trợ Async tool calling (tách việc bắt đầu một hành động khỏi việc nhận kết quả: trong lúc tra cứu địa điểm đang chạy, chuẩn bị chương trình họp và checklist, rồi so sánh các địa điểm dựa trên dữ liệu thật) và Mid-turn steering (người dùng thêm “ngân sách đã giảm” hoặc “số người tham dự đã thay đổi” trong lúc Agent vẫn đang làm; phần việc đã xong được giữ lại và ràng buộc mới đi vào các bước sau).","Thay đổi kế hoạch không dừng các tool đang chạy hay hoàn tác hành động — việc thực thi, hủy và quản lý trạng thái vẫn là trách nhiệm của runtime. Độ tin cậy vẫn cần ba kiểm tra: quyền sở hữu kết quả và trạng thái chờ (không bịa dữ liệu), tiếp tục tác vụ và kiểm soát hành động (đổi kế hoạch ≠ dừng), và tích hợp nhiều cập nhật (ngân sách VÀ số người tham dự, không chỉ cập nhật cuối cùng). Thí nghiệm 6-3 so sánh tool đồng bộ, bất đồng bộ gốc và steering."],
+   "key": "Bất đồng bộ gốc quyết định tin nhắn CÓ THỂ đến giữa tác vụ hay không; độ tin cậy phụ thuộc vào việc model và hệ thống có SỬ DỤNG chúng đúng cách hay không.",
+   "gs": {
+    "a": ["agent","tools","user","e4","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"mid-turn steering"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: thế giới giờ có thể đánh thức Agent",
+   "b": ["Tool kích hoạt bởi sự kiện cho phép thế giới đánh thức Agent; tool giao tiếp cho phép Agent tìm đến người dùng; danh tính ảo và môi trường cô lập cho phép nó hành động độc lập và có thể kiểm toán; vòng lặp sự kiện với sự kiện có cấu trúc và một bộ định tuyến theo độ khẩn cấp quyết định hủy, xếp hàng hay song song.","Khi không có bất đồng bộ gốc, kết quả giữ chỗ, task handle và dấu đánh dấu trên thanh trạng thái giữ cho giao diện đồng bộ vẫn hoạt động; khi có bất đồng bộ gốc, runtime vẫn chịu trách nhiệm thực thi và trạng thái."],
+   "gs": {
+    "a": ["src","queue","router","agent","tools","user","vm","e1","e2","e3","e4","e5","e6","e7","e8"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Quầy thu ngân mỗi lần một khách","Thư ký hướng sự kiện, có thể ngắt"],["Hỏi vòng vừa bỏ sót vừa lãng phí","Luồng sự kiện + hàng đợi + bộ định tuyến"],["Chỉ chạy theo thời gian (Cron, Heartbeat)","Kênh thời gian thực đẩy sự kiện"],["Thế giới không thể đánh thức Agent","set_timer, monitor_shell, connect_channel"],["Agent không thể tìm đến người dùng","Tool nhắn tin theo độ khẩn cấp"],["Tài khoản cá nhân gặp rủi ro","Danh tính ảo + VM cô lập"],["Sự kiện giữa vòng; đầu vào bị nhầm lẫn","Sự kiện có cấu trúc, điểm an toàn"],["Hủy, xếp hàng hay song song?","Bộ định tuyến theo độ khẩn chọn chiến lược"],["Định dạng đồng bộ hỏng khi tool đang chạy","Kết quả giữ chỗ và task handle"],["Bất đồng bộ gốc ≠ dùng đáng tin cậy","Kiểm tra sở hữu, tiếp tục, mọi cập nhật"]]
+   }
+  }
+ ]
+}

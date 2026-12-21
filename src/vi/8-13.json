@@ -1,0 +1,147 @@
+{
+ "id": "8-13",
+ "m": 8,
+ "t": "Chưng cất để tăng hiệu quả mẫu",
+ "sub": "Biến tín hiệu 0/1 duy nhất của một rollout thành T bài học cấp token trên chính các trạng thái mà student đi qua.",
+ "min": 12,
+ "lv": "Nâng cao",
+ "pg": "314-316",
+ "chips": [["RL so với SFT ở ReTool",">200x"],["Số step so với RL thuần","~1/10"],["Vượt baseline SFT","+23-47 pp"]],
+ "learn": ["Hiệu quả mẫu (sample efficiency) nghĩa là gì và vì sao phản hồi thưa là nguyên nhân gốc","On-Policy Distillation kết hợp trạng thái on-policy với giám sát dày từ teacher như thế nào","Giới hạn của nó: vùng hỗ trợ (support), sai lệch số học và độ chân thực của môi trường","On-Policy Self-Distillation (OPSD) khi không có teacher mạnh hơn"],
+ "gt": {
+  "n": {
+   "task": ["Task",""],
+   "student": ["Student","lấy mẫu quỹ đạo"],
+   "states": ["Trạng thái\ncủa student","T prefix"],
+   "teacher": ["Teacher","model mạnh hơn"],
+   "priv": ["Cùng model\n+ đáp án","OPSD, có đặc quyền"],
+   "kl": ["KL loss","theo từng token"]
+  },
+  "e": {"e2":"rollout","e4":"logits","e5":"cập nhật","e7":"stop-grad"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vì sao",
+   "t": "Một 0/1 cho mỗi rollout đắt đỏ",
+   "b": ["Hiệu quả mẫu (sample efficiency) nghĩa là mỗi lần tương tác đắt đỏ với môi trường (environment) mua được bao nhiêu lần cập nhật tham số hiệu quả. RL của ReTool tốn thời gian gấp hơn 200× so với SFT của nó (9 ngày so với 1 giờ).","Phương sai và việc khó tái sử dụng dữ liệu on-policy có ảnh hưởng, nhưng nguyên nhân sâu hơn là phản hồi thưa: một 0/1 cho mỗi rollout. Nếu một kịch bản nói “tôi cần bốn số cuối của thẻ tín dụng”, model có thể cần hàng trăm lần tương tác mới tình cờ tìm ra — còn con người nghe một lần là nhớ."],
+   "gs": {
+    "a": ["task","student","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"student":"một 0/1 mỗi rollout"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "So sánh",
+   "t": "Ba cách giám sát",
+   "p": "SFT cho tín hiệu dày trên trạng thái của teacher; RL cho trạng thái của student nhưng tín hiệu thưa.",
+   "b": ["SFT / chưng cất (distillation) off-policy: con người hoặc teacher lấy mẫu; giám sát token dày đặc — nhưng chủ yếu trên những trạng thái mà teacher sẽ đi qua, nên một lỗi sớm của student dẫn vào các prefix lạ và lỗi tích lũy dần. RL on-policy: student lấy mẫu; trạng thái sát thực tế, nhưng reward thường thưa.","On-Policy Distillation (được Thinking Machines Lab phổ biến năm 2025): student lấy mẫu, và teacher cung cấp phân phối token dày đặc trên các prefix của student. “Policy” chỉ ai sinh ra các trạng thái, không phải ai giám sát."],
+   "gs": {
+    "a": ["student"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Phương pháp","Ai lấy mẫu trạng thái?","Giám sát trên mỗi quỹ đạo"],
+    "r": [["SFT / chưng cất off-policy","Con người hoặc teacher","Dày cấp token, chủ yếu trên trạng thái teacher đi qua"],["RL on-policy","Student hiện tại","Thường là reward thưa"],["On-Policy Distillation","Student hiện tại","Phân phối token dày của teacher trên prefix của student"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Cơ chế",
+   "t": "Student cầm lái, teacher chú thích",
+   "p": "Làm sao có giám sát dày ở cấp token trên chính những trạng thái mà student thực sự đi qua?",
+   "b": ["Student quyết định đi đâu; teacher đưa ra phân phối đầy đủ cho token kế tiếp tại mỗi trạng thái mà student thực sự đạt tới. Một rollout độ dài T giờ cho ra khoảng T bộ tín hiệu giám sát — sát với lỗi thật của student hơn SFT off-policy, dày hơn và phương sai thấp hơn RL, mà không cần thêm quỹ đạo môi trường nào (chỉ cần teacher suy luận).","Nó không thể tạo ra năng lực từ con số không: student phải đạt tới những trạng thái có ý nghĩa mà teacher sửa được, và teacher không được nằm quá xa vùng hỗ trợ (support) của student. Nếu model nền thiếu cả ngôn ngữ hay kiến thức miền, hãy khởi động lạnh bằng Mid-training hoặc các minh họa off-policy trước."],
+   "gs": {
+    "a": ["student","states","teacher","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"states":"T tín hiệu"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "KL",
+   "t": "KL tới teacher, từng token một",
+   "p": "Giám sát của teacher trông như thế nào tại một vị trí token, và điều gì có thể làm hỏng nó?",
+   "b": ["Khi student viết “first query the API, then parse the return value…”, teacher có thể đặt 80% cho “query”, 15% cho “call”, 5% cho phần còn lại tại vị trí đó; phân phối của student được kéo về phía nó bằng cách tối thiểu hóa độ phân kỳ KL.","Sai lệch số học cũng quan trọng ở đây: nếu engine rollout lấy mẫu từ μ trong khi trainer tính πθ, các trạng thái đã là off-policy ngay cả khi không dùng PPO ratio — hãy xác minh log-prob của sampler/trainer khớp nhau trước khi cập nhật."],
+   "gs": {
+    "a": ["teacher","kl","student","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"teacher":"80% query"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["traj = rollout(student, task)","loss = 0","for state in traj:","    loss += KL(student_logits(state), teacher(state))","update_student(loss)"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Kết quả",
+   "t": "Bằng chứng: dày thắng thưa",
+   "p": "Giám sát on-policy dày đặc có thực sự thắng RL ở nơi reward thưa không đủ?",
+   "b": ["Với các task dạng toán, đạt hiệu năng tương đương chỉ cần khoảng một phần mười số step huấn luyện so với RL thuần. Trong Agent nhiều lượt, teacher hướng dẫn trực tiếp các quyết định trung gian — nhưng chỉ khi bộ mô phỏng giữ trạng thái của student gần với lúc triển khai, nếu không thì đánh giá của teacher trên các trạng thái lệch phân phối là không đáng tin.","Trên một task Agent về “cảm nhận thời gian”, DPO và bốn biến thể RL lần lượt bị giới hạn bởi reward thưa, lệch mục tiêu, lệch hình dạng rollout và policy sụp đổ. Một teacher Qwen3-32B được đóng băng, căn chỉnh từng token trên chính các quỹ đạo nhiều lượt của student, hội tụ mượt mà, vượt baseline SFT cùng nguồn 23–47 pp."],
+   "key": "Nút thắt thường không nằm ở một hàm reward khéo léo, mà ở chỗ mỗi lần tương tác cung cấp quá ít tín hiệu.",
+   "cv": [null,"~1/10","+23-47 pp"],
+   "gs": {
+    "a": ["student","states","teacher","kl","e2","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "ba",
+    "al": "DPO + bốn biến thể RL",
+    "a": "Lần lượt bị giới hạn bởi: reward thưa, lệch mục tiêu, lệch hình dạng rollout, policy sụp đổ.",
+    "bl": "On-Policy Distillation",
+    "b": "Teacher Qwen3-32B đóng băng, căn chỉnh từng token trên chính các quỹ đạo nhiều lượt của student: hội tụ mượt mà.",
+    "bt": ["+23–47 pp so với baseline SFT"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "OPSD",
+   "t": "Không có teacher mạnh hơn? OPSD",
+   "p": "On-Policy Distillation cần một teacher mạnh hơn, và đôi khi không có teacher nào như vậy.",
+   "b": ["On-Policy Self-Distillation: cùng một model vừa là teacher vừa là student, với ngữ cảnh (context) khác nhau. Bản teacher thấy thông tin đặc quyền (privileged information) — một đáp án tham chiếu, lời giải đã kiểm chứng, minh họa của con người hay tài liệu miền; bản student chỉ thấy đề bài và căn theo phân phối token của bản teacher trên chính các quỹ đạo nó tự lấy mẫu. Giải thích một đường đi khi đang cầm đáp án thường dễ hơn tự khám phá.","Khác với RLVR, reward không cần kiểm chứng tự động được. Giới hạn: privileged_state không bao giờ được rò rỉ sang lúc triển khai; nếu model vẫn không giải thích được quá trình ngay cả khi có đáp án thì không có thêm tín hiệu nào; OPSD dạng đơn giản có thể làm mòn phong cách suy luận, cần thêm một bộ điều chuẩn duy trì (retention regularizer)."],
+   "gs": {
+    "a": ["states","priv","kl","student","e6","e7","e5"],
+    "d": [],
+    "m": ["teacher"],
+    "bd": {"priv":"thấy đáp án"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["traj = rollout(model, task_without_answer)","for state in traj:","    t = stop_gradient(model(add_verified_answer(state)))","    loss += KL(model(state), t)","update(model, loss + retention_regularizer)"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: tín hiệu dày hơn cho mỗi rollout",
+   "b": ["On-Policy Distillation = trạng thái on-policy + giám sát dày từ teacher: ~T bài học mỗi rollout thay vì một bit. OPSD thay teacher bên ngoài bằng chính model đang cầm thông tin đặc quyền. Cả hai đều không tạo ra kiến thức mà model không với tới được."],
+   "gs": {
+    "a": ["task","student","states","teacher","priv","kl","e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Một 0/1 cho mỗi rollout đắt đỏ","Tăng tín hiệu trên mỗi lần tương tác"],["Off-policy dày vs on-policy thưa","On-Policy Distillation kết hợp cả hai"],["Giám sát trên trạng thái của student","Student cầm lái, teacher chú thích: ~T tín hiệu"],["Tín hiệu của teacher trông thế nào","KL cấp token tới phân phối của teacher"],["RL và DPO bị giới hạn (reward thưa, lệch, sụp đổ)","~1/10 số step; +23–47 pp so với SFT"],["Không có teacher mạnh hơn","OPSD: cùng model với thông tin đặc quyền"]]
+   }
+  }
+ ]
+}

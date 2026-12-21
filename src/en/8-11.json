@@ -1,0 +1,176 @@
+{
+ "id": "8-11",
+ "m": 8,
+ "t": "Multi-Turn RL and Tool Calling",
+ "sub": "A reward of +10 at step 5 — which of the five decisions earned it?",
+ "min": 14,
+ "lv": "Advanced",
+ "pg": "307-311",
+ "chips": [["SimpleVLA-RL","17.3→91.7%"],["ReTool AIME","25→67%"],["AWorld tools","126"]],
+ "learn": ["Why credit assignment makes multi-turn RL qualitatively harder","Process vs outcome rewards via V-IRL and SimpleVLA-RL","The three levels of tool-use RL and why environment tokens must be masked","What ReTool and AWorld-train show about tool feedback and sandboxes"],
+ "gt": {
+  "n": {
+   "s1": ["Steps 1-2","turn left ✓ R=+1"],
+   "s3": ["Step 3","miss turn R=−1"],
+   "s4": ["Step 4","turn back R=0"],
+   "s5": ["Step 5","goal R=+10"],
+   "policy": ["Policy πθ","think/search/code"],
+   "tool": ["Tool sandbox","API / interpreter"],
+   "reward": ["Reward","correct +1 / −1"]
+  },
+  "e": {"cr":"credit?","c1":"call","c2":"feedback (masked)","c3":"result","c4":"policy gradient"},
+  "g": {"g1":"MULTI-TURN TRAJECTORY","g2":"TOOL-CALLING RL LOOP"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Credit",
+   "t": "Which step earned the reward?",
+   "b": ["Which step should the final +10 be attributed to? Step 3 made a mistake, but step 4’s correction is arguably more critical than steps 1–2 being right.","A customer-service agent resolves a problem over 10 turns and gets a good rating — does the credit go to the precise question in turn 2 or the patient explanation in turn 7? The policy must weigh future state value, not just immediate feedback."],
+   "gs": {
+    "a": ["s5","cr","s4"],
+    "d": [],
+    "m": [],
+    "bd": {"s4":"key correction?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Compare",
+   "t": "Single-turn vs multi-turn",
+   "p": "Why can't the single-turn RL recipe simply be reused for 10–50-step tasks?",
+   "b": ["Single-turn (GeneralPoints, AdaptThink): generate thinking + answer at once, verify, R ∈ {0, 1}; no state, immediate reward, simple credit assignment. Multi-turn (V-IRL, AWorld): observe street view → turn left → identify landmark → wrong turn R=−1 … step 20 reach target R=+1.","Multi-turn adds cross-step state under partial observability, delayed reward, process-vs-outcome reward choices, and exploration cost of a full 10–50-step trajectory. It is the ReAct think → act → observe loop of Chapters 1 and 4."],
+   "gs": {
+    "a": ["s1","s3","s4","s5","a1","a2","a3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Aspect","Single-turn","Multi-turn"],
+    "r": [["Examples","GeneralPoints, AdaptThink","V-IRL, AWorld"],["State","None","Cross-step state, partial observability"],["Reward","Immediate, R ∈ {0, 1}","Delayed; process vs outcome choice"],["Credit assignment","Simple","Which step earned it?"],["Exploration cost","One generation","Full 10–50-step trajectory"]]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "V-IRL",
+   "t": "Exp 8-12: V-IRL, process feedback",
+   "p": "Step-by-step feedback could ease credit assignment: does it yield policies that transfer to new cities?",
+   "b": ["V-IRL has the agent navigate real city street scenes: trained on New York routes, tested in other cities with changed direction phrasing and visual appearance. RL clearly beats SFT on both rule OOD and visual OOD — the policy must re-plan from the current observation, not replay training trajectories.","It uses PPO with a value network; step-by-step feedback (correct +1 / wrong −1) is observed to ease long-horizon credit assignment, though it may limit exploration."],
+   "gs": {
+    "a": ["s1","s3","s4"],
+    "d": [],
+    "m": [],
+    "bd": {"s3":"−1 per step"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "SimpleVLA",
+   "t": "Exp 8-13: SimpleVLA-RL, outcome only",
+   "p": "When the optimal path is unknown, process rewards may lock the policy into the designer's route.",
+   "b": ["On LIBERO robotics tasks, SimpleVLA-RL uses only success/failure rewards. Each task gets just one demonstration for SFT cold start; RL then lifts success from 17.3% to 91.7% and discovers a “push-cut” action never seen in demonstrations.","The contrast: when process signals are easy to define they accelerate learning; when the optimal path is unknown, a sparse outcome reward preserves far more room to explore."],
+   "gs": {
+    "a": ["s5"],
+    "d": [],
+    "m": ["s1","s3","s4"],
+    "bd": {"s5":"0/1 only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Tools",
+   "t": "Tool calling: three levels",
+   "p": "Tool actions multiply the choices: when to call, which tool, and how to chain them.",
+   "b": ["With tools, actions become searching, executing code, editing files, querying databases and composing APIs — pushing credit assignment, environment engineering and safety to the foreground. Level 1: single-tool mastery (when, how, error handling). Level 2: multi-tool selection. Level 3: tool-chain orchestration (dependencies, mutual exclusion, cost).","Search-R1 lets the model decide when and what to search; ReTool embeds a code interpreter in the thinking loop; AWorld-train provides an MCP multi-tool sandbox with state reset and replay."],
+   "gs": {
+    "a": ["policy","tool","reward","c1","c3","c4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "layers",
+    "items": [["Level 1: single-tool mastery","when to call, how to call, error handling"],["Level 2: multi-tool selection","choosing which tool to call"],["Level 3: tool-chain orchestration","dependencies, mutual exclusion, cost"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Masking",
+   "t": "Mask the environment’s tokens",
+   "p": "Sandbox output inside the trajectory would be trained on as if the policy had written it.",
+   "b": ["Tokens returned by the environment were not generated by the policy. When computing the policy gradient, mask those feedback tokens and propagate gradients only through the model’s own thinking and tool-call arguments.","Otherwise the model is trained to predict sandbox output instead of learning how to use tools."],
+   "gs": {
+    "a": ["tool","policy","c2"],
+    "d": [],
+    "m": [],
+    "bd": {"c2":"no gradient"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["&lt;think&gt;solve with sympy&lt;/think&gt;   ← train","&lt;code&gt;solve(x**2+2*x-8)&lt;/code&gt;     ← train","&lt;interpreter&gt;[-4, 2]&lt;/interpreter&gt; ← MASK"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "ReTool",
+   "t": "Exp 8-14: ReTool",
+   "p": "Text-only RL is slow to learn precise calculation: does code feedback inside the loop help?",
+   "b": ["Base Qwen2.5-32B; SFT cold start ~1 hour; PPO RL ~9 days / 400 steps; per step 32 questions × 16 candidates = 512; 7–9 interaction rounds per response; SandboxFusion with 128 parallel workers running sympy/numpy/scipy under timeout and memory limits. Data: DAPO-Math-17k.","AIME 2024: SFT baseline 25% → 52% after 110 steps → 67% after 400. The model learned to execute proactively, read errors and self-correct; code feedback taught precise calculation faster than text-only RL."],
+   "cv": [null,"25→67%",null],
+   "gs": {
+    "a": ["policy","tool","c1","c2"],
+    "d": [],
+    "m": [],
+    "bd": {"tool":"128 workers"}
+   },
+   "s": {
+    "sc": "bars",
+    "items": [
+     {"n":"SFT baseline","v":25,"t":"25%","c":"mu"},
+     {"n":"After 110 RL steps","v":52,"t":"52%","c":"bl"},
+     {"n":"After 400 RL steps","v":67,"t":"67%","c":"ae"}
+    ],
+    "max": 100,
+    "cap": "ReTool, AIME 2024 accuracy (Qwen2.5-32B, PPO)"
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "AWorld",
+   "t": "Exp 8-15: AWorld-train",
+   "p": "Multi-tool RL needs a resettable, replayable sandbox that runs end to end at scale.",
+   "b": ["An MCP sandbox of 26 servers and 126 tool functions — web (Google Search, browser, Playwright), documents, multimedia (transcription, OCR, video), code (terminal, E2B), Excel (29 operations), knowledge (Wikipedia, ArXiv, Wayback). AgentLoop up to 32 turns, 131K context, GRPO/PPO via a VeRL adapter.","Qwen3-4B on 8×A100, batch 32 × 16 responses, GRPO lr = 1e-6, evaluated on GAIA (~32% reference for LLMs). Distributed rollout gave a 14.6× collection speedup (7 days → 12 hours). The goal is a resettable, replayable multi-tool loop running end to end, not leaderboard numbers."],
+   "gs": {
+    "a": ["tool","reward","c3"],
+    "d": [],
+    "m": [],
+    "bd": {"tool":"26 servers"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: what makes multi-turn hard",
+   "b": ["The difficulty isn’t a fancier optimizer but whether environment feedback is reliable, whether the action chain is verifiable, and how the final reward is attributed to intermediate decisions. Dense feedback buys convergence; sparse feedback buys exploration; masked tool output keeps learning focused on the policy’s own tokens."],
+   "gs": {
+    "a": ["s1","s3","s4","s5","policy","tool","reward","a1","a2","a3","cr","c1","c2","c3","c4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Final reward, but which step earned it?","Credit assignment over future state value"],["Single-turn recipe doesn't carry over","Multi-turn: state, delayed reward, cost"],["Credit hard over long horizons","Process feedback (V-IRL): faster convergence"],["Unknown optimal path","Sparse outcome reward (SimpleVLA-RL) explores"],["Tools multiply action choices","Three levels: single, selection, orchestration"],["Model learns to predict sandbox output","Mask environment tokens in the gradient"],["Text-only RL learns precise math slowly","ReTool: code interpreter in the loop"],["Need multi-tool sandbox at scale","AWorld-train: MCP sandbox, distributed rollout"]]
+   }
+  }
+ ]
+}

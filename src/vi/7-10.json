@@ -1,0 +1,157 @@
+{
+ "id": "7-10",
+ "m": 7,
+ "t": "Hạ tầng đánh giá nội bộ",
+ "sub": "Đánh giá bên ngoài cho biết nó tốt đến đâu; đánh giá nội bộ cho biết thay đổi nào khiến nó tốt hơn.",
+ "min": 11,
+ "lv": "Nâng cao",
+ "pg": "267-269",
+ "chips": [["Thành phần","5"],["Tầng flag","2"],["Ca nghiên cứu","OpenClaw"]],
+ "learn": ["Công tắc ablation và cách chúng làm lộ ra nợ tính năng (feature debt)","A/B test: nhiều biến thể, chỉ số cơ chế so với chỉ số mục tiêu, chỉ số rào chắn (guardrail)","Feature flag lúc biên dịch so với lúc chạy","Đánh giá độ nhạy của prompt và analytics tôn trọng quyền riêng tư"],
+ "gt": {
+  "n": {
+   "product": ["Sản phẩm\nAgent","ví dụ OpenClaw"],
+   "ablation": ["Ablation","baseline model trần"],
+   "ab": ["A/B Testing","biến thể + rào chắn"],
+   "flags": ["Feature Flags","biên dịch + runtime"],
+   "prompt": ["Độ nhạy\nprompt","render theo commit"],
+   "privacy": ["Analytics\nriêng tư","wrapper có kiểu"],
+   "answer": ["Thay đổi nào\ncó ích?","bằng chứng"]
+  },
+  "e": {"e_ab":"tắt","e_aa":"chia người dùng","e_fl":"bật/tắt","e_pr":"CI","e_pv":"dữ liệu an toàn"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Thay đổi nào thực sự khiến nó tốt hơn?",
+   "b": ["Đánh giá bên ngoài cho biết một sản phẩm Agent tốt đến đâu, nhưng không cho biết thay đổi nào khiến nó tốt hơn. Một sản phẩm phát hành chế độ thinking, nén context, bộ nhớ tự động và tác vụ nền, còn system prompt thì thay đổi theo từng commit. Mỗi tính năng có thực sự cải thiện trải nghiệm, hay chỉ có cảm giác hữu ích? Lần sửa prompt gần nhất giúp ích hay gây hại?","Muốn trả lời cần có các thí nghiệm được xây ngay trong sản phẩm, và dữ liệu để chạy chúng, dù Agent xử lý nội dung nhạy cảm."],
+   "gs": {
+    "a": ["product"],
+    "d": [],
+    "m": [],
+    "bd": {"product":"thay đổi nào có ích?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chuyển hướng",
+   "t": "Từ đánh giá bên ngoài sang đánh giá nội bộ",
+   "p": "Đánh giá từ ngoài vào không thể quy một mức tăng hay giảm về một tính năng hay thay đổi cụ thể.",
+   "b": ["Cho đến giờ, chương này đánh giá Agent từ bên ngoài. Những sản phẩm Agent tốt nhất còn xây việc tự đánh giá liên tục vào ngay trong sản phẩm.","Dựa trên OpenClaw (Chương 5) và các phân tích công khai về những Coding Agent hàng đầu, phần này trình bày một hệ thống nội bộ đưa phương pháp luận nghiên cứu ML vào kỹ thuật sản phẩm."],
+   "gs": {
+    "a": ["product"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ablation",
+   "t": "Ablation như một thói quen kỹ thuật",
+   "p": "Những tính năng từng có ích có thể không còn cần thiết khi model tiến hóa, nhưng chẳng ai kiểm tra.",
+   "b": ["OpenClaw có một công tắc tổng tắt cùng lúc nhiều tính năng lớn — chế độ thinking, nén context, bộ nhớ tự động, tác vụ nền — tạo ra một baseline “model trần”. Một tính năng có thực sự cải thiện trải nghiệm, hay chỉ có cảm giác hữu ích?","Công tắc phải được tiêm vào rất sớm trong quá trình khởi động, trước khi bất kỳ hằng số cấp module nào nắm giữ giá trị cấu hình — nên ablation phải được thiết kế từ đầu. Chạy nó trước mỗi bản phát hành lớn sẽ làm lộ ra nợ tính năng (feature debt): những tính năng từng hiệu quả nhưng không còn cần khi model tiến hóa."],
+   "key": "Mọi tính năng lớn đều nên tắt được một cách độc lập, và đóng góp thực tế của nó cần được kiểm chứng định kỳ.",
+   "gs": {
+    "a": ["ablation","e_ab"],
+    "d": [],
+    "m": [],
+    "bd": {"product":"model trần"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Biến thể",
+   "t": "A/B: nhiều hơn hai nhánh",
+   "p": "Một bộ offline không cho thấy tác động của thay đổi lên người dùng thật, còn so sánh có/không thì che mất liều lượng tốt nhất.",
+   "b": ["Các sản phẩm trưởng thành chạy A/B test trên chính hành vi của mình: chia ngẫu nhiên người dùng giữa phiên bản cũ và mới rồi so sánh dữ liệu thật.","Dùng nhiều biến thể tăng dần, không chỉ có/không — ví dụ một nhóm đối chứng cùng ba nhóm có ràng buộc prompt chặt dần. Cách này làm lộ quan hệ liều lượng–đáp ứng (dose-response) và giúp tìm điểm tối ưu."],
+   "gs": {
+    "a": ["ab","e_aa"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"layers","hi":"all","items":[["Nhóm đối chứng","Prompt gốc"],["Nhóm 1","Ràng buộc prompt chặt hơn"],["Nhóm 2","Chặt hơn nữa"],["Nhóm 3","Chặt nhất"]]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Cơ chế",
+   "t": "Chỉ số cơ chế ≠ chỉ số mục tiêu",
+   "p": "Tối ưu thứ bạn thay đổi, như độ dài plan, có thể làm hại thứ bạn quan tâm, như chi phí mỗi phiên.",
+   "b": ["Sai lầm dễ mắc nhất: tối ưu chính thứ bạn đang thay đổi. Khi thử “rút ngắn file plan của Agent”, độ dài plan là chỉ số cơ chế (mechanism metric); mục tiêu có thể là chi phí cấp phiên. Plan ngắn hơn có thể giảm chi phí — hoặc gây thêm các vòng sửa–kiểm–sửa và làm tổng output tăng lên.","Đặt các chỉ số rào chắn (guardrail metric) — dừng nếu mức hài lòng giảm, số thao tác tăng hoặc lỗi tăng, kể cả khi mục tiêu cải thiện. Ghi lại thống kê baseline: cỡ mẫu, các phân vị, tương quan (ví dụ “tỷ lệ bị từ chối tăng đơn điệu theo kích thước plan”) — thiếu chúng thì không đánh giá được ý nghĩa thống kê."],
+   "key": "Hãy tự hỏi: thứ tôi đang thay đổi có phải là thứ tôi thực sự quan tâm không? Nếu không, ưu tiên mục tiêu.",
+   "gs": {
+    "a": ["ab"],
+    "d": [],
+    "m": [],
+    "bd": {"ab":"rào chắn"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Chỉ số cơ chế","p":"Thứ bạn thay đổi trực tiếp — ví dụ độ dài file plan","t":"or"},{"h":"Chỉ số mục tiêu","p":"Thứ bạn thực sự quan tâm — ví dụ chi phí cấp phiên","t":"good"},{"h":"Chỉ số rào chắn","p":"Dừng nếu mức hài lòng giảm, số thao tác tăng hoặc lỗi tăng","t":"bad"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Flags",
+   "t": "Feature flag hai tầng",
+   "p": "Thí nghiệm, phát hành dần và ngắt khẩn cấp không thể chờ một lần deploy lại.",
+   "b": ["Feature flag là một công tắc từ xa bật/tắt một chức năng mà không cần deploy lại — phục vụ thí nghiệm, phát hành dần (gradual rollout) và ngắt mạch khẩn cấp. Flag lúc biên dịch xóa hẳn code khỏi bản build: tính năng nội bộ không tồn tại trong bản build bên ngoài, kể cả với dịch ngược — một kiểu ablation sạch.","Flag lúc chạy được server gửi xuống và cache trên đĩa; đọc cấu hình hơi cũ còn hơn chặn khởi động để chờ mạng. Việc chia nhóm đến từ một nền tảng thí nghiệm (ví dụ GrowthBook), và mỗi sự kiện exposure được ghi log tối đa một lần mỗi phiên để tránh làm bẩn dữ liệu."],
+   "key": "Feature flag là thành phần kiến trúc hạng nhất, không phải công cụ debug.",
+   "gs": {
+    "a": ["flags","e_fl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Flag lúc biên dịch","li":["Xóa hẳn code khỏi bản build","Tính năng nội bộ không tồn tại trong bản build bên ngoài","Ablation sạch: code không còn ở đó"],"t":"pu"},{"h":"Flag lúc chạy","li":["Server gửi xuống, cache trên đĩa","Cấu hình hơi cũ còn hơn chặn khởi động","Chia nhóm qua nền tảng thí nghiệm (ví dụ GrowthBook); exposure ghi tối đa một lần mỗi phiên"],"t":"bl"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Prompt",
+   "t": "Đánh giá độ nhạy của prompt",
+   "p": "System prompt điều khiển hành vi nhưng thường thiếu quản lý phiên bản và test hồi quy.",
+   "b": ["System prompt là “code” cốt lõi của hành vi Agent, nhưng thường thiếu quản lý phiên bản và test hồi quy. OpenClaw cung cấp một tool trích xuất system prompt đã render đầy đủ tại bất kỳ revision Git nào — với mọi điều kiện động đã được mở rộng — để trả lời: commit nào đã đổi prompt, và nó tác động gì lên bộ đánh giá?","Thực hành: (1) làm cho prompt render được một cách tất định; (2) lưu snapshot theo phiên bản; (3) chạy hồi quy trên bộ đánh giá cho mỗi lần đổi prompt, giống như CI cho code."],
+   "gs": {
+    "a": ["prompt","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Riêng tư",
+   "t": "Analytics tôn trọng quyền riêng tư",
+   "p": "Đánh giá cần dữ liệu, nhưng Agent xử lý nội dung nhạy cảm như code và đường dẫn file.",
+   "b": ["Đánh giá cần dữ liệu; Agent xử lý nội dung nhạy cảm. Interface analytics của OpenClaw chỉ nhận các giá trị được bọc trong những kiểu đặc biệt mà tên kiểu đóng vai trò dấu vết kiểm toán — tuyên bố “Tôi đã xác minh đây không phải code hay đường dẫn file”. Quyền riêng tư trở thành một kiểm tra kiểu lúc biên dịch, chứ không phải một tài liệu.","Hãy thiết kế quyền riêng tư ngay từ đầu. Nếu analytics không thu thập dữ liệu an toàn được, bạn không thể đánh giá — và thiết kế tôn trọng quyền riêng tư buộc bạn phải chính xác về những gì thực sự cần đo."],
+   "gs": {
+    "a": ["privacy","e_pv"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: đánh giá trong mọi quyết định",
+   "b": ["Ablation tìm ra tính năng nào quan trọng; A/B testing định lượng từng thay đổi; feature flag cho phép thí nghiệm và rollback; đánh giá độ nhạy đưa prompt vào CI; analytics tôn trọng quyền riêng tư giữ cho việc thu thập dữ liệu tuân thủ.","Gộp lại: kỹ thuật sản phẩm dẫn dắt bởi đánh giá — không phải thỉnh thoảng mới đánh giá, mà đưa đánh giá vào mọi quyết định sản phẩm."],
+   "gs": {
+    "a": ["product","ablation","ab","flags","prompt","privacy","answer","e_ans"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Thay đổi nào có ích?","Đánh giá nội bộ, ngay trong sản phẩm"],["Tính năng có thể là gánh nặng","Công tắc ablation → baseline model trần"],["Chưa rõ tác động lên người dùng thật","A/B với các biến thể tăng dần"],["Tối ưu sai chỉ số","Chỉ số mục tiêu + rào chắn"],["Thí nghiệm cần deploy lại","Feature flag lúc biên dịch + lúc chạy"],["Đổi prompt mà không test","Prompt render được, có phiên bản, chạy CI"],["Thu thập dữ liệu rủi ro riêng tư","Giá trị analytics có kiểu, kiểm toán được"]]
+   }
+  }
+ ]
+}

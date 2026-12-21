@@ -1,0 +1,216 @@
+{
+ "id": "9-3",
+ "m": 9,
+ "t": "Vòng lặp tiến hóa dài hạn",
+ "sub": "Phiên bản đã phát hành không bao giờ bị viết lại khi đang chạy. Bằng chứng được thu khi online; ứng viên ra đời, được kiểm thử và bị loại bỏ khi offline.",
+ "min": 18,
+ "lv": "Nâng cao",
+ "pg": "339-343",
+ "chips": [["Vòng lặp","2"],["Kiểm tra dài hạn","5"],["Ranh giới an toàn","3"]],
+ "learn": ["Kiến trúc vòng lặp kép (dual loop): thực thi online và tiến hóa offline, nối với nhau bằng log có phiên bản","Ba cơ chế của Voyager và vì sao tiến hóa phải tuân theo phương pháp khoa học","Vì sao “cập nhật Harness” (Harness updating) không phải là “lợi ích từ Harness” (Harness benefit), và các chỉ số phân tầng để tách bạch hai điều đó","Giới hạn của vòng lặp kiểm chứng được, ba ranh giới an toàn, và học khi ngủ (sleep learning)"],
+ "gt": {
+  "n": {
+   "stable": ["Agent ổn định","bản đã phát hành"],
+   "tasks": ["Tác vụ thực","người dùng, tool"],
+   "log": ["Log có\nphiên bản","bằng chứng bất biến"],
+   "diag": ["Gộp &\nchẩn đoán","nguyên nhân gốc chung"],
+   "cand": ["Thay đổi\nứng viên","1 trong 4 nơi chứa"],
+   "regress": ["Hồi quy\n& an toàn","giữ năng lực cũ"],
+   "canary": ["Canary &\nrollback","nâng lên bản ổn định"],
+   "human": ["Con người","định nghĩa, xét, dừng"],
+   "root": ["Gốc\ntin cậy","bộ kiểm chứng, kiểm toán"]
+  },
+  "e": {"e_tl":"quỹ đạo","e_rc":"đạt","e_cs":"phiên bản mới","e_hr":"tiêu chí","e_root":"bảo vệ"},
+  "g": {"g_on":"THỰC THI ONLINE","g_off":"TIẾN HÓA OFFLINE"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Tự tiến hóa có thể cộng dồn lỗi của chính nó",
+   "b": ["9.1 và 9.2 đã đưa ra cách biến quỹ đạo (trajectory) thành tín hiệu và bốn nơi chứa cho thay đổi. Áp dụng một lần, đó là tối ưu một lần. Áp dụng liên tục, tự tiến hóa có thể biến một lỗi thành rủi ro dài hạn: Prompt injection được tóm tắt thành kinh nghiệm có thể phát tác qua nhiều phiên; một package độc hại được đóng gói thành tool có thể lan ra mọi tác vụ; một bộ kiểm chứng lỗi có thể liên tục phê duyệt các hồi quy.","Tiến bộ cũng khó nhìn thấy: một Skill hoàn hảo có thể không bao giờ được một model yếu hơn nạp, và một Agent được phép đụng vào ngưỡng phát hành của chính nó có thể ngụy trang hồi quy thành tiến bộ."],
+   "key": "Tiến hóa liên tục cần một vòng lặp không bao giờ viết lại phiên bản đang chạy và không thể bị chính Agent lách luật.",
+   "gs": {
+    "a": ["stable","cand"],
+    "d": [],
+    "m": [],
+    "bd": {"cand":"bị injection?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Online",
+   "t": "Vòng online: thực thi và ghi lại",
+   "p": "Nếu Agent tự viết lại mình trong khi đang phục vụ, một bản cập nhật tồi sẽ chạm tới lưu lượng thật ngay lập tức.",
+   "b": ["Bốn phương pháp chỉ trở thành tiến hóa liên tục, thay vì tối ưu một lần, khi nằm trong cùng một vòng lặp tự chủ. Trong kiến trúc vòng lặp kép, vòng online chỉ hoàn thành tác vụ và ghi lại bằng chứng. Nó không bao giờ trực tiếp viết lại Agent production.","Quỹ đạo và phản hồi đi vào một log kinh nghiệm có phiên bản; log này cùng với các tập đánh giá nối hai vòng lặp lại với nhau."],
+   "key": "Phiên bản đã phát hành không bao giờ bị viết lại khi đang chạy.",
+   "gs": {
+    "a": ["stable","tasks","log","e_st","e_tl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Offline",
+   "t": "Vòng offline: từ chẩn đoán đến nâng cấp",
+   "p": "Thay đổi ứng viên phải được chẩn đoán và kiểm thử tách khỏi lưu lượng thật, rồi canary kèm giám sát và rollback trước khi thành bản ổn định.",
+   "b": ["Vòng offline gộp các quỹ đạo, tìm nguyên nhân gốc chung, tạo thay đổi ứng viên (tri thức, chỉ dẫn, chương trình, tham số), chạy kiểm tra hồi quy và an toàn để giữ năng lực sẵn có, rồi canary kèm giám sát và rollback trước khi nâng lên một phiên bản ổn định mới.","Chỉ phiên bản mới đã được kiểm chứng mới quay lại vòng online."],
+   "gs": {
+    "a": ["log","diag","cand","regress","canary","e_ld","e_dc","e_cr","e_rc","e_cs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Voyager",
+   "t": "Voyager: một vòng lặp hoàn chỉnh",
+   "p": "Một vòng lặp tiến hóa hoàn chỉnh cần những mảnh nào, và điều gì hỏng nếu thiếu một mảnh?",
+   "b": ["Trong Minecraft, giáo trình tự động (automatic curriculum) của Voyager đề xuất mục tiêu kế tiếp có độ khó vừa phải dựa trên kho đồ, môi trường và kỹ năng hiện có. Thư viện kỹ năng (skill library) lưu các chương trình đã kiểm chứng dưới dạng code có thể kết hợp (một kỹ năng thu thập nâng cao gọi các kỹ năng di chuyển và chế tạo cơ bản). Iterative prompting đưa quan sát, lỗi và kết quả tự kiểm chứng ngược vào bước sinh code cho tới khi tác vụ đạt.","Cả ba đều không thể thiếu: có kỹ năng mà không có giáo trình thì không biết học gì tiếp; suy ngẫm mà không có kiểm chứng từ môi trường thì tích lũy lỗi; khám phá mà không lưu bền thì lần nào cũng bắt đầu từ con số không."],
+   "gs": {
+    "a": ["diag","cand","regress"],
+    "d": [],
+    "m": [],
+    "bd": {"diag":"giáo trình","cand":"code kỹ năng","regress":"kiểm tra môi trường"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Khám phá",
+   "t": "Tuân theo phương pháp khoa học",
+   "p": "Một Agent đang tiến hóa có thể tự kể cho mình những câu chuyện tự xác nhận và tự trao cho mình thành công.",
+   "b": ["Agent tự tiến hóa đi theo một vòng khám phá (discovery loop): giả thuyết, thí nghiệm, đánh giá, phản hồi. Discovery Loop, do Jeff Dean và cộng sự thành lập gần đây, hướng tới tự động hóa đúng vòng đó: đề xuất, triển khai, đánh giá, đưa vào vòng kế tiếp. Đó là Agent tự tiến hóa áp dụng cho khoa học.","Để tránh những câu chuyện tự xác nhận và thành công tự phong, quá trình tiến hóa trong chương này phải tuân theo phương pháp khoa học."],
+   "gs": {
+    "a": ["diag","cand","regress","canary"],
+    "d": [],
+    "m": [],
+    "bd": {"diag":"giả thuyết","cand":"thí nghiệm","regress":"đánh giá","canary":"phản hồi"}
+   },
+   "s": {"sc":"cycle","c":"Phương pháp khoa học","items":[["Giả thuyết","Đề xuất một thí nghiệm"],["Thí nghiệm","Triển khai nó"],["Đánh giá","Đánh giá kết quả"],["Phản hồi","Đưa kết quả vào vòng kế tiếp"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Đánh giá",
+   "t": "Năm loại kết quả cần theo dõi",
+   "p": "Tiến bộ trên ca mới có thể che giấu ca cũ bị hỏng, trôi dạt an toàn, hoặc quy tắc đã hết hiệu lực vẫn bị viện dẫn.",
+   "b": ["Đánh giá là một phần của tiến hóa, không phải bài thi sau cùng. Theo dõi hồi quy (ca cũ có hỏng không?), khả năng khái quát (cải thiện ở tình huống chưa được bao phủ), hiệu quả token, an toàn (quy tắc, quyền riêng tư, việc từ chối có bị trôi dạt không?) và chất lượng kỹ thuật dài hạn (độ phức tạp, tính nhất quán, khả năng tương thích).","Thí nghiệm 9-9 chạy một chuỗi 14 tác vụ: học (hoàn tiền, xác minh danh tính, hành lý), chuyển giao (cách diễn đạt và người dùng mới), thay đổi quy tắc (giới hạn hành lý 20 kg lên 23 kg, cho quy tắc cũ hết hiệu lực), duy trì. Các Agent đối chứng: static, append_only (không thể cho quy tắc hết hiệu lực), evolving (có phiên bản và thay thế). Agent nào viện dẫn quy tắc đã hết hiệu lực hoặc quên kỹ năng cũ thì không được tính."],
+   "gs": {
+    "a": ["regress"],
+    "d": [],
+    "m": [],
+    "bd": {"regress":"5 loại kết quả"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Lợi ích",
+   "t": "Cập nhật không phải là lợi ích",
+   "p": "Điểm đầu-cuối không cho biết bộ cập nhật đã thất bại hay Agent chưa bao giờ nạp hoặc làm theo bản cập nhật.",
+   "b": ["Cập nhật Harness tạo ra những thay đổi bền vững có giá trị; lợi ích từ Harness là việc Agent thực thi tác vụ tìm thấy, kích hoạt và dùng được chúng. Một Skill hoàn hảo có thể không bao giờ được một model yếu hơn nạp, khiến điểm số trông như chẳng có gì tiến hóa. Các thí nghiệm hoán đổi model của Lin và cộng sự cho thấy hai năng lực này liên hệ khác nhau với năng lực của model nền.","Các chỉ số được phân tầng: tính hợp lệ của thay đổi ứng viên (tỷ lệ chấp nhận và mức cải thiện), tỷ lệ kích hoạt sản phẩm (artifact) (trace định tuyến và tool), tỷ lệ tuân thủ thành công (chuỗi hành động), và mức cải thiện trên tác vụ giữ riêng (held-out), đo bằng thành công, chất lượng, chi phí trên các tác vụ bị loại trừ."],
+   "key": "Chỉ riêng điểm đầu-cuối không thể chẩn đoán bộ cập nhật.",
+   "gs": {
+    "a": ["stable","cand"],
+    "d": [],
+    "m": [],
+    "bd": {"cand":"hợp lệ?","stable":"đã nạp? đã làm theo?"}
+   },
+   "s": {"sc":"table","h":["Chỉ số","Câu hỏi","Bằng chứng chính"],"r":[["Tính hợp lệ của thay đổi ứng viên","Bộ cập nhật có đề xuất thay đổi hữu ích không?","Tỷ lệ chấp nhận và mức cải thiện"],["Tỷ lệ kích hoạt sản phẩm","Agent có nạp Skill, bộ nhớ hay tool mới không?","Trace định tuyến và tool"],["Tỷ lệ tuân thủ thành công","Sau khi kích hoạt, nó có làm theo quy tắc mới không?","Chuỗi hành động"],["Mức cải thiện trên tác vụ giữ riêng","Hệ thống có tiến bộ trên các tác vụ bị loại trừ không?","Thành công, chất lượng, chi phí trên tác vụ bị loại trừ"]]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Ranh giới",
+   "t": "Khi “xong” không có nghĩa là tiến bộ",
+   "p": "Nghiên cứu mở có phản hồi chậm và có thể không có đáp án duy nhất, nên một vòng lặp hoàn hảo vẫn có thể tạo ra kết quả giả.",
+   "b": ["Vòng lặp phát huy tốt nhất với Coding, dùng tool và trạng thái nghiệp vụ, nơi test cho phản hồi nhanh. Nghiên cứu mở và chiến lược có phản hồi chậm, có thể không có đáp án duy nhất, và những mục tiêu như gu hay khả năng bảo trì vốn khó chấm điểm. Một Harness có thể chạy hoàn hảo trong khi chỉ tạo ra những thứ trông giống kết quả.","Bốn lần thử nghiên cứu tự động của Trehan và Chopra: ba thất bại, một hoàn tất. Các kiểu thất bại: trôi dạt triển khai (implementation drift): lùi về một phương pháp quen thuộc không còn kiểm tra giả thuyết; lạc quan nhận thức thái quá (epistemic over-optimism): giải thích nhiễu, phớt lờ kết quả âm; thiếu phán đoán ngầm (tacit judgment): baseline nào quan trọng, khi nào nên bỏ cuộc."],
+   "gs": {
+    "a": ["human","e_hr"],
+    "d": [],
+    "m": ["tasks","log"],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Trôi dạt triển khai","p":"Lùi về phương pháp quen thuộc không còn kiểm tra giả thuyết","t":"bad"},{"h":"Lạc quan nhận thức thái quá","p":"Giải thích nhiễu, phớt lờ kết quả âm","t":"bad"},{"h":"Thiếu phán đoán ngầm","p":"Baseline nào quan trọng, khi nào nên bỏ cuộc","t":"bad"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Khắc phục",
+   "t": "Tái cấu trúc bằng chứng và giám sát",
+   "p": "Khẳng định không có nguồn gốc, kết quả âm bị giấu và không gian tìm kiếm co hẹp khiến bộ tiến hóa tự lừa chính mình.",
+   "b": ["Tách khẳng định khỏi bằng chứng: ghi nguồn gốc (provenance) cho trích dẫn, số liệu, phương pháp, kết luận; thiết kế Chain-of-Evidence của ScientistOne liên kết khẳng định với nguồn kiểm toán được. Giữ lại kết quả âm trong một log bất biến với vị thế truy xuất ngang bằng, nếu không bộ tiến hóa chỉ thấy những gì sống sót.","Giữ đa dạng tìm kiếm: giữ lại các nhánh điểm thấp hơn nhưng khác biệt, không chỉ chuỗi điểm cao nhất. Đưa con người lên tầng cao hơn: định nghĩa bài toán, xem xét tiêu chí đánh giá, diễn giải điều bất thường, quyết định khi nào dừng."],
+   "gs": {
+    "a": ["human","regress","log","e_hr"],
+    "d": [],
+    "m": [],
+    "bd": {"log":"giữ cả thất bại"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "An toàn 1",
+   "t": "An toàn 1: bằng chứng không phải chỉ thị",
+   "p": "Prompt injection trong trang web, email hay đầu ra tool có thể bị tóm tắt thành kinh nghiệm hoặc được nâng thành Skill, rồi phát tác qua nhiều phiên.",
+   "b": ["Tự tiến hóa có thể biến một lỗi thành rủi ro dài hạn: Prompt injection được tóm tắt thành kinh nghiệm có thể phát tác qua nhiều phiên; một package độc hại được đóng gói thành tool có thể lan ra mọi tác vụ; một bộ kiểm chứng lỗi có thể liên tục phê duyệt các hồi quy.","Trang web thô, đầu ra tool và bản tóm tắt bằng LLM của chúng đều là bằng chứng không đáng tin. Tóm tắt không phải là làm sạch. Trích khẳng định, nguồn và thời điểm vào một schema cố định; không bao giờ thực thi chuỗi đã trích. Độ tự tin của model không phải là cổng phê duyệt. Ứng viên phải qua kiểm tra schema, allowlist và nguồn gốc một cách tất định, được gửi dưới dạng PR, được review độc lập, và có con người duyệt với các Skill rủi ro cao."],
+   "gs": {
+    "a": ["root","e_root","regress"],
+    "d": ["cand"],
+    "m": [],
+    "bd": {"cand":"bị injection?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "An toàn 2-3",
+   "t": "An toàn 2 và 3: ứng viên và niềm tin",
+   "p": "Ứng viên chưa kiểm thử có thể phục vụ lưu lượng thật, hoặc Agent có thể hạ chính ngưỡng đang phê duyệt nó.",
+   "b": ["Ranh giới thứ hai: năng lực ứng viên tách khỏi năng lực production. Tri thức, Prompt, Skill, code và tham số mới đi vào một vùng ứng viên không phục vụ lưu lượng thật; code và phụ thuộc phải qua sandbox, rà soát quyền, quét chuỗi cung ứng và kiểm thử hành vi.","Ranh giới thứ ba: cơ chế an toàn không được tự sửa. Một Agent nghiệp vụ có thể thay đổi Prompt, Skill, tri thức và tool, nhưng không được sửa bộ kiểm chứng, test case, ngưỡng phát hành, log kiểm toán hay bản sao lưu ổn định dùng để phê duyệt các cập nhật của nó. Nếu không, nó có thể ngụy trang hồi quy thành tiến bộ bằng cách hạ một ngưỡng."],
+   "key": "Hãy hỏi không chỉ ứng viên có mạnh hơn không, mà còn ai được sửa cái gì, và dựa trên bằng chứng nào.",
+   "gs": {
+    "a": ["root","regress","canary","e_root"],
+    "d": [],
+    "m": [],
+    "bd": {"root":"chỉ đọc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Học khi ngủ",
+   "t": "Học khi ngủ: củng cố offline",
+   "p": "Bằng chứng chất đống khi online; nếu không có lịch củng cố, tri thức bị trùng lặp, lỗi thời và quy tắc phình to.",
+   "b": ["Khi online, Agent nối thêm bằng chứng; một tiến trình nền củng cố (consolidation) khi rảnh hoặc khi điều kiện cổng được kích hoạt. Chu trình: (1) kích hoạt theo thời gian, số quỹ đạo, dung lượng lưu trữ hoặc lỗi; (2) định hướng theo tri thức, Prompt, Skill, phiên bản hiện có; (3) thu thập và củng cố, ưu tiên bản vá cục bộ; (4) kiểm chứng trên tập chuyển giao, duy trì, an toàn, có con người với thay đổi rủi ro cao; (5) cắt tỉa và lập chỉ mục, cho tri thức cũ hết hạn nhưng vẫn giữ khả năng rollback.","Auto memory của Claude Code giữ một chỉ mục MEMORY.md cùng các file theo chủ đề và chỉ nạp một prefix có giới hạn. Hermes tách MEMORY.md/USER.md, tìm kiếm phiên bằng FTS5 trả về tin nhắn gốc, và Skill; một Curator theo dõi mức sử dụng và độ cũ, cắt tỉa khi rảnh, và chụp snapshot trước. Củng cố: gộp trùng lặp, chuyển quy tắc cục bộ vào Skill, tránh “99 điều luật sắt”, kiểm chứng lại tool lâu không dùng, xóa tri thức đã mất hiệu lực, huấn luyện lại LoRA từ model gốc."],
+   "gs": {
+    "a": ["log","diag","cand"],
+    "d": [],
+    "m": [],
+    "bd": {"log":"gom theo lô khi rảnh","diag":"gộp / cắt tỉa"}
+   },
+   "s": {"sc":"tline","items":[["Kích hoạt","Thời gian, số quỹ đạo, lưu trữ hoặc lỗi"],["Định hướng","Tri thức, Prompt, Skill, phiên bản hiện có"],["Củng cố","Thu thập và gộp; ưu tiên bản vá cục bộ"],["Kiểm chứng","Tập chuyển giao, duy trì, an toàn; con người cho rủi ro cao"],["Cắt tỉa, lập chỉ mục","Cho tri thức cũ hết hạn, giữ rollback"]]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: một vòng lặp đáng tin cậy",
+   "b": ["Online: thực thi và ghi lại. Offline: chẩn đoán, đề xuất, kiểm thử hồi quy, canary, nâng cấp. Đo tính hợp lệ, mức kích hoạt, mức tuân thủ và cải thiện trên tác vụ giữ riêng, cùng với hồi quy, khả năng khái quát, token, an toàn và chất lượng kỹ thuật.","Giữ con người ở khâu định nghĩa bài toán khi phản hồi mơ hồ, giữ bằng chứng tách khỏi chỉ thị, giữ ứng viên tách khỏi production, giữ gốc tin cậy (root of trust) bất khả xâm phạm, và củng cố cũng như lãng quên theo lịch."],
+   "gs": {
+    "a": ["stable","tasks","log","diag","cand","regress","canary","human","root"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Agent đang chạy bị bản cập nhật tồi viết lại","Vòng online chỉ thực thi và ghi lại"],["Ứng viên được kiểm thử ở đâu?","Offline: chẩn đoán, hồi quy, canary, nâng cấp"],["Câu chuyện thành công tự xác nhận","Tuân theo phương pháp khoa học"],["Tiến bộ che giấu hồi quy hay trôi dạt an toàn","Theo dõi 5 loại kết quả, ví dụ chuỗi 14 tác vụ"],["Điểm số không chẩn đoán được bộ cập nhật","Hợp lệ, kích hoạt, tuân thủ, cải thiện trên tác vụ giữ riêng"],["Tác vụ mở: xong không có nghĩa là tiến bộ","Chuỗi bằng chứng, giữ kết quả âm, đưa người lên cao"],["Bằng chứng bị injection thành kinh nghiệm","Bằng chứng không phải chỉ thị; schema + PR"],["Agent lách cổng phát hành của chính nó","Vùng ứng viên; gốc tin cậy chỉ đọc"],["Tri thức trùng lặp và lỗi thời","Học khi ngủ: củng cố, cắt tỉa, lập chỉ mục"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "id": "1-1",
+ "m": 1,
+ "t": "Agent = LLM + Context + Tools",
+ "sub": "A reasoning engine, a working set of information, and action interfaces, connected by a loop.",
+ "min": 25,
+ "lv": "Beginner",
+ "pg": "17-31",
+ "chips": [["Components","3"],["Tool types","5"],["Context parts","5"],["ReAct stages","3"]],
+ "learn": ["Read the formula Agent = LLM + Context + Tools and see where the Agent ends and the Environment begins","Explain observation and action spaces, and why many problems that seem to need a smarter model are really interface problems","Name the five tool types, the four steps of tool calling, and the five parts of context","Trace a ReAct loop as a trajectory appended to a static prefix","Tell apart what RL puts into the model (decision policy) from what stays in the Harness"],
+ "gt": {
+  "n": {
+   "llm": ["LLM","reasoning engine"],
+   "ctx": ["Context","working set"],
+   "tools": ["Tools","action interfaces"],
+   "harness": ["Harness",""],
+   "env": ["Environment","files · web · users"],
+   "traj": ["Trajectory","obs · history"],
+   "kb": ["Artifacts","prompts · skills · KB"]
+  },
+  "e": {
+   "e1": "context",
+   "e2": "tool_calls",
+   "e3": "validated",
+   "e4": "action",
+   "e5": "observation",
+   "e6": "append",
+   "e7": "load"
+  },
+  "g": {"gA":"AGENT BOUNDARY"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A chat model can only talk",
+   "b": ["Ask a plain chat model for the total of Q1 2.5M USD, Q2 2.1M EUR, Q3 1.8M GBP and Q4 380M JPY. It cannot look up exchange rates or run code, so it may answer from parametric memory, in a reply that still looks neat and confident.","Cursor editing files until tests pass, Deep Research searching and reading, Manus driving a browser, Doubao booking tickets, Pine AI negotiating a telecom bill: all of these plan their own steps, call tools, and adapt as results come in. They are no longer passive “you ask, it answers” chats."],
+   "key": "The gap between “you ask, it answers” and “it gets the task done” is what an Agent closes. Everything in this lesson is a piece of that answer.",
+   "gs": {
+    "a": ["llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"text in → text out"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Formula",
+   "t": "Agent = LLM + Context + Tools",
+   "p": "A model on its own can only turn text into text.",
+   "b": ["At its simplest a modern Agent is LLM + Context + Tools. The LLM is the reasoning engine (intent, reasoning, planning, judgment). Context is the working set of information available at each decision point. Tools are the full set of action interfaces: tool calls, Skills loaded on demand, generated code, sub-agents, reaching the user, responding to events.","The plus signs mean a combination of engineering components, not a formal RL definition. The formula covers only what is inside the Agent's boundary. It does not include the Environment."],
+   "key": "Agent = Reasoning Engine + Working Context + Action Interfaces. The model decides, context supplies what decisions depend on, tools let decisions affect the world.",
+   "gs": {
+    "a": ["llm","ctx","tools","e1"],
+    "d": [],
+    "m": ["harness"],
+    "bd": {"llm":"decides","ctx":"informs","tools":"acts"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Tool call",
+   "t": "Tool calling in four steps",
+   "p": "How does a decision inside the model become an action in the world?",
+   "b": ["Tool calling (also called function calling) lets the model invoke tools in a structured way. (1) Context declares the available tools: names, purposes, parameters. (2) The model decides whether to call, which tool, and with what arguments. (3) The tool runs and its result is appended to context. (4) The model decides its next move based on that result.","For a weather query, the model emits get_weather with {city: \"Beijing\"}. The tool result {\"temp\":28,\"sky\":\"clear\"} is appended, and the model replies “Today in Beijing: 28°C, sunny.” The developer only defines and executes the tools. The model makes every call decision. This loop is the foundation of ReAct."],
+   "gs": {
+    "a": ["e1","e2","e3","llm","harness","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"chooses call","harness":"executes"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["tools: [{name: \"get_weather\", parameters: {city: \"string\"}}]","assistant: {tool_calls: [{function: \"get_weather\",","            arguments: {city: \"Beijing\"}}]}","tool: {tool_call_id: \"call_1\",","       content: '{\"temp\":28,\"sky\":\"clear\"}'}","assistant: {content: \"Today in Beijing: 28°C, sunny.\"}"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "ReAct",
+   "t": "The ReAct loop as a growing trajectory",
+   "p": "A multi-step task needs more than one tool call: the Agent must see each result and decide again.",
+   "b": ["ReAct (Reasoning + Acting) has three stages: reason, act with a tool, observe the result, then repeat until the acceptance criteria are met, or the budget is exhausted, the Agent is stuck, or user input is needed.","Task: total and average revenue for Q1 2.5M USD, Q2 2.1M EUR, Q3 1.8M GBP, Q4 380M JPY. Round 1: three parallel convert_currency calls (EUR→2,282,608.70, GBP→2,278,481.01, JPY→2,541,806.02). Round 2: code_interpreter sums them. Round 3: final answer, total $9,602,895.73, average $2,400,723.93. That is 3 iterations and 4 tool calls.","Each call receives the full trajectory, so the model knows what stage it is at and what was already tried. The structured roles (user / assistant / tool) make the system easy to interpret and debug. A missing tool call only ends the run. It does not prove the task is complete."],
+   "gs": {
+    "a": ["e1","e2","e3","e4","e5","e6","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"3 rounds · 4 calls"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["trajectory = [user_request]","repeat:","  context = stable_prefix + trajectory","  decision = Model(context)","  trajectory.append(decision)","  if decision has no tool call:","    return decision.answer","  for call in decision.tool_calls:","    validated = Harness.validate(call)","    observation = Environment.execute(validated)","    trajectory.append(observation)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Context",
+   "t": "Five parts of context",
+   "p": "What exactly does the model see on each call of that loop?",
+   "b": ["Every LLM call sees five parts. System Prompt: the developer's fixed “job description” (identity, permissions, rules), plus cross-session user memory and injected environment state. Tool Definitions: names, descriptions and parameter formats. Without them no tool can be called. User Messages: may carry RAG-retrieved external knowledge.","Assistant Messages: up to three parts, reasoning, content and tool_calls. A tool-calling turn is usually reasoning + tool_calls, and a final answer is reasoning + content. Tool Results: what the framework returns after execution. They are the basis for the next step and let the Agent learn from outcomes.","System prompt + tool definitions form the static prefix. User messages + assistant messages + tool results form the dynamic message history, which grows with every interaction."],
+   "key": "Agent context = static prefix + trajectory.",
+   "gs": {
+    "a": ["ctx","e1","e6","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"static prefix","traj":"dynamic history"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Ablation",
+   "t": "Experiment 1-1: context ablation",
+   "p": "What happens when one part of the context is missing?",
+   "b": ["An ablation study removes one component at a time. Five groups were run: a full baseline, then one group each without tool definitions, tool results, reasoning, or history. The system prompt was not tested.","No tool definitions: the Agent cannot call tools, yet it doesn't go silent. It returns a neat, confident answer with numbers from parametric memory, formatted as if they came from tools. No tool results: a blind loop that retries until the iteration budget runs out. No reasoning: inconsistent decisions, though it costs almost nothing when the reasoning can be reconstructed from the tool results. No history: repeated operations and repeated mistakes.","The components are not equal. What matters is whether the information can be rebuilt from somewhere else, and that must be measured on each new model, not assumed."],
+   "key": "“Produced an answer” is not “completed the task.” A missing context component usually yields an answer that looks flawless, not an error.",
+   "ch": [["-","Tool results removed → blind loop"]],
+   "gs": {
+    "a": ["ctx"],
+    "d": ["e5"],
+    "m": [],
+    "bd": {"ctx":"−1 component","traj":"retries…"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Group","Result"],
+    "r": [["Full baseline","✓ Works normally"],["No tool definitions","✗ Cannot call tools, yet answers confidently from parametric memory"],["No tool results","✗ Blind loop: retries until the iteration budget runs out"],["No reasoning","⚠ Inconsistent decisions; costs almost nothing if rebuilt from tool results"],["No history","⚠ Repeated operations and repeated mistakes"]],
+    "bad": [1,2],
+    "cap": "Experiment 1-1: five controlled groups; the system prompt was not tested."
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Boundary",
+   "t": "Agent vs. Environment, Model vs. Harness",
+   "p": "Where does the Agent end and the world begin, and who enforces the rules?",
+   "b": ["Look at it on two levels. Outside, Agent and Environment form a closed loop: the Environment returns an observation, the Agent picks an action, and the action changes the Environment's state. The Environment includes file systems, databases, web pages, users, other Agents, and simulated or physical worlds.","Inside, the Model makes policy decisions. The Harness is the runtime and governance layer that builds context, exposes tools, maintains the loop and state, and applies permissions, verification and correction. A Harness can create, isolate or proxy an environment, but it never contains the Environment's state or transition rules.","One function can span several components. In RAG, the retrieval logic is the tool layer, the selected results injected into the prompt are the context layer, and the vector database and source documents are the Environment, even when they are deployed locally."],
+   "key": "LLM = Model; Context + Tools = the minimum Harness. Production systems add constraints, verification and correction inside that same boundary.",
+   "ch": [["~","Boundary drawn: Model + Harness inside, Environment outside"]],
+   "gs": {
+    "a": ["env","harness","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"harness":"runtime + governance","env":"state & rules"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Harness",
+   "t": "LLM as engine; the Harness as reins",
+   "p": "A strong model can still make costly wrong moves, such as an unauthorized payment.",
+   "b": ["The LLM infers real intent (what users say is often not what they want), breaks vague tasks into steps, and keeps deciding what to do next. Its internal reasoning (planning before acting) draws on patterns learned in pre-training. So unlike classic RL agents, it does not explore by blind trial and error.","“Model as Agent” means post-training, especially RL, internalizes the tool-calling decision policy. Execution, permission checks and result delivery still happen in an external runtime. A harness is the reins on a horse: it does not limit the horse's speed, it directs it. The stronger the model, the more the Harness matters, because wrong decisions cost more.","The Bitter Lesson suggests hand-built scaffolding loses to general methods over time. The book separates capability compensation, which may shrink as models improve, from runtime governance (execution, authorization, isolation, auditing), which is not merely a temporary patch for weak models. Understanding a payment does not give a model permission to make it."],
+   "key": "The Harness provides explicit, inspectable, enforceable deterministic boundaries: unauthorized payments are rejected, over-budget calls blocked, and tool arguments validated by programs, not by the model's probabilistic good behavior.",
+   "gs": {
+    "a": ["llm","harness","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"powerful horse","harness":"reins"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Spaces",
+   "t": "Reshape the spaces, not the model",
+   "p": "The Agent is stuck. Is a smarter model the fix?",
+   "b": ["The observation space turns the Environment into context the model can process. The action space turns model decisions into operations. If information never comes in through an observation channel, the model cannot see it. If an operation is outside the action space, the model can only recommend it in words.","With the model held constant, redefining, expanding or restructuring these spaces (that is, adjusting context and tools) is a key way to improve an Agent. Many problems that seem to need a smarter model are really interface problems. More is not automatically better, though: redundant information and look-alike tools make selection harder. Find the bottleneck first.","Manus merged three tracks that had been separate (Deep Research, Coding, Computer Use). Its virtual browser widened observation, and its file system plus code and command execution widened action. OpenClaw pushed further: tasks come in over 20+ messaging channels (WhatsApp, Telegram, Slack…), and a local Gateway connects Google Drive, Notion and local files.","The book compares five Agent products along the three dimensions. Coding Agents (Cursor): codebase + terminal; read/write/run; incremental develop → test → fix. Search Agents (Deep Research): web + papers; search and read; iterative deepening. Computer-control Agents (Browser Use): screen + browser; click/type/screenshot; observe → act → verify. Phone assistants (Doubao): phone screen + apps; tap/swipe/open apps; intent → app control. Personal task Agents (Pine AI): account data + bills; calls, emails, forms; gather info → multi-step execution. All share an <b>open-ended action space</b> (arbitrary language and code, not fixed buttons), <b>internal reasoning</b> (plan before acting) and <b>continuous interaction</b> (adjust to environmental feedback)."],
+   "key": "Product evolution often consists of expanding observation and action spaces, not of swapping in a stronger model.",
+   "gs": {
+    "a": ["e4","e5","ctx","tools","env"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"observation space","tools":"action space"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Product            Working context      Action interfaces","Cursor (coding)    codebase, terminal   search, edit, run","Deep Research      web, papers, files   search, read, write","Browser Use        screen, browser      click, type, shoot","Doubao (phone)     phone screen, apps   tap, swipe, open","Pine AI (tasks)    accounts, bills      call, email, forms"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Tool types",
+   "t": "Five tool types and a design rule",
+   "p": "Which tools should the Agent get, and how general should they be?",
+   "b": ["Tools are sorted by the direction of interaction. Perception: search, file reads, APIs, databases. Execution: code, file operations, commands, external APIs. Collaboration: sub-agents, human confirmation, multi-agent coordination. Event Trigger: an incoming email, a schedule or a webhook wakes the Agent. The Agent never calls these, but they still count. User Communication: text, voice or email updates to the user.","Start with the narrowest capability the task needs. A calculator is enough for arithmetic. Once the task becomes spreadsheets, cleaning, statistics and charts, a constrained Python interpreter combines better than an ever-growing set of special tools. It must run in a sandbox: network off by default, only the authorized working directory, and limits on time, CPU, memory and output.","High-risk or tightly governed operations (payments, data deletion, sending email, production deploys) still get dedicated tools with explicit parameters, restricted permissions, audit trails, and, when necessary, previews and human confirmation."],
+   "key": "Use general-purpose capabilities for composition and exploration; use specialized tools to constrain high-risk operations and enforce business rules.",
+   "gs": {
+    "a": ["tools","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"perceive · execute · collaborate · trigger · communicate"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {"h":"Perception","p":"Access information: search, file reads, APIs, databases.","t":"bl"},
+     {"h":"Execution","p":"Act on external systems: code, file operations, commands, external APIs.","t":"or"},
+     {"h":"Collaboration","p":"Divide work: sub-agents, human confirmation, multi-agent coordination.","t":"pu"},
+     {"h":"Event Trigger","p":"An email, a schedule or a webhook wakes the Agent. The Agent never calls these.","t":"mid"},
+     {"h":"User Communication","p":"Updates to the user by text, voice or email.","t":"te"},
+     {"h":"Design rule","p":"General capabilities for composition; dedicated tools for payments, deletion, email, deploys.","t":"good"}
+    ]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Learning",
+   "t": "Three ways an Agent learns",
+   "p": "An Agent that cannot learn repeats the same mistakes.",
+   "b": ["Contextual adaptation (inference time, milliseconds): once examples, state and retrieval results enter the context, behavior adjusts right away, for example learning a format from 3 examples. It is fast and cheap but temporary, and it is limited by the context window.","Externalized learning (runtime): facts go into knowledge documents, language-expressible strategies go into Prompts or Skills, and deterministic procedures go into programs and Harnesses, for example freezing a workflow into a tool. These artifacts persist, can be audited and revised, and are read back through context or tools.","Post-training (training time, weeks): weights change to capture high-dimensional abilities that rules cannot fully express, such as medical-image understanding, style, or implicit policies like when to call a tool. It can generalize broadly but is costly and slow to update."],
+   "key": "The three paths are coordinated, not exclusive: context for immediate adaptation, external artifacts for controlled accumulation, parameters for what can't be written down.",
+   "ch": [["+","External artifacts loaded into context"]],
+   "gs": {
+    "a": ["kb","e7","ctx","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"weights: slow","ctx":"in-context: instant","kb":"persistent"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Path","Timescale","What changes","Trade-off"],
+    "r": [["Contextual adaptation","Inference time · milliseconds","Examples, state, retrieval results in context","Fast, cheap; temporary, bounded by the context window"],["Externalized learning","Runtime","Knowledge docs, Prompts/Skills, programs and Harnesses","Persistent, auditable; read back via context or tools"],["Post-training","Training time · weeks","Model weights","Can generalize broadly; costly, slow to update"]]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Native",
+   "t": "Kimi K3 and GPT-5.6: Model as Agent",
+   "p": "If RL teaches the model when to call tools, is the Harness still needed?",
+   "b": ["Experiment 1-2: Kimi K3 is a MoE model with about 2.8 trillion parameters, a 1M-token context, native vision and an always-on thinking mode. RL taught it when and how to call tools. It sustains 200–300 consecutive tool calls coherently, where most models degrade after a few dozen. web_search and code_runner still run server-side through the Formula engine, and the client still drives the ReAct while-loop.","Experiment 1-3: GPT-5.6 with the Responses API's built-in web search and code interpreter closes the search → read → analyze loop on the server. An example is finding the closest pair of the 10 ASEAN capitals by searching coordinates and then computing great-circle distances in Python. Freeform tool calling (type: \"custom\") sends raw code or SQL instead of JSON. Intent clarification asks “which data source, which indicators?” before starting."],
+   "key": "RL gives the model the decision policy, not the tools. The orchestration loop does not disappear: it moves from client to server, while the decision-making moves into the model.",
+   "gs": {
+    "a": ["llm","harness"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"decision policy (RL)","harness":"server-side loop","tools":"still external"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the Agent's anatomy",
+   "b": ["An Agent is an LLM (decides) + Context (what it can see) + Tools (what it can do), wrapped by a Harness and interacting with an external Environment through observations and actions.","Adjusting context and tools is a major lever when the model is fixed. Context = static prefix + growing trajectory, and the ReAct loop keeps appending to that trajectory. Models can internalize when to call tools, but execution and governance stay outside the weights."],
+   "key": "The Agent can only decide based on what it sees, and can only do what its action interfaces allow.",
+   "gs": {
+    "a": ["llm","ctx","tools","harness","env","traj","kb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["A model alone can only talk","LLM + Context + Tools"],["A decision must become an action","Tool calling in four steps"],["Multi-step tasks need many calls","ReAct loop over a growing trajectory"],["What does the model actually see?","Static prefix + trajectory (five parts)"],["A missing part still looks “fine”","Ablate and measure each component"],["Costly wrong moves","Harness: deterministic, enforceable limits"],["Agent stuck","Find the bottleneck, then reshape the spaces"],["Which tools, how general?","General tools to compose, dedicated tools for risk"],["Same mistakes again","Learn via context, artifacts or weights"]]
+   }
+  }
+ ]
+}

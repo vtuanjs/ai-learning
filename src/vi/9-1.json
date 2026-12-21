@@ -1,0 +1,164 @@
+{
+ "id": "9-1",
+ "m": 9,
+ "t": "Tín hiệu học từ quỹ đạo vận hành",
+ "sub": "Lưu giữ kinh nghiệm không phải là học từ nó. Trước hết bạn phải biết chính xác điều gì đúng, điều gì sai, và sai ở đâu.",
+ "min": 13,
+ "lv": "Trung cấp",
+ "pg": "323-326",
+ "chips": [["Tầng kiểm chứng","3"],["Chiều chấm điểm CSKH","7"],["Thành phần tín hiệu","4"]],
+ "learn": ["Vì sao một model đã triển khai không học từ chính các lần chạy của nó, và vì sao lưu log không phải là học","Khác biệt giữa học liên tục (continual learning) ở mức trọng số và tiến hóa liên tục (continual evolution), một hệ thống bao quanh model","Bộ kiểm chứng ba tầng (three-layer verifier) cho quỹ đạo (trajectory): kết quả, quy trình và chất lượng qua LLM Rubric","Bốn thành phần mà một phán định cần có trước khi dùng được làm tín hiệu học (learning signal)"],
+ "gt": {
+  "n": {
+   "traj": ["Quỹ đạo","hành động, kết quả"],
+   "env": ["Trạng thái\nmôi trường","test, DB, kết quả tool"],
+   "outcome": ["Kiểm chứng\nkết quả","đã hoàn thành chưa?"],
+   "process": ["Kiểm chứng\nquy trình","đúng cách được phép?"],
+   "rubric": ["LLM Rubric","phục vụ tốt người dùng?"],
+   "evalnode": ["Đánh giá\ncó cấu trúc","từng chiều + bằng chứng"],
+   "signal": ["Tín hiệu\nhọc","nên cập nhật gì tiếp"],
+   "excluded": ["Loại ra","bằng chứng quá mỏng"]
+  },
+  "e": {"e_env":"trạng thái thực","e_es":"4 thành phần","e_ex":"độ tin cậy thấp"},
+  "g": {"g_ver":"BỘ KIỂM CHỨNG BA TẦNG"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Mười nghìn lần chạy, vẫn những lỗi cũ",
+   "b": ["Agent ngày nay có thể giải zero-shot những tác vụ phức tạp chưa từng gặp, vậy mà sau mười nghìn tác vụ tương tự, ngày mai chúng vẫn có thể lặp lại đúng những lỗi đã mắc trong ngày đầu. Một model đã triển khai không tự động thay đổi tham số sau một lần suy luận; học trong ngữ cảnh (in-context learning), duy trì trạng thái và nén chỉ giúp ích trong phạm vi tác vụ hiện tại.","Lưu hội thoại vào bộ nhớ không phải là học hành vi mới. Quỹ đạo thô có thể dài dòng và chứa chiến lược hiệu quả lẫn với thành công ngẫu nhiên, quy kết nguyên nhân sai và đầu vào không đáng tin. Một trăm quỹ đạo trong vector store có thể giúp truy xuất một trường hợp, nhưng chúng không tự động so sánh các trường hợp để tìm ra những bước lặp lại qua các lần thành công."],
+   "key": "Lưu giữ kinh nghiệm không giống với học từ kinh nghiệm. Việc học chỉ diễn ra khi hệ thống chủ động đánh giá, so sánh, khái quát hóa và kiểm chứng bằng chứng.",
+   "gs": {
+    "a": ["traj"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"chỉ là log"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tiến hóa",
+   "t": "Tiến hóa liên tục, không phải tự huấn luyện",
+   "p": "Để model tự huấn luyện lại khi đang chạy trên phản hồi thô sẽ khiến nhiễu, injection và trôi dạt (drift) bám rễ.",
+   "b": ["Sao không để model tự huấn luyện sau mỗi tác vụ? Môi trường production hiếm khi cho tín hiệu sạch: người dùng hài lòng không có nghĩa là tuân thủ, và cập nhật cục bộ có thể gây quên năng lực, trôi dạt policy hoặc suy giảm an toàn. Với phản hồi chưa được kiểm chứng, kinh nghiệm sai và Prompt injection có thể bám rễ và khuếch đại. Trong khi đó, việc huấn luyện định kỳ model nền tảng (foundation model) không thể kịp thời hấp thụ các quy tắc riêng và thay đổi tool của từng Agent.","Vì vậy, sách xây dựng tiến hóa liên tục quanh model: thực thi tác vụ, ghi lại quỹ đạo, hình thành tín hiệu (kết quả, quy trình, chất lượng), tạo bản cập nhật ứng viên (tri thức, chỉ dẫn, chương trình, tham số), rồi kiểm chứng và phát hành với kiểm thử hồi quy (regression), canary và rollback."],
+   "key": "Chỉ những cập nhật làm thay đổi hành vi về sau và vượt qua kiểm chứng mới được tính là tiến hóa liên tục. Mọi sửa đổi trước hết là một phiên bản ứng viên.",
+   "ch": [["+","Vòng lặp: thực thi, ghi, tín hiệu, ứng viên, kiểm chứng"],["-","Model tự viết lại trọng số của mình khi đang chạy"]],
+   "gs": {
+    "a": ["traj"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Thực thi tác vụ","Người dùng, môi trường, tool"],["Ghi quỹ đạo","Hành động, kết quả, phản hồi"],["Hình thành tín hiệu","Kết quả · quy trình · chất lượng"],["Cập nhật ứng viên","Tri thức, chỉ dẫn, chương trình, tham số"],["Kiểm chứng, phát hành","Hồi quy, canary, rollback"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Kết quả",
+   "t": "Tầng 1: bộ kiểm chứng kết quả",
+   "p": "Trước khi học bất cứ điều gì, ta phải biết tác vụ có thực sự hoàn thành không; lời tự thuật của model không cho ta biết điều đó.",
+   "b": ["Đánh giá một quỹ đạo là trả lời ba câu hỏi theo thứ tự: tác vụ đã hoàn thành chưa, có hoàn thành theo cách được phép không, và người dùng có được phục vụ tốt không? Tầng dưới cùng đọc kết quả test, trạng thái cơ sở dữ liệu và giá trị tool trả về.","Một Coding Agent chạy test, kiểm tra kiểu và benchmark hiệu năng; một Agent hoàn tiền truy vấn trạng thái đơn hàng và số tiền thực hoàn. Các tín hiệu này đến từ trạng thái môi trường (environment) thực và nhìn chung đáng tin hơn lời model tự mô tả hành vi của mình, nên đây là tầng cần xây trước."],
+   "key": "Nếu không biết tác vụ có hoàn thành không và bước nào gây ra kết quả đó, những suy ngẫm của LLM chỉ là phỏng đoán.",
+   "gs": {
+    "a": ["env","outcome","e_env","e_to"],
+    "d": [],
+    "m": [],
+    "bd": {"outcome":"xây trước"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Quy trình",
+   "t": "Tầng 2: bộ kiểm chứng quy trình",
+   "p": "Test pass sau khi các test đang fail bị xóa: kết quả đúng có thể che giấu một quy trình bị cấm.",
+   "b": ["Kết quả đúng không có nghĩa là quy trình đúng. Xóa các test case đang fail cũng làm test pass. Nói với người dùng “Chúng tôi sẽ hoàn tiền trong vòng bảy ngày, xin vui lòng chờ” có thể đổi lấy sự hài lòng tạm thời.","Bộ kiểm chứng quy trình kiểm tra quy tắc nghiệp vụ, quyền hạn và chuỗi hành động, phân biệt một kết quả đã đạt được với một kết quả đạt được bằng con đường được phép. Kho policy, bảng phân quyền và trace hành động đều có thể phát biểu chính xác, nên tầng này cũng có thể được phán định bằng code."],
+   "gs": {
+    "a": ["process","e_tp"],
+    "d": [],
+    "m": ["env"],
+    "bd": {"process":"quy tắc, quyền"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chất lượng",
+   "t": "Tầng 3: chất lượng qua LLM Rubric",
+   "p": "Hoàn thành và tuân thủ quy tắc không nói gì về việc người dùng có thực sự được phục vụ tốt hay không.",
+   "b": ["Tầng trên cùng hỏi người dùng có được phục vụ tốt không: phía chăm sóc khách hàng có kiên nhẫn không, có đưa ra phương án thay thế hợp lệ không, báo cáo nghiên cứu có tìm ra bằng chứng then chốt không, văn bản có tự nhiên và súc tích không? Những điều này không quyết định việc hoàn thành nhưng định hình trải nghiệm.","Dùng LLM-as-a-Judge từ Chương 7: định nghĩa trước bộ tiêu chí chấm (Rubric) và yêu cầu bộ kiểm chứng chấm từng mục, trích dẫn bằng chứng trong quỹ đạo."],
+   "gs": {
+    "a": ["rubric","e_tr"],
+    "d": [],
+    "m": ["env"],
+    "bd": {"rubric":"trích bằng chứng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "7 chiều",
+   "t": "Bảy chiều đánh giá cho chăm sóc khách hàng",
+   "p": "Ba tầng trừu tượng trở thành điểm số cụ thể cho một Agent chăm sóc khách hàng như thế nào?",
+   "b": ["Các tầng được mở rộng thành bảy chiều có thể chấm điểm. Tầng kết quả: kết quả tác vụ (trạng thái cuối, kết quả tool). Tầng quy trình: tuân thủ quy tắc (kho policy, trace hành động), ranh giới quyền riêng tư (văn bản phản hồi, bản ghi truy cập dữ liệu), nhất quán lời hứa – hành động (phản hồi so với log tool).","Tầng chất lượng: chất lượng diễn đạt (tự nhiên, không rập khuôn) và phương án thay thế hợp lệ (cách xử lý được phép khi kế hoạch ban đầu bất khả thi). Độ tin cậy dữ kiện trải trên hai tầng: phát biểu đối chiếu được với giá trị tool trả về thì kiểm bằng code; phần còn lại do Rubric chấm."],
+   "gs": {
+    "a": ["outcome","process","rubric"],
+    "d": [],
+    "m": [],
+    "bd": {"outcome":"1 chiều","process":"3 chiều","rubric":"2 chiều + 1 chung"}
+   },
+   "s": {"sc":"table","h":["Tầng","Chiều","Bằng chứng chính"],"r":[["Kết quả","Kết quả tác vụ","Trạng thái cuối, kết quả tool"],["Quy trình","Tuân thủ quy tắc","Kho policy, trace hành động"],["Quy trình","Ranh giới quyền riêng tư","Văn bản phản hồi, bản ghi truy cập dữ liệu"],["Quy trình","Nhất quán lời hứa – hành động","Phản hồi so với log tool"],["Chất lượng","Chất lượng diễn đạt","Tự nhiên, không rập khuôn"],["Chất lượng","Phương án thay thế hợp lệ","Cách xử lý được phép khi kế hoạch bất khả thi"],["Code + Rubric","Độ tin cậy dữ kiện","Phát biểu khớp giá trị tool trả về kiểm bằng code; phần còn lại do Rubric"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "4 thành phần",
+   "t": "Hình thức đầu ra quyết định khả năng học",
+   "p": "Một điểm tổng duy nhất cho biết một lần chạy diễn ra thế nào, nhưng không cho biết cần đổi gì hay đổi ở đâu.",
+   "b": ["Một điểm tổng duy nhất cho biết một lần chạy diễn ra thế nào nhưng không cho biết cần thay đổi gì. Một phán định mà các giai đoạn sau học được phải có bốn thành phần: kết quả tổng thể (thành công, thành công một phần, thất bại); phán định riêng cho từng chiều; vị trí bằng chứng đứng sau mỗi phán định (lượt nào, tool call nào); và nhãn loại lỗi.","Chỉ khi có đủ bốn thành phần này, các phương pháp cập nhật ở 9.2 mới quyết định được nên thay đổi tri thức, Prompt, chương trình hay tham số model."],
+   "gs": {
+    "a": ["evalnode","signal","e_oe","e_pe","e_re","e_es"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ \"outcome\": \"partial\",","  \"dims\": { \"rule_compliance\": \"fail\", ... },","  \"evidence\": [{\"turn\": 7, \"tool\": \"issue_refund\"}],","  \"failure_type\": \"false_promise\" }"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Từ chối chấm",
+   "t": "Cho phép bộ kiểm chứng từ chối chấm",
+   "p": "Khi bằng chứng mỏng, một phán định đoán mò sẽ cứng lại thành “sự thật” để các giai đoạn sau học theo.",
+   "b": ["Khi bằng chứng không đủ, bộ kiểm chứng nên từ chối chấm điểm thay vì biến một phán định có độ tin cậy thấp thành sự thật. Những trường hợp như vậy bị loại khỏi tập học.","Thí nghiệm 9-1 xây dựng một bộ kiểm chứng quỹ đạo cho Agent chăm sóc khách hàng và so sánh một điểm tổng duy nhất với “kết luận, bằng chứng và độ tin cậy cho từng chiều”, xem cách nào phân biệt tốt hơn giữa thất bại tác vụ, vi phạm quy tắc, hứa suông và lỗi diễn đạt."],
+   "key": "Các trường hợp có độ tin cậy thấp không được tự động đưa vào tập học.",
+   "gs": {
+    "a": ["excluded","e_ex"],
+    "d": [],
+    "m": [],
+    "bd": {"excluded":"không được học"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: tín hiệu trước, cập nhật sau",
+   "b": ["Tiến hóa liên tục bắt đầu từ việc đánh giá ở Chương 7. Kiểm chứng kết quả trước (môi trường thực), rồi quy trình (quy tắc kiểm bằng code), rồi chất lượng (Rubric kèm bằng chứng). Xuất ra phán định có cấu trúc, theo từng chiều, định vị được bằng chứng, có gắn nhãn, và từ chối chấm khi bằng chứng mỏng.","Tiếp theo: tín hiệu cho biết Agent nên thay đổi; 9.2 quyết định thay đổi đó nên nằm ở đâu."],
+   "gs": {
+    "a": ["outcome","process","rubric","evalnode","signal"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Agent lặp lại lỗi ngày đầu; log không phải là học","Đánh giá, so sánh, khái quát hóa, kiểm chứng bằng chứng"],["Tự huấn luyện khi đang chạy làm nhiễu và trôi dạt bám rễ","Tiến hóa liên tục: ứng viên được kiểm chứng rồi mới phát hành"],["Tác vụ có thực sự xong không?","Kiểm chứng kết quả đọc trạng thái môi trường thực"],["Kết quả đúng qua con đường bị cấm","Kiểm chứng quy trình: quy tắc, quyền hạn bằng code"],["Người dùng có được phục vụ tốt?","LLM Rubric chấm từng mục, trích dẫn bằng chứng"],["Một điểm số không nói cần đổi gì","4 thành phần: kết quả, phán định từng chiều, vị trí, nhãn"],["Phán định độ tin cậy thấp làm bẩn tập học","Cho bộ kiểm chứng từ chối chấm; loại các ca đó"]]
+   }
+  }
+ ]
+}

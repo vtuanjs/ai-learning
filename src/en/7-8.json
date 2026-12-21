@@ -1,0 +1,129 @@
+{
+ "id": "7-8",
+ "m": 7,
+ "t": "Agent Observability",
+ "sub": "You can't open the system — so read its traces like a doctor reads vitals.",
+ "min": 9,
+ "lv": "Intermediate",
+ "pg": "262-264",
+ "chips": [["Unit","Span"],["P95 latency","8.4s"],["Tool success","94.3%"]],
+ "learn": ["What observability means and why Agents make it harder","The trace / span tree data model and standards (OpenTelemetry, OpenInference)","What platforms like LangSmith add: dashboards, A/B tests, prompt versions","How to turn production traces into evaluation assets"],
+ "gt": {
+  "n": {
+   "agent": ["Agent Run","one task"],
+   "llmspan": ["LLM Span","0.4s · 320 tok"],
+   "trace": ["Trace","3.2s · $0.008"],
+   "toolspan": ["Tool Span","get_weather 1.8s"],
+   "otel": ["OTel /\nOpenInference","standard protocol"],
+   "platform": ["LangSmith","Langfuse, Phoenix"],
+   "dash": ["Dashboard","cost, p95, quality"],
+   "evalset": ["Eval Set","new regressions"],
+   "anon": ["Anonymize","strip user data, keys"]
+  },
+  "e": {"e_at":"emits","e_op":"any backend","e_pa":"failed cases"},
+  "g": {"g_tree":"SPAN TREE"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "You can't open an Agent and watch it",
+   "b": ["Observability comes from distributed systems: you can't open the system and watch it work, so you infer from its logs, metrics and traces — like a doctor diagnosing from temperature, blood pressure and imaging.","Agents make it harder: the same input can produce different outputs, multi-round reasoning and tool calls create complex paths, and the model's “thinking” is opaque from outside."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Value",
+   "t": "Why it pays off",
+   "p": "Without recorded runs, teams guess at failures and can't spot the costly outliers.",
+   "b": ["Problem diagnosis: complete traces let you replay the whole process instead of guessing. Continuous optimization: see which tasks need many iterations, which tools have the lowest success rate, which retrieval queries always return empty.","Cost management: operating costs can differ by one or two orders of magnitude between tasks, and tracing surfaces the expensive outliers. Accumulated traces underpin later system and model improvement."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"10-100× cost spread"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Problem diagnosis","p":"Complete traces let you replay the whole process instead of guessing","t":"bl"},{"h":"Continuous optimization","p":"Which tasks need many iterations, which tools fail most, which queries return empty","t":"good"},{"h":"Cost management","p":"Costs can differ by one or two orders of magnitude between tasks; tracing surfaces outliers","t":"or"},{"h":"Later improvement","p":"Accumulated traces underpin later system and model improvement","t":"pu"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Span tree",
+   "t": "Traces and spans",
+   "p": "What data model captures a branching run of LLM calls, tool calls and retrievals?",
+   "b": ["One task execution = one trace; each LLM call, tool call and retrieval = a span recording input/output, start/end times, token use and errors. Parent-child spans form an execution tree, e.g. an “Agent Main Loop” span with LLM Call and Tool Call children.","Example: “Check Beijing weather for user tomorrow” (3.2s, $0.008): LLM intent recognition (0.4s, 320 tokens) → get_weather(Beijing) via MCP (1.8s; HTTP 1.6s + parse) → LLM generate response (0.8s, 580 tokens) → send_message (0.2s)."],
+   "gs": {
+    "a": ["trace","llmspan","toolspan","e_at","e_tl","e_tt"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Standards",
+   "t": "Standard protocols decouple",
+   "p": "Traces in one vendor's own format lock analysis to that vendor.",
+   "b": ["OpenTelemetry is the general-purpose distributed tracing standard; OpenInference defines LLM-specific semantic conventions on top — how to record prompts, model parameters, token usage.","Standards decouple collection from analysis: the same trace data can feed different backends, avoiding vendor lock-in."],
+   "gs": {
+    "a": ["otel","e_to"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Platforms",
+   "t": "Platforms close the loop",
+   "p": "Traces alone don't close the loop from spotting an issue to A/B testing and versioning the fix.",
+   "b": ["LangSmith (also Langfuse, Arize Phoenix) records each execution as a trace session with causal links, using asynchronous batch collection so tracing doesn't add latency. It supports A/B testing with rollback or gradual scaling, prompt version management tied to runtime data, and shared traces.","A sample dashboard: today $12.30 (1,200 calls), month $340 (34K calls); anomaly — task#892 looped search 14 times, costing $2.1; P50/P95/P99 = 2.1s / 8.4s / 15.2s; tool success 94.3%; task success 87%; hallucination 2.1%; 0 security violations; satisfaction 4.3/5."],
+   "gs": {
+    "a": ["platform","dash","e_op","e_pd"],
+    "d": [],
+    "m": [],
+    "bd": {"dash":"task#892: 14 loops"}
+   },
+   "s": {"sc":"meter","o":"Sample monitoring dashboard","krs":[{"n":"Tool success rate","s":0.943,"v":"94.3%","c":"ae"},{"n":"Task success rate","s":0.87,"v":"87%","c":"ae"},{"n":"Hallucination trigger","s":0.021,"v":"2.1%","c":"rd"},{"n":"User satisfaction","s":0.86,"v":"4.3/5","c":"bl"}],"small":"P50 / P95 / P99 latency: 2.1s / 8.4s / 15.2s","tag":"task#892 looped search 14 times, $2.1"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Eval assets",
+   "t": "Turn traces into evaluation assets",
+   "p": "A static eval set drifts away from what real users actually do.",
+   "b": ["The most valuable use: extract failed and suspicious production cases → anonymize (strip user data and keys) → distill into new test cases and regression tests.","The eval set stops being static and becomes a living asset tracking the real user distribution: today's production failures become tomorrow's baseline guards. Observability “sees” the real world; evaluation solidifies it into repeatable standards."],
+   "key": "Today's production failure is tomorrow's regression test.",
+   "gs": {
+    "a": ["platform","anon","evalset","e_pa","e_ae"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: see, then solidify",
+   "b": ["Traces built from spans, recorded with open standards, analyzed in platforms with cost, latency and quality dashboards — and fed back as anonymized regression cases.","With observability and an evaluation set in place, the next step is translating results into system improvements."],
+   "gs": {
+    "a": ["agent","trace","llmspan","toolspan","otel","platform","dash","anon","evalset"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["The Agent's run is opaque","Infer from logs, metrics and traces"],["Guessing at failures and cost","Replayable traces show where and why"],["Branching runs are hard to record","Trace = tree of spans"],["Vendor lock-in","OpenTelemetry + OpenInference"],["Traces don't close the loop","Platforms: dashboards, A/B, prompts"],["Eval set drifts from reality","Anonymized failures → regression tests"]]
+   }
+  }
+ ]
+}

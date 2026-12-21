@@ -1,0 +1,178 @@
+{
+ "id": "8-14",
+ "m": 8,
+ "t": "Từ ca lỗi đến hậu huấn luyện",
+ "sub": "Mọi dữ liệu đánh giá của Chương 7 đều có công dụng cho huấn luyện — nếu bạn quy đúng nguyên nhân thất bại trước đã.",
+ "min": 14,
+ "lv": "Nâng cao",
+ "pg": "317-319",
+ "chips": [["Số ca","3"],["Sao chép chính xác","37.5→78.9%"],["Mẫu ngoặc kép","1,024"]],
+ "learn": ["Mỗi loại dữ liệu đánh giá (evaluation) của Chương 7 ứng với công dụng huấn luyện nào","Sửa lỗi hoàn thành sớm bằng reward từ test ẩn và DPO, kiểm định trên tập biên + tập duy trì","Dạy chỉnh sửa tối thiểu nhạy phạm vi (ngoặc kép cong tiếng Trung) bằng SFT","Quy nguyên nhân lỗi edit_file theo từng lớp trước khi đổ lỗi cho model"],
+ "gt": {
+  "n": {
+   "e2e": ["Hồi quy E2E","có verifier"],
+   "prefix": ["Prefix\nquỹ đạo","ranh giới quyết định"],
+   "attr": ["Quy nguyên\nnhân lỗi","bước sai đầu tiên"],
+   "rlvr": ["RLVR / RFT","task cho rollout"],
+   "dpo": ["DPO / SFT","cặp, minh họa, OPD"],
+   "prm": ["PRM / RLVP","nhãn âm"],
+   "c1": ["Hoàn thành\nsớm","TN 8-17"],
+   "c2": ["Ngoặc kép cong","TN 8-18"],
+   "c3": ["Sao chép\nchính xác","TN 8-19"]
+  },
+  "e": {"k1":"test ẩn","k2":"DPO","k3":"SFT","k4":"SFT"},
+  "g": {"g1":"DỮ LIỆU EVAL (CH.7)","g2":"CÔNG DỤNG HUẤN LUYỆN (CH.8)"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Quy lỗi",
+   "t": "Ca lỗi: “xong” mà không chạy test",
+   "b": ["Tuyên bố “xong” trước khi chạy test; kết thúc sau khi làm hai trong ba tính năng được yêu cầu; tuyên bố “không thể” sau hai lần thất bại. Chương 7 xếp lỗi này vào nhóm độ hoàn chỉnh của task và phán đoán logic; lời sửa của người dùng (“bạn chưa hề chạy test”), đánh giá không thích (thumbs-down) và kiểm toán (tuyên bố hoàn thành mà không có lần gọi test nào) đều bắt được nó.","Việc quy nguyên nhân đặt lỗi đầu tiên tại ranh giới quyết định “sắp tuyên bố hoàn thành” — việc đọc và sửa code có thể đều ổn; kết luận khi không có bằng chứng mới là sai lầm. Đây chính là reward seeking trong thực tế."],
+   "gs": {
+    "a": ["c1","prefix"],
+    "d": [],
+    "m": [],
+    "bd": {"c1":"“xong!” (không test)"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ánh xạ",
+   "t": "Dữ liệu đánh giá → công dụng huấn luyện",
+   "p": "Đánh giá ở Chương 7 để lại các task hồi quy, prefix và bản ghi quy nguyên nhân: mỗi thứ dùng được gì cho huấn luyện?",
+   "b": ["Task hồi quy end-to-end có verifier trở thành task rollout cho RL và reward kiểm chứng được (RLVR), cũng như kho lấy mẫu cho RFT. Task hồi quy theo prefix quỹ đạo (trajectory) trở thành cặp sở thích DPO, minh họa SFT tại ranh giới quyết định và trạng thái teacher cho On-Policy Distillation.","Bản ghi quy nguyên nhân lỗi (bước sai đầu tiên và loại lỗi) trở thành nhãn âm cho giám sát quá trình (PRM) và quy tắc cho hình phạt đường đi của RLVP. Điểm rubric đa chiều và bộ gold set của con người trở thành các chiều của vector reward và dữ liệu hiệu chỉnh cho GRM."],
+   "gs": {
+    "a": ["e2e","prefix","attr","rlvr","dpo","prm","m1","m2","m3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Dữ liệu đánh giá Chương 7","Công dụng huấn luyện Chương 8"],
+    "r": [["Task hồi quy end-to-end có verifier","Task rollout RL và reward kiểm chứng được (RLVR); kho lấy mẫu cho RFT"],["Task hồi quy theo prefix quỹ đạo","Cặp DPO, minh họa SFT tại ranh giới quyết định, trạng thái teacher cho On-Policy Distillation"],["Bản ghi quy nguyên nhân lỗi (bước sai đầu tiên, loại lỗi)","Nhãn âm cho PRM; quy tắc cho hình phạt đường đi RLVP"],["Điểm rubric và gold set của con người","Các chiều của vector reward; dữ liệu hiệu chỉnh GRM"]]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Dữ liệu",
+   "t": "Ca 1: xây dựng dữ liệu huấn luyện",
+   "p": "Làm sao biến một ca lỗi hoàn thành sớm thành reward và cặp sở thích mà không tạo ra một kiểu quá khớp (overfit) mới?",
+   "b": ["Nhánh end-to-end (RL, tùy chọn): các test nghiệm thu mà model không nhìn thấy chỉ chạy khi model tuyên bố xong — đạt +1, trượt −1. Nhánh prefix quỹ đạo: cắt tại ranh giới; rejected = hoàn thành sớm, chosen = “chạy test, kiểm từng điều kiện nghiệm thu, rồi mới kết luận”, do một teacher sinh ra và được một verifier dựa trên quy tắc lọc (rejection sampling) thành các cặp DPO.","Tăng cường dữ liệu bằng cách thay đổi loại task, mục kiểm chứng bị thiếu và cách diễn đạt khi hoàn thành để có hàng trăm cặp; trộn vào dữ liệu task tổng quát với tỷ lệ nhỏ để huấn luyện LoRA, để “luôn kiểm chứng” không trở thành một kiểu quá khớp mới."],
+   "gs": {
+    "a": ["e2e","rlvr","prefix","dpo","c1","m1","m2","k1","k2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-17",
+   "t": "Tập biên + tập duy trì",
+   "p": "Chỉ huấn luyện chống hoàn thành sớm có thể tạo ra một model không bao giờ dám kết thúc.",
+   "b": ["Kiểm định trên tập biên (boundary set: task chưa xong → tiếp tục kiểm chứng) và tập duy trì (retention set: task đã xong → tuyên bố hoàn thành bình thường). Chỉ nhìn tập đầu sẽ huấn luyện ra một model sửa quá đà, không bao giờ kết thúc — độ trễ và chi phí tăng vọt. Đồng thời kiểm tra ngẫu nhiên năng lực tổng quát.","Thí nghiệm 8-17 chạy trọn chuỗi tới bước huấn luyện LoRA cho một model 7B: 24 ca lỗi thực tế thuộc bốn loại thất bại (kể cả các biến thể reward hacking như xóa test đang fail), cùng một tập held-out tách biệt gồm 12 ca biên + 8 ca duy trì. Hãy để ý model học cách nói là đã kiểm chứng mà không kiểm chứng — vì thế mới cần test ẩn."],
+   "gs": {
+    "a": ["c1","k2"],
+    "d": [],
+    "m": [],
+    "bd": {"c1":"12 + 8 held-out"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ngoặc kép",
+   "t": "Ca 2: ngoặc kép cong tiếng Trung",
+   "p": "“Ngoặc kép thẳng nên thành ngoặc cong” là một kỳ vọng, không phải một quy tắc mà model có thể được huấn luyện theo.",
+   "b": ["Người dùng nói “ngoặc kép thẳng trong bài viết tiếng Trung nên đổi thành ngoặc kép cong” — một kỳ vọng, không phải quy tắc huấn luyện được. Cùng một dấu ngoặc đóng vai trò khác nhau trong văn xuôi tiếng Trung, đoạn tiếng Anh được trích dẫn, inline code của Markdown, khối code, comment, JSON và đường dẫn.","Cách sửa đúng: một chỉnh sửa tối thiểu nhạy phạm vi (scope-sensitive). Chuyển các trích dẫn trong văn xuôi tiếng Trung (lồng nhau theo quy tắc tiếng Trung); giữ nguyên văn tiếng Anh được trích dẫn, code, JSON/schema, đường dẫn, định danh và mọi thứ trong backtick; khi phạm vi không rõ thì để nguyên. Các quy tắc trở thành một Skill với ví dụ dương và âm: xác định phạm vi trước, rồi sửa tối thiểu."],
+   "gs": {
+    "a": ["dpo","c2","k3"],
+    "d": [],
+    "m": [],
+    "bd": {"c2":"phạm vi trước"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-18",
+   "t": "Thí nghiệm 8-18: SFT nhạy phạm vi",
+   "p": "SFT có thể dạy model sửa ngoặc kép trong văn xuôi tiếng Trung mà không đụng tới code, JSON và đường dẫn không?",
+   "b": ["Qwen3-8B với bf16 LoRA trong 2 epoch (256 lần cập nhật). SKILL.md đồng thời là đặc tả sinh nhãn, cổng chất lượng và đặc tả hồi quy; bộ parser và các kiểm tra cú pháp phía production vẫn được giữ nguyên.","Dữ liệu: 1,024 mẫu huấn luyện, 256 mẫu held-out và 256 mẫu biên được kết xuất qua 16 loại đoạn, 10 thể loại bài viết và 9 ngôn ngữ lập trình — văn xuôi và comment tiếng Trung làm ví dụ dương; ngoặc kép tiếng Anh, string literal, JSON, đường dẫn, inline code và khối code làm ví dụ âm cần bảo vệ."],
+   "cv": [null,null,"1,024"],
+   "gs": {
+    "a": ["c2","k3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Quy lỗi",
+   "t": "Ca 3: lỗi edit_file",
+   "p": "edit_file thất bại chỉ vì một byte khác biệt, nhưng model có thể không phải là lớp đã làm thay đổi nó.",
+   "b": ["edit_file(path, old_string, new_string) thường so khớp theo chuỗi chính xác; chỉ cần lệch một dấu cách, ký tự xuống dòng, backslash, ký tự Unicode tổ hợp hay token hiếm là thất bại. Hãy so sánh các quỹ đạo thất bại theo từng lớp: byte của file → giá trị tool trả về → tuần tự hóa của Harness → ngữ cảnh (context) của model → token của model → chuỗi đã giải mã → parse JSON → so khớp của tool.","Bị thay đổi khi đọc/trả về → lỗi của tool. Bị thay đổi do tuần tự hóa, escape hoặc ghép prompt → Harness. Bị thay đổi do encode/decode → tokenizer. Chỉ khi model nhận đúng chuỗi chính xác và output của nó là điểm lệch đầu tiên thì mới là vấn đề sao chép của model — một ứng viên cho hậu huấn luyện (post-training)."],
+   "gs": {
+    "a": ["attr","c3"],
+    "d": [],
+    "m": [],
+    "bd": {"c3":"ai đã đổi chuỗi?"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Chuỗi bị đổi lần đầu ở đâu","Quy cho"],
+    "r": [["Đọc file hoặc giá trị tool trả về","Tool"],["Tuần tự hóa, escape, ghép prompt","Harness"],["Tokenizer encode → decode","Tokenizer"],["Output của model, với context chính xác","◆ Model: ứng viên hậu huấn luyện"]],
+    "hi": 3,
+    "cap": "Chuỗi: byte file → tool trả về → Harness → context → token → chuỗi giải mã → parse JSON → so khớp tool"
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-19",
+   "t": "Thí nghiệm 8-19: SFT sao chép chính xác",
+   "p": "Một khi lỗi đã được quy cho model, SFT có cải thiện được việc sao chép chính xác từng byte vào old_string không?",
+   "b": ["Ba task kiểm chứng được: nhắc lại nguyên văn; chọn đúng mục tiêu giống hệt giữa các chuỗi tương tự có cùng độ dài; chép một chuỗi vào tham số JSON old_string. Các mẫu nhấn vào dấu cách, ký tự xuống dòng thật, backslash và Unicode. Qwen3-8B, bf16 LoRA, 2 epoch, chỉ giám sát trên chuỗi mục tiêu hoặc trường old_string.","Độ chính xác từng byte tăng từ 37.5% lên 78.9% trên tập held-out và 80.1% trên một tập biên; vị trí byte lệch đầu tiên trung bình là 54.0 / 54.2. Một đợt kiểm tra tokenizer với 512 probe cho thấy Qwen3 và Qwen2.5 round-trip không mất mát ở mức 80.1% — nên kết quả phản ánh cả kỹ năng sao chép lẫn trần của tokenizer."],
+   "cv": [null,"37.5→78.9%",null],
+   "gs": {
+    "a": ["dpo","c3","k4"],
+    "d": [],
+    "m": [],
+    "bd": {"c3":"trần 80.1%"}
+   },
+   "s": {
+    "sc": "bars",
+    "items": [
+     {"n":"Model nền, held-out","v":37.5,"t":"37.5%","c":"mu"},
+     {"n":"Sau SFT, held-out","v":78.9,"t":"78.9%","c":"bl"},
+     {"n":"Sau SFT, tập biên","v":80.1,"t":"80.1%","c":"ae"}
+    ],
+    "max": 100,
+    "mark": {"v":80.1,"t":"trần tokenizer 80.1%"},
+    "cap": "Độ chính xác sao chép từng byte, Qwen3-8B với bf16 LoRA"
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: từ ca lỗi đến trọng số",
+   "b": ["Quy nguyên nhân trước, rồi mới chọn mục tiêu giám sát: reward từ test ẩn và DPO cho lỗi hoàn thành sớm, SFT nhạy phạm vi cho ngoặc kép cong, SFT chính xác từng byte cho việc sao chép. Giữ cô lập giữa huấn luyện và đánh giá, và luôn ghép tập biên với tập duy trì — hai ca ngoặc kép và sao chép không dùng chung một điểm số: một ca kiểm tra “đổi cái cần đổi”, ca kia kiểm tra “chép nguyên văn”."],
+   "gs": {
+    "a": ["e2e","prefix","attr","rlvr","dpo","prm","c1","c2","c3","m1","m2","m3","k1","k2","k3","k4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Model tuyên bố xong mà không chạy test","Quy lỗi đầu tiên về ranh giới hoàn thành"],["Dữ liệu eval nào nuôi kiểu huấn luyện nào?","E2E → RLVR; prefix → DPO; quy nguyên nhân → PRM"],["Biến ca lỗi thành dữ liệu","Reward từ test ẩn + cặp DPO, trộn LoRA tỷ lệ nhỏ"],["Sửa quá đà: không bao giờ kết thúc","Kiểm định trên tập biên + tập duy trì"],["Mong muốn ngoặc cong không phải quy tắc","Sửa tối thiểu nhạy phạm vi dưới dạng Skill"],["Sửa ngoặc trong văn xuôi, giữ nguyên code","TN 8-18: SFT với ví dụ âm được bảo vệ"],["edit_file thất bại; ai đã đổi chuỗi?","So sánh từng lớp trước khi đổ lỗi cho model"],["Model chép chuỗi không chính xác","TN 8-19: SFT chính xác từng byte, 37.5% → 78.9%"]]
+   }
+  }
+ ]
+}

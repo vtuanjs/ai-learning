@@ -1,0 +1,162 @@
+{
+ "id": "8-5",
+ "m": 8,
+ "t": "SFT: Solidifying Protocols",
+ "sub": "SFT’s core value isn’t new facts — it writes mappings, formats and styles into the weights.",
+ "min": 14,
+ "lv": "Intermediate",
+ "pg": "293-296",
+ "chips": [["Typical data","1K–tens of K"],["Distill speedup","20-30x"],["CoT recovery","70-80%"]],
+ "learn": ["The three routes for SFT data and the standard construction pipeline","How voice and multilingual SFT solidify style and thinking templates","Prompt distillation vs CoT distillation, and rejection sampling fine-tuning (RFT)","Why 10K clean samples beat 100K dirty ones"],
+ "gt": {
+  "n": {
+   "human": ["Human experts","seed data"],
+   "teacher": ["Teacher model","synthetic pairs"],
+   "rs": ["Rejection\nsampling","verifier keeps correct"],
+   "pairs": ["(x, y) pairs","clean, diverse"],
+   "train": ["SFT training","−Σ log P(y|x)"],
+   "voice": ["Voice SFT","style protocol"],
+   "multi": ["Multilingual","thinking template"],
+   "dist": ["Distillation","teacher mapping"]
+  },
+  "e": {},
+  "g": {"g1":"DATA ROUTES","g2":"PROTOCOLS SOLIDIFIED"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Behavior that lives only in the prompt",
+   "b": ["Without training, every format, style and procedure a model must follow has to be restated in the prompt on every call. Complex tasks often need system prompts of thousands to tens of thousands of tokens, and reasoning models add thinking tokens, raising latency and cost on every call.","Some habits come from the training data itself: most thinking models reason in English whatever the question language, because high-quality thinking demonstrations are mostly English. The question is how to write these protocols into the weights, and where the demonstration data comes from."],
+   "gs": {
+    "a": ["train"],
+    "d": [],
+    "m": [],
+    "bd": {"train":"long prompts"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Protocols",
+   "t": "SFT’s real value: protocols",
+   "p": "Format, style and procedure must be restated in long prompts on every call instead of living in the model.",
+   "b": ["SFT’s core value is not injecting knowledge but solidifying protocols: writing mappings, interaction formats and style norms into parameters so the model complies at inference time without lengthy prompts. Typically, a few thousand to tens of thousands of high-quality examples are enough to establish conversation and instruction following.","The pipeline evaluation shows the trade: format compliance ✓, instruction understanding ✓, style consistency ✓ — out-of-distribution generalization ✗. Where diverse strategies or distribution shift matter, SFT may favor reproducing demonstrated patterns."],
+   "gs": {
+    "a": ["train"],
+    "d": [],
+    "m": [],
+    "bd": {"train":"hours to converge"}
+   },
+   "s": {"sc":"table","h":["Evaluation","After SFT"],"r":[["Format compliance","✓"],["Instruction understanding","✓"],["Style consistency","✓"],["Out-of-distribution generalization","✗"]],"bad":[3]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Routes",
+   "t": "Three routes to SFT data",
+   "p": "Where do the (input, ideal output) pairs for SFT come from at usable quality and cost?",
+   "b": ["Human expert demonstrations: the highest quality ceiling, but expensive and slow — best as seed data that defines format and style. Teacher-model generation: a strong model mass-produces input-output pairs, which are filtered and distilled into the student (Exps 8-8, 8-9).","Rejection sampling: the model samples several candidates for the same problem, a verifier keeps the correct ones, and it trains on those (Exp 8-9). The three are often combined."],
+   "gs": {
+    "a": ["human","teacher","rs","h","t","r"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Pipeline",
+   "t": "Construction: clean beats big",
+   "p": "SFT may faithfully copy whatever the data contains, so noisy samples can get written into the weights.",
+   "b": ["Whatever the route: define the task distribution and output schema → generate candidates in bulk → filter with rule-based validation, format checks and human spot checks → deduplicate, balance the mixture, ensure diversity.","No need to chase volume: rather than piling up a hundred thousand dirty samples, refine ten thousand clean ones — every bit of noise is something SFT may faithfully write into the parameters."],
+   "key": "SFT is a faithful copier: it learns your data’s noise as diligently as its signal.",
+   "gs": {
+    "a": ["pairs","train","p"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Define","Task distribution and output schema"],["Generate","Candidates in bulk"],["Filter","Rule-based validation, format checks, human spot checks"],["Curate","Deduplicate, balance the mixture, ensure diversity"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "Voice",
+   "t": "Exp 8-6: voice SFT",
+   "p": "How do we make a speech model keep one speaker's timbre and produce laughter or sighs on cue?",
+   "b": ["Orpheus compresses waveforms into token sequences; concatenating reference audio from one speaker teaches it to “speak in this person’s voice” with cross-sentence timbre consistency. Sesame abstracts paralinguistics like laughter and sighs into special tokens such as &lt;laugh&gt; and &lt;sigh&gt;.","SFT solidifies style-control protocols, not facts. Failure modes: too few speakers so everyone sounds the same, and token overfitting that yields “mechanical laughter”. Diversity and annotation quality are the key."],
+   "gs": {
+    "a": ["train","voice","o1"],
+    "d": [],
+    "m": [],
+    "bd": {"voice":"<laugh>"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Multilingual",
+   "t": "Exp 8-7: think in any language",
+   "p": "Thinking models reason in English whatever the question language: can SFT change the thinking language?",
+   "b": ["Most thinking models reason in English whatever the question language, because high-quality thinking demonstrations are mostly English. SFT on gpt-oss-20b adds “reasoning language: German” (etc.) to the system instruction and trains on English, Spanish, French… reasoning examples.","The training data contains no Chinese at all, yet setting the reasoning language to Chinese yields full Chinese chains of thought. This is not SFT generalizing by itself: multilingual pre-training built a shared cross-lingual space, and SFT merely activates it."],
+   "gs": {
+    "a": ["train","multi","o2"],
+    "d": [],
+    "m": [],
+    "bd": {"multi":"zero-shot 中文"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Prompt dist",
+   "t": "Exp 8-8: prompt distillation",
+   "p": "Long system prompts plus thinking tokens make every production call slow and expensive.",
+   "b": ["Complex tasks often need system prompts of thousands to tens of thousands of tokens, plus thinking tokens. Prompt distillation compresses a “long prompt + thinking teacher” into a “short/no prompt + non-thinking student”: training data keeps only the user input and the teacher’s final conclusion.","Two dimensions, often combined in production: large → small, and thinking → non-thinking (20–30× faster responses). The student inherits the teacher’s boundaries — long-tail errors get hard-coded, and tool-backed robustness is lost. Use it when the product is stable; keep editable prompts while exploring."],
+   "cv": [null,"20-30x",null],
+   "gs": {
+    "a": ["teacher","dist","o3","t"],
+    "d": [],
+    "m": [],
+    "bd": {"dist":"no prompt needed"}
+   },
+   "s": {"sc":"ba","al":"Teacher","a":"Long system prompt (thousands to tens of thousands of tokens) + thinking tokens on every call.","at":["slow","costly"],"bl":"Student","b":"Short or no prompt, no thinking: trained only on user input → the teacher's final conclusion.","bt":["20–30× faster (thinking → non-thinking)","inherits teacher's boundaries"]}
+  },
+  {
+   "k": "Solution",
+   "sh": "CoT dist",
+   "t": "Exp 8-9: CoT distillation and RFT",
+   "p": "How can a student model recover a teacher's reasoning while learning only from correct trajectories?",
+   "b": ["CoT distillation transfers the teacher’s full thinking trajectory; a student of the same size can recover 70–80% of the teacher’s capability (cf. DeepSeek-R1’s distilled Qwen/Llama models). Step 1: collect “thinking + answer” trajectories and drop wrong ones with a rule verifier — rejection sampling; SFT on that is RFT. Step 2: SFT on “problem → &lt;think&gt;…&lt;/think&gt; + answer”. Step 3: compare student before/after vs teacher.","Closed models often hide raw CoT (“thinking wall”), so the book uses open teachers like DeepSeek V4, Kimi K3, GLM 5.2. Coding agents (Codex, Claude Code) refused to write the distillation code; Kimi K3 did it. For models ≤200B, an open-source SOTA teacher is entirely sufficient."],
+   "cv": [null,null,"70-80%"],
+   "gs": {
+    "a": ["rs","teacher","pairs","train","dist","r","t","p","o3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["trajs = [teacher(q) for q in tasks for _ in range(n)]","keep  = [t for t in trajs if verify(t.answer)]  # RFT","sft(student, keep)"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: stable mappings into weights",
+   "b": ["Voice SFT solidifies style control, multilingual SFT a thinking-organization template, distillation SFT a direct input-to-output mapping. Distillation inherits the teacher’s systematic errors and verbose habits.","The clearer the objective, the cleaner the format and the more stable the evaluation, the more sample-efficiently SFT improves performance."],
+   "gs": {
+    "a": ["human","teacher","rs","pairs","train","voice","multi","dist","h","t","r","p","o1","o2","o3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Protocols restated in long prompts","SFT writes mappings, formats, style into weights"],["Where does SFT data come from?","Human seeds, teacher generation, rejection sampling"],["SFT copies data noise faithfully","Filter, dedupe, balance: 10K clean &gt; 100K dirty"],["Consistent voice and paralinguistics","Voice SFT with reference audio, special tokens"],["Models think only in English","Reasoning-language SFT activates shared space"],["Long prompts make calls slow and costly","Prompt distillation into a short-prompt student"],["Small model lacks teacher's reasoning","CoT distillation + RFT on verified trajectories"]]
+   }
+  }
+ ]
+}

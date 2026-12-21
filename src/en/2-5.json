@@ -1,0 +1,193 @@
+{
+ "id": "2-5",
+ "m": 2,
+ "t": "Dynamic Prompts and Agent Skills",
+ "sub": "Show the table of contents first; open the manual only when the task needs it.",
+ "min": 13,
+ "lv": "Intermediate",
+ "pg": "77-81",
+ "chips": [["Disclosure layers","3"],["Catalog size","~300 tok"],["SKILL.md body","~2K tok"],["Core tools needed","7"]],
+ "learn": ["Why one giant system prompt wastes tokens and dilutes attention","The three layers of progressive disclosure: metadata, SKILL.md, sub-documents","How Skills are triggered and where they land in the trajectory","How to write a usable Skill and why Skills are cache-friendly but not free"],
+ "gt": {
+  "n": {
+   "bad": ["Monolithic\nprompt","everything at once"],
+   "user": ["User task","PPT from paper"],
+   "agent": ["Agent","decides to load"],
+   "catalog": ["L1 Metadata","name + description"],
+   "skillmd": ["L2 SKILL.md","core workflow"],
+   "subdocs": ["L3 Sub-docs","html2pptx.md, ref"],
+   "scripts": ["scripts/*.py","thumbnail.py"],
+   "cache": ["Trajectory\ncache","emit-once"]
+  },
+  "e": {
+   "e_user": "task",
+   "e_bad": "all rules",
+   "e_cat": "always visible",
+   "e_load": "load skill",
+   "e_ref": "references",
+   "e_run": "bundled",
+   "e_app": "append"
+  },
+  "g": {"g_pd":"PROGRESSIVE DISCLOSURE"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "The bloated system prompt",
+   "b": ["As an Agent covers more scenarios, its system prompt tends to grow: refund rules for customer service, coding standards, documentation formats…","Putting all of it in one prompt causes wasted tokens (most content irrelevant to the current task) and diluted attention (irrelevant content pulls focus from key content, which the chapter later calls context rot)."],
+   "gs": {
+    "a": ["bad","e_bad","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"bad":"wasted tokens"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Skills",
+   "t": "Skills: knowledge loaded on demand",
+   "p": "One prompt for every scenario wastes tokens on irrelevant rules and dilutes attention.",
+   "b": ["The natural evolution from static to dynamic prompts: instead of loading all knowledge at once, let the Agent load it when needed. Agent Skills modularize capabilities into independent, loadable knowledge packages, each a set of prompts and files acting as an operating manual for a specific task.","Skills use Progressive Disclosure: show a table-of-contents summary first, load full content only when needed, like a directory from which the Agent retrieves the relevant manual."],
+   "ch": [["-","Monolithic prompt"],["+","Modular Skills"]],
+   "gs": {
+    "a": ["user","e_user","agent"],
+    "d": ["bad","e_bad"],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Metadata",
+   "t": "Layer 1: the metadata catalog",
+   "p": "How can the Agent know which knowledge exists without paying the full cost of loading it?",
+   "b": ["Each Skill's SKILL.md starts with YAML frontmatter (delimited by ---) holding name and description. The catalog is visible before any body loads, so the Agent can judge relevance without paying the full cost; it is typically about 300 tokens.","E.g., {name: 'PPTX', desc: 'Create PowerPoint presentations from content'}, {name: 'PDF', desc: 'Extract and analyze PDF documents'}."],
+   "ch": [["+","Small always-visible catalog"]],
+   "cv": [null,"~300 tok",null,null],
+   "gs": {
+    "a": ["catalog","e_cat","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["---","c"],"name: pptx","description: Create PowerPoint presentations from content.","  Use when ... Do not use when ...",["---","c"]]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Routing",
+   "t": "Descriptions are routing conditions",
+   "p": "A vague description like 'Help with backend' activates on almost any backend task.",
+   "b": ["The description is what routing relies on. Keep it short (it is always present), but write it as a routing condition rather than a feature summary.","State clear 'Use when' and 'Do not use when' boundaries and include representative negative examples to reduce false triggers. 'Help with backend' activates on almost any backend task; a good description says when the Skill should be used, not just what it can do."],
+   "key": "Write descriptions as when-to-use rules, not capability blurbs.",
+   "gs": {
+    "a": ["catalog","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"catalog":"Use when / Don't"}
+   },
+   "s": {"sc":"ba","al":"Feature summary","a":"'Help with backend': activates on almost any backend task.","bl":"Routing condition","b":"Short, with 'Use when' and 'Do not use when' boundaries plus representative negative examples: says when to use the Skill."}
+  },
+  {
+   "k": "Technique",
+   "sh": "SKILL.md",
+   "t": "Layer 2: SKILL.md core workflow",
+   "p": "Once a Skill is relevant, how does its full workflow actually get into context?",
+   "b": ["Once a Skill is needed, the full SKILL.md (~2K tokens) loads. Two triggers: the user types a slash command like /pptx and the client expands it locally (no tool call), or the model reads the catalog and calls the Skill tool (one extra ReAct round trip).","In Claude Code both land the body as a user message at the invocation point; on the model path the tool_result is just a placeholder ('Launching skill: pptx'). Runtimes without a Skill tool read SKILL.md with a file-read tool. The PPTX Skill covers markitdown text extraction, unzipping to XML, editing slide{N}.xml and repackaging."],
+   "ch": [["+","Skill body loaded on demand"]],
+   "gs": {
+    "a": ["agent","e_load","skillmd"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ role: \"assistant\", tool_calls: [Skill(skill: \"pptx\")] }","{ role: \"tool\", content: \"Launching skill: pptx\" }   ← placeholder","{ role: \"user\", isMeta: true,","  content: \"# PPTX Skill\\n## Workflow: 1. Use markitdown...\" }"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Sub-docs",
+   "t": "Layer 3: selective deep dives",
+   "p": "A Skill's full reference material is too much to load for every task that uses the Skill.",
+   "b": ["SKILL.md references deeper files: html2pptx.md (full HTML-template → PPT workflow), reference.md (XML format details), and scripts/ such as thumbnail.py. The Agent reads only the ones its task needs.","Skills can bundle executable code and templates, e.g., slide templates and presentation-parsing scripts."],
+   "ch": [["+","Sub-documents and scripts"]],
+   "gs": {
+    "a": ["skillmd","e_ref","subdocs","e_run","scripts"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Cache",
+   "t": "Skills in the trajectory and cache",
+   "p": "Does loading Skills mid-conversation break the KV cache, and is it free?",
+   "b": ["Both the skill listing (~300 tokens) and the skill content (~2K) are emit-once: paid as cache_creation once, then permanently part of the cached prefix. Turn 1 (load PPTX skill) ≈ 2.5k tokens of cache creation; turn 2 (read PDF) ≈ 0.5k; turn 3 (write HTML) ≈ 0.4k.","Message positions never move; new content only appends. But 'KV Cache-friendly' is not 'zero cost': the catalog and each body must be processed the first time they appear."],
+   "key": "Keep a small catalog discoverable and load bodies on demand: dynamic loading with controlled context cost.",
+   "ch": [["+","Skill content appended, prefix untouched"]],
+   "gs": {
+    "a": ["skillmd","e_app","cache"],
+    "d": [],
+    "m": [],
+    "bd": {"cache":"2.5k → 0.5k → 0.4k"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Turn 1: load PPTX skill","v":2.5,"t":"≈2.5k","c":"or"},{"n":"Turn 2: read PDF","v":0.5,"t":"≈0.5k","c":"bl"},{"n":"Turn 3: write HTML","v":0.4,"t":"≈0.4k","c":"bl"}],"max":2.5,"cap":"cache_creation tokens per turn; earlier content is a cache HIT"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Writing",
+   "t": "How to write a usable Skill",
+   "p": "A Skill that is only a growing list of banned words doesn't tell the Agent how to judge.",
+   "b": ["Following Baoyu's A Visual Guide to Skills, start with four parts: role and reader (who, which tasks, what quality bar); core principles (3-5 judgments with positive and negative examples); prohibitions (common errors, out-of-scope actions, exceptions); references (glossaries, templates, sub-docs). Prefer 'scope + action + exception + verification' over growing lists of banned words.","Experiment 2-7: draft a writing Skill from 3-5 of your own articles, use it on a real task, revise sentence by sentence, and fold recurring edits back in."],
+   "gs": {
+    "a": ["skillmd","subdocs"],
+    "d": [],
+    "m": [],
+    "bd": {"skillmd":"role · principles · don'ts · refs"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Role and reader","p":"Who it serves, which tasks it covers, what quality bar its output must meet","t":"bl"},{"h":"Core principles","p":"3-5 important judgments, with positive and negative examples","t":"good"},{"h":"Prohibitions","p":"Common errors, out-of-scope actions, confusing wording, plus legitimate exceptions","t":"bad"},{"h":"References","p":"Glossaries, templates, examples, more detailed sub-documents","t":"pu"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Ecosystem",
+   "t": "Skills, tools and the ecosystem",
+   "p": "Adding a special tool for every capability makes the tool set and cached prefix keep growing.",
+   "b": ["With a Skill + generic executor model the tool set stays small (Chapter 5 shows only seven core tools) while Skill content loads on demand without touching the cached prefix. Skills can be developed, tested, versioned and shared like pip or npm packages; Anthropic's repository covers PPTX, PDF, DOCX, data analysis and more.","Experiment 2-6: generate a 10-15 slide deck from a paper PDF with the PPTX Skill. The Agent finds the Skill in the catalog, loads SKILL.md, then html2pptx.md, then uses scripts. Principle: align with the interaction modes vendors train their models for."],
+   "gs": {
+    "a": ["catalog","skillmd","subdocs","scripts","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: catalog first, body on demand",
+   "b": ["Skills replace the monolithic prompt with three layers: a ~300-token catalog with routing descriptions, a ~2K-token SKILL.md loaded on demand, and sub-documents/scripts read selectively.","Bodies are appended once to the trajectory, so the prefix cache stays intact. Review third-party Skills like code: they load external content as instructions."],
+   "gs": {
+    "a": ["user","agent","catalog","skillmd","subdocs","scripts","cache"],
+    "d": [],
+    "m": ["bad"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Monolithic prompt wastes tokens","Skills loaded on demand"],["Knowing what exists, cheaply","L1: ~300-token metadata catalog"],["Skills trigger on the wrong tasks","Descriptions as Use when / Don't rules"],["Getting the workflow in","L2: SKILL.md via slash command or tool"],["Reference material too large","L3: sub-docs and scripts read selectively"],["Mid-session loading vs cache","Append once; prefix untouched"],["Skills that don't guide judgment","Role, principles, prohibitions, refs"],["Ever-growing tool set","Small tools + Skills as packages"]]
+   }
+  }
+ ]
+}

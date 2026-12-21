@@ -1,0 +1,143 @@
+{
+ "id": "10-1",
+ "m": 10,
+ "t": "Khung phân loại: ngữ cảnh × cấu trúc cộng tác",
+ "sub": "Hai chiều thiết kế quyết định kiến trúc cơ bản của mọi hệ thống đa Agent.",
+ "min": 10,
+ "lv": "Trung cấp",
+ "pg": "345-347",
+ "chips": [["Chiều thiết kế","2"],["Cơ chế giao tiếp","3"],["Cấu trúc cộng tác","3"]],
+ "learn": ["Vì sao cộng tác đa Agent (multi-agent collaboration) được xem là một con đường tới trí tuệ tập thể","Khác biệt giữa ngữ cảnh dùng chung và không dùng chung, và cái giá của mỗi loại","Tham số tool call, file dùng chung và bus thông điệp ứng với hai mô hình IPC như thế nào","Ba cấu trúc cộng tác: ngang hàng, Manager, phi tập trung"],
+ "gt": {
+  "n": {
+   "ana": ["Phân tích\nyêu cầu","ask_question, save_req"],
+   "eng": ["Kỹ sư","write_file, execute"],
+   "rev": ["Code Reviewer","run_linter, run_tests"],
+   "glo": ["Agent\nthuật ngữ","→ glossary.json"],
+   "tra": ["Agent\ndịch thuật","→ chapter1_zh.md"],
+   "pro": ["Agent\nhiệu đính","→ review_report.md"],
+   "fs": ["FS dùng chung","bộ nhớ dùng chung"],
+   "bus": ["Bus thông điệp",""],
+   "par": ["Tham số tool",""]
+  },
+  "e": {
+   "e_ae": "kế thừa toàn bộ",
+   "e_er": "kế thừa toàn bộ",
+   "e_gf": "ghi",
+   "e_ft": "đọc",
+   "e_tf": "ghi",
+   "e_fp": "đọc",
+   "e_bus": "bất đồng bộ",
+   "e_par": "gọi đồng bộ",
+   "e_peer": "phản hồi"
+  },
+  "g": {"gs":"NGỮ CẢNH DÙNG CHUNG — MỘT QUỸ ĐẠO","gn":"NGỮ CẢNH KHÔNG DÙNG CHUNG — AGENT CÔ LẬP"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Những việc một Agent khó tự làm",
+   "b": ["Chương 1-9 đã xây dựng và cải thiện một Agent đơn lẻ. Chương này đặt câu hỏi: tổ chức nhiều Agent thế nào để việc phân công, giao tiếp và kiểm chứng lẫn nhau giải quyết được những việc mà một Agent khó tự làm một mình.","Thang năm cấp độ của OpenAI kết thúc ở Level 5, “Organizations” — đó là một cấp độ năng lực, không phải một kiến trúc; về nguyên tắc, một Agent đơn lẻ đủ mạnh cũng có thể đạt tới. Nhưng hiện nay một Agent đơn lẻ vẫn bị giới hạn bởi model và context window của nó. Trong From AGI to ASI, Google DeepMind xếp “tập thể đa Agent quy mô lớn” (large-scale multi-agent collectives) là một con đường then chốt tới siêu trí tuệ: cũng như xã hội loài người vượt qua mọi thiên tài đơn lẻ, một nhóm Agent cấp chuyên gia được tổ chức tốt có thể vượt quá tổng năng lực của các thành viên."],
+   "key": "Cộng tác đa Agent không chỉ là cách lách giới hạn context; trí tuệ của một nhóm có thể vượt trí tuệ của bất kỳ cá nhân nào.",
+   "gs": {
+    "a": [],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Dùng chung",
+   "t": "Chiều 1a: ngữ cảnh dùng chung",
+   "p": "Khi công việc chuyển từ Agent này sang Agent kế tiếp, những gì Agent sau nhìn thấy quyết định thông tin có bị mất hay không.",
+   "b": ["Với ngữ cảnh dùng chung (shared context), Agent kế tiếp nhận toàn bộ lịch sử hội thoại và quỹ đạo (trajectory) của Agent trước. Khi system prompt và bộ tool thay đổi, hệ thống coi giai đoạn mới là một Agent khác — danh tính, trách nhiệm và năng lực mới — nhưng vẫn giữ toàn bộ bộ nhớ của Agent tiền nhiệm.","Ví dụ: sau khi người phân tích yêu cầu viết xong đặc tả, lập trình viên không chỉ nhận tài liệu mà còn nhận toàn bộ bản ghi cuộc trao đổi giữa người phân tích và người dùng. Ưu điểm: không mất thông tin. Thách thức: context phình ra nhanh chóng."],
+   "ch": [["+","Phân tích → Kỹ sư → Reviewer dùng chung một lịch sử"]],
+   "gs": {
+    "a": ["ana","eng","rev","e_ae","e_er"],
+    "d": [],
+    "m": [],
+    "bd": {"rev":"thấy mọi thứ"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cô lập",
+   "t": "Chiều 1b: ngữ cảnh không dùng chung",
+   "p": "Trao cho mọi Agent toàn bộ lịch sử khiến context phình ra nhanh khi thêm giai đoạn và thêm Agent.",
+   "b": ["Với ngữ cảnh không dùng chung (non-shared context), mỗi Agent giữ context và lịch sử riêng, không thể thấy dấu vết làm việc của các Agent khác — giống các phòng ban làm việc ở bàn riêng, trao đổi qua tài liệu và biên bản họp thay vì nhìn màn hình của nhau.","Cách này mang lại tính mô-đun và sự cô lập: mỗi Agent chỉ thấy những gì trách nhiệm của nó cần, và thêm một Agent mới chỉ cần định nghĩa giao diện và định dạng dữ liệu, không phải sửa các Agent hiện có. Cái giá: thông tin phải được truyền tường minh, và việc đồng bộ khó hơn."],
+   "ch": [["+","Agent thuật ngữ, dịch thuật, hiệu đính"],["~","Không truy cập được quỹ đạo của nhau"]],
+   "gs": {
+    "a": ["glo","tra","pro"],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "IPC",
+   "t": "Ba kênh, hai mô hình IPC",
+   "p": "Các Agent cô lập không thấy công việc của nhau, nên thông tin phải đi qua một kênh tường minh.",
+   "b": ["Hệ điều hành đã giải quyết chuyện này từ lâu: giao tiếp liên tiến trình (inter-process communication) có hai mô hình — bộ nhớ dùng chung (shared memory: một bên ghi, bên kia đọc cùng vùng lưu trữ) và truyền thông điệp (message passing: dữ liệu được gửi đi tường minh). Giao tiếp giữa các Agent cũng thuộc đúng hai mô hình này.","Ba cơ chế phổ biến: tham số tool call (bọc Agent phía sau thành một tool; dữ liệu có cấu trúc, kiểu rõ ràng, chuyển đồng bộ), hệ thống file dùng chung (artifact lớn hoặc cần lưu bền — đây là “bộ nhớ dùng chung”), và bus thông điệp (message bus: một trung gian chuyển tiếp thông điệp bất đồng bộ). Câu châm ngôn của Go áp dụng ở đây: “Đừng giao tiếp bằng cách dùng chung bộ nhớ; hãy dùng chung bộ nhớ bằng cách giao tiếp.”"],
+   "ch": [["+","FS dùng chung = bộ nhớ dùng chung"],["+","Tham số tool &amp; bus = truyền thông điệp"]],
+   "gs": {
+    "a": ["fs","bus","par","e_gf","e_ft","e_tf","e_fp","e_bus","e_par"],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Cơ chế","Mô hình IPC","Cách truyền và phù hợp với"],"r":[["Tham số tool call","Truyền thông điệp","Đồng bộ, đi kèm lời gọi; dữ liệu có cấu trúc, kiểu rõ ràng"],["Hệ thống file dùng chung","Bộ nhớ dùng chung","Artifact lớn hoặc cần lưu bền"],["Bus thông điệp","Truyền thông điệp","Bất đồng bộ, chuyển tiếp qua một trung gian"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cấu trúc",
+   "t": "Chiều 2: cấu trúc cộng tác",
+   "p": "Ngoài việc mỗi Agent thấy gì, cần có ai đó quyết định ai hành động tiếp theo và luồng điều khiển đi thế nào.",
+   "b": ["Chiều thứ hai là cấu trúc cộng tác (collaboration topology): cấu trúc mà luồng điều khiển và thông tin đi qua. Cộng tác ngang hàng (peer collaboration): 2-3 Agent tương tác bình đẳng trong một vòng lặp cải thiện dần, như một người viết nháp bài báo còn người kia ghi chú góp ý. Mô hình Manager (điều phối, orchestration): một Manager trung tâm lập kế hoạch và điều phối, còn các sub-agent xử lý các tác vụ con, như một quản lý dự án dẫn dắt các kỹ sư.","Mô hình phi tập trung (decentralized): không có bộ điều khiển trung tâm lúc chạy; các Agent trò chuyện với nhau như con người và tự quyết định liên hệ với ai. Mỗi mô hình có một bài riêng ở phần sau của chương."],
+   "gs": {
+    "a": ["tra","pro","e_peer"],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {"tra":"ngang hàng","pro":"ngang hàng"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Ngang hàng","p":"2-3 Agent bình đẳng trong vòng lặp cải thiện, như một người viết nháp bài báo, người kia ghi chú.","t":"te"},{"h":"Manager (điều phối)","p":"Manager trung tâm lập kế hoạch, điều phối; sub-agent làm tác vụ con, như quản lý dự án dẫn dắt kỹ sư.","t":"pu"},{"h":"Phi tập trung","p":"Không có bộ điều khiển trung tâm lúc chạy; như con người, các Agent tự quyết định liên hệ với ai.","t":"bl"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Đồ thị",
+   "t": "Thuật ngữ: Graph Engineering",
+   "p": "Cái tên đang thịnh hành “Graph Engineering” dễ bị nhầm với knowledge graph, GraphRAG và execution trace.",
+   "b": ["“Graph Engineering”, thịnh hành từ tháng 7 năm 2026, thường chỉ việc thiết kế tường minh một đồ thị thực thi (execution graph): node là Agent, chương trình thông thường hoặc quyết định của con người; cạnh định nghĩa phụ thuộc, định tuyến có điều kiện và đường xử lý lỗi; trạng thái có cấu trúc chảy giữa các node.","Cấu trúc cộng tác là tập con đa Agent của ý tưởng đó — ngang hàng, Manager và chuyển giao phi tập trung là các hình dạng đồ thị khác nhau. Vì tên mới này dễ bị nhầm với knowledge graph, GraphRAG và execution trace, sách vẫn dùng “cấu trúc cộng tác” (collaboration topology) và “điều phối” (orchestration)."],
+   "gs": {
+    "a": ["glo","tra","pro","fs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: chọn ngữ cảnh, rồi chọn cấu trúc",
+   "b": ["Ngữ cảnh dùng chung = không mất thông tin nhưng context phình nhanh. Ngữ cảnh không dùng chung = mô-đun, dễ mở rộng, chạy song song được, nhưng cần giao tiếp tường minh qua tham số tool, file dùng chung hoặc bus thông điệp.","Bên trên lựa chọn đó là cấu trúc cộng tác: vòng lặp ngang hàng, hình sao có Manager, hoặc mạng phi tập trung."],
+   "key": "Mọi thiết kế đa Agent bắt đầu từ hai câu hỏi: mỗi Agent thấy gì, và ai quyết định ai hành động tiếp theo?",
+   "gs": {
+    "a": ["ana","eng","rev","glo","tra","pro","fs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Một Agent bị giới hạn bởi model và context window","Tổ chức nhiều Agent: phân công, giao tiếp, kiểm chứng"],["Mất thông tin giữa các giai đoạn","Ngữ cảnh dùng chung: kế thừa toàn bộ quỹ đạo"],["Ngữ cảnh dùng chung phình nhanh","Ngữ cảnh không dùng chung: Agent mô-đun, cô lập"],["Agent cô lập phải truyền tin tường minh","Tham số tool, file dùng chung, bus thông điệp (IPC)"],["Ai quyết định ai hành động tiếp?","Cấu trúc: ngang hàng, Manager, phi tập trung"],["“Graph Engineering” dễ gây nhầm","Dùng “cấu trúc cộng tác” và “điều phối”"]]
+   }
+  }
+ ]
+}

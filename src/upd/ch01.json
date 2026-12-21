@@ -1,0 +1,166 @@
+[
+ {
+  "l": "1-1",
+  "src": [
+   ["NIST NCCoE (Booth, Fisher, Galluzzo, Roberts), “Accelerating the Adoption of Software and AI Agent Identity and Authorization” (concept paper), Feb 2026", "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd"],
+   ["NIST NCCoE, “Summary of comments” on the agent identity concept paper, 2026", "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"],
+   ["NIST, “Announcing the AI Agent Standards Initiative for Interoperable and Secure Innovation”, Feb 2026", "https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Agent identity",
+   "t": "Agents get their own identity and permissions",
+   "b": [
+    "In February 2026 NIST launched an <b>AI Agent Standards Initiative</b>, and its NCCoE published a concept paper, “Accelerating the Adoption of Software and AI Agent Identity and Authorization” (5 Feb 2026). It asks how existing identity standards should identify, authorize and audit agents, and how to contain prompt injection.",
+    "NCCoE received over 600 responses. Its summary reports that almost everyone wants agents to have <b>distinct, verifiable non-human identities</b>. Commenters favored short-lived, task-scoped, revocable credentials checked at the moment of action; deterministic policy as the final authority; a control plane kept separate from the agent’s reasoning; and actions that stay traceable to the person or organization that delegated them. Most preferred extending existing standards (OAuth, SPIFFE/WIMSE, MCP, A2A) over building a new stack.",
+    "This matches the book’s split between Model and Harness: the model proposes a tool call, and permission is decided outside the weights. As of December 2026 this is input to standards work, not a finished standard; NCCoE’s first phase targets enterprise use cases in software development."
+   ],
+   "key": "Understanding an action is not permission to take it: give each Agent its own identity and short-lived, task-scoped credentials, enforced outside the model.",
+   "gs": { "a": ["harness", "e3", "tools"], "d": [], "m": [], "bd": { "harness": "identity + policy" } },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     { "h": "Distinct identity", "p": "Each agent and sub-agent gets its own verifiable non-human identity.", "t": "bl" },
+     { "h": "Short-lived credentials", "p": "Task-scoped, revocable tokens, narrowed at each delegation step.", "t": "or" },
+     { "h": "Policy outside the model", "p": "Deterministic rules decide at the moment of action; reasoning cannot grant itself rights.", "t": "good" },
+     { "h": "Traceable delegation", "p": "Logs show who delegated, under which authority, and why.", "t": "te" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Định danh",
+   "t": "Agent có danh tính và quyền hạn riêng",
+   "b": [
+    "Tháng 2/2026, NIST khởi động <b>AI Agent Standards Initiative</b> (sáng kiến tiêu chuẩn cho AI Agent), và trung tâm NCCoE của NIST công bố bản concept paper “Accelerating the Adoption of Software and AI Agent Identity and Authorization” (5/2/2026). Tài liệu hỏi các tiêu chuẩn danh tính hiện có nên định danh, cấp quyền và kiểm toán Agent ra sao, và làm thế nào để khoanh vùng tiêm lệnh (prompt injection).",
+    "NCCoE nhận được hơn 600 góp ý. Bản tổng hợp cho biết gần như ai cũng muốn Agent có <b>danh tính phi con người (non-human identity) riêng, xác minh được</b>. Người góp ý ủng hộ thông tin xác thực (credential) ngắn hạn, gắn với từng tác vụ, thu hồi được và được kiểm tra ngay lúc hành động; chính sách tất định (deterministic policy) là thẩm quyền cuối cùng; một control plane tách khỏi phần suy luận của Agent; và mọi hành động truy ngược được về người hoặc tổ chức đã ủy quyền. Đa số muốn mở rộng tiêu chuẩn sẵn có (OAuth, SPIFFE/WIMSE, MCP, A2A) thay vì dựng một bộ mới.",
+    "Điều này khớp với cách sách tách Model và Harness: model đề xuất tool call, còn quyền được quyết định bên ngoài trọng số. Tính đến tháng Mười Hai năm 2026, đây mới là đầu vào cho công việc chuẩn hóa, chưa phải tiêu chuẩn hoàn chỉnh; giai đoạn đầu của NCCoE nhắm tới các tình huống doanh nghiệp trong phát triển phần mềm."
+   ],
+   "key": "Hiểu một hành động không có nghĩa là được phép làm nó: cấp cho mỗi Agent danh tính riêng và credential ngắn hạn theo tác vụ, được thực thi bên ngoài model.",
+   "gs": { "a": ["harness", "e3", "tools"], "d": [], "m": [], "bd": { "harness": "danh tính + chính sách" } },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     { "h": "Danh tính riêng", "p": "Mỗi Agent và sub-agent có một danh tính phi con người riêng, xác minh được.", "t": "bl" },
+     { "h": "Credential ngắn hạn", "p": "Token theo tác vụ, thu hồi được, bị thu hẹp ở mỗi bước ủy quyền.", "t": "or" },
+     { "h": "Chính sách ngoài model", "p": "Luật tất định quyết định ngay lúc hành động; suy luận không tự cấp quyền cho mình.", "t": "good" },
+     { "h": "Ủy quyền truy vết được", "p": "Log ghi ai đã ủy quyền, theo thẩm quyền nào và vì sao.", "t": "te" }
+    ]
+   }
+  }
+ },
+ {
+  "l": "1-2",
+  "src": [
+   ["Epoch AI (Edwards, Emberson), “Open models lag state-of-the-art closed models by 4 months”, May 2026", "https://epoch.ai/data-insights/open-closed-eci-gap"],
+   ["Epoch AI (Emberson), “Open-weight models lag state-of-the-art by around 3 months on average”, Oct 2025", "https://epoch.ai/data-insights/open-weights-vs-closed-weights-models"],
+   ["Epoch AI (Lee, Barry), “Open-weight models trail closed models in cyber capabilities by 6–7 months”, Oct 2026", "https://epoch.ai/data-insights/open-closed-cyber-eci-gap"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Open vs closed",
+   "t": "How far behind are open-weight models?",
+   "b": [
+    "The book’s rule of thumb is that open-source models trail closed ones by no more than about six months. Epoch AI tracks this gap on its Epoch Capabilities Index (ECI), a composite of many benchmarks. Its October 2025 estimate was an average lag of about 3 months over 2023–2025 (90% CI 1.1–5.3 months); its May 2026 update put the average since January 2026 at about 4 months.",
+    "The gap depends on what is measured. On Epoch’s cyber index (October 2026), the best open-weight model sat roughly where the closed frontier stood 6–7 months earlier. Epoch notes that this estimate rests on only a few benchmark results per model.",
+    "So the book’s advice still holds, with a sharper reason: an average of a few months can hide a wider gap in your domain, or a narrower one. Evaluate on your own tasks (Chapter 7) before choosing."
+   ],
+   "key": "“Months behind” is an average across many benchmarks; the gap on your task can differ, so test on your own workload.",
+   "gs": { "a": ["model"], "d": [], "m": [], "bd": { "model": "open ≈ 3–7 months behind" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "ECI, 2023–2025 average", "v": 3, "t": "~3 mo", "c": "bl" },
+     { "n": "ECI, Jan–May 2026", "v": 4, "t": "~4 mo", "c": "bl" },
+     { "n": "Cyber ECI, Oct 2026", "v": 6.5, "t": "6–7 mo", "c": "am" }
+    ],
+    "max": 8,
+    "mark": { "v": 6, "t": "book: ≤ 6 months" },
+    "cap": "Epoch AI: months by which the best open-weight models trail the closed frontier"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Mở vs đóng",
+   "t": "Model open-weight đi sau bao xa?",
+   "b": [
+    "Quy tắc kinh nghiệm của sách là model mã nguồn mở đi sau model đóng không quá khoảng sáu tháng. Epoch AI theo dõi khoảng cách này trên Epoch Capabilities Index (ECI), một chỉ số tổng hợp từ nhiều benchmark. Ước tính tháng Mười năm 2025 của họ là trễ trung bình khoảng 3 tháng trong giai đoạn 2023–2025 (khoảng tin cậy 90% là 1.1–5.3 tháng); bản cập nhật tháng 5/2026 cho thấy mức trung bình kể từ tháng 1/2026 là khoảng 4 tháng.",
+    "Khoảng cách phụ thuộc vào thứ được đo. Trên chỉ số an ninh mạng (cyber) của Epoch (tháng Mười năm 2026), model open-weight tốt nhất nằm ở khoảng mức mà nhóm model đóng dẫn đầu đã đạt 6–7 tháng trước đó. Epoch lưu ý ước tính này chỉ dựa trên vài kết quả benchmark cho mỗi model.",
+    "Vì vậy lời khuyên của sách vẫn đúng, với lý do rõ hơn: một mức trung bình vài tháng có thể che đi khoảng cách rộng hơn, hoặc hẹp hơn, trong lĩnh vực của bạn. Hãy đánh giá trên chính tác vụ của mình (Chương 7) trước khi chọn."
+   ],
+   "key": "“Đi sau mấy tháng” là trung bình trên nhiều benchmark; khoảng cách trên tác vụ của bạn có thể khác, nên hãy thử trên chính workload của mình.",
+   "gs": { "a": ["model"], "d": [], "m": [], "bd": { "model": "open đi sau ≈ 3–7 tháng" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "ECI, trung bình 2023–2025", "v": 3, "t": "~3 tháng", "c": "bl" },
+     { "n": "ECI, tháng 1–5/2026", "v": 4, "t": "~4 tháng", "c": "bl" },
+     { "n": "Cyber ECI, tháng Mười 2026", "v": 6.5, "t": "6–7 tháng", "c": "am" }
+    ],
+    "max": 8,
+    "mark": { "v": 6, "t": "sách: ≤ 6 tháng" },
+    "cap": "Epoch AI: số tháng model open-weight tốt nhất đi sau nhóm model đóng dẫn đầu"
+   }
+  }
+ },
+ {
+  "l": "1-2",
+  "src": [
+   ["Anthropic, “Measuring AI agent autonomy in practice”, Feb 2026", "https://www.anthropic.com/research/measuring-agent-autonomy"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Oversight data",
+   "t": "How people actually oversee Agents",
+   "b": [
+    "In February 2026 Anthropic published “Measuring AI agent autonomy in practice”, based on Claude Code sessions and a sample of 998,481 tool calls on its public API. Between October 2025 and January 2026, the 99.9th-percentile Claude Code turn duration nearly doubled, from under 25 to over 45 minutes.",
+    "Oversight changed shape with experience. Full auto-approve rose from about 20% of sessions for new users to over 40% for experienced ones, yet experienced users also interrupted more (about 9% of turns, against 5%). On the most complex tasks, Claude Code stopped to ask for clarification more than twice as often as humans interrupted it. On the API, about 73% of tool calls appeared to have a human in the loop in some way, and only 0.8% of actions appeared irreversible.",
+    "This suggests a third handoff trigger next to the book’s two (failure thresholds, high-risk operations): the Agent’s own recognized uncertainty. Anthropic recommends post-deployment monitoring and easy ways to intervene rather than requiring approval of every action. These are one vendor’s measurements of its own products."
+   ],
+   "key": "Experienced users approve less and monitor more: design for visibility, easy interruption, and an Agent that asks when it is unsure.",
+   "gs": { "a": ["human", "e8"], "d": [], "m": [], "bd": { "human": "monitors, interrupts" } },
+   "s": {
+    "sc": "table",
+    "h": ["Measure", "Value"],
+    "r": [
+     ["Claude Code turn, 99.9th percentile (Oct 2025 → Jan 2026)", "&lt;25 → &gt;45 min"],
+     ["Sessions on full auto-approve (new → experienced)", "~20% → &gt;40%"],
+     ["Turns the user interrupts (new → experienced)", "5% → ~9%"],
+     ["Clarification stops vs. human interrupts, complex tasks", "&gt;2×"],
+     ["API tool calls with a human in the loop", "~73%"],
+     ["API actions that look irreversible", "0.8%"]
+    ],
+    "hi": [1, 2],
+    "cap": "Anthropic, Feb 2026: Claude Code sessions and 998,481 public-API tool calls"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Giám sát thực",
+   "t": "Con người thực sự giám sát Agent ra sao",
+   "b": [
+    "Tháng 2/2026, Anthropic công bố “Measuring AI agent autonomy in practice”, dựa trên các phiên Claude Code và một mẫu 998,481 tool call trên API công khai của họ. Từ tháng Mười năm 2025 đến tháng 1/2026, thời lượng một lượt (turn) Claude Code ở phân vị 99.9 gần như tăng gấp đôi, từ dưới 25 lên hơn 45 phút.",
+    "Cách giám sát đổi dạng theo kinh nghiệm. Tỷ lệ phiên bật tự động duyệt hoàn toàn (full auto-approve) tăng từ khoảng 20% ở người dùng mới lên hơn 40% ở người dùng lâu năm, nhưng người dùng lâu năm cũng ngắt nhiều hơn (khoảng 9% số lượt, so với 5%). Với các tác vụ phức tạp nhất, Claude Code dừng lại hỏi làm rõ nhiều hơn gấp đôi số lần con người ngắt nó. Trên API, khoảng 73% tool call có vẻ có con người tham gia theo cách nào đó, và chỉ 0.8% hành động có vẻ không thể đảo ngược.",
+    "Điều này gợi ý một tác nhân chuyển giao thứ ba bên cạnh hai tác nhân của sách (vượt ngưỡng thất bại, thao tác rủi ro cao): chính sự không chắc chắn mà Agent tự nhận ra. Anthropic khuyến nghị giám sát sau triển khai (post-deployment monitoring) và cách can thiệp dễ dàng, thay vì bắt duyệt từng hành động. Đây là số đo của một nhà cung cấp trên chính sản phẩm của mình."
+   ],
+   "key": "Người dùng lâu năm duyệt ít hơn và theo dõi nhiều hơn: hãy thiết kế cho khả năng quan sát, ngắt dễ dàng, và một Agent biết hỏi khi không chắc.",
+   "gs": { "a": ["human", "e8"], "d": [], "m": [], "bd": { "human": "theo dõi, ngắt khi cần" } },
+   "s": {
+    "sc": "table",
+    "h": ["Chỉ số", "Giá trị"],
+    "r": [
+     ["Lượt Claude Code, phân vị 99.9 (tháng Mười 2025 → tháng 1/2026)", "&lt;25 → &gt;45 phút"],
+     ["Phiên bật full auto-approve (mới → lâu năm)", "~20% → &gt;40%"],
+     ["Lượt bị người dùng ngắt (mới → lâu năm)", "5% → ~9%"],
+     ["Agent dừng hỏi so với người ngắt, tác vụ phức tạp", "&gt;2×"],
+     ["Tool call trên API có người tham gia", "~73%"],
+     ["Hành động trên API có vẻ không đảo ngược được", "0.8%"]
+    ],
+    "hi": [1, 2],
+    "cap": "Anthropic, tháng 2/2026: các phiên Claude Code và 998,481 tool call trên API công khai"
+   }
+  }
+ }
+]

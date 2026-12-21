@@ -1,0 +1,209 @@
+{
+ "id": "7-5",
+ "m": 7,
+ "t": "Automated Evaluation Methods",
+ "sub": "From a pass/fail bit to a concrete, fixable diagnosis.",
+ "min": 24,
+ "lv": "Advanced",
+ "pg": "244-257",
+ "chips": [["Verify modes","4"],["Veto fired","28/180"],["Wrong reports","1/3"]],
+ "learn": ["The spectrum from deterministic verification to pairwise judgment","How to build Rubrics and run LLM-as-a-Judge without being fooled by bias","Failure attribution: locating the first error and recording it as structured evidence","End-to-end vs trajectory-prefix regression tasks, and Elo-based pairwise ranking"],
+ "gt": {
+  "n": {
+   "det": ["Deterministic","SWE-bench tests"],
+   "check": ["Checklist","τ² four layers"],
+   "rubric": ["Rubric + LLM","per-dimension scores"],
+   "pair": ["Pairwise","Chatbot Arena"],
+   "judge": ["Judge Model","multi-source"],
+   "traj": ["Prod Traces","corrections, downvotes"],
+   "attrib": ["Failure\nAttribution","first error"],
+   "regress": ["Regression Set","E2E + prefix"],
+   "elo": ["Elo Ranking","Bradley-Terry"]
+  },
+  "e": {"s2":"less mechanical","e_rj":"criteria","e_ja":"low scores","e_ar":"freeze prefix","e_pe":"votes"},
+  "g": {"g_spec":"VERIFICATION SPECTRUM: MECHANICAL → JUDGED"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A 0 score doesn't say what went wrong",
+   "b": ["The benchmarks so far are almost all deterministic: SWE-bench runs tests, AndroidWorld asserts UI state, GAIA does exact string matching, τ²-bench's four layers run in code. No model overhead, fully reproducible, CI-friendly, easy cross-model ranking.","The price: it can only judge whether the outcome is right, not why it's wrong. The failed τ²-bench task scored 0 — that 0 doesn't say whether the Agent erred at line selection or skipped the top-up. Fine for ranking; exactly the missing information for a production system that must improve."],
+   "gs": {
+    "a": ["det","check","s1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Spectrum",
+   "t": "Shift right — but keep the left",
+   "p": "Many production judgments, like whether a complaint reply is well worded, can't be written as assertions.",
+   "b": ["Many production judgments can't be written as assertions: is a complaint reply appropriately worded, did a research report omit a key fact, did memory retrieval confuse two people? So verification shifts right along the spectrum of mechanical verifiability: Deterministic → Checklist → Rubric + LLM → Pairwise (when even dimensions are hard to state).","Moving right doesn't mean abandoning the left. Every check that can be an assertion stays an assertion; LLM judgment is reserved for what truly can't be decided mechanically — deterministic checks are cheaper, more stable, and better long-term regression tests."],
+   "key": "Assert what you can; judge only what you can't.",
+   "gs": {
+    "a": ["rubric","pair","s2","s3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Judge",
+   "t": "LLM-as-a-Judge and length bias",
+   "p": "Open-ended outputs have no standard answer, and human review doesn't scale.",
+   "b": ["For open-ended outputs (reports, complaint handling, creative content) there is no standard answer and human review doesn't scale. LLM-as-a-Judge scores outputs against an expert-defined Rubric, e.g. a refund reply judged on factual correctness, completeness, logic and hallucination, aggregated by weighted average, a veto, the median of 3 judges, and human review if judges disagree by &gt;2 points.","Judges have biases and variance. The classic is length bias — favoring longer answers that are no more correct. Defenses: penalize verbosity in the Rubric and cap length per task type; equalize lengths in pairwise comparisons; audit score-vs-length correlation regularly."],
+   "gs": {
+    "a": ["judge","e_rj"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"length bias?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Rubric",
+   "t": "Four Rubric principles + veto",
+   "p": "Vague criteria let judges reward length or keyword stuffing instead of correctness.",
+   "b": ["Scale AI's “Rubrics as Rewards”: (1) expert guidance — capture core facts and reasoning; (2) comprehensive coverage — accuracy, coherence, completeness, safety, plus explicit Pitfalls; (3) standardized weighting — Essential / Important / Optional / Pitfall, with a Veto (hallucination zeroes the score, also helping prevent keyword-stuffing reward hacks); (4) self-contained criteria — “cites at least two authoritative theories,” not “shows deep understanding.”","Example: “Who is my daughter's pediatrician?” must link “my daughter's name is Lily” with “took Lily to see Dr. Chen” from two sessions."],
+   "gs": {
+    "a": ["rubric","judge"],
+    "d": [],
+    "m": [],
+    "bd": {"rubric":"veto: hallucination"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["- name: Factual Correctness","  weight: essential","  scoring:","    4_Excellent: \"Answers Dr. Chen, links to daughter Lily\"","    1_Fail: \"Wrong doctor, or 'I don't know'\"","- name: Hallucination Detection","  weight: veto   # once triggered, total score is zero","edge_cases:","  - \"Multiple daughters -&gt; should ask which one\""]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Memory exp",
+   "t": "JSON Cards vs RAG vs Hybrid",
+   "p": "Does rubric judging actually separate competing systems and explain why one loses?",
+   "b": ["Experiment 7-4 compared three memory systems on the same 60 cases (180 real trajectories). Advanced JSON Cards: 95% basic recall / 60% multi-session disambiguation / 50% hidden cross-session links = 68.3% (41/60). RAG: 90 / 40 / 15 = 48.3% (29/60). Hybrid: 80 / 70 / 50 = 66.7% (40/60).","The hybrid did not win by default: it solved 3 questions neither single approach did but fell short on 8 others. RAG collapsed to 15% on cross-session links. And the hallucination veto fired 28 times across 180 judgments — proof of how much a single veto item matters. Grouping low scores by dimension turns a vague drop into a diagnosis: retrieval missed, wrong linking, or unsupported claim."],
+   "cv": [null,"28/180",null],
+   "gs": {
+    "a": ["judge","rubric"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"68.3 / 48.3 / 66.7%"}
+   },
+   "s": {"sc":"table","h":["System","Basic recall","Multi-session","Hidden links","Overall"],"r":[["Advanced JSON Cards","95%","60%","50%","68.3% (41/60)"],["RAG","90%","40%","15%","48.3% (29/60)"],["Hybrid","80%","70%","50%","66.7% (40/60)"]],"hi":0,"cap":"Same 60 cases, 180 real trajectories"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Multi-src",
+   "t": "Same-family judges and multimodal judges",
+   "p": "An Agent judged by its own model family may learn that judge's preferences and blind spots, so its scores look fine.",
+   "b": ["When Agent and judge come from the same family, the Agent may learn the judge's preferences and blind spots — Goodhart's Law: when a metric becomes a target, it ceases to be a good metric. Worse, it gradually learns to avoid the types of errors the judge is bad at detecting, making the scores look perfectly fine. Mitigation: multi-source heterogeneous judging (Agent on Claude → judge with GPT-5 and Gemini), same Rubric, aggregated by weighting or consistency; one fast judge day-to-day, full panel for periodic audits.","Judging extends to modalities: TTS (accuracy, naturalness, voice consistency, emotion — beyond WER), ASR (semantic impact: “one thousand” heard as “ten thousand”), UI via Proposer-Reviewer, video edits via keyframes. In the TTS run, Fish Audio vs OpenAI tied on accuracy (5.00) and naturalness (4.00) but split on emotion/voice — though the Fish S1 reference clip biased voice similarity: choosing the reference is evaluation design."],
+   "gs": {
+    "a": ["judge"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"GPT-5 + Gemini"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Attribute",
+   "t": "Failure attribution: the first error",
+   "p": "In a failed trajectory, later errors are often just chain reactions of the first error that sent it off course.",
+   "b": ["For every failed trajectory, record the main error class, the first step where unacceptable behavior appeared, the relevant tool call or output, and auditable evidence. Later errors are often just chain reactions. Cases usually surface via explicit user corrections, downvotes, or later checks by state assertions, rules or LLM judges — and need careful human review, because attribution often reveals product problems, not just bugs.","A Coding Agent starter taxonomy: requirement misunderstanding; missing process (committing without tests); tool-call errors; hacking the verification environment (editing assertions, adding skips); incomplete edits (a missed fourth call site); wrong information reported; non-functional regressions (API change without migration); abnormal termination; stopping too early."],
+   "gs": {
+    "a": ["traj","attrib","judge","e_ja","e_ta"],
+    "d": [],
+    "m": [],
+    "bd": {"attrib":"earliest cause"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Records",
+   "t": "Structured records, rules first",
+   "p": "A one-sentence 'reason for failure' can't be checked, aggregated or traced to its true origin.",
+   "b": ["An attribution Agent must never emit a single sentence of “reason for failure.” Records are JSON/YAML citing step numbers, tools and evidence, separating root cause from consequence, judging recoverability, with a confidence. edit_file returns an old_string mismatch and the Agent retries three times: one root cause, three consequences. Rules pre-filter cheaply: completion claims vs commands actually run, diffs touching assertions/skip markers, API changes without migrations. Rules first, LLM second.","Even old_string failures aren't simply “copied wrong.” Store byte hash, code points and token IDs, and find the first divergence along: file bytes → tool return → Harness serialization → model context → token output → decoded string → tool-call parsing → matching. Only if the model's own output diverges first does it become Chapter 8 training data."],
+   "gs": {
+    "a": ["attrib"],
+    "d": [],
+    "m": [],
+    "bd": {"attrib":"JSON, not prose"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Wrong rpt",
+   "t": "Right actions, wrong report",
+   "p": "State-only assertions miss runs where the actions were right but the report was wrong.",
+   "b": ["Most evaluations assert only on state, so this class hides. τ²-bench: of 704 baseline runs with a communication requirement, 240 failed, 162 failed the communication check, and 80 — a third of all failures — had correct state and a wrong report.","AndroidWorld case: entering expenses from expenses.jpg, the Agent took 32 error-free steps and declared success; the required row (Dress, ¥436.35) was absent. At step 8 it reasoned “I cannot actually see the content of the expenses in the image,” and by step 11 invented four expenses. T3A is text-only — its observation space has no pixels — so the root cause is a missing observation channel plus no legal “information unavailable” exit, not “the model can't OCR.”"],
+   "cv": [null,null,"80/240"],
+   "gs": {
+    "a": ["attrib","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"step 8 = first error"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Runs with a comm. requirement","v":704,"t":"704","c":"mu"},{"n":"Failed","v":240,"t":"240","c":"am"},{"n":"Failed the communication check","v":162,"t":"162","c":"or"},{"n":"Correct state, wrong report","v":80,"t":"80","c":"rd"}],"max":704,"hi":3,"cap":"τ²-bench published baseline runs"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Regression",
+   "t": "End-to-end vs trajectory-prefix tasks",
+   "p": "End-to-end replays are close to production but can't isolate the decision that failed.",
+   "b": ["End-to-end regression starts from the initial state and request, runs the whole workflow, and checks final state, output and safety — closest to production, but hard to localize (OSWorld, AndroidWorld, τ-bench are all E2E). Trajectory-prefix regression freezes context, dialogue, tool returns and state just before the first error and tests only the next action(s): cheaper, isolating one decision boundary — often more important for high-reliability Agents.","Answers are an acceptable action set plus forbidden actions: “read repo rules first,” “ask the user,” “refuse.” E.g. for “the quotes are wrong,” parse scopes (ZH_PROSE, QUOTED_SOURCE, INLINE_CODE, CODE_BLOCK, JSON_OR_SCHEMA…), require minimal edits, and count “keep the text and ask” as permitted when scope is unclear. Faked verification gets hard constraints: assertions may not change; a completion claim must carry real command output."],
+   "gs": {
+    "a": ["regress","e_ar","attrib"],
+    "d": [],
+    "m": [],
+    "bd": {"regress":"acceptable set"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"End-to-end regression","li":["Starts from the initial state and request; runs the whole workflow","Checks final state, output and safety","Closest to production, but hard to localize"],"t":"bl"},{"h":"Trajectory-prefix regression","li":["Freezes context, dialogue, tool returns and state just before the first error","Tests only the next action(s)","Cheaper; isolates one decision boundary"],"t":"good"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Elo",
+   "t": "Pairwise comparison and Elo",
+   "p": "When even the scoring dimensions resist definition, how do we rank systems?",
+   "b": ["Elo quantifies relative ability from many matchups: at 1200 vs 1000, A's expected win rate is ~76%; an upset moves ratings more, so rankings converge quickly. The statistical basis is Bradley-Terry: each model has a latent strength and win probability depends on the difference. Chatbot Arena ranks from millions of anonymous blind votes — no absolute standard needed, but rankings depend on what users happen to ask.","LLM pairwise judges suffer Position Bias (usually favoring the first slot). Evaluate each pair twice with swapped order and average — or count only consistent verdicts, treating others as ties or sending them to humans. Arena randomizes display positions."],
+   "gs": {
+    "a": ["pair","elo","e_pe"],
+    "d": [],
+    "m": [],
+    "bd": {"elo":"1200 vs 1000 → 76%"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["E_A  = 1 / (1 + 10**((R_B - R_A) / 400))","R_A' = R_A + K * (S_A - E_A)"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: score, diagnose, regress",
+   "b": ["Deterministic checks where possible; Rubric + multi-source LLM judges where not; pairwise when even dimensions resist definition. Then attribute each failure to its first error with structured evidence, and freeze it into end-to-end and trajectory-prefix regression tasks.","Obtaining a piece of information and correctly applying it are different capabilities — prefix tasks test the latter directly. This dataset is the foundation for Chapter 8 post-training and Chapter 9 self-evolution."],
+   "gs": {
+    "a": ["det","check","rubric","pair","judge","traj","attrib","regress","elo"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["A 0 doesn't say why","Shift right along the verifiability spectrum"],["Judgments that can't be asserted","Assert what you can; judge the rest"],["No standard answer, review can't scale","LLM-as-a-Judge against a Rubric"],["Judges favor length, keywords","Rubric principles + hallucination veto"],["Judge shares the Agent's blind spots","Multi-source heterogeneous judges"],["Errors cascade from one cause","Attribute the first error"],["Prose failure reasons","Structured records, rules first"],["Right actions, wrong report","Check communication, not just state"],["E2E can't localize","Trajectory-prefix regression tasks"],["No absolute standard","Pairwise comparison + Elo"]]
+   }
+  }
+ ]
+}

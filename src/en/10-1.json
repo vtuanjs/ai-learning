@@ -1,0 +1,143 @@
+{
+ "id": "10-1",
+ "m": 10,
+ "t": "A Framework: Context × Topology",
+ "sub": "Two design dimensions decide the basic architecture of every multi-agent system.",
+ "min": 10,
+ "lv": "Intermediate",
+ "pg": "345-347",
+ "chips": [["Design dimensions","2"],["Comm mechanisms","3"],["Topologies","3"]],
+ "learn": ["Why multi-agent collaboration is framed as a path to collective intelligence","The difference between shared and non-shared context, and what each costs","How tool parameters, shared files and a message bus map onto the two IPC paradigms","The three collaboration topologies: peer, manager, decentralized"],
+ "gt": {
+  "n": {
+   "ana": ["Req. Analyst","ask_question, save_req"],
+   "eng": ["Engineer","write_file, execute"],
+   "rev": ["Code Reviewer","run_linter, run_tests"],
+   "glo": ["Glossary\nAgent","→ glossary.json"],
+   "tra": ["Translation\nAgent","→ chapter1_zh.md"],
+   "pro": ["Proofreading\nAgent","→ review_report.md"],
+   "fs": ["Shared FS","shared memory"],
+   "bus": ["Message bus",""],
+   "par": ["Tool params",""]
+  },
+  "e": {
+   "e_ae": "inherits all",
+   "e_er": "inherits all",
+   "e_gf": "write",
+   "e_ft": "read",
+   "e_tf": "write",
+   "e_fp": "read",
+   "e_bus": "async",
+   "e_par": "sync call",
+   "e_peer": "feedback"
+  },
+  "g": {"gs":"SHARED CONTEXT — ONE TRAJECTORY","gn":"NON-SHARED CONTEXT — ISOLATED AGENTS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Tasks one Agent struggles with alone",
+   "b": ["Chapters 1-9 built and improved a single Agent. This chapter asks how to organize many Agents so that division of labor, communication and mutual verification can tackle tasks one Agent struggles with alone.","OpenAI's five-level scale ends at Level 5, “Organizations” — a capability level, not an architecture; a strong enough single Agent could in principle reach it. But today a single Agent is still bounded by its model and its context window. Google DeepMind's From AGI to ASI lists “large-scale multi-agent collectives” as a key pathway to superintelligence: just as human societies exceed any single genius, a well-organized group of expert-level Agents may exceed the sum of its members."],
+   "key": "Multi-agent collaboration is not just a workaround for context limits; group intelligence can exceed that of any individual.",
+   "gs": {
+    "a": [],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Shared",
+   "t": "Dimension 1a: shared context",
+   "p": "When work passes from one Agent to the next, what the next one can see decides whether information is lost.",
+   "b": ["With shared context, the next Agent receives the full conversation history and trajectory of the previous one. When the system prompt and tool set change, the system treats the new stage as a different Agent — new identity, responsibilities and capabilities — but it keeps all of its predecessor's memory.","Example: after the requirements analyst writes the spec, the developer receives not only the document but the full record of the analyst's conversation with the user. Advantage: no information is lost. Challenge: the context expands rapidly."],
+   "ch": [["+","Analyst → Engineer → Reviewer share one history"]],
+   "gs": {
+    "a": ["ana","eng","rev","e_ae","e_er"],
+    "d": [],
+    "m": [],
+    "bd": {"rev":"sees everything"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Isolated",
+   "t": "Dimension 1b: non-shared context",
+   "p": "Handing every Agent the full history makes context expand rapidly as stages and Agents are added.",
+   "b": ["With non-shared context, each Agent keeps an independent context and history and cannot see the others' work traces — like departments that work at their own desks and exchange documents and meeting minutes instead of watching each other's screens.","This gives modularity and isolation: each Agent sees only what its responsibility needs, and adding a new Agent requires only defining interfaces and data formats, not changing existing Agents. The price: information must be passed explicitly, and synchronization gets harder."],
+   "ch": [["+","Glossary, Translation, Proofreading Agents"],["~","No access to each other's trajectory"]],
+   "gs": {
+    "a": ["glo","tra","pro"],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "IPC",
+   "t": "Three channels, two IPC paradigms",
+   "p": "Isolated Agents can't see each other's work, so information must travel through an explicit channel.",
+   "b": ["Operating systems settled this long ago: inter-process communication comes in two paradigms — shared memory (one side writes, the other reads the same storage) and message passing (data is explicitly sent). Agent communication falls into the same two.","Three common mechanisms: tool call parameters (wrap the downstream Agent as a tool; well-typed structured data, delivered synchronously), a shared file system (large or persistent artifacts — this is “shared memory”), and a message bus (an intermediary that forwards messages asynchronously). Go's maxim applies: “Do not communicate by sharing memory; instead, share memory by communicating.”"],
+   "ch": [["+","Shared FS = shared memory"],["+","Tool params &amp; bus = message passing"]],
+   "gs": {
+    "a": ["fs","bus","par","e_gf","e_ft","e_tf","e_fp","e_bus","e_par"],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Mechanism","IPC paradigm","Delivery and fit"],"r":[["Tool call parameters","Message passing","Synchronous, with the call; well-typed structured data"],["Shared file system","Shared memory","Large or persistent artifacts"],["Message bus","Message passing","Asynchronous, forwarded by an intermediary"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Topology",
+   "t": "Dimension 2: collaboration topology",
+   "p": "Beyond what each Agent sees, someone must decide who acts next and how control flows.",
+   "b": ["The second dimension is the structure through which control and information flow. Peer collaboration: 2-3 Agents interact as equals in an iterative improvement loop, like one person drafting a paper and another annotating it. Manager (orchestration) pattern: a central Manager plans and schedules while sub-agents handle subtasks, like a project manager leading engineers.","Decentralized pattern: no runtime central controller; Agents talk to each other like humans and decide themselves whom to contact. Each gets its own lesson later in this chapter."],
+   "gs": {
+    "a": ["tra","pro","e_peer"],
+    "d": [],
+    "m": ["ana","eng","rev"],
+    "bd": {"tra":"peer","pro":"peer"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Peer","p":"2-3 equal Agents in an iterative loop, like one person drafting a paper and another annotating it.","t":"te"},{"h":"Manager (orchestration)","p":"A central Manager plans and schedules; sub-agents handle subtasks, like a project manager leading engineers.","t":"pu"},{"h":"Decentralized","p":"No runtime central controller; like humans, Agents decide themselves whom to contact.","t":"bl"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Graphs",
+   "t": "Terminology: Graph Engineering",
+   "p": "The popular name 'Graph Engineering' is easily confused with knowledge graphs, GraphRAG and execution traces.",
+   "b": ["“Graph Engineering,” popular since July 2026, generally means explicitly designing an execution graph: nodes are Agents, ordinary programs or human decisions; edges define dependencies, conditional routing and failure paths; structured state flows between nodes.","Collaboration topology is the multi-agent subset of that idea — peer, manager and decentralized handoffs are different graph shapes. Because the new name is easily confused with knowledge graphs, GraphRAG and execution traces, the book sticks to “collaboration topology” and “orchestration.”"],
+   "gs": {
+    "a": ["glo","tra","pro","fs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: pick context, then topology",
+   "b": ["Shared context = zero information loss but rapid context growth. Non-shared context = modular, extensible, parallel, but needs explicit communication via tool parameters, shared files or a message bus.","On top of that choice sits the topology: peer loop, manager star, or decentralized network."],
+   "key": "Every multi-agent design starts with two questions: what does each Agent see, and who decides who acts next?",
+   "gs": {
+    "a": ["ana","eng","rev","glo","tra","pro","fs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["One Agent is bounded by model and window","Organize many Agents: divide, communicate, verify"],["Information lost between stages","Shared context: inherit the full trajectory"],["Shared context grows rapidly","Non-shared context: modular, isolated Agents"],["Isolated Agents must pass info explicitly","Tool params, shared files, message bus (IPC)"],["Who decides who acts next?","Topology: peer, manager, decentralized"],["'Graph Engineering' is ambiguous","Say collaboration topology and orchestration"]]
+   }
+  }
+ ]
+}

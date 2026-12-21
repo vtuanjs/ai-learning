@@ -1,0 +1,220 @@
+{
+ "id": "5-2b",
+ "m": 5,
+ "t": "Đa phương tiện và adapter hệ thống",
+ "sub": "Code biến slide, video, chi tiết 3D và log lộn xộn thành những thứ Agent điều khiển được chính xác.",
+ "min": 15,
+ "lv": "Trung cấp",
+ "pg": "180-186",
+ "chips": [["Số slide","10-20"],["Độ dài video","5-15m"],["Số vòng tối đa","vd. 5"],["Sai số điểm cắt","≤3s"]],
+ "learn": ["Vì sao code tốt hơn GUI WYSIWYG khi Agent làm tài liệu (Slidev)","Vòng Proposer-Reviewer hoạt động ra sao và vì sao tách đôi giúp tiết kiệm ngữ cảnh","Định vị video hai bước, từ thô đến tinh, với một sub-agent thị giác","Khi nào tạo một vật thể bằng code, khi nào bằng model sinh 3D/ảnh","Code là keo dán vạn năng: adapter theo nhu cầu, parse log thích ứng và chẩn đoán tự động"],
+ "gt": {
+  "n": {
+   "paper": ["paper.pdf","mục · hình"],
+   "prop": ["Proposer","viết code Slidev"],
+   "render": ["Render","export --per-slide"],
+   "rev": ["Reviewer","Vision LLM"],
+   "logs": ["Định dạng\nlog mới","không parse được"],
+   "gen": ["Agent viết\nparser","từ dữ liệu mẫu"],
+   "test": ["Trình duyệt\nảo","test + kiểm bằng Vision"],
+   "deploy": ["Hot Update","frontend đã deploy"]
+  },
+  "e": {
+   "e_paper": "trích xuất",
+   "e_render": "Slidev",
+   "e_rev": "ảnh PNG",
+   "e_fb": "sửa có cấu trúc",
+   "e_logs": "mẫu + lỗi",
+   "e_test": "code",
+   "e_deploy": "đạt",
+   "e_retry": "trượt"
+  },
+  "g": {"g_media":"ĐA PHƯƠNG TIỆN: PROPOSER-REVIEWER","g_adapt":"ADAPTER HỆ THỐNG: VÒNG TỰ SỬA"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "GUI và định dạng trôi dạt làm khó Agent",
+   "b": ["Nhờ Agent làm một bộ slide, cắt một đoạn video hay dựng một chi tiết 3D, và nó gặp những công cụ được làm cho mắt và tay con người. Trình soạn thảo WYSIWYG cần diễn giải thị giác và đặt con trỏ chính xác, còn GUI dựng video dày đặc timeline, layer và bảng hiệu ứng, nên Computer Use sẽ cần tọa độ chính xác.","Giao diện máy với máy cũng không dễ chịu hơn: dịch vụ bên ngoài thường thiếu SDK, thiếu tài liệu, phản hồi không chuẩn và các trường dữ liệu trôi dạt, còn định dạng log quỹ đạo (trajectory) của Agent liên tục thay đổi. Làm sao để Agent điều khiển chính xác tất cả những thứ này, và tự kiểm tra đầu ra hình ảnh của chính mình?"],
+   "gs": {
+    "a": ["paper","prop"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"không chuột, không mắt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tài liệu=code",
+   "t": "Tài liệu là code",
+   "p": "Trình soạn thảo WYSIWYG cần diễn giải thị giác và đặt con trỏ, những việc Agent làm kém.",
+   "b": ["Bài thuyết trình, báo cáo và ứng dụng là dữ liệu có cấu trúc: HTML cho cấu trúc, CSS cho kiểu dáng, JS cho tương tác. Trình soạn thảo WYSIWYG không hợp với Agent vì chúng cần diễn giải thị giác và đặt con trỏ chính xác. Qua code, vị trí, kiểu dáng và nội dung của mọi phần tử đều tường minh và sửa được bằng chương trình.","Slidev định nghĩa slide bằng Markdown và HTML; framework lo phần render, bố cục và hiệu ứng. Một slide chỉ cần vài dòng markup, một địa hình lý tưởng cho coding Agent."],
+   "gs": {
+    "a": ["paper","e_paper","prop"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["---","c"],"layout: two-cols",["---","c"],["# Transformer Architecture","c"],"::left::","- Self-attention mechanism","- Multi-head attention","::right::","&lt;img src=\"fig3.png\" /&gt;"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Điểm mù",
+   "t": "Điểm mù: tách Proposer và Reviewer",
+   "p": "Viết xong code slide, Agent không thấy được nội dung bị chật, chữ tràn hay ảnh sai kích thước.",
+   "b": ["Viết code xong, Agent không biết nó sẽ render ra sao: nội dung chật, chữ tràn và ảnh sai kích thước đều vô hình cho tới khi render. Vì vậy hai Agent độc lập chia nhau công việc.","Proposer sinh code Slidev, sắp cấu trúc logic của nội dung thành các slide. Reviewer chạy code, render mỗi trang thành ảnh (slidev export --per-slide) và dùng một Vision LLM để đánh giá mật độ, độ dễ đọc, bố cục và tính thẩm mỹ."],
+   "gs": {
+    "a": ["prop","e_render","render","e_rev","rev"],
+    "d": [],
+    "m": [],
+    "bd": {"rev":"Slide 3 bị tràn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Vòng lặp",
+   "t": "Phản hồi có cấu trúc, điểm dừng tường minh",
+   "p": "Phản hồi mơ hồ như “trông chưa đẹp” thì không làm theo được, và vòng lặp có thể chạy mãi.",
+   "b": ["Phản hồi của Reviewer cụ thể và làm theo được, không phải “trông chưa đẹp”: “Trang 3: quá nhiều nội dung, nên tách”; “Trang 7: font code quá nhỏ, tăng lên 14pt”, với các trường số trang, loại vấn đề và mức độ nghiêm trọng.","Vòng lặp kết thúc khi chất lượng đạt chuẩn hoặc chạm số vòng tối đa (ví dụ năm vòng). Đó là hai điều kiện dừng tường minh mà Loop Engineering đòi hỏi: reviewer phán định đã đạt mục tiêu, hoặc một mức trần ngân sách ngăn vòng lặp chạy mất kiểm soát. Thực tế thường là 2-3 vòng."],
+   "gs": {
+    "a": ["rev","e_fb","prop"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"vòng 2/5"}
+   },
+   "s": {"sc":"ba","al":"Mơ hồ","a":"Trông chưa đẹp.","bl":"Có cấu trúc","b":"Trang 3: quá nhiều nội dung, nên tách. Trang 7: font code quá nhỏ, tăng lên 14pt.","bt":["số trang","loại vấn đề","mức độ nghiêm trọng"],"ap":"không làm theo được","bp":"làm theo được"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ngữ cảnh",
+   "t": "Vì sao hai agent thay vì một",
+   "p": "Một agent tự review ảnh render của chính mình sẽ dồn thêm ảnh chụp sau mỗi vòng cho tới khi tràn ngữ cảnh.",
+   "b": ["Lợi thế cốt lõi là quản lý ngữ cảnh (context). Reviewer chỉ thấy ảnh render của phiên bản mới nhất cùng code, không bị lịch sử ảnh hưởng; Proposer chỉ tích lũy phản hồi dạng text có cấu trúc. Một agent duy nhất sẽ dồn hàng chục trang ảnh chụp mỗi vòng và nhanh chóng vượt giới hạn ngữ cảnh, với code và ảnh làm phân tán sự chú ý.","Giống phê duyệt trước ở Chương 4, đây là mẫu Proposer-Reviewer (“người làm” – maker và “người kiểm” – verifier): ràng buộc mục tiêu chung, dùng các họ model khác nhau để giảm lỗi tương quan, và phản hồi là sự kiện đặc biệt trong quỹ đạo của Proposer. Chương 4 phê duyệt một hành động không thể đảo ngược; ở đây vòng lặp cải thiện nội dung qua nhiều vòng."],
+   "key": "Tách người làm và người kiểm để mỗi bên giữ một ngữ cảnh nhỏ, tập trung.",
+   "gs": {
+    "a": ["prop","rev","e_fb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Một agent","li":["Mỗi vòng dồn thêm hàng chục trang ảnh chụp","Nhanh chóng vượt giới hạn ngữ cảnh","Code lẫn ảnh làm phân tán sự chú ý"],"t":"bad"},{"h":"Proposer + Reviewer","li":["Reviewer: chỉ ảnh render mới nhất cùng code","Proposer: chỉ phản hồi dạng text có cấu trúc","Mỗi bên giữ một ngữ cảnh nhỏ, tập trung"],"t":"good"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Video",
+   "t": "Từ bài báo tới slide tới video",
+   "p": "Vòng lặp này có đưa được một bài báo tới bộ slide có lời dẫn và một video không?",
+   "b": ["Thí nghiệm 5-6: Proposer đọc PDF bài báo, lên cấu trúc và sinh 10-20 trang Slidev bao quát các đóng góp chính, với ít nhất ba hình gốc khớp với nội dung và không bị tràn chữ. Thí nghiệm cũng so sánh tự review bằng một agent với cách chia Proposer-Reviewer.","Thí nghiệm 5-7 thêm lời dẫn kiểu trò chuyện cho từng slide (dẫn dắt, không đọc lại chữ trên slide), TTS để tạo speech-01.mp3…, và FFmpeg để khớp thời gian hiển thị của mỗi slide với audio của nó, cho ra output.mp4 dài 5-15 phút."],
+   "gs": {
+    "a": ["paper","prop","render","rev"],
+    "d": [],
+    "m": [],
+    "bd": {"render":"slide-01.png…"}
+   },
+   "s": {"sc":"tline","items":[["Đọc bài báo","paper.pdf: cấu trúc, luận điểm, hình"],["Trang Slidev","10-20 trang, ≥3 hình gốc"],["Vòng review","Render + Vision LLM, không tràn chữ"],["Lời dẫn + TTS","Kịch bản dẫn dắt → speech-01.mp3…"],["Đồng bộ FFmpeg","output.mp4, 5-15 phút"]],"hi":"all"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Biên tập",
+   "t": "Biên tập video qua Blender API",
+   "p": "GUI dựng video cần tọa độ chính xác, và ảnh chụp khung hình sẽ làm ngập ngữ cảnh chính.",
+   "b": ["GUI dựng video dày đặc timeline, layer và bảng hiệu ứng. Computer Use sẽ cần tọa độ chính xác. Python API của Blender và FFmpeg đưa các thao tác import, cắt, sắp xếp, chuyển cảnh và trộn âm thanh thành các lệnh gọi hàm rõ ràng. Proposer viết script Blender; Reviewer render các keyframe để Vision LLM kiểm tra.","Thí nghiệm 5-8 (“trích đoạn lướt sóng”): một sub-agent phân tích video làm một lượt thô, lấy mẫu khung hình mỗi 10 s (“lướt sóng nằm trong khoảng 40-110 s”), rồi một lượt tinh với 1 khung hình mỗi giây. Đóng gói việc này thành sub-agent giữ ảnh chụp nằm ngoài ngữ cảnh chính. Sai số điểm đầu/cuối phải trong vòng 3 giây."],
+   "cv": [null,null,null,"≤3s"],
+   "gs": {
+    "a": ["prop","render","rev"],
+    "d": [],
+    "m": [],
+    "bd": {"render":"keyframe"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hướng 3D",
+   "t": "3D: code hay model sinh?",
+   "p": "Một vật thể 3D nên được viết bằng code hay được sinh ra bởi một model text/image-to-3D?",
+   "b": ["Hướng code: CadQuery, OpenSCAD, Blender API. Hướng sinh: text/image-to-3D như Hunyuan 3D. Trước hết, hỏi vật thể có một mô tả gọn và chính xác không: một mặt bích được định nghĩa đầy đủ bởi 5-6 tham số, nên code là biểu diễn không mất mát; một chậu cây, một hòn đá Thái Hồ hay một khuôn mặt có độ phức tạp gần như vô hạn. Sau đó hỏi về độ chính xác và khả năng kiểm chứng: lỗ 5 mm ± 0.05 mm đo được bằng chương trình trên đầu ra của code, nhưng không đối chiếu được với thông số kỹ thuật trên một mesh được sinh ra.","Biểu diễn: sản xuất cần khối đặc tham số B-rep (file STEP điều khiển máy CNC); model sinh xuất ra mesh tam giác gồm nhiều mặt nhỏ. “Đổi lỗ từ M5 sang M6” nghĩa là sửa một con số ở hướng code, nhưng ở hướng sinh là sinh lại toàn bộ với các kích thước bị trôi. Có thể kết hợp: code cho hình học, model sinh cho texture bề mặt."],
+   "gs": {
+    "a": ["prop"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"M5 → M6"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["# Exp 5-9 spec: flange, OD 80mm, thickness 10mm,","c"],["# 4 x M5 holes on a 60mm bolt circle","c"],["# Control: a potted plant → generative route wins","c"]]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Adapter",
+   "t": "Code là keo dán vạn năng",
+   "p": "Dịch vụ bên ngoài thiếu SDK và tài liệu, có hệ thống hoàn toàn không có API, và định dạng dữ liệu cứ trôi dạt.",
+   "b": ["Máy với máy: dịch vụ bên ngoài thường thiếu SDK, thiếu tài liệu, phản hồi không chuẩn và các trường dữ liệu trôi dạt. Agent đọc tài liệu hoặc vài phản hồi thật rồi sinh adapter theo nhu cầu: HTTP client, header xác thực, parse phản hồi, ánh xạ sang mô hình dữ liệu phía sau.","Với hệ thống hoàn toàn không có API, Agent thao tác GUI qua Computer Use (Chương 6), rồi biến chuỗi hành động thành công thành một tool RPA dùng lại được, nên lần sau chỉ cần chạy code. RPA là adapter hệ thống được đẩy tới cực hạn. Định dạng dữ liệu không bao giờ đứng yên, nên sinh parser từ dữ liệu mẫu tốt hơn duy trì parser thủ công."],
+   "gs": {
+    "a": ["logs","e_logs","gen"],
+    "d": [],
+    "m": [],
+    "bd": {"logs":"trường mới"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Tự sửa",
+   "t": "Vòng parse log thích ứng",
+   "p": "Định dạng output của tool thay đổi làm hỏng trình xem quỹ đạo, và việc duy trì parser thủ công không theo kịp.",
+   "b": ["Quỹ đạo của Agent có thể dài hàng trăm bước và hàng trăm nghìn ký tự, với định dạng output của tool liên tục thay đổi. Khi frontend gặp một định dạng không parse được, nó không hiện lỗi; nó gửi mẫu thô và thông báo lỗi cho Agent.","Agent sinh code parse cho frontend, code này được test tự động trong một trình duyệt ảo, đồng thời một Vision LLM đánh giá phần hiển thị. Nếu cả hai đều đạt, nó được đưa lên dưới dạng hot update. Thí nghiệm 5-10 tự động hóa toàn bộ chuỗi: phát hiện → báo cáo → sinh code → test → deploy."],
+   "gs": {
+    "a": ["gen","e_test","test","e_deploy","deploy","e_retry"],
+    "d": [],
+    "m": [],
+    "bd": {"deploy":"hot update"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Chẩn đoán",
+   "t": "Chẩn đoán log production tự động",
+   "p": "Nguyên nhân gốc ẩn trong tương tác giữa các module, tái hiện tốn kém và lỗi tái phát nếu thiếu regression test.",
+   "b": ["Nguyên nhân gốc ẩn trong tương tác giữa các module, tái hiện tốn kém, và lỗi tái phát nếu thiếu regression test. Agent đọc quỹ đạo cùng tài liệu kiến trúc và PRD, kiểm tra việc thực thi có đúng kỳ vọng không và chỉ ra các module có vấn đề.","Ví dụ: trajectory_001, người dùng hủy đơn #12345, tool trả về “ERROR: no insurance”, và Agent không hề giải thích lý do. Báo cáo: P1, module cancellation_handler, đề xuất giải thích lý do và gợi ý mua bảo hiểm. Nó sinh test_cancel_no_insurance (phát lại các vòng 3-5, assert có “insurance” trong câu trả lời và không có “ERROR” thô), rồi mở một GitHub issue qua MCP. Thời gian chẩn đoán giảm từ hàng giờ xuống vài phút."],
+   "gs": {
+    "a": ["gen","test"],
+    "d": [],
+    "m": [],
+    "bd": {"gen":"báo cáo P1"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["def test_cancel_no_insurance():","    \"\"\"Trajectory #001, Round 3-5\"\"\"","    resp = agent.run(\"Cancel Order #12345\")","    assert \"insurance\" in resp.text","    assert \"ERROR\" not in resp.text"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: trình bày nội dung và giao diện",
+   "b": ["Trình bày nội dung: code giúp điều khiển chính xác slide, video và chi tiết máy; vòng Proposer-Reviewer với một model thị giác lấp điểm mù khi render. Chọn code hay model sinh dựa trên độ phức tạp nội tại và yêu cầu về độ chính xác.","Giao diện hệ thống: code là keo dán được sinh ra ở bất cứ đâu có khoảng trống. Điều đó bao gồm API, định dạng log thay đổi, và cả các hệ thống chỉ có GUI thông qua RPA. Hãy nhớ câu hỏi suy ngẫm: khi một thay đổi định dạng thực ra là bug, việc âm thầm thích ứng có thể che giấu nó."],
+   "gs": {
+    "a": ["prop","rev","gen","test","deploy"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["GUI cần mắt và con trỏ","Tài liệu dưới dạng code (Slidev, Blender API)"],["Agent không thấy slide đã render","Proposer viết, Reviewer render + đánh giá"],["Phản hồi mơ hồ, vòng lặp vô tận","Sửa có cấu trúc + quy tắc dừng tường minh"],["Ảnh chụp làm tràn một ngữ cảnh","Tách người làm và người kiểm"],["Khung hình video làm ngập ngữ cảnh","Sub-agent thị giác từ thô đến tinh"],["3D: code hay model sinh?","Quyết định theo độ phức tạp và độ chính xác"],["Không có SDK, định dạng trôi dạt","Sinh adapter và parser theo nhu cầu"],["Log quá chậm để chẩn đoán thủ công","Agent chẩn đoán, viết test, tạo issue"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "id": "10-3",
+ "m": 10,
+ "t": "Shared Context: Role Switching",
+ "sub": "Same trajectory, new role: swap the system prompt, or load a Skill?",
+ "min": 9,
+ "lv": "Intermediate",
+ "pg": "349-350",
+ "chips": [["Roles in Exp. 10-1","5"],["Carriers","2"],["Info lost","0"]],
+ "learn": ["Why one static system prompt fails for multi-stage tasks","transfer_to_agent vs Skill: tool visibility, KV-cache effect, constraint strength","When to choose a Skill and when an independent Agent with a Harness gate","How Experiment 10-1 compares the two paths fairly"],
+ "gt": {
+  "n": {
+   "tri": ["triage",""],
+   "res": ["research",""],
+   "cod": ["coding",""],
+   "dat": ["data_analysis",""],
+   "wri": ["writing",""],
+   "swap": ["Prompt swap","transfer_to_agent"],
+   "gate": ["Harness gate",""],
+   "skill": ["Load Skill","load_skill → SKILL.md"],
+   "traj": ["Trajectory","inherited, complete"]
+  },
+  "e": {"e_st":"new prefix","e_sk":"appended","e_sw":"replace prompt+tools","e_kd":"guidance","e_gs":"enforce"},
+  "g": {"groles":"ROLES OVER ONE SHARED TRAJECTORY"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "One static prompt can't fit every stage",
+   "b": ["In complex tasks an Agent's responsibilities may change significantly across stages. A single static system prompt is either too general or grows into an unwieldy pile of instructions.","Multi-stage role switching changes the guidance (and possibly tools) to match the current stage, so the Agent works in the most appropriate role. The key architectural choice is the carrier of that guidance: a replacement system prompt, or a loaded Skill."],
+   "gs": {
+    "a": ["tri","res","e_tr"],
+    "d": [],
+    "m": [],
+    "bd": {"tri":"stage 1","res":"stage 2"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Inherit",
+   "t": "Inheritance-based collaboration",
+   "p": "Each stage needs its own role, yet must not lose anything the earlier stages learned.",
+   "b": ["In shared-context collaboration each stage is an independent Agent with its own system prompt and tool set, but it inherits the full trajectory of the preceding Agent — like a colleague taking over a shift who can leaf through every work log left behind.","Core advantage: zero information loss. Core challenge: keeping the current Agent focused on its own job rather than distracted by the mass of inherited history."],
+   "key": "Shared context trades focus for completeness.",
+   "gs": {
+    "a": ["traj","tri","res","cod","dat","wri"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Swap",
+   "t": "Carrier 1: transfer_to_agent",
+   "p": "How do we switch roles so that out-of-scope tools truly can't be called?",
+   "b": ["transfer_to_agent replaces the system prompt and usually the tool set. Only the current role's tools are visible, so out-of-scope tools can be absent from the schema entirely — a strong constraint.","The cost: each switch changes the request prefix, which usually invalidates the KV/prompt cache from that point on."],
+   "ch": [["+","Strong: forbidden tools not in schema"],["-","Prefix changes → cache invalidated"]],
+   "gs": {
+    "a": ["swap","e_sw","e_st","res"],
+    "d": [],
+    "m": [],
+    "bd": {"swap":"cache miss"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Skill",
+   "t": "Carrier 2: a Skill",
+   "p": "Swapping the system prompt at every role switch changes the request prefix, usually invalidating the KV/prompt cache from there.",
+   "b": ["With a Skill, the fixed prompt keeps a Skill directory and the full tool catalog (or a stable search entry point). When needed, SKILL.md is appended to the trajectory as a tool result.","The static prefix stays stable, which is usually friendlier to KV/prompt caching. But the constraint is weak: a Skill is an instruction, not a permission boundary."],
+   "ch": [["+","Static prefix stable → cache friendly"],["-","Weak: instruction, not permission"]],
+   "gs": {
+    "a": ["skill","e_sk","e_kd","dat"],
+    "d": [],
+    "m": ["swap"],
+    "bd": {"skill":"cache hit"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Rule",
+   "t": "Decision rule + Harness gate",
+   "p": "A prompt swap gives strong boundaries but misses the cache; a Skill keeps the cache but is only an instruction.",
+   "b": ["When the role difference is mainly knowledge, procedure and writing style, prefer a Skill. When it involves permissions, tool isolation, compliance boundaries, or actions that must be forbidden at run time, use an independent Agent or transfer_to_agent.","Either way, sensitive or side-effectful tools still need a code-enforced Harness policy gate — behavioral guidance alone never guarantees a boundary."],
+   "key": "Style and procedure → Skill. Permissions → separate Agent plus a Harness gate in code.",
+   "gs": {
+    "a": ["gate","e_gs","skill","swap"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Prefer a Skill","p":"The role difference is mainly knowledge, procedure and writing style.","t":"bl"},{"h":"Independent Agent or transfer_to_agent","p":"The role involves permissions, tool isolation, compliance boundaries or actions forbidden at run time.","t":"pu"},{"h":"Either way: a Harness gate","p":"Sensitive or side-effectful tools still need a code-enforced gate; guidance alone guarantees no boundary.","t":"or"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 10-1",
+   "t": "Experiment 10-1: the task",
+   "p": "Comparing the two carriers fairly requires holding everything else fixed.",
+   "b": ["Both paths use the same model, task, tools, role guidance and complete shared trajectory. Task: find China's 2021-2023 new-energy vehicle sales, compute the CAGR, and write a Chinese investor summary of at most 120 characters.","Path 1 (system-prompt switching): five roles — triage, research, coding, data_analysis, writing — each expose only their dedicated tools plus transfer_to_agent. A handoff saves history, loads the target prompt and tool set, and resumes."],
+   "gs": {
+    "a": ["tri","res","cod","dat","wri","e_tr","e_rc","e_cd","e_dw","swap"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["# illustrative: five roles, each exposes its own tools","c"],["# plus transfer_to_agent(target) to hand off control","c"],"roles = [triage, research, coding, data_analysis, writing]","for role in roles:","    role.tools = role.own_tools + [transfer_to_agent]"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Compare",
+   "t": "Path 2 and what can be concluded",
+   "p": "What can, and can't, one run of each path tell us?",
+   "b": ["Path 2 (Skill): the system prompt and full tool catalog stay fixed. The model calls load_skill(name) and receives the same role document as a tool result in the shared trajectory. Hard permissions are enforced by Harness rules.","Both paths should perform the same retrieval, calculation and length check; they differ only in the carrier of role guidance and the resulting tool boundary. A single smoke trace cannot establish which is superior."],
+   "gs": {
+    "a": ["skill","gate","traj","e_sk","e_gs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Aspect","Path 1: prompt switching","Path 2: Skill"],"r":[["Role guidance","Target prompt and tool set loaded at each handoff","load_skill(name) returns the role document as a tool result"],["Tools visible","Only the role's dedicated tools + transfer_to_agent","Full tool catalog stays fixed"],["Static prefix","Changes at each switch","Stays unchanged"],["Hard permissions","Tool boundary: only dedicated tools exposed","Enforced by Harness rules"]],"cap":"Same model, task, tools, guidance and trajectory; same retrieval, calculation and length check. One smoke trace can't establish which is superior."}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: one memory, many hats",
+   "b": ["Shared-context stages inherit everything. Role guidance travels either by swapping the prompt (strong boundary, cache cost) or by loading a Skill (cache friendly, weak boundary).","Real permission boundaries always live in code at the Harness layer."],
+   "key": "Choose the carrier by what differs between roles: knowledge (Skill) or authority (separate Agent).",
+   "gs": {
+    "a": ["swap","skill","gate","traj"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["One static prompt: too general or bloated","Switch roles per stage"],["New role must not lose earlier work","Inherit the full shared trajectory"],["Out-of-scope tools must be uncallable","transfer_to_agent: swap prompt + tools"],["Prompt swap usually invalidates the cache","Load a Skill: static prefix stays stable"],["Skill is only an instruction","Permissions: separate Agent + Harness gate"],["Which carrier is better?","Controlled comparison; one smoke trace isn't proof"]]
+   }
+  }
+ ]
+}

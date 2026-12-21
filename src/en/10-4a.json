@@ -1,0 +1,233 @@
+{
+ "id": "10-4a",
+ "m": 10,
+ "t": "No Shared Context: Data &amp; Control",
+ "sub": "Isolated Agents are processes: they need a file system and a kernel-like control plane.",
+ "min": 15,
+ "lv": "Advanced",
+ "pg": "350-355",
+ "chips": [["VFS area types","4"],["Control capabilities","4"],["OS analogy","LLM = CPU"]],
+ "learn": ["The operating-system mapping of a multi-agent system and the Actor model","The four areas of an Agent virtual file system and their visibility, lifecycle and concurrency rules","Message envelopes, status queries, graceful vs forced termination, and resource scheduling","Why progress files beat polling and full trajectory reads"],
+ "gt": {
+  "n": {
+   "aa": ["Agent A","own trajectory"],
+   "ctl": ["Control plane",""],
+   "ab": ["Agent B","own trajectory"],
+   "scr": ["/scratch/<id>","private scratchpad"],
+   "sh": ["/workspace/\nshared","needs concurrency ctl"],
+   "mnt": ["/mnt/gdrive","external, via adapter"],
+   "skl": ["/skills","built-in, read-only"],
+   "usr": ["User","upload / download"],
+   "ext": ["Drive · Notion","external sources"]
+  },
+  "e": {
+   "e_ac": "msg",
+   "e_cb": "msg",
+   "e_as": "rw",
+   "e_ash": "rw",
+   "e_bsh": "rw",
+   "e_bm": "read",
+   "e_em": "mount",
+   "e_bk": "read-only"
+  },
+  "g": {"gv":"VIRTUAL FILE SYSTEM /  (read_file · write_file · list_dir)"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Isolated Agents with no common ground",
+   "b": ["Once Agents stop sharing context, nothing travels between them unless it is passed explicitly. Mix storage areas that should be isolated and you get concurrency conflicts and leaks. Poll a sub-agent for status and you waste tokens if you poll often, or react late if you poll rarely; read its full trajectory and you pay tens of thousands of tokens.","Stopping and budgeting are just as hard: forced termination risks dangling resources, and without caps dozens of Agents can exhaust API quota."],
+   "key": "Isolated Agents need shared storage and a way to be messaged, observed, stopped and budgeted.",
+   "gs": {
+    "a": ["aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"aa":"isolated","ab":"isolated"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "OS view",
+   "t": "Agents as processes",
+   "p": "Agents with private state talking by asynchronous messages need a design model that is already proven.",
+   "b": ["Without shared context, each Agent has its own context, trajectory and state; collaboration relies entirely on explicit, structured transfers via tool parameters, shared files and a message bus.","The IPC analogy extends to the whole system. Private state, asynchronous messages and the ability to create new members are exactly the 1970s Actor model — a multi-agent system is an LLM-based Actor system, so decades of OS and distributed-systems knowledge apply."],
+   "gs": {
+    "a": ["aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"aa":"process","ab":"process"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Program (executable)  -&gt; static prefix (prompt + tools)","Process memory        -&gt; trajectory","CPU                   -&gt; LLM","Kernel                -&gt; Agent runtime","System call           -&gt; tool call","fork / kill / ps      -&gt; spawn_subagent / cancel_subagent / list_agents","exit code + wait()    -&gt; sub-agent's structured summary"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Two planes",
+   "t": "Benefits, costs, and two planes",
+   "p": "Isolation buys independence, but makes consistent task state, no lost or duplicated info and debugging hard.",
+   "b": ["Process-style isolation means each Agent can be developed and tested independently, new capabilities can be added without touching existing code, and Agents run concurrently without contending for context. The costs: keeping a consistent view of task state, avoiding lost or duplicated information, and harder debugging across many logs — so interfaces, formats and protocols matter.","Two topology-independent foundations support everything: the shared file system (the data plane, for artifacts) and communication &amp; control (the control plane: messages, status, termination, scheduling)."],
+   "key": "Data plane = files that hold artifacts. Control plane = messages that steer Agents.",
+   "gs": {
+    "a": ["ctl","e_ac","e_cb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "VFS",
+   "t": "The virtual file system",
+   "p": "Artifacts live on temp disks, object storage, cloud drives and read-only packages; per-source tools don't scale.",
+   "b": ["The file system an Agent sees is not one storage system but a virtual file system: stores with different sources, lifecycles and permissions mounted under one directory tree, all accessed through read_file / write_file / list_dir. Underneath may be a temp disk, object storage, cloud-drive APIs or read-only resource packages.","This tree is the Agent's address space; its areas are memory segments with different permissions. Many concurrency conflicts and leaks come from mixing areas that should be isolated. OS principle: isolate by default, declare sharing explicitly."],
+   "gs": {
+    "a": ["aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"aa":"one interface"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Scratch",
+   "t": "Area I: private scratchpad",
+   "p": "Sub-agents' temporary files overwrite each other, and their trial and error bloats the main Agent's context.",
+   "b": ["Each Agent instance gets a private directory for intermediate artifacts, temp files, drafts and debug logs. It lives and dies with the instance and is invisible to other Agents and users; no concurrency control is needed.","Isolation stops temporary files from overwriting each other and keeps the main Agent's context lean: a sub-agent's trial and error stays in its own workspace, and only the final artifact is submitted to shared space — the storage counterpart of “sub-agents return structured summaries, not full trajectories.”"],
+   "gs": {
+    "a": ["scr","e_as"],
+    "d": [],
+    "m": [],
+    "bd": {"scr":"private"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Shared",
+   "t": "Area II: shared workspace",
+   "p": "Collaborating Agents and the user need one persistent place to exchange artifacts.",
+   "b": ["/workspace/shared is readable and writable by all collaborating Agents and visible to the user, who uploads sources and downloads deliverables here. It persists for the whole task and is the main medium for artifact exchange: the Glossary Agent writes the term list, the Translation Agent reads it.","Because many parties write concurrently, it is the hotspot for conflicts — optimistic locking and worktree isolation live here (see Failure Mode One). Chapter 4's volume mount at /workspace/shared linking main Agent, virtual computer and virtual phone is a typical implementation."],
+   "gs": {
+    "a": ["sh","usr","e_ash","e_bsh","e_us"],
+    "d": [],
+    "m": [],
+    "bd": {"sh":"conflict hotspot"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Mounts",
+   "t": "Area III: mounted external resources",
+   "p": "Each external source (Drive, Notion, a wiki) would otherwise need its own custom tool.",
+   "b": ["User-authorized sources — Google Drive, Notion, Dropbox, enterprise wikis — are mapped to mount points like /mnt/gdrive by adapters. Reading a file triggers the API call underneath, so the Agent needs no custom tool per source.","Three traits must be handled explicitly: access follows the user's external permissions; latency is higher and consistency weaker (treat as eventually consistent); and access is mostly on-demand and read-only, since bad writes could pollute real user data. The unified interface hides these differences, so read-only status, timeouts and credential boundaries must be managed at the mount."],
+   "gs": {
+    "a": ["mnt","ext","e_bm","e_em"],
+    "d": [],
+    "m": [],
+    "bd": {"mnt":"slow · read-mostly"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "/skills",
+   "t": "Area IV: built-in system resources",
+   "p": "Skills, manuals and templates that every Agent needs should not be copied into every context.",
+   "b": ["A read-only package pre-installed for all Agents: Skills mounted at /skills (accessed by progressive disclosure — index first, expand on demand), reference manuals, template libraries, shared tool definitions. Globally shared, stable across sessions, readable concurrently with no control needed.","The deeper idea is the file path as a universal interface: whether Agents exchange artifacts, a main Agent hands input to a sub-agent, or organizations collaborate via A2A, they pass a lightweight path string rather than loading file contents into context."],
+   "gs": {
+    "a": ["skl","e_bk"],
+    "d": [],
+    "m": [],
+    "bd": {"skl":"read-only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Messages",
+   "t": "Control 1: message passing",
+   "p": "Point-to-point links grow quadratically as Agents multiply, and both sides must be online.",
+   "b": ["Point-to-point (send_message_to_agent_b(content)) fits a small fixed topology, like the phone + computer pair in Experiment 10-3. As Agents multiply, connections grow quadratically and both sides must be online, so use a message bus: publish to the bus, which forwards by subscription; senders need not know subscribers.","Either way, wrap messages in a structured envelope so routing and parsing are reliable and the chain is traceable for debugging."],
+   "gs": {
+    "a": ["ctl","aa","ab","e_ac","e_cb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ \"sender\": \"manager\",","  \"target\": \"agent_3\",        // or \"broadcast\"","  \"type\": \"task_assigned\",    // status_update | result | terminate","  \"payload\": { ... } }"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Status",
+   "t": "Control 2: status query",
+   "p": "Polling sub-agent status wastes tokens or reacts late; reading full trajectories costs tens of thousands of tokens.",
+   "b": ["A get_subagent_status() pull API is less useful than expected: sub-agents run from creation to completion without queued states, and polling wastes tokens if frequent or reacts late if rare. Instead use the two paradigms. Messages: ask “How's it going?” asynchronously, or let the sub-agent publish status_update at milestones, using a uniform vocabulary (executing, needs input, completed, failed).","Files: trajectory persistence (one JSONL event per line) gives the finest view without the sub-agent's cooperation, but runs to tens of thousands of tokens. Usually better: agree on a progress.md the sub-agent updates per item. If its last-modified time is stale for N minutes, trigger a timeout fallback (stuck detection)."],
+   "key": "Expose distilled progress, not the whole memory: a progress file is a small agreed region of shared memory.",
+   "gs": {
+    "a": ["sh","aa","ctl"],
+    "d": [],
+    "m": [],
+    "bd": {"sh":"progress.md"}
+   },
+   "s": {"sc":"table","h":["Channel","How","Trade-off"],"r":[["get_subagent_status() polling","Pull API borrowed from RPC","✗ Wastes tokens if frequent, reacts late if rare"],["Messages","Ask “How's it going?”, or status_update at milestones","✓ Asynchronous; uniform state vocabulary"],["Trajectory file (JSONL)","One event per line, read directly","⚠ Finest view, but tens of thousands of tokens"],["progress.md","Sub-agent updates it per item","✓ Lightweight; stale modified time → stuck detection"]],"bad":[0],"hi":3}
+  },
+  {
+   "k": "Solution",
+   "sh": "Terminate",
+   "t": "Control 3: execution termination",
+   "p": "Once one searcher succeeds the rest must stop, but killing them abruptly leaves dangling resources.",
+   "b": ["In “one succeeds, the rest are irrelevant” searches, others must stop. Like SIGTERM vs SIGKILL: graceful termination first — the sub-agent stops at a safe point, closes browsers, writes pending files, releases locks, acks, exits; forced termination is a fallback that risks dangling resources.","Sub-agents must check for the signal in their loop (Chapter 6 interrupts), and simultaneous successes create a race needing a lock or idempotent settle. Borrow Go's context: cancelling an Agent cancels everything it spawned (ctx.Done()); a detached long-runner (like nohup) starts from a new tree (context.Background())."],
+   "gs": {
+    "a": ["ctl","ab","e_cb"],
+    "d": ["ab"],
+    "m": [],
+    "bd": {"ab":"terminate → ack"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Graceful (like SIGTERM)","li":["Send terminate","Stop at a safe point","Close browsers, write pending files, release locks","Ack, then exit"],"t":"good"},{"h":"Forced (like SIGKILL)","p":"A fallback only; risks dangling resources.","t":"bad"},{"h":"Cascade (Go context)","p":"Cancelling an Agent cancels all it spawned (ctx.Done()); a detached runner starts from context.Background().","t":"bl"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Schedule",
+   "t": "Control 4: resource scheduling",
+   "p": "Tokens, money and concurrency are scarce; dozens of Agents can exhaust API quota.",
+   "b": ["In the Agent world the scarce resources are tokens, money and concurrency budget. Usually the Manager or runtime sets a step/token budget per sub-agent and stops it when exceeded, routes hard tasks to strong models and mechanical ones to cheap models, caps concurrency so dozens of Agents do not exhaust API quota, and preempts a running sub-agent when something more urgent arrives.","Unlike an OS scheduler, a manager Agent can reason: launch several explorers and give more resources to promising ones, kill those that seem astray — an internal race. This area is still immature, but it sets the system's maximum cost, so design it up front."],
+   "gs": {
+    "a": ["ctl","aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"ctl":"budget · preempt"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Budgets","p":"A step/token budget per sub-agent; stop it when exceeded.","t":"bl"},{"h":"Model routing","p":"Hard tasks to strong models, mechanical ones to cheap models.","t":"te"},{"h":"Concurrency caps","p":"So dozens of Agents do not exhaust the API quota.","t":"or"},{"h":"Preemption","p":"Interrupt a running sub-agent when something more urgent arrives.","t":"pu"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: kernel + file system",
+   "b": ["Isolated Agents = processes. The data plane is a virtual file system with four areas (private, shared, mounted, built-in). The control plane offers message passing, status query, termination and scheduling.","Peer, manager and decentralized topologies are all built on these two foundations."],
+   "key": "Isolate by default, share explicitly, pass paths not contents, and give every Agent a way to be observed and stopped.",
+   "gs": {
+    "a": ["aa","ab","ctl","scr","sh","mnt","skl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Isolated Agents share nothing implicitly","Treat Agents as processes (Actor model)"],["Consistency, lost info, debugging","Two planes: data (files) + control (messages)"],["Many storage backends, many tools","One virtual file system, isolate by default"],["Temp files clash, context bloats","Private /scratch per Agent"],["Where to exchange artifacts?","/workspace/shared (conflict hotspot)"],["A custom tool per external source","Mounts like /mnt/gdrive, read-mostly"],["Shared resources copied everywhere","Read-only /skills; pass paths not contents"],["Point-to-point links grow quadratically","Message bus + structured envelope"],["Polling and full trajectories are costly","status_update messages + progress.md"],["Stopping Agents leaves debris","Graceful first; cascade cancel; budgets"]]
+   }
+  }
+ ]
+}

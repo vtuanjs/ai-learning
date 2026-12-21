@@ -1,0 +1,156 @@
+{
+ "id": "8-7",
+ "m": 8,
+ "t": "Chọn Mid-training, SFT hay RL",
+ "sub": "Mảnh còn thiếu là nền tảng, giao thức hay policy? Đừng coi mọi thất bại là lý do để dùng RL.",
+ "min": 11,
+ "lv": "Trung cấp",
+ "pg": "297-299",
+ "chips": [["Bước quyết định","4"],["Chỉ số then chốt","pass@k"],["Train nếu prompt đủ","Không"]],
+ "learn": ["Thứ tự bốn bước để quyết định có huấn luyện hay không và huấn luyện thế nào","Hành vi quan sát được nào ứng với Mid-training, SFT hay RL","Điều kiện cổng để chuyển sang giai đoạn tiếp theo","Vì sao “Mid-training → SFT → RL” không phải một nghi thức"],
+ "gt": {
+  "n": {
+   "fail": ["Model thất bại","hành vi quan sát được"],
+   "nonw": ["Không đụng\ntrọng số?","prompt, tool, RAG"],
+   "notrain": ["Đừng train",""],
+   "measure": ["Đo lường","pass@1, pass@k, parse"],
+   "mid": ["Mid-training","lỗ hổng nền tảng"],
+   "sft": ["SFT","lỗ hổng giao thức"],
+   "rl": ["RL","lỗ hổng policy"]
+  },
+  "e": {"e0":"đã giải quyết","e2":"vẫn thất bại","em":"pass@k ≈ 0","es":"định dạng chưa ổn","er":"thành công > 0"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Model thất bại, vậy huấn luyện bằng RL?",
+   "b": ["Khi model của một Agent liên tục thất bại, phản xạ là tìm đến huấn luyện, và thường lao thẳng vào RL. Nhưng nếu đầu ra không có cấu trúc, JSON không parse được, hàm reward trả về NaN và gradient toàn bằng 0. Nếu mọi rollout đều thất bại, PPO/GRPO thường chỉ đốt ngân sách lấy mẫu.","Có những thất bại hoàn toàn không cần huấn luyện: prompt, tool, ràng buộc bằng code hoặc quản lý ngữ cảnh (context) là sửa được. Vấn đề thật sự là xác định mảnh còn thiếu là nền tảng, giao thức hay policy, trước khi chi bất cứ khoản nào."],
+   "key": "Đừng coi mọi thất bại là lý do để dùng RL.",
+   "gs": {
+    "a": ["fail"],
+    "d": [],
+    "m": [],
+    "bd": {"fail":"train? theo hướng nào?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chẩn đoán",
+   "t": "Chẩn đoán trước khi huấn luyện",
+   "p": "Nhìn từ ngoài, các thất bại trông giống nhau, nhưng thiếu nền tảng, thiếu giao thức hay thiếu policy đều cần cách sửa khác nhau.",
+   "b": ["Trước hết hãy xác định mảnh còn thiếu là nền tảng, giao thức hay policy. Công thức kinh điển có hai pha sau Mid-training: Pha 1, SFT định dạng (mục tiêu: JSON/tool call parse được, vài nghìn demo, dừng khi định dạng ổn định — huấn luyện quá đà khiến model sụp về phân phối huấn luyện); Pha 2, RL định hình chiến lược (tối đa hoá reward của nhiệm vụ khi reward đã tính được).","Điểm chuyển: khi dù thêm bao nhiêu mẫu minh hoạ đi nữa, các tình huống mới vẫn cho kết quả kém."],
+   "gs": {
+    "a": ["fail"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Mid-training","Đi trước hai pha định hình hành vi"],["Pha 1 · SFT định dạng","JSON/tool call parse được; dừng khi định dạng ổn định"],["Pha 2 · RL định hình chiến lược","Tối đa hoá reward nhiệm vụ khi reward đã tính được"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ngoài trọng số",
+   "t": "Bước 1: loại trừ cách sửa không cần đụng trọng số",
+   "p": "Huấn luyện là đòn bẩy đắt nhất, vậy mà nhiều thất bại có thể sửa bằng prompt, tool hoặc code.",
+   "b": ["Nếu prompt, tool, ràng buộc bằng code hoặc quản lý ngữ cảnh giải quyết được hành vi, đừng huấn luyện. Ưu tiên RAG cho những dữ kiện cần cập nhật thường xuyên, cần trích dẫn hoặc cần xoá.","Huấn luyện là đòn bẩy đắt nhất trong Agent = LLM + Context + Tools; các đòn bẩy rẻ hơn được dùng trước."],
+   "gs": {
+    "a": ["fail","nonw","notrain","e1","e0"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Đo lường",
+   "t": "Bước 2: đo mức hỗ trợ năng lực",
+   "p": "Chỉ nhìn pass@1 kiểu greedy thì không biết model thiếu kiến thức, định dạng hay policy.",
+   "b": ["Đừng chỉ nhìn pass@1 kiểu greedy. Với một thiết lập lấy mẫu cố định trên tập held-out mục tiêu, hãy đo thêm pass@k, tỉ lệ tiến triển một phần và tỉ lệ parse được, đồng thời kiểm tra thủ công nguyên nhân thất bại.","Những con số này định hướng quyết định: pass@k gần 0 kèm thất bại kiểu thiếu kiến thức chỉ về một hướng; thỉnh thoảng thành công nhưng định dạng hỏng chỉ về hướng khác."],
+   "gs": {
+    "a": ["nonw","measure","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"measure":"soát lỗi thủ công"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Mid",
+   "t": "Lỗ hổng nền tảng → Mid-training",
+   "p": "pass@k vẫn gần 0: model không biết khái niệm chuyên ngành, ngôn ngữ hay các thao tác cơ bản.",
+   "b": ["Quan sát: model không biết khái niệm chuyên ngành, ngôn ngữ hay các thao tác cơ bản; pass@k vẫn gần 0 dưới cách lấy mẫu hợp lý. Lỗ hổng chính: kiến thức và năng lực nằm ngoài vùng hỗ trợ hiệu quả của model nền. Phương pháp: Mid-training; RAG cho dữ kiện động.","Cổng để đi tiếp: kết quả chuyên ngành trên tập held-out cải thiện, khả năng duy trì năng lực tổng quát vẫn chấp nhận được, và nhiệm vụ đích bắt đầu cho ra các quỹ đạo đúng hoặc đúng một phần có thể kiểm chứng. Sau đó đo lại."],
+   "gs": {
+    "a": ["measure","mid","em"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "SFT",
+   "t": "Lỗ hổng giao thức → SFT",
+   "p": "Model đôi khi đúng, nhưng định dạng hoặc schema tool quá bất ổn để parse và chấm điểm.",
+   "b": ["Quan sát: thỉnh thoảng đúng, nhưng định dạng, schema tool, giọng điệu hoặc quy trình cố định chưa ổn định. Phương pháp: SFT hoặc giải mã có ràng buộc (constrained decoding) — dùng demo để củng cố JSON schema, tool call, thuật ngữ, quy trình và văn phong, chứ không phải để nhồi vào một knowledge base.","Sao không nhảy thẳng sang RL? Đầu ra không cấu trúc → không parse được JSON → hàm reward trả về NaN → gradient toàn 0 → huấn luyện thất bại. Cổng: tỉ lệ parse thành công ổn định và một verifier có thể chấm điểm đáng tin cậy các hành động then chốt."],
+   "gs": {
+    "a": ["measure","sft","es"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"tỉ lệ parse ↑"}
+   },
+   "s": {"sc":"tline","items":[["Đầu ra không cấu trúc","đi thẳng từ model nền"],["Không parse được JSON","không có trường nào để kiểm"],["Reward trả về NaN","không có gì để chấm"],["Gradient toàn 0","không có tín hiệu học"],["Huấn luyện thất bại","hãy củng cố giao thức trước"]],"hi":4}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "RL",
+   "t": "Lỗ hổng policy → RL (và hàng thứ 4)",
+   "p": "Tỉ lệ thành công khác 0 và reward đáng tin, nhưng policy tốt hiếm gặp và khả năng khái quát hoá OOD yếu.",
+   "b": ["Quan sát: thành công khác 0 và reward đáng tin cậy, nhưng policy tốt có xác suất thấp, hoặc quyết định tầm xa (long-horizon) và khái quát hoá ngoài phân phối (OOD) còn yếu. Phương pháp: RL. Cổng: reward khớp với mục tiêu thật, các nhóm rollout cho thấy reward có biến thiên, và hiệu năng trên tập test độc lập cải thiện trong quá trình huấn luyện.","Hàng thứ tư: chỉ có vài mẫu minh hoạ ổn định và không có môi trường tương tác → SFT, RFT hoặc tối ưu preference offline; hãy thiết lập baseline trước khi quyết định có đáng xây môi trường RL hay không. PPO/GRPO trên các rollout toàn 0 thường chỉ đốt ngân sách lấy mẫu."],
+   "gs": {
+    "a": ["measure","rl","er"],
+    "d": [],
+    "m": [],
+    "bd": {"rl":"phương sai reward > 0"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Lỗ hổng policy → RL","li":["Quan sát: thành công khác 0, reward đáng tin, nhưng policy tốt hiếm và OOD yếu","Cổng: reward khớp mục tiêu thật, nhóm rollout có biến thiên, test độc lập cải thiện"],"t":"pu"},{"h":"Ít demo, không có môi trường","li":["Dùng SFT, RFT hoặc tối ưu preference offline","Thiết lập baseline trước, rồi mới quyết định có đáng xây môi trường RL"],"t":"or"}]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Không máy móc",
+   "t": "Không phải một pipeline rập khuôn",
+   "p": "Các nhóm chạy Mid → SFT → RL theo thói quen, kể cả khi một giai đoạn là không cần thiết.",
+   "b": ["Không phải dự án nào cũng chạy đủ cả ba theo thứ tự. Một model nền mạnh có thể vào thẳng RL; một nhiệm vụ chỉ về định dạng có thể chỉ cần SFT; kiến thức chuyên ngành ổn định có thể chỉ cần Mid-training rồi tái sử dụng phần căn chỉnh (alignment) sẵn có của model.","Điều quan trọng là mỗi lần chuyển giai đoạn đều có một điều kiện vào đo lường được."],
+   "key": "Mỗi lần đổi giai đoạn cần một cổng đã đo lường — không phải thói quen “Mid → SFT → RL”.",
+   "gs": {
+    "a": ["mid","sft","rl","ms","sr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: thứ tự quyết định",
+   "b": ["1) Loại trừ các cách sửa không cần đụng trọng số. 2) Đo pass@1, pass@k, tiến triển một phần, tỉ lệ parse. 3) pass@k ≈ 0 kèm thất bại kiểu thiếu kiến thức → Mid-training; định dạng chưa ổn định → SFT; thành công khác 0 với reward đáng tin → RL. 4) Chỉ dùng RL khi có điều gì đó để khám phá."],
+   "gs": {
+    "a": ["fail","nonw","measure","mid","sft","rl","e1","e2","em","es","er"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Mọi thất bại đều bị coi là cần RL","Chẩn đoán: nền tảng, giao thức hay policy?"],["Huấn luyện là đòn bẩy đắt nhất","Loại trừ prompt, tool, code, RAG trước"],["pass@1 che giấu nguyên nhân","Đo pass@k, tiến triển một phần, tỉ lệ parse"],["pass@k ≈ 0, không biết chuyên ngành","Mid-training (RAG cho dữ kiện động)"],["Định dạng bất ổn, reward trả về NaN","SFT hoặc giải mã có ràng buộc"],["Policy tốt hiếm, OOD yếu","RL khi reward có biến thiên trong nhóm"],["Chạy các giai đoạn theo thói quen","Một cổng đo lường cho mỗi lần chuyển"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "id": "4-5",
+ "m": 4,
+ "t": "Tool nhận thức",
+ "sub": "Một lần tìm kiếm có thể trả về hàng chục nghìn ký tự. Hãy đưa cho Agent danh sách ứng viên, phân trang và cắt bớt có báo rõ, đừng đổ ào ạt.",
+ "min": 14,
+ "lv": "Trung cấp",
+ "pg": "146-148",
+ "chips": [["Nén khi vượt","10,000 ký tự"],["Chiến lược đa phương thức","3"],["Trang PDF dạng ảnh",">1000 token"]],
+ "learn": ["Nén theo ngữ cảnh ngay ở tầng tool","Kết quả tìm kiếm có cấu trúc, có phân trang, và cắt bớt tường minh khi đọc","Vì sao tool chỉ đọc hợp với cache và chạy song song, cùng các lưu ý","Đa phương thức gốc, trích xuất thành văn bản, hay phân tích đa phương thức qua tool"],
+ "gt": {
+  "n": {
+   "world": ["Nguồn","web, file, API"],
+   "search": ["Tool tìm kiếm","ứng viên + trang"],
+   "read": ["Tool đọc","offset / limit"],
+   "mm": ["Đa phương thức","ảnh / PDF / audio"],
+   "comp": ["Bộ nén","theo ngữ cảnh"],
+   "cache": ["Cache","key: truy vấn+user, TTL"],
+   "agent": ["Agent","ngữ cảnh có hạn"]
+  },
+  "e": {"e_ca":"vừa ngữ cảnh","e_cache":"dùng lại"},
+  "g": {"g_tools":"TOOL NHẬN THỨC (CHỈ ĐỌC)"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Nhiều thông tin hơn mức Agent tiêu hóa được",
+   "b": ["Tool nhận thức (perception tool) là kênh chính để Agent lấy thông tin bên ngoài. Thiết kế của chúng phải đánh đổi giữa độ chi tiết (granularity), cách tổ chức và định dạng output.","Thách thức trung tâm: một lần tìm kiếm có thể trả về hàng chục nghìn ký tự, và một file PDF có thể dài hàng trăm trang. Đổ hết vào sẽ làm đầy context window và nhấn chìm nội dung chính trong nhiễu."],
+   "gs": {
+    "a": ["world","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"ngữ cảnh đầy?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Nén",
+   "t": "Nén ngay ở tầng tool",
+   "p": "Output tool dài hàng nghìn ký tự làm tràn ngữ cảnh, bất kể Agent thực sự cần gì.",
+   "b": ["Cách khắc phục chung là nén theo ngữ cảnh (context-aware compression), giới thiệu ở Chương 2, tích hợp sẵn trong tool: khi output vượt một ngưỡng như 10,000 ký tự, tự động nén theo ý định truy vấn hiện tại của Agent.","Ngoài cơ chế này, mỗi loại tool nhận thức phổ biến còn có những vấn đề thiết kế riêng."],
+   "gs": {
+    "a": ["comp","e_ca"],
+    "d": [],
+    "m": [],
+    "bd": {"comp":"> 10,000 ký tự"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Tìm kiếm",
+   "t": "Tìm kiếm: ứng viên trước, rồi phân trang",
+   "p": "Ghép nguyên văn toàn bộ kết quả tìm kiếm sẽ chôn vùi vài kết quả đáng đọc.",
+   "b": ["Hãy trả về danh sách ứng viên có cấu trúc (tiêu đề, vị trí, đoạn trích), không ghép nối toàn văn. Agent duyệt qua các ứng viên rồi quyết định đọc sâu cái nào.","Khi có nhiều kết quả, thêm tham số phân trang (pagination) hoặc cursor: mặc định chỉ trả vài kết quả đầu, nêu tổng số và cách lấy trang tiếp, để Agent tự quyết có đọc tiếp hay không."],
+   "gs": {
+    "a": ["search","e_ws","e_sc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ total: 248, page: 1, next_cursor: \"c2\",","  results: [","    { title, url, snippet },","    ... ] }"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đọc",
+   "t": "Đọc: offset/limit và cắt bớt hiển thị rõ",
+   "p": "Một lần đọc bị cắt bớt âm thầm khiến Agent phán đoán dựa trên thông tin không đầy đủ.",
+   "b": ["Tool đọc nên hỗ trợ offset/limit để đọc từng đoạn của file lớn khi cần. Khi buộc phải cắt bớt (truncation) nội dung, hãy làm điều đó tường minh: nói đã bỏ qua bao nhiêu và cách đọc phần còn lại.","Cắt bớt âm thầm rất nguy hiểm: Agent tin rằng nó đã thấy hết và phán đoán dựa trên thông tin không đầy đủ."],
+   "key": "Việc cắt bớt phải luôn hiển thị cho model thấy.",
+   "gs": {
+    "a": ["read","e_wr","e_rc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Displayed lines 1-200 of 5000;","use the offset parameter to continue reading."]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chỉ đọc",
+   "t": "Chỉ đọc nghĩa là cache được và chạy song song được",
+   "p": "Các lần đọc và tìm kiếm lặp lại gây lãng phí thời gian, trong khi lẽ ra có thể dùng lại hoặc chạy cùng lúc.",
+   "b": ["Tool nhận thức không thay đổi thế giới. Kết quả rất hợp để cache (truy vấn giống nhau dùng lại kết quả khi dữ liệu còn mới), nhưng cache key phải gồm danh tính người dùng và phạm vi phân quyền, và dữ liệu hay biến động như thời tiết, giá cổ phiếu hay kết quả tìm kiếm cần có TTL.","Các lời gọi cũng chạy song song an toàn, như đọc năm file hay chạy ba lượt tìm kiếm cùng lúc, mà không sợ ghi đè trạng thái của nhau. Chỉ cần để ý giới hạn tần suất (rate limit) và sự bất nhất khi dữ liệu thay đổi giữa các lần đọc. Tool thực thi không có sự tự do này."],
+   "gs": {
+    "a": ["read","cache","e_cache","search"],
+    "d": [],
+    "m": [],
+    "bd": {"cache":"TTL cho dữ liệu cổ phiếu"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Dạng output",
+   "t": "Ảnh hay văn bản? Chọn dạng output",
+   "p": "Với ảnh chụp màn hình, biểu đồ hay bản scan: đưa ảnh cho model, hay chuyển sang văn bản trước?",
+   "b": ["Với ảnh chụp màn hình, biểu đồ hay bản scan, tool phải quyết định: đưa ảnh trực tiếp cho model có khả năng thị giác, hay chuyển sang văn bản trước bằng OCR hoặc phân tích biểu đồ.","Ảnh giữ được bố cục và chi tiết thị giác nhưng tốn nhiều token hơn; văn bản gọn nhưng có thể mất cấu trúc không gian như hàng và cột của bảng. Quy tắc kinh nghiệm: nội dung thuần văn bản thì trích xuất; nội dung nhạy với bố cục (giao diện UI, bảng phức tạp, bản thiết kế) thì giữ ảnh."],
+   "gs": {
+    "a": ["mm","e_wm","e_mc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Khía cạnh","Ảnh cho model thị giác","Văn bản qua OCR / phân tích biểu đồ"],"r":[["Điểm mạnh","Giữ bố cục và chi tiết thị giác","Gọn và hiệu quả"],["Chi phí","Nhiều token hơn","Có thể mất cấu trúc không gian, ví dụ hàng và cột của bảng"],["Dùng cho","Nội dung nhạy với bố cục: UI, bảng phức tạp, bản thiết kế","Nội dung thuần văn bản"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Gốc",
+   "t": "Cách 1: xử lý đa phương thức gốc",
+   "p": "Làm sao một model “nhìn” trực tiếp được bố cục, biểu đồ và chữ của một file PDF?",
+   "b": ["Xử lý đa phương thức gốc (native multimodal) có trần năng lực cao nhất. Các encoder chuyên biệt ánh xạ từng loại dữ liệu vào một không gian ngữ nghĩa chung. Các model mở như Qwen-VL và LLaVA dùng encoder Vision Transformer (ViT): ảnh được cắt thành các mảnh (patch) kích thước cố định, mỗi mảnh được tuần tự hóa thành một vector giống như một từ.","Các vector đó dùng chung không gian embedding với văn bản, nên self-attention xử lý token văn bản và token ảnh như nhau và tính được quan hệ xuyên phương thức. Một model đa phương thức gốc có thể trực tiếp “nhìn” bố cục, biểu đồ và chữ của một file PDF."],
+   "gs": {
+    "a": ["mm","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"mm":"các patch ViT"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Trích xuất",
+   "t": "Cách 2: trích xuất thành văn bản",
+   "p": "Nhiều model mạnh hoàn toàn không phải đa phương thức gốc.",
+   "b": ["Nhiều model mạnh, gồm GLM 5.2 và DeepSeek V4 Flash, không phải đa phương thức gốc. Cách xoay xở gồm hai giai đoạn: một tool OCR hoặc chuyển giọng nói thành văn bản biến nội dung thành văn bản thuần, rồi model ngôn ngữ đọc văn bản đó.","Với PDF chủ yếu là chữ, cách này thường tốn ít token hơn: ảnh chụp một trang có thể cần hơn một nghìn token, trong khi phần chữ thường chỉ chiếm vài trăm. Cái giá là mất bố cục, biểu đồ và hình ảnh."],
+   "gs": {
+    "a": ["mm","comp"],
+    "d": [],
+    "m": [],
+    "bd": {"mm":"OCR ra văn bản"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Qua tool",
+   "t": "Cách 3: phân tích đa phương thức như một tool",
+   "p": "Ảnh và video ngốn rất nhiều token, và model chính có thể không nhìn được chúng.",
+   "b": ["Khi model chính không phải đa phương thức, hãy cho nó các tool như analyze_image, analyze_pdf và analyze_audio. Mỗi tool nhận một file cùng một câu hỏi bằng ngôn ngữ tự nhiên và trả về phân tích bằng ngôn ngữ tự nhiên. Bên trong, một model đa phương thức, không nhất thiết có năng lực Agent mạnh, làm phần việc đó.","Chỉ một câu hỏi và câu trả lời ngắn đi vào ngữ cảnh, nên ảnh và video không ngốn nhiều token."],
+   "gs": {
+    "a": ["mm","e_mc","e_ca"],
+    "d": [],
+    "m": [],
+    "bd": {"mm":"chỉ hỏi đáp ngắn"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["analyze_pdf(file=\"report.pdf\",","  question=\"What trend does the chart on p.3 show?\")"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm",
+   "t": "Thí nghiệm 4-2 và 4-3",
+   "p": "Ba chế độ đa phương thức so sánh thế nào trên cùng một PDF nhiều biểu đồ?",
+   "b": ["Thí nghiệm 4-2 xây các MCP server nhận thức cho năm mảng: Tìm kiếm (web, knowledge base cục bộ, tải file), Hiểu đa phương thức (trang web, PDF/Word/PPT, OCR, audio/video), Hệ thống file, Dữ liệu công khai (thời tiết, chứng khoán, tỷ giá, Wikipedia, ArXiv) và Dữ liệu riêng tư (lịch, Notion). Phần lớn dùng API mở miễn phí; Chương 5 cho thấy bảy tool cốt lõi cộng Skill bao được phần lớn những thứ này.","Thí nghiệm 4-3 đưa một PDF nhiều biểu đồ cùng một câu hỏi qua cả ba chế độ. Chế độ gốc thắng ở biểu đồ và bố cục. Trích xuất văn bản rẻ nhất với văn bản thuần nhưng mù với thông tin thị giác. Chế độ qua tool xử lý phần lớn truy vấn với chi phí thấp và đi sâu khi cần, nhưng kém chế độ gốc khi cần một lần hiểu sâu trọn vẹn từ đầu đến cuối."],
+   "gs": {
+    "a": ["search","read","mm","comp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Đa phương thức gốc","p":"Tốt nhất khi phân tích biểu đồ và bố cục tài liệu","t":"good"},{"h":"Trích xuất văn bản","p":"Rẻ nhất với tài liệu thuần văn bản, nhưng mù với thông tin thị giác","t":"mid"},{"h":"Qua tool","p":"Rẻ với phần lớn truy vấn, đi sâu khi cần; kém chế độ gốc khi cần hiểu sâu trọn vẹn","t":"bl"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: thiết kế tool nhận thức",
+   "b": ["Nén theo ý định khi vượt ngưỡng. Tìm kiếm trả về ứng viên có cấu trúc kèm phân trang. Đọc hỗ trợ offset/limit với cắt bớt tường minh. Tool chỉ đọc có thể cache (key gắn với danh tính, có TTL) và chạy song song.","Với đầu vào đa phương thức, chọn xử lý gốc, trích xuất văn bản hoặc phân tích qua tool tùy theo loại nội dung, chi phí và năng lực của model."],
+   "gs": {
+    "a": ["comp","search","read","mm","cache"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tìm kiếm và PDF làm tràn ngữ cảnh","Nén theo ý định ngay ở tầng tool"],["Toàn văn chôn vùi kết quả tốt","Ứng viên trước, rồi phân trang"],["Cắt bớt âm thầm gây hiểu sai","offset/limit, cắt bớt hiển thị rõ"],["Đọc lặp lại tốn thời gian","Cache (key theo phạm vi, TTL), chạy song song"],["Ảnh hay văn bản?","Văn bản cho chữ thuần, ảnh cho bố cục"],["Agent phải nhận thức ảnh, audio, PDF","Gốc, trích xuất văn bản hoặc qua tool"]]
+   }
+  }
+ ]
+}

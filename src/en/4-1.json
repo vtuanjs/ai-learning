@@ -1,0 +1,168 @@
+{
+ "id": "4-1",
+ "m": 4,
+ "t": "Tool Classification",
+ "sub": "Five tool categories, placed at a glance by who starts the interaction and what it acts on.",
+ "min": 8,
+ "lv": "Beginner",
+ "pg": "133-134",
+ "chips": [["Categories","5"],["Agent-initiated","4"],["Externally triggered","1"]],
+ "learn": ["The five tool categories: Perception, Execution, Collaboration, User Communication, Event-Triggered","How Invocation Direction and Target of Action distinguish them","The core design concern of each category","Why Event-Triggered and User Communication tools are deferred to the async runtime (Chapter 6)"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","LLM + context"],
+   "perc": ["Perception","acquire information"],
+   "exec": ["Execution","change the world"],
+   "collab": ["Collaboration","drive agents / humans"],
+   "ucomm": ["User Comm.","convey to user"],
+   "event": ["Event-\nTriggered","external events wake"]
+  },
+  "e": {
+   "e_perc": "web_search",
+   "e_exec": "shell_exec",
+   "e_collab": "spawn_subagent",
+   "e_ucomm": "reply_to_user",
+   "e_reg": "register",
+   "e_trig": "trigger"
+  },
+  "g": {"g_pro":"PROACTIVE: COVERED IN THIS CHAPTER","g_async":"ASYNC RUNTIME: CHAPTER 6"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A language brain with no hands",
+   "b": ["On its own, an LLM is a language brain: it can reason, but it cannot search, edit a file, delegate work, message the user, or wake up when a new email arrives. Tools supply those capabilities, and tool design sets the ceiling on an Agent's capabilities.","Tools also fail in very different ways. A single search or PDF can flood the context. A file deleted by mistake is gone for good. An Agent without event-triggered tools can only react when a user starts a conversation. Designing all tools alike means guarding against the wrong risk."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Scene",
+   "t": "From a language brain to hands and senses",
+   "p": "What would an assistant need, beyond a language brain, to act like Samantha in Her?",
+   "b": ["In the film Her, the assistant Samantha organizes emails, spots emotionally complex messages, represents the protagonist in publishing matters and switches communication channels seamlessly. She is compelling because she has powerful tools: the hands, feet and senses that connect a language brain to the real digital world.","Today's general-purpose Agents such as Manus and OpenClaw already implement most of what Samantha needs. This chapter asks how those tools should be designed, distributed, exposed and secured."],
+   "key": "Tools are what connect an LLM's reasoning to the real world. Tool design sets the ceiling on an Agent's capabilities.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Language brain alone","a":"Can reason, but has no hands, feet or senses in the digital world.","bl":"Samantha in Her","b":"Organizes emails, spots complex messages, represents the protagonist, switches channels."}
+  },
+  {
+   "k": "Technique",
+   "sh": "Two axes",
+   "t": "Two characteristics to place each category",
+   "p": "The five tool categories need different designs: how do we place each one at a glance?",
+   "b": ["Chapter 1 introduced five categories of Agent tools. To see how their designs differ, look at two characteristics: Invocation Direction (who initiates the interaction) and Target of Action (what the interaction acts on).","These are not a cross-classification grid. Each category has its own Target of Action; the two dimensions just help you place each category at a glance."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Perception      | Agent invokes          | Acquire information","Execution       | Agent invokes          | Change the world","Collaboration   | Agent invokes          | Drive other Agents/humans","User Comm.      | Agent invokes          | Convey info to the user","Event-Triggered | Agent registers,       | Drive the Agent to","                | external triggers      | start execution"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Perception",
+   "t": "Perception: the Agent's senses",
+   "p": "A single search or PDF can flood the context with more than the Agent can use.",
+   "b": ["Perception tools are how an Agent actively acquires information. Examples include web_search, knowledge_base_search, fetch_url, find_file (search by file name), grep_file (search file contents) and read_file.","The key design considerations are granularity trade-offs and controlling how much output comes back, because a single search or PDF can flood the context."],
+   "key": "Perception = read-only information gathering. Design focus: granularity and output volume.",
+   "gs": {
+    "a": ["perc","e_perc"],
+    "d": [],
+    "m": [],
+    "bd": {"perc":"read-only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Execution",
+   "t": "Execution: the Agent's hands and feet",
+   "p": "Side-effecting tools can delete files, take down services or spend real money.",
+   "b": ["Execution tools are how an Agent changes the external world: shell_exec, code_interpreter, write_file, edit_file, send_email.","Unlike perception tools, errors here can be extremely expensive: a deleted file, a downed service, money spent. Security constraints are therefore the core of their design."],
+   "key": "Execution = side effects. Design focus: security constraints.",
+   "gs": {
+    "a": ["exec","e_exec"],
+    "d": [],
+    "m": ["perc"],
+    "bd": {"exec":"high cost of error"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Collab",
+   "t": "Collaboration: driving other Agents",
+   "p": "One do-everything Agent can't run work in parallel or give each task its own model, tools and prompt.",
+   "b": ["Collaboration tools let an Agent work with other Agents and humans: spawn_subagent, send_message_to_subagent, cancel_subagent, list_agents.","The simplest reason to collaborate is parallelism, such as researching several OpenAI co-founders at once. The deeper reason is specialization: giving different tasks different models, tools, prompts and contexts to get better results. Chapter 10 develops multi-agent architectures."],
+   "gs": {
+    "a": ["collab","e_collab"],
+    "d": [],
+    "m": ["perc","exec"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "User comm",
+   "t": "User Communication: speaking becomes a tool",
+   "p": "In multi-channel asynchronous messaging, the Agent cannot assume the user is online to read a reply.",
+   "b": ["User Communication tools let an Agent actively convey information to the user: reply_to_user, send_card_to_user, send_user_notification.","When the Agent-user relationship grows from single-session Q&amp;A to multi-channel asynchronous messaging, “speaking” itself must become an explicit tool call, because the Agent cannot assume the user is online."],
+   "gs": {
+    "a": ["ucomm","e_ucomm"],
+    "d": [],
+    "m": ["perc","exec","collab"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Events",
+   "t": "Event-Triggered: register, then be woken",
+   "p": "Without them, an Agent can't act at a set time or respond to new emails or system alerts.",
+   "b": ["Event-Triggered tools let the outside world drive the Agent: set_timer, monitor_shell, connect_channel. They involve two moments. Registration: the Agent calls the tool to declare which events it cares about. Triggering: an external event asynchronously calls back to wake the Agent.","Without them an Agent can only react when a user starts a conversation. It cannot act at a specified time or respond to new emails or system alerts."],
+   "key": "“Agent registers, external triggers” is the only category where the external world, not the Agent, starts the action.",
+   "gs": {
+    "a": ["event","e_reg","e_trig"],
+    "d": [],
+    "m": ["perc","exec","collab"],
+    "bd": {"event":"new email!"}
+   },
+   "s": {"sc":"tline","items":[["Registration","The Agent calls set_timer, monitor_shell or connect_channel to declare events"],["Triggering","An external event calls back asynchronously and wakes the Agent"]],"hi":"all"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: three proactive, two async",
+   "b": ["Perception, Execution and Collaboration are invoked proactively by the Agent and are designed one by one in this chapter (4.5-4.7).","Event-Triggered tools are driven by external events and User Communication tools must reach users across channels without assuming they are online. Both depend on an event-driven asynchronous runtime, so Chapter 6 covers them with real-time interaction. Next: the design principles common to all tools."],
+   "gs": {
+    "a": ["perc","exec","collab"],
+    "d": [],
+    "m": ["ucomm","event"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Language brain with no hands","Tools, in five categories"],["Placing each category","Invocation Direction + Target of Action"],["Searches flood the context","Perception: granularity, output volume"],["Side effects are costly","Execution: security constraints"],["One Agent can't specialize","Collaboration: sub-agents"],["User may be offline","User Communication as explicit tool calls"],["Can only react to the user","Event-Triggered: register, then be woken"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "id": "8-4",
+ "m": 8,
+ "t": "Mid-training: lấp lỗ hổng",
+ "sub": "Khi pass@k vẫn gần 0 vì thiếu kiến thức, demo và reward không bù được — hãy sửa nền tảng trước.",
+ "min": 12,
+ "lv": "Nâng cao",
+ "pg": "291-292",
+ "chips": [["Loại lỗ hổng","2"],["Dạng replay","2"],["Tỉ lệ tiếng Hàn","80/20"]],
+ "learn": ["Hai lỗ hổng mà Mid-training sửa: kiến thức và năng lực nền tảng","Vì sao SFT là phương tiện kém để nạp những khối kiến thức lớn","Công thức năm bước xây dữ liệu Mid-training với replay và cổng kiểm soát","Pre-training tiếp tục đã dạy Mistral 7B tiếng Hàn ra sao — và cái giá phải trả với tiếng Anh"],
+ "gt": {
+  "n": {
+   "fail": ["Lát cắt lỗi","pass@k thấp"],
+   "corpus": ["Ngữ liệu đích","tài liệu, repo, CoT"],
+   "replay": ["Dữ liệu replay","tổng quát + kéo dài"],
+   "mix": ["Trộn dữ liệu","văn bản dài, CoT, agent"],
+   "model": ["Model nền","loss trên mọi token"],
+   "gates": ["Cổng kiểm soát","pass@k, duy trì"],
+   "rag": ["RAG cho\ndữ kiện",""],
+   "next": ["→ SFT → RL",""]
+  },
+  "e": {"e1":"thiếu gì"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Lỗ hổng",
+   "t": "Khi model thậm chí không hiểu",
+   "b": ["Lỗ hổng kiến thức (knowledge gap): pre-training tổng quát chưa bao phủ một ngôn ngữ đích, tài chính, y tế, pháp luật, tài liệu nội bộ doanh nghiệp hay một loại codebase, nên model thậm chí không hiểu được khái niệm và thuật ngữ.","Lỗ hổng năng lực nền tảng (foundational capability gap): nhiệm vụ cần biểu diễn cho ngữ cảnh dài, lập trình, suy diễn toán học hay đa phương thức mà model nền chưa hình thành. Vấn đề không chỉ là định dạng câu trả lời — kể cả sau nhiều lần lấy mẫu, model gần như không bao giờ đi tới lời giải đúng."],
+   "gs": {
+    "a": ["model"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"pass@k ≈ 0"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Không phải SFT",
+   "t": "Vì sao không nạp kiến thức bằng SFT",
+   "p": "Cách sửa hiển nhiên — viết cặp hỏi–đáp rồi chạy SFT — chỉ bao phủ vài cách diễn đạt của phần kiến thức còn thiếu.",
+   "b": ["SFT có thể ghi nhớ vài dữ kiện, nhưng một tập hỏi–đáp nhỏ chỉ bao phủ vài cách diễn đạt: nó dạy cách truy cập và diễn đạt kiến thức, chứ không mang được một khối kiến thức lớn, liên kết với nhau. Ngược lại, giảm loss trên văn bản chuyên ngành không đảm bảo model truy xuất được kiến thức đó khi được hỏi — nghiên cứu cho thấy thứ tự và cách tổ chức pre-training tiếp tục (continued pre-training) và instruction tuning có ảnh hưởng.","Một công thức vững chắc thường là: Mid-training hấp thụ kiến thức và năng lực → SFT quy mô nhỏ thiết lập giao thức truy cập và đầu ra → thêm RL nếu cần, khi tỉ lệ thành công đã khác 0."],
+   "key": "Mid-training để hấp thụ, SFT để truy cập, RL để tối ưu.",
+   "gs": {
+    "a": ["model","next"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Mid-training","Hấp thụ kiến thức và năng lực"],["SFT quy mô nhỏ","Thiết lập giao thức truy cập và đầu ra"],["RL, nếu cần","Thêm vào khi tỉ lệ thành công đã khác 0"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Định nghĩa",
+   "t": "Mid-training là gì",
+   "p": "Ta cần một cách để hấp thụ khối văn bản chuyên ngành lớn, liên kết với nhau vào trọng số.",
+   "b": ["Mid-training lấy một model nền có sẵn và tiếp tục huấn luyện language model trên một phân phối dữ liệu mục tiêu, thường giữ mục tiêu dự đoán token tiếp theo và tính loss trên mọi token của một tài liệu, mẫu code hay bài suy diễn. “Mid” mô tả vị trí của nó trong pipeline; định dạng dữ liệu và loss của nó vẫn là của pre-training.","Nghiên cứu DAPT/TAPT kinh điển (“Don’t Stop Pretraining”) cho thấy một giai đoạn pre-training thứ hai trên văn bản chưa gán nhãn liên quan đến lĩnh vực hoặc nhiệm vụ có thể tiếp tục cải thiện hiệu năng ở các nhiệm vụ hạ nguồn (downstream)."],
+   "gs": {
+    "a": ["model"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Xây dựng",
+   "t": "Bước 1-2: chẩn đoán, rồi xây dựng",
+   "p": "Thêm dữ liệu một cách mù quáng vừa phí compute vừa dễ chẩn đoán nhầm lỗi định dạng đầu ra thành thiếu kiến thức.",
+   "b": ["1. Suy ra nhu cầu dữ liệu từ phân phối lỗi: chia lát đánh giá theo chủ đề, ngôn ngữ, loại tài liệu, mẫu code và độ dài ngữ cảnh; chỉ thêm dữ liệu cho những lỗ hổng kiến thức/năng lực thật sự — đừng chẩn đoán nhầm lỗi định dạng đầu ra thành thiếu kiến thức.","2. Xây ngữ liệu đích mật độ cao: tài liệu gốc cho thuật ngữ và dữ kiện, repository cho cấu trúc và phụ thuộc, bài suy diễn kiểu sách giáo khoa và mẫu xuyên tài liệu để làm rõ các quan hệ ngầm. Khử trùng lặp, lọc chất lượng, và kiểm tra nhiễm bẩn (contamination) tập đánh giá."],
+   "gs": {
+    "a": ["fail","corpus","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Trộn",
+   "t": "Bước 3-4: trộn và replay",
+   "p": "Chỉ dùng dữ liệu đích hẹp có thể bào mòn kỹ năng tổng quát và kỹ năng ngữ cảnh ngắn, và có thể bỏ sót các năng lực văn bản dài và năng lực agent mà nhiệm vụ cần.",
+   "b": ["3. Trộn theo năng lực: văn bản dài tự nhiên (sách, tài liệu dài, repo code); dữ liệu chain-of-thought cho các kỹ năng văn bản dài nguyên tử (truy xuất, suy luận nhiều bước, làm theo chỉ dẫn, tổng hợp); và quỹ đạo agent cho lập kế hoạch, dùng tool, theo dõi trạng thái tầm xa và phục hồi lỗi — chưng cất (distillation) từ một model mở mạnh hơn hoặc lấy từ dataset có sẵn.","4. Dùng hai dạng replay ở mọi giai đoạn: dữ liệu ngắn và tổng quát gốc (tốt nhất lấy từ tập pre-training của model nền, hoặc một corpus mở như FineWeb-2), và “tác vụ cũ được kéo lên độ dài mới” — các tác vụ ngắn được nhúng lại vào ngữ cảnh dài, với nhiễu đặt ở các vị trí khác nhau."],
+   "gs": {
+    "a": ["corpus","replay","mix","model","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"replay":"chống quên"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"3. Trộn theo năng lực","li":["Văn bản dài tự nhiên: sách, tài liệu dài, repo code","Chain-of-thought: truy xuất, suy luận nhiều bước, làm theo chỉ dẫn, tổng hợp","Quỹ đạo agent: lập kế hoạch, dùng tool, theo dõi trạng thái, phục hồi lỗi"],"t":"bl"},{"h":"4. Replay ở mọi giai đoạn","li":["Dữ liệu ngắn và tổng quát gốc: tập pre-training của model nền, hoặc corpus mở như FineWeb-2","Tác vụ cũ kéo lên độ dài mới, với nhiễu ở các vị trí khác nhau"],"t":"te"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Cổng",
+   "t": "Bước 5: cổng kiểm soát đa chiều",
+   "p": "Training loss giảm không chứng minh lỗ hổng đã được lấp, hay năng lực tổng quát vẫn còn nguyên.",
+   "b": ["Ngoài training loss, hãy theo dõi pass@1/pass@k trên các nhiệm vụ chuyên ngành tách riêng (held-out), năng lực tổng quát, khả năng làm theo chỉ dẫn vốn có và nhiệm vụ đích. Chuyên ngành tăng nhưng tập duy trì giảm → tỉ lệ trộn hoặc learning rate quá mạnh tay. Loss giảm nhưng pass@k đứng yên → dữ liệu có thể chưa bao phủ năng lực đó, hoặc thiếu bước SFT phía sau.","Kiểm chứng bằng LongBench v2, IFEval và các benchmark agent ở Chương 7 trên nhiều độ dài ngữ cảnh: vị trí và truy xuất (needle), quan hệ và suy luận, tổng hợp và thống kê, làm theo chỉ dẫn, tư duy chuỗi dài, và các thao tác cơ bản của agent (agent primitives)."],
+   "gs": {
+    "a": ["model","gates","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"gates":"năng lực × độ dài"}
+   },
+   "s": {"sc":"table","h":["Tín hiệu","Chẩn đoán"],"r":[["Chỉ số chuyên ngành tăng, tập duy trì giảm","Tỉ lệ trộn hoặc learning rate quá mạnh tay"],["Loss giảm, pass@k đứng yên","Dữ liệu có thể chưa bao phủ năng lực, hoặc thiếu SFT phía sau"],["Kiểm tra trên nhiều độ dài ngữ cảnh","Truy xuất, quan hệ, tổng hợp, chỉ dẫn, chuỗi dài, thao tác agent"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 8-5",
+   "t": "Thí nghiệm 8-5: dạy Mistral tiếng Hàn",
+   "p": "Pre-training tiếp tục có dạy được một model 7B chủ yếu biết tiếng Anh một ngôn ngữ mà nó gần như không biết không, và với cái giá nào?",
+   "b": ["Mistral 7B v0.3 — chủ yếu tiếng Anh, gần như không biết tiếng Hàn — được pre-train tiếp trên Wikipedia tiếng Hàn với khoảng 80% tiếng Hàn và 20% tiếng Anh (một lựa chọn thực nghiệm, không phải mặc định chung), rồi SFT với dữ liệu chỉ dẫn tiếng Hàn để có khả năng hội thoại. Mid-training cung cấp ngôn ngữ; SFT dạy cách nhận chỉ dẫn bằng ngôn ngữ đó.","Điểm chấm mù cho tiếng Hàn tăng trong khi tiếng Anh giảm: quên thảm khốc (catastrophic forgetting). Nếu dữ kiện thay đổi thường xuyên hoặc cần trích dẫn nguồn, RAG vẫn tốt hơn ghi chúng vào trọng số; Mid-training toàn bộ tham số tốn kém, nên hãy kiểm chứng tỉ lệ trộn bằng một thử nghiệm nhỏ trước."],
+   "gs": {
+    "a": ["rag","e7","next","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"KO ↑ EN ↓"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: sửa nền tảng",
+   "b": ["Mid-training = mục tiêu của pre-training trên một phân phối đích đã thu hẹp, cộng dữ liệu duy trì (retention data). Chẩn đoán từ lỗi, xây ngữ liệu dày đặc, trộn theo năng lực, replay ở mọi giai đoạn, và đặt cổng kiểm soát trên nhiều chỉ số — rồi chuyển sang SFT để học giao thức."],
+   "gs": {
+    "a": ["fail","corpus","replay","mix","model","gates","next","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Lỗ hổng kiến thức hoặc năng lực, pass@k ≈ 0","Mid-training trước SFT hoặc RL"],["SFT hỏi–đáp chỉ bao phủ vài cách diễn đạt","Mid-training hấp thụ; SFT chỉ thêm khả năng truy cập"],["Khối ngữ liệu chuyên ngành lớn cần hấp thụ","Loss dự đoán token tiếp theo trên toàn bộ tài liệu đích"],["Thêm dữ liệu mù quáng, chẩn đoán lỗi sai","Chia lát lỗi, xây ngữ liệu dày đặc và sạch"],["Dữ liệu hẹp gây quên","Trộn theo năng lực; replay ở mọi giai đoạn"],["Loss giảm không có nghĩa là đã sửa xong","Đặt cổng trên pass@k, tập duy trì, năng lực × độ dài"],["Dữ kiện đổi thường xuyên hoặc cần trích nguồn","Giữ trong RAG, không ghi vào trọng số"]]
+   }
+  }
+ ]
+}

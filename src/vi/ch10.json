@@ -1,0 +1,136 @@
+{
+ "n": 10,
+ "name": "Cộng tác đa Agent",
+ "full": "Cộng tác đa Agent (Multi-Agent Collaboration)",
+ "lessons": ["10-1","10-2","10-3","10-4a","10-4b","10-4c","10-4d","10-5","10-6"],
+ "quiz": [
+  {
+   "q": "Theo chương này, tiêu chí cốt lõi để biết cộng tác đa Agent có hơn một Agent đơn lẻ hay không là gì?",
+   "o": ["Có ít nhất ba Agent tham gia hay không","Có đưa vào thông tin mà một Agent đơn lẻ thiếu hay không","Các Agent có dùng system prompt khác nhau hay không","Các Agent có tranh luận nhiều vòng hay không"],
+   "a": 1,
+   "e": "Tự review và tranh luận trên cùng văn bản không thêm thông tin; kết quả thực thi, ảnh chụp và kiểm tra bằng tool thì có, và chỉ chúng mang lại lợi ích đáng kể."
+  },
+  {
+   "q": "Trong thí nghiệm tìm lỗ hổng năm 2026 của Anthropic, swarm 45 Agent có phối hợp đạt được gì so với các Agent song song độc lập?",
+   "o": ["266 lỗ hổng với ít token hơn","21 lỗ hổng so với 266 của Agent song song","Cùng số lượng với một phần tư chi phí","266 lỗ hổng (27M token) so với 21 (6.5M)"],
+   "a": 3,
+   "e": "Giao tiếp giúp swarm chuyên môn hóa và dịch chuyển sự chú ý, đánh đổi ngân sách token lớn hơn lấy độ bao phủ rộng hơn nhiều."
+  },
+  {
+   "q": "Phương tiện mang hướng dẫn vai trò nào giữ prefix tĩnh ổn định và thân thiện hơn với KV/prompt caching, nhưng chỉ tạo ràng buộc yếu?",
+   "o": ["Một bus thông điệp dùng chung giữa các Agent","Nạp một Skill vào quỹ đạo","Chuyển giao qua transfer_to_agent","Một cổng chính sách do Harness cưỡng chế"],
+   "a": 1,
+   "e": "Skill là chỉ dẫn, không phải ranh giới quyền hạn; transfer_to_agent cho ranh giới tool cứng nhưng đổi prefix ở mỗi lần chuyển."
+  },
+  {
+   "q": "Trong hệ thống file ảo của Agent, vùng nào cần kiểm soát đồng thời như khóa lạc quan hoặc worktree?",
+   "o": ["Vùng nháp riêng của mỗi Agent","Không vùng nào; VFS tự xử lý","Tài nguyên hệ thống tích hợp sẵn ở /skills","Không gian làm việc dùng chung của nhiều Agent"],
+   "a": 3,
+   "e": "Không gian dùng chung được nhiều Agent và người dùng đọc ghi; vùng nháp là riêng tư còn /skills chỉ đọc."
+  },
+  {
+   "q": "Vì sao sách khuyên dùng file progress.md thay vì giao diện polling get_subagent_status()?",
+   "o": ["API của LLM không hỗ trợ lời gọi polling","Polling đòi hỏi ngữ cảnh dùng chung hoàn toàn","Polling tốn token hoặc phản ứng chậm; file thì rẻ","File tiến độ được mã hóa và hoàn toàn chống sửa đổi"],
+   "a": 2,
+   "e": "File tiến độ là một vùng nhỏ đã thỏa thuận trong bộ nhớ dùng chung; thời điểm sửa đổi đứng yên cũng báo hiệu sub-agent bị kẹt."
+  },
+  {
+   "q": "Huang et al. (ICLR 2024) phát hiện điều gì khi GPT-4 tự review câu trả lời của mình mà không có phản hồi bên ngoài?",
+   "o": ["Độ chính xác giảm vì câu đúng bị đổi thành sai","Độ chính xác nhìn chung gần như không đổi","Độ chính xác tăng nhẹ sau mỗi vòng","Nó từ chối sửa bất kỳ câu trả lời nào"],
+   "a": 0,
+   "e": "Review chỉ có ích khi mang lại thông tin mới, như CRITIC cho thấy: mất phần lớn mức cải thiện khi bỏ bước kiểm chứng bằng tool."
+  },
+  {
+   "q": "Theo bài báo Plan-and-Act, hệ thống theo mô hình Manager nên đặt model mạnh nhất ở đâu?",
+   "o": ["Ở Manager/Planner","Ở Agent hiệu đính","Chia đều cho mọi Agent","Ở các Agent Executor"],
+   "a": 0,
+   "e": "Planner yếu là nút thắt nghiêm trọng nhất; phân rã sai thì mọi công việc phía sau đều hỏng."
+  },
+  {
+   "q": "Trong một Manager song song, vì sao settle_once phải lũy đẳng?",
+   "o": ["Để giảm tổng token của Manager mỗi vòng","Để hai thành công không kích hoạt tổng hợp hai lần","Để worker có thể sửa file test một cách an toàn","Vì bus thông điệp thường làm rơi thông điệp"],
+   "a": 1,
+   "e": "Nó chặn điều kiện tranh chấp, thường bằng khóa hoặc transaction, để chỉ thành công đã kiểm chứng đầu tiên được chấp nhận."
+  },
+  {
+   "q": "Phát biểu nào về MetaGPT là chính xác?",
+   "o": ["Nó dùng GroupChatManager để chọn người nói","Luồng điều khiển hoàn toàn ngang hàng như Swarm","Điều khiển theo pipeline SOP, nhưng kho thông điệp tách rời","Nó chia sẻ toàn bộ quỹ đạo giữa mọi vai trò"],
+   "a": 2,
+   "e": "MetaGPT là giả phi tập trung: chỉ tách rời ở cơ chế giao tiếp. Swarm mới là luồng điều khiển ngang hàng thật sự."
+  },
+  {
+   "q": "Trong thí nghiệm của Anthropic, 18 trên 30 Agent tạo nhánh Git trùng tên. Điều này minh họa kiểu lỗi nào?",
+   "o": ["Vòng lặp phản hồi mất kiểm soát","Nợ hiểu biết","Khuếch đại dây chuyền","Hội tụ đồng nhất"],
+   "a": 3,
+   "e": "Cùng model và scaffolding dẫn đến những quyết định giống hệt nhau; hãy đa dạng hóa model, ngữ cảnh và nguồn dữ liệu, và dùng namespace cùng quota."
+  }
+ ],
+ "thought": ["Một Code Reviewer kế thừa ngữ cảnh dùng chung của Requirements Analyst có thể vẫn tiếp cận tác vụ từ góc độ yêu cầu. Làm sao phát hiện và loại bỏ sự can nhiễu giữa các vai trò như vậy?","Năng lực của Manager đặt giới hạn trên cho cả hệ thống: nếu nó phân rã tác vụ sai, ngay cả các sub-agent mạnh nhất cũng thất bại. Làm sao hệ thống bảo đảm Manager tạo ra một cách phân rã hợp lý?","Tổ chức con người mắc các chứng giao tiếp kém, đùn đẩy trách nhiệm và xung đột mục tiêu. Những “bệnh tổ chức” nào dễ xuất hiện nhất trong một xã hội Agent, và phòng ngừa thế nào?","Hãy thiết kế một cơ chế dừng lan truyền hiệu quả cho các sub-agent song song, đạt được “một thành công, tất cả dừng”.","Khóa lạc quan chỉ xử lý xung đột ghi trên một file. Hãy thiết kế cơ chế quản trị hệ thống file xử lý được cả xung đột ngữ nghĩa xuyên file, ô nhiễm namespace và điểm lỗi đơn lẻ (ví dụ một Agent xóa sạch mọi thứ).","Trong cộng tác dựa trên thị trường (Pinchwork, RentAHuman), làm sao Agent thuê việc tự động đo được chất lượng bàn giao, ai phân xử tranh chấp, và làm sao thị trường ngăn bên cung cấp kém chất lượng đẩy bên tốt ra ngoài?","Nếu việc Agent thuê người qua RentAHuman trở nên phổ biến, con người sẽ đóng vai trò gì trong nền kinh tế Agent — chỉ làm những việc vật lý mà Agent không làm được?","Model gần với người đa năng hơn, và tranh luận đa Agent không vượt một Agent với cùng compute trong suy luận thuần văn bản. Vậy ưu thế thật sự của nhiều Agent nằm ở đâu?","Tâm trí hoàn toàn trong suốt của người Tam Thể dẫn tới trì trệ; thí nghiệm tư duy về kẹp giấy cho thấy hội tụ giết chết sự đa dạng. Một hệ đa Agent nên cân bằng giữa hiệu quả và sự đa dạng thế nào?","Cho một Coding Agent 30 bước so với 300 bước. Hãy thiết kế một cơ chế nhận biết ngân sách để giao được chức năng cốt lõi khi ngân sách nhỏ, và bổ sung lập kế hoạch, kiểm thử, review khi ngân sách lớn.","Mở rộng phép ánh xạ hệ điều hành của hệ đa Agent: bộ nhớ ảo và phân trang, quyền file, phát hiện deadlock và thuật toán lập lịch tương ứng với gì trong thế giới Agent? Khái niệm hệ điều hành nào không có tương ứng, và vì sao?"],
+ "cards": [
+  {
+   "f": "Phép thử thông tin thu thêm (Information-gain test)",
+   "b": "Nhiều Agent chỉ có ích khi chúng đưa vào thông tin mà một Agent đơn lẻ không thể có: kết quả thực thi, ảnh render, kiểm tra bằng tool, tìm kiếm phân kỳ."
+  },
+  {
+   "f": "Ngữ cảnh dùng chung và không dùng chung (Shared vs non-shared context)",
+   "b": "Dùng chung = kế thừa toàn bộ quỹ đạo (không mất thông tin, context phình); không dùng chung = các Agent cô lập trao đổi qua tham số tool, file dùng chung hoặc bus thông điệp."
+  },
+  {
+   "f": "Ba cấu trúc cộng tác (Three topologies)",
+   "b": "Ngang hàng (2-3 Agent bình đẳng lặp cải thiện), Manager/điều phối (planner trung tâm, Agent như tool), Phi tập trung/vũ đạo (Agent tự chuyển giao theo phán đoán riêng)."
+  },
+  {
+   "f": "Skill vs transfer_to_agent",
+   "b": "Khác biệt về kiến thức/quy trình/văn phong → Skill (thân thiện cache, ràng buộc yếu); quyền hạn/cô lập → Agent riêng cộng một cổng Harness cưỡng chế bằng code."
+  },
+  {
+   "f": "Agent = tiến trình (Agents = processes)",
+   "b": "Prefix = chương trình, quỹ đạo = bộ nhớ, LLM = CPU, runtime = kernel, tool call = syscall, spawn/cancel/list = fork/kill/ps (mô hình Actor)."
+  },
+  {
+   "f": "Bốn vùng VFS (Four VFS areas)",
+   "b": "Vùng nháp riêng, không gian làm việc dùng chung (cần khóa), tài nguyên ngoài được mount (có phân quyền, chậm, chủ yếu đọc), /skills tích hợp sẵn (chỉ đọc). Mặc định cô lập; truyền đường dẫn, không truyền nội dung."
+  },
+  {
+   "f": "Tầng điều khiển (Control plane)",
+   "b": "Thông điệp có phong bì, trạng thái qua thông điệp hoặc progress.md (phát hiện bị kẹt), dừng êm trước rồi mới cưỡng bức, lan truyền xuống cây spawn, và ngân sách token/đồng thời."
+  },
+  {
+   "f": "Loop Engineering",
+   "b": "Một bộ kiểm chứng, không phải model, quyết định khi nào công việc xong; bộ kiểm chứng là nút thắt. Model có thể đề xuất “xong” nhưng không thể tự phê duyệt."
+  },
+  {
+   "f": "Proposer-Reviewer",
+   "b": "Reviewer phán xét bằng chứng độc lập (test, ảnh chụp, dữ kiện) và không được đụng vào test hay cổng phát hành; tự sửa lỗi mà không có phản hồi bên ngoài thì gây hại."
+  },
+  {
+   "f": "Quy tắc của mô hình Manager (Manager pattern rules)",
+   "b": "Model mạnh nhất cho planner; Manager giữ chỉ mục file, không giữ nội dung; chốt ở thành công đầu tiên đã kiểm chứng, một cách lũy đẳng; hoặc viết workflow thành code."
+  },
+  {
+   "f": "A2A",
+   "b": "Giao thức Agent xuyên tổ chức: Agent Card để khám phá, các trạng thái vòng đời tác vụ, cộng tác mờ. MCP = Agent↔tool; A2A = Agent↔Agent."
+  },
+  {
+   "f": "Các kiểu lỗi (Failure modes)",
+   "b": "Xung đột file/ngữ nghĩa, lỗi dây chuyền, hội tụ đồng nhất, đùn đẩy trách nhiệm, vòng lặp mất kiểm soát, nợ hiểu biết — đối phó bằng khóa/worktree, kiểm tra độc lập, đa dạng hóa, ngân sách và sự hiểu biết."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 10 “Multi-Agent Collaboration”, PDF tr. 345–380.",
+  "Google DeepMind, <i>From AGI to ASI</i>, arXiv:2606.12683, 2026.",
+  "Gehring, J., et al., <i>RLEF: Grounding Code LLMs in Execution Feedback with Reinforcement Learning</i>, arXiv:2410.02089, 2025.",
+  "Lu, Z., et al., <i>WebGen-Agent: Enhancing Interactive Website Generation with Multi-Level Feedback and Step-Level Reinforcement Learning</i>, arXiv:2509.22644, 2025.",
+  "Anthropic Frontier Red Team, <i>Patterns and Problems in Emerging Multiagent Systems</i>, 2026-08-13. https://www.anthropic.com/research/multiagent-systems",
+  "Hewitt, C., Bishop, P., Steiger, R., <i>A Universal Modular ACTOR Formalism for Artificial Intelligence</i>, IJCAI 1973.",
+  "Osmani, Addy, <i>Loop Engineering: Designing Loops that Prompt Coding Agents</i>, 2026. https://addyosmani.com/blog/loop-engineering/",
+  "AMAP-ML, <i>LongHorizon-Harness</i> (bài báo, code và các quỹ đạo công khai), arXiv:2608.01964. https://arxiv.org/abs/2608.01964",
+  "Huang et al., <i>Large Language Models Cannot Self-Correct Reasoning Yet</i>, ICLR 2024.",
+  "Rajasekaran, P., <i>Harness Design for Long-Running Application Development</i>, Anthropic Engineering, 2026-03-24. https://www.anthropic.com/engineering/harness-design-long-running-apps",
+  "Tran, D., Kiela, D., <i>Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets</i>, arXiv:2604.02460, 2026.",
+  "Erdogan, L. E., et al., <i>Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks</i>, arXiv:2503.09572, 2025.",
+  "<i>Why Do Multi-Agent LLM Systems Fail?</i> (bộ phân loại kiểu lỗi MAST), 2025.",
+  "Stanford University và Google, <i>Generative Agents: Interactive Simulacra of Human Behavior</i>, 2023. https://github.com/joonspk-research/generative_agents",
+  "Wang, X., Zheng, S., Wu, H., et al., <i>Agentopia: Long-Term Life Simulation and Learning in Agent Societies</i>, arXiv:2606.07513, 2026. https://github.com/Neph0s/Agentopia"
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "id": "4-4",
+ "m": 4,
+ "t": "Quá nhiều tool: tổ chức &amp; khám phá",
+ "sub": "Quá một trăm tool, ngay cả model tốt nhất cũng chọn sai. Hãy cho model thấy ít hơn, và để Agent tự xin phần còn lại.",
+ "min": 18,
+ "lv": "Nâng cao",
+ "pg": "140-145",
+ "chips": [["Ngữ cảnh bị 5 server chiếm","~30%"],["Opus 4 có truy xuất","49% lên 74%"],["MCP-Zero giảm token","~98%"],["Cache hit (tối ưu)","~95%"]],
+ "learn": ["Vì sao số lượng tool lớn làm hại độ chính xác, tốn token và phá KV Cache","Nạp chỉ mục theo nhu cầu, phân nhóm phân cấp và lọc trước bằng truy xuất","Khám phá tool chủ động (MCP-Zero, tool search tool) với so khớp hai tầng","Cách nạp tool động mà không phá KV Cache","Vì sao Skill biến hé lộ dần thành mặc định"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","nhận ra thiếu năng lực"],
+   "skills": ["Danh mục Skill","tên + mô tả"],
+   "disc": ["discover_tools","meta-tool tìm tool"],
+   "l1": ["Tầng 1","khớp server"],
+   "l2": ["Tầng 2","khớp tool"],
+   "idx": ["Chỉ mục\nembedding","dựng offline"],
+   "ctx": ["Context","prefix tĩnh + phần đuôi"]
+  },
+  "e": {
+   "e_need": "nêu nhu cầu",
+   "e_l12": "server top-1",
+   "e_inject": "nối schema vào",
+   "e_ctx_agent": "thấy",
+   "e_skills": "đọc khi cần"
+  },
+  "g": {"g_match":"SO KHỚP PHÂN TẦNG"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Khi chính thư viện tool trở thành vấn đề",
+   "b": ["Phần hình thức (4.2) hỏi một năng lực nên có dạng gì; phần này hỏi model nên thấy bao nhiêu năng lực cùng lúc. Quá một trăm tool, ngay cả những model tiên tiến nhất cũng bắt đầu chọn sai. Trải phẳng tất cả vào ngữ cảnh (context) còn đốt token, và mỗi thay đổi trong bộ tool lại phá KV Cache.","Có ba tầng câu trả lời, tầng sau theo nhu cầu hơn tầng trước: tổ chức phân cấp và nạp theo nhu cầu (on-demand loading); khám phá tool chủ động (proactive tool discovery); và Skill, coi tool như tài liệu tham khảo để tra cứu."],
+   "key": "Riêng quy mô đã làm hại tính đúng đắn. Bản thân thư viện tool cũng phải được thiết kế.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"100+ tool?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chỉ mục",
+   "t": "Chỉ phơi bày một chỉ mục",
+   "p": "Năm MCP server có thể chiếm gần 30% context window 200K trước cả khi cuộc trò chuyện bắt đầu.",
+   "b": ["Chỉ năm MCP server đã có thể thêm hàng chục nghìn token định nghĩa tool, gần 30% của một context window 200K, trước khi cuộc trò chuyện bắt đầu.","Cách giảm thiểu của Cursor: đồng bộ mô tả tool vào một thư mục; mặc định Agent chỉ thấy một chỉ mục tên tool và truy vấn định nghĩa cụ thể khi cần. A/B test cho thấy tổng token của các tác vụ dùng tool MCP giảm 46.9%."],
+   "cv": ["~30%",null,null,null],
+   "gs": {
+    "a": ["ctx","e_ctx_agent"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"chỉ mục: -46.9%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Pi Agent",
+   "t": "Pi: tương thích MCP mà không phình vì MCP",
+   "p": "Agent có thể vẫn tương thích MCP mà không phải trả giá cho mọi định nghĩa MCP lúc khởi động không?",
+   "b": ["Pi Coding Agent cố ý để MCP ngoài phần lõi. Nó khuyến nghị đóng gói năng lực thành CLI tool kèm README, nạp theo nhu cầu qua Skill, còn MCP thì dùng được qua một extension.","Extension cộng đồng pi-mcp-adapter cho thấy giải pháp trung gian: model chỉ thấy một proxy tool khoảng 200 token, khám phá tool backend theo nhu cầu qua “tìm → xem định nghĩa → gọi,” và thậm chí chưa khởi động MCP server cho đến lần dùng đầu tiên."],
+   "key": "Dùng MCP làm giao thức và phơi bày mọi định nghĩa MCP lúc khởi động là hai quyết định riêng.",
+   "gs": {
+    "a": ["agent","ctx"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Phân cấp",
+   "t": "Tổ chức theo nguồn thông tin",
+   "p": "Một danh sách phẳng hàng trăm tool không cho model cấu trúc nào để tìm đúng nhóm.",
+   "b": ["Với hàng trăm tool, cấu trúc phân cấp hiệu quả hơn danh sách phẳng. Hãy phân loại theo loại nguồn thông tin và nêu cấu trúc này trong system prompt để LLM nhảy tới đúng nhóm.","Tool tìm kiếm (Search) chủ động tìm thông tin (web, knowledge base, tìm file). Tool đọc (Read) trích nội dung từ vị trí đã biết (trang web, tài liệu, truy vấn cơ sở dữ liệu). Tool phân tích (Parse) xử lý dữ liệu phi cấu trúc (OCR, phân tích video, chuyển giọng nói thành văn bản). Tool truy vấn (Query) truy cập nguồn có cấu trúc (API thời tiết, API chứng khoán, cơ sở dữ liệu công khai)."],
+   "gs": {
+    "a": ["ctx"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Search: web_search, kb_search, find_file","Read:   fetch_url, read_document, db_query","Parse:  image_ocr, analyze_video, transcribe","Query:  weather_api, stock_api, public_db"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Lọc trước",
+   "t": "Lọc trước bằng truy xuất",
+   "p": "Nạp mọi định nghĩa vừa phí token vừa cản trở việc chọn tool.",
+   "b": ["Thay vì nạp mọi định nghĩa, hãy lọc ra danh sách ứng viên theo độ tương đồng ngữ nghĩa trước rồi chỉ nạp những ứng viên đó. Trải phẳng hàng trăm tool vừa phí token vừa cản trở việc ra quyết định.","Thí nghiệm của Anthropic cho thấy cách truy xuất theo nhu cầu này nâng độ chính xác của Opus 4 trên benchmark dùng tool từ 49% lên 74%."],
+   "cv": [null,"74%",null,null],
+   "gs": {
+    "a": ["idx","ctx"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"49% lên 74%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chủ động",
+   "t": "Từ chọn thụ động đến khám phá chủ động",
+   "p": "Lọc trước chỉ khớp một lần với truy vấn ban đầu, nhưng nhu cầu mới lại xuất hiện giữa chừng.",
+   "b": ["Lọc trước chỉ khớp một lần, với truy vấn ban đầu. Nhưng “debug file này” có thể cần truy cập file, phân tích code và chạy lệnh mà không ai lường được lúc bắt đầu.","Khám phá chủ động: khi Agent gặp khoảng trống năng lực giữa chừng, nó nêu nhu cầu bằng ngôn ngữ tự nhiên và hệ thống nạp các tool phù hợp. MCP-Zero không nạp trước schema nào; Agent phát ra các yêu cầu như “GitHub server: search repositories and return metadata,” và trên khoảng 2,800 tool nó dùng ít hơn khoảng 98% token so với nạp toàn bộ. Phiên bản kỹ thuật phổ biến giữ vài tool cơ bản cộng một tool search tool, chẳng hạn Tool Search Tool của Anthropic trong Claude API."],
+   "cv": [null,null,"~98%",null],
+   "gs": {
+    "a": ["agent","disc","e_need"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"cần thống kê contributor"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "2 tầng",
+   "t": "So khớp hai tầng: server rồi tool",
+   "p": "Khớp một nhu cầu trực tiếp với hàng nghìn tool vừa chậm vừa nhiễu.",
+   "b": ["MCP nhóm tool theo server, giống ứng dụng trên điện thoại, nên việc so khớp chạy theo hai tầng. Với “Tôi cần thống kê contributor của một repo GitHub”: Tầng 1 chấm GitHub 0.92, File System 0.31, Finance 0.23, ArXiv 0.18, Weather 0.15 và chọn GitHub. Tầng 2 tìm trong 26 tool của GitHub: list_contributors 0.89, get_repo_stats 0.85, get_commit_history 0.67, search_repositories 0.41, create_issue 0.12, rồi trả về top 3.","Cách này thu hẹp hàng nghìn tool xuống hàng chục server × hàng chục tool, dựa trên một chỉ mục embedding dựng offline và cập nhật tăng dần. Nếu cả hai tầng đều dưới ngưỡng, hãy trả về “không tìm thấy” một cách tường minh để Agent diễn đạt lại, xoay xở bằng tool cơ bản, hoặc tạo tool mới (Chương 9)."],
+   "gs": {
+    "a": ["disc","l1","l2","e_l1","e_l12","idx","e_idx1","e_idx2"],
+    "d": [],
+    "m": [],
+    "bd": {"l1":"GitHub 0.92","l2":"list_contributors 0.89"}
+   },
+   "s": {"sc":"bars","items":[{"n":"T1 · GitHub","v":0.92,"t":"0.92","c":"ae"},{"n":"T1 · File System","v":0.31,"t":"0.31","c":"mu"},{"n":"T1 · Finance","v":0.23,"t":"0.23","c":"mu"},{"n":"T1 · ArXiv","v":0.18,"t":"0.18","c":"mu"},{"n":"T1 · Weather","v":0.15,"t":"0.15","c":"mu"},{"n":"T2 · list_contributors","v":0.89,"t":"0.89","c":"bl"},{"n":"T2 · get_repo_stats","v":0.85,"t":"0.85","c":"bl"},{"n":"T2 · get_commit_history","v":0.67,"t":"0.67","c":"bl"},{"n":"T2 · search_repositories","v":0.41,"t":"0.41","c":"mu"},{"n":"T2 · create_issue","v":0.12,"t":"0.12","c":"mu"}],"max":1,"cap":"Tầng 1 chọn server điểm cao nhất (GitHub); Tầng 2 trả về top 3 trong 26 tool của nó."}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "KV Cache",
+   "t": "Nạp động và KV Cache",
+   "p": "Nạp một tool mới tìm được vào system prompt làm vô hiệu toàn bộ cache.",
+   "b": ["Cách ngây thơ: đặt mọi schema (~50K token) vào system prompt; mỗi tool mới nạp làm vô hiệu toàn bộ cache, tỷ lệ hit khoảng 0% và lần nào cũng phải tính lại 50K token. Cách tối ưu: system prompt cố định ~2K token (vai trò, quy tắc, tool cốt lõi), một thanh trạng thái (status bar) ~200 token liệt kê tên các tool hiện có, và schema mới được nối vào cuối ngữ cảnh. Tỷ lệ hit khoảng 95%.","Điều này nay đã có sẵn: OpenAI Responses API có tool_search và defer_loading: true (schema được nối vào dưới dạng tool_search_output); Claude Code mặc định trì hoãn tool MCP qua các khối tool_reference; tool_search (BM25) của Codex CLI luôn bật."],
+   "ch": [["-","Schema trong prefix tĩnh: ~0% cache hit"],["+","Nối schema vào cuối: ~95% cache hit"]],
+   "cv": [null,null,null,"~95%"],
+   "gs": {
+    "a": ["l2","ctx","e_inject"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"prefix không đổi"}
+   },
+   "s": {"sc":"ba","al":"Ngây thơ","a":"Mọi schema (~50K token) nằm trong system prompt; mỗi tool mới làm vô hiệu toàn bộ cache.","at":["~0% cache hit","tính lại 50K token"],"bl":"Tối ưu","b":"System prompt cố định ~2K token, status bar ~200 token, schema mới nối vào cuối.","bt":["~95% cache hit","chỉ thêm ~200 token"]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ghim lại",
+   "t": "Ghim tại chỗ được nạp lần đầu",
+   "p": "Sau khi được khám phá, schema nên nằm ở đâu để các lượt sau vẫn hit cache?",
+   "b": ["“Nối vào cuối” chỉ xảy ra ở lượt khám phá. Sau đó schema nằm cố định trong quỹ đạo (trajectory), các tin nhắn sau được nối tiếp phía sau nó, và nó được phục vụ từ cache như lịch sử bình thường. Nạp lại nó vào cuối ở mỗi lượt sẽ khiến cache trở nên vô nghĩa.","Chỉ hai điều buộc phải tính lại: TTL của prompt cache hết hạn (tính lại toàn bộ prefix), và sửa, xóa hoặc đổi thứ tự các tool đã nạp (mất hiệu lực từ điểm đó trở đi). Vì vậy định nghĩa tool không còn bắt buộc nằm ở đầu, nhưng model phải được hậu huấn luyện (post-training) để hiểu các định nghĩa rải rác trong ngữ cảnh."],
+   "key": "Không bao giờ xóa hay đổi thứ tự các tool đã nạp; cache sẽ mất hiệu lực từ chỗ thay đổi trở đi.",
+   "gs": {
+    "a": ["ctx","e_ctx_agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 4-1",
+   "t": "Thí nghiệm 4-1: khám phá tool cho model 4B",
+   "p": "Với hơn 50K token schema, model 4B chọn sai tool hoặc quên tool.",
+   "b": ["Qwen3-4B truy cập 120+ tool trong các tác vụ liên lĩnh vực như giá cổ phiếu Apple + phân tích tin tức, tìm kiếm arXiv + tải bài báo, và thống kê contributor GitHub + trực quan hóa. Nhóm đối chứng: nạp mọi schema cùng lúc (hơn 50K token). Model 4B có thể chọn Web Search thay vì Yahoo Finance, hoặc quên tool.","Nhóm thí nghiệm: system prompt chỉ giữ web_search, code_interpreter và discover_tools; discover_tools trả về 3-5 ứng viên theo độ tương đồng embedding; schema được nối vào dưới dạng một tin nhắn user và status bar được cập nhật. Kỳ vọng: độ chính xác và tỷ lệ hoàn thành tăng mạnh, giữ cho model nhỏ dùng được với hàng trăm tool."],
+   "gs": {
+    "a": ["agent","disc","e_need","l1","l2","e_inject"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Khía cạnh","Nhóm đối chứng","Nhóm thí nghiệm"],"r":[["System prompt","Mọi schema của 120+ tool cùng lúc (hơn 50K token)","Chỉ web_search, code_interpreter, discover_tools"],["Lấy tool","Chọn từ toàn bộ danh sách","discover_tools trả về 3-5 ứng viên theo độ tương đồng embedding"],["Schema mới","Không có: mọi thứ đã nạp sẵn","Nối vào dưới dạng tin nhắn user; cập nhật status bar"],["Kết quả","✗ Có thể chọn Web Search thay Yahoo Finance, hoặc quên tool","✓ Kỳ vọng: độ chính xác và tỷ lệ hoàn thành tăng mạnh"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Skill",
+   "t": "Skill: khám phá thành tra cứu theo nhu cầu",
+   "p": "Cơ chế khám phá cần chỉ mục embedding, quản lý KV Cache và huấn luyện cho model yếu.",
+   "b": ["Cơ chế khai báo-khớp-nạp cần một chỉ mục embedding dựng offline, quản lý KV Cache và huấn luyện cho model yếu. Skill bỏ đi tiền đề rằng mọi tool đều là một định nghĩa chính thức. Lúc khởi động, Agent chỉ thấy một danh mục mỏng (vài trăm token tên và mô tả), chỉ đọc một sub-skill khi ngữ cảnh cần đến, rồi lần theo các tham chiếu xuống script hoặc tài liệu con.","Đây là cách con người dùng sổ tay: lần theo mục lục và tra đúng mục cần. Tool chuyên dụng cần cả một tầng truy xuất (chỉ mục, meta-tool, namespace, tool_search/tool_reference) mới làm được như vậy; Skill có sẵn hé lộ dần (progressive disclosure) theo mặc định. MCP cũng đang tiến tới việc phân phối skill qua MCP."],
+   "key": "Skill biến “chọn tool nào” thành “tra tài liệu nào,” mà không cần hạ tầng embedding.",
+   "gs": {
+    "a": ["skills","e_skills","agent"],
+    "d": [],
+    "m": ["l1","l2","idx"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: ba tầng theo nhu cầu",
+   "b": ["1) Tổ chức phân cấp và nạp theo nhu cầu: một chỉ mục thay cho mọi schema (-46.9% token), phân nhóm, lọc trước bằng truy xuất (49% lên 74%). 2) Khám phá chủ động: Agent khai báo khoảng trống giữa chừng, so khớp hai tầng server/tool, schema được nối vào cuối để giữ cache nóng. 3) Skill: danh mục mỏng, có sẵn hé lộ dần.","Tiếp theo là các mối quan tâm riêng của từng loại tool chủ động, bắt đầu với tool nhận thức."],
+   "gs": {
+    "a": ["ctx","disc","skills"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["100+ tool: chọn sai, tốn token, vỡ cache","Thiết kế chính thư viện tool"],["Định nghĩa chiếm ~30% context window","Chỉ phơi bày chỉ mục (−46.9%)"],["Danh sách phẳng hàng trăm tool","Tổ chức theo nguồn thông tin"],["Nạp mọi định nghĩa","Lọc trước bằng truy xuất (49% → 74%)"],["Nhu cầu xuất hiện giữa chừng","Khám phá chủ động (tool search)"],["Hàng nghìn tool cần so khớp","Hai tầng: server rồi tool"],["Tool mới phá cache","Nối schema vào cuối; ghim lại"],["Hạ tầng khám phá nặng nề","Skill: danh mục mỏng, tra khi cần"]]
+   }
+  }
+ ]
+}

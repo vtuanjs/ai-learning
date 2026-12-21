@@ -1,0 +1,202 @@
+{
+ "id": "8-1",
+ "m": 8,
+ "t": "Bốn giai đoạn huấn luyện",
+ "sub": "Pre-training xây thư viện, Mid-training lấp chỗ trống, SFT dạy giao thức, RL tinh chỉnh policy.",
+ "min": 16,
+ "lv": "Trung cấp",
+ "pg": "274-280",
+ "chips": [["Giai đoạn","4"],["Dữ liệu SFT","1K–hàng chục K"],["Chi phí RL so với SFT","10s–100s ×"],["Tham số LoRA","1-5%"]],
+ "learn": ["Pre-training, Mid-training, SFT và RL mỗi giai đoạn tối ưu điều gì và tốn bao nhiêu","Vì sao về mặt toán học SFT là cùng một bài toán với pre-training (cộng thêm che loss)","Hai điều kiện tiên quyết cho RL: hỗ trợ định dạng và hỗ trợ năng lực (pass@k)","Vì sao trong các thí nghiệm có đối chứng, SFT có xu hướng ghi nhớ còn RL có xu hướng khái quát hoá"],
+ "gt": {
+  "n": {
+   "pre": ["Pre-training","dự đoán token kế tiếp"],
+   "mid": ["Mid-training","phân phối mục tiêu"],
+   "sft": ["SFT","bắt chước demo"],
+   "rl": ["RL","tối đa hoá reward"],
+   "agent": ["Agent LLM","bộ não"],
+   "web": ["Văn bản web","hàng nghìn tỷ token"],
+   "dom": ["Ngữ liệu miền","+ dữ liệu duy trì"],
+   "demo": ["Cặp minh hoạ","input → output"],
+   "env": ["Môi trường\n+ reward","thử và sai"]
+  },
+  "e": {"e3":"định dạng ổn","d4":"reward"},
+  "g": {"g1":"NỀN TẢNG","g2":"ĐỊNH HÌNH HÀNH VI"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Một model, nhiều lỗ hổng khác nhau",
+   "b": ["Một model vừa pre-train xong thì uyên bác nhưng chưa thân thiện: hỏi nó một câu, nó có thể viết tiếp thêm những câu hỏi khác. Một model gần như không đọc được tiếng Hàn thì không thể sửa bằng cách dạy nó cách trả lời. Một model được fine-tuning trên số ít mẫu minh hoạ (demonstration) coi J/Q/K là 10 sẽ giảm hiệu năng khi các giá trị đó thay đổi lúc kiểm thử.","Mỗi lỗi nằm ở một chỗ khác nhau: nền tảng, giao thức (protocol) hay policy. Huấn luyện nhắm sai chỗ là phí tiền, và chi phí giữa các giai đoạn chênh nhau nhiều bậc độ lớn."],
+   "key": "Trước khi huấn luyện bất cứ thứ gì, hãy hỏi bạn đang lấp lỗ hổng nào và tín hiệu của giai đoạn nào lấp được nó.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"lỗ hổng nào?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Bản đồ",
+   "t": "Bản đồ bốn giai đoạn",
+   "p": "Năng lực phải được nạp vào trọng số, nhưng nền tảng, giao thức và policy cần dữ liệu, mục tiêu và chi phí khác nhau.",
+   "b": ["Chương này quay sang “bộ não” trong công thức và hỏi năng lực được nạp vào trọng số (weights) như thế nào. Việc phát triển năng lực model hiện đại thường có thể chia thành bốn phần: Pre-training đặt nền tảng chung, Mid-training lấp lỗ hổng kiến thức và năng lực trên phân phối mục tiêu, còn SFT và RL định hình hành vi theo yêu cầu đầu ra và mục tiêu nhiệm vụ.","Phép so sánh: Pre-training là giáo dục phổ thông, Mid-training là học chuyên sâu giáo trình chuyên ngành, SFT là thầy giáo làm mẫu cách giải bài, còn RL là tự giải bài và tinh chỉnh cách làm dựa trên kết quả."],
+   "key": "Hai mạch xuyên suốt chương: trong các thí nghiệm có đối chứng của chương, “SFT ghi nhớ, RL khái quát hoá”; và dữ liệu cùng môi trường quan trọng hơn thuật toán.",
+   "gs": {
+    "a": ["pre"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Pre-training","Giáo dục phổ thông: đặt nền tảng chung"],["Mid-training","Giáo trình chuyên ngành: lấp lỗ hổng kiến thức và năng lực"],["SFT","Thầy giáo làm mẫu cách giải bài"],["RL","Tự giải bài, tinh chỉnh cách làm theo kết quả"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Pre-train",
+   "t": "Pre-training: dự đoán token tiếp theo",
+   "p": "Ban đầu model hoàn toàn không có ngôn ngữ, kiến thức hay khả năng suy luận: nền tảng đến từ đâu?",
+   "b": ["Cho model xem phần đầu một đoạn văn và bắt nó đoán token tiếp theo: với “Thủ đô của Trung Quốc là”, nó nên gán xác suất cao cho “Bắc Kinh”. Khoảng cách giữa dự đoán và thực tế là loss; lặp lại việc này trên hàng nghìn tỷ token buộc model phải “tiêu hoá” ngữ pháp, kiến thức, logic và khả năng suy luận cơ bản.","Ý then chốt cần mang theo: đầu ra của model là một phân phối xác suất trên toàn bộ từ vựng, và huấn luyện là điều chỉnh phân phối đó. Bốn giai đoạn chỉ khác nhau ở điều gì được mong muốn và tín hiệu nào định nghĩa điều đó. Sau pre-training, model uyên bác nhưng chưa thân thiện: hỏi một câu, nó có thể viết tiếp thêm những câu hỏi khác."],
+   "key": "Pre-training là bước tốn kém nhất (thường hàng chục triệu đô la) và là nền móng của mọi năng lực về sau.",
+   "gs": {
+    "a": ["pre","web","d1"],
+    "d": [],
+    "m": [],
+    "bd": {"pre":"$$$$"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mid-train",
+   "t": "Mid-training: học tiếp trên dữ liệu mục tiêu",
+   "p": "Model nền chưa từng học ngôn ngữ hay lĩnh vực mục tiêu, và dạy nó cách trả lời không sửa được điều đó.",
+   "b": ["Nếu model gần như không đọc được tiếng Hàn, không biết các giao thức nội bộ của doanh nghiệp, hoặc chưa từng hình thành biểu diễn (representation) cho code và ngữ cảnh dài (long context) mà nhiệm vụ cần, thì dạy nó “cách trả lời” không sửa được. Mid-training giữ mục tiêu dự đoán token tiếp theo nhưng thu hẹp dữ liệu về lĩnh vực mục tiêu và trộn thêm dữ liệu duy trì (retention data) tổng quát để kiểm soát hiện tượng quên.","Nó còn được gọi là Continued Pre-training (CPT), Domain-Adaptive (DAPT) hay Task-Adaptive (TAPT) pre-training. Khác với SFT, nó thường tính loss trên toàn bộ tài liệu, nên hấp thụ được những khối kiến thức lớn, liên kết với nhau; một tập SFT hỏi–đáp nhỏ chỉ củng cố vài lối truy cập."],
+   "key": "Ưu tiên Mid-training cho kiến thức chuyên ngành lớn và ổn định; ưu tiên RAG khi kiến thức cần cập nhật được và truy được nguồn.",
+   "gs": {
+    "a": ["mid","dom","d2","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "SFT",
+   "t": "SFT = dự đoán token tiếp theo, dữ liệu mới",
+   "p": "Model đã pre-train thì trôi chảy nhưng lại viết tiếp câu hỏi thay vì trả lời theo định dạng được yêu cầu.",
+   "b": ["Về mặt toán học, SFT và pre-training là cùng một bài toán và tối thiểu hoá cùng một hàm loss. Chỉ khác hai điều: dữ liệu là các cặp “câu hỏi của người dùng → câu trả lời lý tưởng” được tuyển chọn, và loss chỉ tính trên phần trả lời (loss masking) — token của câu hỏi bị che để model học cách trả lời chứ không học cách hỏi.","Vì SFT tối đa hoá xác suất của mọi token trong câu trả lời đã gán nhãn, nó cực kỳ hiệu quả về mẫu (sample-efficient) với định dạng cố định (vài nghìn ví dụ là đủ) nhưng có thể quá khớp (overfit) các mẫu bề mặt khi độ bao phủ mỏng. Nó mã hoá kiến thức giao thức (protocol knowledge) — định dạng, văn phong, quy trình — chứ không phải một lượng lớn kiến thức dữ kiện."],
+   "gs": {
+    "a": ["sft","demo","d3","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"loss trên câu trả lời"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["sample = [Q Q Q Q | A A A A A]","loss_mask = [0 0 0 0 | 1 1 1 1 1]","loss = -sum(mask * log P(token))"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "LoRA",
+   "t": "LoRA: lựa chọn tiết kiệm mặc định",
+   "p": "Full fine-tuning phải lưu gradient và trạng thái optimizer cho hàng tỷ tham số, và có nguy cơ quên thảm khốc.",
+   "b": ["Full fine-tuning phải lưu gradient và trạng thái optimizer cho hàng tỷ tham số. LoRA đóng băng trọng số gốc và gắn thêm một “miếng vá” hạng thấp (low-rank) nhỏ, chỉ bằng 1%–5% số tham số, tiệm cận chất lượng của full fine-tuning trong khi ít làm xáo trộn model nền hơn, nhờ đó giảm nguy cơ quên thảm khốc (catastrophic forgetting).","Các quy tắc kinh nghiệm đã được kiểm chứng: áp LoRA lên mọi ma trận trọng số chính, đặc biệt là các lớp MLP (chỉ áp lên attention sẽ mất độ chính xác); dùng tốc độ học (learning rate) khoảng 10× so với full fine-tuning; dùng rank 64–256 cho SFT, nhưng rank 8–32 hoặc thậm chí 1 cho RL, vì mỗi vòng RL mang ít thông tin. Một máy chủ suy luận có thể nạp nhiều adapter để phục vụ đa người thuê (multi-tenant)."],
+   "key": "Sách coi LoRA là lựa chọn kỹ thuật mặc định cho mọi phương pháp hậu huấn luyện (post-training).",
+   "gs": {
+    "a": ["sft"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"LoRA r=64-256"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "SFT vs RL",
+   "t": "SFT và RL: hai mục tiêu khác nhau",
+   "p": "Demo SFT dạy J/Q/K = 10 và hiệu năng giảm khi giá trị thay đổi: mục tiêu nào chuyển giao tốt hơn?",
+   "b": ["SFT tối đa hoá xác suất (likelihood) của câu trả lời đã gán nhãn; RL tối đa hoá reward kỳ vọng. Trong GeneralPoints, số ít mẫu minh hoạ SFT coi J/Q/K là 10, và hiệu năng giảm khi các giá trị đó thay đổi lúc kiểm thử; chiến lược tính lại đáp án của RL chuyển giao tốt hơn ra ngoài phân phối (out-of-distribution).","SFT: giám sát ở mức token, hiệu quả mẫu cao, ổn định và nhanh. RL: quỹ đạo (trajectory) do policy tự sinh cộng reward vô hướng, thường tốn gấp hàng chục đến hàng trăm lần SFT, dễ dao động. Reward bị lệch cũng có thể khiến RL quá khớp — khẩu hiệu kia là một kết quả đo được, không phải định luật."],
+   "key": "SFT hợp nhất để củng cố định dạng/văn phong/quy trình; RL hợp để khái quát hoá sang tình huống mới và khám phá chiến lược tốt hơn.",
+   "cv": [null,null,"10s–100s ×",null],
+   "gs": {
+    "a": ["sft","rl","agent","e4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Khía cạnh","SFT","RL"],"r":[["Mục tiêu","Tối đa hoá xác suất của câu trả lời đã gán nhãn","Tối đa hoá reward kỳ vọng"],["Tín hiệu","Giám sát ở mức token","Quỹ đạo do policy tự sinh + reward vô hướng"],["Hiệu quả và chi phí","Hiệu quả mẫu cao","Thường tốn gấp hàng chục đến hàng trăm lần SFT"],["Độ ổn định","Ổn định và nhanh","Dễ dao động"],["GeneralPoints","⚠ Demo coi J/Q/K là 10; giảm khi giá trị đổi","✓ Tính lại đáp án, chuyển giao OOD tốt hơn"],["Hợp nhất cho","Củng cố định dạng, văn phong, quy trình","Khái quát hoá sang tình huống mới, khám phá chiến lược"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mode",
+   "t": "Mass-covering và mode-seeking",
+   "p": "Vì sao SFT và RL để lại phân phối đầu ra có hình dạng khác nhau, và hậu huấn luyện định hình thời điểm model hành động ra sao?",
+   "b": ["Một câu hỏi có thể có nhiều họ câu trả lời tốt, mỗi họ ứng với một đỉnh (mode) của phân phối. SFT theo maximum likelihood có xu hướng phủ rộng (mass-covering): trải xác suất lên mọi mode xuất hiện trong mẫu minh hoạ. RL với ràng buộc reverse-KL phổ biến có xu hướng bám đỉnh (mode-seeking): dồn xác suất vào vài mode có reward cao.","Hậu huấn luyện (post-training) còn định hình thời điểm model hành động. Các model coding họ GPT có thể đọc nhiều hơn trong repository trước khi sửa; các model họ Claude có thể khoanh vùng từ ít file hơn, triển khai, rồi dùng phản hồi từ test. Đó là một policy nằm trong tham số, cân nhắc giữa “đọc thêm một file” và “nộp rồi kiểm chứng”; Thí nghiệm 7-9 cho thấy hành vi này đổi theo model bên trong một harness giống hệt nhau."],
+   "gs": {
+    "a": ["sft","rl"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"phủ các mode","rl":"bám mode"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Online",
+   "t": "Phản hồi online mang lại gì",
+   "p": "Tín hiệu trực tiếp của SFT chỉ đến từ các demo đã ghi lại: phản hồi online (online feedback) cho RL thêm những cơ hội gì?",
+   "b": ["Thứ nhất, RL có thể đánh giá các ứng viên nằm ngoài một tập demo cố định — SimpleVLA-RL đã phát hiện động tác “push-cut” vốn không có trong mẫu minh hoạ của con người. Thứ hai, nó khai thác được những nhiệm vụ mà kiểm chứng dễ hơn tạo ra: đáp án toán có thể kiểm tra, code có thể test, chứng minh có thể kiểm chứng (thế mạnh của RLVR, và cũng là kẽ hở cho reward hacking).","Thứ ba, nó huấn luyện trên những trạng thái mà policy hiện tại thực sự đi qua. Bắt chước offline gặp vấn đề dịch chuyển hiệp biến (covariate shift): trong những thiết lập cụ thể, sai số trường hợp xấu nhất có thể tăng khoảng T² theo độ dài quỹ đạo, trong khi tổng hợp dữ liệu online có thể giảm nó xuống khoảng T. SFT nghiên cứu một tấm bản đồ có sẵn; RL dùng reward như la bàn để khám phá những lộ trình vượt ra ngoài bản đồ đó."],
+   "key": "Nhiều hệ thống dùng SFT để có điểm khởi đầu ổn định, rồi thêm RL khi reward và môi trường đã đáng tin cậy.",
+   "gs": {
+    "a": ["rl","env","d4"],
+    "d": [],
+    "m": [],
+    "bd": {"env":"tìm ra push-cut"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Ngoài tập demo","p":"Đánh giá các ứng viên mà tập demo cố định không có: SimpleVLA-RL tìm ra động tác “push-cut”.","t":"good"},{"h":"Kiểm chứng thay vì tạo ra","p":"Toán kiểm tra được, code test được, chứng minh kiểm chứng được: thế mạnh của RLVR, và kẽ hở cho reward hacking.","t":"bl"},{"h":"Trạng thái policy đi qua","p":"Offline, sai số xấu nhất có thể tăng ~T² trong thiết lập cụ thể; tổng hợp online còn ~T.","t":"pu"}]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Tiền đề",
+   "t": "Trước RL: hỗ trợ định dạng và năng lực",
+   "p": "RL bắt đầu trên một model xuất ra văn bản không parse được hoặc không bao giờ thành công, nên reward chẳng có gì để khuếch đại.",
+   "b": ["RL học từ reward trên chính đầu ra của model, nên phải có hai điều. Hỗ trợ định dạng (format support): nếu nhiệm vụ cần JSON hoặc tool call mà model xuất văn bản không parse được, reward không phân biệt được thành công với thất bại — vì thế mới có công thức quen thuộc “SFT trước, RL sau”. Hỗ trợ năng lực (capability support): lấy mẫu trên các nhiệm vụ tách riêng (held-out) và đo pass@1 cùng pass@k.","Nếu pass@1 thấp nhưng pass@k tăng theo k, policy tốt đã nằm trong phân phối nhưng có quá ít khối xác suất — RL có cái để khuếch đại. Nếu pass@k vẫn gần bằng 0, một nhóm GRPO chỉ có reward 0/1 ở cuối nhiều khả năng toàn số 0, lợi thế (advantage) trong nhóm biến mất, và bạn chỉ còn chờ khoảng 1/p lần thử để gặp may. Khi đó hãy chẩn đoán: thiếu kiến thức → Mid-training; năng lực không thể hiện được qua giao diện → SFT; có tiến triển một phần → reward từng phần hoặc học theo lộ trình (curriculum)."],
+   "key": "RL nâng xác suất của thành công đã có nhưng khó xảy ra; nó không thể tạo ra kiến thức từ một reward toàn số 0. Một model nền đủ mạnh (DeepSeek-R1-Zero) có thể bỏ qua SFT.",
+   "gs": {
+    "a": ["rl","env","d4","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"e3":"parse được không?"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["pass@k = 1 - (1 - p)^k","p = 0.05, k = 16  -&gt;  pass@16 ≈ 0.56   # illustrative"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: bản đồ của chương",
+   "b": ["Pre-training (chi phí rất cao) dạy ngôn ngữ và kiến thức thế giới; Mid-training (trung bình–cao) lấp lỗ hổng chuyên ngành và nền tảng, thường với loss trên mọi token; SFT (thấp, vài giờ đến vài ngày) cài đặt khả năng làm theo chỉ dẫn và giao thức đầu ra với loss chỉ trên phần trả lời; RL (cao) học chiến lược ra quyết định có thể chuyển giao bằng cách tối đa hoá reward kỳ vọng.","Trước mỗi lần chuyển giai đoạn, hãy hỏi đang thiếu gì: nền tảng, giao thức hay policy."],
+   "key": "Huấn luyện = định hình lại một phân phối xác suất. Các giai đoạn khác nhau ở điều gì được mong muốn và tín hiệu nào định nghĩa nó.",
+   "gs": {
+    "a": ["pre","mid","sft","rl","agent","e1","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Không có ngôn ngữ, kiến thức hay suy luận","Pre-training: dự đoán token tiếp theo ở quy mô lớn"],["Thiếu lĩnh vực, ngôn ngữ hoặc năng lực","Mid-training trên dữ liệu mục tiêu + trộn dữ liệu duy trì"],["Trôi chảy nhưng bỏ qua định dạng và chỉ dẫn","SFT trên (câu hỏi → câu trả lời), loss chỉ trên câu trả lời"],["Full fine-tuning quá tốn, dễ quên","LoRA: miếng vá hạng thấp, 1%–5% số tham số"],["Demo bị học thuộc, độ chính xác giảm khi luật đổi","RL tối đa hoá reward kỳ vọng; chuyển giao tốt hơn"],["Cần chiến lược ngoài tập demo","Phản hồi online: kiểm chứng, khám phá, trạng thái on-policy"],["RL trên đầu ra không parse được hoặc pass@k ≈ 0","Kiểm tra hỗ trợ định dạng và năng lực trước"]]
+   }
+  }
+ ]
+}

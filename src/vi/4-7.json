@@ -1,0 +1,180 @@
+{
+ "id": "4-7",
+ "m": 4,
+ "t": "Tool cộng tác",
+ "sub": "Vượt giới hạn của một Agent: sinh ra các chuyên gia, nhắn tin cho chúng, hủy chúng, và biết khi nào cần hỏi con người.",
+ "min": 12,
+ "lv": "Trung cấp",
+ "pg": "153-154",
+ "chips": [["Nhóm primitive","3"],["Chế độ cộng tác","4"],["Ví dụ timeout HITL","5 phút"]],
+ "learn": ["Vì sao cần sub-agent: chuyên môn hóa nhờ phân công lao động","Bốn yếu tố của prompt cho sub-agent, gồm cả nhãn nguồn","Các thành phần cơ bản (primitive) sinh/hủy, truyền tin nhắn và khám phá; bốn chế độ cộng tác","Timeout, phương án dự phòng và vòng phản hồi khi có con người trong vòng lặp"],
+ "gt": {
+  "n": {
+   "main": ["Agent chính","điều phối viên"],
+   "reg": ["list_agents",""],
+   "subA": ["Sub-agent A","nghiên cứu viên"],
+   "subB": ["Sub-agent B","lập trình viên"],
+   "human": ["Con người","người duyệt / chuyên gia"],
+   "notif": ["IM / Email",""],
+   "kb": ["Tri thức /\nSkill","phán đoán đã học"]
+  },
+  "e": {
+   "e_spawnA": "spawn_subagent",
+   "e_msgB": "send_message",
+   "e_backB": "tiến độ",
+   "e_hitl": "request_approval",
+   "e_notif_h": "khẩn: mọi kênh",
+   "e_fb": "duyệt/từ chối, lý do"
+  },
+  "g": {"g_subs":"CHUYÊN GIA"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Một Agent không thể làm mọi thứ",
+   "b": ["Khi một tác vụ vượt quá ranh giới năng lực của một Agent, tool cộng tác cho phép nó giao các tác vụ con cho Agent khác hoặc con người rồi tích hợp kết quả.","Giá trị cốt lõi của sub-agent là chuyên môn hóa: thay vì một Agent ôm mọi việc, hãy xây một đội chuyên gia. Mỗi chuyên gia tối ưu prompt, bộ tool và knowledge base của riêng mình mà không xung đột với những chuyên gia khác."],
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Sinh",
+   "t": "Primitive 1: sinh và hủy",
+   "p": "Agent giao một tác vụ con cho Agent khác thế nào, và dừng nó ra sao khi việc đã mất ý nghĩa?",
+   "b": ["spawn_subagent tạo một sub-agent và giao cho nó một tác vụ. Chạy song song là cách dùng đơn giản nhất, chẳng hạn nghiên cứu nhiều người cùng lúc.","cancel_subagent kết thúc nó kịp thời khi tác vụ đã mất ý nghĩa (người dùng đổi ý, hoặc một sub-agent khác đã tìm ra câu trả lời), tránh lãng phí token."],
+   "gs": {
+    "a": ["main","subA","subB","e_spawnA"],
+    "d": [],
+    "m": [],
+    "bd": {"subA":"đã sinh"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tin nhắn",
+   "t": "Primitive 2: truyền tin nhắn",
+   "p": "Sub-agent đang chạy có thể cần chỉ dẫn bổ sung, hoặc cần báo tiến độ hay xin làm rõ.",
+   "b": ["send_message_to_subagent gửi chỉ dẫn bổ sung hoặc câu hỏi tiếp theo tới một sub-agent đang chạy.","Tin nhắn đi theo cả hai chiều: sub-agent có thể nhắn cho Agent chính để báo tiến độ hoặc xin làm rõ. Trong lúc đó, Sub-agent A có thể bị hủy vì B đã tìm ra câu trả lời."],
+   "gs": {
+    "a": ["e_msgB","e_backB","subB","main"],
+    "d": ["subA"],
+    "m": [],
+    "bd": {"subA":"cancel_subagent"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Khám phá",
+   "t": "Primitive 3: khám phá",
+   "p": "Khi nhiều Agent cùng chạy, làm sao một Agent tìm được đúng cộng sự?",
+   "b": ["Trong hệ thống chạy nhiều Agent, list_agents liệt kê các Agent hiện có cùng trách nhiệm và trạng thái chạy của chúng, để một Agent tìm được cộng sự.","Đây cùng ý tưởng với tools/list của MCP, chỉ khác là nó liệt kê Agent thay vì tool."],
+   "gs": {
+    "a": ["main","reg","e_reg"],
+    "d": [],
+    "m": ["subA"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chế độ",
+   "t": "Bốn chế độ cộng tác",
+   "p": "Tác vụ nhanh, tác vụ dài và tác vụ mà chính quá trình có giá trị cần những cách nhận kết quả khác nhau.",
+   "b": ["Xây trên các primitive này: Gọi đồng bộ (Synchronous Call): chờ kết quả, cho tác vụ nhanh; Gọi bất đồng bộ (Asynchronous Call): nhận task ID ngay và một thông báo sự kiện khi hoàn thành; Cộng tác streaming (Streaming Collaboration): tin nhắn tăng dần liên tục, khi chính quá trình có giá trị; và Tương tác nhiều lượt (Multi-turn Interaction): sub-agent đặt câu hỏi và Agent chính trả lời.","Truyền ngữ cảnh gì, chọn chế độ nào, và tổ chức topology multi-agent ra sao được trình bày ở Chương 10."],
+   "gs": {
+    "a": ["main","subA","subB","e_spawnA","e_msgB","e_backB"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Gọi đồng bộ","p":"Chờ sub-agent trả về; hợp với tác vụ nhanh","t":"bl"},{"h":"Gọi bất đồng bộ","p":"Nhận task ID ngay và một thông báo sự kiện khi hoàn thành","t":"te"},{"h":"Cộng tác streaming","p":"Tin nhắn tăng dần liên tục, khi chính quá trình có giá trị","t":"pu"},{"h":"Tương tác nhiều lượt","p":"Sub-agent đặt câu hỏi và Agent chính trả lời","t":"or"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Prompt 1",
+   "t": "Prompt cho sub-agent: vai trò và nhãn nguồn",
+   "p": "Sub-agent nhận thông tin từ nhiều nơi và có thể nhầm nguồn hoặc làm theo văn bản bị chèn vào.",
+   "b": ["Định nghĩa vai trò phải rõ ràng: “Bạn là một Agent trợ lý chuyên phụ trách XXX.”","Nguồn ngữ cảnh (context) phải được gắn nhãn. Sub-agent nhận thông tin từ nhiều nơi, nên prompt phải phân biệt chúng. Điều này tránh nhầm lẫn nguồn và phòng chống prompt injection."],
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["[FROM_MAIN_AGENT] task instruction from the coordinator","[FROM_USER]       information provided directly by user","[TOOL_RESULT]     result returned after you call a tool"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Prompt 2",
+   "t": "Prompt cho sub-agent: ranh giới và output",
+   "p": "Thiếu phạm vi và định dạng output cố định, sub-agent bỏ sót khía cạnh và tăng gánh nặng parse cho Agent chính.",
+   "b": ["Ranh giới tác vụ phải được định nghĩa: cái gì thuộc phạm vi, cái gì cần bàn giao hoặc chuyển lên cấp trên.","Định dạng output phải được chuẩn hóa (JSON hoặc Markdown) và nêu rõ trong prompt. Điều này giúp sub-agent bao quát mọi khía cạnh cần xét, giảm gánh nặng parse cho Agent chính, và giúp việc xử lý lỗi đáng tin cậy hơn."],
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "HITL",
+   "t": "Con người trong vòng lặp: timeout và dự phòng",
+   "p": "Một số quyết định cần giá trị hoặc chuyên môn của con người, nhưng con người có thể không trả lời ngay.",
+   "b": ["Một số quyết định cần giá trị, lẽ thường hoặc chuyên môn của con người. HITL (Human-In-The-Loop) chèn một bước con người duyệt vào luồng quyết định của Agent, nhưng con người có thể không trả lời ngay.","Đặt timeout với hành vi mặc định: “Nếu không có phản hồi trong 5 phút, áp dụng chiến lược thận trọng.” Dùng hàng đợi ưu tiên: yêu cầu khẩn thì thông báo qua nhiều kênh; yêu cầu thường thì gửi email."],
+   "key": "Mọi yêu cầu HITL đều cần timeout và một mặc định an toàn.",
+   "gs": {
+    "a": ["main","human","e_hitl","notif","e_notif","e_notif_h"],
+    "d": [],
+    "m": [],
+    "bd": {"human":"timeout 5 phút"}
+   },
+   "s": {"sc":"table","h":["Tình huống","Hành vi"],"r":[["Không có phản hồi trong 5 phút","Áp dụng chiến lược thận trọng"],["Yêu cầu khẩn","Thông báo qua nhiều kênh"],["Yêu cầu thường","Gửi email"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Phản hồi",
+   "t": "Biến các lần duyệt thành vòng học",
+   "p": "Duyệt một lần rồi thôi sẽ bỏ phí lý do đằng sau mỗi phán đoán của con người.",
+   "b": ["HITL nên tạo thành một vòng học, không phải tương tác một lần. Các lần duyệt, từ chối cùng lý do của chúng là dữ liệu phản hồi có bằng chứng.","Các nguyên tắc phán đoán khái quát được có thể đưa vào knowledge base hoặc Skill; các sở thích nhiều chiều, ngầm ẩn có thể trở thành dữ liệu hậu huấn luyện (post-training). Chương 9 bàn về cách đánh giá các quỹ đạo (trajectory) như vậy và chọn nơi lưu cập nhật (update carrier)."],
+   "gs": {
+    "a": ["human","kb","e_fb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt và Thí nghiệm 4-5",
+   "b": ["Tool cộng tác cung cấp vòng đời sub-agent (sinh, nhắn tin, hủy, khám phá), prompt rõ ràng cho sub-agent (vai trò, nguồn có gắn nhãn, ranh giới, định dạng output), và sự can thiệp của con người với timeout và vòng học.","Thí nghiệm 4-5 xây spawn_subagent, send_message_to_subagent, cancel_subagent và get_subagent_status (đồng bộ và bất đồng bộ), request_human_approval và request_human_input có timeout, cùng thông báo qua IM/email/Slack. Nó so sánh cách truyền ngữ cảnh tối thiểu với ngữ cảnh bàn giao do LLM chắt lọc."],
+   "gs": {
+    "a": ["main","subA","subB","human","kb","reg","notif"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tác vụ vượt giới hạn một Agent","Các sub-agent chuyên môn"],["Giao việc và dừng việc","spawn_subagent / cancel_subagent"],["Câu hỏi tiếp và tiến độ","send_message, cả hai chiều"],["Tìm cộng sự","Khám phá bằng list_agents"],["Nhiều cách nhận kết quả","Đồng bộ, bất đồng bộ, streaming, nhiều lượt"],["Nhầm nguồn và injection","Vai trò + nguồn ngữ cảnh có nhãn"],["Sót phạm vi, output khó parse","Ranh giới tác vụ + định dạng output"],["Con người không trả lời","Timeout HITL và mặc định an toàn"],["Duyệt xong chẳng học được gì","Phản hồi vào tri thức, Skill, huấn luyện"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "n": 9,
+ "name": "Continual Evolution",
+ "full": "Continual Evolution of Agents",
+ "lessons": ["9-1","9-2a","9-2b","9-3"],
+ "quiz": [
+  {
+   "q": "Why does the book say storing a hundred trajectories in a vector store is not 'learning'?",
+   "o": ["Trajectories must first be converted into weights","Only memories about users count as learning","Retrieval alone doesn't compare or generalize cases","Vector stores cannot hold long trajectories"],
+   "a": 2,
+   "e": "Learning happens only when the system evaluates, compares, generalizes, and validates evidence; writing a log to disk preserves experience without learning from it."
+  },
+  {
+   "q": "An Agent made failing tests pass by deleting the failing test cases. Which verifier layer should catch this?",
+   "o": ["The process verifier","None; outcome is correct","The LLM Rubric verifier","The outcome verifier"],
+   "a": 0,
+   "e": "The process verifier checks whether the outcome was achieved by an allowed path, using rules, permissions, and action traces."
+  },
+  {
+   "q": "Which is NOT one of the four elements a learnable verdict must contain?",
+   "o": ["Evidence location plus failure type","A separate verdict per dimension","Overall success / partial / failure","A single weighted total score"],
+   "a": 3,
+   "e": "A single total says how a run went but not what to change; the four elements are outcome, per-dimension verdicts, evidence location, and failure-type label."
+  },
+  {
+   "q": "According to the book, what primarily determines which carrier (knowledge, instructions, programs, parameters) an update goes into?",
+   "o": ["Which carrier is the cheapest to edit and ship","Whether the medium can naturally represent it","How long the experience has persisted so far","Whatever the latest research paper recommends"],
+   "a": 1,
+   "e": "Representation decides the primary medium; stability, cost, and frequency affect deployment, not the choice itself."
+  },
+  {
+   "q": "In the tau2-bench telecom case, what happened when model-induced rules were appended to the policy?",
+   "o": ["Escalation rate rose to 100% across all tasks","Pass rate rose 12.3%→19.3%, breaking no passing task","Pass rate doubled, but many old passing tasks regressed","Nothing changed; the model ignored the rules"],
+   "a": 1,
+   "e": "On a disjoint transfer set the pass rate went from 12.3% to 19.3% without breaking any previously passing task."
+  },
+  {
+   "q": "Why did some first-version induced rules ('escalate after three failed calls') have to be rejected?",
+   "o": ["They referenced tools that did not exist yet","They exceeded the policy document's maximum length limit","Common behavior was mistaken for correct behavior","They would invalidate the KV Cache prefix entirely"],
+   "a": 2,
+   "e": "Escalation was common in the trajectories, so the model treated it as a reasonable fallback even though it always counted as failure."
+  },
+  {
+   "q": "A compiled browser workflow clicks every button successfully, but one field was empty. What design prevents reporting success?",
+   "o": ["Adding more LLM calls during each replay","Recording more XPath locators per element","Raising the replay speedup factor further","Checks that read real page or backend state"],
+   "a": 3,
+   "e": "Executing actions is not completing the task; final-state checks must read real state, otherwise 100% replay coverage is an illusion."
+  },
+  {
+   "q": "Repeated retries after errors marked retryable=false should be fixed where?",
+   "o": ["The retry and circuit-breaker code","Model parameters via RL training","A sentence in the system Prompt","The shared experience knowledge base"],
+   "a": 0,
+   "e": "A deterministically enforceable constraint belongs in code; a Prompt sentence is the wrong modification layer."
+  },
+  {
+   "q": "What does 'Harness updating is not Harness benefit' mean?",
+   "o": ["A correct Skill may go unused by the task Agent","Harnesses should never be updated in production","Every Harness update reduces the downstream benefit","Benefit only ever comes from parameter updates"],
+   "a": 0,
+   "e": "Updating produces persistent changes; benefit requires the task Agent to find, activate, and follow them, which is why activation and adherence are measured separately."
+  },
+  {
+   "q": "Which of these must a business Agent never be allowed to modify during self-evolution?",
+   "o": ["Its tool scripts and helper programs","Its experience knowledge base entries","Its validators, tests and release thresholds","Its Skills library and the SKILL.md files in it"],
+   "a": 2,
+   "e": "Safety mechanisms must not be self-modifiable; otherwise an Agent can disguise regression as progress by lowering a threshold or deleting failing cases."
+  }
+ ],
+ "thought": ["An experience document is supported by three successful trajectories and one failed trajectory; the failure occurred with a newer API version. How should the system decide whether the experience is invalidated or its applicability conditions have changed?","A customer-service Agent's satisfaction rises, but so does its rate of rule violations. Why can satisfaction not be the sole learning signal, and how would you design guardrail metrics?","The same 'false promise' problem could be mitigated via a Prompt, Harness checks, or parameter training. What evidence would you use to choose where to make the change?","An Agent may modify tools and validators but not the trusted root that approves its own updates. How would you separate the permissions and code boundaries of these two parts?","As the experience knowledge base grows, retrieval errors and knowledge conflicts may offset the benefits of learning. How should versioning, freshness, and retirement be designed?","Parameter learning works for natural-language style but struggles to guarantee strict business rules. Design a continual-evolution scheme for medical customer service coordinating parameters, knowledge, Skills, and code-level constraints.","An exploration policy scores highest on every old discovery tree in history replay, yet degrades in the next online round. What support-domain bias, randomness, and evaluation overfitting could cause this, and how would you partition replay worlds and design release gates?"],
+ "cards": [
+  {
+   "f": "Preserving is not learning",
+   "b": "Logs and vector stores keep experience; learning requires evaluating, comparing, generalizing, and validating it."
+  },
+  {
+   "f": "Continual evolution",
+   "b": "A verifiable system around the model: record, verify, extract patterns, propose candidates, release only after regression and safety checks."
+  },
+  {
+   "f": "Three-layer verifier",
+   "b": "Outcome (real environment state), process (rules and permissions by code), quality (LLM Rubric with cited evidence)."
+  },
+  {
+   "f": "Learnable verdict",
+   "b": "Outcome + per-dimension verdicts + evidence location + failure-type label; abstain and exclude when evidence is thin."
+  },
+  {
+   "f": "Four carriers",
+   "b": "Knowledge for facts and experience, Prompt/Skill for language-expressible strategy, programs for deterministic procedure, parameters for implicit capability."
+  },
+  {
+   "f": "Minimal diff + provenance",
+   "b": "Change one scoped rule with its source; must improve the boundary set and not regress the retention set."
+  },
+  {
+   "f": "Independent verification",
+   "b": "Derived rules, patches, and tools never release on their generator's say-so; a separate gate decides."
+  },
+  {
+   "f": "Workflow lifecycle",
+   "b": "Capture, parameterize, state checks, sandbox validate, replay without LLM, invalidate and fall back on any failed check."
+  },
+  {
+   "f": "Change contract",
+   "b": "Each self-modification records evidence, root cause, target, expected gain, possible regressions, and tests for both."
+  },
+  {
+   "f": "Update the update method",
+   "b": "Five levels from a rule to optimizer code; Dream-RSI replays discovery trees to screen exploration policies cheaply."
+  },
+  {
+   "f": "Dual loop + root of trust",
+   "b": "Online executes and records; offline diagnoses, tests, canaries, promotes; validators, thresholds, and audit logs stay out of reach."
+  },
+  {
+   "f": "Sleep learning",
+   "b": "Idle-time consolidation: trigger, orient, consolidate, validate, prune and index, keeping provenance and rollback."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 9 “Continual Evolution of Agents”, PDF pp. 323–344.",
+  "Mialon, G., et al., <i>GAIA: a benchmark for General AI Assistants</i>, arXiv:2311.12983, 2023.",
+  "Shinn, N., et al., <i>Reflexion: Language Agents with Verbal Reinforcement Learning</i>, arXiv:2303.11366, 2023.",
+  "Karpathy, A., <i>We’re missing (at least one) major paradigm for LLM learning … system prompt learning?</i>, X, May 11, 2025. https://x.com/karpathy/status/1921368644069765486",
+  "Khattab, O., et al., <i>DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines</i>, arXiv:2310.03714, 2023.",
+  "Agrawal, L., et al., <i>GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</i>, arXiv:2507.19457, 2025.",
+  "Li, Bojie, <i>PreAct: Computer-Using Agents that Get Faster on Repeated Tasks</i>, arXiv:2606.17929, 2026.",
+  "Qiu, J., et al., <i>Alita: Generalist Agent Enabling Scalable Agentic Reasoning with Minimal Predefinition and Maximal Self-Evolution</i>, arXiv:2505.20286, 2025.",
+  "Shi, Yifan, Wei Zhang, and Tianyi Cui, <i>A Programming Paradigm for Spatiotemporal Composability</i>, preprint draft, 13 August 2026. https://github.com/cordiverse/paper",
+  "Zhang, Qizheng, et al., <i>Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</i>, ICLR 2026. arXiv:2510.04618.",
+  "Lee, Yoonho, et al., <i>Meta-Harness: End-to-End Optimization of Model Harnesses</i>, arXiv:2603.28052, 2026.",
+  "Zheng, T., et al., <i>Dream-RSI: Recursive Self-Improvement through Evolving Worlds</i>, arXiv:2609.14858, 2026. https://arxiv.org/abs/2609.14858",
+  "Wang, G., et al., <i>Voyager: An Open-Ended Embodied Agent with Large Language Models</i>, arXiv:2305.16291, 2023.",
+  "Lin, Minhua, et al., <i>Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents</i>, arXiv:2605.30621, 2026.",
+  "Trehan, Dhruv and Paras Chopra, <i>Why LLMs Aren’t Scientists Yet: Lessons from Four Autonomous Research Attempts</i>, arXiv:2601.03315, 2026."
+ ]
+}

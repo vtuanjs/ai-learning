@@ -1,0 +1,173 @@
+{
+ "id": "7-3",
+ "m": 7,
+ "t": "Môi trường đánh giá",
+ "sub": "Cùng trạng thái ban đầu, cùng Agent, kết quả so sánh được — nếu không thì đó không phải thí nghiệm.",
+ "min": 10,
+ "lv": "Trung cấp",
+ "pg": "239-240",
+ "chips": [["Thành phần","5"],["Loại env Verifiers","4"],["Thuộc tính","Lặp lại được"]],
+ "learn": ["Năm thành phần mà mọi môi trường đánh giá (evaluation environment) lặp lại được đều cần","Vì sao tool phải nguyên tử và trạng thái phải đặt lại được","Môi trường gọi tool đơn giản hóa cách thiết lập bằng việc bỏ user simulator như thế nào","Bốn loại môi trường của Verifiers và khi nào dùng loại nào"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","đang được kiểm thử"],
+   "dataset": ["Dataset","1 bản ghi = 1 test case"],
+   "state": ["Trạng thái\nmôi trường","đặt lại được"],
+   "tools": ["Tools","nguyên tử, hai phía"],
+   "rubric": ["Rubric","kiểm tra + reward_basis"],
+   "protocol": ["Giao thức","thứ tự + kết thúc"],
+   "usersim": ["Người dùng\nmô phỏng","chỉ cho task HCI"]
+  },
+  "e": {"e_d":"ticket","e_u":"hội thoại","e_t":"gọi","e_ts":"thay đổi","e_r":"trạng thái cuối","e_p":"###STOP###"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Bài test không chạy lại được thì chẳng chứng minh gì",
+   "b": ["Khi đã chốt thước đo, điểm số vẫn vô nghĩa nếu lần chạy không lặp lại được. Nếu cơ sở dữ liệu và thiết bị không bắt đầu từ cùng một điểm mỗi lần, hoặc nếu người dùng mô phỏng được ứng biến bằng prompt tùy hứng, thì hai lần chạy của cùng một Agent không so sánh được với nhau, và khác biệt giữa hai Agent không phải là bằng chứng. Còn nếu một tool cấp cao lặng lẽ giải quyết toàn bộ task, điểm số không còn kiểm tra khả năng lập kế hoạch của Agent nữa.","Task viễn thông đã chứa mọi thứ mà một môi trường lặp lại được cần có. Đó là những phần nào, và điều gì hỏng khi thiếu một trong số đó?"],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"cùng input, cùng kết quả?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Lặp lại",
+   "t": "Một bộ máy chạy lại được",
+   "p": "Điều gì biến một lần chạy demo thành một thí nghiệm có thể chạy lại?",
+   "b": ["Khi đã chốt thước đo, câu hỏi tiếp theo là kiểm thử ở đâu. Môi trường đánh giá (evaluation environment) là một bộ máy có thể chạy lặp lại: với cùng trạng thái ban đầu, cùng một Agent phải cho ra kết quả so sánh được.","Lấy task viễn thông làm chuẩn tham chiếu, mọi thứ một môi trường lặp lại được cần đều đã có mặt — gồm năm thành phần."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Dataset",
+   "t": "Dataset: chính là file task",
+   "p": "Nếu người dùng mô phỏng được ứng biến bằng prompt thay vì được định nghĩa trong bản ghi test, các lần chạy sẽ không đối mặt với cùng một đối tác.",
+   "b": ["Trạng thái ban đầu, ticket cho Agent, đặc tả hành vi cho simulator và tiêu chí nghiệm thu được đóng gói trong một bản ghi. Một bản ghi là một test case.","Trong miền viễn thông, simulator được nạp user_scenario từ chính bản ghi đó — nên đối tác được định nghĩa bằng dữ liệu, không phải bằng prompt tùy hứng."],
+   "gs": {
+    "a": ["dataset","usersim","e_d","e_u"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Trạng thái",
+   "t": "Trạng thái môi trường phải đặt lại được",
+   "p": "Những thay đổi còn sót lại trên cơ sở dữ liệu và thiết bị khiến mỗi lần chạy bắt đầu từ một điểm khác nhau.",
+   "b": ["Trạng thái môi trường (environment state) là thông tin biến đổi trong lúc chạy: khách hàng, thuê bao, gói cước và hóa đơn trong cơ sở dữ liệu, cùng chế độ máy bay, roaming, tiết kiệm dữ liệu và dung lượng còn lại trên thiết bị.","Nó phải đặt lại (reset) được — initialization_actions chính là script reset. Tính chân thực đòi hỏi thay đổi trạng thái tuân theo logic nghiệp vụ; tính kiểm soát được đòi hỏi mọi lần chạy bắt đầu từ cùng một điểm."],
+   "gs": {
+    "a": ["state","e_s"],
+    "d": [],
+    "m": [],
+    "bd": {"state":"reset mỗi lần chạy"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Tools",
+   "t": "Tools: nguyên tử, ở cả hai phía",
+   "p": "Một tool làm quá nhiều sẽ nuốt mất phần lập kế hoạch và suy luận mà bạn muốn kiểm tra.",
+   "b": ["Agent gọi các thao tác phía nhà mạng (tra cứu khách hàng, kiểm tra mức dùng, nạp thêm dữ liệu, chuyển cho nhân viên); người dùng thao tác các công tắc trên thiết bị. Cả hai bộ tool đều nguyên tử (atomic) — không có tool kiểu “giải quyết sự cố kết nối của người dùng”.","Mức trừu tượng quá cao biến việc đánh giá thành kiểm tra một lần gọi hàm duy nhất: phần lập kế hoạch và suy luận bị chính tool hấp thụ mất."],
+   "key": "Nếu một tool đã giải được task, bạn đang đánh giá người viết tool chứ không phải Agent.",
+   "gs": {
+    "a": ["tools","e_t","e_ts"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Rubric",
+   "t": "Rubric và giao thức tương tác",
+   "p": "Thiếu các kiểm tra cố định và quy tắc kết thúc, một lần chạy không có điểm số hay điểm dừng xác định.",
+   "b": ["Rubric là bốn lớp kiểm tra trong evaluation_criteria cộng với quy tắc tổng hợp trong reward_basis.","Giao thức tương tác (interaction protocol) quy định thứ tự lượt và điều kiện kết thúc. Thông thường người dùng mô phỏng phát ra ###STOP###; ngoài ra còn có giới hạn số lượt, và người dùng có thể tự kết thúc cuộc hội thoại khi hết kiên nhẫn — bản thân việc giao tiếp kém hiệu quả đã bị tính là thất bại. Bỏ đi bất kỳ thành phần nào trong năm thì việc đánh giá không còn tạo thành một vòng lặp lặp lại được."],
+   "gs": {
+    "a": ["rubric","protocol","e_r","e_p"],
+    "d": [],
+    "m": [],
+    "bd": {"protocol":"giới hạn kiên nhẫn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chỉ có tool",
+   "t": "Môi trường chỉ có tool thì bỏ người dùng",
+   "p": "Task lập trình, phân tích dữ liệu và toán không có đối tác hội thoại nào để mô phỏng.",
+   "b": ["Sinh code, phân tích dữ liệu và toán không có đối tác hội thoại: Agent chỉ tương tác với tool, và tính đúng đắn được quyết định bằng kiểm chứng qua thực thi — không cần con người gán nhãn hay model chấm điểm.","Các môi trường này bỏ user simulator. Bốn thành phần còn lại có dạng đơn giản hơn: trạng thái là hệ thống file hoặc cơ sở dữ liệu, rubric là code kiểm thử, và giao thức trở thành “cứ gọi tool cho tới khi ra đáp án hoặc hết ngân sách lượt”."],
+   "gs": {
+    "a": ["tools","rubric"],
+    "d": [],
+    "m": ["usersim","e_u"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["run_python(\"def fib(n): ...\")","-&gt; {\"result\": [1,1,2,3,5,8]}","assert fib(10) == 55   # PASS","assert fib(0) == 0     # PASS","reward = 1.0"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Verifiers",
+   "t": "Verifiers: bốn loại môi trường",
+   "p": "Các môi trường khác nhau ở chỗ trạng thái có tồn tại qua các lượt không và có cần cô lập không.",
+   "b": ["Framework Verifiers phân tầng môi trường theo việc trạng thái có tồn tại qua các lượt không và có cần cô lập (isolation) không. SingleTurnEnv: không trạng thái, không tool — hỏi đáp một lượt, toán. ToolEnv: không trạng thái, tool nhiều lượt — tìm kiếm rồi tổng hợp. StatefulToolEnv: trạng thái được lưu lại — sửa một bản ghi trong cơ sở dữ liệu rồi kiểm chứng thay đổi. SandboxEnv: trạng thái + cô lập — chạy code và kiểm tra các file đầu ra.","Framework hỗ trợ lấy mẫu song song và cache quỹ đạo (trajectory); mọi quỹ đạo (quan sát, hành động, reward) đều được lưu để phân tích và phát lại. Vì tác dụng của một tool phụ thuộc vào trạng thái, khi thất bại tool nên trả về thông báo lỗi rõ ràng thay vì chỉ một cờ báo lỗi trơn, để Agent có thể điều chỉnh."],
+   "gs": {
+    "a": ["state","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"state":"lưu lại?","tools":"cô lập?"}
+   },
+   "s": {"sc":"table","h":["Loại môi trường","Trạng thái","Tool call","Ứng dụng điển hình"],"r":[["SingleTurnEnv","Không","Không","Hỏi đáp một lượt, bài toán"],["ToolEnv","Không","Nhiều lượt","Tìm kiếm + tổng hợp thông tin"],["StatefulToolEnv","Có","Nhiều lượt","Sửa bản ghi cơ sở dữ liệu"],["SandboxEnv","Có + cô lập","Nhiều lượt","Chạy code và kiểm thử"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Hai loại",
+   "t": "Kiểm chứng hành động và kiểm chứng hướng dẫn",
+   "p": "Chỉ kiểm tra trạng thái sẽ bỏ sót việc Agent có nói đúng điều cần nói với người dùng hay không.",
+   "b": ["Đánh giá gọi tool kiểm tra các thay đổi trạng thái quan sát được — nó kiểm chứng hành động. Đánh giá tương tác người–máy kiểm tra tính hợp lý của chiến lược giao tiếp — nó kiểm chứng sự hướng dẫn.","Trong ví dụ chuyến bay của τ-bench, người dùng nói “My flight has a problem”, Agent gọi lookup_booking(\"BK-98712\"), và cơ chế kiểm chứng kép yêu cầu cả DB booking.status == \"cancelled\" lẫn đoạn hội thoại chứa “refund $150” và “3-5 business days to arrive”."],
+   "gs": {
+    "a": ["usersim","agent","rubric","e_u"],
+    "d": [],
+    "m": [],
+    "bd": {"rubric":"DB + hội thoại"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Gọi tool (Verifiers)","li":["Kiểm tra thay đổi trạng thái quan sát được","Kiểm chứng hành động","Không cần con người hay LLM chấm"],"t":"bl"},{"h":"Tương tác người–máy (τ-bench)","li":["Kiểm tra tính hợp lý của chiến lược giao tiếp","Kiểm chứng sự hướng dẫn","Kiểm tra kép: DB booking.status == \"cancelled\" + hội thoại có “refund $150”"],"t":"pu"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: năm phần, một vòng lặp",
+   "b": ["Dataset, trạng thái môi trường, Tools, Rubric và giao thức tương tác — cộng thêm user simulator khi cần một đối tác — làm cho việc đánh giá lặp lại được.","Năm thành phần này là hệ quy chiếu để xem xét mọi benchmark khác."],
+   "gs": {
+    "a": ["agent","dataset","state","tools","rubric","protocol","usersim"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Lần chạy không lặp lại được thì vô nghĩa","Một bộ máy chạy lặp lại được"],["Đối tác được ứng biến","Dataset: một bản ghi = một test case"],["Mỗi lần chạy bắt đầu khác nhau","Trạng thái reset được (initialization_actions)"],["Một tool giải luôn cả task","Tool nguyên tử ở cả hai phía"],["Không có điểm số hay điểm dừng","Rubric + giao thức tương tác"],["Không có người dùng để mô phỏng","Môi trường chỉ có tool"],["Nhu cầu trạng thái, cô lập khác nhau","Bốn loại môi trường của Verifiers"],["Trạng thái che mất điều đã nói","Kiểm chứng cả hành động lẫn hướng dẫn"]]
+   }
+  }
+ ]
+}

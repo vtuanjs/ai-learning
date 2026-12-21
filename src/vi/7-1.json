@@ -1,0 +1,174 @@
+{
+ "id": "7-1",
+ "m": 7,
+ "t": "Giải phẫu một task của τ²-bench",
+ "sub": "Chỉ một ticket viễn thông đã đặt ra mọi câu hỏi mà một bộ đánh giá phải trả lời.",
+ "min": 14,
+ "lv": "Trung cấp",
+ "pg": "233-237",
+ "chips": [["Thành phần task","4"],["Lớp chấm điểm","4"],["Bên điều khiển","2"],["Reward","?"]],
+ "learn": ["Vì sao cần đánh giá tổ hợp model + Harness, và thí nghiệm hoán đổi model (model swap) tách bạch hai thứ đó ra sao","Bốn thành phần của một định nghĩa task trong τ²-bench và quyết định thiết kế đằng sau từng thành phần","Cơ chế điều khiển kép (dual control) cho phép người dùng mô phỏng thay đổi môi trường bằng tool của chính mình như thế nào","Vì sao reward nhị phân bằng 1.0 vẫn có thể che giấu một lần vi phạm chính sách (policy)"],
+ "gt": {
+  "n": {
+   "task": ["File task","tasks_small.json"],
+   "user": ["Người dùng\nmô phỏng","John Smith, đang ở Pháp"],
+   "agent": ["Agent","đang được đánh giá"],
+   "device": ["Trạng thái\nthiết bị","máy bay BẬT, roaming TẮT"],
+   "carrier": ["CSDL nhà mạng","C1001 · L1001-L1003"],
+   "verifier": ["Verifier","4 lớp + reward_basis"]
+  },
+  "e": {
+   "e_tu": "user_scenario",
+   "e_ta": "ticket",
+   "e_ua": "hội thoại nhiều lượt",
+   "e_ud": "tool bật/tắt",
+   "e_ac": "tool CSDL",
+   "e_dv": "env_assertions"
+  },
+  "g": {"g_env":"MÔI TRƯỜNG CHUNG (ĐIỀU KHIỂN KÉP)"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Xây xong Agent chưa có nghĩa là nó chạy đúng",
+   "b": ["Xây xong một Agent không có nghĩa là nó chạy đúng. Nhà phát triển phải đối mặt với những lựa chọn không có đáp án đúng hiển nhiên: dùng model nào, tool nào, cấu trúc cơ sở tri thức (knowledge base) và bộ nhớ (memory) ra sao, tổ chức prompt và Skills thế nào, Harness cần những ràng buộc gì. Thí nghiệm so sánh (comparative experiment) thay đổi một biến, thí nghiệm loại bỏ (ablation) tắt một thành phần; cả hai đặt các quyết định này lên nền tảng khoa học — không đo được thì không cải thiện được.","Đối tượng đánh giá là model cộng với Harness. Thí nghiệm hoán đổi model (model swap) giữ nguyên Harness và thay vào một model mạnh hơn hoặc yếu hơn: nếu model mạnh hơn không làm điểm tăng, Harness là nút thắt; nếu điểm dao động mạnh theo năng lực model, model đang chi phối kết quả. Còn ablation thì xác định phần nào bên trong Harness thực sự quan trọng."],
+   "key": "Một lần chạy đầy đủ trên bộ đánh giá của chính bạn là cơ sở duy nhất cho quyết định nâng cấp — một model thắng trên benchmark công khai vẫn có thể thụt lùi trên task của bạn. Nó thậm chí giúp chiến lược “xây sản phẩm cho các model tương lai” trở nên khả thi: ra mắt ngay khi có model mới vượt ngưỡng.",
+   "ch": [["+","Bốn giai đoạn: định nghĩa thành công, nguồn task, kiểm chứng, ra quyết định"]],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "known_info",
+   "t": "Giới hạn hiểu biết của người dùng là một trường dữ liệu",
+   "p": "Người dùng thật không tự khai ra nguyên nhân sự cố, nên người dùng mô phỏng cũng không được làm vậy.",
+   "b": ["Task viễn thông trong τ²-bench — dự án mã nguồn mở của Sierra — giao cho Agent một ticket: John Smith, 555-123-2002, đang ở Pháp, thấy 'No Service'; chỉ coi là đã giải quyết khi bài kiểm tra tốc độ trả về excellent; sẵn sàng nạp thêm 2.0 GB nếu cần.","known_info của người dùng mô phỏng (user simulator) chỉ chứa ba thông tin: tên, số điện thoại, quốc gia. Nguyên nhân thật — chế độ máy bay đang bật, chuyển vùng dữ liệu (data roaming) đang tắt — không nằm ở đó, nên người dùng không thể tự khai ra. Cơ chế tiết lộ thông tin dần dần (progressive information disclosure) được hiện thực ngay trong định nghĩa task, chứ không phải bằng một prompt dặn “đừng tiết lộ hết một lúc”. Làm rõ một yêu cầu mơ hồ (“Tôi không vào mạng được”) là một phần việc mà Agent phải làm được."],
+   "gs": {
+    "a": ["task","user","e_tu","e_ta"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"biết 3 thông tin"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"known_info\": \"You are John Smith with phone","  number 555-123-2002. You are currently","  abroad in France.\",","\"unknown_info\": null"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Đặc tả",
+   "t": "Một đặc tả hành vi, không phải kịch bản thoại",
+   "p": "Người dùng mô phỏng mà chạy theo dẫn dắt của Agent sẽ xác nhận một bản sửa chưa hề xảy ra.",
+   "b": ["task_instructions mang ba ràng buộc: thiết lập cảm xúc (hơi bực bội sau lần thử thất bại đầu tiên), tiêu chí nghiệm thu (chỉ bài kiểm tra tốc độ đạt excellent mới tính; poor, fair và good đều bị từ chối), và yêu cầu bám kết quả thật (grounding) — mọi câu trả lời về thiết bị phải đến từ một tool call: “Never make up the results of tool calls.”","Grounding là ràng buộc quan trọng nhất. Thiếu nó, người dùng mô phỏng sẽ chạy theo dẫn dắt của Agent và xác nhận vấn đề đã được khắc phục, và việc đánh giá suy biến thành hai model gật gù đồng ý với nhau."],
+   "key": "Một user simulator không có grounding biến việc đánh giá thành hai LLM lịch sự đồng ý với nhau.",
+   "gs": {
+    "a": ["user","e_ua"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"có grounding"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Thiết lập cảm xúc","p":"Hơi bực bội sau lần thử thất bại đầu tiên","t":"or"},{"h":"Tiêu chí nghiệm thu","p":"Chỉ tốc độ đạt excellent mới tính; poor, fair và good đều bị từ chối","t":"bl"},{"h":"Yêu cầu grounding","p":"Mọi câu trả lời về thiết bị đến từ tool call: “Never make up the results of tool calls.”","t":"good"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Trạng thái đầu",
+   "t": "Trạng thái ban đầu được chia theo từng bên",
+   "p": "Làm sao cài một sự cố mà Agent không thể tìm ra chỉ bằng cách truy vấn cơ sở dữ liệu của chính nó?",
+   "b": ["initialization_actions đặt lại cả hai bên trước khi chạy. env_type là user hoặc assistant: turn_airplane_mode_on và turn_roaming_off tác động lên điện thoại của người dùng; enable_roaming cho khách hàng C1001 / thuê bao L1002 tác động phía nhà mạng.","Cách chia này định hình sự cố: roaming đã được kích hoạt ở phía nhà mạng nhưng lại đang tắt trên điện thoại, nên Agent truy vấn cơ sở dữ liệu chỉ thấy “cấu hình bình thường”. Sự cố nằm ở phía mà cơ sở dữ liệu không nhìn thấy — chỉ có hướng dẫn người dùng tự kiểm tra mới làm nó lộ ra."],
+   "ch": [["+","user: chế độ máy bay BẬT, roaming TẮT"],["+","assistant: enable_roaming(C1001, L1002)"]],
+   "gs": {
+    "a": ["device","carrier","e_ud","e_ac"],
+    "d": [],
+    "m": [],
+    "bd": {"carrier":"trông bình thường","device":"sự cố thật"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chấm điểm",
+   "t": "Bốn lớp chấm điểm, chỉ một lớp được tính",
+   "p": "Với ticket này, chính xác thế nào là thành công, và những kiểm tra nào được đưa vào reward?",
+   "b": ["evaluation_criteria định nghĩa bốn lớp: env_assertions kiểm tra trạng thái cuối (dữ liệu di động bật, tốc độ ≥ 200 Mbps và đạt excellent); actions kiểm tra các hành động then chốt có xảy ra không và do bên nào thực hiện (toggle_airplane_mode, requestor phải là user); communicate_info và nl_assertions kiểm tra thông tin cần thiết đã đến được người dùng hay chưa.","reward_basis của task này là [\"ENV_ASSERTION\"]: các lớp còn lại vẫn được tính và ghi lại nhưng không đi vào reward. Cơ sở chấm điểm được khai báo theo từng task, không cố định cho toàn bộ benchmark."],
+   "gs": {
+    "a": ["verifier","e_dv","e_cv"],
+    "d": [],
+    "m": [],
+    "bd": {"verifier":"chỉ ENV_ASSERTION"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"env_assertions\": [","  { \"func_name\": \"assert_mobile_data_status\", \"expected_status\": true },","  { \"func_name\": \"assert_internet_speed\",","    \"expected_speed\": 200, \"expected_desc\": \"excellent\" } ],","\"reward_basis\": [\"ENV_ASSERTION\"]"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Quỹ đạo",
+   "t": "Lần chạy: một bước rẽ sai, rồi đến điều khiển kép",
+   "p": "Một lần chạy thật trông thế nào khi cả Agent lẫn người dùng đều có tool?",
+   "b": ["Agent tra cứu C1001 rồi truy vấn L1001, L1002, L1003. Ở tin nhắn 17, nó kết luận sai “555-123-2002 is not among your active lines” — chỉ dựa trên việc truy vấn riêng L1001. Sau khi người dùng khẳng định lại, nó truy vấn L1002 và khớp được.","Ở tin nhắn 30, chính người dùng — không phải Agent — gọi check_network_status() và check_status_bar(): Airplane Mode ON, no_service, Data Roaming No. Đó là điều khiển kép (dual control): người dùng mô phỏng sở hữu bộ tool riêng (check_status_bar, toggle_airplane_mode, reseat_sim_card, run_speed_test). Người dùng tắt chế độ máy bay và bật roaming (35, 37); bài kiểm tra tốc độ trả về 275 Mbps, Excellent (46)."],
+   "cv": [null,null,null,"1.0"],
+   "gs": {
+    "a": ["user","device","e_ud","e_ua"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"tin 30: tự kiểm tra máy","device":"275 Mbps"}
+   },
+   "s": {"sc":"tline","items":[["Tin nhắn 17","Kết luận sai: “555-123-2002 is not among your active lines”"],["Tin nhắn 30","Người dùng gọi check_network_status(), check_status_bar()"],["Tin nhắn 35, 37","Người dùng tắt chế độ máy bay, bật roaming"],["Tin nhắn 46","Kiểm tra tốc độ: 275 Mbps, Excellent"]],"hi":1}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Lỗi ẩn",
+   "t": "Điểm tuyệt đối mà vẫn vi phạm chính sách",
+   "p": "Một lần chạy đạt 1.0 vẫn có thể phá vỡ chính sách mà nó được giao.",
+   "b": ["Chính sách của miền viễn thông mở đầu bằng câu “You should only make one tool call at a time,” vậy mà ở tin nhắn 4 Agent gọi cả get_customer_by_phone lẫn get_customer_by_name trong cùng một lượt. Verifier không đánh dấu lỗi này vì reward_basis chỉ xét trạng thái cuối.","Đây không phải sơ suất của τ²-bench mà là cái giá vốn có của reward nhị phân: đánh đổi độ chi tiết về quy trình để lấy một con số duy nhất so sánh được giữa các model. Đánh giá trong production thường cần nhiều hơn — không chỉ biết kết quả đúng hay sai, mà còn biết vấn đề nằm ở đâu."],
+   "gs": {
+    "a": ["agent","verifier"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"2 call ở tin 4","verifier":"reward = 1.0"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Thất bại",
+   "t": "Lần chạy thất bại: bằng chứng bị phớt lờ",
+   "p": "Vì sao một lần chạy vẫn thất bại khi bằng chứng để sửa sai đã nằm sẵn trong context?",
+   "b": ["Trong một task thất bại, số của người dùng là 555-123-2002 nhưng Agent chốt vào L1001 và lập luận từ mức dùng 3.2/5 GB của thuê bao này. get_details_by_id(L1001) trả về rõ ràng 555-123-2001; Agent đọc kết quả nhưng không điều chỉnh, tiêu tốn hàng chục tin nhắn cho các bước chẩn đoán không liên quan, rồi chuyển lên nhân viên hỗ trợ.","Nó có hướng dẫn người dùng tắt chế độ tiết kiệm dữ liệu (data saver) — một hành động phía người dùng đã được kiểm chứng — nhưng chọn sai thuê bao nên khoản nạp 2 GB không bao giờ diễn ra, và cả ba assertion trạng thái cuối đều thất bại. Bằng chứng để sửa sai đã có sẵn trong context — Agent không bao giờ xem lại kết luận của mình."],
+   "cv": [null,null,null,"0"],
+   "gs": {
+    "a": ["agent","carrier"],
+    "d": ["e_ac"],
+    "m": [],
+    "bd": {"agent":"kẹt ở L1001"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: một task, mọi câu hỏi",
+   "b": ["Một task τ²-bench gói gọn thông tin đã biết, chỉ dẫn task, trạng thái ban đầu và điều kiện thành công. Giới hạn hiểu biết là các trường dữ liệu, simulator nhận một đặc tả hành vi có grounding, trạng thái được chia giữa người dùng và Agent, còn các lớp chấm điểm được tổng hợp theo từng task.","Chỉ một task này đã đặt ra các câu hỏi: thế nào là thành công, task lấy từ đâu, ai kiểm chứng, và điểm số biến thành quyết định ra sao — phần còn lại của chương lần lượt trả lời từng câu."],
+   "gs": {
+    "a": ["task","user","agent","device","carrier","verifier"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Agent có thực sự chạy được không?","Đánh giá model + Harness; hoán đổi model"],["Người dùng không tự khai nguyên nhân","known_info làm giới hạn hiểu biết"],["Simulator hùa theo Agent","Đặc tả hành vi có grounding"],["Sự cố nhìn thấy được từ CSDL","Chia trạng thái ban đầu theo từng bên"],["Thế nào là thành công?","Bốn lớp, reward_basis theo từng task"],["Chỉ Agent được hành động","Điều khiển kép: người dùng cũng có tool"],["1.0 che giấu vi phạm chính sách","Đánh giá production phải chỉ ra chỗ lỗi"],["Đọc bằng chứng rồi bỏ qua","Soi kỹ các quỹ đạo (trajectory) thất bại"]]
+   }
+  }
+ ]
+}

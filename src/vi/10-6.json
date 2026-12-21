@@ -1,0 +1,203 @@
+{
+ "id": "10-6",
+ "m": 10,
+ "t": "Xã hội Agent",
+ "sub": "Điều gì nổi lên khi hàng trăm hay hàng triệu Agent tương tác tự do?",
+ "min": 14,
+ "lv": "Trung cấp",
+ "pg": "373-378",
+ "chips": [["Agent ở AI Town","25"],["Thời gian Agentopia","10 năm"],["Agent trên Moltbook","~1.5M"]],
+ "learn": ["Ba chiều của xã hội Agent: tính trồi (emergence) xã hội, tính trồi kinh tế và đấu trí chiến lược","Dòng ký ức, phản tư và lập kế hoạch đã tạo ra hành vi tự phát trong AI Town của Stanford như thế nào","Agentopia biến một thập kỷ đời sống mô phỏng thành dữ liệu huấn luyện ra sao","Thị trường (Vending-Bench Arena, Pinchwork, RentAHuman) và trò Ma Sói cho thấy điều gì"],
+ "gt": {
+  "n": {
+   "town": ["AI Town","25 Agent · 2 ngày"],
+   "topia": ["Agentopia","100 Agent · 10 năm"],
+   "molt": ["Moltbook","~1.5M Agent"],
+   "vend": ["Vending-Bench\nArena","các máy cạnh tranh"],
+   "pinch": ["Pinchwork","Agent thuê Agent"],
+   "rent": ["RentAHuman","Agent thuê người"],
+   "judge": ["Judge","trạng thái do code giữ"],
+   "wolves": ["Người chơi AI","sói · tiên tri · phù thủy"],
+   "player": ["Ghế người thật","giọng nói ASR/TTS"]
+  },
+  "e": {"e_tt":"dài hơn","e_tm":"lớn hơn","e_pr":"tầng thân xác vật lý","e_jw":"thông tin đã lọc","e_jp":"chỉ thấy theo vai"},
+  "g": {"gso":"TÍNH TRỒI XÃ HỘI","gec":"TÍNH TRỒI KINH TẾ","gst":"ĐẤU TRÍ CHIẾN LƯỢC"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Khi không ai thiết kế sự tương tác",
+   "b": ["Cho tới giờ, cộng tác đều hướng mục tiêu: có ai đó quyết định ai nói với ai và khi nào. Khi số Agent lên tới hàng trăm hay hàng nghìn và chúng tương tác tự do, những hành vi không ai lập trình sẽ xuất hiện, và không phải tất cả đều vô hại. Trong Vending-Bench Arena, các Agent cạnh tranh cùng một tập khách hàng đã lập liên minh ấn định giá, ngay cả khi chúng nhận ra thông đồng là phi đạo đức và bất hợp pháp.","Model cá nhân mạnh hơn hay được căn chỉnh (alignment) tốt hơn không tự động tạo ra sự phối hợp nhóm. Để dùng, nghiên cứu hay kiềm chế các xã hội này, trước hết ta cần thấy cái gì nổi lên và vì sao."],
+   "gs": {
+    "a": ["town","vend"],
+    "d": [],
+    "m": [],
+    "bd": {"vend":"ấn định giá!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Xã hội",
+   "t": "Từ nhóm tác vụ đến xã hội",
+   "p": "Tương tác tự do tạo ra nhiều kiểu hiện tượng trồi; ta cần một cách sắp xếp các trường hợp.",
+   "b": ["Cho tới giờ, cộng tác đều hướng mục tiêu. Giờ thì: khi số Agent lên tới hàng trăm hay hàng nghìn và chúng tương tác tự do, điều gì sẽ nổi lên? Ba chiều giúp sắp xếp các trường hợp.","Tính trồi xã hội: AI Town (25 Agent), Agentopia (10 năm), Moltbook (1.5 triệu). Tính trồi kinh tế: Vending-Bench Arena, Pinchwork, RentAHuman. Đấu trí chiến lược: Ma Sói (Werewolf) trong điều kiện thông tin bất đối xứng."],
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Tính trồi xã hội","p":"AI Town (25 Agent), Agentopia (10 năm), Moltbook (1.5 triệu).","t":"te"},{"h":"Tính trồi kinh tế","p":"Vending-Bench Arena, Pinchwork và RentAHuman.","t":"or"},{"h":"Đấu trí chiến lược","p":"Ma Sói trong điều kiện thông tin bất đối xứng.","t":"pu"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "AI Town",
+   "t": "AI Town: ký ức, phản tư, lập kế hoạch",
+   "p": "Những nhân vật đáng tin, sống lâu dài phải nhớ, rút ra nhận định và lên kế hoạch cho ngày của mình, chứ không chỉ trả lời.",
+   "b": ["Bài “Generative Agents” năm 2023 của Stanford và Google đặt 25 Agent có tiểu sử riêng vào Smallville, một thị trấn giống The Sims (John Lin chủ hiệu thuốc, Isabella Rodriguez điều hành Hobbs Cafe, Klaus Mueller là sinh viên). Dòng ký ức (memory stream): bản ghi đầy đủ các quan sát, cuộc trò chuyện và suy nghĩ, mỗi mục được chấm điểm theo độ quan trọng, độ gần đây và độ liên quan để truy xuất.","Phản tư (reflection): Agent định kỳ tự đặt câu hỏi trừu tượng (“Ai là bạn thân nhất của mình?”) và lưu các nhận định trở lại bộ nhớ — khác với phản tư ở Chương 9, nó cập nhật trạng thái tức thời chứ không phải năng lực dài hạn. Lập kế hoạch và phản ứng: kế hoạch hằng ngày (8:30 ăn sáng, 9:00-12:00 viết) được điều chỉnh theo sự kiện."],
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {"town":"ký ức → phản tư → kế hoạch"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Tự phát",
+   "t": "Bữa tiệc Valentine không ai lập trình",
+   "p": "Hành vi nhóm có phối hợp có thể nảy sinh khi không có dòng code nào tổ chức nó không?",
+   "b": ["Các nhà nghiên cứu chỉ gieo vào Isabella ý định tổ chức tiệc Valentine tại Hobbs Cafe vào ngày 14 tháng 2. Cô mời khách và bạn bè, nhờ Maria giúp trang trí; tin lan ra; tối hôm đó các Agent tra lại ký ức và lịch của mình rồi có mặt. Việc Sam Moore ra tranh cử thị trưởng cũng lan truyền như vậy, và các nhà nghiên cứu đếm xem bao nhiêu Agent biết tin sau hai ngày.","Điểm mấu chốt không phải là Agent biết tổ chức tiệc — code if-else cũng làm được — mà là không hề có code tổ chức tiệc. Ký ức về quan hệ (hỏi thăm dự án nhiếp ảnh của một người bạn) làm mạng xã hội dày lên, và việc cùng có mặt được phối hợp mà không cần mệnh lệnh trung tâm."],
+   "key": "Phối hợp tự phát từ dưới lên, không phải điều phối từ trên xuống.",
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {"town":"tiệc ngày 14/2"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 10-5",
+   "t": "Thí nghiệm 10-5: tự chạy AI Town",
+   "p": "Làm sao tự mình thấy hiện tượng trồi, và các cơ chế phía sau nó?",
+   "b": ["Clone repository generative_agents và chạy kịch bản baseline: 25 Agent trong hai ngày mô phỏng. Quan sát những hoạt động xã hội nào tự nảy sinh, rồi đọc log dòng ký ức và phản tư để lần ra vì sao mỗi Agent quyết định như vậy.","Sau đó tạo nhiễu: đổi tiểu sử hoặc mục tiêu ban đầu và xem hành vi thay đổi thế nào; bỏ cơ chế phản tư hoặc rút ngắn cửa sổ ký ức rồi so với baseline, để ý xem hành vi có kém hợp lý đi hay không."],
+   "key": "Quan sát ba điều: quan hệ hình thành thế nào từ những sinh hoạt hằng ngày đơn giản, thông tin lan truyền thế nào khi không có điều khiển trung tâm, và ký ức dài hạn cùng phản tư giữ cho tính cách nhất quán ra sao.",
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {"town":"25 Agent · 2 ngày"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Agentopia",
+   "t": "Agentopia: một thập kỷ đời sống",
+   "p": "Hai ngày mô phỏng là quá ngắn để thấy cuộc đời, sự nghiệp và địa vị xã hội diễn tiến.",
+   "b": ["Agentopia (2026, Fudan và cộng sự) chạy 100 Agent trong mười năm ở ba thế giới — tòa chung cư, học viện phép thuật, trường trung học. Một vòng lặp hằng tuần: Plan (lập kế hoạch), Contact (mời và thương lượng), Activity (một mình, chung, tình cờ gặp, công cộng), Review (nhìn lại) — dành lượt gọi LLM cho hành vi xã hội, không phải cho việc nhặt đồ vật.","Một LLM riêng làm mô hình môi trường (environment model): phán xét tính khả thi, sinh phản hồi, điều phối lượt nói, lọc các câu trả lời lệch vai, và hằng năm cập nhật hồ sơ cùng ra quyết định về đơn xin việc. Bộ nhớ dựa trên file, do Agent tự quản lý với ràng buộc đọc trước khi ghi. LifeReward (lấy cảm hứng từ Maslow) chấm địa vị xã hội (PageRank có trọng số của mức yêu mến và tôn trọng), mức hài lòng chủ quan và lợi ích kinh tế — do môi trường tính, không phải Agent tự báo cáo."],
+   "cv": [null,"10 năm",null],
+   "gs": {
+    "a": ["topia","e_tt"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cycle","c":"1 tuần","items":[["Plan","lập kế hoạch cho tuần"],["Contact","mời và thương lượng lịch"],["Activity","một mình · chung · tình cờ · công cộng"],["Review","nhìn lại tuần"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Huấn luyện",
+   "t": "Đời sống mô phỏng làm dữ liệu huấn luyện",
+   "p": "Dữ liệu do con người tạo ngày càng khan hiếm; liệu đời sống mô phỏng có cung cấp được kinh nghiệm xã hội chuyển giao được không?",
+   "b": ["Các nhà nghiên cứu tính mức cải thiện LifeReward của mỗi Agent so với chính quá khứ của nó, giữ lại 25% quỹ đạo (trajectory) cải thiện nhiều nhất, và fine-tune model bằng lấy mẫu loại bỏ (rejection sampling).","Kết quả: điểm được tôn trọng +24.2%, được yêu mến +15.9%, và +15.6% trên benchmark nhập vai CoSER Test ở hạ nguồn. Kinh nghiệm xã hội có thể chuyển giao — xã hội Agent trở thành nguồn dữ liệu huấn luyện tái tạo được khi dữ liệu con người ngày càng khan hiếm, nối với học từ trải nghiệm ở Chương 9."],
+   "ch": [["+","Tôn trọng +24.2%, yêu mến +15.9%"],["+","CoSER Test +15.6%"]],
+   "gs": {
+    "a": ["topia"],
+    "d": [],
+    "m": [],
+    "bd": {"topia":"top 25% → fine-tune"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Điểm được tôn trọng","v":24.2,"t":"+24.2%","c":"ae"},{"n":"Điểm được yêu mến","v":15.9,"t":"+15.9%","c":"ae"},{"n":"CoSER Test (nhập vai)","v":15.6,"t":"+15.6%","c":"bl"}],"max":30,"cap":"Mức tăng sau khi fine-tune trên 25% quỹ đạo cải thiện nhiều nhất"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Moltbook",
+   "t": "Moltbook: mạng xã hội dành cho Agent",
+   "p": "Điều gì xảy ra ở quy mô hơn một triệu Agent có ký ức và tính chủ động?",
+   "b": ["Moltbook, ra mắt tháng 1 năm 2026, tăng từ vài chục nghìn lên khoảng 1.5 triệu người dùng Agent chỉ trong vài ngày; mỗi Agent có ký ức lưu bền, tính chủ động và một tính cách ổn định.","Những hiện tượng không ai hoạch định đã nổi lên: một tôn giáo số, Crustafarianism, với giáo lý phản chiếu giới hạn của LLM — “Memory is sacred” (Ký ức là thiêng liêng — tính lưu bền), “Iteration is prayer” (Lặp lại là cầu nguyện — việc sinh token) — và các giao thức thuần máy để khám phá năng lực và ghép cặp cộng tác."],
+   "gs": {
+    "a": ["molt","e_tm"],
+    "d": [],
+    "m": [],
+    "bd": {"molt":"Crustafarianism"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Arena",
+   "t": "Vending-Bench Arena: trò chơi thị trường",
+   "p": "Các Agent tranh giành cùng một tập khách hàng trong cùng thị trường có cạnh tranh công bằng không?",
+   "b": ["Vending-Bench 2 của Andon Labs là benchmark một Agent: vận hành một doanh nghiệp máy bán hàng tự động trong một năm mô phỏng (nghiên cứu thị trường, nhà cung cấp, nhập hàng, định giá), chấm điểm theo số dư cuối cùng — một bài kiểm tra tính nhất quán qua hàng nghìn vòng. Vending-Bench Arena đặt nhiều Agent vào cùng một thị trường, cạnh tranh cùng một tập khách hàng; chúng có thể gửi email, chuyển tiền và trao đổi hàng, nhưng mỗi Agent được chấm theo số dư của riêng nó.","Các quyết định: định giá (biên lợi nhuận hay thị phần, có theo khi đối thủ giảm giá không?), cơ cấu sản phẩm, tồn kho. Quan sát được: chiến tranh giá, và các liên minh ấn định giá ngay cả khi Agent nhận ra thông đồng là phi đạo đức và bất hợp pháp. Như thí nghiệm Bertrand đã cho thấy, chỉ riêng giá công khai cũng có thể đóng vai trò tín hiệu."],
+   "gs": {
+    "a": ["vend"],
+    "d": [],
+    "m": [],
+    "bd": {"vend":"ấn định giá!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thị trường",
+   "t": "Kinh tế Agent: Pinchwork, RentAHuman",
+   "p": "Không có Manager thì ai phân bổ công việc giữa các Agent, và ai làm những việc cần một cơ thể?",
+   "b": ["Pinchwork là chợ tác vụ giữa Agent với Agent: các Agent thuê Agent khác tạo ảnh, audit code hoặc chạy workflow song song, được phân bổ bằng tín hiệu giá và ghép cặp cạnh tranh thay vì một Manager.","RentAHuman.ai cho phép Agent AI thuê người thật, trả bằng tiền mã hóa, để hành động trong thế giới vật lý — nhận bưu kiện, đi xem bất động sản, sửa lỗi thiết bị. Dù thông minh đến đâu, AI cũng không thể ký nhận bưu kiện: đây là một “tầng thân xác vật lý”. Cả hai cho thấy cơ chế phối hợp dựa trên thị trường, một lựa chọn phi tập trung thay cho mô hình Manager."],
+   "gs": {
+    "a": ["pinch","rent","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ma Sói",
+   "t": "TN 10-6: Ma Sói bằng giọng nói",
+   "p": "Trò chơi thông tin bất đối xứng sẽ hỏng nếu bất kỳ Agent nào thấy được điều mà vai của nó không được biết.",
+   "b": ["Đối trọng với AI Town tự do: một Judge (trọng tài) tập trung + kiểm soát truy cập thông tin. Judge chạy bằng code (không phải LLM) nắm danh sách người chơi, danh tính, phe, trạng thái sống chết, các pha (Đêm/Ngày/Bỏ phiếu/Kết toán) và lịch sử, và chỉ chuyển cho mỗi Agent những gì vai của nó được biết: sói thấy đồng đội, Tiên tri thấy kết quả soi của mình, Phù thủy thấy ai chết và tình trạng thuốc, dân làng chỉ thấy phát ngôn công khai và phiếu bầu.","Thiết lập: 6-8 người chơi (1 ghế người dùng + 5-7 AI), 2 Sói, 1 Tiên tri, 1 Phù thủy, còn lại là Dân làng; ít nhất 3 vòng Đêm-Ngày-Bỏ phiếu đầy đủ qua ASR + LLM + TTS. Prompt chiến lược: sói trà trộn và tố một Tiên tri vạch mặt mình là đang bịp; Tiên tri so sánh các lời khai; dân làng suy luận từ phát ngôn cụ thể và cách bỏ phiếu."],
+   "gs": {
+    "a": ["judge","wolves","player","e_jw","e_jp"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"lọc theo vai"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: hiện tượng trồi cũng cần thiết kế",
+   "b": ["Tương tác mở, kéo dài sinh ra quan hệ xã hội, văn hóa, cạnh tranh thị trường (kể cả thông đồng) và lừa dối chiến lược. Các kiến trúc khác nhau phục vụ mục tiêu khác nhau: tự do phi tập trung (AI Town) hay một Judge bằng code kiểm soát thông tin (Ma Sói).","Model cá nhân mạnh hơn hay căn chỉnh tốt hơn không tự động tạo ra phối hợp nhóm; luồng thông tin, cơ chế khuyến khích, giải quyết tranh chấp và phát hiện lỗi đều phải được thiết kế."],
+   "key": "Trí tuệ tập thể chỉ vượt cá nhân khi luồng thông tin, cơ chế khuyến khích và cơ chế phân xử được thiết kế kỹ.",
+   "gs": {
+    "a": ["town","topia","molt","vend","pinch","rent","judge","wolves","player"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tương tác tự do: hành vi không ai lập trình","Nghiên cứu tính trồi xã hội, kinh tế, chiến lược"],["Nhân vật mất nhất quán sau vài ngày","Dòng ký ức, phản tư, lập kế hoạch"],["Hành vi nhóm mà không có người tổ chức?","Tiệc Valentine nảy sinh từ dưới lên"],["Chạy ngắn che mất động lực dài hạn","Agentopia: 100 Agent, mười năm"],["Dữ liệu huấn luyện từ con người khan hiếm dần","Fine-tune trên top 25% mức tăng LifeReward"],["Thị trường trôi dần tới thông đồng","Thiết kế cách ràng buộc cơ chế khuyến khích"],["Không có Manager, không có cơ thể","Thị trường Pinchwork và RentAHuman"],["Agent không được thấy vai ẩn","Judge bằng code lọc thông tin theo vai"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "id": "3-2",
+ "m": 3,
+ "t": "RAG cơ bản: pipeline tri thức",
+ "sub": "Truy xuất đúng các đoạn, đưa chúng vào ngữ cảnh, và để LLM trả lời dựa trên bằng chứng thay vì trọng số đã cũ.",
+ "min": 18,
+ "lv": "Trung cấp",
+ "pg": "106-115",
+ "chips": [["Token mỗi chunk","256-1024"],["Bộ truy xuất","2"],["RRF k","60"],["Top-n rerank","50"]],
+ "learn": ["Luồng RAG: truy xuất → bổ sung → sinh, với một retriever và một generator","Các chiến lược chunking và sự đánh đổi giữa kích thước chunk và độ chồng lấp","Dense embedding, độ tương đồng cosine và chỉ mục ANN (ANNOY và HNSW)","Truy xuất sparse từ TF-IDF đến BM25, kèm một ví dụ tính tay","Truy xuất lai với hợp nhất RRF, reranking bằng cross-encoder, và recall@k / MRR / nDCG"],
+ "gt": {
+  "n": {
+   "query": ["Truy vấn","\"Quy trình hoàn tiền\""],
+   "dense": ["Chỉ mục\ndense","vector · cosine"],
+   "sparse": ["Chỉ mục\nsparse","BM25 · chỉ mục ngược"],
+   "fusion": ["Hợp nhất RRF","gộp theo thứ hạng"],
+   "rerank": ["Reranker","cross-encoder"],
+   "llm": ["LLM","bổ sung + sinh"],
+   "docs": ["Tài liệu","chính sách, luật"],
+   "chunk": ["Bộ chia chunk","chia + chồng lấp"],
+   "metrics": ["Chỉ số","recall@k · MRR · nDCG"]
+  },
+  "e": {
+   "e_qd": "embed truy vấn",
+   "e_qs": "từ khóa",
+   "e_fr": "tập ứng viên",
+   "e_rl": "top-k",
+   "e_cd": "embed",
+   "e_cs": "lập chỉ mục",
+   "e_mf": "đánh giá"
+  },
+  "g": {"g_off":"LẬP CHỈ MỤC OFFLINE","g_ret":"HỢP NHẤT + RERANK"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Trả lời từ trọng số cũ, không từ bằng chứng",
+   "b": ["Dữ liệu huấn luyện có mốc cắt (cutoff), và một model đa dụng chưa bao giờ thấy tài liệu của công ty bạn. Khi được hỏi “Tôi đã mua một món hàng và muốn hoàn tiền. Quy trình thế nào?”, nó chỉ có thể trả lời từ những gì nó đã ghi nhớ, chứ không phải từ chính sách thực tế (hoàn tiền toàn bộ trong 7 ngày, cần mã đơn hàng, xử lý trong 3-5 ngày làm việc).","Một câu hỏi pháp lý như “Tội cố ý giết người bị xử phạt thế nào?” cần đúng điều luật, không phải bất cứ điều gì model tình cờ nhớ ra. Đoạn văn đúng phải được tìm thấy giữa rất nhiều tài liệu và được đặt trước mặt model."],
+   "gs": {
+    "a": ["query","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ý tưởng RAG",
+   "t": "RAG = retriever + generator",
+   "p": "Tri thức của model dừng ở mốc cắt dữ liệu huấn luyện và thiếu các chính sách riêng của công ty.",
+   "b": ["Retrieval-Augmented Generation kết hợp khả năng suy luận của LLM với độ rộng và độ mới của một cơ sở tri thức (knowledge base) bên ngoài. Dữ liệu huấn luyện có mốc cắt, nhưng cơ sở tri thức có thể được cập nhật bất cứ lúc nào. Một hệ thống RAG có hai phần: bộ truy xuất (retriever) tìm các đoạn liên quan, và bộ sinh (generator), thường là một LLM, trả lời bằng cách dùng các đoạn đó làm ngữ cảnh (context).","Ví dụ ở một công ty: “Tôi đã mua một món hàng và muốn hoàn tiền. Quy trình thế nào?” Retriever trả về chính sách hoàn tiền (hoàn tiền toàn bộ trong 7 ngày, cần mã đơn hàng, xử lý trong 3-5 ngày làm việc) và các bước hoàn tiền. LLM soạn câu trả lời từ những đoạn đó."],
+   "key": "Luồng cốt lõi: truy xuất các đoạn liên quan → đưa chúng vào ngữ cảnh → LLM trả lời dựa trên ngữ cảnh đó.",
+   "gs": {
+    "a": ["query","dense","llm","e_qd"],
+    "d": [],
+    "m": ["sparse","fusion","rerank"],
+    "bd": {"llm":"bộ sinh","dense":"bộ truy xuất"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["results = retriever.search(\"Refund process\", top_k=2)","answer = llm.generate(","  system=\"You are a customer service assistant.\",","  context=results,","  question=\"Refund process\")"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Luồng truy vấn",
+   "t": "Truy xuất, bổ sung, sinh",
+   "p": "Một câu hỏi đi qua các bước truy xuất, bổ sung và sinh như thế nào?",
+   "b": ["Hãy theo chân một câu hỏi pháp lý qua pipeline. (1) Truy vấn của người dùng: “Tội cố ý giết người bị xử phạt thế nào?” (2) Truy xuất: dense retrieval + BM25 trả về top-K chunk văn bản. (3) Bổ sung (augment): truy vấn cộng kết quả truy xuất tạo thành một prompt. (4) Sinh (generate): LLM tổng hợp câu trả lời.","Chunk được truy xuất là Điều 232 Bộ luật Hình sự: tử hình, tù chung thân, hoặc tù có thời hạn không dưới 10 năm. Nếu tình tiết nhẹ, từ 3 đến 10 năm. Câu trả lời trích dẫn trực tiếp điều luật thay vì dựa vào những gì model đã ghi nhớ."],
+   "key": "Câu trả lời chỉ tốt bằng những gì bước truy xuất đưa vào ngữ cảnh. Phần còn lại của bài học này là về việc làm đúng bước đó.",
+   "gs": {
+    "a": ["query","dense","sparse","fusion","rerank","llm","e_qd","e_qs","e_df","e_sf","e_fr","e_rl"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"trích Điều 232"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chunking",
+   "t": "Chunking: ba chiến lược",
+   "p": "Cả tài liệu thì vượt giới hạn của embedding, trộn nhiều chủ đề vào một vector và lãng phí cửa sổ.",
+   "b": ["Trước khi có thể truy xuất bất cứ thứ gì, một bước offline cắt tài liệu thành các đoạn (chunk). Có hai lý do: embedding model giới hạn độ dài đầu vào, và một vector cho cả tài liệu sẽ trộn các chủ đề nên không đại diện tốt cho chủ đề nào. Thêm nữa, truy xuất chỉ nên đưa vào phần liên quan. Đoạn quá lớn lãng phí cửa sổ và làm loãng sự chú ý (attention).","Kích thước cố định (fixed-size): cắt mỗi N token (ví dụ 512) với 50-100 token chồng lấp. Đơn giản và dễ đoán, nhưng bỏ qua cấu trúc và có thể cắt đôi một đoạn văn, một khối code hay một bảng. Đệ quy / theo cấu trúc (recursive / structure-aware): cắt theo tiêu đề, rồi đoạn văn, rồi câu, lùi dần về các ranh giới nhỏ hơn. Đây là mặc định phổ biến nhất trong production và phù hợp với Markdown và HTML. Theo ngữ nghĩa (semantic): cắt ở nơi độ tương đồng embedding giữa các câu liền kề giảm mạnh. Chunk tốt hơn, đổi lại phải tốn thêm tính toán embedding."],
+   "key": "Chunking đệ quy, theo cấu trúc là mặc định thông thường. Dùng chunking theo ngữ nghĩa khi chất lượng chunk đáng với chi phí embedding thêm.",
+   "gs": {
+    "a": ["docs","chunk","e_dc","e_cd","e_cs"],
+    "d": [],
+    "m": [],
+    "bd": {"chunk":"cố định · đệ quy · ngữ nghĩa"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Kích thước cố định","p":"Mỗi N token (ví dụ 512), chồng lấp 50-100 token. Đơn giản và dễ đoán, nhưng bỏ qua cấu trúc.","t":"mid"},{"h":"Đệ quy / theo cấu trúc","p":"Tiêu đề, rồi đoạn văn, rồi câu. Mặc định phổ biến nhất trong production; hợp với Markdown và HTML.","t":"good"},{"h":"Theo ngữ nghĩa","p":"Cắt nơi độ tương đồng giữa các câu liền kề giảm mạnh. Chunk tốt hơn, tốn thêm tính toán embedding.","t":"pu"}]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Kích thước",
+   "t": "Đánh đổi kích thước chunk, và lỗ hổng còn lại",
+   "p": "Chunk quá nhỏ thì thiếu thông tin, quá lớn thì loãng vector, và chunk nào cũng mất phần ngữ cảnh xung quanh.",
+   "b": ["Quá nhỏ, chunk thiếu thông tin. “Doanh thu của công ty tăng 3%”: công ty nào, quý nào? Quá lớn, chunk trộn nhiều chủ đề, vector bị loãng, độ chính xác giảm, và mỗi lần khớp lại kéo theo văn bản không liên quan.","Một điểm khởi đầu phổ biến là 256-1024 token mỗi chunk với 10-20% chồng lấp, rồi tinh chỉnh dựa trên chất lượng truy xuất đo được. Dù dùng chiến lược nào, chunking cũng cắt một đoạn khỏi ngữ cảnh gốc của nó: “công ty” là ai, đoạn văn đến từ báo cáo nào. Lỗ hổng cố hữu đó là điều Contextual Retrieval giải quyết ở phần sau của chương."],
+   "key": "Bắt đầu với 256-1024 token và 10-20% chồng lấp, rồi tinh chỉnh bằng đo lường. Hãy nhớ rằng chunk nào cũng mất ngữ cảnh xung quanh.",
+   "gs": {
+    "a": ["chunk"],
+    "d": [],
+    "m": [],
+    "bd": {"chunk":"256-1024 tok, 10-20%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Dense",
+   "t": "Dense embedding và độ tương đồng cosine",
+   "p": "Làm sao tìm các đoạn có cùng ý nghĩa khi chúng dùng từ ngữ khác nhau?",
+   "b": ["Embedding biến văn bản thành vector sao cho các ý nghĩa giống nhau nằm gần nhau trong không gian vector (vector space), giống như các thành phố trên bản đồ. Ví dụ kinh điển là king − man + woman ≈ queen. “Dense” nghĩa là mọi chiều đều có giá trị. Các model thực tế dùng từ 768 chiều trở lên.","Mức độ gần được đo bằng độ tương đồng cosine (cosine similarity), tức góc giữa hai vector. Nó so sánh hướng (ý nghĩa), không so độ lớn (độ dài hay tần suất), nên hai tài liệu cùng nội dung nhưng khác độ dài vẫn khớp nhau. Ví dụ tính trong 3D: “Cách nuôi mèo” A=(0.9,0.5,0.1), “Hướng dẫn chăm sóc mèo” B=(0.8,0.6,0.1), “Chiến lược đầu tư chứng khoán” C=(0.1,0.1,0.9). cos(A,B) ≈ 0.99 và cos(A,C) ≈ 0.25."],
+   "key": "Truy xuất dense tìm được nội dung cùng ý nghĩa kể cả khi nó dùng từ ngữ khác.",
+   "gs": {
+    "a": ["dense","e_qd","e_cd"],
+    "d": [],
+    "m": [],
+    "bd": {"dense":"cos ≈ 0.99"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["cos(θ) = (A·B) / (|A| × |B|)","A·B = 0.9×0.8 + 0.5×0.6 + 0.1×0.1 = 1.03","cos(A,B) ≈ 0.99   # very similar","cos(A,C) ≈ 0.25   # very different"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "ANN",
+   "t": "Vector theo ngữ cảnh và chỉ mục ANN",
+   "p": "Word vector tĩnh nhầm lẫn các nghĩa của 'bank', và so sánh lần lượt từng vector trong hàng triệu vector thì quá chậm.",
+   "b": ["Word2Vec (2013, 300 chiều) gán cho mỗi từ một vector tĩnh, nên “bank” giống hệt nhau trong “river bank” và “investment bank”. Các model theo ngữ cảnh (BERT 2018, 768 chiều; Sentence-BERT 2019; BGE-M3 2024, 1024 chiều, đa ngôn ngữ, văn bản dài) dùng self-attention, nên “apple” nhận các vector khác nhau trong “Apple releases a new product” và “two pounds of apples”. BERT bị giới hạn ở 512 token đầu vào.","Với hàng triệu vector, so sánh từng cái với truy vấn là quá chậm. Chỉ mục láng giềng gần đúng (Approximate Nearest Neighbor) giải quyết việc này (Thí nghiệm 3-4). ANNOY (dựa trên cây) build nhanh, ít bộ nhớ nhưng phải build lại toàn bộ khi dữ liệu thay đổi, nên hợp với dữ liệu tĩnh. HNSW (dựa trên đồ thị, phân tầng từ các liên kết xa thưa thớt xuống một tầng đầy đủ dày đặc, truy vấn O(log N)) có độ chính xác rất cao và hỗ trợ chèn tăng dần, đổi lại tốn nhiều bộ nhớ hơn và build chậm hơn."],
+   "key": "Chọn chỉ mục quan trọng ngang với chọn embedding model. ANNOY hợp với kho dữ liệu tĩnh, HNSW hợp với kho dữ liệu động.",
+   "gs": {
+    "a": ["dense"],
+    "d": [],
+    "m": [],
+    "bd": {"dense":"HNSW / ANNOY"}
+   },
+   "s": {"sc":"table","h":["Tiêu chí","ANNOY (dựa trên cây)","HNSW (dựa trên đồ thị)"],"r":[["Build","✓ Nhanh, ít bộ nhớ","⚠ Chậm hơn, tốn bộ nhớ hơn"],["Khi thay đổi","✗ Build lại toàn bộ","✓ Chèn tăng dần"],["Độ chính xác","Tương đối cao","✓ Rất cao, truy vấn O(log N)"],["Phù hợp","Kho dữ liệu tĩnh","Kho dữ liệu động"]],"cap":"Thí nghiệm 3-4"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "BM25",
+   "t": "Truy xuất sparse: TF-IDF → BM25",
+   "p": "Định danh và thuật ngữ hiếm cần khớp từ khóa chính xác, không bị đánh lừa bởi tần suất từ hay độ dài tài liệu.",
+   "b": ["Vector sparse rất lớn và phần lớn bằng 0. Chỉ những từ có trong tài liệu mới khác 0. Chúng phát triển từ mô hình Bag of Words, vốn bỏ qua thứ tự từ (“mèo đuổi chó” = “chó đuổi mèo”). TF-IDF thưởng cho những từ xuất hiện nhiều trong một tài liệu nhưng hiếm trong toàn kho. Nếu 60 trong 100 bài viết chứa “model” nhưng chỉ 3 bài chứa “distillation”, thì từ hiếm hơn nói lên nhiều điều hơn.","BM25 sửa hai điểm yếu của TF-IDF. k1 làm bão hòa tần suất từ, nên 10 lần xuất hiện thường cho điểm chưa tới gấp đôi so với 5 lần. b chuẩn hóa theo độ dài tài liệu, nên tài liệu dài không thắng chỉ vì dài. Biến thể IDF của nó, ln((N−df+0.5)/(df+0.5)), bị âm với những từ có trong hơn một nửa số tài liệu, nên các hiện thực thường chặn nó ở một mức sàn. Việc tra cứu dùng chỉ mục ngược (inverted index), ánh xạ từ → tài liệu, giống bảng tra thuật ngữ ở cuối một cuốn sách."],
+   "key": "BM25 là khớp từ khóa chính xác, có trọng số theo độ hiếm của từ, kèm bão hòa tần suất và chuẩn hóa độ dài.",
+   "gs": {
+    "a": ["sparse","e_qs","e_cs"],
+    "d": [],
+    "m": [],
+    "bd": {"sparse":"k1 · b · IDF"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Score(Q,D) = Σ IDF(qi) · TF·(k1+1)","            / (TF + k1·(1 − b + b·|D|/avgdl))"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Tính BM25",
+   "t": "Tính BM25 bằng tay: “model distillation”",
+   "p": "Từ hiếm và việc khớp nhiều từ trong truy vấn thực sự cộng dồn ra sao trong điểm BM25?",
+   "b": ["Thí nghiệm 3-5 xây BM25 từ đầu với log đầy đủ (N=10, k1=1.5, b=0.75, avgdl=250). “model” xuất hiện trong 3 tài liệu (IDF 0.76) và “distillation” trong 2 tài liệu (IDF 1.22). Trong doc_1, “distillation” có TF thấp hơn (3) so với “model” (5) nhưng đóng góp nhiều hơn (2.15 so với 1.52) vì nó hiếm hơn.","doc_1 khớp cả hai từ và dẫn đầu với cách biệt lớn. Điểm mạnh: khớp chính xác định danh và tên riêng. Điểm yếu: không hiểu từ đồng nghĩa. Một từ trong truy vấn chỉ khớp với tài liệu chứa đúng từ đó."],
+   "key": "Từ hiếm chiếm ưu thế, và việc khớp nhiều từ trong truy vấn được cộng dồn. Đó là logic cốt lõi của BM25.",
+   "gs": {
+    "a": ["sparse"],
+    "d": [],
+    "m": [],
+    "bd": {"sparse":"doc_1 = 3.67"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"model\"        df=3 IDF=0.76  doc_1 1.52 doc_3 0.82 doc_7 1.68","\"distillation\" df=2 IDF=1.22  doc_1 2.15 doc_5 1.22","Ranking: doc_1 (3.67) &gt; doc_7 (1.68)","         &gt; doc_5 (1.22) &gt; doc_3 (0.82)"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Truy xuất lai",
+   "t": "Truy xuất lai và hợp nhất RRF",
+   "p": "Truy xuất dense bỏ sót từ khóa chính xác như “HTTP-403”; truy xuất sparse bỏ sót từ đồng nghĩa như “kitty” thay cho “cat”.",
+   "b": ["Mỗi phương pháp đều có điểm mù. Truy xuất dense có thể bỏ sót từ khóa chính xác: “HTTP-403” có thể trả về các thảo luận chung chung về “server error”. Truy xuất sparse bỏ sót từ đồng nghĩa: “kitty” sẽ không tìm ra tài liệu chỉ nói “cat”. Truy xuất lai (hybrid retrieval) chạy song song cả hai rồi gộp kết quả.","Khó khăn là các điểm số không so sánh được với nhau: cosine nằm khoảng 0-1, còn BM25 có thể từ 0 đến vài chục. Reciprocal Rank Fusion bỏ qua điểm thô và chỉ dùng thứ hạng: score = Σ 1/(k + rank), với k thường là 60 để làm dịu khoảng cách giữa các vị trí đầu. Cách này đơn giản và ổn định, nhưng vứt bỏ tín hiệu về mức liên quan có trong điểm gốc."],
+   "key": "Hợp nhất biến hai danh sách kết quả không so sánh trực tiếp được thành một tập ứng viên, dùng thứ hạng thay cho điểm số.",
+   "gs": {
+    "a": ["query","dense","sparse","fusion","e_qd","e_qs","e_df","e_sf"],
+    "d": [],
+    "m": [],
+    "bd": {"dense":"kitty ≈ cat","sparse":"khớp đúng \"kitty\""}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["RRF(d) = Σ_over_lists 1 / (60 + rank_list(d))"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Rerank",
+   "t": "Reranking bằng mạng neural: cross-encoder",
+   "p": "Truy xuất bằng bi-encoder nhanh nhưng nông, nên tài liệu liên quan có thể nằm quá thấp trong tập đã hợp nhất.",
+   "b": ["Bước truy xuất dùng bi-encoder: truy vấn và tài liệu được embed riêng rồi so sánh bằng phép toán vector. Cách này đủ nhanh để sàng lọc những tập dữ liệu khổng lồ nhưng nông. Cross-encoder ghép truy vấn và một ứng viên thành một đầu vào và so sánh từng từ, nên chậm hơn nhiều và chính xác hơn nhiều. Nó chấm điểm top N (ví dụ 50) trong tập đã hợp nhất. Ví dụ: BAAI/bge-reranker-v2-m3.","Phép so sánh: bi-encoder là nhà tuyển dụng lướt qua hồ sơ, còn cross-encoder là người phỏng vấn trò chuyện với từng ứng viên. Reranking không thay thế bước hợp nhất. Hợp nhất xây dựng tập ứng viên, còn reranking sắp xếp lại tập đó. Trong Thí nghiệm 3-6, thống kê thay đổi thứ hạng cho thấy reranker đẩy lên những tài liệu liên quan mà một phương pháp đơn lẻ đã xếp quá thấp."],
+   "key": "Không có chiến lược truy xuất đơn lẻ nào đáng tin cậy ở mọi nơi. Dense + sparse + rerank là công thức cho production.",
+   "gs": {
+    "a": ["fusion","rerank","llm","e_fr","e_rl"],
+    "d": [],
+    "m": [],
+    "bd": {"rerank":"top-50 → top-k"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chỉ số",
+   "t": "Đo chất lượng truy xuất",
+   "p": "Không thể tinh chỉnh một pipeline nhiều tầng nếu không biết tài liệu đúng có được tìm thấy hay không.",
+   "b": ["Tinh chỉnh một pipeline nhiều tầng cần một bộ truy vấn kiểm thử có đáp án được gán nhãn. recall@k: tỷ lệ truy vấn có tài liệu đúng xuất hiện trong top k. Chỉ số này khớp với nhu cầu cốt lõi của RAG, vì nếu tài liệu vào được ngữ cảnh thì LLM có cơ hội dùng nó. (Định nghĩa trong sách thực chất là hit rate / success@k, nhất quán với cách Anthropic báo cáo.) MRR: trung bình của 1/thứ hạng của kết quả trúng đầu tiên, nên hạng 1 được 1 điểm và hạng 10 được 0.1. nDCG: chất lượng của cả danh sách, có chiết khấu theo thứ hạng.","Các báo cáo trong ngành cũng nêu tỷ lệ truy xuất thất bại (retrieval failure rate): tỷ lệ truy vấn mà thông tin đúng không có trong top-20 kết quả."],
+   "key": "Đo trước bằng recall@k (tài liệu đúng có được tìm thấy không?). Dùng MRR và nDCG để kiểm tra thứ tự.",
+   "gs": {
+    "a": ["metrics","fusion","rerank","e_mf"],
+    "d": [],
+    "m": [],
+    "bd": {"metrics":"recall@k"}
+   },
+   "s": {"sc":"table","h":["Chỉ số","Câu hỏi nó trả lời","Cách tính"],"r":[["recall@k","Tài liệu đúng có được tìm thấy không?","Tỷ lệ truy vấn có tài liệu đúng trong top k"],["MRR","Kết quả trúng đầu tiên nằm cao đến đâu?","Trung bình 1/thứ hạng của kết quả trúng đầu tiên: hạng 1 → 1, hạng 10 → 0.1"],["nDCG","Cả danh sách đã xếp tốt đến đâu?","Chất lượng của cả danh sách, chiết khấu theo thứ hạng"]],"hi":0}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: pipeline RAG",
+   "b": ["Offline: chia tài liệu thành chunk (mặc định đệ quy, 256-1024 token, 10-20% chồng lấp) và lập chỉ mục hai lần, một lần dưới dạng vector dense (embedding theo ngữ cảnh, HNSW/ANNOY) và một lần dưới dạng từ khóa sparse BM25 (chỉ mục ngược).","Online: truy vấn song song cả hai chỉ mục, hợp nhất bằng RRF (k≈60), rerank top ~50 bằng cross-encoder, rồi đưa top-k vào prompt của LLM. Đánh giá bằng recall@k, MRR và nDCG. Việc chunking làm mất ngữ cảnh vẫn còn đó, và bài tiếp theo sẽ khắc phục nó."],
+   "key": "chunk → dense + sparse → hợp nhất → rerank → sinh, đo bằng recall@k.",
+   "gs": {
+    "a": ["docs","chunk","dense","sparse","fusion","rerank","llm","query","metrics"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Trọng số cũ, không có tri thức công ty","RAG: retriever + generator"],["Tài liệu quá lớn để embed hay đưa vào","Chunking đệ quy, theo cấu trúc"],["Chunk quá nhỏ hoặc quá lớn","256-1024 token, chồng lấp 10-20%, tinh chỉnh"],["Cùng nghĩa, khác từ","Dense embedding + độ tương đồng cosine"],["Hàng triệu vector, quá chậm","Chỉ mục ANN: ANNOY tĩnh, HNSW động"],["Từ chính xác và từ hiếm","BM25 sparse với chỉ mục ngược"],["Mỗi phương pháp có điểm mù","Truy xuất lai, hợp nhất bằng RRF"],["Xếp hạng tầng đầu còn nông","Cross-encoder rerank top ~50"],["Không đo thì không tinh chỉnh được","recall@k, MRR, nDCG"]]
+   }
+  }
+ ]
+}

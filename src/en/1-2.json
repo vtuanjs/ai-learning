@@ -1,0 +1,236 @@
+{
+ "id": "1-2",
+ "m": 1,
+ "t": "Harness Engineering",
+ "sub": "Between a working demo and a reliable product lies the Harness: constrain, verify, correct.",
+ "min": 24,
+ "lv": "Intermediate",
+ "pg": "31-44",
+ "chips": [["Harness elements","5"],["Terminal bench","52.8→66.5%"],["Guardrail layers","3"]],
+ "learn": ["Expand Agent = Model + Harness into its five elements","Trace the paradigm shift from Prompt to Context, Harness, Loop and Graph Engineering","Apply the three Anthropic principles and choose a model on real tasks","Choose between workflow and autonomous orchestration, or mix them","Place guardrails at the context, execution and data layers, with human-in-the-loop fallbacks"],
+ "gt": {
+  "n": {
+   "model": ["Model","reason & decide"],
+   "ctxm": ["Context\nmgmt","information sufficiency"],
+   "tools": ["Tool\ninterfaces","clear interfaces"],
+   "env": ["Environment","DBs · web · users"],
+   "constrain": ["Constrain","fail-safe defaults"],
+   "verify": ["Verify","check vs. task"],
+   "correct": ["Correct","retry · rollback"],
+   "human": ["Human","takes over"]
+  },
+  "e": {
+   "e1": "context",
+   "e2": "actions",
+   "e3": "execute",
+   "e4": "permit?",
+   "e5": "new state",
+   "e6": "fail",
+   "e7": "recover",
+   "e8": "escalate"
+  },
+  "g": {"gH":"AGENT = MODEL + HARNESS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "The demo works; the product is fragile",
+   "b": ["The experiments show the basic mechanism works, and also how fragile it is. The model may hallucinate tools or parameters, pick the wrong tool, or fail to recover from errors. Harness Engineering exists to fix exactly these weaknesses.","It is a second, implementation-level view of the same system. The LLM becomes one component (the Model), and all supporting code around it is the Harness. A minimal demo needs only a Model and a Harness that builds context and exposes tools."],
+   "key": "Agent = Model + Harness, where Harness = Context management + Tool interfaces + Constraints + Verification + Correction, and Agent ↔ Environment.",
+   "gs": {
+    "a": ["model","ctxm","tools","e1","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"one component"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "5 elements",
+   "t": "The five Harness elements",
+   "p": "A Harness that only builds context and exposes tools cannot stop bad calls, catch wrong results or recover.",
+   "b": ["Context management supplies enough information for each decision (system prompts, knowledge bases, status bars, Sidecar queries). Tool interfaces define how the model acts, with intuitive names, parameter examples and stated limits (MCP tools, code interpreter, search). Constraints define what is allowed, with fail-safe defaults like mobile app permissions. Claude Code, for example, asks before executing tools by default.","Verification checks results against task requirements and checks structured parameters for type, range, source and authorization. Structured formatting does not by itself establish trust. Correction recovers or rolls back, for example by retrying a failed tool call before showing the user an incomplete result.","A refund Agent puts its policy in context, constrains calls with permission and amount rules, verifies the result against database state, and retries or falls back after a timeout. The Harness sits inside the Agent boundary and outside the Model. Sandbox permissions belong to it, but files changed inside the sandbox belong to the Environment."],
+   "ch": [["+","Constrain"],["+","Verify"],["+","Correct"]],
+   "gs": {
+    "a": ["constrain","verify","correct","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"constrain":"what's allowed","verify":"done right?","correct":"recover"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Control loop",
+   "t": "The control loop; Claude Code's real core",
+   "p": "Where does a production Harness actually spend its code: on tools, or on safeguards?",
+   "b": ["Context and Tools let the Agent complete tasks. Constrain, Verify and Correct make it do so reliably and safely. Early frameworks focused on the first pair, and production systems have shifted their weight to the second.","In Claude Code, the tools themselves (file read/write, commands, search) are a small part of the code. Most of the Harness is safeguards: process state management, multi-layer context compression, permission classification, circuit breakers that stop retrying after repeated errors, and error recovery that rolls back to the last stable state or hands off to a human."],
+   "key": "The industry is shifting from task completion to reliable task completion. That makes the Harness the core competitive advantage.",
+   "gs": {
+    "a": ["e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"constrain":"permission classes","correct":"circuit breaker"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["observation = Environment.observe()","trajectory = [observation]","while true:","  actions = Model(Harness.build_context(trajectory))","  if len(actions) == 0: break","  allowed = Harness.constrain(actions)","  observation = Environment.apply(allowed)","  if not Harness.verify(Environment):","    observation = Harness.correct(Environment)","  trajectory.append(allowed, observation)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Paradigms",
+   "t": "Prompt → Context → Harness → Loop → Graph",
+   "p": "If model capability converges, where can an Agent still gain ground without changing the model?",
+   "b": ["Prompt Engineering refined the instructions. Context Engineering managed everything the model sees: instructions, tool definitions, history, external knowledge. Harness Engineering widened the view to the system the model runs in: constraints, verification, feedback loops, recovery. Loop Engineering covers sustained operation across runs: who finds the next work, when to verify, and when the task is truly done. Graph Engineering (named in July 2026) organizes Agent loops, deterministic programs and human approvals into an explicit execution graph with checkpointed state.","These are nested layers, not replacements. Each one is a subset of the next, and a single Agent loop is one node in the graph.","Evidence: on Terminal Bench 2.0, LangChain's Coding Agent went from 52.8% to 66.5%, jumping from outside the top 30 to the top 5, without changing the model. Only the Harness changed: self-checking results, detecting repetitive loops, and refining the reasoning strategy."],
+   "key": "As model capability converges, competitive advantage shifts to the engineering outside the model.",
+   "cv": [null,"66.5%",null],
+   "gs": {
+    "a": ["ctxm","tools","constrain","verify","correct"],
+    "d": [],
+    "m": [],
+    "bd": {"verify":"self-check","correct":"loop detection"}
+   },
+   "s": {
+    "sc": "layers",
+    "items": [["Prompt Engineering","refine the instructions"],["Context Engineering","manage everything the model sees"],["Harness Engineering","the system the model runs in"],["Loop Engineering","sustained operation across runs"],["Graph Engineering","explicit execution graph (July 2026)"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Principles",
+   "t": "Three principles for effective Agents",
+   "p": "Extra layers become debugging blind spots, and a vague tool interface amplifies into systemic errors.",
+   "b": ["Keep it simple. Start with the simplest solution and add complexity only when needed. Prefer direct API calls to heavy frameworks, and clear code to clever abstraction, because every extra layer is a new blind spot when debugging.","Keep it transparent. Show planning steps, execution logs and decision trajectories. This is a precondition for user trust, not just a debugging convenience.","Design a good ACI (Agent-Computer Interface) from the Agent's point of view, and make misuse impossible: poka-yoke (mistake-proofing) from the Toyota Production System. Think of the SIM card's notched corner, or a microwave that won't heat with the door open. A vague interface is the only channel between model and tool, so its flaws get amplified into systemic errors."],
+   "gs": {
+    "a": ["tools","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"poka-yoke"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {"h":"Keep it simple","p":"Start with the simplest solution; add complexity only when needed. Every extra layer is a debugging blind spot.","t":"good"},
+     {"h":"Keep it transparent","p":"Show planning steps, execution logs and decision trajectories: a precondition for user trust.","t":"bl"},
+     {"h":"Good ACI (poka-yoke)","p":"Design from the Agent's point of view and make misuse impossible, like a SIM card's notched corner.","t":"pu"}
+    ]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Model choice",
+   "t": "Choosing a model",
+   "p": "Leaderboards alone don't show tool-calling ability on your tasks, and a hosting policy can refuse work the model could do.",
+   "b": ["Closed-source models (OpenAI GPT/o series, Anthropic Claude) generally lead in capability but cost more and are bound by vendor API policies. At the time of writing, open-source models lag by no more than six months, cost far less, and allow private deployment and fine-tuning. DeepSeek, Kimi and GLM are strong Chinese options. Tool-calling ability varies widely, so evaluate on your own tasks, not on leaderboards alone.","Check policy boundaries too. A model may be able to do a task that its hosting product won't allow (cybersecurity, distillation, private data), and the outcome can differ between chat, Coding Agent and API. Keep a human handoff or another compliant model as a fallback.","Most Agents need a reasoning model. The exceptions are single simple steps or fixed-position GUI clicks. Output speed matters: in a 20-round task, 2 s slower per round adds 40 s. Multimodality is a hard requirement when inputs include images, audio or video."],
+   "gs": {
+    "a": ["model"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"test on your tasks"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Start simple",
+   "t": "Over-structure: start simple instead",
+   "p": "A fixed topology adds a node for every exception and hard-codes judgments the model could make itself.",
+   "b": ["Start with a single LLM call. If better prompts and examples solve it, stop there. Use a workflow for tasks that decompose into fixed subtasks, and an autonomous Agent only when you need dynamic decisions. Agent systems typically trade latency and cost for better performance.","Counterexample: asked to extract personal memories from a million chat messages, some models sketch a pipeline of segmentation, extraction, evidence-verification, identity-resolution, curation and merge-review Agents, plus a fact graph, a coverage ledger and immutable versions. Each part makes sense, but together they are inefficient and unreliable. A fixed topology adds a node for every new exception and hard-codes semantic judgments the model could make itself.","Manus: “Less structure, more intelligence.” Give a capable Agent a clear goal, context and composable tools, and describe in natural language how a person would verify evidence. Hard-code only the boundaries that must always hold, such as permissions, never overwriting source material, and atomic publication."],
+   "key": "Good structure doesn't rehearse the Agent's thinking. It guards the boundaries and returns the decision space inside them to the model.",
+   "gs": {
+    "a": ["model","constrain"],
+    "d": [],
+    "m": ["verify","correct"],
+    "bd": {"constrain":"only hard boundaries"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Workflow",
+   "t": "Workflow: deterministic orchestration",
+   "p": "Some steps must never happen out of order, such as a booking before payment.",
+   "b": ["A workflow runs LLMs and tools along predefined code paths, and the LLM works only inside nodes. Flight booking: (1) verify identity, (2) search flights, (3) pay, (4) confirm booking. The code guarantees there is never a booking before payment. Prompt injection or a model error can at most affect the current node, so the attack surface is confined to it. The weakness is inflexibility: a mid-payment change or a cancelled flight can only take a preset branch or go to a human.","Text-to-image: an LLM rewrites “programmers at work after AGI is achieved” into Stable Diffusion-style tags, then calls the image model. Code that patches a tool's shortcoming like this is an adapter layer. With native image models (Nano Banana 2, GPT-Image 2), the rewriting step disappears. Experiment 1-4 compares both routes on concrete and broad requests."],
+   "key": "Harness parts that patch capability gaps get internalized as models improve: “think step by step” went into reasoning models, JSON repair into structured output and native tool calling, prompt rewriting into native multimodality.",
+   "gs": {
+    "a": ["ctxm","model","tools","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"fixed order","model":"inside nodes only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Autonomous",
+   "t": "Autonomous Agents, mixing, frameworks",
+   "p": "A fixed workflow can only take a preset branch or go to a human when a flight is cancelled mid-task.",
+   "b": ["An autonomous Agent decides its path at runtime from environmental feedback. Asked to “book me a flight to Shanghai next Wednesday”, it searches, hits a login, verifies identity, resumes, and asks whether a layover is acceptable. It is an LLM using tools in a loop (ReAct). Exit conditions must be explicit: task complete, final_answer called, no tool call, error limit exceeded, or max rounds reached. It suits open-ended work (SWE-bench, Computer Use, research) but costs more and errors compound, so it needs sandboxes, guardrails, monitoring and human checkpoints.","Mixing: compliance-critical steps run as workflows and flexible parts run autonomously (n8n puts both node types on one canvas). Or the Agent writes the workflow first, generating orchestration code that then executes deterministically.","Frameworks: Codex Harness, Claude Agent SDK, LangChain/LangGraph, n8n, Dify, CrewAI, OpenClaw, DeepSeek Harness, Pi. They change fast. Pick one whose abstraction is thin enough to let you focus on business logic."],
+   "gs": {
+    "a": ["model","tools","env","verify","e2","e3","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"plans at runtime","verify":"exit met?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Guardrails",
+   "t": "Guardrails: three layers of defense",
+   "p": "Autonomy compounds errors and lets jailbreaks and prompt injection steer what the Agent sees and does.",
+   "b": ["Context layer: controls what the model sees. Relevance classifiers catch off-topic requests (asking a coding assistant how tall the Empire State Building is). Safety classifiers catch jailbreaks (the user evading limits) and prompt injection (an attacker acting through external data). Moderation flags harmful content, and rules apply blocklists, length limits and regex. Anthropic's Constitutional Classifiers use rule-driven synthetic training, judge question and answer together (“food flavorings” as code for chemical reagents), and screen in two stages: a near-zero-cost activation probe first, a stronger classifier only for suspicious cases. Ceiling: an Agent cannot reliably tell whether its own context is already compromised.","Execution layer: controls what the model does. Tools are rated low, medium or high risk by reversibility, privilege and financial impact, and the review must happen outside the context (independent process, least privilege, sandbox, human). Output checks such as PII filters live here too. Data layer: controls which data changes are allowed, through row-level security, constraints and trusted access contexts. It holds even if injection succeeds and the generated code skips its permission checks.","This is defense in depth. Also test for false refusals: permitted work must still get done."],
+   "gs": {
+    "a": ["constrain","verify","ctxm","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"ctxm":"context layer","constrain":"execution layer","env":"data layer"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Layer","Controls","Mechanisms"],
+    "r": [["Context","What the model sees","Relevance and safety classifiers, moderation, rules; Constitutional Classifiers"],["Execution","What the model does","Tool risk ratings, review outside the context, output checks such as PII filters"],["Data","Which data changes are allowed","Row-level security, constraints, trusted access contexts"]],
+    "cap": "Defense in depth. Also test for false refusals."
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Human",
+   "t": "Human-in-the-loop handoff",
+   "p": "Some failures exceed the retry and operation caps, and some high-risk actions need a human until the Agent's reliability is trusted.",
+   "b": ["Human intervention improves real-world performance without hurting the user experience. It matters most early in deployment, when it surfaces failure modes and edge cases and helps build the evaluation cycle. Customer service escalates to a representative. A Coding Agent hands control back to the developer.","There are typically two triggers. Exceeding failure thresholds: caps on retries and operations, and passing a cap means escalating. High-risk operations: sensitive or irreversible actions such as authorizing a large refund or processing a payment, at least until the team trusts the Agent's reliability."],
+   "ch": [["+","Escalation path to a human"]],
+   "gs": {
+    "a": ["human","e8","verify"],
+    "d": [],
+    "m": [],
+    "bd": {"human":"graceful handoff"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: five elements map onto the book",
+   "b": ["Context management → Chapter 2 (context engineering) and Chapter 3 (memory and knowledge bases). Tool interfaces and constraints → Chapter 4. Verification and correction → Chapter 5 (Coding Agents). Chapter 6 expands observation and action modalities, Chapters 7–9 cover evaluation and improvement, and Chapter 10 covers collaboration. Security runs across the whole book, organized by the three guardrail layers.","Anthropic's long-running Agents split the work into an Initialization Agent (sets up the environment, writes the task list) and an Execution Agent (makes incremental progress and leaves handover artifacts). This structured Harness addresses running out of context and declaring the task done too early."],
+   "key": "Model capability is commoditizing; the Harness's constraints, verification and correction are what make task completion reliable.",
+   "gs": {
+    "a": ["model","ctxm","tools","constrain","verify","correct","env","human"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Demos hallucinate, mis-pick, can't recover","Agent = Model + Harness"],["No way to stop, check or undo actions","Constrain, Verify, Correct"],["Same model, need better results","Engineer outside the model (Harness, Loop)"],["Layers and vague tools amplify errors","Simple, transparent, poka-yoke ACI"],["Leaderboards alone can't pick the model","Evaluate on your own tasks; keep fallbacks"],["Over-built pipelines","Start simple; hard-code only boundaries"],["Steps that must stay in order","Workflow: deterministic orchestration"],["Open-ended, changing tasks","Autonomous Agent loop with exit conditions"],["Injection, jailbreaks, risky actions","Guardrails: context, execution, data"],["Beyond caps or too risky","Human-in-the-loop handoff"]]
+   }
+  }
+ ]
+}

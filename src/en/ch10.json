@@ -1,0 +1,136 @@
+{
+ "n": 10,
+ "name": "Multi-Agent Collab",
+ "full": "Multi-Agent Collaboration",
+ "lessons": ["10-1","10-2","10-3","10-4a","10-4b","10-4c","10-4d","10-5","10-6"],
+ "quiz": [
+  {
+   "q": "According to the chapter, what is the core criterion for whether multi-agent collaboration beats a single Agent?",
+   "o": ["Whether there are at least three Agents taking part","Whether it adds information a single Agent lacks","Whether the Agents use different system prompts","Whether the Agents debate for multiple rounds"],
+   "a": 1,
+   "e": "Self-review and same-text debate add no information; execution results, screenshots and tool checks do, and only they bring significant gains."
+  },
+  {
+   "q": "In Anthropic's 2026 vulnerability experiment, what did the coordinated 45-Agent swarm achieve versus independent parallel Agents?",
+   "o": ["266 vulnerabilities with fewer tokens","21 vulnerabilities vs 266 for parallel Agents","The same count at a quarter of the cost","266 vulnerabilities (27M tokens) vs 21 (6.5M)"],
+   "a": 3,
+   "e": "Communication let the swarm specialize and shift attention, trading a larger token budget for much broader coverage."
+  },
+  {
+   "q": "Which role-guidance carrier keeps the static prefix stable and is friendlier to KV/prompt caching, but only gives a weak constraint?",
+   "o": ["A shared inter-agent message bus","Loading a Skill into the trajectory","Handing off via transfer_to_agent","A Harness-enforced policy gate"],
+   "a": 1,
+   "e": "A Skill is an instruction, not a permission boundary; transfer_to_agent gives a hard tool boundary but changes the prefix at every switch."
+  },
+  {
+   "q": "In the Agent virtual file system, which area requires concurrency control such as optimistic locking or worktrees?",
+   "o": ["Each Agent's private scratchpad","None; the VFS handles it automatically","Built-in system resources at /skills","The multi-agent shared workspace"],
+   "a": 3,
+   "e": "The shared workspace is read and written by many Agents and the user; scratchpads are private and /skills is read-only."
+  },
+  {
+   "q": "Why does the book recommend a progress.md file over a get_subagent_status() polling interface?",
+   "o": ["Polling calls are not supported by LLM APIs","Polling requires a fully shared context","Polling wastes tokens or lags; a file is cheap","Progress files are encrypted and fully tamper-proof"],
+   "a": 2,
+   "e": "A progress file is a small agreed region of shared memory; a stale modification time also signals a stuck sub-agent."
+  },
+  {
+   "q": "What did Huang et al. (ICLR 2024) find when GPT-4 reviewed its own answers without external feedback?",
+   "o": ["Accuracy dropped as correct answers became wrong","Accuracy stayed essentially unchanged overall","Accuracy improved slightly with each round","It refused to revise any of its answers"],
+   "a": 0,
+   "e": "Review only helps when it brings new information, as CRITIC showed by losing most gains once tool verification was removed."
+  },
+  {
+   "q": "According to the Plan-and-Act paper, where should a manager-pattern system invest its strongest model?",
+   "o": ["In the Manager/Planner","In the Proofreading Agent","Evenly across all Agents","In the Executor Agents"],
+   "a": 0,
+   "e": "A weak planner is the most critical bottleneck; a wrong decomposition dooms all downstream work."
+  },
+  {
+   "q": "In a parallel manager, why must settle_once be idempotent?",
+   "o": ["To reduce the manager's total token usage per round","So two successes don't trigger aggregation twice","So workers can safely modify the test files","Because message buses often drop messages"],
+   "a": 1,
+   "e": "It guards the race condition, usually with a lock or transaction, so only the first verified success is accepted."
+  },
+  {
+   "q": "Which statement about MetaGPT is accurate?",
+   "o": ["It uses a GroupChatManager to pick speakers","Its control flow is fully peer-to-peer like Swarm","SOP pipeline control, but decoupled message pool","It shares full trajectories between all roles"],
+   "a": 2,
+   "e": "MetaGPT is pseudo-decentralized: decoupled in communication only. Swarm is the truly peer control flow."
+  },
+  {
+   "q": "In Anthropic's experiment, 18 of 30 Agents created Git branches with the same name. Which failure mode does this illustrate?",
+   "o": ["Runaway feedback loops","Comprehension debt","Cascading amplification","Homogeneous convergence"],
+   "a": 3,
+   "e": "Same model and scaffolding produce identical decisions; vary models, contexts and data sources and use namespaces and quotas."
+  }
+ ],
+ "thought": ["A Code Reviewer inheriting a Requirements Analyst's shared context may keep approaching the task from the requirements angle. How can such inter-role interference be detected and eliminated?","The Manager's ability caps the whole system: if it decomposes the task wrongly, even the strongest sub-agents fail. How can the system ensure the Manager produces a sound decomposition?","Human organizations suffer poor communication, buck-passing and goal conflicts. Which organizational pathologies are most likely in an Agent society, and how can they be prevented?","Design an efficient cascading termination mechanism for parallel sub-agents that achieves “one succeeds, all stop.”","Optimistic locking only handles single-file write conflicts. Design file-system governance that also handles cross-file semantic conflicts, namespace pollution and single points of failure (e.g., one Agent deleting everything).","In market-based collaboration (Pinchwork, RentAHuman), how can an employer Agent measure delivered quality automatically, who arbitrates disputes, and how can the market stop low-quality providers driving out good ones?","If Agents hiring humans via RentAHuman becomes widespread, what role will humans play in the Agent economy — only physical tasks Agents cannot do?","Models are closer to generalists, and multi-agent debate does not beat one Agent at equal compute on pure text reasoning. So where does the real advantage of multiple Agents lie?","The Trisolarans' fully transparent minds stagnate; the paperclip thought experiment shows convergence kills diversity. How should a multi-agent system balance efficiency and diversity?","Give a Coding Agent 30 vs 300 steps. Design a budget-aware mechanism that delivers core functionality under a small budget and adds planning, testing and review under a large one.","Extend the operating-system mapping of a multi-agent system: what do virtual memory and paging, file permissions, deadlock detection and scheduling algorithms correspond to in the Agent world? Which OS concepts have no counterpart, and why?"],
+ "cards": [
+  {
+   "f": "Information-gain test",
+   "b": "Multiple Agents help only when they introduce information a single Agent couldn't get: execution results, renders, tool checks, divergent search."
+  },
+  {
+   "f": "Shared vs non-shared context",
+   "b": "Shared = inherit the full trajectory (no loss, context bloat); non-shared = isolated Agents talking via tool params, shared files or a message bus."
+  },
+  {
+   "f": "Three topologies",
+   "b": "Peer (2-3 equals iterating), Manager/orchestration (central planner, Agents as tools), Decentralized/choreography (Agents hand off by their own judgment)."
+  },
+  {
+   "f": "Skill vs transfer_to_agent",
+   "b": "Knowledge/procedure/style differences → Skill (cache friendly, weak); permissions/isolation → separate Agent plus a code-enforced Harness gate."
+  },
+  {
+   "f": "Agents = processes",
+   "b": "Prefix = program, trajectory = memory, LLM = CPU, runtime = kernel, tool call = syscall, spawn/cancel/list = fork/kill/ps (Actor model)."
+  },
+  {
+   "f": "Four VFS areas",
+   "b": "Private scratchpad, shared workspace (needs locks), mounted external (permissioned, slow, read-mostly), built-in /skills (read-only). Isolate by default; pass paths, not contents."
+  },
+  {
+   "f": "Control plane",
+   "b": "Enveloped messages, status via messages or progress.md (stuck detection), graceful-then-forced termination cascading down the spawn tree, and token/concurrency budgets."
+  },
+  {
+   "f": "Loop Engineering",
+   "b": "A verifier, not the model, decides when work is done; the verifier is the bottleneck. The model may propose “done” but cannot approve it."
+  },
+  {
+   "f": "Proposer-Reviewer",
+   "b": "Reviewer judges independent evidence (tests, screenshots, facts) and can't touch tests or gates; self-correction without external feedback hurts."
+  },
+  {
+   "f": "Manager pattern rules",
+   "b": "Strongest model to the planner; Manager keeps a file index, not content; settle on the first verified success, idempotently; or write the workflow as code."
+  },
+  {
+   "f": "A2A",
+   "b": "Cross-org Agent protocol: Agent Card for discovery, task lifecycle states, opaque collaboration. MCP = Agent↔tool; A2A = Agent↔Agent."
+  },
+  {
+   "f": "Failure modes",
+   "b": "File/semantic conflicts, cascading errors, homogeneous convergence, buck-passing, runaway loops, comprehension debt — answer with locks/worktrees, independent checks, diversity, budgets, understanding."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 10 “Multi-Agent Collaboration”, PDF pp. 345–380.",
+  "Google DeepMind, <i>From AGI to ASI</i>, arXiv:2606.12683, 2026.",
+  "Gehring, J., et al., <i>RLEF: Grounding Code LLMs in Execution Feedback with Reinforcement Learning</i>, arXiv:2410.02089, 2025.",
+  "Lu, Z., et al., <i>WebGen-Agent: Enhancing Interactive Website Generation with Multi-Level Feedback and Step-Level Reinforcement Learning</i>, arXiv:2509.22644, 2025.",
+  "Anthropic Frontier Red Team, <i>Patterns and Problems in Emerging Multiagent Systems</i>, 2026-08-13. https://www.anthropic.com/research/multiagent-systems",
+  "Hewitt, C., Bishop, P., Steiger, R., <i>A Universal Modular ACTOR Formalism for Artificial Intelligence</i>, IJCAI 1973.",
+  "Osmani, Addy, <i>Loop Engineering: Designing Loops that Prompt Coding Agents</i>, 2026. https://addyosmani.com/blog/loop-engineering/",
+  "AMAP-ML, <i>LongHorizon-Harness</i> (paper, code and public trajectories), arXiv:2608.01964. https://arxiv.org/abs/2608.01964",
+  "Huang et al., <i>Large Language Models Cannot Self-Correct Reasoning Yet</i>, ICLR 2024.",
+  "Rajasekaran, P., <i>Harness Design for Long-Running Application Development</i>, Anthropic Engineering, 2026-03-24. https://www.anthropic.com/engineering/harness-design-long-running-apps",
+  "Tran, D., Kiela, D., <i>Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets</i>, arXiv:2604.02460, 2026.",
+  "Erdogan, L. E., et al., <i>Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks</i>, arXiv:2503.09572, 2025.",
+  "<i>Why Do Multi-Agent LLM Systems Fail?</i> (MAST failure-mode taxonomy), 2025.",
+  "Stanford University and Google, <i>Generative Agents: Interactive Simulacra of Human Behavior</i>, 2023. https://github.com/joonspk-research/generative_agents",
+  "Wang, X., Zheng, S., Wu, H., et al., <i>Agentopia: Long-Term Life Simulation and Learning in Agent Societies</i>, arXiv:2606.07513, 2026. https://github.com/Neph0s/Agentopia"
+ ]
+}

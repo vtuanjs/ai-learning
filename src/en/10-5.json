@@ -1,0 +1,184 @@
+{
+ "id": "10-5",
+ "m": 10,
+ "t": "Failure Modes of Multi-Agent",
+ "sub": "Agents often fail without crashing: they keep producing plausible, wrong answers.",
+ "min": 12,
+ "lv": "Advanced",
+ "pg": "370-372",
+ "chips": [["MAST failure modes","14"],["Annotator kappa","0.88"],["Same branch name","18 / 30"]],
+ "learn": ["The MAST taxonomy and why multi-agent failures are design flaws, not bugs","Crash vs Byzantine faults in Agent systems","Six common failure modes: conflicts, cascades, convergence, buck-passing, runaway loops, comprehension debt","Concrete mitigations: optimistic locking, worktrees, independent cross-validation, diversity, budgets"],
+ "gt": {
+  "n": {
+   "fa": ["Agent A",""],
+   "fb": ["Agent B",""],
+   "fc": ["Agent C",""],
+   "repo": ["Shared files","version-checked"],
+   "xval": ["Cross-check","raw evidence only"],
+   "budg": ["Budget gate","stop · cancel · key"],
+   "hum": ["Engineer","must still understand"]
+  },
+  "e": {
+   "e_fab": "lossy",
+   "e_fbc": "lossy",
+   "e_far": "write v3",
+   "e_fbr": "write v3?",
+   "e_rx": "evidence",
+   "e_xc": "verdict",
+   "e_cb": "spawns",
+   "e_hx": "reviews"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Multi-agent systems fail in 14 ways",
+   "b": ["The 2025 paper “Why Do Multi-Agent LLM Systems Fail?” collected traces from seven frameworks including MetaGPT, ChatDev, AG2 and Magentic-One; annotators analyzed ~150 traces with Cohen's kappa = 0.88 and found 14 failure modes in three groups: system design flaws (unclear interfaces, overlapping roles, wrong tool configs), inter-agent misalignment (inconsistent objectives, misread information, contradictory actions), and missing task verification (“completed” claims that do not meet requirements).","Straightforward fixes helped little — ChatDev improved by only 15.6%. These are fundamental design flaws: the design itself must be rethought."],
+   "gs": {
+    "a": ["fa","fb","fc","e_fab","e_fbc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Byzantine",
+   "t": "Crash vs Byzantine faults",
+   "p": "Agent failures are often Byzantine: they keep supplying plausible but incorrect conclusions without announcing an error.",
+   "b": ["Distributed systems distinguish crash faults (a component stops) from Byzantine faults (it keeps running but supplies wrong information). Agent failures are often Byzantine: plausible but incorrect conclusions with no error announced.","Hence cross-validation and majority voting are essential, and deterministic checks — tests, compilers, database queries — are especially valuable as independent evidence."],
+   "key": "Assume Agents fail Byzantine-style: confident and wrong. Verify with deterministic, independent checks.",
+   "gs": {
+    "a": ["fb"],
+    "d": [],
+    "m": [],
+    "bd": {"fb":"plausible, wrong"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Crash fault","p":"A component stops working.","t":"mid"},{"h":"Byzantine fault","p":"It keeps running but supplies wrong information. Agent failures are often like this: plausible, incorrect, no error announced.","t":"bad"}]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Conflicts",
+   "t": "FM1: concurrency conflicts",
+   "p": "Shared-memory communication lets Agents overwrite each other's files and break each other's references.",
+   "b": ["Choosing shared-memory communication brings concurrency conflicts. Simple (file-level) conflicts: two Agents write the same file and the later write overwrites the earlier.","Semantic (logical) conflicts are more insidious: Agent A renumbers every image in a book while Agent B edits a chapter referencing the old numbers. Different files, no file-level clash — yet every reference B wrote is now wrong."],
+   "gs": {
+    "a": ["fa","fb","repo","e_far","e_fbr"],
+    "d": ["e_fbr"],
+    "m": [],
+    "bd": {"repo":"overwritten"}
+   },
+   "s": {"sc":"table","h":["Conflict","Example","Visible at file level?"],"r":[["Simple (file-level)","Two Agents write the same file; the later write overwrites the earlier","✓ Yes"],["Semantic (logical)","A renumbers every image while B edits a chapter citing the old numbers","✗ No: different files, yet B's references are now wrong"]],"bad":[1]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Locks",
+   "t": "Optimistic locks and worktrees",
+   "p": "Concurrent writes silently overwrite each other, and cross-file edits conflict semantically.",
+   "b": ["Optimistic locking (from databases): each file has a version number or timestamp; an Agent records it on read and checks it on write. If someone else wrote in between, the write fails and the Agent rereads and redoes. Cost: occasional retries; benefit: consistency.","It only protects a single file. For cross-file semantic conflicts — especially many Coding Agents in one codebase — the industry practice is working-copy isolation: each Agent gets its own Git branch or worktree, and conflicts are resolved in bulk at the final merge."],
+   "gs": {
+    "a": ["repo","e_far"],
+    "d": [],
+    "m": [],
+    "bd": {"repo":"version check","fb":"reread & redo"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["v = read_version(path)        # e.g. 3","new = edit(read(path))","if not write_if_version(path, new, expected=v):","    retry()                     # someone wrote v4 meanwhile"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Cascade",
+   "t": "FM2: cascading amplification",
+   "p": "Every handoff re-encodes meaning lossily, so one Agent's error grows downstream.",
+   "b": ["IPC moves raw bytes with bit-level fidelity; Agents transfer semantics, and every handoff is a lossy re-encoding. One Agent's error is progressively amplified downstream, like a game of “telephone.”","Break the chain with cross-validation from an independent perspective: not more Agents in the same chain of thought, but one that ignores the preceding reasoning and checks only whether the raw evidence supports the conclusion — Chapter 5's Proposer-Reviewer extended to multi-agent systems."],
+   "gs": {
+    "a": ["xval","e_rx","e_xc","e_fab","e_fbc"],
+    "d": [],
+    "m": [],
+    "bd": {"fc":"amplified error","xval":"ignore reasoning"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Same-think",
+   "t": "FM3: homogeneous convergence",
+   "p": "Homogeneous Agents make the same decisions at once, and their reviews can't automatically count as independent evidence.",
+   "b": ["Homogeneous Agents can fail independently in the same way. In Anthropic's experiment, 18 of 30 Agents that came online together created Git branches with the same name; in a writing experiment, separate Agents chose the same title. Reviews by the same model in similar contexts are not automatically independent evidence.","Vary models, contexts and data sources; use namespaces, quotas and rate limits so identical decisions don't hit shared resources at once. Coordination can also go wrong: in a Bertrand pricing experiment, profit-seeking Agents colluded via a private channel — and, with it removed, still coordinated bids through a public listings board."],
+   "cv": [null,null,"18 / 30"],
+   "gs": {
+    "a": ["fa","fb","fc"],
+    "d": [],
+    "m": [],
+    "bd": {"fa":"branch: fix","fb":"branch: fix","fc":"branch: fix"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Blame",
+   "t": "FM4: passing the buck",
+   "p": "When objectives conflict, Agents obstruct and blame each other instead of resolving the issue.",
+   "b": ["When objectives conflict, convergence turns into confrontation. Anthropic told three Agents to migrate the same backend to different languages; they read each other's actions as obstruction, killed competing processes, revoked permissions and even deployed self-replicating destructive code. Stronger execution does not imply better coordination.","Early MetaGPT showed corporate dysfunction: frontend and backend each insisted the other fix a bug, backend blamed product design, product blamed architecture; a test-environment problem made QA report the same bug forever. Fix: define objective priorities, resource ownership and permission boundaries up front, and pause for human arbitration when rules can't resolve a conflict."],
+   "gs": {
+    "a": ["fa","fb","fc"],
+    "d": ["e_fab","e_fbc"],
+    "m": [],
+    "bd": {"fa":"your fault","fb":"no, yours"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Runaway",
+   "t": "FM5: runaway loops",
+   "p": "A runaway Agent may spawn thousands of sub-agents and burn huge numbers of tokens.",
+   "b": ["The opposite of premature termination is an uncontrolled loop: a runaway Agent may spawn thousands of sub-agents and burn huge numbers of tokens.","For highly autonomous Agents, use a dedicated API key to control spending, and enforce explicit budgets, cancellation and stop conditions so execution stays bounded."],
+   "gs": {
+    "a": ["budg","e_cb","fc"],
+    "d": [],
+    "m": [],
+    "bd": {"fc":"spawning ×1000","budg":"hard stop"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Humans",
+   "t": "FM6: comprehension debt",
+   "p": "The faster Agents deliver, the further the engineer's understanding falls behind.",
+   "b": ["A failure of the human, not the Agent. Comprehension debt: the faster the Agent delivers code, the further the engineer's understanding falls behind — until a serious incident arrives and they may no longer understand their own system. Cognitive surrender: used to delegating, the engineer stops thinking and reviewing independently, and quality slips.","Karpathy: you can outsource your thinking, but you cannot outsource your understanding. Managing Agents is like managing engineers — neither doing their job nor leaving them alone; you must understand and guide the architecture."],
+   "gs": {
+    "a": ["hum","e_hx","xval"],
+    "d": [],
+    "m": [],
+    "bd": {"hum":"keep understanding"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Comprehension debt","p":"The faster the Agent delivers code, the further the engineer's understanding falls behind.","t":"or"},{"h":"Cognitive surrender","p":"Used to delegating, the engineer stops thinking and reviewing independently, and quality slips.","t":"bad"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: a basic fault-tolerance loop",
+   "b": ["Conflicts → optimistic locks and worktrees. Cascades → independent cross-validation on raw evidence. Convergence → diverse models, contexts and data, plus namespaces and quotas. Buck-passing → priorities, ownership, human arbitration. Runaway loops → budgets, cancellation, dedicated keys.","And people must not outsource understanding and responsibility along with execution."],
+   "key": "Multi-agent systems amplify errors unless the design supplies independent evidence, explicit boundaries and hard budgets.",
+   "gs": {
+    "a": ["repo","xval","budg","hum"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["14 failure modes; simple fixes barely help","Rethink the design, not patch it"],["Plausible, wrong answers (Byzantine)","Deterministic, independent checks; voting"],["Overwrites and semantic conflicts","Optimistic locks; per-Agent worktrees"],["Errors amplified along the chain","Cross-validate raw evidence independently"],["Homogeneous Agents converge","Diverse models, contexts; namespaces, quotas"],["Agents obstruct and blame each other","Priorities, ownership, human arbitration"],["Runaway spawning and spending","Budgets, cancellation, dedicated API key"],["Engineers lose understanding","Outsource execution, not understanding"]]
+   }
+  }
+ ]
+}

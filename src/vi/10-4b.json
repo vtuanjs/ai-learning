@@ -1,0 +1,201 @@
+{
+ "id": "10-4b",
+ "m": 10,
+ "t": "Cộng tác ngang hàng &amp; vòng lặp",
+ "sub": "Khi chưa được kiểm chứng, “xong” chỉ là lời tuyên bố của model, không phải bằng chứng.",
+ "min": 14,
+ "lv": "Nâng cao",
+ "pg": "355-359",
+ "chips": [["Agent ngang hàng","2-3"],["WeaveBench (MEA)","51.8→80.7%"],["Lỗi PPT, 3 vòng","5→0"]],
+ "learn": ["Ba dạng dừng sớm (premature termination) và vì sao phải để một bộ kiểm chứng quyết định khi nào dừng","Loop Engineering, giao thức của LoopX và vòng lặp Manage-Execute-Audit của LongHorizon-Harness","Mô hình Proposer-Reviewer và các nghiên cứu cho thấy vì sao tự sửa lỗi thất bại","Các mẫu tranh luận, động não và hội đồng chuyên gia — và giới hạn của tranh luận"],
+ "gt": {
+  "n": {
+   "prop": ["Proposer","tạo ứng viên"],
+   "evid": ["Bằng chứng","test · render · dữ kiện"],
+   "rvw": ["Reviewer","phán quyết độc lập"],
+   "prem": ["“Xong rồi!”","tuyên bố chưa kiểm chứng"],
+   "loop": ["Điều khiển\nvòng lặp","quyết định · cổng · quota"],
+   "prog": ["Trạng thái\nđã kiểm chứng","tiến độ lưu bền"]
+  },
+  "e": {
+   "e_pr": "ứng viên",
+   "e_rp": "phát hiện",
+   "e_pe": "chạy / render",
+   "e_er": "bằng chứng",
+   "e_lp": "tác vụ kế tiếp",
+   "e_rl": "đạt / bác bỏ",
+   "e_lg": "commit"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Dừng sớm, theo ba cách",
+   "b": ["Tuyên bố hoàn thành khi mới làm một phần: một Coding Agent chưa từng chạy test hay deploy nhưng vẫn báo “task complete”; Pine AI (Agent gọi điện thoại thay người dùng, giới thiệu ở phần Mở đầu) làm xong việc đầu trong hai việc rồi báo “đã lo xong hết”. Bỏ cuộc quá sớm: sau một cuộc gọi bị từ chối, Pine AI nói “việc này không làm được” thay vì chuyển sang form web hoặc email.","Thành công giả: cửa hàng đồng ý hoàn tiền qua điện thoại, nhưng người dùng vẫn phải xác nhận trong app; Agent báo “xong cả rồi”, người dùng không hề biết, và tiền hoàn không bao giờ về. Nguyên nhân gốc: khi chưa được kiểm chứng, “xong” chỉ là một lời tuyên bố."],
+   "gs": {
+    "a": ["prem","e_pm"],
+    "d": ["prem"],
+    "m": [],
+    "bd": {"prem":"tuyên bố ≠ bằng chứng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Vòng lặp",
+   "t": "Loop Engineering",
+   "p": "Model tự quyết định khi nào dừng, nên một lời tuyên bố “xong” sẽ kết thúc lượt chạy mà không được kiểm chứng.",
+   "b": ["Loop Engineering — giai đoạn cuối trong mạch tiến hóa ở Chương 1 — thiết kế một vòng lặp giữ cho Agent tiếp tục chạy (tìm việc kế tiếp, thực thi, kiểm chứng, ghi lại tiến độ) và để một bộ kiểm chứng (verifier), chứ không phải model, quyết định khi nào dừng là an toàn. Con người chuyển từ người vận hành viết prompt sang người thiết kế vòng lặp.","Addy Osmani đặt ra thuật ngữ này vào tháng 6/2026; Boris Cherny, người đứng đầu Claude Code, nói thẳng: “Tôi không còn viết prompt cho Claude nữa. Việc của tôi là viết vòng lặp.” Kết luận trung tâm: nút thắt là bộ kiểm chứng, không phải model — với kiểm chứng không đáng tin, vòng lặp nhanh hơn chỉ đánh dấu output tồi là hoàn thành sớm hơn."],
+   "key": "Nút thắt của vòng lặp là bộ kiểm chứng, không phải model.",
+   "gs": {
+    "a": ["loop","rvw","e_rl","e_lp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "LoopX",
+   "t": "LoopX: model không thể tự duyệt chữ “xong” của mình",
+   "p": "Trạng thái vòng lặp nằm trong prompt và lịch sử chat cho phép model tự duyệt việc hoàn thành của chính nó.",
+   "b": ["LoopX đưa vòng lặp ra khỏi prompt và lịch sử chat, vào một tầng điều khiển (control plane) lưu bền, trung lập với runtime: mục tiêu và ranh giới cho biết vì sao công việc tồn tại; cổng (gate) và todo cho biết điều gì được phép xảy ra lúc này; bằng chứng và quota cho biết có được tiếp tục hay không; handoff cho phép một lượt sau hoặc một Agent khác tiếp nối.","Chỉ kết quả được kiểm chứng độc lập mới cập nhật tiến độ lưu bền và tiêu quota; thất bại được chuyển sang sửa chữa hoặc lập lại kế hoạch; cổng con người, trạng thái chờ và ngân sách dừng vòng lặp trước khi thực thi. (v0.4.0 vẫn gắn nhãn thử nghiệm cho nhánh này — một khung cụ thể, không phải bằng chứng về việc nâng chất lượng.)"],
+   "gs": {
+    "a": ["loop","prog","e_lg","rvw","e_rl"],
+    "d": [],
+    "m": [],
+    "bd": {"prog":"chỉ khi đã kiểm chứng"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["LoopX decides -&gt; Agent executes","  -&gt; independent verifier proves -&gt; LoopX commits"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "MEA",
+   "t": "LongHorizon-Harness: Manage-Execute-Audit",
+   "p": "Tác vụ Computer Use dài trải qua GUI, CLI và nhiều lần làm mới context; tính liên tục mất đi khi lịch sử phình to và thao tác thất bại.",
+   "b": ["Được xây cho Computer Use đa phương thức trải qua GUI, CLI, nhiều ứng dụng và nhiều lần làm mới context. Manager sinh tác vụ con có giới hạn kế tiếp từ mục tiêu, tiến độ đã kiểm chứng, bằng chứng thất bại và phần việc còn lại; Executor hành động qua GUI/CLI trong một context mới (Claude Code hoặc Codex CLI qua adapter); Auditor kiểm tra kết quả ở chế độ chỉ đọc. Chỉ công việc đã qua kiểm định mới đi vào trạng thái của vòng sau.","Giữ cố định Qwen 3.7-Plus và Claude Code, chỉ thay vòng lặp bên ngoài: WeaveBench 51.8% → 80.7%, OSWorld 2.0 2.8% → 8.3%, Terminal-Bench 2.1 69.7% → 77.2%. Trên hai benchmark đầu, tổng token tăng 2.3× và token output tăng 3.6× tương ứng, còn lượng token trên Terminal-Bench giảm 24%. Ở WEB_task_16, baseline bị kẹt lặp lại ở Wireshark (0.59); MEA ghi thất bại trở lại trạng thái tác vụ (0.92)."],
+   "cv": [null,"51.8→80.7%",null],
+   "gs": {
+    "a": ["loop","prop","rvw","prog","e_lp","e_rl","e_lg"],
+    "d": [],
+    "m": [],
+    "bd": {"loop":"Manager","prop":"Executor","rvw":"Auditor"}
+   },
+   "s": {"sc":"bars","items":[{"n":"WeaveBench · baseline","v":51.8,"t":"51.8%","c":"mu"},{"n":"WeaveBench · MEA","v":80.7,"t":"80.7%","c":"ae"},{"n":"OSWorld 2.0 · baseline","v":2.8,"t":"2.8%","c":"mu"},{"n":"OSWorld 2.0 · MEA","v":8.3,"t":"8.3%","c":"ae"},{"n":"Terminal-Bench 2.1 · baseline","v":69.7,"t":"69.7%","c":"mu"},{"n":"Terminal-Bench 2.1 · MEA","v":77.2,"t":"77.2%","c":"ae"}],"max":100,"cap":"Giữ cố định Qwen 3.7-Plus + Claude Code; chỉ đổi vòng lặp bên ngoài"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Pro-Rev",
+   "t": "Proposer-Reviewer: vòng lặp kinh điển",
+   "p": "Một Agent tự review slide của mình sẽ tích lũy ảnh chụp: hàng nghìn token × 14 trang × 5 vòng.",
+   "b": ["Proposer sinh code (ví dụ slide Slidev từ một bản tóm tắt 2,000 từ); Reviewer render ra PDF/PNG, đánh giá bằng một vision LLM và trả về phản hồi có cấu trúc (P3 nội dung quá dày — Cao; P7 chữ quá nhỏ — Trung bình; P11 màu không khớp — Thấp). Vòng 1: 12 trang, 5 lỗi; vòng 2: 14 trang, 2 lỗi; vòng 3: 14 trang, 0 lỗi.","Vì sao cần hai Agent? Một Agent đơn lẻ sẽ tích lũy ảnh chụp — hàng nghìn token × 14 trang × 5 vòng. Với hai Agent, Reviewer chỉ thấy phiên bản hiện tại còn Proposer chỉ tích lũy phản hồi dạng văn bản. Mô hình này cũng được dùng cho review bảo mật, kiểm duyệt nội dung và review code."],
+   "cv": [null,null,"5→2→0"],
+   "gs": {
+    "a": ["prop","evid","rvw","e_pe","e_er","e_rp"],
+    "d": [],
+    "m": [],
+    "bd": {"evid":"render → PNG"}
+   },
+   "s": {"sc":"tline","items":[["Vòng 1","Bản nháp 12 trang · 5 lỗi"],["Vòng 2","14 trang · 2 lỗi"],["Vòng 3","14 trang · 0 lỗi"]],"hi":2}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Nghiên cứu",
+   "t": "Vì sao tự sửa lỗi thất bại",
+   "p": "Vì sao không để chính model đó review câu trả lời của nó mà không có phản hồi bên ngoài?",
+   "b": ["Huang et al. (ICLR 2024, “LLMs Cannot Self-Correct Reasoning Yet”): GPT-4 tự review câu trả lời của mình mà không có phản hồi bên ngoài thì độ chính xác giảm, vì nó đổi câu đúng thành sai thường xuyên hơn chiều ngược lại. Một survey trên TACL năm 2024 cũng đồng ý: không có phản hồi bên ngoài đáng tin cậy, tự sửa lỗi (self-correction) phần lớn không hiệu quả. CRITIC (ICLR 2024) cải thiện nhiều nhờ tìm kiếm và kiểm chứng bằng Python — và mất phần lớn mức cải thiện đó khi bỏ tool đi.","Vì vậy reviewer phải xem xét bằng chứng độc lập và không được phép sửa test, bộ thu thập bằng chứng hay cổng phát hành, nếu không việc kiểm chứng sẽ thành tự phê duyệt."],
+   "gs": {
+    "a": ["evid","rvw","e_er"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["candidate = proposer(task, constraints)","evidence = execute_or_render(candidate)","review = independent_reviewer(candidate, evidence)","while review.veto and budget_remaining:","    candidate = proposer.repair(candidate, review.findings)","    evidence = execute_or_render(candidate)","    review = independent_reviewer(candidate, evidence)","publish(...) if review.pass else escalate_or_reject(review)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ngang hàng",
+   "t": "Ngang hàng: sự đa dạng phải được thiết kế",
+   "p": "Các instance có model, context và scaffolding gần giống nhau thường đưa ra cùng lựa chọn, biến lỗi cục bộ thành lỗi hệ thống.",
+   "b": ["Cộng tác ngang hàng (peer collaboration) là 2-3 Agent ngang hàng góp ý cho nhau qua nhiều vòng. Giá trị của nó là các góc nhìn độc lập — nhưng “nhiều instance” không đồng nghĩa với “nhiều cách nghĩ”. Với cùng model, context và scaffolding, các Agent thường đưa ra cùng lựa chọn, biến lỗi cục bộ thành lỗi hệ thống.","Sự đa dạng thật đến từ việc thay đổi model, context, tool, bằng chứng nhìn thấy được hoặc trách nhiệm, và từ việc phán xét độc lập trước khi tổng hợp. Cộng tác ngang hàng là cấu trúc dễ xây nhất — hai vai trò, một kênh, một điều kiện dừng — lý tưởng cho prototype."],
+   "gs": {
+    "a": ["prop","rvw","e_pr","e_rp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "3 Agent",
+   "t": "Planner-generator-evaluator tại Anthropic",
+   "p": "Khi việc xây một ứng dụng dài vượt quá những gì một model có thể tự hoàn thành đáng tin cậy, làm sao giữ chất lượng?",
+   "b": ["Thí nghiệm phát triển ứng dụng chạy dài năm 2026 của Anthropic dùng ba Agent. Planner mở rộng yêu cầu thành đặc tả sản phẩm; generator và evaluator thống nhất tiêu chí hoàn thành cho mỗi vòng; generator triển khai, còn evaluator thao tác trên ứng dụng thật bằng Playwright và lập báo cáo lỗi. Trạng thái được chuyển qua file.","Khi một tác vụ vượt quá những gì model có thể tự hoàn thành một cách đáng tin cậy, review độc lập dựa trên bằng chứng bên ngoài có thể đánh đổi chi phí cao hơn đáng kể để lấy chất lượng tốt hơn."],
+   "gs": {
+    "a": ["loop","prop","evid","rvw","e_lp","e_pe","e_er"],
+    "d": [],
+    "m": [],
+    "bd": {"loop":"planner","prop":"generator","rvw":"evaluator"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Tranh luận",
+   "t": "Tranh luận: giá trị còn gây tranh cãi",
+   "p": "Để các Agent tranh luận ủng hộ và phản đối một giải pháp có thêm thông tin, hay chỉ thêm tính toán?",
+   "b": ["Trong tranh luận, Agent A bảo vệ một giải pháp còn Agent B phản bác, mỗi vòng bác bỏ lẫn nhau — buộc cả hai phía được phát triển đầy đủ. Nhưng Tran &amp; Kiela (2026) so sánh một Agent đơn lẻ với năm kiến trúc đa Agent (tuần tự, tranh luận, ensemble, vai trò song song, tác vụ con song song) trên bài suy luận nhiều bước (multi-hop): với cùng ngân sách thinking token, Agent đơn lẻ ngang bằng hoặc vượt chúng.","Lý giải: bất đẳng thức xử lý dữ liệu (data processing inequality) — các bên tranh luận xử lý cùng một văn bản, và mỗi lần truyền nối tiếp các kết luận trung gian chỉ có thể làm mất thông tin. Lợi ích của tranh luận nhiều khả năng đến từ việc dùng nhiều tính toán hơn. Lập luận này không bao trùm: lấy mẫu độc lập rồi tổng hợp (self-consistency, bỏ phiếu) và phân công sinh-kiểm chứng tận dụng tính chất “khó viết, dễ kiểm”."],
+   "gs": {
+    "a": ["prop","rvw","e_pr","e_rp"],
+    "d": [],
+    "m": ["evid"],
+    "bd": {"prop":"phe ủng hộ","rvw":"phe phản đối"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Ý tưởng",
+   "t": "Động não và hội đồng chuyên gia",
+   "p": "Các Agent ngang hàng không chỉ phê bình; chúng sinh và kết hợp ý tưởng từ nhiều góc nhìn ra sao?",
+   "b": ["Động não (brainstorming): các Agent sinh ý tưởng độc lập, rồi phát triển dựa trên ý của nhau. Agent 1 đề xuất chia sẻ lên mạng xã hội; Agent 2 gợi ý poster chia sẻ cá nhân hóa; Agent 3 tổng hợp thành một chợ template poster cho người dùng tùy biến. Các “thiên hướng tư duy” khác nhau đến từ prompt hoặc model khác nhau.","Hội đồng chuyên gia (panel of experts): mỗi Agent đại diện một lĩnh vực. Với một sản phẩm mới, Engineer Agent đánh giá độ khó kỹ thuật, Product Agent đánh giá sức hút thị trường, Operations Agent đánh giá chi phí và nguồn lực — bổ sung cho nhau chứ không đối đầu, cùng nhau làm lộ ra các ràng buộc liên lĩnh vực."],
+   "gs": {
+    "a": ["prop","rvw","evid"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"ý tưởng 1","evid":"ý tưởng 2","rvw":"tổng hợp"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Động não","li":["Agent 1: chia sẻ lên mạng xã hội","Agent 2: poster chia sẻ cá nhân hóa","Agent 3: chợ template poster cho người dùng tùy biến"],"t":"pu"},{"h":"Hội đồng chuyên gia","li":["Engineer Agent: độ khó kỹ thuật","Product Agent: sức hút thị trường","Operations Agent: chi phí và nguồn lực"],"t":"bl"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: kiểm chứng rồi mới dừng",
+   "b": ["Vòng lặp ngang hàng chỉ chống được dừng sớm khi một bộ kiểm chứng có bằng chứng độc lập quyết định lúc nào công việc xong. LoopX và MEA cho thấy cách biến điều đó thành một bất biến lưu bền, kiểm tra được; Proposer-Reviewer là dạng kinh điển.","Tranh luận trên cùng văn bản thêm tính toán, không thêm thông tin; sự đa dạng phải được thiết kế."],
+   "key": "Model có thể đề xuất “xong”, nhưng không thể tự phê duyệt chữ “xong” của chính nó.",
+   "gs": {
+    "a": ["prop","evid","rvw","loop","prog"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Agent tuyên bố xong khi mới làm một phần","Bộ kiểm chứng, không phải model, quyết định dừng"],["Model tự duyệt việc hoàn thành","LoopX: chỉ kết quả đã kiểm chứng mới cập nhật tiến độ"],["Tác vụ dài mất liên tục qua các lần làm mới","Manage-Execute-Audit: 51.8% lên 80.7%"],["Một Agent ngập trong ảnh chụp","Tách Proposer-Reviewer theo vai trò"],["Tự sửa lỗi đổi đúng thành sai","Reviewer kiểm tra bằng chứng độc lập"],["Cùng model, cùng sai lầm","Thiết kế sự đa dạng; phán xét trước khi tổng hợp"],["Tranh luận trên cùng văn bản","Thêm tính toán, không thêm thông tin"]]
+   }
+  }
+ ]
+}

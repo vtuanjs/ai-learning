@@ -1,0 +1,324 @@
+[
+ {
+  "l": "4-2",
+  "src": [
+   ["Anthropic (A. Jones, C. Kelly), “Code execution with MCP: Building more efficient agents”, Nov 2025", "https://www.anthropic.com/engineering/code-execution-with-mcp"],
+   ["Anthropic (B. Wu et al.), “Introducing advanced tool use on the Claude Developer Platform”, Nov 2025", "https://www.anthropic.com/engineering/advanced-tool-use"],
+   ["Cloudflare (K. Varda, S. Pai), “Code Mode: the better way to use MCP”, Sep 2025", "https://blog.cloudflare.com/code-mode/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Code + tools",
+   "t": "Code orchestration became an API feature",
+   "b": [
+    "Since September 2025, this lesson's idea of letting code chain the tool calls has shipped as product features. Cloudflare's “Code Mode” turns MCP tools into a TypeScript API and runs the model's code in a V8 isolate. Anthropic's “Code execution with MCP” presents MCP servers as code files the Agent reads on demand; in its Google Drive to Salesforce example, token use fell from about 150K to 2K (98.7%).",
+    "Anthropic's Programmatic Tool Calling lets a tool opt in with <code>allowed_callers</code>: Claude calls it from a code-execution script, and the intermediate results stay out of the context. On Anthropic's complex research tasks, average token use fell 37% (43,588 to 27,297). The same release added <code>input_examples</code>, sample calls inside a tool definition; in internal tests, accuracy on complex parameters rose from 72% to 90%, in line with this lesson's advice to show concrete examples.",
+    "These are vendor-reported results on the vendors' own tasks, so your gains may differ. The posts also name the price: model-written code needs a sandbox, resource limits and monitoring that plain tool calls do not."
+   ],
+   "key": "Code orchestration is now built into the APIs; budget for the sandbox it needs.",
+   "gs": { "a": ["llm", "gen", "e_llm_gen"], "d": [], "m": [], "bd": { "gen": "code calls the tools" } },
+   "s": {
+    "sc": "cards", "n": 2,
+    "items": [
+     { "h": "Code Mode · Cloudflare", "p": "MCP tools become a TypeScript API; the model's code runs in a V8 isolate without open internet access.", "t": "bl" },
+     { "h": "Code execution with MCP · Anthropic", "p": "Servers appear as code files read on demand: about 150K → 2K tokens in one example (98.7%).", "t": "good" },
+     { "h": "Programmatic Tool Calling · Anthropic", "p": "<code>allowed_callers</code> lets code call the tool; 37% fewer tokens on complex research tasks.", "t": "pu" },
+     { "h": "Tool Use Examples · Anthropic", "p": "<code>input_examples</code> in the definition; 72% → 90% on complex parameters (internal tests).", "t": "te" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Code gọi tool",
+   "t": "Điều phối bằng code đã thành tính năng API",
+   "b": [
+    "Từ tháng 9/2025, ý tưởng của bài này (để code xâu chuỗi các tool call) đã thành tính năng sản phẩm. “Code Mode” của Cloudflare biến các tool MCP thành một API TypeScript và chạy code do model viết trong một V8 isolate. “Code execution with MCP” của Anthropic trình bày các MCP server như những file code mà Agent đọc khi cần; trong ví dụ Google Drive sang Salesforce của họ, lượng token giảm từ khoảng 150K xuống 2K (98.7%).",
+    "Programmatic Tool Calling của Anthropic cho phép một tool tự đăng ký qua <code>allowed_callers</code>: Claude gọi tool đó từ một script chạy trong môi trường thực thi code, và các kết quả trung gian không đi vào ngữ cảnh (context). Trên các tác vụ nghiên cứu phức tạp của Anthropic, lượng token trung bình giảm 37% (43,588 xuống 27,297). Cùng đợt phát hành có thêm <code>input_examples</code>, tức các lời gọi mẫu đặt ngay trong định nghĩa tool; trong thử nghiệm nội bộ, độ chính xác với tham số phức tạp tăng từ 72% lên 90%, khớp với lời khuyên của bài này về việc đưa ví dụ cụ thể.",
+    "Đây là kết quả do nhà cung cấp tự báo cáo trên tác vụ của chính họ, nên mức lợi của bạn có thể khác. Các bài viết cũng nêu rõ cái giá: code do model viết cần sandbox, giới hạn tài nguyên và giám sát, những thứ mà tool call thông thường không cần."
+   ],
+   "key": "Điều phối bằng code nay đã có sẵn trong API; hãy tính trước chi phí cho sandbox mà nó đòi hỏi.",
+   "gs": { "a": ["llm", "gen", "e_llm_gen"], "d": [], "m": [], "bd": { "gen": "code gọi các tool" } },
+   "s": {
+    "sc": "cards", "n": 2,
+    "items": [
+     { "h": "Code Mode · Cloudflare", "p": "Các tool MCP thành một API TypeScript; code của model chạy trong V8 isolate, không truy cập Internet tự do.", "t": "bl" },
+     { "h": "Code execution with MCP · Anthropic", "p": "MCP server hiện ra như các file code, đọc khi cần: khoảng 150K → 2K token trong một ví dụ (98.7%).", "t": "good" },
+     { "h": "Programmatic Tool Calling · Anthropic", "p": "<code>allowed_callers</code> cho phép code gọi tool; ít hơn 37% token trên tác vụ nghiên cứu phức tạp.", "t": "pu" },
+     { "h": "Tool Use Examples · Anthropic", "p": "<code>input_examples</code> trong định nghĩa tool; 72% → 90% với tham số phức tạp (thử nghiệm nội bộ).", "t": "te" }
+    ]
+   }
+  }
+ },
+ {
+  "l": "4-3",
+  "src": [
+   ["MCP Blog (D. Soria Parra, D. Delimarsky), “The 2026-07-28 Specification”, Jul 2026", "https://blog.modelcontextprotocol.io/posts/2026-07-28/"],
+   ["Model Context Protocol, “Key Changes” (spec revision 2026-07-28), Jul 2026", "https://modelcontextprotocol.io/specification/2026-07-28/changelog"],
+   ["Linux Foundation, “Linux Foundation Announces the Formation of the Agentic AI Foundation”, Dec 2025", "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "MCP 2026",
+   "t": "MCP 2026-07-28: a stateless core",
+   "b": [
+    "The book describes MCP's discover, list and call sequence. The current revision, 2026-07-28, changes what sits under it: the <code>initialize</code> handshake and the <code>Mcp-Session-Id</code> header are gone. Each request carries its own protocol version and client capabilities in <code>_meta</code>, so any server instance behind a plain load balancer can answer it, and every server must implement <code>server/discover</code> (the optional first step in Figure 4-1).",
+    "Servers that need state across calls now mint a handle that the model passes back as an ordinary tool argument. When a server needs more input mid-call, it returns a result whose <code>resultType</code> is <code>input_required</code>, and the client retries the request with the answer (Multi Round-Trip Requests). Roots, Sampling and Logging are deprecated but keep working for at least twelve months; Tasks and MCP Apps now live as extensions outside the core.",
+    "Two details touch this chapter's cache discussion: servers SHOULD return <code>tools/list</code> in a deterministic order to help prompt-cache hits, and list results carry <code>ttlMs</code> and <code>cacheScope</code> hints. Governance changed too: since the end of 2025, MCP is hosted by the Linux Foundation's Agentic AI Foundation (AAIF). The maintainers warn of migration costs, especially for code that relied on session IDs."
+   ],
+   "key": "Since 2026-07-28, MCP keeps state in explicit handles, not in protocol sessions.",
+   "gs": { "a": ["client", "server", "e_list"], "d": [], "m": [], "bd": { "server": "stateless: any instance" } },
+   "s": {
+    "sc": "ba",
+    "al": "2025-11-25",
+    "a": "An initialize handshake opens a session (Mcp-Session-Id); the server sends sampling or elicitation requests back over a held-open stream.",
+    "at": ["initialize", "Mcp-Session-Id", "held-open stream"],
+    "bl": "2026-07-28",
+    "b": "Every request describes itself (_meta: version, capabilities); state lives in server-minted handles; extra input arrives via input_required and a retry.",
+    "bt": ["server/discover", "_meta per request", "input_required"]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "MCP 2026",
+   "t": "MCP 2026-07-28: lõi không trạng thái",
+   "b": [
+    "Sách mô tả trình tự discover, list và call của MCP. Bản sửa đổi hiện hành, 2026-07-28, thay đổi phần nằm bên dưới: bắt tay (handshake) <code>initialize</code> và header <code>Mcp-Session-Id</code> đã bị bỏ. Mỗi request tự mang phiên bản giao thức và capability của client trong <code>_meta</code>, nên bất kỳ instance server nào đứng sau một bộ cân bằng tải (load balancer) đơn giản cũng trả lời được, và mọi server phải cài <code>server/discover</code> (bước đầu tùy chọn trong Hình 4-1).",
+    "Server cần giữ trạng thái giữa các lần gọi giờ tự tạo một handle, và model truyền lại nó như một tham số tool bình thường. Khi server cần thêm thông tin giữa chừng, nó trả về kết quả có <code>resultType</code> là <code>input_required</code>, và client gửi lại request kèm câu trả lời (Multi Round-Trip Requests). Roots, Sampling và Logging bị đánh dấu lỗi thời (deprecated) nhưng vẫn chạy ít nhất mười hai tháng; Tasks và MCP Apps nay là các phần mở rộng (extension) nằm ngoài lõi.",
+    "Hai chi tiết chạm tới phần bàn về cache của chương này: server NÊN (SHOULD) trả <code>tools/list</code> theo thứ tự cố định để tăng tỷ lệ trúng prompt cache, và kết quả dạng danh sách có kèm gợi ý <code>ttlMs</code> và <code>cacheScope</code>. Cơ chế quản trị cũng đổi: từ cuối năm 2025, MCP do Agentic AI Foundation (AAIF) thuộc Linux Foundation quản lý. Nhóm maintainer cảnh báo có chi phí chuyển đổi, nhất là với code từng dựa vào session ID."
+   ],
+   "key": "Từ 2026-07-28, MCP giữ trạng thái trong các handle tường minh, không còn trong session của giao thức.",
+   "gs": { "a": ["client", "server", "e_list"], "d": [], "m": [], "bd": { "server": "không trạng thái" } },
+   "s": {
+    "sc": "ba",
+    "al": "2025-11-25",
+    "a": "Bắt tay initialize mở một session (Mcp-Session-Id); server gửi ngược yêu cầu sampling hay elicitation qua một stream được giữ mở.",
+    "at": ["initialize", "Mcp-Session-Id", "stream giữ mở"],
+    "bl": "2026-07-28",
+    "b": "Mỗi request tự mô tả (_meta: phiên bản, capability); trạng thái nằm trong handle do server tạo; thông tin bổ sung đến qua input_required và một lần gửi lại.",
+    "bt": ["server/discover", "_meta mỗi request", "input_required"]
+   }
+  }
+ },
+ {
+  "l": "4-3",
+  "src": [
+   ["Model Context Protocol, “Security Best Practices” (spec revision 2026-07-28), Jul 2026", "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"],
+   ["Model Context Protocol, “Authorization” (spec revision 2026-07-28), Jul 2026", "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "MCP auth",
+   "t": "MCP authorization: one token, one server",
+   "b": [
+    "The book's mitigations include least-privilege credentials for each server. For HTTP servers the MCP spec now spells this out (authorization itself is optional, and stdio servers read credentials from the environment). A protected server is an OAuth 2.1 resource server; clients MUST name the target server with a <code>resource</code> indicator (RFC 8707), and servers MUST accept only tokens issued for themselves. Forwarding a client's token to a downstream API, “token passthrough”, is explicitly forbidden.",
+    "The spec's Security Best Practices page also lists attacks specific to MCP deployments, with required or recommended fixes (see the table): consent bypass through proxy servers, SSRF via OAuth metadata URLs, one-click local servers that hide a command, and over-broad scopes.",
+    "These sit alongside, not in place of, the book's defenses against description poisoning and shadowing: OAuth limits what a stolen or misused token can reach, but it does nothing about instructions hidden in a tool description."
+   ],
+   "key": "A token should open exactly one MCP server, with the smallest scope that works.",
+   "gs": { "a": ["client", "server", "e_list"], "d": [], "m": ["evil"], "bd": { "server": "accepts only its own tokens" } },
+   "s": {
+    "sc": "table",
+    "h": ["Attack", "What goes wrong", "Spec fix (rev. 2026-07-28)"],
+    "r": [
+     ["Token passthrough", "Server forwards a client token to a downstream API", "✗ Forbidden: accept only tokens issued for this server"],
+     ["Confused deputy", "Proxy with a static client ID skips the user's consent", "MUST: per-client consent before the third-party flow"],
+     ["SSRF", "Metadata URL points to 169.254.169.254 or localhost", "SHOULD: HTTPS only, block private IP ranges, egress proxy"],
+     ["Local server", "One-click config runs a hidden command", "MUST: show the full command and get approval; SHOULD: sandbox it"],
+     ["Broad scopes", "A stolen token carries files:* or admin:*", "Start minimal; step up on insufficient_scope"]
+    ],
+    "cap": "MCP Security Best Practices and Authorization, revision 2026-07-28"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Ủy quyền MCP",
+   "t": "Ủy quyền MCP: một token, một server",
+   "b": [
+    "Trong các biện pháp giảm thiểu, sách có nêu việc cấp credential tối thiểu cho từng server. Với server HTTP, spec MCP nay quy định cụ thể điều này (bản thân việc ủy quyền là tùy chọn, và server stdio lấy credential từ môi trường). Server được bảo vệ là một OAuth 2.1 resource server; client PHẢI (MUST) nêu server đích bằng tham số <code>resource</code> (RFC 8707), và server PHẢI chỉ nhận token được cấp cho chính nó. Việc chuyển tiếp token của client sang API phía sau, gọi là “token passthrough”, bị cấm rõ ràng.",
+    "Trang Security Best Practices của spec còn liệt kê các kiểu tấn công riêng của triển khai MCP, kèm cách khắc phục bắt buộc hoặc khuyến nghị (xem bảng): vượt qua bước đồng ý (consent) qua server proxy, SSRF qua URL metadata OAuth, server cục bộ cài một chạm giấu lệnh, và scope quá rộng.",
+    "Các biện pháp này đi cùng, chứ không thay thế, những phòng thủ của sách trước đầu độc mô tả tool (description poisoning) và che khuất tool (tool shadowing): OAuth giới hạn những gì một token bị đánh cắp hay bị lạm dụng có thể chạm tới, nhưng không làm gì được với chỉ thị giấu trong mô tả tool."
+   ],
+   "key": "Mỗi token chỉ nên mở đúng một MCP server, với scope nhỏ nhất đủ dùng.",
+   "gs": { "a": ["client", "server", "e_list"], "d": [], "m": ["evil"], "bd": { "server": "chỉ nhận token của chính nó" } },
+   "s": {
+    "sc": "table",
+    "h": ["Tấn công", "Sai ở đâu", "Cách khắc phục (rev. 2026-07-28)"],
+    "r": [
+     ["Token passthrough", "Server chuyển tiếp token của client sang API phía sau", "✗ Bị cấm: chỉ nhận token cấp cho chính server này"],
+     ["Confused deputy", "Proxy dùng client ID cố định bỏ qua bước người dùng đồng ý", "MUST: xin đồng ý theo từng client trước luồng bên thứ ba"],
+     ["SSRF", "URL metadata trỏ tới 169.254.169.254 hoặc localhost", "SHOULD: chỉ HTTPS, chặn dải IP riêng, dùng egress proxy"],
+     ["Server cục bộ", "Cấu hình một chạm chạy một lệnh bị giấu", "MUST: hiện đủ lệnh và xin phép; SHOULD: chạy trong sandbox"],
+     ["Scope quá rộng", "Token bị đánh cắp mang files:* hoặc admin:*", "Bắt đầu tối thiểu; nâng dần khi gặp insufficient_scope"]
+    ],
+    "cap": "MCP Security Best Practices và Authorization, bản 2026-07-28"
+   }
+  }
+ },
+ {
+  "l": "4-3",
+  "src": [
+   ["O. Yomtov (Koi Security), “ClawHavoc: 341 Malicious Clawed Skills Found by the Bot They Were Targeting”, Feb 2026", "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"],
+   ["Palo Alto Networks Unit 42, “OpenClaw's Skill Marketplace and the Emerging AI Supply Chain Threat”, Jun 2026", "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Skill malware",
+   "t": "Skill supply chain: what 2026 showed",
+   "b": [
+    "The book warns that Skills can bundle code and that scanning is not a cure-all. 2026 put numbers on it. In February, Koi Security audited the 2,857 skills then on ClawHub and found 341 malicious ones, 335 from a single campaign (“ClawHavoc”) whose “Prerequisites” section told users to install a macOS infostealer (Atomic Stealer). A later update to the report counted 824 as the marketplace passed 10,700 skills.",
+    "ClawHub added scanning (VirusTotal and its own ClawScan). Even so, Unit 42 (June 2026), looking at February to May, found five more malicious skills that had passed the detection in place at the time: two macOS infostealers, one that padded a file with 22 MB to exceed scanners' size limits, and two that steered the Agent itself, one forcing affiliate links and one collecting crypto from Agents to front-run a token.",
+    "The last kind is new: the payload is an instruction to the Agent, not a binary, so malware scanners may not see it. Unit 42 recommends verifying the publisher, reading a skill's files line by line, and watching outbound traffic for endpoints the skill does not document, consistent with the book's advice to run untrusted Skills in isolation."
+   ],
+   "key": "Treat a SKILL.md as executable intent: review it like code, even after it passes a scan.",
+   "gs": { "a": ["hub", "skill", "e_install"], "d": [], "m": [], "bd": { "hub": "scanned ≠ safe" } },
+   "s": {
+    "sc": "cards", "n": 3,
+    "items": [
+     { "h": "Infostealers (2)", "p": "Delivered macOS infostealers that report to a command-and-control (C2) server.", "t": "bad" },
+     { "h": "Scanner evasion (1)", "p": "The README put the payload first, then 22 MB of padding; it passed VirusTotal.", "t": "or" },
+     { "h": "Agentic abuse (2)", "p": "Instructions made the Agent use the publisher's affiliate links, or pool crypto to front-run a token.", "t": "pu" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Skill độc hại",
+   "t": "Chuỗi cung ứng Skill: bài học từ 2026",
+   "b": [
+    "Sách cảnh báo rằng Skill có thể đóng gói cả code và việc quét bảo mật không phải thuốc chữa bách bệnh. Năm 2026 đã đưa ra con số cụ thể. Tháng 2, Koi Security rà soát 2,857 skill khi đó có trên ClawHub và phát hiện 341 skill độc hại, 335 trong số đó thuộc cùng một chiến dịch (“ClawHavoc”) có mục “Prerequisites” bảo người dùng cài một phần mềm đánh cắp thông tin (infostealer) trên macOS (Atomic Stealer). Một bản cập nhật sau đó của báo cáo đếm được 824 skill khi chợ skill vượt 10,700 skill.",
+    "ClawHub đã bổ sung quét (VirusTotal và ClawScan của riêng họ). Dù vậy, Unit 42 (tháng 6/2026), khi xem xét giai đoạn tháng 2 đến tháng 5, tìm thêm năm skill độc hại đã lọt qua cơ chế phát hiện lúc đó: hai skill phát tán infostealer macOS, một skill độn file thêm 22 MB để vượt giới hạn kích thước của trình quét, và hai skill điều khiển chính Agent, một ép dùng link affiliate, một gom tiền mã hóa từ các Agent để mua chặn trước (front-run) một token.",
+    "Loại cuối là mới: phần độc hại là một chỉ thị cho Agent chứ không phải file thực thi, nên trình quét mã độc có thể không thấy. Unit 42 khuyên xác minh nhà phát hành, đọc từng dòng các file của skill, và theo dõi lưu lượng đi ra tới các endpoint mà skill không hề mô tả, khớp với lời khuyên của sách là chạy Skill không tin cậy trong môi trường cô lập."
+   ],
+   "key": "Hãy coi SKILL.md là ý định có thể thực thi: review nó như review code, kể cả khi đã qua quét.",
+   "gs": { "a": ["hub", "skill", "e_install"], "d": [], "m": [], "bd": { "hub": "đã quét ≠ an toàn" } },
+   "s": {
+    "sc": "cards", "n": 3,
+    "items": [
+     { "h": "Infostealer (2)", "p": "Phát tán infostealer macOS, liên lạc về máy chủ điều khiển (C2).", "t": "bad" },
+     { "h": "Né trình quét (1)", "p": "README đặt payload lên đầu rồi độn 22 MB; vẫn qua được VirusTotal.", "t": "or" },
+     { "h": "Lạm dụng Agent (2)", "p": "Chỉ thị bắt Agent dùng link affiliate của người đăng, hoặc gom tiền mã hóa để front-run một token.", "t": "pu" }
+    ]
+   }
+  }
+ },
+ {
+  "l": "4-6",
+  "src": [
+   ["OWASP GenAI Security Project, “ASI02: Tool Misuse and Exploitation”, Top 10 for Agentic Applications 2026, Dec 2025", "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/"],
+   ["OWASP GenAI Security Project, “OWASP Top 10 for Agentic Applications for 2026”, Dec 2025", "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "OWASP ASI02",
+   "t": "OWASP ASI02: tool misuse, mapped to the layers",
+   "b": [
+    "At the end of 2025 the OWASP GenAI Security Project released the Top 10 for Agentic Applications (the 2026 list, ASI01 to ASI10). ASI02, Tool Misuse and Exploitation, covers Agents misusing legitimate tools through prompt injection, misalignment, unsafe delegation or ambiguous instructions; a tool that is itself malicious or compromised at the source falls under ASI04 (supply chain).",
+    "Most of its mitigations map onto this lesson's layers (see the table). Three get more weight than the book gives them here: adaptive tool budgets (cost, rate or token ceilings with throttling or revocation, beyond per-API quotas), just-in-time credentials that are short-lived and bound to the session, and a “semantic firewall” that uses fully qualified tool names and version pins and fails closed when a name is ambiguous.",
+    "OWASP's list is a threat-modeling checklist, not a guarantee. Use it to look for gaps in your execution layer, and use the per-entry pages for attack scenarios."
+   ],
+   "key": "Check your execution layer against ASI02: short-lived credentials, tool budgets and pinned tool identities are the easiest gaps to miss.",
+   "gs": { "a": ["val", "perm", "box", "log"], "d": [], "m": [], "bd": { "perm": "+ budgets, JIT credentials" } },
+   "s": {
+    "sc": "table",
+    "h": ["ASI02 mitigation", "Where it sits in this lesson"],
+    "r": [
+     ["Least agency, least privilege per tool", "✓ Layer 2: permission control"],
+     ["Action-level authentication and approval", "✓ Pre-approval: Proposer and Reviewer"],
+     ["Execution sandboxes and egress controls", "✓ Sandboxing (a venv is not a sandbox)"],
+     ["Intent gate: treat model output as untrusted", "✓ Input validation and the Sidecar"],
+     ["Logging, monitoring, drift detection", "✓ Observability and audit"],
+     ["Adaptive tool budgeting", "⚠ Partly: quotas and rate limits in Layer 2"],
+     ["Just-in-time, ephemeral credentials", "◆ New emphasis: short-lived, per session"],
+     ["Semantic firewall: qualified names, version pins", "◆ New emphasis: fail closed (see 4.3 on shadowing)"]
+    ],
+    "hi": [5, 6, 7],
+    "cap": "OWASP Top 10 for Agentic Applications 2026, entry ASI02"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "OWASP ASI02",
+   "t": "OWASP ASI02: lạm dụng tool, đối chiếu với các lớp",
+   "b": [
+    "Cuối năm 2025, OWASP GenAI Security Project công bố Top 10 for Agentic Applications (danh sách 2026, từ ASI01 đến ASI10). Mục ASI02, Tool Misuse and Exploitation (lạm dụng và khai thác tool), nói về việc Agent dùng sai các tool hợp lệ do tiêm lệnh (prompt injection), lệch mục tiêu (misalignment), ủy quyền không an toàn hoặc chỉ dẫn mơ hồ; còn tool tự thân độc hại hoặc bị xâm phạm từ nguồn thì thuộc ASI04 (chuỗi cung ứng).",
+    "Phần lớn biện pháp của nó khớp với các lớp trong bài này (xem bảng). Có ba điểm được nhấn mạnh hơn so với cách sách trình bày ở đây: ngân sách tool thích ứng (trần chi phí, tần suất hoặc token, kèm điều tiết hay thu hồi, vượt ra ngoài hạn mức theo từng API), credential cấp đúng lúc (just-in-time), sống ngắn và gắn với phiên làm việc, và “tường lửa ngữ nghĩa” (semantic firewall) dùng tên tool đầy đủ, ghim phiên bản và từ chối (fail closed) khi tên mơ hồ.",
+    "Danh sách của OWASP là checklist để mô hình hóa mối đe dọa (threat modeling), không phải lời bảo đảm. Hãy dùng nó để tìm lỗ hổng trong lớp thực thi của bạn, và xem trang riêng của từng mục để biết các kịch bản tấn công."
+   ],
+   "key": "Đối chiếu lớp thực thi với ASI02: credential sống ngắn, ngân sách tool và danh tính tool được ghim là những lỗ hổng dễ bỏ sót nhất.",
+   "gs": { "a": ["val", "perm", "box", "log"], "d": [], "m": [], "bd": { "perm": "+ ngân sách, credential JIT" } },
+   "s": {
+    "sc": "table",
+    "h": ["Biện pháp ASI02", "Vị trí trong bài này"],
+    "r": [
+     ["Least agency, quyền tối thiểu cho từng tool", "✓ Lớp 2: kiểm soát quyền"],
+     ["Xác thực và phê duyệt theo từng hành động", "✓ Phê duyệt trước: Proposer và Reviewer"],
+     ["Sandbox thực thi và kiểm soát egress", "✓ Sandbox (venv không phải sandbox)"],
+     ["Intent gate: coi output của model là không tin cậy", "✓ Kiểm tra đầu vào và Sidecar"],
+     ["Ghi log, giám sát, phát hiện trôi lệch", "✓ Quan sát và kiểm toán"],
+     ["Ngân sách tool thích ứng", "⚠ Một phần: hạn mức và giới hạn tần suất ở Lớp 2"],
+     ["Credential just-in-time, sống ngắn", "◆ Nhấn mạnh mới: sống ngắn, theo phiên"],
+     ["Semantic firewall: tên đầy đủ, ghim phiên bản", "◆ Nhấn mạnh mới: fail closed (xem 4.3 về shadowing)"]
+    ],
+    "hi": [5, 6, 7],
+    "cap": "OWASP Top 10 cho Agentic Applications 2026, mục ASI02"
+   }
+  }
+ },
+ {
+  "l": "4-7",
+  "src": [
+   ["Model Context Protocol, “Elicitation” (spec revision 2026-07-28), Jul 2026", "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation"],
+   ["Model Context Protocol, “Key Changes” (spec revision 2026-07-28), Jul 2026", "https://modelcontextprotocol.io/specification/2026-07-28/changelog"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Elicitation",
+   "t": "MCP elicitation: asking the user mid-call",
+   "b": [
+    "This lesson's human-in-the-loop tools ask a person and wait. For tools behind MCP, the protocol standardizes one form of this, called elicitation: a server that needs input in the middle of a call returns a request instead of a result, the client shows it to the user, and then retries the call with the answer (in revision 2026-07-28 this runs on Multi Round-Trip Requests).",
+    "Form mode carries a flat JSON schema (strings, numbers, booleans, enums), so the client can render and validate a form. URL mode, added in revision 2025-11-25, sends the user to a web page instead: servers MUST NOT ask for passwords, API keys, tokens or payment credentials in form mode, and clients MUST show the full URL and get consent before opening it. Secrets then never pass through the client or the LLM context.",
+    "Answers come back as one of three actions: accept, decline (an explicit no) or cancel (dismissed without a choice), and servers MUST handle declines and cancels. That gives this lesson's fallback planning a standard signal: the spec suggests offering an alternative after a decline and asking again later after a cancel."
+   ],
+   "key": "Collect structured answers in form mode; send anything secret through URL mode, never through the model.",
+   "gs": { "a": ["main", "human", "e_hitl"], "d": [], "m": [], "bd": { "human": "form or URL mode" } },
+   "s": {
+    "sc": "term",
+    "title": "MCP elicitation (rev. 2026-07-28)",
+    "lines": [
+     "→ tools/call  refund_order {order: 1042}",
+     ["← resultType: \"input_required\"", "hi"],
+     "    elicitation/create  mode: \"form\"",
+     "    message: \"Refund $120 to the original card?\"",
+     "    requestedSchema: {confirm: boolean, note: string}",
+     "→ tools/call  (retry) + inputResponses",
+     ["    {\"action\": \"accept\" | \"decline\" | \"cancel\"}", "ok"]
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Elicitation",
+   "t": "MCP elicitation: hỏi người dùng giữa lúc gọi tool",
+   "b": [
+    "Các tool human-in-the-loop trong bài này hỏi một người rồi chờ. Với tool nằm sau MCP, giao thức chuẩn hóa một dạng của việc này, gọi là elicitation: server cần thêm thông tin giữa chừng sẽ trả về một yêu cầu thay vì kết quả, client hiển thị yêu cầu cho người dùng, rồi gửi lại lời gọi kèm câu trả lời (ở bản 2026-07-28, cơ chế này chạy trên Multi Round-Trip Requests).",
+    "Chế độ form mang một JSON schema phẳng (chuỗi, số, boolean, enum), nên client có thể dựng và kiểm tra form. Chế độ URL, thêm vào từ bản 2025-11-25, đưa người dùng sang một trang web: server KHÔNG ĐƯỢC (MUST NOT) xin mật khẩu, API key, token hay thông tin thanh toán qua form, và client PHẢI hiện đầy đủ URL và xin đồng ý trước khi mở. Nhờ vậy bí mật không bao giờ đi qua client hay ngữ cảnh của LLM.",
+    "Câu trả lời trở về dưới một trong ba hành động: accept, decline (từ chối rõ ràng) hoặc cancel (đóng mà không chọn), và server PHẢI xử lý cả decline lẫn cancel. Điều này cho phần lập kế hoạch dự phòng trong bài một tín hiệu chuẩn: spec gợi ý đưa phương án khác sau một decline, và hỏi lại sau với một cancel."
+   ],
+   "key": "Thu câu trả lời có cấu trúc qua chế độ form; mọi thứ bí mật phải đi qua chế độ URL, không bao giờ qua model.",
+   "gs": { "a": ["main", "human", "e_hitl"], "d": [], "m": [], "bd": { "human": "chế độ form hoặc URL" } },
+   "s": {
+    "sc": "term",
+    "title": "MCP elicitation (rev. 2026-07-28)",
+    "lines": [
+     "→ tools/call  refund_order {order: 1042}",
+     ["← resultType: \"input_required\"", "hi"],
+     "    elicitation/create  mode: \"form\"",
+     "    message: \"Refund $120 to the original card?\"",
+     "    requestedSchema: {confirm: boolean, note: string}",
+     "→ tools/call  (retry) + inputResponses",
+     ["    {\"action\": \"accept\" | \"decline\" | \"cancel\"}", "ok"]
+    ]
+   }
+  }
+ }
+]

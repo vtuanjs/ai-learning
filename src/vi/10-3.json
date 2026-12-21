@@ -1,0 +1,151 @@
+{
+ "id": "10-3",
+ "m": 10,
+ "t": "Ngữ cảnh dùng chung: chuyển đổi vai trò",
+ "sub": "Cùng một quỹ đạo, vai trò mới: thay system prompt, hay nạp một Skill?",
+ "min": 9,
+ "lv": "Trung cấp",
+ "pg": "349-350",
+ "chips": [["Vai trò ở Thí nghiệm 10-1","5"],["Cách mang hướng dẫn","2"],["Thông tin bị mất","0"]],
+ "learn": ["Vì sao một system prompt tĩnh duy nhất không hợp với tác vụ nhiều giai đoạn","transfer_to_agent so với Skill: tool nhìn thấy được, ảnh hưởng tới KV cache, độ mạnh của ràng buộc","Khi nào chọn Skill, khi nào chọn một Agent độc lập kèm cổng kiểm soát ở Harness","Thí nghiệm 10-1 so sánh công bằng hai hướng như thế nào"],
+ "gt": {
+  "n": {
+   "tri": ["triage",""],
+   "res": ["research",""],
+   "cod": ["coding",""],
+   "dat": ["data_analysis",""],
+   "wri": ["writing",""],
+   "swap": ["Đổi prompt","transfer_to_agent"],
+   "gate": ["Cổng Harness",""],
+   "skill": ["Nạp Skill","load_skill → SKILL.md"],
+   "traj": ["Quỹ đạo","kế thừa, đầy đủ"]
+  },
+  "e": {"e_st":"prefix mới","e_sk":"nối thêm","e_sw":"thay prompt + tool","e_kd":"hướng dẫn","e_gs":"cưỡng chế"},
+  "g": {"groles":"CÁC VAI TRÒ TRÊN MỘT QUỸ ĐẠO DÙNG CHUNG"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Một prompt tĩnh không hợp mọi giai đoạn",
+   "b": ["Trong tác vụ phức tạp, trách nhiệm của Agent có thể thay đổi đáng kể qua các giai đoạn. Một system prompt tĩnh duy nhất hoặc quá chung chung, hoặc phình thành một đống chỉ dẫn khó quản lý.","Chuyển đổi vai trò nhiều giai đoạn (multi-stage role switching) thay đổi phần hướng dẫn (và có thể cả tool) cho khớp với giai đoạn hiện tại, để Agent làm việc trong vai trò phù hợp nhất. Lựa chọn kiến trúc then chốt là phương tiện mang phần hướng dẫn đó: một system prompt thay thế, hay một Skill được nạp vào."],
+   "gs": {
+    "a": ["tri","res","e_tr"],
+    "d": [],
+    "m": [],
+    "bd": {"tri":"giai đoạn 1","res":"giai đoạn 2"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Kế thừa",
+   "t": "Cộng tác dựa trên kế thừa",
+   "p": "Mỗi giai đoạn cần vai trò riêng, nhưng không được đánh mất những gì các giai đoạn trước đã biết.",
+   "b": ["Trong cộng tác với ngữ cảnh dùng chung (shared context), mỗi giai đoạn là một Agent độc lập với system prompt và bộ tool riêng, nhưng kế thừa toàn bộ quỹ đạo (trajectory) của Agent trước — như một đồng nghiệp nhận ca có thể lật xem mọi nhật ký công việc người trước để lại.","Ưu điểm cốt lõi: không mất thông tin. Thách thức cốt lõi: giữ cho Agent hiện tại tập trung vào việc của mình thay vì bị phân tâm bởi khối lịch sử kế thừa khổng lồ."],
+   "key": "Ngữ cảnh dùng chung đánh đổi sự tập trung lấy sự đầy đủ.",
+   "gs": {
+    "a": ["traj","tri","res","cod","dat","wri"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Đổi prompt",
+   "t": "Cách 1: transfer_to_agent",
+   "p": "Làm sao chuyển vai trò mà các tool ngoài phạm vi thật sự không thể bị gọi?",
+   "b": ["transfer_to_agent thay system prompt và thường thay cả bộ tool. Chỉ tool của vai trò hiện tại là nhìn thấy được, nên tool ngoài phạm vi có thể vắng hẳn khỏi schema — một ràng buộc mạnh.","Cái giá: mỗi lần chuyển đổi làm thay đổi prefix của request, thường khiến KV/prompt cache mất hiệu lực từ điểm đó trở đi."],
+   "ch": [["+","Mạnh: tool bị cấm không có trong schema"],["-","Prefix đổi → cache mất hiệu lực"]],
+   "gs": {
+    "a": ["swap","e_sw","e_st","res"],
+    "d": [],
+    "m": [],
+    "bd": {"swap":"cache miss"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Skill",
+   "t": "Cách 2: một Skill",
+   "p": "Thay system prompt mỗi lần chuyển vai trò làm đổi prefix của request, thường khiến KV/prompt cache mất hiệu lực từ đó.",
+   "b": ["Với Skill, prompt cố định giữ một danh mục Skill và toàn bộ danh mục tool (hoặc một điểm vào tìm kiếm ổn định). Khi cần, SKILL.md được nối vào quỹ đạo dưới dạng kết quả tool.","Prefix tĩnh giữ ổn định, nên thường thân thiện hơn với KV/prompt caching. Nhưng ràng buộc yếu: Skill là một chỉ dẫn, không phải ranh giới quyền hạn."],
+   "ch": [["+","Prefix tĩnh ổn định → thân thiện cache"],["-","Yếu: là chỉ dẫn, không phải quyền hạn"]],
+   "gs": {
+    "a": ["skill","e_sk","e_kd","dat"],
+    "d": [],
+    "m": ["swap"],
+    "bd": {"skill":"cache hit"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Quy tắc",
+   "t": "Quy tắc chọn + cổng Harness",
+   "p": "Đổi prompt cho ranh giới mạnh nhưng mất cache; Skill giữ được cache nhưng chỉ là chỉ dẫn.",
+   "b": ["Khi khác biệt giữa các vai trò chủ yếu nằm ở kiến thức, quy trình và văn phong, hãy ưu tiên Skill. Khi nó liên quan đến quyền hạn, cô lập tool, ranh giới tuân thủ, hoặc những hành động phải bị cấm lúc chạy, hãy dùng một Agent độc lập hoặc transfer_to_agent.","Dù chọn cách nào, các tool nhạy cảm hoặc có tác dụng phụ vẫn cần một cổng chính sách (policy gate) ở tầng Harness được cưỡng chế bằng code — chỉ hướng dẫn hành vi thì không bao giờ bảo đảm được ranh giới."],
+   "key": "Văn phong và quy trình → Skill. Quyền hạn → Agent riêng cộng cổng Harness bằng code.",
+   "gs": {
+    "a": ["gate","e_gs","skill","swap"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Ưu tiên Skill","p":"Khác biệt giữa các vai trò chủ yếu nằm ở kiến thức, quy trình và văn phong.","t":"bl"},{"h":"Agent độc lập hoặc transfer_to_agent","p":"Vai trò dính đến quyền hạn, cô lập tool, ranh giới tuân thủ hoặc hành động bị cấm lúc chạy.","t":"pu"},{"h":"Cách nào cũng cần: cổng Harness","p":"Tool nhạy cảm hoặc có tác dụng phụ vẫn cần cổng cưỡng chế bằng code; hướng dẫn không bảo đảm ranh giới.","t":"or"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 10-1",
+   "t": "Thí nghiệm 10-1: bài toán",
+   "p": "So sánh công bằng hai cách mang hướng dẫn đòi hỏi giữ cố định mọi thứ khác.",
+   "b": ["Cả hai hướng dùng cùng model, tác vụ, tool, hướng dẫn vai trò và cùng một quỹ đạo dùng chung đầy đủ. Tác vụ: tìm doanh số xe năng lượng mới của Trung Quốc giai đoạn 2021-2023, tính CAGR, và viết một bản tóm tắt tiếng Trung cho nhà đầu tư dài tối đa 120 ký tự.","Hướng 1 (chuyển system prompt): năm vai trò — triage, research, coding, data_analysis, writing — mỗi vai trò chỉ cung cấp tool chuyên dụng của mình cộng với transfer_to_agent. Một lần chuyển giao lưu lịch sử, nạp prompt và bộ tool của vai trò đích, rồi chạy tiếp."],
+   "gs": {
+    "a": ["tri","res","cod","dat","wri","e_tr","e_rc","e_cd","e_dw","swap"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["# illustrative: five roles, each exposes its own tools","c"],["# plus transfer_to_agent(target) to hand off control","c"],"roles = [triage, research, coding, data_analysis, writing]","for role in roles:","    role.tools = role.own_tools + [transfer_to_agent]"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "So sánh",
+   "t": "Hướng 2 và điều có thể kết luận",
+   "p": "Một lần chạy mỗi hướng có thể, và không thể, cho ta biết điều gì?",
+   "b": ["Hướng 2 (Skill): system prompt và toàn bộ danh mục tool giữ cố định. Model gọi load_skill(name) và nhận cùng tài liệu vai trò đó dưới dạng kết quả tool trong quỹ đạo dùng chung. Quyền hạn cứng được cưỡng chế bằng quy tắc ở Harness.","Cả hai hướng nên thực hiện cùng việc truy xuất, tính toán và kiểm tra độ dài; chúng chỉ khác ở phương tiện mang hướng dẫn vai trò và ranh giới tool kéo theo. Một smoke trace đơn lẻ không đủ để khẳng định hướng nào tốt hơn."],
+   "gs": {
+    "a": ["skill","gate","traj","e_sk","e_gs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Khía cạnh","Hướng 1: chuyển prompt","Hướng 2: Skill"],"r":[["Hướng dẫn vai trò","Nạp prompt và bộ tool của vai trò đích ở mỗi lần chuyển giao","load_skill(name) trả về tài liệu vai trò dưới dạng kết quả tool"],["Tool nhìn thấy","Chỉ tool chuyên dụng của vai trò + transfer_to_agent","Toàn bộ danh mục tool giữ cố định"],["Prefix tĩnh","Đổi ở mỗi lần chuyển","Giữ nguyên"],["Quyền hạn cứng","Ranh giới tool: chỉ lộ tool chuyên dụng","Cưỡng chế bằng quy tắc ở Harness"]],"cap":"Cùng model, tác vụ, tool, hướng dẫn và quỹ đạo; cùng truy xuất, tính toán, kiểm tra độ dài. Một smoke trace không đủ để kết luận hướng nào tốt hơn."}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: một bộ nhớ, nhiều vai",
+   "b": ["Các giai đoạn dùng chung ngữ cảnh kế thừa mọi thứ. Hướng dẫn vai trò được mang theo bằng cách đổi prompt (ranh giới mạnh, tốn cache) hoặc nạp Skill (thân thiện cache, ranh giới yếu).","Ranh giới quyền hạn thật sự luôn nằm trong code ở tầng Harness."],
+   "key": "Chọn phương tiện mang theo điều khác nhau giữa các vai trò: kiến thức (Skill) hay thẩm quyền (Agent riêng).",
+   "gs": {
+    "a": ["swap","skill","gate","traj"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Một prompt tĩnh: quá chung hoặc quá phình","Chuyển vai trò theo giai đoạn"],["Vai trò mới không được mất việc đã làm","Kế thừa toàn bộ quỹ đạo dùng chung"],["Tool ngoài phạm vi phải không gọi được","transfer_to_agent: đổi prompt + tool"],["Đổi prompt thường làm mất hiệu lực cache","Nạp Skill: prefix tĩnh giữ ổn định"],["Skill chỉ là chỉ dẫn","Quyền hạn: Agent riêng + cổng Harness"],["Cách mang nào tốt hơn?","So sánh có kiểm soát; một smoke trace chưa là bằng chứng"]]
+   }
+  }
+ ]
+}

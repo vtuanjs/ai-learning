@@ -1,0 +1,133 @@
+{
+ "n": 1,
+ "name": "Nhập môn",
+ "full": "Nhập môn AI Agent",
+ "lessons": ["1-1","1-2","1-3"],
+ "quiz": [
+  {
+   "q": "Trong công thức Agent = LLM + Context + Tools, vector database dùng cho RAG thuộc về đâu?",
+   "o": ["Thuộc tầng ngữ cảnh","Thuộc Môi trường","Nằm trong trọng số của LLM","Thuộc tầng tool"],
+   "a": 1,
+   "e": "Vector database, chỉ mục và tài liệu nguồn là một phần của Môi trường bên ngoài, kể cả khi được triển khai cục bộ. Logic truy xuất là tầng tool, còn kết quả được chèn vào là tầng ngữ cảnh."
+  },
+  {
+   "q": "Khi giữ cố định model, cuốn sách nhấn mạnh cách nào để biến một tác vụ trước đây không giải được thành giải được?",
+   "o": ["Định nghĩa lại không gian quan sát và hành động","Tăng temperature khi lấy mẫu để đa dạng hơn","Cắt bỏ system prompt để tiết kiệm token","Thêm mọi tool có sẵn vào bộ tool"],
+   "a": 0,
+   "e": "Nhiều vấn đề trông như cần model thông minh hơn thực ra là vấn đề giao diện. Điều chỉnh ngữ cảnh và tool (không gian quan sát và hành động) có thể khắc phục chúng, còn thêm tool thừa có thể khiến việc lựa chọn khó hơn."
+  },
+  {
+   "q": "Loại tool nào không bao giờ được chính Agent gọi?",
+   "o": ["Tool cộng tác","Tool nhận thức","Tool kích hoạt sự kiện","Tool giao tiếp người dùng"],
+   "a": 2,
+   "e": "Các trình kích hoạt sự kiện như một email, một lịch hẹn giờ hay một webhook đến dưới dạng đầu vào bên ngoài để khởi động Agent. Agent không gọi chúng."
+  },
+  {
+   "q": "Trong Thí nghiệm 1-1, chuyện gì xảy ra khi bỏ định nghĩa tool?",
+   "o": ["Nó trả về lỗi báo không có tool nào","Nó yêu cầu người dùng bật tool trước","Nó im lặng và trả về câu trả lời rỗng","Nó trả lời tự tin bằng trí nhớ tham số"],
+   "a": 3,
+   "e": "Mất khả năng hành động không có nghĩa là im lặng. Model bịa ra một câu trả lời hợp lý, được trình bày như đầu ra tool thật, cho thấy “đã đưa ra câu trả lời” không phải là “đã hoàn thành tác vụ”."
+  },
+  {
+   "q": "Học tăng cường (RL) nội hoá điều gì ở các model “Model as Agent” như Kimi K3?",
+   "o": ["Hệ thống phân quyền duyệt các tool call rủi ro","Phần triển khai search engine và sandbox code","Policy ra quyết định gọi tool (khi nào, tool nào, ra sao)","Vòng lặp điều phối phía client và code của nó"],
+   "a": 2,
+   "e": "RL tối ưu policy ra quyết định. Phần triển khai và thực thi tool vẫn nằm ngoài trọng số, còn vòng lặp điều phối chuyển lên server hoặc vẫn ở phía client."
+  },
+  {
+   "q": "Ngữ cảnh của Agent ở mỗi lần gọi LLM bằng:",
+   "o": ["Tin nhắn người dùng mới nhất cộng kết quả tool gần nhất","Prefix tĩnh (system prompt + tool) + quỹ đạo","Định nghĩa tool cộng tin nhắn assistant cuối cùng","Chỉ system prompt, dựng lại mới ở mỗi lần gọi"],
+   "a": 1,
+   "e": "Prefix tĩnh được đặt trước quỹ đạo động lớn dần, và vòng lặp ReAct liên tục nối thêm vào quỹ đạo đó."
+  },
+  {
+   "q": "Điều gì đưa Coding Agent của LangChain từ 52.8% lên 66.5% trên Terminal Bench 2.0?",
+   "o": ["Chuyển sang một base model lớn và mạnh hơn","Nâng cấp lên model có context window dài hơn nhiều","Fine-tuning model trên thêm quỹ đạo lập trình","Thay đổi Harness như tự kiểm tra và phát hiện vòng lặp"],
+   "a": 3,
+   "e": "Model không đổi. Chỉ Harness thay đổi, cho thấy lợi thế cạnh tranh đang chuyển sang phần kỹ thuật bên ngoài model."
+  },
+  {
+   "q": "Đâu là một ưu điểm bảo mật then chốt của mẫu workflow?",
+   "o": ["Injection chỉ ảnh hưởng nút hiện tại, không đổi được đường đi","Nó tốn nhiều token hơn nên tấn công trở nên quá đắt","Nó thích ứng linh hoạt với mọi sự kiện bất ngờ lúc chạy","Nó loại bỏ nhu cầu gọi LLM ở mọi bước"],
+   "a": 0,
+   "e": "Vì đường thực thi là code tất định, bề mặt tấn công bị giới hạn trong một nút. Các quy tắc như “không đặt chỗ trước khi thanh toán” được cưỡng chế bằng code."
+  },
+  {
+   "q": "Vì sao rào chắn tầng dữ liệu vẫn có giá trị ngay cả khi đã có rào chắn tầng ngữ cảnh và tầng thực thi?",
+   "o": ["Chúng giảm việc từ chối nhầm ở tầng ngữ cảnh","Chúng giúp model phát hiện tấn công giỏi hơn","Chúng rẻ hơn để huấn luyện so với guard dựa trên model","Chúng chặn thao tác trái phép kể cả khi các tầng trên thất bại"],
+   "a": 3,
+   "e": "Row-level security, ràng buộc và ngữ cảnh truy cập tin cậy không phụ thuộc vào việc các tầng phía trên có đúng hay không."
+  },
+  {
+   "q": "Tiền đề đằng sau mẫu Đề xuất – Thẩm định (Proposer-Reviewer) là gì?",
+   "o": ["Model không thể tự phát hiện điểm mù của mình một cách đáng tin cậy","Thêm một bước thẩm định chắc chắn làm độ chính xác tăng gấp đôi","Bên thẩm định nên đọc toàn bộ lập luận của bên tạo","Bên thẩm định luôn phải là model lớn hơn bên tạo"],
+   "a": 0,
+   "e": "Bên thẩm định làm việc trong một ngữ cảnh tách biệt và đánh giá chính artifact, chứ không đánh giá lập luận của bên tạo."
+  }
+ ],
+ "thought": ["Nếu chỉ được thêm một năng lực cho một hệ thống Agent (model mạnh hơn, ngữ cảnh phong phú hơn, hay nhiều tool hơn), bạn sẽ chọn gì, và trong điều kiện nào lựa chọn đó sẽ thay đổi?","Trong một vòng lặp ReAct, tổng lượng cache đọc tích luỹ tăng xấp xỉ theo bình phương số vòng. Làm sao giảm mức tăng này?","Model ngày càng tự chủ hơn trong quyết định gọi tool, nhưng kỹ thuật Harness lại ngày càng quan trọng. Hai xu hướng này cùng tồn tại như thế nào, và giá trị cốt lõi trong tương lai của các framework Agent nằm ở đâu?","Ngoài việc thiếu kết quả tool, điều gì có thể đẩy một Agent production vào vòng lặp thử lại cho tới khi cạn ngân sách? Bạn sẽ thiết kế cơ chế phát hiện và dừng nào?","Phân tích một sản phẩm AI bạn dùng hằng ngày theo ngữ cảnh làm việc, giao diện hành động và chiến lược. Kiến trúc của nó có phù hợp không, và bạn sẽ cải thiện điều gì?","Với một hệ thống chăm sóc khách hàng đặt vé máy bay, bạn sẽ chọn workflow hay Agent tự chủ? Có thể kết hợp cả hai trong cùng một hệ thống không?","Một tool thường có rủi ro thấp nhưng trở thành rủi ro cao với một số tham số nhất định (ví dụ delete_file trên một file thường so với trên một file hệ thống). Bạn sẽ thiết kế cơ chế đánh giá rủi ro động như thế nào?","Trong những tình huống nào một không gian hành động bị ràng buộc (chọn từ các lựa chọn định sẵn) tốt hơn một không gian hành động mở?","Human-in-the-loop đòi hỏi chuyển giao êm, nhưng người dùng có thể đang offline, phản hồi chậm hoặc đưa chỉ dẫn mơ hồ. Agent nên làm gì?","Hãy nêu ví dụ về một phương pháp kỹ thuật Agent hiện thực một nguyên tắc bền vững nhưng có thể lỗi thời khi model tiến bộ, và giải thích vì sao."],
+ "cards": [
+  {
+   "f": "Agent = LLM + Context + Tools",
+   "b": "Động cơ suy luận + tập thông tin làm việc + giao diện hành động; chỉ mô tả những gì nằm trong ranh giới Agent, không bao gồm Môi trường."
+  },
+  {
+   "f": "Agent = Model + Harness",
+   "b": "Harness = quản lý ngữ cảnh + giao diện tool + ràng buộc + kiểm chứng + khắc phục; tầng runtime và quản trị nằm trong ranh giới, ngoài model."
+  },
+  {
+   "f": "Không gian quan sát / hành động (Observation / action spaces)",
+   "b": "Những gì model thấy được và làm được. Khi model cố định, định hình lại chúng là một đòn bẩy lớn, nhưng hãy nhắm vào nút thắt trước."
+  },
+  {
+   "f": "Năm loại tool (Five tool types)",
+   "b": "Nhận thức, Thực thi, Cộng tác, Kích hoạt sự kiện (Agent không gọi), Giao tiếp người dùng."
+  },
+  {
+   "f": "Quy tắc thiết kế tool (Tool design rule)",
+   "b": "Năng lực tổng quát (trình thông dịch code trong sandbox) để kết hợp; tool chuyên dụng, có kiểm toán cho thanh toán, xoá dữ liệu, email, deploy."
+  },
+  {
+   "f": "Context = prefix tĩnh + quỹ đạo (trajectory)",
+   "b": "System prompt + định nghĩa tool, rồi tới các tin nhắn user, assistant (reasoning / content / tool_calls) và kết quả tool."
+  },
+  {
+   "f": "Bài học từ ablation (Ablation lesson)",
+   "b": "Các thành phần không ngang nhau; thiếu ngữ cảnh thường cho ra một câu trả lời trông hoàn hảo. “Đã đưa ra câu trả lời” ≠ “đã hoàn thành tác vụ”."
+  },
+  {
+   "f": "ReAct",
+   "b": "Suy luận → hành động → quan sát, lặp lại, nối thêm vào quỹ đạo cho tới khi đạt tiêu chí nghiệm thu hoặc một điều kiện thoát tường minh được kích hoạt."
+  },
+  {
+   "f": "Model as Agent",
+   "b": "RL nội hoá việc khi nào và gọi tool như thế nào; thực thi, phân quyền và vòng lặp vẫn nằm ngoài trọng số (ở client hoặc server)."
+  },
+  {
+   "f": "Ba con đường học (Three learning paths)",
+   "b": "Trong ngữ cảnh (tức thì, tạm thời), artifact bên ngoài (bền vững, kiểm toán được), hậu huấn luyện (lâu dài, chậm); xếp từ dễ đảo ngược nhất đến khó đảo ngược nhất."
+  },
+  {
+   "f": "Đơn giản → workflow → tự chủ",
+   "b": "Chỉ nâng cấp khi cần; “less structure, more intelligence”; chỉ mã hoá cứng những ranh giới luôn phải đúng."
+  },
+  {
+   "f": "Các tầng rào chắn (Guardrail layers)",
+   "b": "Ngữ cảnh (model thấy gì), thực thi (model làm gì, được xếp hạng rủi ro, duyệt bên ngoài ngữ cảnh), dữ liệu (thay đổi nào được phép); cộng thêm human-in-the-loop."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 1 “Getting Started with AI Agents”, PDF tr. 17–46.",
+  "Patrick Lewis et al., <i>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</i>, NeurIPS 2020. https://arxiv.org/abs/2005.11401",
+  "Vivek Trivedy, <i>The Anatomy of an Agent Harness</i>, LangChain blog, March 10, 2026. https://www.langchain.com/blog/the-anatomy-of-an-agent-harness",
+  "Anthropic, <i>Effective harnesses for long-running agents</i>, November 26, 2025. https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+  "Rich Sutton, <i>The Bitter Lesson</i>, 2019. http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+  "Anthropic, <i>Building effective agents</i>, December 2024. https://www.anthropic.com/engineering/building-effective-agents",
+  "Josh C. Simmons, <i>We Are Entering the Graph Engineering Phase</i>, July 4, 2026. https://www.drjoshcsimmons.com/writing/we-are-entering-the-graph-engineering-phase",
+  "Anthropic, <i>Next-generation Constitutional Classifiers: More efficient protection against universal jailbreaks</i>, 2026. https://www.anthropic.com/research/next-generation-constitutional-classifiers",
+  "Cunningham et al., <i>Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks</i>, arXiv:2601.04603.",
+  "OpenAI, <i>Codex as a platform: build on the open agent harness</i>, August 2026.",
+  "Manus, <i>Less structure, more intelligence</i>. https://manus.im/",
+  "OpenClaw, <i>official README</i>, GitHub. https://github.com/openclaw/openclaw"
+ ]
+}

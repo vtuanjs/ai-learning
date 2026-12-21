@@ -1,0 +1,134 @@
+{
+ "n": 5,
+ "name": "Coding Agent",
+ "full": "Coding Agent và sinh code",
+ "lessons": ["5-1a","5-1b","5-1c","5-2a","5-2b","5-2c"],
+ "quiz": [
+  {
+   "q": "Theo chương này, thứ gì nằm ở lõi của một Agent đa năng cho tác vụ mở?",
+   "o": ["Một Coding Agent cộng một hệ thống file","Một vector database lớn làm bộ nhớ","Một agent Computer Use điều khiển trình duyệt","Một hệ phân cấp các planner đa agent"],
+   "a": 0,
+   "e": "Từ Manus đến OpenClaw, các Agent mở thành công đều ghép một Coding Agent với một hệ thống file chứa code, dữ liệu, bộ nhớ và kết quả trung gian."
+  },
+  {
+   "q": "Vì sao OpenClaw lưu bộ nhớ dài hạn trong các file Markdown như MEMORY.md thay vì một vector database?",
+   "o": ["Nó tiết kiệm bộ nhớ GPU trên server suy luận","Con người sửa được, có thứ tự, quản lý bằng Git","File Markdown embed và đánh index nhanh hơn","Vector database hoàn toàn không lưu được sở thích"],
+   "a": 1,
+   "e": "Markdown thuần cho phép con người sửa trực tiếp, tránh nhầm lẫn thời gian của truy hồi ngữ nghĩa, và hỗ trợ quản lý phiên bản, rollback qua Git."
+  },
+  {
+   "q": "Trong ma trận độ rõ mục tiêu × kiểm chứng, tối ưu “chất lượng code” chỉ bằng một linter rơi vào góc nào?",
+   "o": ["Vùng lý tưởng","Khó bắt đầu","Hiệu quả nhưng chệch hướng","Bị giới hạn thông lượng"],
+   "a": 2,
+   "e": "Kiểm chứng tự động đi cùng một mục tiêu mơ hồ khiến hệ thống chạy hiệu quả nhưng theo hướng sai."
+  },
+  {
+   "q": "Một tool call thất bại với lỗi “invalid arguments”. Harness production nên làm gì?",
+   "o": ["Kết thúc phiên và báo thất bại","Thử lại cùng lệnh gọi với exponential backoff","Chuyển ngay sang nhà cung cấp model khác","Đưa một lỗi có cấu trúc trở lại cho model"],
+   "a": 3,
+   "e": "Lỗi không thể thử lại sẽ lặp lại dù thử bao nhiêu lần. Lỗi tầng tool trở thành đầu vào của model để model tự sửa."
+  },
+  {
+   "q": "Ngưỡng 3 lần thất bại liên tiếp của cầu dao ngắt mạch khi nén ngữ cảnh trong Claude Code đến từ đâu?",
+   "o": ["Điểm uốn trong dữ liệu phiên production","Tài liệu rate limit API của nhà cung cấp","Một cận lý thuyết suy ra từ lý thuyết hàng đợi","Khảo sát người dùng về độ trễ thử lại chấp nhận được"],
+   "a": 0,
+   "e": "Một phiên từng thất bại hơn 3,000 lần liên tiếp và các lần thử lại vô ích lãng phí khoảng 250,000 lệnh gọi API/ngày. Dữ liệu cho thấy phần lớn lỗi phục hồi được trước 3 lần thử."
+  },
+  {
+   "q": "Claude Code dùng cách sửa file nào?",
+   "o": ["Lệnh sửa kiểu Vim do model phát ra","Output diff được một apply model riêng áp vào","Thay chính xác chuỗi cũ bằng chuỗi mới","Nhắm vị trí sửa bằng các khoảng số dòng"],
+   "a": 2,
+   "e": "Claude Code dùng tìm-và-thay dễ đoán: chỉ thành công nếu old_str tồn tại và là duy nhất."
+  },
+  {
+   "q": "Vì sao một blacklist từ khóa không bảo vệ được các lệnh shell?",
+   "o": ["Sandbox vốn đã chặn mọi lệnh nguy hiểm","Quá chậm để kiểm tra từng lệnh theo thời gian thực","Blacklist không cập nhật được sau khi deploy","Tổ hợp shell như $(echo rm) né được quy tắc tĩnh"],
+   "a": 3,
+   "e": "Pipe, subshell và mở rộng biến tạo ra bùng nổ tổ hợp; chỉ phân tích ngữ nghĩa xem lệnh thực sự làm gì mới bắt được các thao tác nguy hiểm bị giấu."
+  },
+  {
+   "q": "Trong thiết kế cancel_reservation của τ-bench, các tham số expected_* đóng vai trò gì?",
+   "o": ["Đặt thời gian server dùng để kiểm tra chính sách","Một checklist; server quyết định theo dữ liệu gốc của DB","Quyết định việc hủy có được phép hay không","Thay cho bước tra cứu database của chính server"],
+   "a": 1,
+   "e": "Giá trị expected_* là lời tự khai, được ghi log khi bị lệch. Mọi dữ kiện chính sách đến từ database và đồng hồ của server."
+  },
+  {
+   "q": "Lợi ích chính của việc tách việc tạo PPT thành hai agent Proposer và Reviewer là gì?",
+   "o": ["Chi phí mỗi token thấp hơn trên cả hai agent","Bỏ được mọi điều kiện dừng của vòng lặp","Một model vừa viết vừa chấm được từng slide","Quản lý ngữ cảnh: mỗi agent chỉ thấy thứ nó cần"],
+   "a": 3,
+   "e": "Một agent duy nhất sẽ dồn hàng chục trang ảnh chụp mỗi vòng và làm vỡ giới hạn ngữ cảnh."
+  },
+  {
+   "q": "Trong mẫu SQL Artifact, LLM KHÔNG làm việc nào?",
+   "o": ["Viết câu truy vấn SQL lấy dữ liệu","Hiểu người dùng đang hỏi gì","Đọc và thuật lại các dòng trả về","Viết code trực quan hóa biểu đồ"],
+   "a": 2,
+   "e": "Dữ liệu đi thẳng DB → frontend → trực quan hóa. LLM viết code nhưng không bao giờ nằm trên đường đi của dữ liệu."
+  }
+ ],
+ "thought": ["Thực thi code có thể kéo theo lỗ hổng, vòng lặp vô hạn và cạn kiệt tài nguyên; sandbox giảm bớt một phần rủi ro đó nhưng hạn chế truy cập mạng và file. Làm sao tìm điểm cân bằng tối ưu giữa an toàn và năng lực?","Mỗi vòng Agent tự khởi tạo (bootstrapping) có thể đưa vào thiên lệch hoặc lỗi mới. Chúng có tích lũy qua các thế hệ không, và làm sao ngăn sự suy thoái?","Một bộ parse log thích ứng sẽ đi theo sự tiến hóa của định dạng. Nếu một thay đổi định dạng thực ra là bug, việc thích ứng có thể che giấu nó. Agent nên phân biệt “thay đổi cần thích ứng” với “bất thường cần báo cáo” thế nào?","Nếu sở thích thẩm mỹ của Reviewer khác với người dùng mục tiêu (ví dụ nó thấy một slide dày đặc là ổn, còn người dùng thấy chật), vòng lặp có thể hội tụ về một cực trị cục bộ sai. Làm sao đưa phản hồi về sở thích của người dùng vào vòng Reviewer?","Khi kinh nghiệm được chưng cất (distill) thành quy tắc trong system prompt, bộ quy tắc cứ lớn dần. Bạn sẽ “dọn rác” (garbage collection) các quy tắc thừa hoặc lỗi thời thế nào, và vì sao một lần sửa code thành công chưa phải là tiến hóa liên tục theo nghĩa của Chương 9?","“Đội nhóm thân thiện với làm việc từ xa thường cũng thân thiện với AI Agent.” Tài liệu tri thức của đội bạn sẵn sàng cho AI tới mức nào, và trở ngại lớn nhất là gì?","Bạn sẽ thiết kế một chiến lược bảo mật production thế nào khi phải xử lý cùng lúc cả bốn yếu tố: dữ liệu riêng tư, nội dung không tin cậy, giao tiếp ra bên ngoài và bộ nhớ lâu dài?","So sánh “Agent sinh code, hệ thống thực thi” (mẫu Artifact) với việc Agent trả lời trực tiếp. Ưu và nhược điểm là gì, và làm sao bảo vệ hệ thống trước SQL phá hoại hay HTML có lỗ hổng?","Ưu điểm và hạn chế của “code là quy tắc” (kiểm tra đối chiếu với bản ghi database có thẩm quyền, cộng tham số checklist) so với quy tắc viết bằng ngôn ngữ tự nhiên là gì?"],
+ "cards": [
+  {
+   "f": "General Agent = Coding Agent + File System · Agent đa năng",
+   "b": "Với tác vụ mở, code là cách rẻ nhất để tạo năng lực lúc chạy, còn file giữ bộ nhớ, sản phẩm đầu ra và kinh nghiệm."
+  },
+  {
+   "f": "Seven core tools · 7 tool lõi",
+   "b": "Code Interpreter, Bash, Read, Write, Edit, Glob, Grep: một bộ tool tối thiểu bao quát nhận thức và thực thi."
+  },
+  {
+   "f": "Done = tests pass · Xong = test pass",
+   "b": "Không phải “đã viết code”. Để kiểm chứng quyết định khi nào dừng; vòng lặp trong test-sửa trung bình 2-3 vòng."
+  },
+  {
+   "f": "Harness for coding · Harness cho coding",
+   "b": "Baseline nghiệm thu, ranh giới thực thi, tín hiệu phản hồi, rollback. Ràng buộc hơn hướng dẫn; ràng buộc cả quá trình, không chỉ kết quả."
+  },
+  {
+   "f": "Classify, then count · Phân loại rồi mới đếm",
+   "b": "Chỉ thử lại những lỗi thử lại được (backoff + jitter); lấy fingerprint tool + tham số để bắt vòng lặp; thêm idle watchdog cho các lần treo âm thầm."
+  },
+  {
+   "f": "Recovery ladder · Thang phục hồi",
+   "b": "Thử lại âm thầm → hạ cấp và tiếp tục → báo người dùng. Giữ lại lỗi trung gian; mọi đường đều cần một mức trần (ví dụ 3 lần thất bại)."
+  },
+  {
+   "f": "Neutral trajectory · Quỹ đạo trung lập",
+   "b": "Tách suy luận thành text mang đi được + credential không mang đi được; tool call giữ tên + tham số, để một nhà cung cấp khác hoàn tất công việc."
+  },
+  {
+   "f": "Context hygiene · Vệ sinh ngữ cảnh",
+   "b": "Khoảng dòng có số dòng, cắt giữ đầu/cuối, thanh trạng thái nối ở cuối, shell bền vững, lint khi ghi."
+  },
+  {
+   "f": "Lethal Triad (+1) · Bộ ba chết người",
+   "b": "Dữ liệu riêng tư + nội dung không tin cậy + giao tiếp ra ngoài = vòng tấn công. Bộ nhớ lâu dài khuếch đại nó. Phòng vệ bằng sandbox không egress và phân tích ngữ nghĩa lệnh."
+  },
+  {
+   "f": "Three-tier rule safeguard · Bảo vệ quy tắc ba tầng",
+   "b": "Quy tắc trong prompt để giải thích, tham số checklist để dẫn dắt, kiểm tra phía server trên dữ liệu gốc của database để quyết định."
+  },
+  {
+   "f": "Proposer-Reviewer · Bên làm – bên kiểm",
+   "b": "Bên làm viết code, bên kiểm render và chấm bằng Vision LLM; dừng khi đạt chất lượng hoặc chạm số vòng tối đa; tách agent để giữ ngữ cảnh nhỏ."
+  },
+  {
+   "f": "Keep LLM off the data path · LLM ngoài đường dữ liệu",
+   "b": "Mẫu Artifact cho SQL/biểu đồ, manifest A2UI cho UI, và phân quyền ở tầng dữ liệu mà code được sinh không thể né."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 5 “Coding Agent and Code Generation”, PDF tr. 156–196.",
+  "Bojie Li and Noah Shi, <i>Whose Side Is Your Agent On? Multi-Party Principal Loyalty in LLM Agents</i>, arXiv:2606.30383, 2026.",
+  "Simon Willison, <i>Lethal Triad</i>: dữ liệu riêng tư, nội dung không tin cậy, giao tiếp ra bên ngoài (dẫn ở §5.1.9).",
+  "Anthropic, <i>Effective harnesses for long-running agents</i>, Anthropic Engineering, November 26, 2025. https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+  "<i>τ-bench</i>: benchmark về sử dụng tool và tuân thủ chính sách trong chăm sóc khách hàng mô phỏng (hàng không, thương mại điện tử); chính sách hủy vé, Thí nghiệm 5-5.",
+  "<i>K&amp;K Puzzle</i> dataset (câu đố logic Knights and Knaves), Thí nghiệm 5-4.",
+  "<i>A2UI (Agent-to-User Interface)</i>, giao thức manifest UI dạng khai báo.",
+  "CopilotKit, <i>AG-UI (Agent-User Interaction)</i>, giao thức sự kiện và truyền tải cho frontend của Agent.",
+  "Anthropic, <i>Imagine with Claude</i>: phần mềm được sinh theo thời gian thực.",
+  "<i>Slidev</i>, framework trình chiếu định nghĩa slide bằng Markdown và HTML (Thí nghiệm 5-6, 5-7).",
+  "OpenClaw, <i>OpenClaw</i> (README chính thức), GitHub. https://github.com/openclaw/openclaw",
+  "Bojie Li, <i>ai-agent-book</i>, kho code đi kèm sách (ch5/coding-agent), GitHub. https://github.com/bojieli/ai-agent-book",
+  "Bojie Li, <i>Research project websites</i>, 01.me. https://01.me/research/"
+ ]
+}

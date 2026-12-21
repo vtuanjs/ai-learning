@@ -1,0 +1,205 @@
+{
+ "id": "5-2c",
+ "m": 5,
+ "t": "Generative UI &amp; Agent Bootstrapping",
+ "sub": "Agents build interfaces on the fly, and can even build the next Agent from their own code.",
+ "min": 16,
+ "lv": "Advanced",
+ "pg": "186-194",
+ "chips": [["Text q&a rounds","10"],["Form submits","1"],["ERP questions","10"],["Doctor issue types","3"]],
+ "learn": ["Why declarative UI protocols like A2UI are safer than raw generated HTML/JS (and how AG-UI differs)","Using HTML deliverables and dynamic forms instead of Markdown reports and text Q&amp;A","The SQL Artifact pattern: data flows from the DB to the UI without passing through the LLM","Why dynamic software must move the trust boundary down to the data layer","OpenClaw doctor and how to make an Agent write an Agent by copying and modifying a reference"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","generates code / specs"],
+   "a2ui": ["A2UI\nManifest","JSON, no code"],
+   "client": ["Client\nCatalog","Card · Button · Table"],
+   "sql": ["SQL Artifact","SELECT only"],
+   "db": ["Database","read-only creds"],
+   "ui": ["Frontend","table + chart"],
+   "dl": ["Data-layer\nAuthZ","RLS · access context"],
+   "child": ["New Agent","copy + modify"]
+  },
+  "e": {
+   "e_a2ui": "describe",
+   "e_client": "render safely",
+   "e_sql": "write query",
+   "e_db": "execute",
+   "e_ui": "rows",
+   "e_dl": "every read/write",
+   "e_child": "bootstrap"
+  },
+  "g": {"g_bypass":"DATA PATH BYPASSES LLM"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Plain text is a narrow channel",
+   "b": ["Text is linear and one-dimensional. Collecting structured info takes many turns, complex relationships are hard to express, and choosing from a text list is less intuitive than a visual interface.","Generative UI: the Agent dynamically generates forms, interactive charts and even complete web apps, turning static dialogue into rich multimodal interaction."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "A2UI",
+   "t": "A2UI: order from the menu",
+   "p": "Letting the client run Agent-generated HTML/JS lets an injected Agent write a data-stealing script.",
+   "b": ["Letting the client execute Agent-generated HTML/JS is risky. Prompt injection (the cause) can lead the Agent to write a script that steals data. The browser-side effect resembles XSS, but the attack as a whole should not simply be labelled XSS.","Declarative protocols like A2UI (Agent-to-User Interface): the Agent outputs only a JSON UI manifest ('a table, 3 rows × 2 columns, titled Sales Data') and the client renders it with its own predefined safe components. Like a restaurant menu, the customer orders listed dishes but cannot enter the kitchen."],
+   "gs": {
+    "a": ["agent","e_a2ui","a2ui","e_client","client"],
+    "d": [],
+    "m": [],
+    "bd": {"client":"catalog only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Protocols",
+   "t": "Security-first catalogs; AG-UI differs",
+   "p": "What keeps a declarative UI safe across platforms, and how does it relate to AG-UI?",
+   "b": ["The client keeps a trusted component catalog (Card, Button, TextField, Table). If catalog and renderer are enforced, the Agent cannot inject arbitrary code. These protocols also support cross-platform rendering (React, Flutter, native) and incremental generation (streamed JSONL rendered as it arrives).","AG-UI (Agent-User Interaction, from CopilotKit) is not a UI description language. It is an event and transport protocol that streams messages, tool calls and state patches to the frontend, and can carry A2UI payloads. The two are complementary. Declarative suits standard forms, tables and cards; custom visualisations or games are better served by direct code generation."],
+   "gs": {
+    "a": ["a2ui","client"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"A2UI: declarative UI","li":["JSON manifest, no code","Client renders from a trusted catalog: Card, Button, TextField, Table","Cross-platform, incremental (streamed JSONL)"],"t":"good"},{"h":"AG-UI: events + transport","li":["From CopilotKit; not a UI description language","Streams messages, tool calls, state patches","Can carry A2UI payloads"],"t":"bl"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "HTML",
+   "t": "Deliver HTML, not Markdown",
+   "p": "A static Markdown report at the end of a task can't be explored, filtered or followed as work progresses.",
+   "b": ["HTML deliverables offer interactive demonstrations, better data visualisation (browse, filter, drill down) and continuous improvement throughout the task instead of a static report at the end.","The author keeps an interactive website per research project, updated by the Agent as experiments progress. It provides experiment data traceability (every prompt and raw LLM response), training-metric monitoring of internal health metrics (train/val loss, gradient norm, learning rate, perplexity, and in RL reward, KL divergence, policy entropy), which often surface problems earlier than accuracy, and a demonstration of how the system works."],
+   "gs": {
+    "a": ["agent","client"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"living site"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Data traceability","p":"Every prompt and raw LLM response, for every experiment.","t":"bl"},{"h":"Training health","p":"Loss, gradient norm, learning rate, perplexity; in RL reward, KL divergence, policy entropy.","t":"pu"},{"h":"How it works","p":"A demonstration of how the system works.","t":"te"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Forms",
+   "t": "Clarify intent with dynamic forms",
+   "p": "Text clarification spends one turn per question and handles dependent answers poorly.",
+   "b": ["Text clarification (e.g. OpenAI Deep Research) spends one turn per question, so ten points need ten rounds, and it handles dependencies poorly (the destination constrains transport options). Instead the Agent generates an HTML form with text boxes, dropdowns, checkboxes and date pickers, plus JS cascading logic.","Experiment 5-12: 'I want to book a flight to Beijing' → departure city, departure date, trip type (one-way / round trip) and a return date that appears only for round trip. One submission returns JSON, and the Agent calls search_flights with complete parameters."],
+   "cv": ["10","1",null,null],
+   "gs": {
+    "a": ["agent","e_a2ui","a2ui"],
+    "d": [],
+    "m": [],
+    "bd": {"a2ui":"<form>"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"from\": \"Shanghai\","," \"depart\": \"2025-08-15\","," \"type\": \"Round Trip\","," \"return\": \"2025-08-22\"}"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Artifact",
+   "t": "SQL: the Artifact pattern",
+   "p": "Having the LLM read and restate 5,000 rows burns tokens and introduces transcription errors.",
+   "b": ["Should the Agent run the query and describe the result? A large table returns thousands of rows, and having the LLM read and restate 5,000 rows burns tokens and time, and LLMs are error-prone at transcribing data. Instead the Agent emits the SQL as a standalone executable artifact; the system runs it and renders a table. A second artifact (bar chart code) can consume the results: DB → frontend → visualisation, bypassing the LLM entirely.","Safety still applies: read-only credentials, parse and allow only approved SELECT (no DDL, DML or multi-statement queries), server-side bound parameters, and limits on time, rows, tables and date ranges. Visualisation code runs in a network- and file-isolated sandbox."],
+   "key": "The LLM writes the code but never sits on the data path.",
+   "gs": {
+    "a": ["agent","e_sql","sql","e_db","db","e_ui","ui"],
+    "d": [],
+    "m": [],
+    "bd": {"ui":"R&D 42 · Mkt 28"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["build_artifact(type=\"sql\",","  code=\"SELECT dept, COUNT(*) AS cnt","        FROM employees GROUP BY dept\")","build_artifact(type=\"chart\", code=\"bar(data)\")"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Dyn. app",
+   "t": "Dynamically generated software",
+   "p": "Can an Agent generate whole applications, and is that practical for production?",
+   "b": ["Experiment 5-13: an ERP Agent over PostgreSQL employee and salary tables answers 10 questions, from average tenure to detecting unpaid wages. Anthropic's 'Imagine with Claude' shows the frontier: software generated from nothing in real time, evolving as the user interacts. It is costly and slow, better as a demo than for production.","Pragmatic route: semi-custom. Keep a stable base app and let users say 'make the button blue' or 'switch to a more readable font'; the Agent edits frontend code and HMR (Hot Module Replacement) applies it without a full reload. Experiment 5-14 does this on React + FastAPI with hot reload."],
+   "gs": {
+    "a": ["agent","ui"],
+    "d": [],
+    "m": [],
+    "bd": {"ui":"HMR"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Data AuthZ",
+   "t": "Move the trust boundary to the data layer",
+   "p": "Generated code can omit an authorisation check or bypass it through another path.",
+   "b": ["In dynamic software, authorisation code in the application layer can be rewritten at any time. Generated code may omit a check, expose a hidden field or bypass a check via another path, whether by ordinary error or by prompt injection. The goal is not 'AI writes every check correctly' but 'constraints cannot be bypassed even when the AI writes wrong code'.","Enforce rules in a stable, human-reviewed data layer: row-level security per tenant, constraints and validators, controlled views and stored procedures, and a trusted runtime binding an access context (user, tenant, role, Agent identity) to every read and write. Generated code gets only the scoped identity and no privileged credential. Experiment 5-15: skipping a hiring-state transition, writing an out-of-range salary or reading across tenants is rejected."],
+   "gs": {
+    "a": ["db","e_dl","dl"],
+    "d": [],
+    "m": [],
+    "bd": {"dl":"REJECTED"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "doctor",
+   "t": "Self-repair: OpenClaw doctor",
+   "p": "Before an Agent can build Agents, it must be able to keep its own runtime healthy.",
+   "b": ["Bootstrapping requires self-repair. doctor detects configuration anomalies (expired OAuth tokens, legacy formats, port conflicts), state issues (stale session lock files, missing plugin dependencies) and service health issues (gateway down, missing sandbox images). Safe fixes run automatically; risky ones (service restarts, forced overwrites) need user confirmation.","Do not overstate it: high-frequency problems are handled by deterministic checks like an ops script; an LLM covers the long tail by reading logs and configs to infer root causes. What makes it 'Agent repairing Agent' is that it works on its own runtime."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"doctor --fix"}
+   },
+   "s": {"sc":"table","h":["Issue type","Examples doctor detects"],"r":[["Configuration anomalies","Expired OAuth tokens, legacy formats, port conflicts"],["State issues","Stale session lock files, missing plugin dependencies"],["Service health","Gateway down, missing sandbox images"]],"cap":"Safe fixes run automatically; risky ones (service restarts, forced overwrites) need user confirmation."}
+  },
+  {
+   "k": "Solution",
+   "sh": "Bootstrap",
+   "t": "An Agent that writes Agents",
+   "p": "Code models writing Agents from scratch may produce ad hoc context, vague tools and outdated tech.",
+   "b": ["Code models writing Agents from scratch may show four flaws: ad hoc context management (plain-text trajectories, no KV-cache-friendly structure, tool-loop bugs), non-standard tool design (vague descriptions, no boundaries or examples), outdated technology choices (old models and APIs from training data; fix with a SOTA knowledge base or search) and disconnection from the ecosystem (deprecated libraries).","Fix: copy a validated reference implementation (even its own code) and make targeted edits. Change the system prompt (airline → e-commerce refund rules), swap tools (cancel_order → refund_order), and keep the agent loop, message format and KV optimisation. This is replication with mutation, but directed, unlike DNA's 3.7 billion years of blind trial and error."],
+   "gs": {
+    "a": ["agent","e_child","child"],
+    "d": [],
+    "m": [],
+    "bd": {"child":"inherits best practice"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["cp -r reference/ new_agent/     # keep loop + message format","edit system_prompt.md            # e-commerce refund rules","add  tools/refund.py","bash python agent.py             # send test messages"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: code is the meta-capability",
+   "b": ["Generative UI replaces text with manifests, forms, HTML deliverables and SQL artifacts. Keep the LLM off the data path and keep authorisation in a data layer that generated code cannot rewrite.","Bootstrapping closes the six directions: code repairs the Agent's own runtime and creates new Agents from verified examples. Code is both a way to get tasks done and a mechanism for accumulating knowledge, creating tools and improving itself."],
+   "gs": {
+    "a": ["agent","a2ui","client","sql","db","ui","dl","child"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Plain text is linear and slow","Generative UI"],["Generated HTML/JS can steal data","A2UI manifest + trusted catalog"],["Static reports can't be explored","Living HTML deliverables"],["One question per turn","Dynamic forms with cascading logic"],["LLM restating thousands of rows","SQL Artifact: LLM off the data path"],["Generated code skips auth checks","Enforce rules in the data layer"],["Agent runtime breaks","doctor: deterministic checks + LLM"],["Agents written from scratch are weak","Copy a reference, make targeted edits"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "4-7",
+ "m": 4,
+ "t": "Collaboration Tools",
+ "sub": "Beyond one Agent's limits: spawn specialists, message them, cancel them, and know when to ask a human.",
+ "min": 12,
+ "lv": "Intermediate",
+ "pg": "153-154",
+ "chips": [["Primitive groups","3"],["Collab modes","4"],["HITL timeout example","5 min"]],
+ "learn": ["Why sub-agents: specialization through division of labor","Four elements of a sub-agent prompt, including source labels","Spawn/cancel, message passing and discovery primitives; four collaboration modes","Human-in-the-loop timeouts, fallbacks and feedback loops"],
+ "gt": {
+  "n": {
+   "main": ["Main Agent","coordinator"],
+   "reg": ["list_agents",""],
+   "subA": ["Sub-agent A","researcher"],
+   "subB": ["Sub-agent B","coder"],
+   "human": ["Human","approver / expert"],
+   "notif": ["IM / Email",""],
+   "kb": ["Knowledge /\nSkill","learned judgments"]
+  },
+  "e": {
+   "e_spawnA": "spawn_subagent",
+   "e_msgB": "send_message",
+   "e_backB": "progress",
+   "e_hitl": "request_approval",
+   "e_notif_h": "urgent: all channels",
+   "e_fb": "approve / reject + why"
+  },
+  "g": {"g_subs":"SPECIALISTS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "One Agent can't do everything",
+   "b": ["When a task exceeds one Agent's capability boundary, collaboration tools let it delegate subtasks to other Agents or humans and integrate the results.","The core value of sub-agents is specialization: instead of one do-everything Agent, build a team of specialists. Each optimizes its own prompt, toolset and knowledge base without conflicting with the others."],
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Spawn",
+   "t": "Primitive 1: spawning and canceling",
+   "p": "How does the Agent hand a subtask to another Agent, and stop it once the work has lost its purpose?",
+   "b": ["spawn_subagent creates a sub-agent and assigns a task. Parallelism is the simplest use, such as researching several people at once.","cancel_subagent ends it promptly once the task has lost its purpose (the user changed their mind, or another sub-agent already found the answer), avoiding wasted tokens."],
+   "gs": {
+    "a": ["main","subA","subB","e_spawnA"],
+    "d": [],
+    "m": [],
+    "bd": {"subA":"spawned"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Messages",
+   "t": "Primitive 2: message passing",
+   "p": "A running sub-agent may need follow-up instructions, or need to report progress or ask for clarification.",
+   "b": ["send_message_to_subagent sends extra instructions or follow-up questions to a running sub-agent.","Messages flow both ways: the sub-agent can message the main Agent to report progress or ask for clarification. Meanwhile, Sub-agent A can be cancelled because B already found the answer."],
+   "gs": {
+    "a": ["e_msgB","e_backB","subB","main"],
+    "d": ["subA"],
+    "m": [],
+    "bd": {"subA":"cancel_subagent"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Discover",
+   "t": "Primitive 3: discovery",
+   "p": "With many Agents running, how does one find the right collaborator?",
+   "b": ["In a system running many Agents, list_agents lists the available Agents with their responsibilities and running status, so an Agent can find collaborators.","It is the same idea as MCP's tools/list, except it enumerates Agents instead of tools."],
+   "gs": {
+    "a": ["main","reg","e_reg"],
+    "d": [],
+    "m": ["subA"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Modes",
+   "t": "Four collaboration modes",
+   "p": "Quick tasks, long tasks and tasks whose process matters need different ways to get results back.",
+   "b": ["Built on these primitives: Synchronous Call (wait for the result; for quick tasks), Asynchronous Call (get a task ID now, and an event notification on completion), Streaming Collaboration (continuous incremental messages, when the process itself is valuable), and Multi-turn Interaction (the sub-agent asks questions and the main Agent answers).","What context to pass, which mode to choose, and how to organize multi-agent topology are covered in Chapter 10."],
+   "gs": {
+    "a": ["main","subA","subB","e_spawnA","e_msgB","e_backB"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Synchronous call","p":"Wait for the sub-agent to return; suits quick tasks","t":"bl"},{"h":"Asynchronous call","p":"Get a task ID now and an event notification on completion","t":"te"},{"h":"Streaming collaboration","p":"Continuous incremental messages, when the process itself is valuable","t":"pu"},{"h":"Multi-turn interaction","p":"The sub-agent asks questions and the main Agent answers","t":"or"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Prompt 1",
+   "t": "Sub-agent prompts: role and labeled sources",
+   "p": "A sub-agent receives information from several places and can confuse sources or follow injected text.",
+   "b": ["Role definition must be clear: “You are an assistant Agent specifically responsible for XXX.”","Context sources must be labeled. A sub-agent receives information from several places, so the prompt distinguishes them. This prevents source confusion and defends against prompt injection."],
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["[FROM_MAIN_AGENT] task instruction from the coordinator","[FROM_USER]       information provided directly by user","[TOOL_RESULT]     result returned after you call a tool"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Prompt 2",
+   "t": "Sub-agent prompts: boundaries and output",
+   "p": "Without scope and a fixed output format, sub-agents miss aspects and burden the main Agent's parsing.",
+   "b": ["Task boundaries must be defined: what's in scope, and what to hand off or escalate.","Output format must be standardized (JSON or Markdown) and stated in the prompt. This makes the sub-agent cover every aspect it should, lowers the main Agent's parsing burden, and makes error handling more reliable."],
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "HITL",
+   "t": "Human-in-the-loop: timeouts and fallbacks",
+   "p": "Some decisions need human values or expertise, but a human may not answer right away.",
+   "b": ["Some decisions need human values, common sense or domain expertise. HITL inserts a human review step into the Agent's decision flow, but a human may not answer right away.","Set timeouts with default behavior: “If no response within 5 minutes, adopt the conservative strategy.” Use priority queues: urgent requests notify across multiple channels; routine ones get an email."],
+   "key": "Every HITL request needs a timeout and a safe default.",
+   "gs": {
+    "a": ["main","human","e_hitl","notif","e_notif","e_notif_h"],
+    "d": [],
+    "m": [],
+    "bd": {"human":"5 min timeout"}
+   },
+   "s": {"sc":"table","h":["Situation","Behavior"],"r":[["No response within 5 minutes","Adopt the conservative strategy"],["Urgent request","Notify across multiple channels"],["Routine request","Send an email"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Feedback",
+   "t": "Turn approvals into a learning loop",
+   "p": "One-off approvals throw away the reasons behind each human judgment.",
+   "b": ["HITL should form a learning loop, not a one-off. Approvals, rejections and their reasons are evidence-backed feedback data.","Generalizable judgment principles can go into a knowledge base or Skill; high-dimensional, implicit preferences can become post-training data. Chapter 9 covers evaluating such trajectories and choosing the update carrier."],
+   "gs": {
+    "a": ["human","kb","e_fb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap and Experiment 4-5",
+   "b": ["Collaboration tools give the sub-agent lifecycle (spawn, message, cancel, discover), clear sub-agent prompts (role, labeled sources, boundaries, output format), and human intervention with timeouts and a learning loop.","Experiment 4-5 builds spawn_subagent, send_message_to_subagent, cancel_subagent and get_subagent_status (sync and async), request_human_approval and request_human_input with timeouts, and IM/email/Slack notifications. It compares minimal context passing with LLM-distilled handoff context."],
+   "gs": {
+    "a": ["main","subA","subB","human","kb","reg","notif"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Task beyond one Agent's limits","Specialist sub-agents"],["Delegating and stopping work","spawn_subagent / cancel_subagent"],["Follow-ups and progress","send_message, both directions"],["Finding collaborators","list_agents discovery"],["Different ways to get results","Sync, async, streaming, multi-turn"],["Source confusion and injection","Role + labeled context sources"],["Missed scope, hard-to-parse output","Task boundaries + output format"],["Human doesn't answer","HITL timeouts and safe defaults"],["Approvals teach nothing","Feedback into knowledge, Skills, training"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "id": "4-1",
+ "m": 4,
+ "t": "Phân loại tool",
+ "sub": "Năm loại tool, định vị nhanh theo việc ai khởi xướng tương tác và tương tác ấy tác động lên cái gì.",
+ "min": 8,
+ "lv": "Cơ bản",
+ "pg": "133-134",
+ "chips": [["Số loại","5"],["Agent khởi xướng","4"],["Kích hoạt từ bên ngoài","1"]],
+ "learn": ["Năm loại tool: Nhận thức (Perception), Thực thi (Execution), Cộng tác (Collaboration), Giao tiếp người dùng (User Communication), Kích hoạt theo sự kiện (Event-Triggered)","Cách Chiều gọi và Đối tượng tác động giúp phân biệt các loại","Mối quan tâm thiết kế cốt lõi của từng loại","Vì sao tool Kích hoạt theo sự kiện và Giao tiếp người dùng được để dành cho runtime bất đồng bộ (Chương 6)"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","LLM + context"],
+   "perc": ["Nhận thức","thu thập thông tin"],
+   "exec": ["Thực thi","thay đổi thế giới"],
+   "collab": ["Cộng tác","điều phối agent / người"],
+   "ucomm": ["Giao tiếp\nngười dùng","báo tin cho người dùng"],
+   "event": ["Kích hoạt\ntheo sự kiện","sự kiện ngoài đánh thức"]
+  },
+  "e": {
+   "e_perc": "web_search",
+   "e_exec": "shell_exec",
+   "e_collab": "spawn_subagent",
+   "e_ucomm": "reply_to_user",
+   "e_reg": "đăng ký",
+   "e_trig": "kích hoạt"
+  },
+  "g": {"g_pro":"CHỦ ĐỘNG: TRÌNH BÀY TRONG CHƯƠNG NÀY","g_async":"RUNTIME BẤT ĐỒNG BỘ: CHƯƠNG 6"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Bộ não ngôn ngữ không có tay chân",
+   "b": ["Tự thân một LLM là bộ não ngôn ngữ: nó suy luận được, nhưng không thể tìm kiếm, sửa file, giao việc, nhắn tin cho người dùng hay tự thức dậy khi có email mới. Tool cung cấp những năng lực đó, và thiết kế tool quyết định trần năng lực của một Agent.","Tool cũng hỏng theo những cách rất khác nhau. Một lần tìm kiếm hay một file PDF có thể làm tràn ngữ cảnh (context). Một file bị xóa nhầm là mất hẳn. Một Agent không có tool kích hoạt theo sự kiện chỉ có thể phản ứng khi người dùng bắt đầu cuộc trò chuyện. Thiết kế mọi tool như nhau nghĩa là đề phòng nhầm rủi ro."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Bối cảnh",
+   "t": "Từ bộ não ngôn ngữ đến tay chân và giác quan",
+   "p": "Ngoài một bộ não ngôn ngữ, trợ lý cần thêm gì để hành động như Samantha trong phim Her?",
+   "b": ["Trong phim Her, trợ lý Samantha sắp xếp email, nhận ra những tin nhắn phức tạp về cảm xúc, đại diện cho nhân vật chính trong các việc xuất bản và chuyển kênh liên lạc một cách liền mạch. Cô thuyết phục người xem vì có những tool mạnh: tay, chân và giác quan nối bộ não ngôn ngữ với thế giới số thực.","Các Agent đa dụng ngày nay như Manus và OpenClaw đã hiện thực phần lớn những gì Samantha cần. Chương này đặt câu hỏi: các tool ấy nên được thiết kế, phân phối, đưa ra cho model và bảo mật như thế nào."],
+   "key": "Tool là thứ nối khả năng suy luận của LLM với thế giới thực. Thiết kế tool quyết định trần năng lực của một Agent.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Chỉ có bộ não ngôn ngữ","a":"Suy luận được, nhưng không có tay, chân hay giác quan trong thế giới số.","bl":"Samantha trong Her","b":"Sắp xếp email, nhận ra tin nhắn phức tạp, đại diện nhân vật chính, chuyển kênh liên lạc."}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hai đặc điểm",
+   "t": "Hai đặc điểm để định vị từng loại",
+   "p": "Năm loại tool cần những thiết kế khác nhau: làm sao định vị từng loại chỉ bằng một cái nhìn?",
+   "b": ["Chương 1 đã giới thiệu năm loại tool của Agent. Để thấy thiết kế của chúng khác nhau ra sao, hãy xét hai đặc điểm: Chiều gọi (Invocation Direction), tức ai khởi xướng tương tác, và Đối tượng tác động (Target of Action), tức tương tác tác động lên cái gì.","Đây không phải một lưới phân loại chéo. Mỗi loại có Đối tượng tác động riêng; hai chiều này chỉ giúp bạn định vị từng loại trong nháy mắt."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Perception      | Agent invokes          | Acquire information","Execution       | Agent invokes          | Change the world","Collaboration   | Agent invokes          | Drive other Agents/humans","User Comm.      | Agent invokes          | Convey info to the user","Event-Triggered | Agent registers,       | Drive the Agent to","                | external triggers      | start execution"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nhận thức",
+   "t": "Nhận thức: giác quan của Agent",
+   "p": "Một lần tìm kiếm hay một file PDF có thể đổ vào ngữ cảnh nhiều hơn mức Agent dùng được.",
+   "b": ["Tool nhận thức là cách Agent chủ động thu thập thông tin. Ví dụ: web_search, knowledge_base_search, fetch_url, find_file (tìm theo tên file), grep_file (tìm trong nội dung file) và read_file.","Các cân nhắc thiết kế chính là đánh đổi về độ chi tiết (granularity) và kiểm soát lượng output trả về, vì một lần tìm kiếm hay một file PDF có thể làm tràn ngữ cảnh."],
+   "key": "Nhận thức = thu thập thông tin, chỉ đọc. Trọng tâm thiết kế: độ chi tiết và lượng output.",
+   "gs": {
+    "a": ["perc","e_perc"],
+    "d": [],
+    "m": [],
+    "bd": {"perc":"chỉ đọc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Thực thi",
+   "t": "Thực thi: tay chân của Agent",
+   "p": "Tool có tác dụng phụ có thể xóa file, làm sập dịch vụ hoặc tiêu tiền thật.",
+   "b": ["Tool thực thi là cách Agent thay đổi thế giới bên ngoài: shell_exec, code_interpreter, write_file, edit_file, send_email.","Khác với tool nhận thức, lỗi ở đây có thể cực kỳ đắt: một file bị xóa, một dịch vụ bị sập, tiền đã bị tiêu. Vì vậy ràng buộc bảo mật là cốt lõi trong thiết kế của chúng."],
+   "key": "Thực thi = tác dụng phụ (side effect). Trọng tâm thiết kế: ràng buộc bảo mật.",
+   "gs": {
+    "a": ["exec","e_exec"],
+    "d": [],
+    "m": ["perc"],
+    "bd": {"exec":"lỗi rất đắt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cộng tác",
+   "t": "Cộng tác: điều phối các Agent khác",
+   "p": "Một Agent ôm mọi việc không thể chạy song song, cũng không thể cho mỗi việc model, tool và prompt riêng.",
+   "b": ["Tool cộng tác cho phép Agent làm việc với các Agent khác và với con người: spawn_subagent, send_message_to_subagent, cancel_subagent, list_agents.","Lý do đơn giản nhất để cộng tác là chạy song song, chẳng hạn nghiên cứu cùng lúc nhiều nhà đồng sáng lập OpenAI. Lý do sâu xa hơn là chuyên môn hóa: cho mỗi việc model, tool, prompt và ngữ cảnh khác nhau để có kết quả tốt hơn. Chương 10 phát triển các kiến trúc multi-agent."],
+   "gs": {
+    "a": ["collab","e_collab"],
+    "d": [],
+    "m": ["perc","exec"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Giao tiếp",
+   "t": "Giao tiếp người dùng: lời nói trở thành tool",
+   "p": "Khi nhắn tin bất đồng bộ qua nhiều kênh, Agent không thể giả định người dùng đang online để đọc câu trả lời.",
+   "b": ["Tool giao tiếp người dùng cho phép Agent chủ động truyền đạt thông tin tới người dùng: reply_to_user, send_card_to_user, send_user_notification.","Khi quan hệ giữa Agent và người dùng mở rộng từ hỏi đáp trong một phiên sang nhắn tin bất đồng bộ qua nhiều kênh, bản thân việc “nói” phải trở thành một tool call tường minh, vì Agent không thể giả định người dùng đang online."],
+   "gs": {
+    "a": ["ucomm","e_ucomm"],
+    "d": [],
+    "m": ["perc","exec","collab"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Sự kiện",
+   "t": "Kích hoạt theo sự kiện: đăng ký rồi được đánh thức",
+   "p": "Thiếu chúng, Agent không thể hành động vào giờ định trước hay phản hồi email mới, cảnh báo hệ thống.",
+   "b": ["Tool kích hoạt theo sự kiện cho phép thế giới bên ngoài điều khiển Agent: set_timer, monitor_shell, connect_channel. Chúng gồm hai thời điểm. Đăng ký (registration): Agent gọi tool để khai báo những sự kiện nó quan tâm. Kích hoạt (triggering): một sự kiện bên ngoài gọi lại bất đồng bộ để đánh thức Agent.","Thiếu chúng, Agent chỉ có thể phản ứng khi người dùng bắt đầu cuộc trò chuyện. Nó không thể hành động vào một thời điểm định trước hay phản hồi email mới, cảnh báo hệ thống."],
+   "key": "“Agent đăng ký, bên ngoài kích hoạt” là loại duy nhất mà thế giới bên ngoài, chứ không phải Agent, khởi động hành động.",
+   "gs": {
+    "a": ["event","e_reg","e_trig"],
+    "d": [],
+    "m": ["perc","exec","collab"],
+    "bd": {"event":"email mới!"}
+   },
+   "s": {"sc":"tline","items":[["Đăng ký","Agent gọi set_timer, monitor_shell hoặc connect_channel để khai báo sự kiện"],["Kích hoạt","Một sự kiện bên ngoài gọi lại bất đồng bộ và đánh thức Agent"]],"hi":"all"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: ba loại chủ động, hai loại bất đồng bộ",
+   "b": ["Nhận thức, Thực thi và Cộng tác được Agent gọi chủ động và được thiết kế lần lượt trong chương này (4.5-4.7).","Tool kích hoạt theo sự kiện do sự kiện bên ngoài điều khiển, còn tool giao tiếp người dùng phải tiếp cận người dùng qua nhiều kênh mà không giả định họ đang online. Cả hai phụ thuộc vào một runtime bất đồng bộ hướng sự kiện, nên Chương 6 trình bày chúng cùng với tương tác thời gian thực. Tiếp theo: các nguyên tắc thiết kế chung cho mọi tool."],
+   "gs": {
+    "a": ["perc","exec","collab"],
+    "d": [],
+    "m": ["ucomm","event"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Bộ não ngôn ngữ không có tay chân","Tool, chia thành năm loại"],["Định vị từng loại","Chiều gọi + Đối tượng tác động"],["Tìm kiếm làm tràn ngữ cảnh","Nhận thức: độ chi tiết, lượng output"],["Tác dụng phụ rất đắt","Thực thi: ràng buộc bảo mật"],["Một Agent không chuyên môn hóa được","Cộng tác: sub-agent"],["Người dùng có thể offline","Giao tiếp người dùng bằng tool call tường minh"],["Chỉ phản ứng được khi người dùng nhắn","Kích hoạt theo sự kiện: đăng ký rồi được đánh thức"]]
+   }
+  }
+ ]
+}

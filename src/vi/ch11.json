@@ -1,0 +1,15 @@
+{
+ "n": 11,
+ "name": "Lời bạt",
+ "full": "Lời bạt: Quay lại Agent = LLM + Context + Tools",
+ "lessons": ["A"],
+ "quiz": [],
+ "thought": [],
+ "cards": [],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Lời bạt “Back to Agent = LLM + Context + Tools”, PDF tr. 381–383.",
+  "Xiaomi MiMo, <i>Pushing 1T-Parameter Model Generation Speed to 1000 TPS</i>, official technical blog, 2026. https://mimo.xiaomi.com/blog/mimo-tilert-1000tps",
+  "Karl Freund, <i>Taalas Launches Hardcore Chip With ‘Insane’ AI Inference Performance</i>, Forbes, 2026. https://www.forbes.com/sites/karlfreund/2026/02/19/taalas-launches-hardcore-chip-with-insane-ai-inference-performance/",
+  "Rich Sutton, <i>The Bitter Lesson</i>, 2019. http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "n": 8,
+ "name": "Model Post-Training",
+ "full": "Model Post-Training: Mid-training, SFT, RL and Distillation",
+ "lessons": ["8-1","8-2","8-3","8-4","8-5","8-6","8-7","8-8","8-9","8-10","8-11","8-12","8-13","8-14","8-15"],
+ "quiz": [
+  {
+   "q": "What is the only substantive engineering difference between SFT and pre-training?",
+   "o": ["SFT also trains a separate value network","SFT uses a different loss function entirely","SFT computes loss only on response tokens","SFT maximizes expected reward, not likelihood"],
+   "a": 2,
+   "e": "Both minimize next-token cross-entropy; SFT changes the data to question→answer pairs and masks the question tokens from the loss."
+  },
+  {
+   "q": "A base model’s pass@k stays near zero on the target task under reasonable sampling, and failures cluster around missing domain concepts. What should you do first?",
+   "o": ["Add more SFT question-answer pairs","Mid-training on target-domain text corpora","Switch the RL algorithm from PPO over to GRPO","Run GRPO with many more rollouts per task"],
+   "a": 1,
+   "e": "All-zero rollouts give RL nothing to amplify; knowledge and foundational gaps are repaired with Mid-training before SFT or RL."
+  },
+  {
+   "q": "In GRPO, what happens when all 16 rollouts for a task fail?",
+   "o": ["Advantages vanish, so there is no learning signal","The policy receives a large negative update","The KL penalty coefficient is doubled automatically","The value network takes over as the baseline"],
+   "a": 0,
+   "e": "Advantage is computed relative to the group mean; identical rewards leave no differences to learn from, which is why path and partial-progress signals exist."
+  },
+  {
+   "q": "In GeneralPoints, what happened to rule OOD accuracy on GP-L with additional SFT vs additional RL?",
+   "o": ["SFT rose 11.5%→15.0%; RL fell to 3.4%","Both improved by about the same amount","Neither changed by more than 1 point","SFT fell 11.5%→3.4%; RL rose 11.5%→15.0%"],
+   "a": 3,
+   "e": "SFT reinforced “J/Q/K = 10” and degraded OOD, while outcome-trained RL learned to recompute and improved."
+  },
+  {
+   "q": "Why must tokens returned by a tool sandbox be masked when computing the policy gradient?",
+   "o": ["They may contain private data from the sandbox","Not policy outputs; it'd learn to predict sandbox output","PPO cannot compute any gradients for those tokens","They are far too long to fit in the training context window"],
+   "a": 1,
+   "e": "Gradients should flow only through the model’s own thinking and tool-call arguments."
+  },
+  {
+   "q": "Which statement best describes sampler/trainer numerical mismatch?",
+   "o": ["Only relevant when fine-tuning with LoRA adapters","Harmless floating-point noise that PPO clipping fixes","Log-prob gaps that drift ρ from 1, making it off-policy","A problem only for off-policy algorithms like DPO"],
+   "a": 2,
+   "e": "Errors amplify over long sequences (e.g. 4,000 tokens × 10⁻³ → e⁴ ≈ 54.6), so log-probs must be compared before updates."
+  },
+  {
+   "q": "What does RLVP add to a standard outcome reward?",
+   "o": ["A deterministic path signal Φ: R = O + βΦ","A larger KL penalty coefficient on the policy","A learned reward model scoring each step","Human preference pairs for each rollout"],
+   "a": 0,
+   "e": "It rewards the outcome and penalizes the path without changing PPO/GRPO; on TerminalBench violations fell 3.71→0.66 with success essentially unchanged."
+  },
+  {
+   "q": "What makes On-Policy Distillation more sample-efficient than pure RL?",
+   "o": ["It removes the need for any teacher model at all","It needs no environment interaction at all","It replays stored teacher trajectories offline","Dense teacher signals on student-sampled states"],
+   "a": 3,
+   "e": "It combines on-policy state relevance with dense supervision, reaching comparable math performance in roughly 1/10 the steps."
+  },
+  {
+   "q": "When fixing premature completion with DPO, why is a retention set essential?",
+   "o": ["To generate additional DPO preference pairs","To measure the tokenizer's length ceiling","Else the model may over-correct and never finish","Because the DPO loss requires it mathematically"],
+   "a": 2,
+   "e": "The boundary set checks continued verification on unfinished tasks; the retention set checks normal wrap-up on finished ones."
+  },
+  {
+   "q": "What is the main risk of training against an LLM-simulated environment (e.g. ZeroSearch, user simulators)?",
+   "o": ["It cannot produce any usable reward signal","Its limits become the ceiling; flaws get exploited","It is always much slower than the real environment","It requires on-policy distillation to work"],
+   "a": 1,
+   "e": "The prudent answer is a hybrid: simulation for volume, plus real interactions to calibrate simulator bias."
+  }
+ ],
+ "thought": ["Catastrophic forgetting is especially troublesome for agents (e.g. losing general tool calling). LoRA lowers the risk but is not immune — what strategies can further mitigate capability forgetting during fine-tuning?","Post-training writes capability into weights (“muscle memory”) while ICL places it in the input. What criteria would you use to decide which path a capability should take?","Distilling Chat, Reasoning and Agentic models: what exactly is being distilled in each (output style, reasoning trajectory, interaction policy), which tokens should be learned, and how do delayed, sparse success signals change the challenge?","In multi-turn agent interactions, a final success or failure is hard to attribute to turn 3 rather than turn 7. How would you design a reward-allocation strategy?","With a fixed $10,000 budget to improve a customer-service agent, how would you split it among context and knowledge, Prompt/Skills, programmatic constraints and parameter training — and what determines the split?","Autonomous learning under scarce samples and without a clear reward function is seen by some as the ultimate goal of post-training. How far are current RL methods from it, and where is the next breakthrough most likely to come from?","LoRA is cheap. Could you train a dedicated LoRA per user or client, writing memory into parameters instead of a knowledge base? When would that help, and when would it backfire?","On-Policy Distillation relies on a stronger teacher, yet OpenAI’s Weak-to-Strong Generalization research found that weak supervision can sometimes unlock latent capabilities in a stronger model. Applied to Agent training, could this enable reverse distillation where “a small model teaches a large model”?","Which deserves more reward: a correct process that leads to a wrong result, or a wrong process that happens to produce the correct result? How would you balance PRM and ORM in multi-step tool calling?","Benchmarks like SWE-Bench Verified, τ²-bench and AndroidWorld can be used for both evaluation and training. How can their training value be exploited while preserving evaluation independence?","The base model has very low pass@1 on a target task. How would you combine pass@k, parse success, partial-progress rate and failure attribution to choose Mid-training, SFT or RL — and what must these metrics satisfy before switching stages?","ReTool’s training dynamics (Experiment 8-14) show a few extremely long responses stretching the whole training cycle: most rollouts finish, but the batch waits on the longest ones and GPU utilization stays low. How can cluster utilization be improved under such long-tail responses?","When training against LLM-simulated environments, what concrete reward-hacking behaviors could exploit the simulator’s biases, and how would you prevent them?"],
+ "cards": [
+  {
+   "f": "Four stages",
+   "b": "Pre-training = foundation; Mid-training = fill knowledge/capability gaps; SFT = protocol (format, style, process); RL = policy (maximize expected reward)."
+  },
+  {
+   "f": "SFT = NTP + loss masking",
+   "b": "Same next-token loss as pre-training, on curated input-output pairs, with loss computed only on the response."
+  },
+  {
+   "f": "Mid-training",
+   "b": "Continue next-token training on the target distribution with retention replay; use for large stable knowledge, RAG for dynamic facts."
+  },
+  {
+   "f": "pass@k = 1 − (1 − p)^k",
+   "b": "If pass@k rises with k, RL has something to amplify; if it stays near zero, repair the foundation first."
+  },
+  {
+   "f": "SFT memorizes, RL generalizes",
+   "b": "A measured tendency in GeneralPoints/V-IRL (visual OOD: SFT −9.9 pp, RL +17.6 pp), not a universal law; RL still needs a parseable format."
+  },
+  {
+   "f": "LoRA rules",
+   "b": "1–5% params; apply to all matrices incl. MLP; LR ≈ 10× full fine-tuning; rank 64–256 for SFT, 8–32 (even 1) for RL."
+  },
+  {
+   "f": "GRPO step",
+   "b": "G rollouts → verify → A = (R − mean)/std → clipped update; all-same rewards give zero advantage."
+  },
+  {
+   "f": "On-policy ≠ online",
+   "b": "On-policy needs sampler policy ≈ trained policy (ρ ≈ 1); check sampler/trainer log-probs before every update."
+  },
+  {
+   "f": "Environment first",
+   "b": "Realistic, resettable, parallel, reproducible, with a deterministic verifier and train/eval task isolation; LLM simulators cap training at their bias."
+  },
+  {
+   "f": "RLVP: R = O + βΦ",
+   "b": "Reward the outcome, penalize verifiable path violations; keep the outcome reward, make rules deterministic and hard to game, and pair penalties with a reachable compliant path."
+  },
+  {
+   "f": "On-Policy Distillation",
+   "b": "Student samples, teacher gives token distributions on student states: ~T signals per rollout, ~1/10 the steps of RL on math-like tasks; OPSD uses the same model with privileged answers."
+  },
+  {
+   "f": "Data &gt; algorithm",
+   "b": "Corpus repairs the foundation, demos set the protocol, environment and reward drive RL; validate small before scaling."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 8 “Model Post-Training”, PDF pp. 274–322.",
+  "John Schulman and Thinking Machines Lab, <i>LoRA Without Regret</i>, 2025.",
+  "Shunyu Yao, <i>The Second Half</i>, April 10, 2025. https://ysymyth.github.io/The-Second-Half/",
+  "Suchin Gururangan et al., <i>Don’t Stop Pretraining: Adapt Language Models to Domains and Tasks</i>, ACL 2020. https://aclanthology.org/2020.acl-main.740/",
+  "Zhengbao Jiang et al., <i>Instruction-tuned Language Models are Better Knowledge Learners</i>, ACL 2024. https://aclanthology.org/2024.acl-long.296/",
+  "Tianzhe Chu et al., <i>SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training</i>, arXiv:2501.17161, 2025. https://arxiv.org/abs/2501.17161",
+  "Long Ouyang et al., <i>Training Language Models to Follow Instructions with Human Feedback</i>, OpenAI 2022.",
+  "Rafael Rafailov et al., <i>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</i>, 2023.",
+  "Hunter Lightman et al., <i>Let’s Verify Step by Step</i>, OpenAI 2023.",
+  "Chujie Zheng et al., <i>Stabilizing Reinforcement Learning with LLMs: Formulation and Practices</i>, arXiv:2512.01374, 2025. https://arxiv.org/abs/2512.01374",
+  "Horace He and Thinking Machines Lab, <i>Defeating Nondeterminism in LLM Inference</i>, 2025. https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+  "Qiying Yu et al., <i>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</i>, arXiv:2503.14476, 2025. https://arxiv.org/abs/2503.14476",
+  "Jiazhan Feng et al., <i>ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</i>, arXiv:2504.11536, 2025. https://arxiv.org/abs/2504.11536",
+  "Bojie Li and Noah Shi, <i>RLVP: Penalize the Path, Reward the Outcome</i>, arXiv:2607.07435, 2026.",
+  "Thinking Machines Lab, <i>On-Policy Distillation</i>, 2025."
+ ]
+}

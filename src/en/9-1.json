@@ -1,0 +1,164 @@
+{
+ "id": "9-1",
+ "m": 9,
+ "t": "Learning Signals from Trajectories",
+ "sub": "Preserving experience is not learning from it. First you must know exactly what went right, what went wrong, and where.",
+ "min": 13,
+ "lv": "Intermediate",
+ "pg": "323-326",
+ "chips": [["Verifier layers","3"],["CS dimensions","7"],["Signal elements","4"]],
+ "learn": ["Why a deployed model does not learn from its own runs, and why storing logs is not learning","The difference between continual learning (weights) and continual evolution (a system around the model)","The three-layer trajectory verifier: outcome, process, and LLM Rubric quality","The four elements a verdict needs before it can serve as a learning signal"],
+ "gt": {
+  "n": {
+   "traj": ["Trajectory","actions, outcomes"],
+   "env": ["Environment\nstate","tests, DB, tool returns"],
+   "outcome": ["Outcome\nverifier","was it completed?"],
+   "process": ["Process\nverifier","allowed manner?"],
+   "rubric": ["LLM Rubric","user well served?"],
+   "evalnode": ["Structured\nevaluation","per-dimension + evidence"],
+   "signal": ["Learning\nsignal","what to update next"],
+   "excluded": ["Excluded","evidence too thin"]
+  },
+  "e": {"e_env":"real state","e_es":"4 elements","e_ex":"low confidence"},
+  "g": {"g_ver":"THREE-LAYER VERIFIER"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Ten thousand runs, the same mistakes",
+   "b": ["Today's Agents can solve unseen complex tasks zero-shot, yet after ten thousand similar tasks they may still repeat tomorrow the mistakes they made on day one. A deployed model does not automatically change its parameters after an inference; in-context learning, state maintenance, and compression help only within the current task.","Storing conversations in memory is not learning new behavior. Raw trajectories may be lengthy and contain effective strategies alongside accidental successes, incorrect attributions, and untrusted inputs. A hundred trajectories in a vector store may help retrieve a case, but they do not automatically compare cases to find which steps recur across successes."],
+   "key": "Preserving experience is not the same as learning from it. Learning happens only when the system actively evaluates, compares, generalizes, and validates evidence.",
+   "gs": {
+    "a": ["traj"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"just a log"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Evolution",
+   "t": "Continual evolution, not self-training",
+   "p": "Letting the model retrain itself online on raw feedback entrenches noise, injections and drift.",
+   "b": ["Why not let the model train itself after every task? Production rarely gives clean signals: user satisfaction does not imply compliance, and local updates can cause forgetting, policy drift, or safety degradation. With unverified feedback, erroneous experience and Prompt injection could become entrenched and amplify. Periodic foundation-model training, meanwhile, cannot promptly absorb each Agent's private rules and tool changes.","So the book builds continual evolution around the model: execute task, record trajectory, form signals (outcome, process, quality), generate candidate updates (knowledge, instructions, programs, parameters), then verify and release with regression, canary, and rollback."],
+   "key": "Only updates that change later behavior and pass verification count as continual evolution. Every modification is first a candidate version.",
+   "ch": [["+","Loop: execute, record, signal, candidate, verify"],["-","Model rewriting its own weights online"]],
+   "gs": {
+    "a": ["traj"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Execute task","Users, environment, tools"],["Record trajectory","Actions, outcomes, feedback"],["Form signals","Outcome · process · quality"],["Candidate updates","Knowledge, instructions, programs, parameters"],["Verify and release","Regression, canary, rollback"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Outcome",
+   "t": "Layer 1: the outcome verifier",
+   "p": "Before learning anything, we must know whether the task was really completed; the model's own account can't tell us.",
+   "b": ["Evaluating a trajectory answers three questions in order: was the task completed, was it completed in an allowed manner, and was the user well served? The bottom layer reads test results, database states, and tool returns.","A Coding Agent runs tests, type checks, and performance benchmarks; a refund Agent queries the order status and actual refund amount. These signals come from real environmental state and are generally more reliable than the model's description of its own behavior, so this is the layer to build first."],
+   "key": "Without knowing whether a task was completed and which step caused it, an LLM's reflections are only guesses.",
+   "gs": {
+    "a": ["env","outcome","e_env","e_to"],
+    "d": [],
+    "m": [],
+    "bd": {"outcome":"build first"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Process",
+   "t": "Layer 2: the process verifier",
+   "p": "Tests pass after the failing tests are deleted: a correct outcome can hide a forbidden process.",
+   "b": ["A correct outcome does not imply a correct process. Deleting failing test cases also makes tests pass. Telling a user 'We will issue your refund within seven days; please be patient' may buy temporary satisfaction.","The process verifier checks business rules, permissions, and action sequences, distinguishing an achieved outcome from one achieved by an allowed path. Policy stores, permission tables, and action traces can be stated precisely, so this layer too can be judged by code."],
+   "gs": {
+    "a": ["process","e_tp"],
+    "d": [],
+    "m": ["env"],
+    "bd": {"process":"rules, perms"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Quality",
+   "t": "Layer 3: quality via LLM Rubric",
+   "p": "Completion and rule compliance say nothing about whether the user was actually well served.",
+   "b": ["The top layer asks whether the user was well served: was customer service patient, did it offer compliant alternatives, did a research report find the key evidence, is the text natural and concise? These do not decide completion but shape experience.","Use LLM-as-a-Judge from Chapter 7: define the Rubric in advance and require the verifier to score each item and cite trajectory evidence."],
+   "gs": {
+    "a": ["rubric","e_tr"],
+    "d": [],
+    "m": ["env"],
+    "bd": {"rubric":"cite evidence"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "7 dimensions",
+   "t": "Seven dimensions for customer service",
+   "p": "How do three abstract layers become concrete scores for a customer-service Agent?",
+   "b": ["The layers expand into seven scorable dimensions. Outcome layer: task outcome (final state, tool results). Process layer: rule compliance (policy repo, action trace), privacy boundaries (response text, data-access records), promise-action consistency (responses vs tool logs).","Quality layer: expression quality (natural, no templated phrasing) and compliant alternatives (allowed workaround when the plan was infeasible). Factual reliability spans two layers: claims matchable against tool returns are checked by code; the rest by the Rubric."],
+   "gs": {
+    "a": ["outcome","process","rubric"],
+    "d": [],
+    "m": [],
+    "bd": {"outcome":"1 dim","process":"3 dims","rubric":"2 dims + 1 shared"}
+   },
+   "s": {"sc":"table","h":["Layer","Dimension","Primary evidence"],"r":[["Outcome","Task outcome","Final state, tool results"],["Process","Rule compliance","Policy repo, action trace"],["Process","Privacy boundaries","Response text, data-access records"],["Process","Promise–action consistency","Responses vs tool logs"],["Quality","Expression quality","Natural, no templated phrasing"],["Quality","Compliant alternatives","Allowed workaround when the plan was infeasible"],["Code + Rubric","Factual reliability","Claims matched to tool returns by code; the rest by Rubric"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "4 elements",
+   "t": "Output shape decides learnability",
+   "p": "A single overall score says how one run went, but not what to change or where.",
+   "b": ["A single overall score says how one run went but not what to change. A verdict later stages can learn from has four elements: overall result (success, partial success, failure); a separate verdict per dimension; the evidence location behind each verdict (which turn, which tool call); and a failure-type label.","Only with these four elements can the update methods of 9.2 decide whether to change knowledge, the Prompt, a program, or model parameters."],
+   "gs": {
+    "a": ["evalnode","signal","e_oe","e_pe","e_re","e_es"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ \"outcome\": \"partial\",","  \"dims\": { \"rule_compliance\": \"fail\", ... },","  \"evidence\": [{\"turn\": 7, \"tool\": \"issue_refund\"}],","  \"failure_type\": \"false_promise\" }"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Abstain",
+   "t": "Allow the verifier to abstain",
+   "p": "With thin evidence, a guessed verdict hardens into a 'fact' that later stages learn from.",
+   "b": ["When evidence is insufficient, the verifier should decline to score rather than harden a low-confidence verdict into fact. Such cases are excluded from the learning set.","Experiment 9-1 builds a trajectory verifier for a customer-service Agent and compares one overall score with 'conclusion, evidence, and confidence for every dimension', checking which better separates task failure, rule violations, false promises, and expression problems."],
+   "key": "Low-confidence cases must not enter the learning set automatically.",
+   "gs": {
+    "a": ["excluded","e_ex"],
+    "d": [],
+    "m": [],
+    "bd": {"excluded":"not learned"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: signals before updates",
+   "b": ["Continual evolution starts from Chapter 7's evaluation. Verify outcome first (real environment), then process (rules by code), then quality (Rubric with evidence). Emit structured, per-dimension, evidence-located, labeled verdicts, and abstain when evidence is thin.","Next: the signal says an Agent should change; 9.2 decides where the change should live."],
+   "gs": {
+    "a": ["outcome","process","rubric","evalnode","signal"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Agents repeat day-one mistakes; logs aren't learning","Evaluate, compare, generalize, validate evidence"],["Online self-training entrenches noise and drift","Continual evolution: candidates verified, then released"],["Did the task really get done?","Outcome verifier reads real environment state"],["Right outcome via a forbidden path","Process verifier checks rules, permissions by code"],["Was the user well served?","LLM Rubric scores each item, cites evidence"],["One score doesn't say what to change","4 elements: result, per-dim verdict, location, label"],["Low-confidence verdicts pollute learning","Let the verifier abstain; exclude those cases"]]
+   }
+  }
+ ]
+}

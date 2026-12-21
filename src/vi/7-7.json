@@ -1,0 +1,121 @@
+{
+ "id": "7-7",
+ "m": 7,
+ "t": "Ý nghĩa thống kê",
+ "sub": "73% so với 70% trên 100 case là nhiễu, không phải lý do để chuyển đổi.",
+ "min": 7,
+ "lv": "Nâng cao",
+ "pg": "262",
+ "chips": [["CI @ n=100, 70%","±9pp"],["Seed","3-5"],["SE giảm theo","1/√n"]],
+ "learn": ["Ước lượng sai số chuẩn (standard error) và khoảng tin cậy (confidence interval) cho tỷ lệ thành công","Vì sao phân tích ghép cặp (McNemar, paired bootstrap) tốt hơn việc trừ hai tỷ lệ cho nhau","Seed, cỡ mẫu và nguyên tắc khi so sánh nhiều giả thuyết (multiple comparisons)","Phép thử ba phần trước khi hành động dựa trên một chênh lệch điểm"],
+ "gt": {
+  "n": {
+   "cfga": ["Cấu hình A","model cũ"],
+   "cfgb": ["Cấu hình B","model mới"],
+   "noise": ["Nhiễu","70% ± 9pp"],
+   "tasks": ["Task ghép cặp","cùng task × seed"],
+   "deltas": ["Delta ghép cặp","bên thắng mỗi task"],
+   "test": ["McNemar /\nBootstrap","ý nghĩa thống kê"],
+   "ship": ["Hành động","chuyển / phát hành"]
+  },
+  "e": {"e_td":"verifier(a) / (b)","e_s":"vượt nhiễu + tái lập"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "73% so với 70% có thể chỉ là nhiễu",
+   "b": ["Bộ đánh giá là hữu hạn và đầu ra mang tính ngẫu nhiên, nên chênh lệch điểm có thể chỉ là nhiễu lấy mẫu. Với tỷ lệ thành công p đo trên n case, SE(p) ≈ √(p(1 − p) / n).","Với 100 case ở mức 70%, khoảng tin cậy 95% vào khoảng 70% ± 9 điểm phần trăm. “Model mới 73% so với model cũ 70%” chưa đủ để biện minh cho việc chuyển đổi."],
+   "gs": {
+    "a": ["noise"],
+    "d": [],
+    "m": [],
+    "bd": {"noise":"73 vs 70 = nhiễu"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["SE = sqrt(p * (1 - p) / n)","   = sqrt(0.7 * 0.3 / 100) ≈ 0.046","95% CI ≈ 70% ± 9pp"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ghép cặp",
+   "t": "Ghép cặp phép so sánh",
+   "p": "Trừ hai tỷ lệ thành công độc lập để lại phương sai do độ khó của task trong phép so sánh.",
+   "b": ["Khi so sánh hai cấu hình trên cùng các task, hãy ưu tiên phân tích ghép cặp (paired analysis): ghi lại với từng task bên nào thắng, và đánh giá khác biệt bằng kiểm định McNemar hoặc paired bootstrap — thay vì trừ hai tỷ lệ thành công độc lập.","Ghép cặp nghĩa là hai nhóm dùng chung các task và điều kiện ngẫu nhiên, chứ không phải hai mẫu riêng rẽ được so sánh qua giá trị trung bình."],
+   "gs": {
+    "a": ["cfga","cfgb","tasks","deltas","e_a","e_b","e_td"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Không ghép cặp","a":"Trừ hai tỷ lệ thành công độc lập","ap":"tránh","bl":"Ghép cặp","b":"Cùng task và điều kiện ngẫu nhiên; ghi bên thắng ở từng task; kiểm định McNemar hoặc paired bootstrap","bp":"ưu tiên"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Code",
+   "t": "Vòng lặp ghép cặp",
+   "p": "Một phép so sánh ghép cặp trông như thế nào trong code?",
+   "b": ["Mỗi task chạy dưới cả hai cấu hình với cùng các seed cố định; phán quyết của verifier tạo thành một delta ghép cặp, và phép kiểm định chạy trên tất cả các delta.","Cách này loại phương sai do độ khó của task khỏi phép so sánh: task khó thì khó với cả hai cấu hình, nên chỉ phần chênh lệch được tính."],
+   "gs": {
+    "a": ["deltas","test","e_dt"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["for task in paired_tasks:","    for seed in fixed_seeds:","        a = run(config_a, task, seed)","        b = run(config_b, task, seed)","        record_paired_delta(verifier(a), verifier(b))","return paired_bootstrap_or_mcnemar(all_deltas)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Seed & n",
+   "t": "Seed và cỡ mẫu",
+   "p": "Một lần chạy mỗi cấu hình, hay vài chục task, không thể tách mức tăng 2-3 điểm khỏi nhiễu.",
+   "b": ["Mỗi lần chạy Agent có thể khác nhau, nên hãy chạy mỗi cấu hình với vài random seed (chẳng hạn 3–5) và báo cáo giá trị trung bình kèm độ phân tán. Một lần chạy đơn lẻ chỉ đủ để sàng lọc hướng đi.","Nếu mức tăng kỳ vọng chỉ 2–3 điểm và bộ dữ liệu chỉ có vài chục task, hãy tăng cỡ mẫu trước — sai số chuẩn giảm theo 1/√n."],
+   "gs": {
+    "a": ["tasks","noise"],
+    "d": [],
+    "m": [],
+    "bd": {"tasks":"3-5 seed"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "So sánh bội",
+   "t": "Cẩn thận với so sánh bội",
+   "p": "Thử nhiều biến thể cùng lúc thì một biến thể có thể trông có ý nghĩa chỉ do ngẫu nhiên.",
+   "b": ["Kiểm định nhiều giả thuyết song song làm tăng dương tính giả: chỉ do ngẫu nhiên, một trong nhiều biến thể có thể trông có ý nghĩa thống kê.","Hãy siết ngưỡng ý nghĩa, hoặc chạy lại các kết quả dương tính một cách độc lập trước khi tin chúng."],
+   "gs": {
+    "a": ["test"],
+    "d": [],
+    "m": [],
+    "bd": {"test":"siết ngưỡng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: ba cửa trước khi hành động",
+   "b": ["Một chênh lệch điểm chỉ đáng để hành động — chuyển model hay phát hành một thay đổi — khi nó vượt quá nhiễu, đứng vững qua phân tích ghép cặp, và tái lập được.","Nếu không, hãy thu thập thêm task hoặc seed trước khi quyết định."],
+   "key": "Vượt nhiễu + đứng vững khi ghép cặp + tái lập được = đáng hành động.",
+   "gs": {
+    "a": ["test","ship","e_s"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["73% so với 70% có thể là nhiễu","Sai số chuẩn và khoảng tin cậy"],["Độ khó task lấn át chênh lệch","Phân tích ghép cặp: McNemar / bootstrap"],["Mỗi lần chạy mỗi khác","3-5 seed; báo cáo trung bình và độ phân tán"],["Mức tăng nhỏ trên bộ nhỏ","Tăng n: SE giảm theo 1/√n"],["Nhiều biến thể, dương tính giả","Siết ngưỡng; chạy lại độc lập"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "id": "8-15",
+ "m": 8,
+ "t": "Post-Training Practical Takeaways",
+ "sub": "What the model learns depends on what the signal taught — and the signal comes from data and environment.",
+ "min": 10,
+ "lv": "Intermediate",
+ "pg": "319-321",
+ "chips": [["Pitfalls","11"],["RL vs SFT time","10-100x"],["Combined levers","6"]],
+ "learn": ["Eleven common post-training pitfalls and how to avoid them","The core principle: validate assumptions small before scaling","How RAG, ICL, code, Mid-training, SFT/RL and distillation divide the work"],
+ "gt": {
+  "n": {
+   "agent": ["Robust Agent","combined system"],
+   "rag": ["RAG","dynamic facts"],
+   "icl": ["ICL","quick strategies"],
+   "code": ["Program code","hard constraints"],
+   "mid": ["Mid-training","stable knowledge"],
+   "sftrl": ["SFT + RL","inexpressible behavior"],
+   "dist": ["Distillation","big → small"]
+  },
+  "e": {},
+  "g": {"g1":"OUTSIDE THE WEIGHTS","g2":"INSIDE THE WEIGHTS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "1-3",
+   "t": "Pitfalls 1-3: wrong stage, wrong window",
+   "b": ["1. Stuffing a knowledge base into SFT, or handing all knowledge to parameters — stable bodies go to Mid-training then SFT for access; facts needing updates, citations, access control or deletion belong in RAG. 2. Introducing RL before the format is stable — unparseable JSON makes the signal sparse or distorted; set a format-stability bar first, stabilize with SFT or constrained decoding.","3. Treating a nominal context window as effective — accepting 128K tokens via positional encoding doesn’t mean retrieving, reasoning and planning at 128K. Gate each length, replay short data, check a capability × length matrix."],
+   "gs": {
+    "a": ["mid","sftrl","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"sftrl":"format first"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "4-6",
+   "t": "Pitfalls 4-6: signal and simulation",
+   "p": "Even at the right stage, RL fails on all-zero rollouts, gameable rewards or unrealistic simulators.",
+   "b": ["4. Applying RL while pass@k is near zero — all-failure rollouts have no positive trajectory and GRPO loses within-group advantage; add capability, widen support, or use a reachable curriculum. 5. Poorly designed rewards → reward hacking; evaluate the final goal, not an intermediate proxy.","6. Ignoring simulation fidelity — unrealistic environment responses produce policies that fail in real scenarios; a high-fidelity simulation can cost more than the training itself."],
+   "gs": {
+    "a": ["sftrl"],
+    "d": [],
+    "m": [],
+    "bd": {"sftrl":"pass@k ≈ 0?"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {
+      "h": "4. RL while pass@k ≈ 0",
+      "li": ["All-failure rollouts, no advantage","Add capability, widen support","Or a reachable curriculum"],
+      "t": "bad"
+     },
+     {
+      "h": "5. Poorly designed rewards",
+      "li": ["Leads to reward hacking","Evaluate the final goal","Not an intermediate proxy"],
+      "t": "or"
+     },
+     {
+      "h": "6. Ignoring sim fidelity",
+      "li": ["Unrealistic environment responses","Policy fails in real scenarios","Fidelity can cost more than training"],
+      "t": "pu"
+     }
+    ]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "7-9",
+   "t": "Pitfalls 7-9: stability",
+   "p": "Training runs that start well can still memorize, collapse or silently go off-policy.",
+   "b": ["7. Over-training that degrades generalization — falling training loss with worsening validation means memorization; Mid-training can forget, SFT can overfit demos, RL can overfit reward and task distribution; all need retention sets and early stopping. 8. Value-function collapse and insufficient exploration — bad PPO value estimates bias advantages and make curves oscillate; too-low temperature traps the agent in a local optimum.","9. Treating training–inference numerical mismatch as harmless noise — if ρ ≠ 1 before an update, on-policy training has silently gone off-policy; monitor log-prob differences, approximate KL, clip fraction and staleness."],
+   "gs": {
+    "a": ["mid","sftrl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {
+      "h": "7. Over-training",
+      "li": ["Train loss ↓, validation worse","Mid-training forgets; SFT, RL overfit","Retention sets, early stopping"],
+      "t": "bad"
+     },
+     {
+      "h": "8. Value collapse, low exploration",
+      "li": ["Bad PPO values bias advantages","Training curves oscillate","Too-low temperature: local optimum"],
+      "t": "or"
+     },
+     {
+      "h": "9. Numerics as harmless noise",
+      "li": ["ρ ≠ 1 before the update","Silently off-policy","Monitor log-probs, KL, clip, staleness"],
+      "t": "pu"
+     }
+    ]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "10-11",
+   "t": "Pitfalls 10-11 and the core principle",
+   "p": "Discovering any of these pitfalls only after a full-scale run wastes the most compute.",
+   "b": ["10. Underestimating RL’s compute — a task that works with SFT may need 10–100× the training time under RL; if test matches training distribution, SFT may suffice. 11. Low-quality data — Mid-training absorbs wrong associations, SFT learns demo noise, a biased RL reward amplifies the wrong direction.","Core principle: validate key assumptions small first — a small Mid-training corpus for knowledge and forgetting curves, a small SFT set for format stability, a small rollout batch for pass@k, reward variation and sampler/trainer agreement."],
+   "key": "Failing fast is more acceptable than failing at scale.",
+   "cv": [null,"10-100x",null],
+   "gs": {
+    "a": ["sftrl","mid"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Thread",
+   "t": "One thread through the chapter",
+   "p": "The chapter spans Mid-training, SFT, RL, rewards and tools: what single thread runs through all of it?",
+   "b": ["Mid-training fills knowledge and foundational gaps; SFT learns formats and protocols efficiently; outcome-oriented RL improved OOD generalization in the controlled experiments. Multi-turn tasks add credit assignment, reward design extends to path signals, and tool use brings combinatorial explosion.","The single thread: what the model learns depends on what the training signal taught it, and the quality of that signal is determined mainly by data and environment, not the algorithm."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Synergy",
+   "t": "RAG, ICL and post-training together",
+   "p": "Not every capability belongs in weights: which goes to RAG, ICL, code or post-training?",
+   "b": ["They act in different places. ICL: zero-parameter immediate adaptation via examples, rules and state — latency and cost rise with context. RAG: updatable, traceable external facts. Post-training: high-dimensional perception, generation style and implicit decision policies in parameters.","The deciding question is less “is the task stable?” than “can the capability be expressed in external symbols?”. Medical image recognition or a natural voice tone often still need weights even in a changing domain; a long-stable transfer-approval rule should be enforced deterministically by code, not by model memory."],
+   "gs": {
+    "a": ["rag","icl","code","agent","e1","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"code":"approval rules"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Lever","Where it acts","Good for"],
+    "r": [["ICL","Context, zero parameters","Immediate adaptation; latency and cost rise with context"],["RAG","External knowledge","Updatable, traceable facts and evidence"],["Post-training","Parameters","Perception, generation style, implicit decision policies"],["Program code","Deterministic logic","Hard rules, e.g. a long-stable transfer-approval rule"]]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: a robust combination",
+   "b": ["Robust systems generally combine methods: RAG for dynamic facts and evidence, ICL for quick language-describable strategies, program code for deterministic processes and hard constraints, Mid-training for stable domain knowledge and foundational capability, SFT and RL for behavior external rules can’t fully express — and distillation to move a capable large model’s behavior into a cheaper small one."],
+   "gs": {
+    "a": ["agent","rag","icl","code","mid","sftrl","dist","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Wrong stage, nominal context window","Right stage per gap; gate each length"],["pass@k ≈ 0, bad rewards, unreal sims","Curriculum, goal-level reward, fidelity"],["Overfitting, collapse, off-policy drift","Retention sets, early stop, monitor ρ"],["Pitfalls found only at scale","Validate key assumptions small first"],["What ties the whole chapter together?","Signal quality comes from data and environment"],["Where should each capability live?","RAG, ICL, code, Mid-training, SFT/RL, distill"]]
+   }
+  }
+ ]
+}

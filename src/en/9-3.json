@@ -1,0 +1,216 @@
+{
+ "id": "9-3",
+ "m": 9,
+ "t": "The Long-Term Evolution Loop",
+ "sub": "The released version is never rewritten while running. Evidence flows online; candidates are born, tested, and retired offline.",
+ "min": 18,
+ "lv": "Advanced",
+ "pg": "339-343",
+ "chips": [["Loops","2"],["Long-term checks","5"],["Safety boundaries","3"]],
+ "learn": ["The dual-loop architecture: online execution vs offline evolution, joined by versioned logs","Voyager's three mechanisms and why evolution must follow the scientific method","Why 'Harness updating' is not 'Harness benefit', and the layered metrics that tell them apart","Limits of verifiable loops, the three safety boundaries, and sleep learning"],
+ "gt": {
+  "n": {
+   "stable": ["Stable Agent","released version"],
+   "tasks": ["Real tasks","users, tools"],
+   "log": ["Versioned\nlog","immutable evidence"],
+   "diag": ["Aggregate &\ndiagnose","shared root cause"],
+   "cand": ["Candidate\nchange","K · I · P · params"],
+   "regress": ["Regression\n& safety","keep old capability"],
+   "canary": ["Canary &\nrollback","promote to stable"],
+   "human": ["Human","define, judge, stop"],
+   "root": ["Root of\ntrust","validators, audit"]
+  },
+  "e": {"e_tl":"trajectories","e_rc":"pass","e_cs":"new version","e_hr":"criteria","e_root":"guards"},
+  "g": {"g_on":"ONLINE EXECUTION","g_off":"OFFLINE EVOLUTION"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Self-evolution can compound its own errors",
+   "b": ["9.1 and 9.2 gave a way to turn trajectories into signals and four carriers for changes. Applied once, that is a one-off optimization. Applied continually, self-evolution can turn one error into a long-term risk: Prompt injection summarized as experience may fire across sessions; a malicious package wrapped as a tool can spread to every task; a defective verifier may keep approving regressions.","Progress is also hard to see: a perfect Skill may never be loaded by a weaker model, and an Agent allowed to touch its own release thresholds can disguise regression as progress."],
+   "key": "Continual evolution needs a loop that never rewrites the running version and that it cannot game.",
+   "gs": {
+    "a": ["stable","cand"],
+    "d": [],
+    "m": [],
+    "bd": {"cand":"injected?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Online",
+   "t": "Online loop: execute and record",
+   "p": "If the Agent rewrites itself while serving, one bad update reaches live traffic immediately.",
+   "b": ["The four methods become continual evolution, not one-off optimization, only inside one autonomous loop. In the dual-loop architecture, the online loop only completes tasks and records evidence. It never directly rewrites the production Agent.","Trajectories and feedback go into a versioned experience log, which together with evaluation sets connects the two loops."],
+   "key": "The released version is never rewritten while running.",
+   "gs": {
+    "a": ["stable","tasks","log","e_st","e_tl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Offline",
+   "t": "Offline loop: diagnose to promote",
+   "p": "Candidate changes must be diagnosed and tested away from live traffic, then canaried with monitoring and rollback before becoming stable.",
+   "b": ["The offline loop aggregates trajectories, finds the shared root cause, generates a candidate change (knowledge, instructions, programs, parameters), runs regression and safety checks to preserve existing capability, then canaries with monitoring and rollback before promoting a new stable version.","Only a verified new version re-enters the online loop."],
+   "gs": {
+    "a": ["log","diag","cand","regress","canary","e_ld","e_dc","e_cr","e_rc","e_cs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Voyager",
+   "t": "Voyager: a complete loop",
+   "p": "What pieces does a complete evolution loop need, and what breaks if one is missing?",
+   "b": ["In Minecraft, Voyager's automatic curriculum proposes a suitably hard next goal from inventory, environment, and skills. Its skill library stores validated programs as composable code (an advanced gathering skill calls basic movement and crafting). Iterative prompting feeds observations, errors, and self-verification back into code generation until the task passes.","All three are indispensable: skills without a curriculum don't know what to learn next; reflection without environmental validation accumulates errors; exploration without persistence starts from scratch every time."],
+   "gs": {
+    "a": ["diag","cand","regress"],
+    "d": [],
+    "m": [],
+    "bd": {"diag":"curriculum","cand":"skill code","regress":"env check"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Discovery",
+   "t": "Follow the scientific method",
+   "p": "An evolving Agent can tell itself self-confirming stories and award itself success.",
+   "b": ["Self-evolving Agents follow a discovery loop: hypothesis, experiment, evaluation, feedback. Discovery Loop, recently founded by Jeff Dean and colleagues, aims to automate exactly that: propose, implement, evaluate, feed into the next round. It is self-evolving Agents applied to science.","To avoid self-confirming stories and self-awarded success, the evolution in this chapter must follow the scientific method."],
+   "gs": {
+    "a": ["diag","cand","regress","canary"],
+    "d": [],
+    "m": [],
+    "bd": {"diag":"hypothesis","cand":"experiment","regress":"evaluate","canary":"feedback"}
+   },
+   "s": {"sc":"cycle","c":"Scientific method","items":[["Hypothesis","Propose an experiment"],["Experiment","Implement it"],["Evaluation","Evaluate it"],["Feedback","Feed the result into the next round"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Evaluate",
+   "t": "Five outcomes to watch",
+   "p": "Gains on new cases can hide failing old cases, safety drift, or retired rules still being cited.",
+   "b": ["Evaluation is part of evolution, not an exam afterward. Watch regression (do old cases fail?), generalization (gains in uncovered scenarios), token efficiency, safety (do rules, privacy, refusals drift?), and long-term engineering quality (complexity, consistency, compatibility).","Experiment 9-9 runs a 14-task stream: learning (refund, ID verification, baggage), transfer (new phrasing and users), rule change (baggage limit 20 kg to 23 kg, retire the old rule), retention. Control Agents: static, append_only (can't retire), evolving (versions and replaces). An Agent that cites retired rules or forgets old skills doesn't count."],
+   "gs": {
+    "a": ["regress"],
+    "d": [],
+    "m": [],
+    "bd": {"regress":"5 outcomes"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Benefit",
+   "t": "Updating is not benefit",
+   "p": "End-to-end score can't tell whether the updater failed or the Agent never loaded or followed the update.",
+   "b": ["Harness updating produces valuable persistent changes; Harness benefit is the task Agent finding, activating, and using them. A perfect Skill may never be loaded by a weaker model, making the score look as if nothing evolved. Lin et al.'s model-swap experiments show these relate differently to base-model capability.","The metrics come in layers: candidate-change validity (acceptance and gain), artifact activation rate (routing and tool traces), successful adherence rate (action sequences), held-out task gain (success, quality, cost on excluded tasks)."],
+   "key": "End-to-end score alone cannot diagnose the updater.",
+   "gs": {
+    "a": ["stable","cand"],
+    "d": [],
+    "m": [],
+    "bd": {"cand":"valid?","stable":"loaded? followed?"}
+   },
+   "s": {"sc":"table","h":["Metric","Question","Primary evidence"],"r":[["Candidate-change validity","Does the updater propose useful changes?","Acceptance and gain"],["Artifact activation rate","Does the task Agent load the new Skill, memory or tool?","Routing and tool traces"],["Successful adherence rate","After activation, does it follow the new rule?","Action sequences"],["Held-out task gain","Does the system improve on excluded tasks?","Success, quality, cost on excluded tasks"]]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Boundary",
+   "t": "When done does not mean progress",
+   "p": "Open-ended research has delayed feedback and may have no unique answer, so a flawless loop can produce fake results.",
+   "b": ["The loop works best for Coding, tool use, and business state, where tests give fast feedback. Open-ended research and strategy have delayed feedback, possibly no unique answer, and goals like taste and maintainability that resist scoring. A Harness can run flawlessly while producing things that only look like results.","Trehan and Chopra's four autonomous research attempts: three failed, one completed. Failure modes: implementation drift (retreating to a familiar method that no longer tests the hypothesis), epistemic over-optimism (explaining noise, ignoring negatives), missing tacit judgment (which baseline matters, when to give up)."],
+   "gs": {
+    "a": ["human","e_hr"],
+    "d": [],
+    "m": ["tasks","log"],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Implementation drift","p":"Retreats to a familiar method that no longer tests the hypothesis","t":"bad"},{"h":"Epistemic over-optimism","p":"Explains noise, ignores negative results","t":"bad"},{"h":"Missing tacit judgment","p":"Which baseline matters, when to give up","t":"bad"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Remedies",
+   "t": "Restructure evidence and supervision",
+   "p": "Claims without provenance, hidden negative results and collapsed search let the evolver fool itself.",
+   "b": ["Separate claims from evidence: record provenance for citations, numbers, methods, conclusions; ScientistOne's Chain-of-Evidence links claims to auditable sources. Retain negative results in an immutable log with equal retrieval status, or the evolver sees only survivors.","Preserve search diversity: keep lower-scoring but different branches, not just the top chain. Move humans upward: define problems, review evaluation criteria, interpret anomalies, decide when to stop."],
+   "gs": {
+    "a": ["human","regress","log","e_hr"],
+    "d": [],
+    "m": [],
+    "bd": {"log":"keep failures too"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Safety 1",
+   "t": "Safety 1: evidence is not instruction",
+   "p": "Prompt injection in web pages, email or tool output can be summarized as experience or promoted into a Skill, then fire across sessions.",
+   "b": ["Self-evolution can turn one error into a long-term risk: Prompt injection summarized as experience may fire across sessions; a malicious package wrapped as a tool can spread to every task; a defective verifier may keep approving regressions.","Raw pages, tool output, and their LLM summaries are untrusted evidence. Summarization is not sanitization. Extract claims, sources, and times into a fixed schema; never execute extracted strings. Model confidence is not an approval gate. Candidates pass deterministic schema, allowlist, and provenance checks, go in as PRs, are reviewed independently, with humans for high-risk Skills."],
+   "gs": {
+    "a": ["root","e_root","regress"],
+    "d": ["cand"],
+    "m": [],
+    "bd": {"cand":"injected?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Safety 2-3",
+   "t": "Safety 2 and 3: candidates and trust",
+   "p": "Untested candidates could serve real traffic, or the Agent could lower the threshold that approves it.",
+   "b": ["Second boundary: candidate vs production capabilities. New knowledge, Prompts, Skills, code, and parameters enter a candidate area that serves no real traffic; code and dependencies pass sandboxing, permission review, supply-chain scans, and behavioral tests.","Third boundary: safety mechanisms are not self-modifiable. A business Agent may change Prompts, Skills, knowledge, and tools, but not the validators, test cases, release thresholds, audit logs, or stable backups that approve its updates. Otherwise it can disguise regression as progress by lowering a threshold."],
+   "key": "Ask not only whether a candidate is stronger, but who may modify what, and with what evidence.",
+   "gs": {
+    "a": ["root","regress","canary","e_root"],
+    "d": [],
+    "m": [],
+    "bd": {"root":"read-only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Sleep",
+   "t": "Sleep learning: offline consolidation",
+   "p": "Evidence piles up online; without scheduled consolidation, knowledge duplicates, goes stale and rules bloat.",
+   "b": ["Online the Agent appends evidence; a background process consolidates when idle or when gates trigger. Cycle: (1) trigger on time, trajectory count, storage, or errors; (2) orient on current knowledge, Prompts, Skills, versions; (3) collect and consolidate, preferring local patches; (4) validate on transfer, retention, safety sets, humans for high-risk; (5) prune and index, expiring stale knowledge with rollback kept.","Claude Code's auto memory keeps a MEMORY.md index plus topic files and loads only a bounded prefix. Hermes splits MEMORY.md/USER.md, FTS5 session search returning raw messages, and Skills; a Curator tracks usage and staleness, prunes while idle, and snapshots first. Consolidate: merge duplicates, move local rules into Skills, avoid '99 ironclad rules', revalidate idle tools, delete invalidated knowledge, retrain LoRA from the base."],
+   "gs": {
+    "a": ["log","diag","cand"],
+    "d": [],
+    "m": [],
+    "bd": {"log":"idle batch","diag":"merge / prune"}
+   },
+   "s": {"sc":"tline","items":[["Trigger","Time, trajectory count, storage, or errors"],["Orient","Current knowledge, Prompts, Skills, versions"],["Consolidate","Collect and merge; prefer local patches"],["Validate","Transfer, retention, safety sets; humans for high-risk"],["Prune and index","Expire stale knowledge, keep rollback"]]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: a loop you can trust",
+   "b": ["Online: execute and record. Offline: diagnose, propose, regress, canary, promote. Measure validity, activation, adherence, and held-out gain, plus regression, generalization, tokens, safety, and engineering quality.","Keep humans in problem definition where feedback is ambiguous, keep evidence apart from instructions, keep candidates apart from production, keep the root of trust untouchable, and consolidate and forget on a schedule."],
+   "gs": {
+    "a": ["stable","tasks","log","diag","cand","regress","canary","human","root"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Live Agent rewritten by a bad update","Online loop only executes and records"],["Where do candidates get tested?","Offline: diagnose, regress, canary, promote"],["Self-confirming stories of success","Follow the scientific method"],["Gains hide regressions or safety drift","Watch 5 outcomes, e.g. 14-task stream"],["Score can't diagnose the updater","Validity, activation, adherence, held-out gain"],["Open-ended tasks: done is not progress","Chain of evidence, keep negatives, humans up"],["Injected evidence becomes experience","Evidence is not instruction; schema + PR"],["Agent games its own release gate","Candidate area; root of trust read-only"],["Knowledge duplicates and goes stale","Sleep learning: consolidate, prune, index"]]
+   }
+  }
+ ]
+}

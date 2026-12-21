@@ -1,0 +1,219 @@
+{
+ "id": "6-5",
+ "m": 6,
+ "t": "Thao tác robot với XLeRobot",
+ "sub": "Đặt cốc đỏ vào khay, giấy vàng vào thùng rác — rồi nhìn lại. Mỗi hành động đều thay đổi khung hình kế tiếp.",
+ "min": 20,
+ "lv": "Nâng cao",
+ "pg": "224-230",
+ "chips": [["Thí nghiệm","5"],["Tool của Agent","5"],["Điều khiển cấp thấp","50-1000 Hz"],["Suy luận VLA","1-10 Hz"]],
+ "learn": ["Điều khiển từ xa giúp chẩn đoán phần cứng hay thuật toán là nút thắt như thế nào","Ngăn xếp điều khiển phân tầng: mục tiêu, lập kế hoạch, kỹ năng, VLA, điều khiển cấp thấp","Cách biểu diễn hành động của VLA và sự đánh đổi của việc chia khúc hành động","Mô hình thế giới bổ sung điều gì — và vì sao quan sát mới vẫn là sự thật cuối cùng","Thực thi vòng hở, kiểm tra từng bước và thực thi dự đoán, cùng việc chuyển từ mô phỏng sang thực tế"],
+ "gt": {
+  "n": {
+   "user": ["Mục tiêu\ntác vụ","dọn bàn làm việc"],
+   "planner": ["Planner","thứ tự dài hạn"],
+   "skills": ["Skills","pick · place · verify"],
+   "vla": ["VLA policy","1-10 Hz"],
+   "ctrl": ["Điều khiển\ncấp thấp","50-1000 Hz · dừng khẩn"],
+   "arm": ["Cánh tay\nXLeRobot","thật hoặc mô phỏng"],
+   "cam": ["Camera","quan sát mới"],
+   "wm": ["Mô hình\nthế giới","hành động → kết quả"]
+  },
+  "e": {
+   "e1": "mục tiêu",
+   "e2": "tác vụ con kế tiếp",
+   "e3": "pick(red_cup)",
+   "e4": "khúc hành động",
+   "e5": "lệnh khớp",
+   "e6": "cảnh",
+   "e7": "verify_state",
+   "e8": "ứng viên",
+   "e9": "rủi ro dự đoán"
+  },
+  "g": {"g1":"VÒNG LẶP VẬT LÝ"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Mỗi hành động thay đổi khung hình kế tiếp",
+   "b": ["Cả phần này dùng một tác vụ duy nhất: “đặt cốc đỏ vào khay, bỏ mẩu giấy vụn màu vàng vào thùng rác, rồi quan sát lại và xác nhận trạng thái mặt bàn.” Thí nghiệm 6-10 và 6-12 chạy trên phần cứng XLeRobot thật (cánh tay, hiệu chuẩn, nút dừng khẩn cấp, người giám sát tại chỗ); 6-11, 6-13, 6-14 là các mô phỏng trên GPU cục bộ với cùng mục tiêu, ngữ nghĩa hành động và điều kiện thành công.","Robot khó hơn việc trả lời câu hỏi về một bức ảnh: mỗi hành động đều thay đổi khoảnh khắc tiếp theo. Một hệ thống dùng được phải trả lời: (1) con người muốn hoàn thành tác vụ gì? (2) tác vụ con nào đến tiếp theo? (3) kỹ năng hiện tại phát ra những hành động nào? (4) sau khi thực thi, thực tế còn khớp với kế hoạch không?"],
+   "key": "Nút thắt thường không phải là thêm một benchmark hỏi đáp tĩnh, mà là model có tiếp tục khép được vòng lặp dưới băng thông cảm nhận và điều khiển hạn chế hay không.",
+   "gs": {
+    "a": ["user","arm","cam","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Teleop",
+   "t": "Điều khiển từ xa trước: cánh tay hay thuật toán?",
+   "p": "Khi robot thất bại với tác vụ dọn bàn, lỗi do cánh tay giá rẻ hay do thuật toán?",
+   "b": ["Giữ cố định camera, cánh tay, tay kẹp, bố cục và điều kiện thành công, rồi để con người khép vòng lặp (bàn phím, Xbox, Joy-Con, VR). Một cánh tay XLeRobot giá vài trăm đô la hoàn thành tác vụ dọn bàn nhiều bước khi được điều khiển từ xa (teleoperation) — bằng chứng chẩn đoán rằng với tác vụ này, phần cứng không phải nút thắt; thuật toán mới là nút thắt. Con người tự nhiên giảm tốc khi gần cốc, chỉnh lại cú kẹp bị trượt, nhìn lại sau một lần kẹp hụt, và kiểm tra kết quả.","Thí nghiệm 6-10 ghi lại camera, thao tác đầu vào, trạng thái cánh tay, thời gian, các lần kẹp thất bại, số lần thử lại; nghiệm thu đòi hỏi cốc nằm trong khay, giấy nằm trong thùng, cánh tay ở tư thế an toàn, không va chạm, không chuyển động vượt giới hạn. Thí nghiệm 6-11 bổ sung một bộ điều khiển lý tưởng trong trình mô phỏng 2D (không bao giờ nhận thức sai) để đo trần điều khiển: tỷ lệ thành công, số bước, độ dài đường đi."],
+   "gs": {
+    "a": ["user","arm","cam","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"người điều khiển","arm":"vài trăm $"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phân tầng",
+   "t": "Tách công việc theo thang thời gian",
+   "p": "Độ trễ ở tầng cao kéo chậm điều khiển, còn chi tiết điều khiển làm ngập bộ lập kế hoạch.",
+   "b": ["Mục tiêu tác vụ (phút): “cất cốc và giấy đi”. Lập kế hoạch dài hạn (vài giây đến vài phút): cốc, rồi giấy, rồi kiểm tra. Kỹ năng cơ bản (~1-3 s): pick(red_cup), place(red_cup, tray). VLA / skill policy (suy luận ~1-10 Hz): một chuyển động ngắn của tay kẹp. Điều khiển cấp thấp và an toàn (~50-1000 Hz): lệnh cho khớp hoặc khâu tác động cuối (end-effector), giới hạn tốc độ, dừng khẩn cấp.","Hãy tách riêng “thứ tự tác vụ” và “hành động ngay lúc này”, nếu không độ trễ tầng cao sẽ kéo chậm điều khiển và điều khiển sẽ làm ngập bộ lập kế hoạch (planner) bằng chi tiết. Với XLeRobot, model không nên phát ra góc khớp tùy ý; nó chọn các kỹ năng có giới hạn (pick, place, verify_state, stop) để một bộ thực thi đã hiệu chuẩn, giới hạn tốc độ, có timeout biến chúng thành chuyển động."],
+   "gs": {
+    "a": ["user","planner","skills","vla","ctrl","e1","e2","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Task goal          minutes      'put cup and paper away'","Planning           s - min      cup -&gt; paper -&gt; check","Skills             ~1-3 s       pick(red_cup), place(...)","VLA / skill policy ~1-10 Hz     short gripper motion","Low-level control  ~50-1000 Hz  joints, speed limit, e-stop"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Lập kế hoạch",
+   "t": "Lập kế hoạch dài hạn với các checkpoint",
+   "p": "“Dọn bàn” không thể đưa thẳng cho một model hành động, và một lần kẹp hụt không nên bắt làm lại mọi thứ từ đầu.",
+   "b": ["“Dọn bàn” không thể đưa thẳng cho một model hành động. Bộ lập kế hoạch liệt kê đồ vật và mục tiêu, quyết định thứ tự, và ghi điều kiện bắt đầu, điều kiện hoàn thành và giới hạn rủi ro cho từng bước: xử lý cốc đỏ → dọn giấy vàng → kiểm tra mặt bàn. “Xử lý cốc đỏ” trở thành pick(red_cup) → place(red_cup, tray) → verify_state().","Mỗi kỹ năng là một checkpoint: một lần kẹp hụt chỉ thử lại đúng bước đó; nếu ai đó di chuyển đồ vật hoặc mục tiêu thay đổi, chỉ các bước sau bị ảnh hưởng mới cần lập lại kế hoạch. Tool được giữ đơn giản: mỗi lời gọi làm một việc, phạm vi chuyển động cố định, có timeout, và quan sát lại ngay lập tức."],
+   "gs": {
+    "a": ["planner","skills","cam","e2","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"planner":"checkpoint"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["handle red cup -&gt; clear yellow paper -&gt; check desk","","pick(red_cup) -&gt; place(red_cup, tray) -&gt; verify_state()"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 6-12",
+   "t": "Một Agent điều khiển cánh tay thật",
+   "p": "Một vòng lặp model có thể thay thế người điều khiển từ xa không, và nó vẫn còn thiếu gì?",
+   "b": ["Thí nghiệm 6-12 giữ nguyên phần cứng, bố cục, chỉ dẫn và điều kiện thành công của 6-10, chỉ thay con người bằng một Agent. Một model suy luận hiện thân (embodied reasoning) như Gemini Robotics-ER 1.5 quan sát và lập kế hoạch qua một vòng lặp kiểu RoboCrew chỉ mở ra năm tool: observe_scene, pick, place, verify_state, stop.","Sau mỗi kỹ năng, nó phải quan sát lại và kiểm tra hậu điều kiện (postcondition); một lần kẹp hụt chỉ được thử lại kỹ năng hiện tại; nó phải gọi stop nếu người dùng bảo dừng, một đồ vật rời khỏi vùng làm việc, hoặc không thể xác nhận trạng thái. Nó không thể phát ra góc khớp hay bỏ qua một lần kiểm tra thật chỉ vì đã nói “xong”. Con người chỉ được khởi động, dừng khẩn cấp và giám sát — nhờ vậy so sánh 6-10 với 6-12 cô lập được điều mà vòng lặp model vẫn còn thiếu."],
+   "ch": [["-","Người điều khiển"],["+","observe_scene · pick · place · verify_state · stop"]],
+   "gs": {
+    "a": ["planner","skills","cam","arm","e2","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"planner":"Gemini Robotics-ER 1.5"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "VLA",
+   "t": "VLA: một kỹ năng thực sự chuyển động ra sao",
+   "p": "Lời gọi pick(red_cup) nêu thay đổi trạng thái mong muốn, không nêu chuyển động để đạt được nó.",
+   "b": ["Vision-Language-Action: quan sát hiện tại + chỉ dẫn kỹ năng → hành động. Planner gửi pick(red_cup); VLA quyết định hướng tiếp cận, lúc nào tay kẹp đóng lại, và quỹ đạo nâng lên. Bộ thực thi chụp lại ảnh; chỉ khi đã xác nhận cầm được cốc thì place(red_cup, tray) mới được thực hiện tiếp. Một tool call xác định thay đổi trạng thái mong muốn; VLA hiện thực thay đổi đó bằng chuyển động liên tục.","RT-2 và OpenVLA cắt hành động thành các token rời rạc phát ra như văn bản; π₀ tạo ra quỹ đạo liên tục, mượt. Token dễ kết hợp với mô hình ngôn ngữ hơn; quỹ đạo liên tục thường biểu đạt chuyển động mượt tốt hơn. Sự đánh đổi thực sự nằm ở cách biểu diễn hành động, không chỉ ở kích thước model."],
+   "gs": {
+    "a": ["vla","skills","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"vla":"token vs π₀"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Token rời rạc · RT-2, OpenVLA","li":["Hành động cắt thành token, phát ra như văn bản","Dễ kết hợp với mô hình ngôn ngữ hơn"],"t":"bl"},{"h":"Quỹ đạo liên tục · π₀","li":["Tạo ra quỹ đạo liên tục, mượt","Thường biểu đạt chuyển động mượt tốt hơn"],"t":"pu"}]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Chia khúc",
+   "t": "Chia khúc hành động: mượt hay phản ứng nhanh",
+   "p": "Một model suy luận 1-10 lần mỗi giây, trong khi bộ điều khiển có thể cập nhật hàng chục đến hàng nghìn lần.",
+   "b": ["Một model lớn thường chỉ chạy được 1-10 lần suy luận mỗi giây; một bộ điều khiển có thể cập nhật hàng chục đến hàng nghìn lần mỗi giây. Chia khúc hành động (action chunking): model sinh ra một đoạn ngắn các hành động tương lai, một luồng điều khiển thực thi đoạn đó ở tần số cao, và model chuẩn bị khúc tiếp theo ở chế độ nền — giấu một phần thời gian chờ suy luận vào trong thời gian thực thi.","Cái giá: khúc càng dài thì chuyển động càng mượt nhưng càng ít khung hình mới được nhìn thấy. Nếu chiếc cốc bị va trong lúc XLeRobot đang với tới, cánh tay có thể vẫn thực thi những hành động được sinh ra từ khung hình cũ."],
+   "key": "Chia khúc hành động là sự đánh đổi giữa độ mượt và tốc độ phản ứng, không phải tăng tốc miễn phí.",
+   "gs": {
+    "a": ["vla","ctrl","arm","e4","e5"],
+    "d": ["e6"],
+    "m": [],
+    "bd": {"arm":"cốc bị va!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Giới hạn VLA",
+   "t": "Giới hạn của VLA",
+   "p": "Vì sao chỉ riêng VLA không xử lý được một chiếc cốc nó chưa từng thấy, hay lường trước hành động của mình sẽ gây ra gì?",
+   "b": ["Dữ liệu huấn luyện hạn chế: dữ liệu minh họa của robot khan hiếm hơn nhiều so với văn bản và hình ảnh trên internet — thấy chữ “cốc” không có nghĩa là đã thấy cốc ở mọi chất liệu và độ ma sát. Bắt chước không có hệ quả: nhân bản hành vi (behaviour cloning) học “người minh họa đã làm gì tiếp theo”, không bao giờ học “hành động này sẽ gây ra điều gì”. Robot khác nhau: bậc tự do, hệ tọa độ, tay kẹp và độ trễ cơ cấu chấp hành khác nhau, nên hành động không nhất thiết chuyển giao được. Quan sát trở nên cũ ngay khi một khúc hành động bắt đầu.","Biết cốc là gì không có nghĩa là biết ma sát, tiếp xúc, chất lỏng sóng sánh và một sợi dây điện sẽ thay đổi tương lai ra sao. VLA chủ yếu trả lời “nên làm gì bây giờ”; cần một model khác để đánh giá “điều gì có thể xảy ra sau đó”."],
+   "gs": {
+    "a": ["vla"],
+    "d": [],
+    "m": ["user","planner"],
+    "bd": {"vla":"làm gì bây giờ?"}
+   },
+   "s": {"sc":"cards","n":4,"items":[{"h":"Dữ liệu huấn luyện hạn chế","p":"Dữ liệu minh họa robot khan hiếm hơn nhiều so với văn bản và hình ảnh trên internet.","t":"or"},{"h":"Bắt chước không có hệ quả","p":"Nhân bản hành vi học người minh họa đã làm gì tiếp theo, không học hành động sẽ gây ra điều gì.","t":"bad"},{"h":"Robot khác nhau","p":"Bậc tự do, hệ tọa độ, tay kẹp và độ trễ cơ cấu chấp hành khác nhau; hành động không nhất thiết chuyển giao được.","t":"pu"},{"h":"Quan sát bị cũ","p":"Khi một khúc đã bắt đầu, đồ vật có thể dịch chuyển trong lúc model vẫn quyết định theo khung hình cũ.","t":"bl"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Dự đoán",
+   "t": "Mô hình thế giới: bộ dự đoán hành động - kết quả",
+   "p": "VLA trả lời “nên làm gì bây giờ” nhưng không thể đánh giá điều gì có thể xảy ra sau đó.",
+   "b": ["Một mô hình thế giới (world model) học: trạng thái hiện tại + hành động ứng viên → trạng thái kế tiếp được dự đoán → so sánh các ứng viên → chọn, lập lại kế hoạch, hoặc dừng an toàn. Nó phải hiểu trạng thái, dự đoán kết quả của các hành động khác nhau, và chuyển dự đoán cho bộ lập kế hoạch. VLM mô tả video hay model sinh khung hình không tự động trở thành mô hình thế giới cho robot. V-JEPA 2 dự đoán trong trạng thái nội tại; World-Action Model học quan hệ hành động - quan sát tương lai; cả hai đều có thể hoạt động cùng VLA.","Ứng dụng: trước khi hành động (so sánh kẹp/đẩy/chờ), trong khi thực thi (lệch khỏi dự đoán → rút ngắn, dừng, lập lại kế hoạch), và khi huấn luyện (học chuyển trạng thái từ video, mô phỏng, thất bại). Nếu tờ giấy vàng nằm dưới cốc đỏ, hãy so sánh “lấy giấy trước”, “dời cốc trước”, “tiếp cận từ phía khác”. Sai số thường tăng theo tầm dự đoán, và “sinh được video” (ví dụ Genie 3, Cosmos) ≠ “dẫn dắt được hành động robot”."],
+   "key": "Dự đoán giúp đưa ra lựa chọn; quan sát thật từ camera vẫn là sự thật cuối cùng.",
+   "gs": {
+    "a": ["wm","planner","e8","e9"],
+    "d": [],
+    "m": [],
+    "bd": {"wm":"giấy dưới cốc?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 6-13",
+   "t": "Vòng hở vs. kiểm tra từng bước vs. dự đoán",
+   "p": "Kiểm tra hay dự đoán có thực sự tốt hơn việc sinh toàn bộ chuỗi hành động một lần không?",
+   "b": ["Thí nghiệm 6-13 đưa tác vụ, trạng thái, điều kiện thành công và năm tool của 6-12 vào trình mô phỏng, với những lần kẹp thất bại thỉnh thoảng xảy ra nhưng có thể phục hồi. Vòng hở (open-loop) sinh toàn bộ chuỗi một lần và không bao giờ quan sát lại; kiểm tra từng bước đọc lại trạng thái sau mỗi pick/place và chỉ thử lại kỹ năng hiện tại; thực thi dự đoán thêm một mô hình thế giới tầm ngắn để xếp hạng các kỹ năng ứng viên.","Thí nghiệm so sánh tỷ lệ thành công, chi phí tool call và khả năng phục hồi, đồng thời yêu cầu mọi thành công phải được xác nhận bằng một verify_state mới. Bài học: vòng hở mang một lỗi cục bộ đến tận cuối; kiểm tra từng bước phục hồi được; dự đoán giúp xếp hạng — nhưng việc hoàn thành do phản hồi từ môi trường quyết định."],
+   "gs": {
+    "a": ["planner","skills","vla","ctrl","arm","cam","wm","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"cam":"verify_state"}
+   },
+   "s": {"sc":"table","h":["Vòng lặp","Cách chạy","Kết quả"],"r":[["Vòng hở","Sinh toàn bộ chuỗi một lần; không quan sát lại","✗ Mang một lỗi cục bộ đến tận cuối"],["Kiểm tra từng bước","Đọc lại trạng thái sau mỗi pick/place; chỉ thử lại kỹ năng hiện tại","✓ Có thể phục hồi"],["Thực thi dự đoán","Thêm mô hình thế giới tầm ngắn để xếp hạng kỹ năng ứng viên","✓ Giúp xếp hạng ứng viên"]],"bad":[0],"cap":"Mọi thành công phải được xác nhận bằng một verify_state mới: việc hoàn thành do phản hồi từ môi trường quyết định."}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Sim2real",
+   "t": "Từ mô phỏng đến robot thật",
+   "p": "Ánh sáng, ma sát, nhiễu và độ trễ trên robot thật có thể phá vỡ những chuyển động vốn ổn định trong mô phỏng.",
+   "b": ["Ổn định trong mô phỏng không có nghĩa là thành công trên XLeRobot thật. Triển khai thực tế mang đến nền, ánh sáng, vị trí camera, che khuất, ma sát, nhiễu cảm biến và độ trễ cơ cấu chấp hành khác đi; khi khác biệt đủ lớn, chúng có thể phá vỡ những chuyển động học được trong mô phỏng.","Thí nghiệm 6-14 huấn luyện bốn policy thị giác có cấu trúc giống hệt nhau — cảnh cố định, nền thay đổi, ngoại hình đồ vật thay đổi, và tất cả nền + ngoại hình + ánh sáng + nhiễu — rồi thử mỗi policy trong môi trường gốc và môi trường đã thay đổi. Nó đặt ra một câu hỏi hẹp: mở rộng biến thiên thị giác khi huấn luyện có giúp thích nghi với góc camera mới không? Triển khai thực tế vẫn cần hiệu chuẩn camera, kiểm thử cơ cấu chấp hành và một vòng an toàn đầy đủ."],
+   "gs": {
+    "a": ["cam","arm","vla"],
+    "d": [],
+    "m": [],
+    "bd": {"cam":"ánh sáng mới"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: khép vòng lặp vật lý",
+   "b": ["Điều khiển từ xa và trình mô phỏng lý tưởng cho thấy mức trần; khoảng cách nằm ở thuật toán. Phân tầng ngăn xếp theo thang thời gian; lập kế hoạch với checkpoint; mở ra các kỹ năng có giới hạn; để VLA hiện thực chúng bằng các khúc hành động, đánh đổi giữa độ mượt và khả năng phản ứng.","Mô hình thế giới xếp hạng các hành động ứng viên, nhưng thành công luôn được xác nhận bằng một quan sát mới; chuyển từ mô phỏng sang thực tế cần biến thiên thị giác cộng với hiệu chuẩn và an toàn trên phần cứng thật."],
+   "gs": {
+    "a": ["user","planner","skills","vla","ctrl","arm","cam","wm","e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Mỗi hành động thay đổi khung hình kế tiếp","Liên tục khép vòng lặp"],["Phần cứng hay thuật toán?","Teleop + mô phỏng lý tưởng xác lập mức trần"],["Lập kế hoạch và điều khiển cản trở nhau","Phân tầng theo thang thời gian"],["Tác vụ dài, lỗi cục bộ","Kế hoạch có checkpoint, kỹ năng có giới hạn"],["Biến kỹ năng thành chuyển động","VLA: token vs quỹ đạo liên tục"],["Suy luận chậm hơn điều khiển","Chia khúc hành động (mượt vs phản ứng)"],["VLA không lường trước hệ quả","Mô hình thế giới xếp hạng hành động ứng viên"],["Vòng hở mang lỗi đến tận cuối","Quan sát lại; verify_state mới quyết định"],["Thành công mô phỏng ≠ thành công thật","Biến thiên thị giác + hiệu chuẩn thật"]]
+   }
+  }
+ ]
+}

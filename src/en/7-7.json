@@ -1,0 +1,121 @@
+{
+ "id": "7-7",
+ "m": 7,
+ "t": "Statistical Significance",
+ "sub": "73% vs 70% on 100 cases is noise, not a reason to switch.",
+ "min": 7,
+ "lv": "Advanced",
+ "pg": "262",
+ "chips": [["CI @ n=100, 70%","±9pp"],["Seeds","3-5"],["SE shrinks","1/√n"]],
+ "learn": ["Estimating standard error and confidence intervals for a success rate","Why paired analysis (McNemar, paired bootstrap) beats subtracting two rates","Seeds, sample size and multiple-comparison hygiene","The three-part test for acting on a score gap"],
+ "gt": {
+  "n": {
+   "cfga": ["Config A","old model"],
+   "cfgb": ["Config B","new model"],
+   "noise": ["Noise","70% ± 9pp"],
+   "tasks": ["Paired Tasks","same tasks × seeds"],
+   "deltas": ["Paired Deltas","per-task winner"],
+   "test": ["McNemar /\nBootstrap","significance"],
+   "ship": ["Act","switch / ship"]
+  },
+  "e": {"e_td":"verifier(a), verifier(b)","e_s":"beats noise + reproduces"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "73% vs 70% may be pure noise",
+   "b": ["The evaluation set is finite and outputs are stochastic, so score differences may be pure sampling noise. For a success rate p over n cases, SE(p) ≈ √(p(1 − p) / n).","With 100 cases at 70%, the 95% confidence interval is about 70% ± 9 percentage points. “New model 73% vs old 70%” is not enough to justify switching."],
+   "gs": {
+    "a": ["noise"],
+    "d": [],
+    "m": [],
+    "bd": {"noise":"73 vs 70 = noise"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["SE = sqrt(p * (1 - p) / n)","   = sqrt(0.7 * 0.3 / 100) ≈ 0.046","95% CI ≈ 70% ± 9pp"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Paired",
+   "t": "Pair the comparison",
+   "p": "Subtracting two independent success rates leaves task-difficulty variance in the comparison.",
+   "b": ["When comparing two configurations on the same tasks, prefer paired analysis: record per task which one wins, and judge the difference with McNemar's test or a paired bootstrap — rather than subtracting two independent success rates.","Pairing means both groups share the same tasks and random conditions, not two separate samples compared by their averages."],
+   "gs": {
+    "a": ["cfga","cfgb","tasks","deltas","e_a","e_b","e_td"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Unpaired","a":"Subtract two independent success rates","ap":"avoid","bl":"Paired","b":"Same tasks and random conditions; record per task which one wins; McNemar's test or a paired bootstrap","bp":"prefer"}
+  },
+  {
+   "k": "Example",
+   "sh": "Code",
+   "t": "The paired loop",
+   "p": "How does a paired comparison look in code?",
+   "b": ["Each task runs under both configs with the same fixed seeds; the verifier's verdicts form a paired delta, and the test runs over all deltas.","This removes task-difficulty variance from the comparison: a hard task is hard for both configs, so only the difference counts."],
+   "gs": {
+    "a": ["deltas","test","e_dt"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["for task in paired_tasks:","    for seed in fixed_seeds:","        a = run(config_a, task, seed)","        b = run(config_b, task, seed)","        record_paired_delta(verifier(a), verifier(b))","return paired_bootstrap_or_mcnemar(all_deltas)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Seeds & n",
+   "t": "Seeds and sample size",
+   "p": "One run per configuration, or a few dozen tasks, can't separate a 2-3 point gain from noise.",
+   "b": ["Each Agent run may differ, so run each configuration with several random seeds (say 3–5) and report the mean with the spread. A single run is only good for screening a direction.","If the expected gain is only 2–3 points and the set has only a few dozen tasks, enlarge the sample first — standard error shrinks as 1/√n."],
+   "gs": {
+    "a": ["tasks","noise"],
+    "d": [],
+    "m": [],
+    "bd": {"tasks":"3-5 seeds"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Multiple",
+   "t": "Beware multiple comparisons",
+   "p": "Test many variants at once and one may look significant by chance alone.",
+   "b": ["Testing several hypotheses in parallel inflates false positives: by chance alone, one of many variants may look significant.","Tighten the significance threshold, or re-run positive results independently before trusting them."],
+   "gs": {
+    "a": ["test"],
+    "d": [],
+    "m": [],
+    "bd": {"test":"tighten threshold"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: three gates before acting",
+   "b": ["A score gap is worth acting on — switching models or shipping a change — only if it exceeds the noise, holds up under paired analysis, and can be reproduced.","Otherwise, collect more tasks or seeds before deciding."],
+   "key": "Exceeds noise + survives pairing + reproduces = actionable.",
+   "gs": {
+    "a": ["test","ship","e_s"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["73% vs 70% may be noise","Standard error and confidence interval"],["Task difficulty swamps the diff","Paired analysis: McNemar / bootstrap"],["Single runs vary","3-5 seeds; report mean and spread"],["Small gains on small sets","Enlarge n: SE shrinks as 1/√n"],["Many variants, false positives","Tighter threshold; independent rerun"]]
+   }
+  }
+ ]
+}

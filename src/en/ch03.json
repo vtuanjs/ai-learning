@@ -1,0 +1,134 @@
+{
+ "n": 3,
+ "name": "Memory & Knowledge",
+ "full": "User Memory and Knowledge Base",
+ "lessons": ["3-1","3-2","3-3"],
+ "quiz": [
+  {
+   "q": "In the three-level memory framework, which behavior best demonstrates Level 3 (Proactive Service)?",
+   "o": ["Linking flights and hotels when a trip is canceled","Asking which of the user's two cars needs servicing","Warning that an old passport expires before a flight","Returning a stored membership number exactly when asked"],
+   "a": 2,
+   "e": "Level 3 synthesizes old, seemingly unrelated memories to help before being asked. The car and trip examples are Level 2 multi-session retrieval."
+  },
+  {
+   "q": "How does Mem0 v3 (April 2026) differ from v2 in handling “lives in Beijing” followed by “moved to Shanghai”?",
+   "o": ["It UPDATEs the old fact to Shanghai at write time","It ADDs both as dated facts and resolves at retrieval","It moves both facts into an external graph store via Mem0-g","It DELETEs both facts and asks the user to confirm"],
+   "a": 1,
+   "e": "v3 moved conflict resolution from write time to retrieval time. History is preserved, and LoCoMo rose from 71.4 to 92.5."
+  },
+  {
+   "q": "Which storage format solves the “which Dr. Zhang?” disambiguation problem?",
+   "o": ["JSON Cards","Enhanced Notes","Simple Notes","Advanced JSON Cards"],
+   "a": 3,
+   "e": "Advanced JSON Cards add backstory, person and relationship fields, so they record for whom and why each fact was stored."
+  },
+  {
+   "q": "Why does cosine similarity compare angles rather than distances?",
+   "o": ["It tracks meaning (direction), not text length","Distances are undefined in 768 dimensions","Angles are much cheaper to compute than distances","BM25 fusion only accepts angle-based scores"],
+   "a": 0,
+   "e": "Two documents with the same content but different lengths point in the same direction, so cosine correctly treats them as semantically identical."
+  },
+  {
+   "q": "In the BM25 example, why does “distillation” (TF=3) contribute more to doc_1 than “model” (TF=5)?",
+   "o": ["The query assigned it a manual boost weight","It is rarer in the corpus, so its IDF is higher","Stop-word removal boosted its weight in doc_1","It appears in more documents than “model” does"],
+   "a": 1,
+   "e": "IDF rewards rare terms, so each occurrence of the rarer word is worth more (2.15 vs 1.52)."
+  },
+  {
+   "q": "What does Reciprocal Rank Fusion use to merge dense and sparse results?",
+   "o": ["Normalized raw scores from both lists","The max of the cosine and BM25 scores","Only ranks: Σ 1/(k + rank), k often 60","A cross-encoder score for each pair"],
+   "a": 2,
+   "e": "Cosine and BM25 scores live on different scales, so RRF ignores them and sums smoothed reciprocal ranks."
+  },
+  {
+   "q": "Why is a cross-encoder used for reranking instead of for first-stage retrieval?",
+   "o": ["It needs no GPU, unlike first-stage retrieval","It is faster than a bi-encoder over large corpora","It replaces the fusion step, so it has to run last","It reads query and doc jointly: accurate but slow"],
+   "a": 3,
+   "e": "Bi-encoders screen at scale. The slower, more accurate cross-encoder refines the fused candidate pool and does not replace fusion."
+  },
+  {
+   "q": "In the Xfinity discount case, which obstacle cannot be fixed by simply increasing top-k?",
+   "o": ["No single ticket states the eligibility boundary","Slow approximate nearest-neighbor search over tickets","Too few dimensions in the chosen embedding model","Relevant tickets rank just below the top-k cutoff"],
+   "a": 0,
+   "e": "A universal boundary and its negation don't exist in any individual ticket. An index-time rule card has to state them."
+  },
+  {
+   "q": "What does Contextual Retrieval do, and how does it differ from Chapter 2's Contextual Compression?",
+   "o": ["Like compression, it trims history at runtime","Adds LLM context to chunks at index time (additive)","It compresses chunks into denser embeddings","It is a reranking model applied after first retrieval"],
+   "a": 1,
+   "e": "Contextual Retrieval anchors chunks in their source context, cutting retrieval failures by 49% with BM25 and 67% with reranking."
+  },
+  {
+   "q": "In OpenViking's filesystem paradigm, what is the L1 layer?",
+   "o": ["A vector index of the chunk embeddings","A ~100-token one-sentence summary","A ~2,000-token overview for planning","The complete original document text"],
+   "a": 2,
+   "e": "L0 is a ~100-token summary for relevance checks, L1 a ~2k-token overview for planning, and L2 the full text loaded on demand."
+  }
+ ],
+ "thought": ["When the same user gives contradictory information in different sessions (e.g. two different home addresses), how should the memory system handle the conflict?","Contextual Retrieval adds document context to each chunk. If the source document is messy or self-contradictory, this may spread or amplify errors. How would you add an “information quality” signal at retrieval time?","Converting charts into text descriptions before retrieval can lose spatial relationships. Give a concrete example of chart information that pure text can't fully convey, and design a scheme to preserve it.","By Sutton's “Bitter Lesson”, is this chapter's knowledge system (chunking, index structures, retrieval pipelines) itself hand-crafted design? Could a strong enough model replace it by simply “inputting everything”?","As models improve, will domain-specific knowledge bases still matter, or could a foundation model absorb all of a domain's information?","What types of queries are RAPTOR's tree index and GraphRAG's entity graph each good at answering?","In what scenarios does the filesystem paradigm have an advantage over traditional vector-database RAG?","Can data-driven extraction of judgment factors and factor importance hierarchies (e.g. from judicial databases) match the quality of rules crafted by human experts?","Design incremental-update and periodic-reorganization workflows for a Markdown user-memory library. If Proposer and Reviewer use the same model and see only fragments chosen by the Proposer, what errors could still be merged? Improve it in terms of model independence, evidence coverage and tool permissions."],
+ "cards": [
+  {
+   "f": "User Memory vs Knowledge Base",
+   "b": "The same problem at two scales: personal memory that knows you vs shared domain expertise. Both rely on retrieval and compression."
+  },
+  {
+   "f": "Extraction rules",
+   "b": "A post-session LLM call keeps facts that are selective (drop transient detail), abstracted (lasting preferences) and structured (retrievable fields)."
+  },
+  {
+   "f": "3-level memory eval",
+   "b": "L1 Basic Recall → L2 Multi-Session Retrieval → L3 Proactive Service, scored end to end with LLM-as-a-judge."
+  },
+  {
+   "f": "Where / How / What",
+   "b": "Hierarchy (trajectory log vs long-term archive vs business state), format (notes → Advanced JSON Cards / code), type (episodic, semantic, procedural). These are orthogonal."
+  },
+  {
+   "f": "Format rule of thumb",
+   "b": "Advanced JSON Cards for critical, low-volume facts. Simple Notes for high-volume, non-critical facts. Production uses a hybrid."
+  },
+  {
+   "f": "Mem0 v3 lesson",
+   "b": "Write ADD-only and resolve conflicts at retrieval (semantic + BM25 + entity + time). LoCoMo 71.4 → 92.5."
+  },
+  {
+   "f": "RAG pipeline",
+   "b": "chunk (256-1024 tok, 10-20% overlap) → dense + sparse retrieval → RRF fusion (k≈60) → cross-encoder rerank → generate."
+  },
+  {
+   "f": "Dense vs sparse",
+   "b": "Dense finds meaning (kitty ≈ cat) but misses exact IDs. BM25 matches exact terms (HTTP-403) but no synonyms. Use both."
+  },
+  {
+   "f": "Index-time compute",
+   "b": "Naive RAG fails on counting and boundaries. Distill summaries, rule cards, RAPTOR trees or GraphRAG triples before retrieval."
+  },
+  {
+   "f": "Contextual Retrieval",
+   "b": "An LLM-written context prefix per chunk at index time. Failures drop 49% (+BM25) and 67% (+rerank), at about $1/M tokens with caching."
+  },
+  {
+   "f": "Knowledge updates = PRs",
+   "b": "Proposer diff → heterogeneous Reviewer checks raw evidence → merge → rebuild index. Plus periodic full reorganization."
+  },
+  {
+   "f": "Two-tier memory",
+   "b": "Resident Advanced JSON Cards for the overview plus Contextual Retrieval for details on demand. This is what makes proactive service possible."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 3 “User Memory and Knowledge Base”, PDF pp. 96–132.",
+  "Adyasha Maharana et al., <i>Evaluating Very Long-Term Conversational Memory of LLM Agents</i> (LoCoMo), ACL 2024.",
+  "Bojie Li, <i>User as Code: Executable Memory for Personalized Agents</i>, arXiv:2606.16707, 2026.",
+  "Prateek Chhikara et al., <i>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</i>, arXiv:2504.19413, 2025.",
+  "Mem0, <i>Mem0 OSS v2-to-v3 migration guide</i>, Mem0 documentation.",
+  "Di Wu et al., <i>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</i>, ICLR 2025.",
+  "Memobase, <i>memodb-io/memobase</i>, open-source project.",
+  "Parth Sarthi et al., <i>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</i>, ICLR 2024.",
+  "Darren Edge et al., <i>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</i> (GraphRAG), Microsoft Research, arXiv:2404.16130, 2024.",
+  "ByteDance Volcano Engine, <i>OpenViking</i>, open-source project.",
+  "Anthropic, <i>Contextual Retrieval</i>, Anthropic Engineering 2024. https://www.anthropic.com/engineering/contextual-retrieval",
+  "Chaojun Xiao et al., <i>CAIL2018: A Large-Scale Legal Dataset for Judgment Prediction</i>, arXiv:1807.02478, 2018.",
+  "Bojie Li, <i>User as Engram: Internalizing Per-User Memory as Local Parametric Edits</i>, arXiv:2606.19172, 2026."
+ ]
+}

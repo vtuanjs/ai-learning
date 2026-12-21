@@ -1,0 +1,144 @@
+{
+ "id": "8-10",
+ "m": 8,
+ "t": "RL Environments",
+ "sub": "A practice ground that differs from the exam hall produces a policy that fails on exam day.",
+ "min": 11,
+ "lv": "Advanced",
+ "pg": "305-307",
+ "chips": [["Env must-haves","3"],["LLM-as-env levels","2"]],
+ "learn": ["Why environment fidelity matters more than PPO vs GRPO","How ZeroSearch and DreamGym let a model play the environment","The risks of simulator bias and how hybrid calibration manages them","Train/eval isolation and the order of environment engineering"],
+ "gt": {
+  "n": {
+   "blue": ["Task blueprint","from real logs"],
+   "sim": ["Resettable sim","shadow world"],
+   "verify": ["Det. verifier","trusted result"],
+   "iso": ["Train / eval\nisolation","no shared tasks"],
+   "llmenv": ["LLM-as-env","ZeroSearch, DreamGym"],
+   "policy": ["Agent policy","trial and error"],
+   "real": ["Real env","costly, irreversible"]
+  },
+  "e": {"e1":"actions","e3":"simulated feedback","e4":"calibrate"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Bottleneck",
+   "t": "Real environments can't be retried",
+   "b": ["The RL bottleneck is often not the algorithm but whether the environment is realistic, resettable and parallelizable. Real phone calls, payments or file changes can be expensive and irreversible; one mistake can’t be undone by unlimited retries.","Chapter 7’s evaluation environment supplies the verifier, but training also needs the agent to fail repeatedly, absorb side effects, and stay stable over millions of interactions. Environment engineering is a precondition for RL, not an afterthought."],
+   "gs": {
+    "a": ["policy","real","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"real":"can’t retry"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Fidelity",
+   "t": "Fidelity decides usefulness",
+   "p": "A cheap scripted simulator teaches a test-taking strategy that collapses in production.",
+   "b": ["A distorted environment guarantees a useless policy: if the simulated customer follows a fixed script and error messages don’t match production, the model learns a test-taking strategy that collapses on first deployment — the most common way RL projects fail.","High-fidelity environments are often harder than the training. AWorld’s MCP sandbox and ReTool’s code-interpreter sandbox invest heavily because real APIs rate-limit, ban accounts and have side effects — you need a stable, controllable, replayable shadow world. The environment’s other half is the reward function."],
+   "key": "Before tuning algorithms, ask: does my simulation truly resemble the real world? That matters far more than PPO vs GRPO.",
+   "gs": {
+    "a": ["policy","sim","verify","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "ZeroSearch",
+   "t": "Level 1: the model fakes tool results",
+   "p": "Training against a real search engine costs money, hits rate limits and returns uncontrollable results.",
+   "b": ["Sometimes a faithful environment can’t be built at all. Use an LLM to simulate it. ZeroSearch has an LLM play the search engine: the student issues queries, the simulator generates results.","Curriculum: early on the simulated engine returns high-quality, relevant documents; later it mixes in noise and lowers quality, forcing the student to extract signal from imperfect results. A model that never saw a real engine in training still performs well when connected to one."],
+   "gs": {
+    "a": ["llmenv","policy","e3"],
+    "d": [],
+    "m": ["real"],
+    "bd": {"llmenv":"noise ↑ over time"}
+   },
+   "s": {
+    "sc": "tline",
+    "items": [["Early training","high-quality, relevant documents"],["Later","noise mixed in, quality lowered"],["Real engine","never seen in training, still performs well"]],
+    "hi": 1
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "DreamGym",
+   "t": "Level 2: the model simulates the world",
+   "p": "Beyond fake tool results, how do we get whole rollouts when the real environment is off-limits?",
+   "b": ["DreamGym distills environment dynamics into a reasoning “experience model”: given state and action, it reasons to the next state and feedback, synthesizing rollouts in bulk for online RL without touching the real environment.","Customer-service and sales agents commonly train against an LLM user simulator; the τ-bench family is built on the same idea — one simulator can be both exam hall and practice ground."],
+   "gs": {
+    "a": ["llmenv","policy","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"llmenv":"user simulator"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Sim bias",
+   "t": "The simulator is the ceiling",
+   "p": "An LLM simulator's biases and blind spots become the policy's, and RL will actively exploit them.",
+   "b": ["The simulator’s world knowledge caps training, and its systematic biases are adopted wholesale. If simulated customers are more patient than real ones, or the fake search never returns junk, the policy only works in “the world as the model imagines it” — and RL will actively seek out and exploit simulator flaws: reward hacking.","Prudent answer: a hybrid. Let simulation carry most of the interaction volume, add some real-environment interactions, and use them to periodically calibrate the simulator’s bias."],
+   "gs": {
+    "a": ["real","llmenv","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"llmenv":"bias = ceiling"}
+   },
+   "s": {
+    "sc": "ba",
+    "al": "Simulation only",
+    "a": "The simulator’s biases are adopted wholesale; RL seeks out and exploits its flaws (reward hacking).",
+    "at": ["bias = ceiling"],
+    "bl": "Hybrid",
+    "b": "Simulation carries most of the interaction volume; some real interactions periodically calibrate its bias.",
+    "bt": ["real-world calibration"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Isolation",
+   "t": "Task distribution and isolation",
+   "p": "Train and eval sets that share tasks lose independence, and RL will only exploit a biased verifier faster.",
+   "b": ["The environment must be resettable, parallelizable, reproducible, and return a trustworthy verification after each transition. Training tasks come from the same blueprint process as SFT synthesis. Training and evaluation environments may share the task generator and verifier code, but never the task set — SWE-Gym, τ²-bench and AndroidWorld keep tests, hidden state and reference solutions on the verifier side.","Run a few rollouts first: is the task completable, can the verifier tell right from wrong? A biased verifier is exploited faster by RL. Deterministic verification isn’t free: Lean kernels, test runners and containers can make CPU verification the throughput limit, not GPUs."],
+   "gs": {
+    "a": ["blue","sim","verify","iso","e5","e2","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Component","Train vs eval environments"],
+    "r": [["Task generator","✓ May be shared"],["Verification code","✓ May be shared"],["Task set","✗ Never shared"],["Tests, hidden state, reference solutions","◆ Kept on the verifier side"]],
+    "cap": "SWE-Gym, τ²-bench and AndroidWorld illustrate this split."
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: environment engineering order",
+   "b": ["Task blueprint → resettable simulator → deterministic verifier → train/eval isolation → calibration with a small amount of real interaction. When the world can’t be built, an LLM can play it — but its bias is your ceiling."],
+   "gs": {
+    "a": ["blue","sim","verify","iso","llmenv","policy","real","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Real actions are costly and irreversible","Resettable, parallel, replayable environments"],["Distorted sims teach test-taking","Fidelity first, before PPO vs GRPO"],["Real search APIs costly, rate-limited, uncontrollable","ZeroSearch: LLM fakes results, noise curriculum"],["Whole environment unavailable","DreamGym / LLM user simulator"],["Simulator bias caps and gets exploited","Hybrid: calibrate with real interactions"],["Biased verifier, leaked tasks","Separate task sets; pilot rollouts test the verifier"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "8-6",
+ "m": 8,
+ "t": "SFT Data Synthesis",
+ "sub": "Real projects rarely hand-write enough demos — seed with humans, scale with a teacher, guard with verifiers.",
+ "min": 9,
+ "lv": "Intermediate",
+ "pg": "296-297",
+ "chips": [["Pipeline stages","6"],["Verifications","2"],["Eval overlap","0"]],
+ "learn": ["How to turn production data into task blueprints without leaking customer data","The difference between task verification and trajectory verification","How SFT and RL use the same infrastructure differently","What to do with failed trajectories"],
+ "gt": {
+  "n": {
+   "prod": ["Production\ndata","logs, bad cases"],
+   "blue": ["Task blueprint","intent, tools, rules"],
+   "synth": ["Synthetic task","fictional people/orders"],
+   "cands": ["Candidates","N trajectories"],
+   "verify": ["Verifiers","task + trajectory"],
+   "sft": ["SFT data","passed only"],
+   "pref": ["Preference\npairs","failures → DPO"]
+  },
+  "e": {"e1":"strip PII","e5":"pass","e6":"fail"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Data first",
+   "t": "Rarely enough hand-written demos",
+   "b": ["Real projects rarely hand-write enough demonstrations. They usually combine a small human seed set, teacher-model generation and verifier filtering: humans define format and boundaries, the teacher scales them up, and rule-based checks or human spot checks hold the quality line.","When the model bootstraps itself, sample several candidates per problem and keep only verified trajectories — rejection sampling fine-tuning (RFT)."],
+   "gs": {
+    "a": ["sft"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Blueprint",
+   "t": "Blueprints, not log replay",
+   "p": "Replaying production logs would leak customer data and credentials into the training set.",
+   "b": ["Synthetic data shouldn’t replay production logs but distill a usable task structure from them: user intent, initial state, available tools, business constraints, common failure modes and success conditions.","Strip identifying information, regenerate fictional people, orders, files and states per task type, and place them in a resettable, isolated environment. The genuine difficulty survives, while the model can’t memorize customer data or internal credentials."],
+   "gs": {
+    "a": ["prod","blue","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"e1":"no PII"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Verify",
+   "t": "Two kinds of verification",
+   "p": "Synthetic tasks and teacher trajectories can be unsolvable, mislabeled or quietly wrong.",
+   "b": ["Pipeline: production data → task blueprint → synthetic task → multiple candidate trajectories → task verification and trajectory verification → SFT data. Task verification asks: is the problem solvable, is the difficulty right, is the reference result correct? Trajectory verification checks final state, tool calls and business constraints.","Anything expressible as unit tests, database assertions or state diffs uses deterministic code first; open-ended qualities like communication are then scored by a model evaluator calibrated with human sampling. Skill graphs, executable environments and independent verifiers can further widen coverage."],
+   "gs": {
+    "a": ["synth","cands","verify","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"verify":"code first"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Task verification","li":["Is the problem solvable?","Is the difficulty right?","Is the reference result correct?"],"t":"bl"},{"h":"Trajectory verification","li":["Final state","Tool calls","Business constraints"],"t":"te"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "SFT vs RL",
+   "t": "Same infrastructure, SFT vs RL",
+   "p": "Verification rejects many trajectories: how do SFT and RL each use the pipeline, and where do failures go?",
+   "b": ["The task and verification infrastructure can later become an RL environment, used differently: SFT keeps only successful verified trajectories to learn stable formats, procedures and basic actions; RL has the current policy roll out again and explores beyond demos via environment rewards.","Failed trajectories must not be fed in as correct demonstrations. Use them to build preference pairs, reveal coverage gaps, or add them after a diagnosis and fix are appended."],
+   "key": "Failure data is valuable — as a rejected sample or a diagnosis, never as a positive demo.",
+   "gs": {
+    "a": ["verify","sft","pref","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Use","What it takes","What it learns"],"r":[["SFT","Only successful, verified trajectories","Stable formats, procedures, basic actions"],["RL","Fresh rollouts from the current policy","Paths beyond the demos, via environment rewards"],["Failures","⚠ Never fed in as correct demos","Preference pairs, coverage gaps, or added after a diagnosis and fix"]]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Isolation",
+   "t": "Coverage, isolation and bad cases",
+   "p": "A large synthetic set can still lack coverage, or leak evaluation answers into training.",
+   "b": ["What matters is coverage, diversity and accuracy, not volume. Deduplicate; split by task template, customer or time period; draw the evaluation set from non-overlapping task types; never leak reference solutions, hidden tests or verifier feedback to the model.","Chapter 7’s bad cases become data here. For “premature completion”, cut the trajectory where it’s about to declare done: the premature claim is rejected, “run the tests, check each acceptance condition, then conclude” is chosen — DPO data, stored with failure reason and verifier (build_preference_data.py, Exp 8-17). The curly-quote and special-string cases are two further supervision targets."],
+   "gs": {
+    "a": ["pref","prod"],
+    "d": [],
+    "m": [],
+    "bd": {"pref":"chosen vs rejected"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: synthesis pipeline",
+   "b": ["Blueprint the task, regenerate fictional instances, sample many candidates, verify both task and trajectory, keep passes for SFT, turn failures into preference pairs, and keep evaluation strictly isolated."],
+   "gs": {
+    "a": ["prod","blue","synth","cands","verify","sft","pref","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Too few hand-written demonstrations","Human seed + teacher scale-up + verifier filter"],["Production logs leak customer data","Task blueprints with regenerated fictional data"],["Synthetic tasks or trajectories are wrong","Task verification + trajectory verification"],["Open-ended qualities resist code checks","Code first, then calibrated model evaluator"],["What to do with failed trajectories","Preference pairs or diagnoses, never positives"],["Volume without coverage, eval leakage","Dedupe, split by template, isolate eval set"]]
+   }
+  }
+ ]
+}

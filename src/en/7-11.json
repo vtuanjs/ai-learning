@@ -1,0 +1,157 @@
+{
+ "id": "7-11",
+ "m": 7,
+ "t": "Simulation Environments",
+ "sub": "The scoring script becomes the reward script: the bridge to post-training.",
+ "min": 10,
+ "lv": "Advanced",
+ "pg": "269-271",
+ "chips": [["Episodes","Millions"],["AWorld speedup","14.6×"],["AWorld tools","126"]],
+ "learn": ["How simulation environments differ from evaluation environments","Why validators become RLVR reward functions","The two new demands of training: reset semantics and throughput","The fidelity–scalability spectrum and domain randomization"],
+ "gt": {
+  "n": {
+   "validator": ["Validator /\nRubric","from evaluation"],
+   "reward": ["Reward Fn","RLVR"],
+   "sim": ["Sim Env","practice + auto-score"],
+   "train": ["Post-Training","Chapter 8"],
+   "demands": ["Reset +\nThroughput","training-grade"],
+   "mock": ["Mock API","million/hour"],
+   "aworld": ["AWorld","26 MCP servers"],
+   "robotwin": ["RoboTwin2","physics engine"],
+   "real": ["Real World","non-resettable"]
+  },
+  "e": {"e_vr":"becomes","e_st":"episodes","f2":"fidelity →"},
+  "g": {"g_spec":"FIDELITY ↑ · SCALABILITY ↓"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Training can't practice on the real world",
+   "b": ["Post-training (Chapter 8) needs the Agent to practice the same kinds of tasks over and over. The real world cannot host that: it has perfect fidelity but is non-resettable, and hitting real APIs brings bans and side effects.","An evaluation set needs only a few thousand runs to draw conclusions; training must feed millions of interactions, each from a clean state, without letting the Agent simply memorize the configurations. What must an evaluation environment become to serve training?"],
+   "gs": {
+    "a": ["sim"],
+    "d": [],
+    "m": [],
+    "bd": {"sim":"millions of episodes?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Sim env",
+   "t": "When evaluation becomes training",
+   "p": "Evaluation environments run thousands of times; training needs a place to practice millions of times.",
+   "b": ["The endpoint of evaluation is improvement; its strongest form is training. When the goal expands from evaluating capabilities to cultivating them (Chapter 8), the evaluation environment becomes a simulation environment: a virtual playground where the Agent practices repeatedly and is scored automatically.","Differences: far higher interaction frequency (millions vs thousands), randomization to prevent memorizing configurations, and immediate feedback. Simulation environments are digital (information processing) or embodied (physical perception and manipulation)."],
+   "gs": {
+    "a": ["sim"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Evaluation environment","a":"Thousands of runs to measure existing capabilities","bl":"Simulation environment","b":"Millions of interactions to cultivate new ones: randomized, with immediate feedback"}
+  },
+  {
+   "k": "Technique",
+   "sh": "RLVR",
+   "t": "The validator is the reward",
+   "p": "Reinforcement learning needs an automatic score for every episode.",
+   "b": ["Evaluation assets convert almost seamlessly into training signals: a well-defined Rubric or validator is essentially a reward function for Reinforcement Learning with Verifiable Rewards (RLVR). The scoring script becomes the reward script.","Whether a test passes or a state meets the standard serves both as evaluation criterion and as reinforcement-learning reward."],
+   "key": "Every good verifier you build for evaluation is a future reward function.",
+   "gs": {
+    "a": ["validator","reward","sim","e_vr","e_rs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Demands",
+   "t": "Training-grade reset and throughput",
+   "p": "Residual state between episodes contaminates gradients, and slow environments make training infeasible.",
+   "b": ["Reliable reset semantics: training runs millions of episodes (one full interaction from initial state to completion), and each must reset to a deterministic, clean state — otherwise residual state from the previous episode contaminates the gradient signal.","Throughput far beyond evaluation: a few thousand runs suffice to draw conclusions, but training must feed millions of interactions in acceptable wall-clock time. Parallelism and per-instance overhead decide whether training is feasible at all."],
+   "gs": {
+    "a": ["demands","train","e_st","e_sd"],
+    "d": [],
+    "m": [],
+    "bd": {"demands":"clean reset"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Reliable reset semantics","p":"Every episode resets to a deterministic, clean initial state, or residual state contaminates the gradient signal","t":"bl"},{"h":"Throughput far beyond evaluation","p":"Thousands of runs suffice for conclusions; training needs millions of interactions in acceptable wall-clock time","t":"or"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Spectrum",
+   "t": "The fidelity spectrum",
+   "p": "Higher fidelity costs throughput: where on the spectrum should training run?",
+   "b": ["Fidelity trades against scalability. Mock APIs run at unit-test level, millions of times per hour. AWorld's MCP sandbox and the AndroidWorld simulator (116 real-app tasks, UI Automator) sit in the middle. Isaac Gym offers thousands of GPU-parallel instances at slightly compromised accuracy; RoboTwin2's physics engine gives high-precision collisions on a single CPU instance.","The real world has perfect fidelity — but is non-resettable."],
+   "gs": {
+    "a": ["mock","aworld","robotwin","real","f1","f2","f3"],
+    "d": [],
+    "m": [],
+    "bd": {"real":"can't reset"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "AWorld",
+   "t": "Digital: AWorld's MCP sandbox",
+   "p": "Real APIs bring bans and side effects, and serial execution is far too slow.",
+   "b": ["AWorld builds a controllable MCP server sandbox for GAIA tasks: 26 MCP servers covering 126 tool functions, avoiding the bans and side effects of hitting real APIs. All tool calls are replayable and auditable.","Its distributed architecture cut serial execution time from 7695 seconds to 525 seconds (14.6× speedup), and stateless design keeps every instance independent for efficient parallelism."],
+   "gs": {
+    "a": ["aworld"],
+    "d": [],
+    "m": [],
+    "bd": {"aworld":"7695s → 525s"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Serial execution","v":7695,"t":"7695 s","c":"mu"},{"n":"AWorld distributed","v":525,"t":"525 s","c":"ae"}],"max":7695,"cap":"14.6× speedup on GAIA tasks"}
+  },
+  {
+   "k": "Example",
+   "sh": "Embodied",
+   "t": "Embodied: OpenVLA + RoboTwin2",
+   "p": "What does a simulation environment look like for physical manipulation?",
+   "b": ["RoboTwin2 builds dual-arm manipulation on a physics engine (SAPIEN), randomizing object positions, orientations and appearance. Observations: three 224×224 RGB cameras (head + both wrists) plus a 14-dim joint state; actions: a 14-dim control vector (7 DOF per arm).","OpenVLA combines a SigLIP vision encoder, a Llama 2 7B backbone and an action decoder; Action Chunking emits 25 consecutive actions at once (25 steps × 25 = 625 control steps) for “Put the can into the pot.” OSWorld resets via VM snapshots; all such environments also need Chapter 4's isolation and virtual-identity mechanisms."],
+   "gs": {
+    "a": ["robotwin"],
+    "d": [],
+    "m": [],
+    "bd": {"robotwin":"25-action chunks"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Random",
+   "t": "Domain randomization",
+   "p": "Policies trained in one fixed simulation break under real lighting, physics and latency.",
+   "b": ["High fidelity transfers better to reality but costs more compute. Randomization is another fidelity dimension: moderate randomization improves generalization; excessive randomization makes tasks too hard. RoboTwin2 varies position over 60cm and orientation ±22.5°.","Domain randomization narrows the sim-to-real gap by varying physics, appearance and sensor noise — like practicing grasps under many lights and angles. In digital environments, sim-to-real shows up as rendering and response-time differences, mitigated by randomizing latency and failures."],
+   "gs": {
+    "a": ["robotwin","sim"],
+    "d": [],
+    "m": [],
+    "bd": {"sim":"randomize"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the bridge to Chapter 8",
+   "b": ["Validators become reward functions; evaluation environments become simulation environments that demand clean resets and massive throughput, placed deliberately on the fidelity–scalability spectrum.","The evaluation system closes its loop — environment, dataset, automated methods, analysis, improvement — and hands its assets to post-training (Chapter 8) and self-evolution (Chapter 9)."],
+   "gs": {
+    "a": ["validator","reward","sim","train","demands","mock","aworld","robotwin","real"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Can't practice on the real world","Simulation environments"],["Training needs a reward","The validator is the reward (RLVR)"],["Dirty state, slow episodes","Clean resets + massive throughput"],["Fidelity vs scalability","Place the env deliberately on the spectrum"],["Real APIs: bans, side effects","Replayable MCP sandbox (AWorld)"],["Physical manipulation","Physics-engine sim (RoboTwin2)"],["Sim-to-real gap","Moderate domain randomization"]]
+   }
+  }
+ ]
+}

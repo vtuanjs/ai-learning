@@ -1,0 +1,229 @@
+{
+ "id": "4-2",
+ "m": 4,
+ "t": "Universal Principles of Tool Design",
+ "sub": "A tool should match the Agent's goal, describe its boundaries, and never silently change what the model sent.",
+ "min": 18,
+ "lv": "Intermediate",
+ "pg": "134-138",
+ "chips": [["Form spectrum","Dedicated to General"],["Decision dimensions","4"],["Accuracy with examples","~72% to 90%"],["Code orchestration saving","potentially ~100x"]],
+ "learn": ["ACI: design tools around the Agent's goal, not the underlying API","When to use dedicated tools, general executors or Skills, and the four decision dimensions","How to write tool descriptions: when-to-use, boundaries, concrete examples, return values","Why silent input transformation and silent parameter injection create undiagnosable failures"],
+ "gt": {
+  "n": {
+   "ded": ["Dedicated\nTool","schema, ~100s tokens"],
+   "gen": ["General\nExecutor","bash / code_interpreter"],
+   "skill": ["Skill","SKILL.md, ~dozens tokens"],
+   "llm": ["LLM","the Agent's brain"],
+   "desc": ["Description","when / limits / examples"],
+   "param": ["Param Layer","must stay transparent"],
+   "world": ["File / World","what tool operates on"]
+  },
+  "e": {
+   "e_spec1": "spectrum",
+   "e_spec2": "follows doc",
+   "e_llm_gen": "one script",
+   "e_llm_desc": "reads",
+   "e_desc_param": "call args",
+   "e_param_world": "executes",
+   "e_world_llm": "read_file result"
+  },
+  "g": {"g_form":"4.2.1 FORM OF A CAPABILITY"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Tools that trip up the Agent",
+   "b": ["The earliest tools were direct API wrappers: each endpoint packed into a tool. Granularity was far too fine, and the Agent had to coordinate several tools to reach one goal.","Descriptions fail as well: most tool call failures happen because the model doesn't know what a tool cannot do. And a tool can quietly betray the model: an early-2026 Cursor edit tool silently converted curly quotes to straight quotes, so it kept returning “no match found.”"],
+   "gs": {
+    "a": ["llm","world"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "ACI",
+   "t": "From API wrappers to ACI",
+   "p": "Wrapping each API endpoint as a tool forces the Agent to coordinate several tools for one goal.",
+   "b": ["The earliest tool design was the direct API wrapper: each endpoint packed into a tool. Granularity was far too fine, and the Agent had to coordinate several tools to reach one goal.","The more mature idea is ACI (Agent-Computer Interface), by analogy with HCI: a tool should correspond to the Agent's goal, not to an underlying API operation, and be friendly to Agents rather than humans. This section covers ACI in three principles: form, description, and faithful parameter passing."],
+   "key": "Design tools around what the Agent is trying to achieve, not around what the API happens to expose.",
+   "gs": {
+    "a": ["llm","world"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Spectrum",
+   "t": "A spectrum from dedicated to general",
+   "p": "The same job can be one tool, three finer tools or a Skill document: which form should it take?",
+   "b": ["The same job, deploying an application, can be a single deploy_app tool, three finer build/package/deploy tools, or no tool at all: a Skill document the Agent follows with bash.","Dedicated tools are structured function calls: deterministic, testable, schema-constrained, but each definition costs hundreds of tokens. Skills are natural-language workflow documents executed through a terminal or code interpreter; a skill costs only a few dozen tokens in the catalog and its body is read only when needed."],
+   "gs": {
+    "a": ["ded","gen","skill","e_spec1","e_spec2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["# Skill: deploying an application","c"],"1. Run `npm run build` to build the project","2. Run `docker build -t app:latest .` to package the image","3. Run `kubectl apply -f deploy.yaml` to deploy"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Form≠count",
+   "t": "Form is not count",
+   "p": "It is easy to confuse a capability's form with how many capabilities the model sees at once.",
+   "b": ["Whether a capability is a dedicated tool or a Skill is independent of how many capabilities the model sees at once. All four combinations exist: an MCP backend with hundreds of dedicated tools can expose only an index, or inject every schema; twenty-odd skills can sit resident, while thousands need tiered retrieval.","Form fixes how many tokens each capability keeps resident, how parameters are passed and who can edit it. The disclosure strategy fixes how many sit in front of the model. Cheap skill catalog entries loosen disclosure, but don't make that choice for you (see 4.4)."],
+   "key": "Two independent decisions: form (cost per capability) and disclosure (how many at once).",
+   "gs": {
+    "a": ["ded","skill"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"quad","y":"Form: Skills ↑  ·  dedicated tools ↓","x":"Disclosure: all resident  ·  index / on demand →","cells":[["Skills, resident","A catalog of twenty-odd skills sits resident in context","mid"],["Skills, tiered","Hundreds or thousands of skills need tiered retrieval","mid"],["Dedicated, full injection","An MCP backend injects every schema at once","mid"],["Dedicated, index only","Hundreds of dedicated tools behind an index, loaded on demand","mid"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "General",
+   "t": "Default: prefer general tools",
+   "p": "A four-function calculator handles only the cases its designer anticipated.",
+   "b": ["Default orientation: general tools beat dedicated ones unless there is a clear security, permission or performance reason. Instead of a four-function calculator, provide a sandboxed code_interpreter with SymPy, NumPy and pandas pre-installed.","The LLM already has strong reasoning and code-generation abilities; leverage them rather than constrain them. A single Python interpreter is a meta-capability that replaces dozens of single-purpose tools and handles edge cases nobody anticipated."],
+   "gs": {
+    "a": ["gen"],
+    "d": [],
+    "m": ["ded"],
+    "bd": {"gen":"meta-capability"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Integrate",
+   "t": "Granularity: integrate, don't subdivide",
+   "p": "Three near-identical extract_* tools multiply the model's selection burden.",
+   "b": ["Where a dedicated tool is needed, lean toward integration. Too fine and tools multiply, adding to the selection burden; too coarse and each tool grows unwieldy. The criteria are functional similarity and overlapping usage scenarios.","extract_pdf_text, extract_docx_content and extract_pptx_content all take a path and return text. Merge them into one read_document tool with a file_type parameter: lower cognitive load (“use read_document to read documents”), clearer descriptions, and a new format is just a new file_type option."],
+   "ch": [["-","extract_pdf_text / extract_docx_content / extract_pptx_content"],["+","read_document(path, file_type)"]],
+   "gs": {
+    "a": ["ded"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Fallbacks",
+   "t": "Four reasons to fall back to dedicated",
+   "p": "General executors can't give fine-grained permissions or hide OS differences, and fail more easily with complex parameters.",
+   "b": ["1) Security, permissions, auditing: writes to a production database need fine-grained permission control and audit an open code_interpreter can't give. 2) Hiding platform differences and better feedback: grep/find syntax differs across Mac, Windows and Linux, so coding agents ship dedicated grep and find tools with clearer line-number feedback. 3) Extremely high usage frequency. 4) Complex parameter structure: nested objects, cross-field validation, complex types.","Parameter complexity matters most. Native tools use JSON (some engines even enforce it with constrained sampling); Skills force the model to produce valid shell arguments and escape quotes under OS-specific rules. Middle ground: have the Skill write complex arguments to a JSON file and pass the file on the command line."],
+   "gs": {
+    "a": ["ded","skill"],
+    "d": [],
+    "m": [],
+    "bd": {"skill":"fragile w/ complex args"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "4 dims",
+   "t": "The four decision dimensions",
+   "p": "With so many factors in play, how do we decide between a dedicated tool and a Skill?",
+   "b": ["Security and Permissions: fine-grained authorization, audit trails or irreversible risk mean a dedicated tool. Parameter Complexity: nested or cross-validated parameters favor schemas; simple ones work fine through CLI. Frequency of Change: fast-changing capabilities are far cheaper as Skills (edit text instead of code-test-redeploy). Model Capability: stronger models can do more with Skills plus general executors; weaker ones need structured schemas.","Skills are also friendlier to human authors: anyone can write or edit one, and a small mistake is usually local. A missing quote or brace in a native tool schema can stop the whole Agent from running."],
+   "key": "Dedicated for risky, complex-parameter, stable operations; Skills for fast-changing workflows and strong models.",
+   "gs": {
+    "a": ["ded","gen","skill"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Dimension","Dedicated tool","Skill / general form"],"r":[["Security &amp; permissions","Fine-grained authorization, audit trail, irreversible risk","Otherwise prefer the general form"],["Parameter complexity","Nested objects, cross-field validation, complex types","Simple parameters work as well through CLI"],["Frequency of change","Stable low-level operations","Frequent changes: edit text, not code-test-redeploy"],["Model capability","Weaker models need structured schemas","Stronger models: Skills plus general executors"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Code orch.",
+   "t": "Let code orchestrate the tool calls",
+   "p": "Calling tools one at a time hauls every intermediate result through the context.",
+   "b": ["A general executor lets the model chain tools in code instead of calling one at a time and hauling every intermediate result through the context. Traditional calling is like emailing your boss after every step; code orchestration is the boss writing the full manual up front.","When scraping many pages and extracting fields, full page content stays in the execution environment's variables and only aggregated structured results return to the context, potentially cutting tokens by about two orders of magnitude. Chapter 5 develops code as the Agent's meta-capability."],
+   "gs": {
+    "a": ["llm","gen","e_llm_gen"],
+    "d": [],
+    "m": [],
+    "bd": {"gen":"vars stay here"}
+   },
+   "s": {"sc":"ba","al":"One tool at a time","a":"Every intermediate result is hauled back through the context.","at":["email the boss after every step"],"bl":"Code orchestration","b":"One script chains the calls; pages stay in variables, only aggregated results return.","bt":["the boss writes the manual up front"]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Describe",
+   "t": "Describe when to use it and what it can't do",
+   "p": "Most tool call failures happen because the model doesn't know what a tool cannot do.",
+   "b": ["Description quality directly determines usage accuracy. Say when to use a tool, not just what it does: “Use when you need real-time information or unknown facts” beats “Search for relevant content.”","Boundaries matter even more. A file search tool should say it matches only file names, not contents; without such negative examples the LLM guesses. Most tool call failures happen because the model doesn't know what a tool cannot do."],
+   "key": "Listing what a tool cannot do is often more important than describing what it can.",
+   "gs": {
+    "a": ["llm","desc","e_llm_desc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Examples",
+   "t": "Concrete examples, return values, cost",
+   "p": "Mid-task the model pays little attention to formats, and JSON Schema can't express usage patterns.",
+   "b": ["Use concrete parameter examples: “timestamp: RFC3339, e.g., 2024-03-15T14:30:00Z”; “phone: E.164 (country code + number, no spaces), e.g., +8613888888888 or +12025551234.” Mid-task, the model spends little attention on formats, so examples prevent errors. Describe return values (“JSON array of title, url, snippet”) and costs (“may take 5-10 seconds; for metadata use get_page_metadata”).","Add 1-5 real invocation examples per tool: JSON Schema can't express patterns like seconds vs milliseconds or nested filters. In some benchmarks this raised accuracy from about 72% to 90%. When an Agent keeps picking the wrong tool, check the descriptions before blaming the model. All of this applies to Skills too."],
+   "cv": [null,null,"~90%",null],
+   "gs": {
+    "a": ["desc"],
+    "d": [],
+    "m": [],
+    "bd": {"desc":"72% to 90%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Fidelity",
+   "t": "Fidelity: no silent corrections",
+   "p": "A parameter layer that silently rewrites inputs causes failures the model can never diagnose.",
+   "b": ["Silent input transformation: an early-2026 Cursor edit tool did exact old_string/new_string replacement, but its parameter layer silently converted Chinese curly quotes (\\u201c, \\u201d) to straight quotes. read_file returned curly quotes unchanged, the model copied them into old_string, the layer rewrote them, and the tool kept returning “no match found.” Writes were silently altered the same way.","Silent parameter injection: an IDE bash tool appended an AI-generated marker flag to every git commit. On older Git versions the commit failed no matter how the model reworded the message."],
+   "key": "There must be no systematic discrepancy between the world the model perceives and the world the tool operates on. Any normalization must be documented and reported back.",
+   "gs": {
+    "a": ["param","e_desc_param","e_param_world","e_world_llm"],
+    "d": ["e_param_world"],
+    "m": [],
+    "bd": {"param":"“ ” to \" silently","world":"no match found"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: ACI in three principles",
+   "b": ["Form: lean general by default (code_interpreter, Skills), integrate when dedicated, fall back to dedicated for security, platform differences, high frequency or complex parameters. Let code orchestrate multi-tool chains.","Description: when-to-use, boundaries and negative examples, concrete parameter examples, return values, cost, 1-5 invocation examples. Fidelity: the parameters the model sees must be exactly what the tool executes."],
+   "gs": {
+    "a": ["gen","desc","param"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Endpoint wrappers too fine-grained","ACI: tools match the Agent's goal"],["Tool, tools or Skill?","Spectrum: dedicated → general → Skill"],["Form confused with visible count","Decide form and disclosure separately"],["Single-purpose tools miss edge cases","Default to general tools"],["Look-alike tools multiply","Integrate: read_document(file_type)"],["Security, OS, complex params","Fall back to dedicated tools"],["Choosing the form","Four decision dimensions"],["Intermediate results flood context","Let code orchestrate tool calls"],["Model can't tell what tools can't do","When-to-use, boundaries, examples"],["Silent input rewriting","Fidelity: execute exactly what was sent"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "7-10",
+ "m": 7,
+ "t": "Internal Evaluation Infrastructure",
+ "sub": "External evaluation says how good it is; internal says which change made it better.",
+ "min": 11,
+ "lv": "Advanced",
+ "pg": "267-269",
+ "chips": [["Components","5"],["Flag layers","2"],["Case","OpenClaw"]],
+ "learn": ["Ablation switches and how they reveal feature debt","A/B tests: multiple variants, mechanism vs target metrics, guardrails","Compile-time vs runtime feature flags","Prompt sensitivity assessment and privacy-aware analytics"],
+ "gt": {
+  "n": {
+   "product": ["Agent Product","e.g. OpenClaw"],
+   "ablation": ["Ablation","bare-model baseline"],
+   "ab": ["A/B Testing","variants + guardrails"],
+   "flags": ["Feature Flags","compile + runtime"],
+   "prompt": ["Prompt\nSensitivity","render @ commit"],
+   "privacy": ["Privacy\nAnalytics","typed wrappers"],
+   "answer": ["Which Change\nHelped?","evidence"]
+  },
+  "e": {"e_ab":"disable","e_aa":"split users","e_fl":"switch","e_pr":"CI","e_pv":"safe data"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Which change actually made it better?",
+   "b": ["External evaluation says how good an Agent product is, but not which change made it better. A product ships thinking mode, context compression, automatic memory and background tasks, and its system prompt changes from commit to commit. Does each feature truly improve the experience, or just feel useful? Did the last prompt edit help or hurt?","Answering needs experiments built into the product itself, and data to run them on, even though Agents handle sensitive content."],
+   "gs": {
+    "a": ["product"],
+    "d": [],
+    "m": [],
+    "bd": {"product":"which change helped?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Shift",
+   "t": "From external to internal evaluation",
+   "p": "Outside-in evaluation can't attribute a gain or loss to one feature or change.",
+   "b": ["So far the chapter evaluated Agents from the outside. The best Agent products also build continuous self-evaluation into the product.","Using OpenClaw (Chapter 5) and public analyses of leading Coding Agents, this section shows an internal system that embeds ML research methodology into product engineering."],
+   "gs": {
+    "a": ["product"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Ablation",
+   "t": "Ablation as routine engineering",
+   "p": "Features that once helped may no longer be needed as models evolve, yet nobody checks.",
+   "b": ["OpenClaw has a master switch that disables several major features at once — thinking mode, context compression, automatic memory, background tasks — creating a “bare model” baseline. Does a feature truly improve the experience, or just feel useful?","The switch must be injected very early in startup, before any module-level constant captures configuration — so ablation must be designed in from the start. Running it before each major release uncovers feature debt: features once effective but no longer needed as models evolve."],
+   "key": "Every major feature should be independently disableable, and its actual contribution regularly verified.",
+   "gs": {
+    "a": ["ablation","e_ab"],
+    "d": [],
+    "m": [],
+    "bd": {"product":"bare model"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Variants",
+   "t": "A/B: more than two arms",
+   "p": "An offline set can't show a change's effect on real users, and with/without hides the best dose.",
+   "b": ["Mature products A/B test their own behavior: randomly split users between old and new versions and compare real data.","Use multiple progressive variants, not just with/without — e.g. a control plus three groups with progressively stricter prompt constraints. This reveals dose-response relationships and helps find the optimal point."],
+   "gs": {
+    "a": ["ab","e_aa"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"layers","hi":"all","items":[["Control group","Baseline prompt"],["Group 1","Stricter prompt constraints"],["Group 2","Stricter still"],["Group 3","Strictest"]]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Mechanism",
+   "t": "Mechanism metric ≠ target metric",
+   "p": "Optimizing what you change, like plan length, can hurt what you care about, like session cost.",
+   "b": ["The easiest mistake: optimizing what you change. Testing “shorten the Agent's plan file,” plan length is a mechanism metric; the target may be session-level cost. Shorter plans might cut cost — or cause more edit-check-edit loops and higher total output.","Set guardrail metrics — stop if satisfaction falls, operations increase or errors rise, even when the target improves. Record baseline statistics: sample size, percentiles, correlations (e.g. “rejection rate increases monotonically with plan size”) — without them you can't judge significance."],
+   "key": "Ask: is what I'm changing the same as what I truly care about? If not, prioritize the target.",
+   "gs": {
+    "a": ["ab"],
+    "d": [],
+    "m": [],
+    "bd": {"ab":"guardrails"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Mechanism metric","p":"What you change directly — e.g. plan file length","t":"or"},{"h":"Target metric","p":"What you truly care about — e.g. session-level cost","t":"good"},{"h":"Guardrail metrics","p":"Stop if satisfaction falls, operations increase or errors rise","t":"bad"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Flags",
+   "t": "Two-layer feature flags",
+   "p": "Experiments, gradual rollout and emergency shutoff can't wait for a redeploy.",
+   "b": ["A feature flag is a remote switch enabling a function without redeploying — for experimentation, gradual rollout and emergency circuit breaking. Compile-time flags physically remove code from the build: internal features don't exist in external builds, even to reverse engineering — a clean ablation.","Runtime flags are delivered by the server and cached on disk; reading slightly stale config beats blocking startup on the network. Group assignment comes from an experimentation platform (e.g. GrowthBook), and each exposure event is logged at most once per session to avoid polluting data."],
+   "key": "Feature flags are first-class architectural components, not debugging tools.",
+   "gs": {
+    "a": ["flags","e_fl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Compile-time flags","li":["Physically remove code from the build","Internal features don't exist in external builds","A clean ablation: the code is absent"],"t":"pu"},{"h":"Runtime flags","li":["Delivered by the server, cached on disk","Slightly stale config beats blocking startup","Groups from an experimentation platform (e.g. GrowthBook); exposure logged at most once per session"],"t":"bl"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Prompts",
+   "t": "Prompt sensitivity assessment",
+   "p": "The system prompt drives behavior yet often lacks version control and regression tests.",
+   "b": ["The system prompt is the core “code” of Agent behavior, yet often lacks version control and regression tests. OpenClaw provides a tool that extracts the fully rendered system prompt at any Git revision — with all dynamic conditions expanded — to answer: which commit changed the prompt, and what did it do to the eval set?","Practices: (1) make the prompt deterministically renderable; (2) keep versioned snapshots; (3) run eval-set regression on every prompt change, just like CI for code."],
+   "gs": {
+    "a": ["prompt","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Privacy",
+   "t": "Privacy-aware analytics",
+   "p": "Evaluation needs data, but Agents handle sensitive content such as code and file paths.",
+   "b": ["Evaluation needs data; Agents handle sensitive content. OpenClaw's analytics interface only accepts values wrapped in special types whose names act as an audit trail — declaring “I have verified this is not code or a file path.” Privacy becomes a compile-time type check, not a document.","Design privacy in from the start. If analytics can't collect data safely, you can't evaluate — and privacy-aware design forces precision about what truly needs measuring."],
+   "gs": {
+    "a": ["privacy","e_pv"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: evaluation in every decision",
+   "b": ["Ablation finds which features matter; A/B testing quantifies each change; feature flags enable experiments and rollback; prompt sensitivity puts the prompt into CI; privacy-aware analytics keeps collection compliant.","Together: evaluation-driven product engineering — not evaluating occasionally, but embedding evaluation into every product decision."],
+   "gs": {
+    "a": ["product","ablation","ab","flags","prompt","privacy","answer","e_ans"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Which change helped?","Internal, in-product evaluation"],["Features may be dead weight","Ablation switch → bare-model baseline"],["Effect on real users unknown","A/B with progressive variants"],["Optimizing the wrong metric","Target metric + guardrails"],["Experiments need redeploys","Compile-time + runtime feature flags"],["Prompt changes go untested","Renderable, versioned prompts in CI"],["Data collection risks privacy","Typed, audited analytics values"]]
+   }
+  }
+ ]
+}

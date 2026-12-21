@@ -1,0 +1,113 @@
+{
+ "id": "8-6",
+ "m": 8,
+ "t": "Tổng hợp dữ liệu SFT",
+ "sub": "Dự án thực tế hiếm khi viết tay đủ demo — gieo hạt bằng con người, nhân rộng bằng model thầy, canh giữ bằng verifier.",
+ "min": 9,
+ "lv": "Trung cấp",
+ "pg": "296-297",
+ "chips": [["Số bước pipeline","6"],["Loại kiểm chứng","2"],["Trùng với tập eval","0"]],
+ "learn": ["Cách biến dữ liệu production thành blueprint nhiệm vụ mà không làm lộ dữ liệu khách hàng","Khác biệt giữa kiểm chứng nhiệm vụ và kiểm chứng quỹ đạo","SFT và RL dùng cùng một hạ tầng theo cách khác nhau ra sao","Nên làm gì với các quỹ đạo thất bại"],
+ "gt": {
+  "n": {
+   "prod": ["Dữ liệu\nproduction","log, bad case"],
+   "blue": ["Blueprint\nnhiệm vụ","ý định, tool, ràng buộc"],
+   "synth": ["Nhiệm vụ\ntổng hợp","người, đơn hàng hư cấu"],
+   "cands": ["Ứng viên","N quỹ đạo"],
+   "verify": ["Verifier","nhiệm vụ + quỹ đạo"],
+   "sft": ["Dữ liệu SFT","chỉ mẫu đạt"],
+   "pref": ["Cặp\npreference","thất bại → DPO"]
+  },
+  "e": {"e1":"bỏ PII","e5":"đạt","e6":"trượt"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Dữ liệu trước",
+   "t": "Hiếm khi đủ demo viết tay",
+   "b": ["Dự án thực tế hiếm khi viết tay đủ mẫu minh hoạ (demonstration). Thông thường, họ kết hợp một tập hạt giống nhỏ do con người viết, dữ liệu sinh bởi model thầy (teacher model) và bước lọc bằng verifier: con người định nghĩa định dạng và ranh giới, model thầy nhân rộng quy mô, còn kiểm tra theo quy tắc hoặc kiểm tra ngẫu nhiên bởi con người giữ vững chất lượng.","Khi model tự khởi động (bootstrap), hãy lấy mẫu vài ứng viên cho mỗi bài toán và chỉ giữ những quỹ đạo (trajectory) đã được kiểm chứng — đó là rejection sampling fine-tuning (RFT)."],
+   "gs": {
+    "a": ["sft"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Blueprint",
+   "t": "Blueprint, không phát lại log",
+   "p": "Phát lại log production sẽ làm lộ dữ liệu khách hàng và thông tin xác thực vào tập huấn luyện.",
+   "b": ["Dữ liệu tổng hợp không nên phát lại log production mà nên chưng cất từ đó một cấu trúc nhiệm vụ dùng được: ý định người dùng, trạng thái ban đầu, tool sẵn có, ràng buộc nghiệp vụ, các kiểu lỗi thường gặp và điều kiện thành công.","Loại bỏ thông tin định danh, sinh lại người, đơn hàng, file và trạng thái hư cấu cho từng loại nhiệm vụ, rồi đặt chúng vào một môi trường (environment) cô lập, có thể reset. Độ khó thật vẫn được giữ, trong khi model không thể ghi nhớ dữ liệu khách hàng hay thông tin xác thực nội bộ."],
+   "gs": {
+    "a": ["prod","blue","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"e1":"không PII"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Kiểm chứng",
+   "t": "Hai loại kiểm chứng",
+   "p": "Nhiệm vụ tổng hợp và quỹ đạo của model thầy có thể không giải được, gán nhãn sai, hoặc sai một cách âm thầm.",
+   "b": ["Pipeline: dữ liệu production → blueprint nhiệm vụ → nhiệm vụ tổng hợp → nhiều quỹ đạo ứng viên → kiểm chứng nhiệm vụ và kiểm chứng quỹ đạo → dữ liệu SFT. Kiểm chứng nhiệm vụ hỏi: bài toán có giải được không, độ khó có phù hợp không, kết quả tham chiếu có đúng không? Kiểm chứng quỹ đạo kiểm tra trạng thái cuối, các tool call và ràng buộc nghiệp vụ.","Bất cứ điều gì diễn đạt được thành unit test, assertion trên cơ sở dữ liệu hay so sánh trạng thái (state diff) thì dùng code tất định trước; các phẩm chất mở như chất lượng giao tiếp sau đó được chấm bằng một model đánh giá, có hiệu chỉnh bằng lấy mẫu của con người. Skill graph, môi trường thực thi được và verifier độc lập có thể mở rộng thêm độ bao phủ."],
+   "gs": {
+    "a": ["synth","cands","verify","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"verify":"code trước"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Kiểm chứng nhiệm vụ","li":["Bài toán có giải được không?","Độ khó có phù hợp không?","Kết quả tham chiếu có đúng không?"],"t":"bl"},{"h":"Kiểm chứng quỹ đạo","li":["Trạng thái cuối","Các tool call","Ràng buộc nghiệp vụ"],"t":"te"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "SFT vs RL",
+   "t": "Cùng hạ tầng, SFT và RL dùng khác nhau",
+   "p": "Kiểm chứng loại bỏ nhiều quỹ đạo: SFT và RL dùng pipeline này thế nào, và quỹ đạo thất bại đi đâu?",
+   "b": ["Hạ tầng nhiệm vụ và kiểm chứng sau này có thể trở thành môi trường RL, nhưng được dùng theo cách khác: SFT chỉ giữ các quỹ đạo thành công đã kiểm chứng để học định dạng, quy trình và hành động cơ bản ổn định; RL cho policy hiện tại rollout lại và khám phá vượt ra ngoài demo nhờ reward từ môi trường.","Không được đưa quỹ đạo thất bại vào như mẫu minh hoạ đúng. Hãy dùng chúng để xây cặp preference, phát hiện lỗ hổng về độ bao phủ, hoặc thêm vào sau khi đã đính kèm chẩn đoán và cách sửa."],
+   "key": "Dữ liệu thất bại có giá trị — như một mẫu bị từ chối hoặc một chẩn đoán, không bao giờ như một demo đúng.",
+   "gs": {
+    "a": ["verify","sft","pref","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Dùng cho","Lấy gì","Học được gì"],"r":[["SFT","Chỉ các quỹ đạo thành công đã kiểm chứng","Định dạng, quy trình, hành động cơ bản ổn định"],["RL","Rollout mới từ policy hiện tại","Lối đi vượt ngoài demo, nhờ reward từ môi trường"],["Thất bại","⚠ Không bao giờ dùng làm demo đúng","Cặp preference, lỗ hổng độ bao phủ, hoặc thêm sau khi có chẩn đoán và cách sửa"]]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Cô lập",
+   "t": "Độ bao phủ, cô lập và bad case",
+   "p": "Một tập tổng hợp lớn vẫn có thể thiếu độ bao phủ, hoặc làm lộ đáp án đánh giá vào dữ liệu huấn luyện.",
+   "b": ["Điều quan trọng là độ bao phủ, độ đa dạng và độ chính xác, không phải số lượng. Khử trùng lặp; chia theo mẫu nhiệm vụ (task template), khách hàng hoặc khoảng thời gian; lấy tập đánh giá từ các loại nhiệm vụ không trùng lặp; không bao giờ để lộ lời giải tham chiếu, test ẩn hay phản hồi của verifier cho model.","Bad case của Chương 7 trở thành dữ liệu ở đây. Với lỗi “hoàn thành sớm” (premature completion), cắt quỹ đạo ngay trước chỗ nó sắp tuyên bố xong: lời tuyên bố sớm là mẫu bị từ chối (rejected), “chạy test, kiểm từng điều kiện nghiệm thu, rồi mới kết luận” là mẫu được chọn (chosen) — dữ liệu DPO, lưu kèm lý do thất bại và verifier (build_preference_data.py, Thí nghiệm 8-17). Trường hợp dấu ngoặc kép cong và trường hợp chuỗi đặc biệt là thêm hai mục tiêu giám sát khác."],
+   "gs": {
+    "a": ["pref","prod"],
+    "d": [],
+    "m": [],
+    "bd": {"pref":"chosen và rejected"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: pipeline tổng hợp",
+   "b": ["Lập blueprint cho nhiệm vụ, sinh lại các trường hợp hư cấu, lấy mẫu nhiều ứng viên, kiểm chứng cả nhiệm vụ lẫn quỹ đạo, giữ các mẫu đạt cho SFT, biến thất bại thành cặp preference, và giữ tập đánh giá cô lập tuyệt đối."],
+   "gs": {
+    "a": ["prod","blue","synth","cands","verify","sft","pref","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Quá ít mẫu minh hoạ viết tay","Hạt giống từ con người + model thầy nhân rộng + verifier lọc"],["Log production làm lộ dữ liệu khách hàng","Blueprint nhiệm vụ với dữ liệu hư cấu sinh lại"],["Nhiệm vụ hoặc quỹ đạo tổng hợp bị sai","Kiểm chứng nhiệm vụ + kiểm chứng quỹ đạo"],["Phẩm chất mở khó kiểm tra bằng code","Code trước, rồi model đánh giá đã hiệu chỉnh"],["Làm gì với quỹ đạo thất bại","Cặp preference hoặc chẩn đoán, không bao giờ là mẫu đúng"],["Nhiều mà thiếu bao phủ, lộ dữ liệu eval","Khử trùng lặp, chia theo template, cô lập tập eval"]]
+   }
+  }
+ ]
+}

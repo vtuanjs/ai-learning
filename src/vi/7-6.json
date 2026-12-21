@@ -1,0 +1,173 @@
+{
+ "id": "7-6",
+ "m": 7,
+ "t": "Chọn model dựa trên đánh giá",
+ "sub": "Không phải 'model nào mạnh nhất' mà là 'model nào tốt nhất trên task của tôi, với chi phí bao nhiêu'.",
+ "min": 16,
+ "lv": "Trung cấp",
+ "pg": "257-262",
+ "chips": [["2000 token nghĩ @ 50 t/s","40s"],["Chi phí tiết kiệm","—"],["RE-Bench 2h","4×"]],
+ "learn": ["Prefill và decode, TTFT, độ trễ suy nghĩ (thinking latency) và độ trễ đuôi p95","Cách cân nhắc chi phí, chỉ số hiệu năng, giới hạn tốc độ (rate limit) và đường cong ngân sách–năng lực","Vì sao hành vi của model (ngưỡng hành động) là một chiều để lựa chọn","Chi phí Agent tăng phi tuyến thế nào và cách đo các tối ưu khi kết hợp với nhau"],
+ "gt": {
+  "n": {
+   "models": ["Ứng viên","Claude, Gemini, …"],
+   "behavior": ["Ngưỡng\nhành động","đọc hay sửa"],
+   "evalset": ["Bộ eval riêng","task của bạn"],
+   "latency": ["Độ trễ","TTFT, decode, p95"],
+   "cost": ["Chi phí","theo task, có cache"],
+   "perf": ["Hiệu năng","Pass@1 / Pass^k"],
+   "decision": ["Quyết định\nđịnh tuyến","phân hóa theo task"]
+  },
+  "e": {"e_me":"chạy"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Một model rẻ hơn vượt model của bạn trên benchmark",
+   "b": ["Agent của bạn chạy trên Claude; Gemini ra một model rẻ hơn và vượt nó trên các benchmark công khai. Câu hỏi thật sự: trên task của tôi, nó có tốt hơn không, tốt hơn bao nhiêu, và chi phí chuyển đổi là bao nhiêu?","Một đội có hệ thống đánh giá trả lời được trong vài giờ: có thể thấy model mới tốt hơn và rẻ hơn ở task đơn giản nhưng kém hơn 5% ở khâu điều phối tool nhiều vòng phức tạp. Khi khoảng cách vượt quá nhiễu lấy mẫu, quyết định sẽ được phân hóa: chuyển task đơn giản sang, giữ task phức tạp lại — chứ không chuyển đổi toàn bộ một cách mù quáng."],
+   "gs": {
+    "a": ["models","evalset","decision"],
+    "d": [],
+    "m": [],
+    "bd": {"decision":"tách theo loại task"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Prefill",
+   "t": "Hai giai đoạn giải thích độ trễ",
+   "p": "Các con số throughput và độ trễ rối vào nhau, và suy nghĩ dài có thể khiến model có cảm giác chậm.",
+   "b": ["Chọn model là đánh đổi dựa trên đánh giá, không phải “chọn cái mạnh nhất”. Throughput và độ trễ được gỡ rối nhờ một sự thật: suy luận (inference) chạy qua hai giai đoạn. Prefill đọc toàn bộ context một lượt và quyết định Time To First Token — context càng dài, TTFT càng cao. Decode sinh từng token một, quyết định số token/giây.","Tốc độ decode cũng quyết định thời gian suy nghĩ: ở 50 token/giây, 2000 thinking token tốn 40 giây chỉ để nghĩ."],
+   "gs": {
+    "a": ["models","evalset","latency","e_me","e_el"],
+    "d": [],
+    "m": [],
+    "bd": {"latency":"TTFT = xếp hàng + prefill"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chỉ số",
+   "t": "Những chỉ số độ trễ đáng quan tâm",
+   "p": "Độ trễ trung bình che giấu nhóm nhỏ request bị chậm nghiêm trọng.",
+   "b": ["Throughput đầu vào / đầu ra tương ứng với tốc độ prefill / decode. TTFT = thời gian xếp hàng + prefill: độ phản hồi mà người dùng cảm nhận được. Độ trễ suy nghĩ: lượng thinking token chênh nhau gấp nhiều lần giữa các model và độ dài không nhất thiết tương quan với hiệu quả — hãy đo trên workload của chính bạn.","Độ trễ đuôi p95 — mức mà 95% request không vượt quá — phản ánh trải nghiệm thật tốt hơn trung bình, vì trung bình có thể bị kéo xuống bởi rất nhiều request nhanh trong khi một nhóm nhỏ chịu chậm nghiêm trọng."],
+   "gs": {
+    "a": ["latency"],
+    "d": [],
+    "m": [],
+    "bd": {"latency":"theo dõi p95"}
+   },
+   "s": {"sc":"table","h":["Chỉ số","Cho bạn biết điều gì"],"r":[["Throughput đầu vào / đầu ra","Tốc độ prefill / decode"],["TTFT","Xếp hàng + prefill: độ phản hồi người dùng cảm nhận"],["Độ trễ suy nghĩ","Thinking token chênh gấp nhiều lần; đo trên workload của bạn"],["Độ trễ đuôi p95","Mức 95% request không vượt quá; tốt hơn trung bình"]],"hi":3}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Giá & hiệu năng",
+   "t": "Chi phí và hiệu năng, đặt trong bối cảnh",
+   "p": "Giá mỗi token rẻ vẫn có thể khiến mỗi task tốn hơn vì phải thử lại.",
+   "b": ["Chi phí gồm giá token đầu vào / đầu ra / cache — nhưng không bao giờ xét riêng lẻ: một model rẻ với tỷ lệ thành công thấp có thể tốn hơn vì phải thử lại. Hãy tính chi phí trung bình mỗi task và tỷ lệ chi phí–hiệu năng.","Hiệu năng: kịch bản hằng ngày → Pass@1; thao tác quan trọng → Pass^k; task khám phá → Pass@k hoặc Best@k; task mở → chấm điểm Rubric đa chiều."],
+   "gs": {
+    "a": ["cost","perf","e_ec","e_ep"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Ngân sách",
+   "t": "Giới hạn tốc độ và đường cong ngân sách",
+   "p": "Giới hạn tốc độ và độ bền vững cũng quan trọng, và một điểm số ở một mức ngân sách cố định không thể cho thấy năng lực dài hạn.",
+   "b": ["Giới hạn RPM / TPM chặn mức đồng thời, và một số API điều chỉnh hạn mức động vào giờ cao điểm. Độ bền vững (robustness): dữ liệu ngoài phân phối, đầu vào đối kháng, độ ổn định khi chạy lâu (mode collapse, trôi sự chú ý).","Một điểm số ở mức ngân sách cố định không cho thấy năng lực dài hạn. RE-Bench: với 2 giờ mỗi môi trường, Agent tốt nhất đạt khoảng 4× điểm chuyên gia con người; con người hưởng lợi nhiều hơn từ thời gian, nhỉnh hơn Agent tốt nhất ở mốc 8 giờ, và đạt điểm cao hơn khoảng 2× khi có tổng cộng 32 giờ. Hãy so sánh vài mốc ngân sách gần với thời lượng của workload thật."],
+   "gs": {
+    "a": ["perf"],
+    "d": [],
+    "m": [],
+    "bd": {"perf":"2h: 4× · 32h: người 2×"}
+   },
+   "s": {"sc":"tline","items":[["2 giờ","Agent tốt nhất đạt khoảng 4× chuyên gia con người"],["8 giờ","Con người nhỉnh hơn Agent tốt nhất"],["Tổng 32 giờ","Con người cao hơn khoảng 2× (nhiều lần thử)"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hành vi",
+   "t": "Hành vi: khi nào thôi đọc",
+   "p": "Hai model có điểm tương đương vẫn có thể hành xử khác nhau: khám phá trước hay sửa sớm.",
+   "b": ["Các model khác nhau về hành vi mặc định. Một số Coding Agent khám phá rộng — kiến trúc, nơi gọi, test — trước khi sửa; số khác khoanh vùng từ ít bằng chứng hơn, sửa sớm và dựa vào phản hồi từ test. Kiểu đầu gán chi phí cao hơn cho việc sửa quá sớm; kiểu sau gán chi phí cơ hội cao hơn cho việc đọc thêm một file.","Khuynh hướng này đến từ system prompt của Harness và chính sách hành vi (behavioral policy) của model, được định hình bởi hậu huấn luyện (post-training) — trajectory SFT, process reward và outcome reward. Thí nghiệm 7-9 cố định prompt, tool, repo, test và giới hạn lượt để cô lập yếu tố model, và chạy --policy explore-first thành một đợt riêng để đo tác động của Harness."],
+   "gs": {
+    "a": ["behavior","e_mb"],
+    "d": [],
+    "m": [],
+    "bd": {"behavior":"khám phá hay sửa"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tính chi phí",
+   "t": "Vì sao chi phí Agent tăng phi tuyến",
+   "p": "Chi phí Agent tăng nhanh hơn số vòng.",
+   "b": ["Suy luận model: mỗi lần gọi gửi lại toàn bộ lịch sử và đầu ra tool. Không có KV cache, vòng 1 gửi 1000 token, vòng 2 gửi 2000, vòng 3 gửi 3000 — tổng 6000, không phải 3000. Thinking token vẫn bị tính tiền dù bị ẩn.","Tool call: phí API, tài nguyên sandbox, và chi phí token gián tiếp — một lần web search có thể trả về 2000–5000 token, bị tính lại như input ở mọi vòng sau. Hạ tầng: vector database, hàng đợi, CSDL quan hệ, lưu trữ log và trace."],
+   "gs": {
+    "a": ["cost"],
+    "d": [],
+    "m": [],
+    "bd": {"cost":"context tích lũy"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["round 1: 1000 tokens","round 2: 2000 tokens","round 3: 3000 tokens","total  = 6000  (not 3 x 1000)"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Số đo thực",
+   "t": "Đo thực tế: tiết kiệm không cộng dồn",
+   "p": "Các tối ưu chi phí như cache và nén có cộng dồn khi kết hợp không?",
+   "b": ["Một workflow hoàn tiền tám lượt trên gpt-4o-mini, bốn nhánh. Baseline: 20,700 token đầu vào, $0.003776 (đầu vào tăng từ 1,113 → 3,668 mỗi lượt; kết quả tool chiếm 9,544 token). Prefix ổn định: 13,568 token được cache, $0.002707, −28.3%. Nén: 16,177 token, $0.003115, −17.5%. Cả hai: $0.002643, −30.0% — không phải 45.8%, vì nén cũng làm ngắn phần prefix có thể cache.","Hãy đo các tối ưu kết hợp trên toàn bộ workflow; cho mỗi đòn bẩy (tái sử dụng KV cache, nén, định tuyến model theo tầng) một công tắc riêng. Ngoài ra: xử lý theo lô bất đồng bộ cho việc không cần thời gian thực, giám sát chi phí thời gian thực theo task/model/người dùng, và giới hạn chi phí mỗi task để dừng các Agent bị lặp vòng."],
+   "cv": [null,"30%",null],
+   "gs": {
+    "a": ["cost"],
+    "d": [],
+    "m": [],
+    "bd": {"cost":"28.3 + 17.5 ≠ 30"}
+   },
+   "s": {"sc":"table","h":["Cấu hình","Token đầu vào","Được cache","Tổng chi phí","Tiết kiệm"],"r":[["Không cache, không nén","20,700","0","$0.003776","—"],["Chỉ prefix ổn định","20,386","13,568","$0.002707","28.3%"],["Chỉ nén lịch sử","16,177","0","$0.003115","17.5%"],["Prefix ổn định + nén","16,035","6,144","$0.002643","30.0%"]],"hi":3,"cap":"Workflow hoàn tiền tám lượt, gpt-4o-mini (Bảng 7-4)"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Định tuyến",
+   "t": "Trộn model — rồi kiểm chứng tổ hợp đó",
+   "p": "Định tuyến các yêu cầu 'trông đơn giản' sang model nhẹ có thể dẫn đến quyết định sai.",
+   "b": ["Model nhẹ cho yêu cầu đơn giản để giảm chi phí; model mạnh cho task phức tạp để bảo vệ chất lượng; model chuyên biệt (hiểu hình ảnh, code) phối hợp qua sub-agent.","Bất kỳ tổ hợp không đồng nhất nào cũng phải được kiểm chứng. Những câu như “9.9 và 9.11, số nào lớn hơn?” hay “tiệm rửa xe cách nhà 50 mét — nên đi bộ hay lái xe?” trông đơn giản, bị định tuyến sang model nhẹ, và cho ra quyết định sai."],
+   "gs": {
+    "a": ["decision","e_ld","e_cd","e_pd"],
+    "d": [],
+    "m": [],
+    "bd": {"decision":"9.9 vs 9.11?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: chọn trên workload của bạn",
+   "b": ["Độ trễ (TTFT, suy nghĩ, p95), chi phí mỗi task, đúng chỉ số hiệu năng, giới hạn tốc độ, đường cong ngân sách và hành vi mặc định đều góp vào quyết định — được đo trên bộ đánh giá của chính bạn.","Chọn model là việc liên tục: chạy lại mỗi khi model thay đổi, và kiểm chứng mọi tổ hợp định tuyến."],
+   "gs": {
+    "a": ["models","behavior","evalset","latency","cost","perf","decision"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Model mới thắng benchmark công khai","Chạy lại bộ eval của bạn trong vài giờ"],["Các số đo độ trễ rối vào nhau","Prefill → TTFT, decode → token/giây"],["Trung bình che request chậm","Đo p95 và độ trễ suy nghĩ"],["Token rẻ, task đắt","Chi phí mỗi task + đúng chỉ số thành công"],["Điểm số bỏ qua giới hạn, dài hạn","Rate limit + đường cong ngân sách"],["Cùng điểm, khác hành vi","Đo ngưỡng hành động"],["Chi phí tăng phi tuyến","Tính cả context gửi lại và tool"],["Tiết kiệm không cộng dồn","Đo các đòn bẩy kết hợp end-to-end"],["Bộ định tuyến chuyển sai câu trông dễ","Kiểm chứng tổ hợp model"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "id": "4-5",
+ "m": 4,
+ "t": "Perception Tools",
+ "sub": "A search can return tens of thousands of characters. Hand the Agent candidates, pages and visible truncation, not floods.",
+ "min": 14,
+ "lv": "Intermediate",
+ "pg": "146-148",
+ "chips": [["Compress above","10,000 chars"],["Multimodal strategies","3"],["PDF page as image",">1000 tok"]],
+ "learn": ["Context-aware compression at the tool level","Structured, paginated search results and explicit truncation for reads","Why read-only tools suit caching and parallel execution, and the caveats","Native multimodal vs extract-to-text vs tool-based multimodal analysis"],
+ "gt": {
+  "n": {
+   "world": ["Sources","web, files, APIs"],
+   "search": ["Search Tool","candidates + pages"],
+   "read": ["Read Tool","offset / limit"],
+   "mm": ["Multimodal","image / PDF / audio"],
+   "comp": ["Compressor","context-aware"],
+   "cache": ["Cache","key: query+user, TTL"],
+   "agent": ["Agent","limited context"]
+  },
+  "e": {"e_ca":"fits context","e_cache":"reuse"},
+  "g": {"g_tools":"PERCEPTION TOOLS (READ-ONLY)"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "More information than the Agent can digest",
+   "b": ["Perception tools are the Agent's main channel for external information. Their design trades off granularity, organization and output format.","The central challenge: a single search can return tens of thousands of characters, and a PDF can run to hundreds of pages. Dumping it all fills the context window and drowns the key content in noise."],
+   "gs": {
+    "a": ["world","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"context full?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Compress",
+   "t": "Compress at the tool level",
+   "p": "Tool outputs above thousands of characters flood the context whatever the Agent actually needs.",
+   "b": ["The general fix is context-aware compression (Chapter 2) built into the tool: when output exceeds a threshold such as 10,000 characters, compress it automatically according to the Agent's current query intent.","Beyond this, each common type of perception tool has its own design issues."],
+   "gs": {
+    "a": ["comp","e_ca"],
+    "d": [],
+    "m": [],
+    "bd": {"comp":"> 10,000 chars"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Search",
+   "t": "Search: candidates first, then paging",
+   "p": "Concatenated full text from a search buries the few results worth reading.",
+   "b": ["Return a structured candidate list (title, location, snippet), not concatenated full text. The Agent browses candidates and decides which to read in depth.","With many results, add pagination or cursor parameters: return the first few by default, state the total and how to get the next page, and let the Agent decide whether to continue."],
+   "gs": {
+    "a": ["search","e_ws","e_sc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ total: 248, page: 1, next_cursor: \"c2\",","  results: [","    { title, url, snippet },","    ... ] }"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Read",
+   "t": "Read: offset/limit and visible truncation",
+   "p": "A silently truncated read makes the Agent judge from incomplete information.",
+   "b": ["Read tools should support offset/limit to read segments of large files on demand. When content must be truncated, make it explicit: say how much was omitted and how to read the rest.","Silent truncation is dangerous: the Agent believes it has seen everything and judges from incomplete information."],
+   "key": "Truncation must always be visible to the model.",
+   "gs": {
+    "a": ["read","e_wr","e_rc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Displayed lines 1-200 of 5000;","use the offset parameter to continue reading."]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Read-only",
+   "t": "Read-only means cacheable and parallel",
+   "p": "Repeated reads and searches waste time when they could be reused or run together.",
+   "b": ["Perception tools don't change the world. Results cache well (identical queries reuse results while fresh), but the cache key must include user identity and authorization scope, and volatile data like weather, stock prices or search results needs a TTL.","Calls also parallelize safely, such as reading five files or running three searches at once, with no fear of overwriting state. Just watch rate limits and snapshot inconsistency when data changes between reads. Execution tools don't have this freedom."],
+   "gs": {
+    "a": ["read","cache","e_cache","search"],
+    "d": [],
+    "m": [],
+    "bd": {"cache":"TTL for stock data"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "MM form",
+   "t": "Image or text? Choosing the output form",
+   "p": "For screenshots, charts or scans: give the model the image, or convert it to text first?",
+   "b": ["For screenshots, charts or scans, the tool must decide: give a vision model the image directly, or convert to text first with OCR or chart parsing.","Images keep layout and visual detail but cost more tokens; text is concise but can lose spatial structure such as table rows and columns. Rule of thumb: pure text uses extraction; layout-sensitive content (UIs, complex tables, design drafts) keeps the image."],
+   "gs": {
+    "a": ["mm","e_wm","e_mc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Aspect","Image to a vision model","Text via OCR / chart parsing"],"r":[["Strength","Keeps layout and visual detail","Concise and efficient"],["Cost","More tokens","May lose spatial structure, e.g. table rows and columns"],["Use for","Layout-sensitive content: UIs, complex tables, design drafts","Pure text content"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Native",
+   "t": "Way 1: native multimodal processing",
+   "p": "How can a model “see” a PDF's layout, charts and text directly?",
+   "b": ["Native processing has the highest ceiling. Specialized encoders map each data type into a shared semantic space. Open models like Qwen-VL and LLaVA use a Vision Transformer (ViT) encoder: the image is cut into fixed-size patches, each serialized as a vector like a word.","Those vectors share the embedding space with text, so self-attention treats text and image tokens uniformly and computes cross-modal relationships. A natively multimodal model can directly “see” a PDF's layout, charts and text."],
+   "gs": {
+    "a": ["mm","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"mm":"ViT patches"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Extract",
+   "t": "Way 2: extract to text",
+   "p": "Many capable models aren't natively multimodal at all.",
+   "b": ["Many capable models, including GLM 5.2 and DeepSeek V4 Flash, aren't natively multimodal. The workaround has two stages: an OCR or transcription tool converts content to plain text, then the language model reads it.","For text-heavy PDFs this often uses fewer tokens: a page screenshot may need over a thousand tokens, while the text usually takes only a few hundred. The cost is lost layout, charts and images."],
+   "gs": {
+    "a": ["mm","comp"],
+    "d": [],
+    "m": [],
+    "bd": {"mm":"OCR to text"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Tool-based",
+   "t": "Way 3: multimodal analysis as a tool",
+   "p": "Images and video eat large numbers of tokens, and the main model may not be able to see them.",
+   "b": ["When the main model isn't multimodal, give it tools such as analyze_image, analyze_pdf and analyze_audio. Each takes a file plus a natural-language question and returns a natural-language analysis. Inside, a multimodal model that need not have strong Agent skills does the work.","Only a short question and answer enters the context, so images and video don't eat large numbers of tokens."],
+   "gs": {
+    "a": ["mm","e_mc","e_ca"],
+    "d": [],
+    "m": [],
+    "bd": {"mm":"short Q&A only"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["analyze_pdf(file=\"report.pdf\",","  question=\"What trend does the chart on p.3 show?\")"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exps",
+   "t": "Experiments 4-2 and 4-3",
+   "p": "How do the three multimodal modes compare on the same chart-heavy PDF?",
+   "b": ["Experiment 4-2 builds perception MCP servers across five areas: Search (web, local KB, download), Multimodal Understanding (pages, PDF/Word/PPT, OCR, audio/video), File System, Public Data (weather, stocks, FX, Wikipedia, ArXiv) and Private Data (calendar, Notion). Most use free open APIs; Chapter 5 shows seven core tools plus Skills cover most of it.","Experiment 4-3 runs one chart-heavy PDF and question through all three modes. Native wins on charts and layout. Extract-to-text is cheapest for plain text but blind to visuals. Tool-based handles most queries cheaply and goes deep on demand, but falls short of native for single end-to-end deep understanding."],
+   "gs": {
+    "a": ["search","read","mm","comp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Native multimodal","p":"Best on chart analysis and document layout","t":"good"},{"h":"Extract to text","p":"Cheapest for plain-text documents, but blind to visual information","t":"mid"},{"h":"Tool-based","p":"Cheap for most queries, deep on demand; falls short of native for end-to-end depth","t":"bl"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: perception tool design",
+   "b": ["Compress above a threshold according to intent. Search returns structured candidates with pagination. Reads support offset/limit with explicit truncation. Read-only tools can be cached (identity-scoped keys, TTL) and run in parallel.","For multimodal input, choose native processing, extract-to-text or tool-based analysis by content type, cost and the model's abilities."],
+   "gs": {
+    "a": ["comp","search","read","mm","cache"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Searches and PDFs flood the context","Compress at the tool level by intent"],["Full text buries good results","Candidates first, then pagination"],["Silent truncation misleads","offset/limit, visible truncation"],["Repeated reads waste time","Cache (scoped keys, TTL), run parallel"],["Image or text?","Text for plain text, image for layout"],["Agent must perceive images, audio, PDFs","Native, extract-to-text or tool-based"]]
+   }
+  }
+ ]
+}

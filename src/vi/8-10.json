@@ -1,0 +1,144 @@
+{
+ "id": "8-10",
+ "m": 8,
+ "t": "Môi trường RL",
+ "sub": "Bãi tập khác phòng thi sẽ sinh ra một policy thất bại đúng vào ngày thi.",
+ "min": 11,
+ "lv": "Nâng cao",
+ "pg": "305-307",
+ "chips": [["Điều kiện cho môi trường","3"],["Cấp LLM giả lập môi trường","2"]],
+ "learn": ["Vì sao độ trung thực (fidelity) của môi trường quan trọng hơn việc chọn PPO hay GRPO","ZeroSearch và DreamGym để model đóng vai môi trường như thế nào","Rủi ro từ độ lệch của bộ mô phỏng và cách hiệu chỉnh kết hợp kiểm soát chúng","Cô lập huấn luyện/đánh giá và thứ tự xây dựng môi trường"],
+ "gt": {
+  "n": {
+   "blue": ["Bản thiết kế\ntask","từ log thực tế"],
+   "sim": ["Mô phỏng\nreset được","thế giới bóng"],
+   "verify": ["Verifier\ntất định","kết quả đáng tin"],
+   "iso": ["Cô lập\ntrain / eval","không chung task"],
+   "llmenv": ["LLM làm\nmôi trường","ZeroSearch, DreamGym"],
+   "policy": ["Policy của\nAgent","thử và sai"],
+   "real": ["Môi trường\nthật","tốn kém, không hoàn tác"]
+  },
+  "e": {"e1":"hành động","e3":"phản hồi mô phỏng","e4":"hiệu chỉnh"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Nút thắt",
+   "t": "Môi trường thật không cho thử lại",
+   "b": ["Nút thắt của RL thường không nằm ở thuật toán mà ở chỗ môi trường (environment) có đủ chân thực, reset được và chạy song song được hay không. Cuộc gọi điện, thanh toán hay thay đổi file thật có thể tốn kém và không thể đảo ngược; một sai lầm không thể sửa bằng cách thử lại vô hạn lần.","Môi trường đánh giá (evaluation) của Chương 7 cung cấp verifier, nhưng huấn luyện còn cần Agent thất bại nhiều lần, gánh chịu tác dụng phụ, và giữ ổn định qua hàng triệu lần tương tác. Xây dựng môi trường là điều kiện tiên quyết cho RL, không phải việc tính sau."],
+   "gs": {
+    "a": ["policy","real","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"real":"không thử lại được"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Độ trung thực",
+   "t": "Độ trung thực quyết định tính hữu dụng",
+   "p": "Một bộ mô phỏng rẻ tiền chạy theo kịch bản dạy ra chiến lược “luyện thi” sụp đổ khi lên production.",
+   "b": ["Môi trường bị méo mó chắc chắn cho ra một policy vô dụng: nếu khách hàng mô phỏng làm theo kịch bản cố định và thông báo lỗi không khớp production, model học được chiến lược “luyện thi” sụp đổ ngay lần triển khai đầu tiên — đây là cách phổ biến nhất khiến dự án RL thất bại.","Môi trường có độ trung thực (fidelity) cao thường khó xây hơn cả việc huấn luyện. MCP sandbox của AWorld và sandbox code-interpreter của ReTool đầu tư rất nhiều vì API thật giới hạn tốc độ, khóa tài khoản và có tác dụng phụ — bạn cần một thế giới bóng ổn định, kiểm soát được, phát lại được. Nửa còn lại của môi trường là hàm reward."],
+   "key": "Trước khi tinh chỉnh thuật toán, hãy hỏi: mô phỏng của tôi có thật sự giống thế giới thực không? Điều đó quan trọng hơn nhiều so với chọn PPO hay GRPO.",
+   "gs": {
+    "a": ["policy","sim","verify","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "ZeroSearch",
+   "t": "Cấp 1: model giả lập kết quả tool",
+   "p": "Huấn luyện với công cụ tìm kiếm thật tốn tiền, vướng giới hạn tốc độ và trả về kết quả không kiểm soát được.",
+   "b": ["Đôi khi hoàn toàn không thể xây một môi trường trung thực. Khi đó hãy dùng một LLM để mô phỏng nó. ZeroSearch cho một LLM đóng vai công cụ tìm kiếm: model học sinh (student) gửi truy vấn, bộ mô phỏng sinh ra kết quả.","Học theo giáo trình (curriculum): lúc đầu công cụ tìm kiếm mô phỏng trả về tài liệu chất lượng cao, liên quan; về sau nó trộn thêm nhiễu và hạ chất lượng, buộc model học sinh phải rút tín hiệu từ kết quả không hoàn hảo. Một model chưa từng thấy công cụ tìm kiếm thật trong huấn luyện vẫn hoạt động tốt khi được kết nối với một công cụ thật."],
+   "gs": {
+    "a": ["llmenv","policy","e3"],
+    "d": [],
+    "m": ["real"],
+    "bd": {"llmenv":"nhiễu ↑ theo thời gian"}
+   },
+   "s": {
+    "sc": "tline",
+    "items": [["Đầu huấn luyện","tài liệu chất lượng cao, liên quan"],["Về sau","trộn nhiễu, hạ chất lượng"],["Công cụ thật","chưa từng thấy khi huấn luyện, vẫn tốt"]],
+    "hi": 1
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "DreamGym",
+   "t": "Cấp 2: model mô phỏng cả thế giới",
+   "p": "Ngoài kết quả tool giả lập, làm sao có được cả rollout khi không được đụng tới môi trường thật?",
+   "b": ["DreamGym chưng cất (distill) động lực học của môi trường thành một “mô hình kinh nghiệm” (experience model) có khả năng suy luận: với trạng thái và hành động cho trước, nó suy luận ra trạng thái kế tiếp và phản hồi, tổng hợp hàng loạt rollout cho RL trực tuyến mà không chạm vào môi trường thật.","Agent chăm sóc khách hàng và bán hàng thường được huấn luyện với một LLM đóng vai người dùng (user simulator); dòng benchmark τ-bench được xây trên cùng ý tưởng — một bộ mô phỏng có thể vừa là phòng thi vừa là bãi tập."],
+   "gs": {
+    "a": ["llmenv","policy","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"llmenv":"giả lập người dùng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Lệch mô phỏng",
+   "t": "Bộ mô phỏng là trần",
+   "p": "Độ lệch và điểm mù của bộ mô phỏng LLM trở thành của policy, và RL sẽ chủ động khai thác chúng.",
+   "b": ["Hiểu biết về thế giới của bộ mô phỏng (simulator) là giới hạn trên của huấn luyện, và các độ lệch có hệ thống của nó bị policy tiếp nhận nguyên vẹn. Nếu khách hàng mô phỏng kiên nhẫn hơn khách thật, hay công cụ tìm kiếm giả không bao giờ trả về rác, policy chỉ đúng trong “thế giới theo trí tưởng tượng của model” — và RL sẽ chủ động tìm và khai thác lỗ hổng của bộ mô phỏng: đó là reward hacking.","Cách làm thận trọng: kết hợp. Để mô phỏng gánh phần lớn khối lượng tương tác, bổ sung một ít tương tác với môi trường thật, và dùng chúng để định kỳ hiệu chỉnh độ lệch của bộ mô phỏng."],
+   "gs": {
+    "a": ["real","llmenv","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"llmenv":"độ lệch = trần"}
+   },
+   "s": {
+    "sc": "ba",
+    "al": "Chỉ mô phỏng",
+    "a": "Độ lệch của bộ mô phỏng bị tiếp nhận nguyên vẹn; RL tìm và khai thác lỗ hổng của nó (reward hacking).",
+    "at": ["độ lệch = trần"],
+    "bl": "Kết hợp",
+    "b": "Mô phỏng gánh phần lớn khối lượng tương tác; một ít tương tác thật định kỳ hiệu chỉnh độ lệch của nó.",
+    "bt": ["hiệu chỉnh bằng thế giới thật"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Cô lập",
+   "t": "Phân phối task và cô lập",
+   "p": "Tập huấn luyện và tập đánh giá dùng chung task sẽ mất tính độc lập, và RL chỉ khai thác một verifier bị lệch nhanh hơn.",
+   "b": ["Môi trường phải reset được, chạy song song được, tái lập được, và trả về kết quả kiểm chứng đáng tin cậy sau mỗi lần chuyển trạng thái. Task huấn luyện đến từ cùng quy trình bản thiết kế (blueprint) như khi tổng hợp dữ liệu SFT. Môi trường huấn luyện và đánh giá có thể dùng chung bộ sinh task và code verifier, nhưng không bao giờ dùng chung tập task — SWE-Gym, τ²-bench và AndroidWorld đều giữ test, trạng thái ẩn và lời giải tham chiếu ở phía verifier.","Hãy chạy vài rollout trước: task có hoàn thành được không, verifier có phân biệt được đúng sai không? Một verifier bị lệch sẽ bị RL khai thác nhanh hơn. Kiểm chứng tất định (deterministic) không miễn phí: Lean kernel, test runner và container có thể khiến việc kiểm chứng trên CPU trở thành giới hạn thông lượng, chứ không phải GPU."],
+   "gs": {
+    "a": ["blue","sim","verify","iso","e5","e2","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Thành phần","Môi trường train vs eval"],
+    "r": [["Bộ sinh task","✓ Có thể dùng chung"],["Code kiểm chứng","✓ Có thể dùng chung"],["Tập task","✗ Không bao giờ dùng chung"],["Test, trạng thái ẩn, lời giải tham chiếu","◆ Giữ ở phía verifier"]],
+    "cap": "SWE-Gym, τ²-bench và AndroidWorld minh họa cách tách này."
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: thứ tự xây dựng môi trường",
+   "b": ["Bản thiết kế task → bộ mô phỏng reset được → verifier tất định → cô lập train/eval → hiệu chỉnh bằng một ít tương tác thật. Khi không thể dựng thế giới, một LLM có thể đóng vai nó — nhưng độ lệch của nó chính là trần của bạn."],
+   "gs": {
+    "a": ["blue","sim","verify","iso","llmenv","policy","real","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Hành động thật tốn kém, không đảo ngược","Môi trường reset được, song song, phát lại được"],["Mô phỏng méo mó dạy “luyện thi”","Độ trung thực trước, rồi mới PPO hay GRPO"],["API tìm kiếm thật tốn kém, bị giới hạn, khó kiểm soát","ZeroSearch: LLM giả kết quả, giáo trình nhiễu"],["Không có được cả môi trường","DreamGym / LLM giả lập người dùng"],["Độ lệch mô phỏng thành trần và bị khai thác","Kết hợp: hiệu chỉnh bằng tương tác thật"],["Verifier lệch, task bị rò rỉ","Tách tập task; rollout thử để kiểm tra verifier"]]
+   }
+  }
+ ]
+}

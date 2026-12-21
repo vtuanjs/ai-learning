@@ -1,0 +1,265 @@
+{
+ "id": "1-1",
+ "m": 1,
+ "t": "Agent = LLM + Context + Tools",
+ "sub": "Một động cơ suy luận, một tập thông tin làm việc và các giao diện hành động, nối với nhau bằng một vòng lặp.",
+ "min": 25,
+ "lv": "Cơ bản",
+ "pg": "17-31",
+ "chips": [["Thành phần","3"],["Loại tool","5"],["Phần ngữ cảnh","5"],["Giai đoạn ReAct","3"]],
+ "learn": ["Đọc công thức Agent = LLM + Context + Tools và thấy Agent kết thúc ở đâu, Môi trường bắt đầu ở đâu","Giải thích không gian quan sát và không gian hành động, và vì sao nhiều vấn đề tưởng cần model thông minh hơn thực ra là vấn đề giao diện","Kể tên năm loại tool, bốn bước của tool calling và năm phần của ngữ cảnh","Lần theo một vòng lặp ReAct như một quỹ đạo được nối thêm vào sau một prefix tĩnh","Phân biệt điều RL đưa vào model (policy ra quyết định) với điều vẫn nằm trong Harness"],
+ "gt": {
+  "n": {
+   "llm": ["LLM","động cơ suy luận"],
+   "ctx": ["Context","tập làm việc"],
+   "tools": ["Tools","giao diện hành động"],
+   "harness": ["Harness",""],
+   "env": ["Môi trường","file · web · người dùng"],
+   "traj": ["Quỹ đạo","quan sát · lịch sử"],
+   "kb": ["Artifact","prompt · skill · KB"]
+  },
+  "e": {
+   "e1": "ngữ cảnh",
+   "e2": "tool_calls",
+   "e3": "đã kiểm tra",
+   "e4": "hành động",
+   "e5": "quan sát",
+   "e6": "nối thêm",
+   "e7": "nạp"
+  },
+  "g": {"gA":"RANH GIỚI AGENT"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Một model chat chỉ biết nói",
+   "b": ["Hãy hỏi một model chat thông thường tổng doanh thu của Q1 2.5M USD, Q2 2.1M EUR, Q3 1.8M GBP và Q4 380M JPY. Nó không tra được tỷ giá, cũng không chạy được code, nên có thể trả lời bằng trí nhớ tham số (parametric memory), trong một câu trả lời trông vẫn gọn gàng và tự tin.","Cursor sửa file cho tới khi test chạy qua, Deep Research tìm kiếm và đọc, Manus điều khiển trình duyệt, Doubao đặt vé, Pine AI thương lượng hoá đơn viễn thông: tất cả đều tự lên kế hoạch các bước, gọi tool và điều chỉnh khi có kết quả. Chúng không còn là những cuộc chat thụ động kiểu “bạn hỏi, nó trả lời”."],
+   "key": "Khoảng cách giữa “bạn hỏi, nó trả lời” và “nó làm xong việc” chính là thứ Agent lấp đầy. Mọi nội dung trong bài này đều là một mảnh của câu trả lời đó.",
+   "gs": {
+    "a": ["llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"văn bản vào → văn bản ra"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Công thức",
+   "t": "Agent = LLM + Context + Tools",
+   "p": "Tự thân một model chỉ có thể biến văn bản thành văn bản.",
+   "b": ["Ở dạng đơn giản nhất, một Agent hiện đại là LLM + Context + Tools. LLM là động cơ suy luận (reasoning engine): hiểu ý định, suy luận, lập kế hoạch, phán đoán. Context là tập thông tin làm việc (working set) có sẵn tại mỗi điểm ra quyết định. Tools là toàn bộ các giao diện hành động (action interfaces): tool call, Skills nạp theo nhu cầu, code được sinh ra, sub-agent, liên hệ với người dùng, phản hồi sự kiện.","Các dấu cộng ở đây chỉ một tổ hợp các thành phần kỹ thuật, không phải một định nghĩa hình thức của RL. Công thức chỉ bao gồm những gì nằm trong ranh giới (boundary) của Agent. Nó không bao gồm Môi trường (Environment)."],
+   "key": "Agent = Động cơ suy luận + Ngữ cảnh làm việc + Giao diện hành động. Model ra quyết định, ngữ cảnh (context) cung cấp những gì quyết định dựa vào, tool giúp quyết định tác động lên thế giới.",
+   "gs": {
+    "a": ["llm","ctx","tools","e1"],
+    "d": [],
+    "m": ["harness"],
+    "bd": {"llm":"ra quyết định","ctx":"cung cấp thông tin","tools":"hành động"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tool call",
+   "t": "Tool calling qua bốn bước",
+   "p": "Một quyết định bên trong model trở thành hành động ngoài thế giới bằng cách nào?",
+   "b": ["Tool calling (còn gọi là function calling) cho phép model gọi tool theo cách có cấu trúc. (1) Ngữ cảnh khai báo các tool có sẵn: tên, mục đích, tham số. (2) Model quyết định có gọi hay không, gọi tool nào và với đối số gì. (3) Tool chạy và kết quả được nối vào ngữ cảnh. (4) Model quyết định bước tiếp theo dựa trên kết quả đó.","Với một câu hỏi thời tiết, model phát ra get_weather với {city: \"Beijing\"}. Kết quả tool {\"temp\":28,\"sky\":\"clear\"} được nối vào, và model trả lời “Hôm nay ở Bắc Kinh: 28°C, trời nắng.” Lập trình viên chỉ định nghĩa và thực thi tool. Model đưa ra mọi quyết định gọi tool. Vòng lặp này là nền tảng của ReAct."],
+   "gs": {
+    "a": ["e1","e2","e3","llm","harness","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"chọn lời gọi","harness":"thực thi"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["tools: [{name: \"get_weather\", parameters: {city: \"string\"}}]","assistant: {tool_calls: [{function: \"get_weather\",","            arguments: {city: \"Beijing\"}}]}","tool: {tool_call_id: \"call_1\",","       content: '{\"temp\":28,\"sky\":\"clear\"}'}","assistant: {content: \"Today in Beijing: 28°C, sunny.\"}"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "ReAct",
+   "t": "Vòng lặp ReAct như một quỹ đạo lớn dần",
+   "p": "Một tác vụ nhiều bước cần nhiều hơn một tool call: Agent phải thấy từng kết quả rồi quyết định lại.",
+   "b": ["ReAct (Reasoning + Acting) có ba giai đoạn: suy luận, hành động bằng một tool, quan sát kết quả, rồi lặp lại cho tới khi đạt tiêu chí nghiệm thu (acceptance criteria), hoặc khi hết ngân sách, Agent bị kẹt, hay cần người dùng nhập thêm.","Tác vụ: tính tổng và trung bình doanh thu của Q1 2.5M USD, Q2 2.1M EUR, Q3 1.8M GBP, Q4 380M JPY. Vòng 1: ba lời gọi convert_currency song song (EUR→2,282,608.70, GBP→2,278,481.01, JPY→2,541,806.02). Vòng 2: code_interpreter cộng chúng lại. Vòng 3: câu trả lời cuối, tổng $9,602,895.73, trung bình $2,400,723.93. Tức là 3 vòng lặp và 4 tool call.","Mỗi lần gọi đều nhận toàn bộ quỹ đạo (trajectory), nên model biết mình đang ở giai đoạn nào và đã thử những gì. Các vai trò có cấu trúc (user / assistant / tool) giúp hệ thống dễ diễn giải và dễ debug. Việc không có tool call chỉ kết thúc lượt chạy. Nó không chứng minh tác vụ đã hoàn thành."],
+   "gs": {
+    "a": ["e1","e2","e3","e4","e5","e6","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"3 vòng · 4 lời gọi"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["trajectory = [user_request]","repeat:","  context = stable_prefix + trajectory","  decision = Model(context)","  trajectory.append(decision)","  if decision has no tool call:","    return decision.answer","  for call in decision.tool_calls:","    validated = Harness.validate(call)","    observation = Environment.execute(validated)","    trajectory.append(observation)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ngữ cảnh",
+   "t": "Năm phần của ngữ cảnh",
+   "p": "Chính xác thì model thấy gì trong mỗi lần gọi của vòng lặp đó?",
+   "b": ["Mỗi lần gọi LLM đều thấy năm phần. System Prompt: “bản mô tả công việc” cố định do lập trình viên viết (danh tính, quyền hạn, quy tắc), cộng với bộ nhớ người dùng xuyên phiên (cross-session user memory) và trạng thái môi trường được chèn vào. Định nghĩa tool (Tool Definitions): tên, mô tả và định dạng tham số. Thiếu chúng thì không tool nào gọi được. Tin nhắn người dùng (User Messages): có thể mang theo tri thức bên ngoài được truy xuất bằng RAG.","Tin nhắn assistant (Assistant Messages): tối đa ba phần, reasoning, content và tool_calls. Một lượt gọi tool thường gồm reasoning + tool_calls, còn câu trả lời cuối thường gồm reasoning + content. Kết quả tool (Tool Results): những gì framework trả về sau khi thực thi. Chúng là cơ sở cho bước tiếp theo và giúp Agent học từ kết quả.","System prompt + định nghĩa tool tạo thành prefix tĩnh (static prefix). Tin nhắn người dùng + tin nhắn assistant + kết quả tool tạo thành lịch sử hội thoại động (dynamic message history), lớn dần theo mỗi lần tương tác."],
+   "key": "Ngữ cảnh của Agent = prefix tĩnh + quỹ đạo.",
+   "gs": {
+    "a": ["ctx","e1","e6","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"prefix tĩnh","traj":"lịch sử động"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Ablation",
+   "t": "Thí nghiệm 1-1: loại bỏ từng phần ngữ cảnh",
+   "p": "Chuyện gì xảy ra khi thiếu một phần của ngữ cảnh?",
+   "b": ["Một nghiên cứu loại bỏ (ablation study) bỏ đi từng thành phần một. Năm nhóm đã được chạy: một baseline đầy đủ, rồi mỗi nhóm thiếu một thứ: định nghĩa tool, kết quả tool, reasoning hoặc lịch sử. System prompt không được thử nghiệm.","Không có định nghĩa tool: Agent không gọi được tool, nhưng nó không im lặng. Nó trả về một câu trả lời gọn gàng, tự tin, với các con số lấy từ trí nhớ tham số, được trình bày như thể chúng đến từ tool. Không có kết quả tool: một vòng lặp mù, thử lại cho tới khi cạn ngân sách vòng lặp. Không có reasoning: quyết định thiếu nhất quán, dù gần như không tốn gì khi reasoning có thể dựng lại từ kết quả tool. Không có lịch sử: lặp lại thao tác và lặp lại sai lầm.","Các thành phần không ngang nhau. Điều quan trọng là thông tin có thể được dựng lại từ nơi khác hay không, và điều đó phải được đo trên từng model mới, chứ không được giả định."],
+   "key": "“Đã đưa ra câu trả lời” không phải là “đã hoàn thành tác vụ”. Khi thiếu một thành phần ngữ cảnh, kết quả thường là một câu trả lời trông hoàn hảo, chứ không phải một lỗi.",
+   "ch": [["-","Bỏ kết quả tool → vòng lặp mù"]],
+   "gs": {
+    "a": ["ctx"],
+    "d": ["e5"],
+    "m": [],
+    "bd": {"ctx":"−1 thành phần","traj":"thử lại…"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Nhóm","Kết quả"],
+    "r": [["Baseline đầy đủ","✓ Hoạt động bình thường"],["Không có định nghĩa tool","✗ Không gọi được tool, nhưng vẫn trả lời tự tin bằng trí nhớ tham số"],["Không có kết quả tool","✗ Vòng lặp mù: thử lại cho tới khi cạn ngân sách vòng lặp"],["Không có reasoning","⚠ Quyết định thiếu nhất quán; gần như không tốn gì nếu dựng lại được từ kết quả tool"],["Không có lịch sử","⚠ Lặp lại thao tác và lặp lại sai lầm"]],
+    "bad": [1,2],
+    "cap": "Thí nghiệm 1-1: năm nhóm đối chứng; system prompt không được thử nghiệm."
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ranh giới",
+   "t": "Agent và Môi trường, Model và Harness",
+   "p": "Agent kết thúc ở đâu, thế giới bắt đầu ở đâu, và ai thực thi các quy tắc?",
+   "b": ["Hãy nhìn ở hai tầng. Ở bên ngoài, Agent và Môi trường tạo thành một vòng khép kín: Môi trường trả về một quan sát (observation), Agent chọn một hành động (action), và hành động đó thay đổi trạng thái của Môi trường. Môi trường bao gồm hệ thống file, cơ sở dữ liệu, trang web, người dùng, các Agent khác, và các thế giới mô phỏng hoặc vật lý.","Ở bên trong, Model đưa ra các quyết định policy. Harness là tầng runtime và quản trị (governance) dựng ngữ cảnh, cung cấp tool, duy trì vòng lặp và trạng thái, và áp dụng phân quyền, kiểm chứng (verification) và khắc phục (correction). Harness có thể tạo, cô lập hoặc làm proxy cho một môi trường, nhưng không bao giờ chứa trạng thái hay quy tắc chuyển trạng thái (transition rules) của Môi trường.","Một chức năng có thể trải qua nhiều thành phần. Trong RAG, logic truy xuất là tầng tool, các kết quả được chọn và chèn vào prompt là tầng ngữ cảnh, còn vector database và tài liệu nguồn là Môi trường, kể cả khi chúng được triển khai cục bộ."],
+   "key": "LLM = Model; Context + Tools = Harness tối thiểu. Hệ thống production bổ sung ràng buộc, kiểm chứng và khắc phục bên trong cùng ranh giới đó.",
+   "ch": [["~","Vẽ ranh giới: Model + Harness ở trong, Môi trường ở ngoài"]],
+   "gs": {
+    "a": ["env","harness","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"harness":"runtime + quản trị","env":"trạng thái & quy tắc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Harness",
+   "t": "LLM là động cơ, Harness là dây cương",
+   "p": "Một model mạnh vẫn có thể đi những nước sai đắt giá, như một khoản thanh toán trái phép.",
+   "b": ["LLM suy ra ý định thật (điều người dùng nói thường không phải điều họ muốn), chia nhỏ tác vụ mơ hồ thành các bước, và liên tục quyết định làm gì tiếp theo. Khả năng suy luận nội tại (internal reasoning) của nó (lập kế hoạch trước khi hành động) dựa trên các mẫu học được trong tiền huấn luyện (pre-training). Vì vậy, khác với các agent RL cổ điển, nó không khám phá bằng cách thử-sai mù quáng.","“Model as Agent” nghĩa là hậu huấn luyện (post-training), đặc biệt là RL, nội hoá policy ra quyết định gọi tool. Việc thực thi, kiểm tra quyền và trả kết quả vẫn diễn ra trong một runtime bên ngoài. Harness là dây cương trên con ngựa: nó không giới hạn tốc độ của ngựa, mà định hướng nó. Model càng mạnh thì Harness càng quan trọng, vì quyết định sai càng đắt.","Bitter Lesson gợi ý rằng giàn giáo (scaffolding) dựng thủ công rồi sẽ thua các phương pháp tổng quát theo thời gian. Cuốn sách tách bù đắp năng lực (capability compensation), thứ có thể thu hẹp khi model tiến bộ, khỏi quản trị runtime (runtime governance: thực thi, cấp quyền, cô lập, kiểm toán), thứ không chỉ là bản vá tạm thời cho model yếu. Hiểu một khoản thanh toán không cho model quyền thực hiện nó."],
+   "key": "Harness cung cấp các ranh giới tất định (deterministic) tường minh, kiểm tra được và cưỡng chế được: thanh toán trái phép bị từ chối, lời gọi vượt ngân sách bị chặn, đối số tool được chương trình kiểm tra, chứ không dựa vào thiện chí mang tính xác suất của model.",
+   "gs": {
+    "a": ["llm","harness","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"con ngựa khoẻ","harness":"dây cương"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Không gian",
+   "t": "Định hình lại các không gian, không phải model",
+   "p": "Agent bị kẹt. Một model thông minh hơn có phải là cách sửa?",
+   "b": ["Không gian quan sát (observation space) biến Môi trường thành ngữ cảnh mà model xử lý được. Không gian hành động (action space) biến quyết định của model thành thao tác. Nếu thông tin không bao giờ đi vào qua một kênh quan sát, model không thể thấy nó. Nếu một thao tác nằm ngoài không gian hành động, model chỉ có thể đề xuất nó bằng lời.","Khi giữ nguyên model, việc định nghĩa lại, mở rộng hoặc tái cấu trúc các không gian này (tức là điều chỉnh ngữ cảnh và tool) là một cách then chốt để cải thiện Agent. Nhiều vấn đề tưởng cần model thông minh hơn thực ra là vấn đề giao diện. Tuy vậy, nhiều hơn không tự động là tốt hơn: thông tin thừa và các tool na ná nhau khiến việc lựa chọn khó hơn. Hãy tìm nút thắt cổ chai trước.","Manus gộp ba hướng vốn tách biệt (Deep Research, Coding, Computer Use). Trình duyệt ảo của nó mở rộng không gian quan sát, còn hệ thống file cùng khả năng thực thi code và lệnh mở rộng không gian hành động. OpenClaw đi xa hơn: tác vụ đến qua hơn 20 kênh nhắn tin (WhatsApp, Telegram, Slack…), và một Gateway cục bộ kết nối Google Drive, Notion và file cục bộ.","Cuốn sách so sánh năm sản phẩm Agent theo ba chiều. Coding Agent (Cursor): codebase + terminal; đọc/ghi/chạy; phát triển tăng dần → test → sửa. Search Agent (Deep Research): web + bài báo; tìm kiếm và đọc; đào sâu lặp lại. Agent điều khiển máy tính (Browser Use): màn hình + trình duyệt; click/gõ/chụp màn hình; quan sát → hành động → kiểm chứng. Trợ lý điện thoại (Doubao): màn hình điện thoại + app; chạm/vuốt/mở app; ý định → điều khiển app. Agent tác vụ cá nhân (Pine AI): dữ liệu tài khoản + hoá đơn; gọi điện, email, biểu mẫu; thu thập thông tin → thực thi nhiều bước. Tất cả đều có chung <b>không gian hành động mở</b> (ngôn ngữ và code tuỳ ý, không phải các nút bấm cố định), <b>suy luận nội tại</b> (lập kế hoạch trước khi hành động) và <b>tương tác liên tục</b> (điều chỉnh theo phản hồi từ môi trường)."],
+   "key": "Sự phát triển của sản phẩm thường nằm ở việc mở rộng không gian quan sát và hành động, chứ không phải ở việc thay vào một model mạnh hơn.",
+   "gs": {
+    "a": ["e4","e5","ctx","tools","env"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"không gian quan sát","tools":"không gian hành động"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Product            Working context      Action interfaces","Cursor (coding)    codebase, terminal   search, edit, run","Deep Research      web, papers, files   search, read, write","Browser Use        screen, browser      click, type, shoot","Doubao (phone)     phone screen, apps   tap, swipe, open","Pine AI (tasks)    accounts, bills      call, email, forms"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Loại tool",
+   "t": "Năm loại tool và một quy tắc thiết kế",
+   "p": "Nên trao cho Agent những tool nào, và tổng quát đến mức nào?",
+   "b": ["Tool được phân loại theo hướng tương tác. Nhận thức (Perception): tìm kiếm, đọc file, API, cơ sở dữ liệu. Thực thi (Execution): code, thao tác file, lệnh, API bên ngoài. Cộng tác (Collaboration): sub-agent, xác nhận của con người, điều phối đa agent. Kích hoạt sự kiện (Event Trigger): một email đến, một lịch hẹn giờ hay một webhook đánh thức Agent. Agent không bao giờ gọi những tool này, nhưng chúng vẫn được tính vào. Giao tiếp người dùng (User Communication): cập nhật cho người dùng qua văn bản, giọng nói hoặc email.","Hãy bắt đầu với năng lực hẹp nhất mà tác vụ cần. Một máy tính bỏ túi là đủ cho phép tính số học. Khi tác vụ trở thành bảng tính, làm sạch dữ liệu, thống kê và biểu đồ, một trình thông dịch Python có ràng buộc kết hợp tốt hơn một bộ tool chuyên biệt cứ phình to mãi. Nó phải chạy trong sandbox: mặc định tắt mạng, chỉ truy cập thư mục làm việc được cấp quyền, và có giới hạn về thời gian, CPU, bộ nhớ và đầu ra.","Các thao tác rủi ro cao hoặc bị quản lý chặt (thanh toán, xoá dữ liệu, gửi email, deploy lên production) vẫn cần tool chuyên dụng với tham số tường minh, quyền hạn bị giới hạn, dấu vết kiểm toán (audit trail), và khi cần thì có thêm bước xem trước và xác nhận của con người."],
+   "key": "Dùng năng lực tổng quát để kết hợp và khám phá; dùng tool chuyên dụng để ràng buộc các thao tác rủi ro cao và cưỡng chế quy tắc nghiệp vụ.",
+   "gs": {
+    "a": ["tools","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"5 hướng tương tác"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {"h":"Nhận thức (Perception)","p":"Truy cập thông tin: tìm kiếm, đọc file, API, cơ sở dữ liệu.","t":"bl"},
+     {"h":"Thực thi (Execution)","p":"Tác động lên hệ thống bên ngoài: code, thao tác file, lệnh, API bên ngoài.","t":"or"},
+     {"h":"Cộng tác (Collaboration)","p":"Chia việc: sub-agent, xác nhận của con người, điều phối đa agent.","t":"pu"},
+     {"h":"Kích hoạt sự kiện (Event Trigger)","p":"Email, lịch hẹn giờ hay webhook đánh thức Agent. Agent không bao giờ gọi chúng.","t":"mid"},
+     {"h":"Giao tiếp người dùng (User Communication)","p":"Cập nhật cho người dùng qua văn bản, giọng nói hoặc email.","t":"te"},
+     {"h":"Quy tắc thiết kế","p":"Năng lực tổng quát để kết hợp; tool chuyên dụng cho thanh toán, xoá dữ liệu, email, deploy.","t":"good"}
+    ]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Học",
+   "t": "Ba cách một Agent học",
+   "p": "Một Agent không biết học sẽ lặp lại cùng những sai lầm.",
+   "b": ["Thích ứng theo ngữ cảnh (contextual adaptation; lúc inference, tính bằng mili giây): khi ví dụ, trạng thái và kết quả truy xuất đi vào ngữ cảnh, hành vi điều chỉnh ngay lập tức, chẳng hạn học một định dạng từ 3 ví dụ. Cách này nhanh và rẻ nhưng tạm thời, và bị giới hạn bởi context window.","Học ngoại hoá (externalized learning; lúc runtime): dữ kiện được đưa vào tài liệu tri thức, chiến lược diễn đạt được bằng ngôn ngữ được đưa vào Prompt hoặc Skills, và quy trình tất định được đưa vào chương trình và Harness, chẳng hạn đóng băng một workflow thành một tool. Các artifact này tồn tại lâu dài, có thể kiểm toán và sửa đổi, và được đọc lại qua ngữ cảnh hoặc tool.","Hậu huấn luyện (lúc training, tính bằng tuần): trọng số thay đổi để nắm bắt những khả năng nhiều chiều mà quy tắc không thể diễn đạt đầy đủ, như hiểu ảnh y khoa, văn phong, hay các policy ngầm như khi nào nên gọi tool. Nó có thể tổng quát hoá rộng nhưng tốn kém và chậm cập nhật."],
+   "key": "Ba con đường phối hợp với nhau, không loại trừ nhau: ngữ cảnh cho thích ứng tức thì, artifact bên ngoài cho tích luỹ có kiểm soát, tham số cho những gì không viết ra được.",
+   "ch": [["+","Artifact bên ngoài được nạp vào ngữ cảnh"]],
+   "gs": {
+    "a": ["kb","e7","ctx","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"trọng số: chậm","ctx":"trong ngữ cảnh: tức thì","kb":"bền vững"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Con đường","Thang thời gian","Cái gì thay đổi","Đánh đổi"],
+    "r": [["Thích ứng theo ngữ cảnh","Lúc inference · mili giây","Ví dụ, trạng thái, kết quả truy xuất trong ngữ cảnh","Nhanh, rẻ; tạm thời, giới hạn bởi context window"],["Học ngoại hoá","Runtime","Tài liệu tri thức, Prompt/Skills, chương trình và Harness","Bền vững, kiểm toán được; đọc lại qua ngữ cảnh hoặc tool"],["Hậu huấn luyện","Lúc training · tuần","Trọng số model","Có thể tổng quát hoá rộng; tốn kém, chậm cập nhật"]]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Model as Agent",
+   "t": "Kimi K3 và GPT-5.6: Model as Agent",
+   "p": "Nếu RL dạy model khi nào gọi tool, có còn cần Harness không?",
+   "b": ["Thí nghiệm 1-2: Kimi K3 là một model MoE với khoảng 2.8 nghìn tỷ tham số, context 1M token, khả năng thị giác native và chế độ thinking luôn bật. RL đã dạy nó khi nào và gọi tool như thế nào. Nó duy trì được 200–300 tool call liên tiếp một cách mạch lạc, trong khi phần lớn model suy giảm sau vài chục lời gọi. web_search và code_runner vẫn chạy phía server qua engine Formula, và client vẫn điều khiển vòng lặp while của ReAct.","Thí nghiệm 1-3: GPT-5.6 cùng web search và code interpreter tích hợp sẵn của Responses API khép kín vòng lặp tìm kiếm → đọc → phân tích ngay trên server. Một ví dụ là tìm cặp gần nhau nhất trong 10 thủ đô ASEAN bằng cách tìm toạ độ rồi tính khoảng cách vòng tròn lớn (great-circle) bằng Python. Freeform tool calling (type: \"custom\") gửi code hoặc SQL thô thay vì JSON. Làm rõ ý định (intent clarification) hỏi “nguồn dữ liệu nào, chỉ báo nào?” trước khi bắt đầu."],
+   "key": "RL trao cho model policy ra quyết định, chứ không trao tool. Vòng lặp điều phối (orchestration loop) không biến mất: nó chuyển từ client sang server, còn việc ra quyết định chuyển vào trong model.",
+   "gs": {
+    "a": ["llm","harness"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"policy quyết định (RL)","harness":"vòng lặp phía server","tools":"vẫn ở bên ngoài"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: giải phẫu một Agent",
+   "b": ["Một Agent là LLM (ra quyết định) + Context (những gì nó thấy) + Tools (những gì nó làm được), được bao bởi một Harness và tương tác với Môi trường bên ngoài qua quan sát và hành động.","Điều chỉnh ngữ cảnh và tool là một đòn bẩy lớn khi model cố định. Context = prefix tĩnh + quỹ đạo lớn dần, và vòng lặp ReAct liên tục nối thêm vào quỹ đạo đó. Model có thể nội hoá việc khi nào gọi tool, nhưng việc thực thi và quản trị vẫn nằm ngoài trọng số."],
+   "key": "Agent chỉ có thể quyết định dựa trên những gì nó thấy, và chỉ có thể làm những gì giao diện hành động của nó cho phép.",
+   "gs": {
+    "a": ["llm","ctx","tools","harness","env","traj","kb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Model đơn lẻ chỉ biết nói","LLM + Context + Tools"],["Quyết định phải thành hành động","Tool calling qua bốn bước"],["Tác vụ nhiều bước cần nhiều lời gọi","Vòng lặp ReAct trên một quỹ đạo lớn dần"],["Model thực sự thấy gì?","Prefix tĩnh + quỹ đạo (năm phần)"],["Thiếu một phần mà vẫn trông “ổn”","Ablation và đo từng thành phần"],["Nước đi sai đắt giá","Harness: giới hạn tất định, cưỡng chế được"],["Agent bị kẹt","Tìm nút thắt, rồi định hình lại các không gian"],["Tool nào, tổng quát đến đâu?","Tool tổng quát để kết hợp, tool chuyên dụng cho rủi ro"],["Lặp lại sai lầm cũ","Học qua ngữ cảnh, artifact hoặc trọng số"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "id": "6-3",
+ "m": 6,
+ "t": "Voice: The Most Natural Interface",
+ "sub": "Speaking is about 4x faster than typing — and it forces the Agent into a continuous, interruptible loop.",
+ "min": 20,
+ "lv": "Intermediate",
+ "pg": "211-218",
+ "chips": [["Speak vs type","~4x"],["Cascade latency","0.95-2.3 s"],["Paradigms","3"],["τ³-voice #1","Fast/slow"]],
+ "learn": ["Cascaded, end-to-end Omni, and full-duplex paradigms and their trade-offs","Where latency piles up in VAD → ASR → LLM → TTS and how streaming hides it","Why Omni models still stumble on turn detection, and what full-duplex changes","Fast/slow thinking designs vs. end-to-end 'thinking while speaking'","Control-marker-driven, human-like speech synthesis"],
+ "gt": {
+  "n": {
+   "user": ["User","speaks, interrupts"],
+   "vad": ["VAD","500-800 ms"],
+   "asr": ["ASR","50-200 ms"],
+   "llm": ["LLM","TTFT 100-500 ms"],
+   "tts": ["TTS","200-500 ms"],
+   "omni": ["Omni model","audio in/out, turns"],
+   "duplex": ["Full-duplex","listen + speak at once"],
+   "fast": ["Fast\nforeground","keeps talk alive"],
+   "slow": ["Slow\nbackground","reasons, plans, tools"]
+  },
+  "e": {
+   "e1": "audio",
+   "e3": "text",
+   "e4": "text",
+   "e5": "audio",
+   "e6": "drop turns",
+   "e7": "foreground",
+   "e8": "delegate",
+   "e9": "advice"
+  },
+  "g": {"g1":"CASCADED PIPELINE"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Voice Agents lag and misjudge turns",
+   "b": ["Speaking is roughly four times faster than typing, and in a voice conversation the user may interrupt at any moment. Yet most commercial voice assistants still run a serial pipeline in which each stage waits for the one before: even with no load a short reply takes about 0.95-2.3 s, and production queueing multiplies that 2-5x.","Deciding who has the floor is a guess too. A pause while the user reads out a string of digits can be mistaken for end of turn, acknowledgments are not interrupts, and noise is misread as speech. How can a voice Agent respond in time, hand over naturally, and still think hard enough to be right?"],
+   "gs": {
+    "a": ["user"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"waits ~1-2.3 s"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Why voice",
+   "t": "Voice is not text turned into sound",
+   "p": "Treating voice as text read aloud ignores interruptions, timing and mid-call tool use.",
+   "b": ["Speaking is roughly four times faster than typing and leaves hands and eyes free, so it naturally places an Agent in a continuous input-output loop where the user may interrupt at any moment. Dictation converts speech to text; a voice Agent lets the user collaborate with the Agent directly (both support whisper-coding).","Two directions: the user speaking to an Agent, and an Agent speaking to the outside world on the user's behalf. The voice model decides WHAT the Agent can answer; the interaction architecture decides whether it hears clearly, responds in time, hands over naturally, and completes confirmations and tool calls mid-call."],
+   "gs": {
+    "a": ["user"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"~4x faster"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Paradigms",
+   "t": "Three paradigms, three trade-offs",
+   "p": "Which architecture should carry a voice conversation, given latency, cost and observability?",
+   "b": ["OpenAI's GPT-Live introduction describes three paradigms. Cascaded (VAD → ASR → LLM → TTS): clear, replaceable, debuggable modules, but latency accumulates and paralinguistic information is lost at interfaces. End-to-end Omni: native audio in/out with turns; lower latency, keeps tone, emotion, ambient sound, but still turn-based and costlier to train and debug. Full-duplex: continuous listening, speaking, and deciding; overlap and natural interruption, but harder to train, control, and evaluate.","They are not a simple old-to-new replacement; they trade latency, cost, and observability differently."],
+   "key": "The common thread: escape the assumption that people speak one at a time, and escape VAD's guess about who has the floor.",
+   "gs": {
+    "a": ["user"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Paradigm","Core structure","Main advantage","Main limitation"],"r":[["Cascaded","VAD → ASR → LLM → TTS","Clear modules, easy to replace and debug","⚠ Latency accumulates; paralinguistics lost at interfaces"],["End-to-end Omni","Native audio in/out, turn-based","Lower latency; keeps tone, emotion, ambient sound","⚠ Still turn-based; costlier to train and debug"],["Full-duplex","Continuous listening, speaking, deciding","Overlapping speech, natural interruption","⚠ Harder to train, control, and evaluate"]],"cap":"Not a simple old-to-new replacement: each trades latency, cost and observability differently."}
+  },
+  {
+   "k": "Technique",
+   "sh": "Cascade",
+   "t": "Paradigm 1: the cascaded pipeline",
+   "p": "How do most commercial voice assistants work today, and where does waiting creep in?",
+   "b": ["Most commercial voice assistants still run a serial pipeline. VAD (e.g. Silero VAD on ONNX Runtime) decides when the user has finished; ASR (Whisper, SenseVoice) turns audio into text; the LLM (GPT-4o, Doubao Flash) understands and replies; TTS (Fish Audio S1) speaks it.","Modularity lets each part be optimized independently, but every boundary can add waiting. Bottlenecks: VAD silence thresholds add wait and split turns wrongly; ASR adds latency and loses context; LLM time-to-first-token; TTS first-packet synthesis and buffering. Experiment 6-4 builds this baseline over WebSocket."],
+   "gs": {
+    "a": ["vad","asr","llm","tts","e1","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"vad":"waits for silence"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Latency",
+   "t": "The latency waterfall — and queueing",
+   "p": "Roughly how much latency does a serial pipeline add, before and after real load?",
+   "b": ["For a short reply without reasoning, waits add up serially: VAD 500-800 ms, ASR 50-200 ms, LLM TTFT 100-500 ms, generation 100-300 ms, TTS 200-500 ms. Best case ≈ 950 ms (0.9 s), worst ≈ 2300 ms (2.3 s) — in an ideal no-load scenario.","Production queueing amplifies it: total latency = S/(1−ρ). With idle latency S = 1 s, ρ = 0.5 gives 2 s (around the user tolerance limit), ρ = 0.8 gives 5 s (unacceptable), and ρ → 1 diverges. Typical production utilization of 0.5-0.8 means 2-5x idle latency."],
+   "gs": {
+    "a": ["vad","asr","llm","tts"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"+ queueing"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["VAD wait        500-800 ms","ASR             50-200 ms","LLM TTFT        100-500 ms","LLM generation  100-300 ms","TTS             200-500 ms",["--------------------------","c"],"Total           950-2300 ms (no load)","With queueing:  S / (1 - rho)"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Streaming",
+   "t": "From serial to streaming perception",
+   "p": "Serial perception stacks latency, loses hesitation and emotion, and splits names across chunks.",
+   "b": ["Serial perception has three problems: accumulated latency (wait through silence), lost information (a binary speech/no-speech signal cannot carry hesitation, emotion, backchannels, ambient sound), and broken context (emails, names, proper nouns split across chunks).","Streaming keeps the modules but overlaps them: streaming ASR emits provisional transcripts at fixed intervals; LLM speculative execution starts on the provisional text and is only re-run if the final text differs; segmented LLM output sends the first speakable sentence to TTS; incremental TTS streams audio chunks so generation, synthesis, and playback overlap."],
+   "ch": [["~","ASR: provisional → final transcript"],["~","LLM: speculative start, cancel on mismatch"],["~","TTS: first sentence, incremental audio"]],
+   "gs": {
+    "a": ["asr","llm","tts","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"speculative"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Audio events",
+   "t": "Streaming needs model support",
+   "p": "Whisper's encoder needs a complete audio segment, so truly streaming ASR needs model-level support.",
+   "b": ["Whisper's decoder is autoregressive, but its encoder expects a complete audio segment, so it is not truly streaming. An LLM-based streaming-audio model can emit text and semantic events from continuous audio, keep context from the start of the conversation, and use world knowledge for brands and names. Endpointing can combine semantics and silence — but training labels must contain only information visible at decision time, or hindsight yields judgments that cannot be reproduced online.","Such models emit acoustic-event markers alongside words, forming one event stream. Experiment 6-5 simulates this with growing audio prefixes in Qwen2-Audio vs. 600 ms VAD + Whisper."],
+   "gs": {
+    "a": ["vad","asr"],
+    "d": [],
+    "m": [],
+    "bd": {"asr":"events + text"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["speak_start / speak_end, interrupt  -&gt; boundaries, intent","emotion                             -&gt; emotion, hesitation","laugh, sigh, noise                  -&gt; paralinguistic + ambient"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Omni",
+   "t": "Paradigm 2: end-to-end Omni models",
+   "p": "Cascades may lose tone, emotion and ambient sound when audio becomes plain text.",
+   "b": ["One model listens, replies, and speaks, which can preserve emotion, intonation, and ambient sound that may be lost when audio becomes plain text; it can pick up pauses and can sing or use a distinctive tone. Examples: OpenAI Realtime (server-side VAD, async function calls), Gemini Live (configurable VAD sensitivity), Qwen3-Omni (Thinker-Talker MoE, first-packet latency 234 ms, open-source SOTA on 32/36), Step-Audio 2 (83.09% paralinguistic understanding vs. 44.18% for Qwen2.5-Omni).","Common limitation: still turn-based and generally reliant on VAD. A pause while the user reads out a string of digits can be mistaken for end of turn; acknowledgments are not interrupts; noise is misread as speech — because only acoustic signals are used, missing semantic meaning. Experiment 6-6 compares MiniCPM-o 4.5 end-to-end vs. self-cascade."],
+   "gs": {
+    "a": ["omni","e5","user"],
+    "d": [],
+    "m": [],
+    "bd": {"omni":"pause ≠ end"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Full-duplex",
+   "t": "Paradigm 3: full-duplex interaction models",
+   "p": "Omni models still rely on VAD turns, so pauses, backchannels and noise are misread.",
+   "b": ["Tasks like simultaneous interpreting need overlap. A full-duplex model does not presuppose turns: it listens and speaks continuously and repeatedly decides whether to continue, pause, interrupt, or call a tool. Kyutai's Moshi (2024) modeled user and model audio streams in parallel (plus an inner-monologue text stream) — no VAD or turn detection needed.","Thinking Machines Lab's Interaction Model builds interaction into the model with micro-turns over short audio blocks, keeping silence, overlap, and interruption as context, and delegates hard work to a background reasoner. OpenAI's GPT-Live brings full-duplex to production: wait, backchannel, be interrupted, translate in realtime, delegate complex work to a background model."],
+   "key": "Full-duplex turns 'who has the floor' from a VAD guess into a continuous model decision.",
+   "gs": {
+    "a": ["duplex","e6"],
+    "d": [],
+    "m": ["vad","asr","llm","tts"],
+    "bd": {"duplex":"micro-turns"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Fast/slow",
+   "t": "Fast filler + slow answer, or slow advisor",
+   "p": "A model fast enough to keep the conversation alive is not smart enough for hard questions.",
+   "b": ["Interaction quality and intelligence ceiling are different dimensions. Solution 1: fast thinking (~500 ms, thinking off) gives a holding response while slow thinking (~8 s) derives the answer. Simple questions may be processed twice ('What day is it today?'), and hard ones can contradict: at 0.5 s 'Good price, recommend purchase', at 8 s 'Lacks international roaming, not suitable' — the user loses trust. Root cause: two independent instances thinking separately.","Solution 2: the slow model becomes an advisor writing to the Agent status bar while the fast model keeps talking. More stable, but indirect: the fast model may misread 'Confirm price' as 'confirm with user' instead of 'recalculate', and still cannot truly think while speaking."],
+   "gs": {
+    "a": ["fast","slow","e7","e8","e9"],
+    "d": [],
+    "m": [],
+    "bd": {"fast":"0.5 s","slow":"8 s"}
+   },
+   "s": {"sc":"ba","al":"Solution 1 · fast filler + slow answer","a":"Two independent instances think separately: at 0.5 s 'Good price, recommend purchase', at 8 s 'Lacks international roaming, not suitable'. Simple questions may be processed twice.","at":["Contradiction","User loses trust"],"bl":"Solution 2 · slow advisor","b":"The slow model writes advice to the Agent status bar while the fast model keeps talking. Indirect: 'Confirm price' may be read as 'confirm with user', and it still cannot truly think while speaking.","bt":["More stable","No direct conflict"]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Trade-off",
+   "t": "Unified reasoning vs. decoupled brains",
+   "p": "Two separately thinking brains contradict each other or pass advice only indirectly.",
+   "b": ["Solution 3 internalizes reasoning in an end-to-end audio model. Step-Audio R1 uses Modality-Grounded Reasoning Distillation (MGRD: train on reasoning traces that actually cite acoustic features, with RL against guessing) and the MPS dual-brain architecture (a planning brain emits thought segments; an expression brain speaks each immediately). MGRD helps it think correctly; MPS helps it speak in time.","Decoupling has a big engineering advantage: when a stronger reasoning model ships, swap only the background model without retraining the realtime voice system. As of August 2026, Pine AI's fast/slow voice Agent ranked first on the τ³-Voice Leaderboard, ahead of Grok Voice and GPT-Realtime-2. Note two meanings of 'end-to-end': the speech path (audio in/out) and the cognitive architecture — independent axes."],
+   "key": "Fast/slow separation is not just a latency compromise: it lets interaction capability and the intelligence ceiling evolve independently.",
+   "gs": {
+    "a": ["fast","slow","e8","e9"],
+    "d": [],
+    "m": [],
+    "bd": {"slow":"swappable"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Unified · Step-Audio R1","li":["MGRD: reasoning grounded in acoustic features — think correctly","MPS: planning brain + expression brain in parallel — speak in time","Thinking and realtime expression must be retrained together"],"t":"pu"},{"h":"Decoupled · fast/slow","li":["Swap only the background model when a stronger one ships","No retraining of the realtime voice system","Pine AI ranked first on the τ³-Voice Leaderboard (August 2026)"],"t":"te"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Human TTS",
+   "t": "More human-like speech synthesis",
+   "p": "TTS that is too smooth, with too few pauses, can sound artificial.",
+   "b": ["Traditional TTS can sound artificial when too smooth and with too few pauses; in human speech, pauses, fillers, and occasional repetition signal uncertainty and thought.","The main LLM can emit control markers alongside text, and TTS maps them to pauses, prosody, speaking rate, laughter, and sighs — via a TTS trained on markers or voice cloning with reference clips per emotion. Experiment 6-7 uses Fish Audio S1 to compare no markers, one reference clip, and multiple reference clips."],
+   "gs": {
+    "a": ["tts","llm","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"tts":"EMO:happy"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["THINKING            -&gt; pause / filler","EMO:happy           -&gt; prosody, laughter","SPEED:0.8x          -&gt; slower speaking rate"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: timing down to milliseconds",
+   "b": ["Cascades are modular but stack latency (0.95-2.3 s idle, 2-5x under load); streaming perception overlaps stages. Omni keeps paralinguistics but still depends on VAD turns; full-duplex makes floor-taking a model decision.","Cognitively, a fast foreground keeps the conversation alive while a slow background reasons; unified models like Step-Audio R1 think while speaking. Control markers make the output sound human."],
+   "gs": {
+    "a": ["user","vad","asr","llm","tts","omni","duplex","fast","slow"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Voice ≠ text read aloud","Continuous, interruptible loop"],["Which architecture?","Cascade vs Omni vs full-duplex"],["Serial waits stack: 0.95-2.3 s idle","Streaming ASR, speculative LLM, chunked TTS"],["Whisper can't truly stream","Streaming audio models emit events"],["Text loses tone and emotion","End-to-end Omni models"],["VAD misjudges turns","Full-duplex: floor is a model decision"],["Fast model isn't smart enough","Fast foreground + slow background"],["Two brains contradict","Advisor via status bar, or unified model"],["Speech sounds artificial","Control markers drive TTS prosody"]]
+   }
+  }
+ ]
+}

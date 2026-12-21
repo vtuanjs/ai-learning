@@ -1,0 +1,161 @@
+{
+ "id": "8-8",
+ "m": 8,
+ "t": "Single-Turn RL: Memory vs Generalization",
+ "sub": "Same task, same model, same budget — only the training method changes, and OOD results diverge.",
+ "min": 14,
+ "lv": "Advanced",
+ "pg": "299-302",
+ "chips": [["RL visual OOD","+17.6 pp"],["SFT visual OOD","−9.9 pp"],["AdaptThink length","−67.9%"]],
+ "learn": ["Minimal intuition for policy gradients, PPO clipping and GRPO group comparison","How AdaptThink learned when not to think — and what its numbers really show","The GeneralPoints design: rule and visual distribution shift","Why SFT degraded and RL improved OOD, and why RL still needed SFT first"],
+ "gt": {
+  "n": {
+   "task": ["Cards 7,J,3,5","make 24"],
+   "init": ["SFT init","Llama-3.2-Vision-11B"],
+   "sftb": ["More SFT","max Σ log P(y|x)"],
+   "rlb": ["RL (PPO)","max E[R(τ)]"],
+   "ood": ["OOD test","J=11 Q=12 K=13"],
+   "reward": ["Reward","verify answer: 0/1"],
+   "adapt": ["AdaptThink",""]
+  },
+  "e": {"o1":"11.5→3.4","o2":"11.5→15.0"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Memorized rules break when rules change",
+   "b": ["Train a model on a 24-style card game where J/Q/K count as 10, then test it where they count as 11/12/13. Limited SFT data may reinforce the fixed pattern “J/Q/K = 10”, and SFT performance falls when the values change.","A second rigid habit: reasoning models such as o1 and DeepSeek-R1 write long CoT for everything, even on easy problems where an empty &lt;think&gt;&lt;/think&gt; does as well or better. Both are behaviors that fail to adapt. Does the training method decide whether a model memorizes or generalizes?"],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {"task":"J = 10 or 11?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Setting",
+   "t": "Why single-turn first",
+   "p": "A fair comparison of training methods needs task, base model and compute held fixed.",
+   "b": ["Single-turn: the model receives input, produces output and gets a reward, with no state across steps. That gives clean controlled conditions — same task, same base model, same compute — with training method as the only variable.","Two experiments follow: AdaptThink learns the meta-strategy of when to think; GeneralPoints quantifies “SFT memorizes, RL generalizes”."],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "PPO & GRPO",
+   "t": "Minimal RL intuition",
+   "p": "How does a reward on a few sampled answers turn into a weight update?",
+   "b": ["Policy gradient: generate several responses to the same problem, raise the probability of high-reward ones and lower the rest. PPO clips extra gains when the probability ratio leaves a range, discouraging huge updates (not a hard constraint); “PPO with a value network” estimates a baseline for finer advantages.","GRPO trains no value network: it compares multiple responses to the same prompt against each other to judge relative quality."],
+   "gs": {
+    "a": ["rlb","reward","r1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["for prompt in batch:","  group = [rollout(policy, env.reset(prompt)) for _ in range(G)]","  rewards = [verify(t) for t in group]","  adv = normalize_within_group(rewards)  # GRPO","  update(policy, group, adv)"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "AdaptThink",
+   "t": "Exp 8-10: AdaptThink",
+   "p": "Reasoning models write long CoT even for easy problems where not thinking does as well.",
+   "b": ["Reasoning models (o1, DeepSeek-R1) write long CoT for everything. NoThinking mode — an empty &lt;think&gt;&lt;/think&gt; — does as well or better on easy problems; thinking pays off only on hard ones. AdaptThink trains the choice with RL using a constrained objective (encourage NoThinking without degrading overall performance).","Importance sampling balances Thinking and NoThinking samples to fix cold start: the initial model almost always thinks, so the NoThinking branch would get too few samples. Reweighting “corrects” a biased sampling distribution — an idea reused in PPO and DAPO."],
+   "gs": {
+    "a": ["adapt"],
+    "d": [],
+    "m": [],
+    "bd": {"adapt":"<think></think>"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Results",
+   "t": "AdaptThink’s numbers, read honestly",
+   "p": "Did AdaptThink really learn difficulty awareness, or just shorter answers?",
+   "b": ["W&amp;B run wubbn5tj, 8×H100, step 0→300: MATH500 accuracy 0.810→0.818 (+0.80 pp) with response length 4911→1577 (−67.90%); GSM8K +2.20 pp with −53.44% length; AIME mean@16 −0.42 pp with −47.17% length. NoThinking ratios: 83.80%, 84.15%, 56.25% — harder AIME thinks more.","That is a difficulty-aligned routing signal at the dataset level — not “perfect difficulty awareness” or universal accuracy gains. The run crashed at step 410 (36.92 h) of 3,140 planned. With prompt distillation it forms a fast-slow dual system."],
+   "cv": [null,null,"−67.9%"],
+   "gs": {
+    "a": ["adapt"],
+    "d": [],
+    "m": [],
+    "bd": {"adapt":"AIME 56% skip"}
+   },
+   "s": {"sc":"table","h":["Benchmark","Accuracy","Length","NoThinking"],"r":[["MATH500","+0.80 pp","−67.90%","83.80%"],["GSM8K","+2.20 pp","−53.44%","84.15%"],["AIME mean@16","−0.42 pp","−47.17%","56.25%"]],"cap":"AdaptThink, W&amp;B run wubbn5tj, step 0→300"}
+  },
+  {
+   "k": "Example",
+   "sh": "GP setup",
+   "t": "Exp 8-11: GeneralPoints design",
+   "p": "How do we test whether a training method memorized the rules or learned a transferable procedure?",
+   "b": ["GeneralPoints (Chu et al.) is like the 24 Game: use four card values once each with + − × ÷ to reach 24. Rule variant GP-L: J/Q/K count as 10 in training, but 11/12/13 at test. Visual variant GP-VL: black suits ♠♣ in training, red ♥♦ at test.","Llama-3.2-Vision-11B first gets SFT initialization for instruction following; then, with equal compute, one branch continues SFT and the other runs RL (PPO with a value network). Both train only on J/Q/K = 10."],
+   "gs": {
+    "a": ["task","init","sftb","rlb","ood","t1","b1","b2"],
+    "d": [],
+    "m": [],
+    "bd": {"ood":"unseen values"}
+   },
+   "s": {"sc":"table","h":["Variant","Training","Test (OOD)"],"r":[["GP-L (rule)","J/Q/K count as 10","J/Q/K count as 11/12/13"],["GP-VL (visual)","Black suits ♠♣","Red suits ♥♦"]],"cap":"Llama-3.2-Vision-11B: SFT init, then equal-compute branches of more SFT or RL (PPO)"}
+  },
+  {
+   "k": "Solution",
+   "sh": "OOD",
+   "t": "Results: SFT drops, RL rises",
+   "p": "With equal compute and the same J/Q/K = 10 training, which branch survives the unseen values?",
+   "b": ["Rule OOD on GP-L: RL +3.5 pp (11.5%→15.0%), SFT −8.1 pp (11.5%→3.4%). Rule OOD on GP-VL: RL +3.0, SFT −5.6. Visual OOD on GP-VL: RL +17.6 pp (23.6%→41.2%), SFT −9.9 pp (23.6%→13.7%).","Tracking visual recognition shows RL improved the underlying visual encoder through outcome-oriented optimization; SFT overfit the token patterns of the thinking text and neglected visual tokens, so recognition fell."],
+   "cv": ["+17.6 pp","−9.9 pp",null],
+   "gs": {
+    "a": ["o1","o2","ood","rlb"],
+    "d": ["o1"],
+    "m": [],
+    "bd": {"sftb":"J=10 memorized","rlb":"recompute"}
+   },
+   "s": {"sc":"bars","items":[{"n":"GP-L rule OOD · SFT init","v":11.5,"t":"11.5%","c":"mu"},{"n":"GP-L rule OOD · + SFT","v":3.4,"t":"3.4%","c":"rd"},{"n":"GP-L rule OOD · + RL","v":15.0,"t":"15.0%","c":"ae"},{"n":"GP-VL visual OOD · SFT init","v":23.6,"t":"23.6%","c":"mu"},{"n":"GP-VL visual OOD · + SFT","v":13.7,"t":"13.7%","c":"rd"},{"n":"GP-VL visual OOD · + RL","v":41.2,"t":"41.2%","c":"ae"}],"max":45,"cap":"OOD accuracy from the same SFT initialization, equal compute (Experiment 8-11)"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Why",
+   "t": "Why — and the caveats",
+   "p": "Does this mean RL alone is enough and SFT can be dropped?",
+   "b": ["Plausible explanation: limited SFT data reinforced the fixed pattern “J/Q/K = 10”, which stayed active when J became 11; outcome-trained RL reinforced a strategy of recomputing until correct, which still works after the rule changes. More verification iterations helped: 10 iterations gave +5.99% vs +0.48% for one.","But end-to-end RL without SFT failed completely here — the 11B base couldn’t produce scoreable structured output. That is specific to this setting; strong bases like DeepSeek-R1-Zero can skip SFT. SFT stabilized format, RL explored strategy: complementary."],
+   "key": "“SFT memorizes, RL generalizes” is a measured tendency under these conditions, not a law.",
+   "gs": {
+    "a": ["init","sftb","rlb"],
+    "d": ["reward"],
+    "m": [],
+    "bd": {"reward":"no SFT → NaN"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: single-turn lessons",
+   "b": ["RL can learn meta-strategies such as when to think (AdaptThink) and transferable procedures such as recomputing (GeneralPoints), while limited SFT reinforces surface patterns. RL still needs a stable output format to compute rewards."],
+   "gs": {
+    "a": ["task","init","sftb","rlb","ood","reward","adapt","t1","b1","b2","r1","o1","o2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Memorized rules fail when rules change","Outcome-trained RL tends to recompute"],["Unfair comparisons between methods","Single-turn: same task, model, compute"],["Turning rewards into updates","Policy gradient; PPO clipping; GRPO groups"],["Long CoT even on easy problems","AdaptThink: RL learns when not to think"],["Overclaiming AdaptThink's gains","Read numbers: shorter, roughly same accuracy"],["Testing memorize vs generalize","GeneralPoints rule and visual OOD variants"],["Equal compute: which method survives OOD?","RL rose (+17.6 pp visual); SFT fell (−9.9)"],["RL without SFT gave no scoreable output","SFT stabilizes format, RL explores"]]
+   }
+  }
+ ]
+}

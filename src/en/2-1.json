@@ -1,0 +1,183 @@
+{
+ "id": "2-1",
+ "m": 2,
+ "t": "Context Determines Capability",
+ "sub": "A brilliant new hire with no background wastes much of their intelligence. So does an Agent.",
+ "min": 10,
+ "lv": "Beginner",
+ "pg": "47-49",
+ "chips": [["Minimum context types","3"],["Linux kernel, doc-driven","30+ yrs"],["API state kept","None"]],
+ "learn": ["Why strong benchmark models disappoint on real business tasks","The three categories of minimum context: code, process, environment","Why context engineering is an organizational problem, not just a technical one","How ReAct formalizes context as c_t = (o1, a1, …, o_t)"],
+ "gt": {
+  "n": {
+   "task": ["Fix this bug","same instruction"],
+   "ct": ["Context c_t","what the model sees"],
+   "llm": ["Agent","policy π(a_t | c_t)"],
+   "code": ["Code context","structure, standards"],
+   "process": ["Process","git, review, CI/CD"],
+   "envcfg": ["Env config","test DB, API keys"],
+   "docs": ["Team docs","public, retrievable"],
+   "env": ["Environment","external object"]
+  },
+  "e": {"e_task":"request","e_ctllm":"c_t","e_act":"action a_t","e_obs":"observation o_t"},
+  "g": {"g_min":"MINIMUM CONTEXT"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Strong on benchmarks, weak on real tasks",
+   "b": ["LLMs score well on standardized benchmarks but often disappoint in real business settings. Concrete tasks need background the general model simply does not know: product architecture, business rules, internal conventions.","Picture a highly capable engineer joining a new team. Deep theory, strong coding skills, but no idea of the architecture, business logic, technical debt or team norms. If key decisions live only in people's heads, even an exceptional engineer struggles. Today's Agents face exactly this problem."],
+   "key": "Context is all the information the AI actually sees at a decision point: system instructions, tool descriptions, conversation history and more.",
+   "gs": {
+    "a": ["task","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"capable, but blind"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Code",
+   "t": "Category 1: code context",
+   "p": "Without code context, the Agent may write code that is syntactically correct but ignores the project's style and architecture.",
+   "b": ["Give a Coding Agent the instruction 'Help me fix this bug'. Whether it succeeds depends on the context it receives.","Code context means codebase structure, module responsibilities, core data structures and coding standards. Without it, the Agent may produce code that is syntactically correct but inconsistent with the project's style or architecture."],
+   "ch": [["+","Code context feeds c_t"]],
+   "gs": {
+    "a": ["code","e_code","ct"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Process",
+   "t": "Category 2: process requirements",
+   "p": "Without the team's process rules, the Agent may commit untested code straight to the main branch.",
+   "b": ["Process requirements cover the Git branching strategy, commit conventions, review process and CI/CD requirements.","Without them, the Agent may happily commit untested code directly to the main branch."],
+   "ch": [["+","Process rules feed c_t"]],
+   "gs": {
+    "a": ["process","e_proc","ct"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Env config",
+   "t": "Category 3: environment configuration",
+   "p": "Without the environment's configuration, a fix that works locally may fail immediately in the test environment.",
+   "b": ["Environment configuration: development setup, test database connection strings, test-environment deployment procedures, API key management. Without it, a fix that works locally may fail immediately in the test environment.","Code, process and environment form the minimum context an Agent needs. Note that what enters the context is an observation, description or configuration of the Environment, not the Environment itself."],
+   "key": "Code + process + environment = the minimum context for an Agent to work effectively.",
+   "ch": [["+","Environment description feeds c_t"]],
+   "gs": {
+    "a": ["envcfg","e_env","ct"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Quality",
+   "t": "Context quality beats raw model power",
+   "p": "It is tempting to buy a stronger model instead of supplying the background the task needs.",
+   "b": ["The model's inherent capability is only the foundation. A moderately capable model with well-organized context can often outperform a stronger model operating with insufficient context.","So context engineering is not 'adding more text to a prompt'. It is systematically designing, organizing and providing the background knowledge the model needs to complete a task."],
+   "key": "Context quality is the real key to Agent capability.",
+   "gs": {
+    "a": ["ct","e_ctllm","llm","e_code","e_proc","e_env"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Stronger model, insufficient context","p":"Inherent capability is only the foundation; without the background the task needs, much of it is wasted.","t":"bad"},{"h":"Moderate model, well-organized context","p":"Can often outperform the stronger model: context quality is the real key.","t":"good"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Org",
+   "t": "An organizational problem, too",
+   "p": "Critical knowledge lives in senior engineers' heads and private chats, where no Agent can read it.",
+   "b": ["In many teams critical knowledge is tacit: architectural decisions live in senior engineers' memories, business rules travel informally, and context is buried in private chats. A poor information environment limits even a strong Agent.","The Linux kernel shows the opposite: developers across the world have maintained it for more than thirty years thanks to a transparent, documentation-driven culture. Discussions are public, decisions recorded, and history readable, which is naturally AI-friendly."],
+   "key": "Treat an Agent as a new team member every time it starts a task. Building an AI-native team is primarily a documentation effort.",
+   "ch": [["+","Documented team knowledge"]],
+   "gs": {
+    "a": ["docs","e_d1","e_d2","e_d3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Tacit knowledge","a":"Architectural decisions live in senior engineers' memories, business rules travel informally, context is buried in private chats.","bl":"Linux kernel","b":"Discussions are public, decisions recorded, history readable: information is public, retrievable and structured."}
+  },
+  {
+   "k": "Example",
+   "sh": "Weng",
+   "t": "\"If someone else had all my context…\"",
+   "p": "Teamwork breaks on inconsistent context, and AI and humans do not share the same environment.",
+   "b": ["OpenAI researcher Jiayi Weng: 'For both humans and models, the most important thing is Context.' Of his own work he said: 'If someone else had all my context, they could do it too.'","He also observed that the central problem in teamwork is inconsistency of context, and that one reason AI cannot replace humans in the short term is that AI and humans do not share the same environment. Context engineering attacks exactly this gap."],
+   "gs": {
+    "a": ["ct","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"ct":"complete + precise"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "ReAct c_t",
+   "t": "ReAct's formal definition of context",
+   "p": "What exactly is the context the Agent acts on at time step t?",
+   "b": ["The ReAct paper opens with: at time step t, an agent receives an observation o_t from the environment and takes an action a_t following a policy π(a_t | c_t), where c_t = (o1, a1, …, o_{t-1}, a_{t-1}, o_t) is the context.","For an LLM Agent, user messages and tool results are observations; model replies and tool-call requests are actions. They alternate and accumulate into the interaction history. The next action depends on the whole accumulated context, not just the latest input."],
+   "ch": [["+","Action → Environment → Observation loop"]],
+   "gs": {
+    "a": ["e_act","env","e_obs","ct","e_ctllm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["c_t = (o_1, a_1, ..., o_{t-1}, a_{t-1}, o_t)","a_t ~ π(a_t | c_t)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Stateless",
+   "t": "Stateless APIs: rebuild c_t every call",
+   "p": "Model APIs remember nothing between calls, so c_t must come from somewhere on every request.",
+   "b": ["A real API request places the system prompt and tool definitions before this history. Because model APIs are stateless, the Agent framework must reconstruct sufficient context for every call.","The lossless approach is to include the full message history. Production systems may summarize and compress, but must not silently drop information needed to determine the next action."],
+   "key": "Every technique in this chapter answers one question: how do we give the model a sufficiently informative c_t at lower cost?",
+   "gs": {
+    "a": ["ct","llm","env","e_obs","e_act"],
+    "d": [],
+    "m": [],
+    "bd": {"ct":"rebuilt each call"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: context sets the ceiling",
+   "b": ["Concrete tasks need knowledge general models lack. The minimum context is code, process and environment. Good context can often let a mid-size model beat a stronger but under-informed one.","Context engineering is also organizational: documented, public, structured knowledge makes teams AI-friendly. Formally, the Agent acts on c_t, the accumulated observations and actions, which a stateless API forces you to rebuild each call."],
+   "gs": {
+    "a": ["code","process","envcfg","docs","ct","llm","env"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["General models lack business background","Context engineering"],["Code clashes with project style","Code context"],["Untested commits to main","Process requirements"],["Works locally, fails in test env","Environment configuration"],["Tempted to just buy a bigger model","Context quality beats raw model power"],["Knowledge trapped in heads and chats","Documented, public team knowledge"],["What the Agent acts on","c_t = accumulated observations + actions"],["Stateless API forgets everything","Rebuild c_t on every call"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "id": "9-2a",
+ "m": 9,
+ "t": "Four Methods: Knowledge &amp; Instructions",
+ "sub": "Where a change belongs depends on how the capability is represented, not on how long the experience has persisted.",
+ "min": 16,
+ "lv": "Intermediate",
+ "pg": "326-332",
+ "chips": [["Update carriers","4"],["TAU2 pass rate","12.3%"],["Escalated fails","19/20"]],
+ "learn": ["The four carriers of evolution and the rule for choosing among them","How to distill evaluated trajectories into experience documents (five-step pipeline)","When experience earns promotion into a Prompt or Skill, and why it must be a minimal diff","Lessons from the tau2-bench escalation case and the requirement-clarification Skill"],
+ "gt": {
+  "n": {
+   "signal": ["Learning\nsignal","from 9.1 verifier"],
+   "route": ["Where to\nwrite?","representation"],
+   "know": ["Knowledge","Markdown / KB"],
+   "instr": ["Instructions","Prompt / Skill"],
+   "prog": ["Programs","tools / Harness"],
+   "params": ["Parameters","SFT / distill / RL"],
+   "cand": ["Minimal\npatch","diff + provenance"],
+   "gate": ["Boundary +\nretention","improve, no regress"]
+  },
+  "e": {"e_rk":"facts","e_ri":"rules","e_rp":"procedures","e_rm":"implicit","e_cg":"verify"},
+  "g": {"g_car":"FOUR CARRIERS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A signal says change, but not where",
+   "b": ["Learning signals indicate that an Agent should change but not where. The primary basis for choosing is not how long an experience has persisted but whether the target capability can be naturally represented by a particular medium.","First question: can the capability be fully expressed as facts, language rules, or programs? Stability, cost, and update frequency decide the deployment, not whether something could in principle be parameterized."],
+   "gs": {
+    "a": ["signal","route","e_sr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Carriers",
+   "t": "Four complementary carriers",
+   "p": "Facts, language rules, procedures and implicit skills differ in kind; no single medium holds all of them well.",
+   "b": ["Knowledge (facts, experience, exceptions): fast updates, traceable, on-demand retrieval, but depends on retrieval and correct application. Prompt and Skill (judgment principles expressible in language): interpretable, controllable scope, but prone to bloat, conflict, or being ignored.","Programs and Harness (deterministic procedures, hard constraints): testable, stable, cheap to run, but costly to develop. Model parameters (perception, style, implicit strategy): strong generalization and low inference overhead, but high update and regression cost."],
+   "key": "Not a one-way ladder but four complementary carriers: easy-to-update and traceable at one end, internalized and cheap at inference at the other.",
+   "gs": {
+    "a": ["know","instr","prog","params","e_rk","e_ri","e_rp","e_rm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Carrier","Suits","Strengths","Limits"],"r":[["Knowledge","Facts, experience, exceptions","Fast updates, traceable, on-demand retrieval","Depends on retrieval and correct application"],["Prompt / Skill","Judgment principles expressible in language","Interpretable, controllable scope","Prone to bloat, conflict, or being ignored"],["Programs / Harness","Deterministic procedures, hard constraints","Testable, stable, cheap to run","Costly to develop"],["Parameters","Perception, style, implicit strategy","Strong generalization, low inference overhead","High update and regression cost"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "Combine",
+   "t": "One capability, several carriers",
+   "p": "Must a capability live in exactly one carrier?",
+   "b": ["A medical-imaging Agent relies on parameters to identify lesions, a knowledge base for current guidelines, and code to compute risk indicators. A customer-service model gets its natural tone from post-training, enterprise policies from knowledge and Skills, and critical compliance from server-side code.","Deciding where to make a change produces only an update proposal; it must still pass validation before release."],
+   "gs": {
+    "a": ["know","instr","prog","params"],
+    "d": [],
+    "m": [],
+    "bd": {"know":"guidelines","prog":"risk score","params":"lesions"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Knowledge",
+   "t": "Knowledge: action experience",
+   "p": "Lessons recurring across trajectories are lost unless written down as 'what to do under which conditions'.",
+   "b": ["The lightest form of evolution organizes recurring experience into retrievable documents. It shares storage and retrieval with Chapter 3 but differs in source: Chapter 3 extracts 'what the user and world are like'; here we extract 'what should be done under which conditions' from action trajectories and outcomes.","'This airline requires special meals to be reserved 24 hours in advance' is domain knowledge. 'Check the special-meal deadline before booking, to avoid discovering after payment that it cannot be fulfilled' is action experience."],
+   "gs": {
+    "a": ["know","e_rk"],
+    "d": [],
+    "m": ["instr","prog","params"],
+    "bd": {"know":"what to do when"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Layers",
+   "t": "Three data layers, two stages",
+   "p": "Raw trajectories are too long and noisy to be knowledge, and one lucky success must not change the Agent at once.",
+   "b": ["Raw trajectories are too long and noisy to be knowledge units. Keep three layers: immutable raw trajectories for audit; per-run analyses with outcome and candidate lessons; and cross-trajectory comparison, clustering, and induction that produce future-oriented Markdown documents.","A formal document typically states applicable scenarios, recommended strategies, prohibited practices, exceptions, evidence sources, and latest verification time. Like User-as-Code in Chapter 3, you preserve evidence first and build mutable knowledge offline, so one lucky success or network failure cannot immediately change the Agent."],
+   "gs": {
+    "a": ["know"],
+    "d": [],
+    "m": ["instr","prog","params"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Distill",
+   "t": "Five-step distillation, GAIA style",
+   "p": "A naive system vectorizes a summary after one success, treating reflection as evidence.",
+   "b": ["Pipeline: (1) preserve immutable trajectories and outcomes; (2) structured analysis per run (task type, capabilities, strategies, errors); (3) aggregate by task family into an evidence table of supporting and contradicting runs; (4) promote only candidates above a support threshold; (5) test transfer on tasks not used in distillation.","On GAIA (the exam) run in AWorld (the exam room), a naive system vectorizes a summary after one success. A stricter one labels runs with an answer verifier and compares paths in a task family: successes give strategies, failures show what to avoid, partial successes locate the broken segment. Reflexion-style reflection can propose lessons, but reflection is not evidence."],
+   "key": "Only content consistent with environmental outcomes, supported across trajectories, and showing positive transfer enters formal experience documents.",
+   "gs": {
+    "a": ["know"],
+    "d": [],
+    "m": ["instr","prog","params"],
+    "bd": {"know":"support threshold"}
+   },
+   "s": {"sc":"tline","items":[["Preserve","Immutable trajectories and outcomes"],["Analyze each run","Task type, capabilities, strategies, errors"],["Aggregate","Evidence table per task family: supporting vs contradicting runs"],["Promote","Only candidates above the support threshold"],["Test transfer","On tasks not used in distillation"]],"hi":3}
+  },
+  {
+   "k": "Technique",
+   "sh": "Prompts",
+   "t": "Instructions: system prompt learning",
+   "p": "Knowledge is only consulted; a strategic error repeated across many trajectories needs a rule that prescribes action.",
+   "b": ["Knowledge is material to consult; Prompts and Skills prescribe how to act. Promote experience to an instruction only when many trajectories expose the same strategic error and it can be stated clearly. System Prompt applies to every task; a Skill loads on demand; the Harness enforces hard constraints.","Karpathy calls this System Prompt Learning: leave one clear sentence for your future self. DSPy, OPRO, and GEPA optimize prompts offline in batch. In production, prefer a minimal diff with provenance and fast rollback, tested on the boundary set that triggered the failure (must improve) and a retention set that already works (must not regress)."],
+   "gs": {
+    "a": ["instr","cand","gate","e_ic","e_cg"],
+    "d": [],
+    "m": ["know","prog","params"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Escalation",
+   "t": "tau2-bench: escalation into rules",
+   "p": "With a weaker model, the telecom Agent retried and escalated after tool errors in 19 of 20 derivation tasks.",
+   "b": ["The tau2-bench telecom policy governs escalation with just two principles: escalate only when the request is outside the Agent's scope, and try your best first. With a weaker model, after a tool error the Agent retries and then escalates; 19 of 20 derivation tasks ended that way.","A model induced a handful of executable rules from those 19 failed trajectories, appended to the policy. On disjoint transfer tasks the pass rate rose from 12.3% to 19.3%, breaking no previously passing task. Overstepping into user-side tools and calls with missing parameters both fell by roughly 80% (Experiment 9-2)."],
+   "cv": [null,"19.3%",null],
+   "gs": {
+    "a": ["instr","cand","gate"],
+    "d": [],
+    "m": [],
+    "bd": {"gate":"0 regressions"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Original policy","v":12.3,"t":"12.3%","c":"mu"},{"n":"+ model-induced rules","v":19.3,"t":"19.3%","c":"ae"}],"max":25,"cap":"Pass rate on disjoint transfer tasks (Experiment 9-2); no previously passing task broken"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Lessons",
+   "t": "What the derivation teaches",
+   "p": "Rules induced by a model can miss who is responsible, or write observed failure into the spec.",
+   "b": ["Evidence decides the rule: failure summaries alone yield 'don't keep calling a tool that returns the same error'; adding an inventory of Agent vs user tools yields 'network, SIM, and APN checks belong to the user's device'. The second identifies who is responsible.","Models treat observed behavior as correct: first-version rules said 'escalate after three failed calls', writing failure into the spec, since escalation always counts as failure. And defects are often surprisingly simple: the Agent called the lookup tool with 'Please provide your phone number' as the parameter five times. It knew to ask the user; it addressed the sentence to the tool."],
+   "key": "Derived artifacts cannot be released directly; they must pass verification independent of whatever produced them.",
+   "gs": {
+    "a": ["gate"],
+    "d": ["cand"],
+    "m": [],
+    "bd": {"cand":"bad rule"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Skills",
+   "t": "Airline prompts and clarification Skill",
+   "p": "Agents escalate disputes without checking policy, and ask clarifying questions too little or too much.",
+   "b": ["Airline: the Agent calls transfer_to_human on refund-fee or baggage disputes without checking policy. Only an explicit request for a human or a safety issue makes escalation mandatory; the fix is one minimal rule with recorded source (Experiment 9-3).","Clarification Skill: asking too little causes rework, asking too much causes interruption. Log tasks, questions, Spec versions, user edits, and rework, and tie feedback to trajectory and task type. If several auth changes missed legacy sign-in, require confirming identity provider, fallback path, and compatibility; if typo fixes got questions, narrow the trigger. Compare direct / ask / ask+Spec stratified by complexity. The Skill asks and drafts Specs; the Harness vetoes high-risk writes or pushes to main."],
+   "gs": {
+    "a": ["instr","cand","gate"],
+    "d": [],
+    "m": [],
+    "bd": {"instr":"scoped trigger"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: write knowledge, then rules",
+   "b": ["Choose the carrier by representation. Knowledge documents hold conditional action experience distilled across evaluated trajectories. Instructions hold language-expressible strategy, promoted only on repeated, attributable failure, as a minimal, sourced diff.","Every candidate must improve the boundary set, not regress the retention set, and be judged by a verifier independent of its generator."],
+   "gs": {
+    "a": ["route","know","instr","cand","gate"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["A signal says change, not where","Choose the carrier by how the capability is represented"],["One medium can't hold every capability","Four carriers: knowledge, instructions, programs, params"],["Recurring lessons get lost","Knowledge docs: what to do under which conditions"],["Raw logs are noisy; one success misleads","3 data layers; offline distillation with support threshold"],["Repeated strategic error","Promote to Prompt/Skill as a minimal, sourced diff"],["tau2 Agent escalates after tool errors","Induced rules: 12.3% to 19.3%, 0 regressions"],["Derived rules can be wrong","Verify independently on boundary + retention sets"]]
+   }
+  }
+ ]
+}

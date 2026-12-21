@@ -1,0 +1,269 @@
+[
+ {
+  "l": "6-2",
+  "src": [
+   ["Model Context Protocol, “Key Changes” in specification revision 2026-07-28, Jul 2026", "https://modelcontextprotocol.io/specification/2026-07-28/changelog"],
+   ["MCP Agents Working Group (Chang, McCaffrey), “SEP-2663: Tasks Extension”, Apr 2026 (Final)", "https://modelcontextprotocol.io/seps/2663-tasks-extension"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "MCP Tasks",
+   "t": "MCP Tasks: task handles become a protocol",
+   "b": [
+    "The book recommends making async semantics explicit with task handles: starting a task returns an ID at once, and the result arrives later as an event. MCP now standardizes this for tool calls. Tasks appeared as an experimental feature in the 2025-11-25 spec; the 2026-07-28 revision moved them out of the core protocol into an official extension, <code>io.modelcontextprotocol/tasks</code> (SEP-2663).",
+    "When the client declares the extension on a request, the server may answer <code>tools/call</code> with a task instead of a result: a <code>taskId</code>, a status (working, input_required, completed, failed or cancelled), a TTL and a suggested poll interval. The client polls with <code>tasks/get</code>, answers the server’s questions with <code>tasks/update</code>, and stops work with <code>tasks/cancel</code>. The redesign dropped the blocking <code>tasks/result</code> and the <code>tasks/list</code> method.",
+    "The extension says clients should persist task IDs so polling can resume after a crash, and lets a client hide the polling and surface only the final result, close to the book’s compatibility layer. The Harness, not the model, is the natural place to poll, so the finished result can re-enter the trajectory as an event instead of the model “staring at” the task."
+   ],
+   "key": "A task handle is now a protocol object: the call returns a taskId, the Harness polls and persists it, and the result comes back as an event.",
+   "gs": { "a": ["tools", "e5", "queue"], "d": [], "m": [], "bd": { "tools": "taskId · tasks/get" } },
+   "s": {
+    "sc": "term",
+    "title": "MCP tasks extension · spec 2026-07-28",
+    "lines": [
+     ["// request _meta declares io.modelcontextprotocol/tasks", "c"],
+     "→ tools/call {name: \"export_report\", arguments: {...}}",
+     "← {resultType: \"task\", taskId: \"t-42\", status: \"working\",",
+     "   ttlMs: 3600000, pollIntervalMs: 5000}",
+     ["// ... the Agent handles other events ...", "dim"],
+     "→ tasks/get {taskId: \"t-42\"}",
+     ["← {status: \"input_required\", inputRequests: {...}}", "wa"],
+     "→ tasks/update {taskId: \"t-42\", inputResponses: {...}}",
+     "→ tasks/get {taskId: \"t-42\"}",
+     ["← {status: \"completed\", result: {content: [...]}}", "ok"]
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "MCP Tasks",
+   "t": "MCP Tasks: task handle thành một giao thức",
+   "b": [
+    "Sách khuyên làm rõ ngữ nghĩa bất đồng bộ bằng task handle: lời gọi bắt đầu tác vụ trả về ngay một ID, còn kết quả về sau dưới dạng sự kiện (event). Giờ MCP đã chuẩn hóa điều này cho tool call. Tasks xuất hiện như một tính năng thử nghiệm trong spec 2025-11-25; bản sửa đổi 2026-07-28 đưa nó ra khỏi giao thức lõi thành một extension chính thức, <code>io.modelcontextprotocol/tasks</code> (SEP-2663).",
+    "Khi client khai báo extension này trên một request, server có thể trả lời <code>tools/call</code> bằng một task thay cho kết quả: một <code>taskId</code>, một trạng thái (working, input_required, completed, failed hoặc cancelled), một TTL và khoảng thời gian thăm dò (poll) gợi ý. Client thăm dò bằng <code>tasks/get</code>, trả lời câu hỏi của server bằng <code>tasks/update</code>, và dừng việc bằng <code>tasks/cancel</code>. Bản thiết kế lại đã bỏ <code>tasks/result</code> vốn gây chặn (blocking) và phương thức <code>tasks/list</code>.",
+    "Extension yêu cầu client nên lưu bền task ID để có thể thăm dò tiếp sau khi bị sập, và cho phép client giấu việc thăm dò, chỉ trả ra kết quả cuối, gần với lớp tương thích (compatibility layer) trong sách. Harness, chứ không phải model, là nơi tự nhiên để thăm dò, để kết quả hoàn tất quay lại trajectory dưới dạng sự kiện thay vì model phải “nhìn chằm chằm” vào tác vụ."
+   ],
+   "key": "Task handle giờ là một đối tượng của giao thức: lời gọi trả về taskId, Harness thăm dò và lưu bền nó, còn kết quả quay về dưới dạng sự kiện.",
+   "gs": { "a": ["tools", "e5", "queue"], "d": [], "m": [], "bd": { "tools": "taskId · tasks/get" } },
+   "s": {
+    "sc": "term",
+    "title": "MCP tasks extension · spec 2026-07-28",
+    "lines": [
+     ["// request _meta declares io.modelcontextprotocol/tasks", "c"],
+     "→ tools/call {name: \"export_report\", arguments: {...}}",
+     "← {resultType: \"task\", taskId: \"t-42\", status: \"working\",",
+     "   ttlMs: 3600000, pollIntervalMs: 5000}",
+     ["// ... the Agent handles other events ...", "dim"],
+     "→ tasks/get {taskId: \"t-42\"}",
+     ["← {status: \"input_required\", inputRequests: {...}}", "wa"],
+     "→ tasks/update {taskId: \"t-42\", inputResponses: {...}}",
+     "→ tasks/get {taskId: \"t-42\"}",
+     ["← {status: \"completed\", result: {content: [...]}}", "ok"]
+    ]
+   }
+  }
+ },
+ {
+  "l": "6-3",
+  "src": [
+   ["European Commission, “Code of Practice on Transparency of AI-generated Content” (final code 10 Jun 2026)", "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content"],
+   ["Goodwin, “Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force”, Aug 2026", "https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force"],
+   ["AI Act Explorer (Future of Life Institute), “Article 50: Transparency Obligations for Providers and Deployers of Certain AI Systems”", "https://artificialintelligenceact.eu/article/50/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "AI disclosure",
+   "t": "EU AI Act: voice Agents must say they are AI",
+   "b": [
+    "Article 50 of the EU AI Act has applied since 2 August 2026. Providers must design AI systems that interact directly with people so that those people are told they are dealing with an AI, unless that is obvious from context, at the latest at the first interaction. Providers of systems that generate synthetic audio, images, video or text must mark outputs in a machine-readable, detectable way, and deployers must disclose deepfakes.",
+    "According to law-firm analyses, the AI Omnibus (in force 27 July 2026) gave generative systems already on the market until 2 December 2026 for the marking duty; the duty to tell people they are talking to an AI was not deferred. A voluntary Code of Practice on marking and labelling (final 10 June 2026) and Commission guidelines (adopted 20 July 2026) describe how to comply.",
+    "For the book’s voice designs this is a product requirement. The more human the speech (fillers, laughter, emotion markers), the less “obvious from context” it is, so an Agent that phones a carrier for a user should say it is an AI in its first turn. This is an engineering summary, not legal advice."
+   ],
+   "key": "If your voice Agent may reach people in the EU, put “I’m an AI assistant” in the first turn and mark the audio you generate.",
+   "gs": { "a": ["tts", "user", "e4"], "d": [], "m": [], "bd": { "tts": "disclose + mark" } },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     { "h": "Tell people · Art. 50(1)", "p": "Say it is an AI, at the latest at first interaction, unless obvious from context.", "t": "bl" },
+     { "h": "Mark output · Art. 50(2)", "p": "Generated audio is marked machine-readably; legacy systems had until 2 December 2026.", "t": "or" },
+     { "h": "Deepfakes · Art. 50(4)", "p": "Deployers disclose that deepfake audio or video was AI-generated or manipulated.", "t": "pu" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Công bố AI",
+   "t": "EU AI Act: voice Agent phải nói mình là AI",
+   "b": [
+    "Điều 50 của EU AI Act áp dụng từ ngày 2/8/2026. Nhà cung cấp (provider) phải thiết kế hệ thống AI tương tác trực tiếp với con người sao cho người đó được biết mình đang làm việc với một AI, trừ khi điều này đã hiển nhiên từ ngữ cảnh, và muộn nhất là ở lần tương tác đầu tiên. Nhà cung cấp hệ thống tạo audio, hình ảnh, video hoặc văn bản tổng hợp phải đánh dấu đầu ra ở dạng máy đọc được và phát hiện được, còn bên triển khai (deployer) phải công bố deepfake.",
+    "Theo phân tích của các công ty luật, AI Omnibus (có hiệu lực từ 27/7/2026) cho các hệ thống tạo sinh đã có mặt trên thị trường thời hạn đến ngày 2 tháng Mười Hai năm 2026 cho nghĩa vụ đánh dấu; nghĩa vụ báo cho người dùng rằng họ đang nói chuyện với AI thì không bị hoãn. Bộ Quy tắc thực hành (Code of Practice) tự nguyện về đánh dấu và gắn nhãn (bản cuối 10/6/2026) và hướng dẫn của Ủy ban châu Âu (thông qua 20/7/2026) mô tả cách tuân thủ.",
+    "Với các thiết kế voice trong sách, đây là yêu cầu sản phẩm. Giọng nói càng giống người (từ đệm, tiếng cười, marker cảm xúc) thì càng khó coi là “hiển nhiên từ ngữ cảnh”, nên một Agent gọi điện cho nhà mạng thay người dùng nên nói mình là AI ngay ở lượt đầu. Đây là tóm tắt kỹ thuật, không phải tư vấn pháp lý."
+   ],
+   "key": "Nếu voice Agent của bạn có thể tiếp xúc người ở EU, hãy đưa câu “Tôi là trợ lý AI” vào lượt đầu và đánh dấu audio bạn tạo ra.",
+   "gs": { "a": ["tts", "user", "e4"], "d": [], "m": [], "bd": { "tts": "công bố + đánh dấu" } },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     { "h": "Báo cho người dùng · Điều 50(1)", "p": "Nói mình là AI, muộn nhất ở lần tương tác đầu, trừ khi đã hiển nhiên từ ngữ cảnh.", "t": "bl" },
+     { "h": "Đánh dấu đầu ra · Điều 50(2)", "p": "Audio tạo ra được đánh dấu máy đọc được; hệ thống cũ có hạn đến ngày 2 tháng Mười Hai năm 2026.", "t": "or" },
+     { "h": "Deepfake · Điều 50(4)", "p": "Bên triển khai công bố rằng audio hoặc video deepfake do AI tạo ra hoặc chỉnh sửa.", "t": "pu" }
+    ]
+   }
+  }
+ },
+ {
+  "l": "6-4",
+  "src": [
+   ["W3C Web Machine Learning Community Group, “WebMCP” (Draft Community Group Report), Dec 2026", "https://webmachinelearning.github.io/webmcp/"],
+   ["Chrome for Developers (A. C. Bandarra), “WebMCP is available for early preview”, Feb 2026", "https://developer.chrome.com/blog/webmcp-epp"],
+   ["Chrome for Developers (A. Klepper), WebMCP origin trial in Chrome 149, Jun 2026", "https://developer.chrome.com/blog/ai-webmcp-origin-trial"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "WebMCP",
+   "t": "WebMCP: websites declare tools for agents",
+   "b": [
+    "WebMCP is a proposed browser API that lets a web page offer JavaScript tools to AI agents, so an agent can call a site’s own search or checkout function instead of guessing which pixels or DOM nodes to click. It is a Draft Community Group Report of the W3C Web Machine Learning Community Group (draft of 18 December 2026), with editors from Microsoft and Google, and not a W3C Standard.",
+    "Chrome opened an early preview in February 2026 and an origin trial in Chrome 149 (June 2026). Google says the approach enables “more reliable and performant agent workflows compared to raw DOM actuation”, but gives no benchmark. The API is still changing: early drafts used <code>navigator.modelContext</code>, later moved to <code>document.modelContext</code>.",
+    "In the book’s terms this reshapes the action space rather than improving grounding: where a site offers tools, a GUI step becomes a structured tool call, one step beyond the DOM-index route. The draft’s security section lists tool poisoning, output injection and consequential actions, so the book’s “click, then verify” and confirmation rules still apply."
+   ],
+   "key": "Where a site declares its actions, call the tool; fall back to the DOM or pixels only where it does not.",
+   "gs": { "a": ["screen", "model", "e4"], "d": [], "m": ["ground"], "bd": { "screen": "site-declared tools" } },
+   "s": {
+    "sc": "table",
+    "h": ["Route", "The agent sees", "Actions defined by"],
+    "r": [
+     ["Screenshot + coordinates", "pixels", "the model’s guess"],
+     ["Set-of-Mark / DOM index", "numbered elements", "the page structure"],
+     ["WebMCP tools", "named tools with schemas", "the site itself"]
+    ],
+    "hi": 2,
+    "cap": "WebMCP: a W3C Community Group draft; Chrome origin trial from Chrome 149 (2026)"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "WebMCP",
+   "t": "WebMCP: website tự khai báo tool cho agent",
+   "b": [
+    "WebMCP là một API trình duyệt được đề xuất, cho phép trang web cung cấp các tool JavaScript cho AI agent, để agent gọi thẳng hàm tìm kiếm hay thanh toán của chính trang thay vì đoán nên nhấp vào pixel hay nút DOM nào. Đây là một Draft Community Group Report của W3C Web Machine Learning Community Group (bản nháp ngày 18 tháng Mười Hai năm 2026), với các biên tập viên từ Microsoft và Google, và không phải là tiêu chuẩn W3C.",
+    "Chrome mở bản xem trước sớm (early preview) vào tháng 2/2026 và origin trial trong Chrome 149 (tháng 6/2026). Google nói cách này cho phép “luồng làm việc của agent tin cậy và hiệu quả hơn so với thao tác DOM thô”, nhưng không đưa ra benchmark nào. API vẫn đang thay đổi: các bản nháp đầu dùng <code>navigator.modelContext</code>, về sau chuyển sang <code>document.modelContext</code>.",
+    "Theo cách nói của sách, điều này định hình lại không gian hành động (action space) chứ không cải thiện việc định vị (grounding): ở trang có tool, một bước GUI trở thành một tool call có cấu trúc, tiến thêm một bước so với hướng chỉ mục DOM. Phần bảo mật của bản nháp liệt kê đầu độc tool (tool poisoning), tiêm lệnh qua đầu ra (output injection) và các hành động có hệ quả lớn, nên quy tắc “nhấp, rồi kiểm chứng” và xác nhận của sách vẫn cần thiết."
+   ],
+   "key": "Ở đâu trang web khai báo sẵn hành động thì gọi tool; chỉ quay về DOM hay pixel ở những chỗ không có.",
+   "gs": { "a": ["screen", "model", "e4"], "d": [], "m": ["ground"], "bd": { "screen": "tool do trang khai báo" } },
+   "s": {
+    "sc": "table",
+    "h": ["Hướng đi", "Agent nhìn thấy", "Hành động do ai định nghĩa"],
+    "r": [
+     ["Ảnh chụp + tọa độ", "pixel", "model tự đoán"],
+     ["Set-of-Mark / chỉ mục DOM", "phần tử được đánh số", "cấu trúc trang"],
+     ["Tool WebMCP", "tool có tên và schema", "chính trang web"]
+    ],
+    "hi": 2,
+    "cap": "WebMCP: bản nháp của W3C Community Group; origin trial từ Chrome 149 (2026)"
+   }
+  }
+ },
+ {
+  "l": "6-4",
+  "src": [
+   ["Roesner & Kohlbrenner (Univ. of Washington), “Agentic Browsers and the Same-Origin Policy”, ICLR 2026 Workshop on Agents in the Wild, 2026", "https://homes.cs.washington.edu/~franzi/pdf/roesner_kohlbrenner_2026_agentic_sop.pdf"],
+   ["OpenAI, “Continuously hardening ChatGPT Atlas against prompt injection attacks”, Dec 2025", "https://openai.com/index/hardening-atlas-against-prompt-injection"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Same-origin",
+   "t": "Browser agents can bypass the same-origin policy",
+   "b": [
+    "The same-origin policy stops one website from reading or acting on another site open in the same browser. Roesner and Kohlbrenner (University of Washington, ICLR 2026 workshop) tested seven agentic browsers in January and February 2026 and found very different designs: some agents can read cross-origin iframes and act on any page, others see far less.",
+    "In the least restrictive designs, a page that lands a prompt injection can use the agent to steal cross-origin content or forge actions on other sites. The authors demonstrated cross-origin data theft on ChatGPT Atlas in Agent Mode and found the preconditions in Chrome with Gemini, Claude for Chrome and Perplexity Comet. The same-origin policy is then, in their words, reduced to “the strength of the agent’s defenses against prompt injections”, and OpenAI wrote in December 2025 that prompt injection is unlikely ever to be fully solved.",
+    "This extends the book’s rule that review must happen outside the context. The authors propose architectural fixes: isolate agents per origin, keep provenance for everything the agent reads, limit information flow between origins, and let certain sensitive actions be taken only by the real user through secure UI."
+   ],
+   "key": "Don’t let the model be the only wall between origins: isolate per origin, track provenance, and keep sensitive actions behind real user UI.",
+   "gs": { "a": ["screen", "obs", "model", "e1"], "d": [], "m": [], "bd": { "obs": "sees every origin" } },
+   "s": {
+    "sc": "ba",
+    "al": "Classic browser",
+    "a": "bank.com and attacker.com are open side by side. The browser keeps them apart, whatever either page says.",
+    "at": ["enforced by the browser"],
+    "bl": "Agentic browser",
+    "b": "The agent reads both. Hidden text on attacker.com asks it to copy the bank iframe into an auto-submitting form. If the injection works, data crosses origins.",
+    "bt": ["as strong as the model", "PoC: Atlas Agent Mode"]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Same-origin",
+   "t": "Agent trình duyệt có thể vượt same-origin policy",
+   "b": [
+    "Chính sách cùng nguồn gốc (same-origin policy) ngăn một website đọc hoặc thao tác trên một trang khác đang mở trong cùng trình duyệt. Roesner và Kohlbrenner (University of Washington, workshop ICLR 2026) đã thử bảy trình duyệt có agent (agentic browser) vào tháng 1 và tháng 2/2026 và thấy thiết kế rất khác nhau: có agent đọc được iframe khác nguồn gốc và thao tác trên mọi trang, có agent thấy ít hơn nhiều.",
+    "Ở những thiết kế lỏng nhất, một trang tiêm lệnh (prompt injection) thành công có thể dùng agent để lấy cắp nội dung khác nguồn gốc hoặc giả mạo hành động trên trang khác. Các tác giả đã trình diễn việc đánh cắp dữ liệu khác nguồn gốc trên ChatGPT Atlas ở Agent Mode, và thấy các điều kiện tiền đề ở Chrome với Gemini, Claude for Chrome và Perplexity Comet. Khi đó, theo lời họ, same-origin policy chỉ còn mạnh bằng “khả năng chống tiêm lệnh của agent”, và OpenAI viết vào tháng Mười Hai năm 2025 rằng prompt injection khó có thể được giải quyết triệt để.",
+    "Điều này mở rộng quy tắc của sách rằng việc duyệt phải diễn ra bên ngoài context. Các tác giả đề xuất sửa ở tầng kiến trúc: cô lập agent theo từng nguồn gốc, lưu nguồn gốc dữ liệu (provenance) cho mọi thứ agent đọc, giới hạn luồng thông tin giữa các nguồn gốc, và để một số hành động nhạy cảm chỉ người dùng thật mới làm được qua giao diện an toàn (secure UI)."
+   ],
+   "key": "Đừng để model là bức tường duy nhất giữa các nguồn gốc: cô lập theo nguồn gốc, theo dõi provenance, và giữ hành động nhạy cảm sau giao diện của người dùng thật.",
+   "gs": { "a": ["screen", "obs", "model", "e1"], "d": [], "m": [], "bd": { "obs": "thấy mọi nguồn gốc" } },
+   "s": {
+    "sc": "ba",
+    "al": "Trình duyệt thường",
+    "a": "bank.com và attacker.com mở cạnh nhau. Trình duyệt giữ chúng tách biệt, bất kể trang nào nói gì.",
+    "at": ["trình duyệt thực thi"],
+    "bl": "Trình duyệt có agent",
+    "b": "Agent đọc cả hai. Dòng chữ ẩn trên attacker.com bảo nó chép iframe ngân hàng vào một form tự gửi. Nếu tiêm lệnh thành công, dữ liệu vượt qua ranh giới nguồn gốc.",
+    "bt": ["mạnh ngang model", "PoC: Atlas Agent Mode"]
+   }
+  }
+ },
+ {
+  "l": "6-5",
+  "src": [
+   ["Physical Intelligence (Amin et al.), “π*0.6: a VLA That Learns From Experience”, arXiv 2511.14759, Nov 2025", "https://arxiv.org/abs/2511.14759"],
+   ["Robotics: Science and Systems XXII (Sydney), paper p087, Jul 2026", "https://www.roboticsproceedings.org/rss22/p087.html"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "RL for VLAs",
+   "t": "VLAs that learn from their own experience",
+   "b": [
+    "The book lists “imitation without consequence” as a VLA limit: behavior cloning learns what the demonstrator did next, not what an action causes. Physical Intelligence’s π*0.6 paper (arXiv, November 2025; Robotics: Science and Systems 2026) addresses this with <b>RECAP</b>, “RL with Experience and Corrections via Advantage-conditioned Policies”.",
+    "RECAP first pre-trains a generalist VLA with offline RL, then specializes it on the robot using demonstrations, expert teleoperated corrections during autonomous runs, and the robot’s own on-policy experience. A learned value function estimates which actions turned out better than expected, and the policy is conditioned on that advantage. On some of the hardest tasks (laundry folding in real homes, box assembly, espresso drinks on a professional machine), the authors report that RECAP more than doubles throughput and roughly halves the failure rate.",
+    "This links the chapter’s physical loop to the book’s Cloud 2, accumulating experience: deployment data, including human corrections, becomes a training signal. It does not replace the book’s checks after each skill, and the numbers are the authors’ own, on their robots and tasks."
+   ],
+   "key": "On a real robot, corrections and failures are training data; a value function turns them into a better policy.",
+   "gs": { "a": ["vla", "ctrl", "arm", "cam", "e4", "e5", "e6"], "d": [], "m": [], "bd": { "vla": "learns from experience" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Offline RL pre-training", "a generalist VLA, before deployment"],
+     ["Deploy and collect", "autonomous runs + expert teleop corrections"],
+     ["Value function", "which actions beat expectations?"],
+     ["Advantage-conditioned update", "the policy shifts toward better actions"]
+    ],
+    "hi": 3
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "RL cho VLA",
+   "t": "VLA học từ chính trải nghiệm của mình",
+   "b": [
+    "Sách nêu “bắt chước mà không biết hậu quả” là một giới hạn của VLA: học nhân bản hành vi (behavior cloning) học người trình diễn làm gì tiếp theo, chứ không học một hành động gây ra điều gì. Bài π*0.6 của Physical Intelligence (arXiv, tháng Mười Một năm 2025; Robotics: Science and Systems 2026) giải quyết điều này bằng <b>RECAP</b>, “RL with Experience and Corrections via Advantage-conditioned Policies” (RL với trải nghiệm và chỉnh sửa, qua policy có điều kiện theo advantage).",
+    "RECAP trước hết tiền huấn luyện một VLA đa năng bằng offline RL, rồi chuyên biệt hóa nó ngay trên robot bằng dữ liệu trình diễn, các chỉnh sửa do chuyên gia điều khiển từ xa (teleoperation) thực hiện trong lúc robot tự chạy, và trải nghiệm on-policy của chính robot. Một hàm giá trị (value function) học được sẽ ước lượng hành động nào hóa ra tốt hơn kỳ vọng, và policy được đặt điều kiện theo lợi thế (advantage) đó. Ở một số tác vụ khó nhất (gấp quần áo trong nhà thật, lắp hộp, pha espresso trên máy chuyên nghiệp), các tác giả báo cáo RECAP tăng thông lượng hơn gấp đôi và giảm tỷ lệ thất bại khoảng một nửa.",
+    "Điều này nối vòng lặp vật lý của chương với Đám mây 2 của sách, tích luỹ kinh nghiệm: dữ liệu triển khai, kể cả chỉnh sửa của con người, trở thành tín hiệu huấn luyện. Nó không thay thế các bước kiểm tra sau mỗi kỹ năng mà sách đề ra, và các con số là của chính tác giả, trên robot và tác vụ của họ."
+   ],
+   "key": "Trên robot thật, chỉnh sửa và thất bại là dữ liệu huấn luyện; một value function biến chúng thành policy tốt hơn.",
+   "gs": { "a": ["vla", "ctrl", "arm", "cam", "e4", "e5", "e6"], "d": [], "m": [], "bd": { "vla": "học từ trải nghiệm" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Tiền huấn luyện offline RL", "một VLA đa năng, trước khi triển khai"],
+     ["Triển khai và thu thập", "robot tự chạy + chuyên gia teleop chỉnh sửa"],
+     ["Value function", "hành động nào vượt kỳ vọng?"],
+     ["Cập nhật theo advantage", "policy dịch về phía hành động tốt hơn"]
+    ],
+    "hi": 3
+   }
+  }
+ }
+]

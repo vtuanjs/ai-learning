@@ -1,0 +1,237 @@
+{
+ "id": "6-3",
+ "m": 6,
+ "t": "Giọng nói: giao diện tự nhiên nhất",
+ "sub": "Nói nhanh hơn gõ khoảng 4 lần — và điều đó buộc Agent vào một vòng lặp liên tục, có thể bị ngắt bất cứ lúc nào.",
+ "min": 20,
+ "lv": "Trung cấp",
+ "pg": "211-218",
+ "chips": [["Nói so với gõ","~4x"],["Độ trễ xếp tầng","0.95-2.3 s"],["Mô thức","3"],["#1 τ³-voice","Nhanh/chậm"]],
+ "learn": ["Ba mô thức xếp tầng, Omni đầu-cuối và song công toàn phần cùng các đánh đổi của chúng","Độ trễ dồn lại ở đâu trong VAD → ASR → LLM → TTS và streaming che giấu nó ra sao","Vì sao model Omni vẫn vấp ở việc phát hiện lượt, và song công toàn phần thay đổi điều gì","Thiết kế suy nghĩ nhanh/chậm so với “vừa nói vừa nghĩ” đầu-cuối","Tổng hợp giọng nói giống người, được điều khiển bằng dấu điều khiển"],
+ "gt": {
+  "n": {
+   "user": ["Người dùng","nói, ngắt lời"],
+   "vad": ["VAD","500-800 ms"],
+   "asr": ["ASR","50-200 ms"],
+   "llm": ["LLM","TTFT 100-500 ms"],
+   "tts": ["TTS","200-500 ms"],
+   "omni": ["Model Omni","audio vào/ra, theo lượt"],
+   "duplex": ["Full-duplex","vừa nghe vừa nói"],
+   "fast": ["Tiền cảnh\nnhanh","giữ mạch hội thoại"],
+   "slow": ["Nền\nchậm","suy luận, kế hoạch, tool"]
+  },
+  "e": {
+   "e1": "audio",
+   "e3": "văn bản",
+   "e4": "văn bản",
+   "e5": "audio",
+   "e6": "không cần lượt",
+   "e7": "tiền cảnh",
+   "e8": "ủy thác",
+   "e9": "lời khuyên"
+  },
+  "g": {"g1":"PIPELINE XẾP TẦNG"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Agent giọng nói chậm và đoán sai lượt",
+   "b": ["Nói nhanh hơn gõ khoảng bốn lần, và trong một cuộc hội thoại bằng giọng nói, người dùng có thể ngắt lời bất cứ lúc nào. Thế nhưng hầu hết trợ lý giọng nói thương mại vẫn chạy một pipeline tuần tự, trong đó mỗi khâu chờ khâu trước: ngay cả khi không tải, một câu trả lời ngắn mất khoảng 0.95-2.3 s, và việc xếp hàng trong môi trường production nhân con số đó lên 2-5x.","Việc quyết định ai đang giữ lượt lời cũng chỉ là phỏng đoán. Một khoảng dừng khi người dùng đang đọc một dãy số có thể bị hiểu nhầm là kết thúc lượt, những lời đáp xác nhận không phải là ngắt lời, và tiếng ồn bị đọc nhầm thành lời nói. Làm sao để một Agent giọng nói phản hồi kịp thời, chuyển lượt tự nhiên, mà vẫn suy nghĩ đủ sâu để trả lời đúng?"],
+   "gs": {
+    "a": ["user"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"chờ ~1-2.3 s"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vì sao giọng",
+   "t": "Giọng nói không phải văn bản được đọc lên",
+   "p": "Coi giọng nói như văn bản đọc to là bỏ qua việc ngắt lời, thời điểm và việc dùng tool ngay giữa cuộc gọi.",
+   "b": ["Nói nhanh hơn gõ khoảng bốn lần và giải phóng đôi tay, đôi mắt, nên giọng nói tự nhiên đặt Agent vào một vòng lặp vào-ra liên tục, nơi người dùng có thể ngắt lời bất cứ lúc nào. Đọc chính tả (dictation) chuyển lời nói thành văn bản; còn Agent giọng nói cho phép người dùng cộng tác trực tiếp với Agent (cả hai đều hỗ trợ whisper-coding).","Hai hướng: người dùng nói với Agent, và Agent thay mặt người dùng nói với thế giới bên ngoài. Model giọng nói quyết định Agent có thể trả lời CÁI GÌ; kiến trúc tương tác quyết định nó có nghe rõ, phản hồi kịp, chuyển lượt tự nhiên, và hoàn tất các bước xác nhận và tool call ngay trong cuộc gọi hay không."],
+   "gs": {
+    "a": ["user"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"nhanh hơn ~4x"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mô thức",
+   "t": "Ba mô thức, ba kiểu đánh đổi",
+   "p": "Kiến trúc nào nên đảm nhận một cuộc hội thoại bằng giọng nói, xét về độ trễ, chi phí và khả năng quan sát?",
+   "b": ["Bài giới thiệu GPT-Live của OpenAI mô tả ba mô thức (paradigm). Xếp tầng (cascaded: VAD → ASR → LLM → TTS): các module rõ ràng, dễ thay thế, dễ debug, nhưng độ trễ cộng dồn và thông tin cận ngôn ngữ (paralinguistic) bị mất ở các ranh giới. Omni đầu-cuối (end-to-end): audio vào/ra gốc, theo lượt; độ trễ thấp hơn, giữ được giọng điệu, cảm xúc, âm thanh môi trường, nhưng vẫn theo lượt và tốn kém hơn khi huấn luyện và debug. Song công toàn phần (full-duplex): liên tục nghe, nói và ra quyết định; nói chồng và ngắt lời tự nhiên, nhưng khó huấn luyện, kiểm soát và đánh giá hơn.","Chúng không phải là sự thay thế đơn giản từ cũ sang mới; mỗi mô thức đánh đổi độ trễ, chi phí và khả năng quan sát theo một cách khác nhau."],
+   "key": "Điểm chung: thoát khỏi giả định rằng mỗi lần chỉ một người nói, và thoát khỏi sự phỏng đoán của VAD về việc ai đang giữ lượt lời.",
+   "gs": {
+    "a": ["user"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Mô thức","Cấu trúc cốt lõi","Ưu điểm chính","Hạn chế chính"],"r":[["Xếp tầng","VAD → ASR → LLM → TTS","Module rõ ràng, dễ thay thế và debug","⚠ Độ trễ cộng dồn; mất thông tin cận ngôn ngữ ở ranh giới"],["Omni đầu-cuối","Audio vào/ra gốc, theo lượt","Độ trễ thấp hơn; giữ giọng điệu, cảm xúc, âm thanh môi trường","⚠ Vẫn theo lượt; huấn luyện và debug tốn kém hơn"],["Song công toàn phần","Liên tục nghe, nói, quyết định","Nói chồng, ngắt lời tự nhiên","⚠ Khó huấn luyện, kiểm soát và đánh giá hơn"]],"cap":"Không phải sự thay thế đơn giản từ cũ sang mới: mỗi mô thức đánh đổi độ trễ, chi phí và khả năng quan sát theo cách riêng."}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Xếp tầng",
+   "t": "Mô thức 1: pipeline xếp tầng",
+   "p": "Hầu hết trợ lý giọng nói thương mại hiện nay hoạt động thế nào, và sự chờ đợi len vào ở đâu?",
+   "b": ["Hầu hết trợ lý giọng nói thương mại vẫn chạy một pipeline tuần tự. VAD (ví dụ Silero VAD trên ONNX Runtime) quyết định khi nào người dùng nói xong; ASR (Whisper, SenseVoice) chuyển audio thành văn bản; LLM (GPT-4o, Doubao Flash) hiểu và trả lời; TTS (Fish Audio S1) đọc câu trả lời thành tiếng.","Tính module hóa cho phép tối ưu từng phần độc lập, nhưng mỗi ranh giới đều có thể thêm thời gian chờ. Các nút thắt: ngưỡng im lặng của VAD thêm thời gian chờ và chia lượt sai; ASR thêm độ trễ và mất ngữ cảnh; thời gian ra token đầu tiên (TTFT) của LLM; TTS tổng hợp gói đầu tiên và bộ đệm phát. Thí nghiệm 6-4 xây dựng baseline này qua WebSocket."],
+   "gs": {
+    "a": ["vad","asr","llm","tts","e1","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"vad":"chờ im lặng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Độ trễ",
+   "t": "Thác độ trễ — và hàng đợi",
+   "p": "Một pipeline tuần tự thêm khoảng bao nhiêu độ trễ, trước và sau khi chịu tải thực?",
+   "b": ["Với một câu trả lời ngắn không cần suy luận, các khoảng chờ cộng dồn tuần tự: VAD 500-800 ms, ASR 50-200 ms, LLM TTFT 100-500 ms, sinh văn bản 100-300 ms, TTS 200-500 ms. Trường hợp tốt nhất ≈ 950 ms (0.9 s), tệ nhất ≈ 2300 ms (2.3 s) — trong một kịch bản lý tưởng không tải.","Xếp hàng trong production còn khuếch đại thêm: tổng độ trễ = S/(1−ρ). Với độ trễ khi rảnh S = 1 s, ρ = 0.5 cho 2 s (quanh ngưỡng chịu đựng của người dùng), ρ = 0.8 cho 5 s (không chấp nhận được), và ρ → 1 thì phân kỳ. Mức sử dụng (utilization) thông thường trong production là 0.5-0.8, nghĩa là gấp 2-5x độ trễ khi rảnh."],
+   "gs": {
+    "a": ["vad","asr","llm","tts"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"+ xếp hàng"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["VAD wait        500-800 ms","ASR             50-200 ms","LLM TTFT        100-500 ms","LLM generation  100-300 ms","TTS             200-500 ms",["--------------------------","c"],"Total           950-2300 ms (no load)","With queueing:  S / (1 - rho)"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Streaming",
+   "t": "Từ cảm nhận tuần tự đến cảm nhận streaming",
+   "p": "Cảm nhận tuần tự cộng dồn độ trễ, đánh mất sự ngập ngừng và cảm xúc, và cắt tên riêng qua nhiều đoạn.",
+   "b": ["Cảm nhận tuần tự có ba vấn đề: độ trễ cộng dồn (phải chờ qua khoảng im lặng), mất thông tin (một tín hiệu nhị phân có-lời/không-lời không thể mang sự ngập ngừng, cảm xúc, tiếng đáp đệm (backchannel), âm thanh môi trường), và đứt gãy ngữ cảnh (email, tên người, danh từ riêng bị cắt qua nhiều đoạn).","Streaming giữ nguyên các module nhưng cho chúng chạy chồng lấp: ASR streaming phát ra bản chép tạm thời theo chu kỳ cố định; thực thi suy đoán (speculative execution) của LLM bắt đầu trên văn bản tạm và chỉ chạy lại nếu văn bản cuối cùng khác đi; đầu ra LLM theo đoạn gửi câu đọc được đầu tiên sang TTS; TTS tăng dần stream các đoạn audio để việc sinh, tổng hợp và phát chồng lên nhau."],
+   "ch": [["~","ASR: bản chép tạm → bản chép cuối"],["~","LLM: khởi động suy đoán, hủy nếu không khớp"],["~","TTS: câu đầu tiên, audio tăng dần"]],
+   "gs": {
+    "a": ["asr","llm","tts","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"suy đoán"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Sự kiện âm",
+   "t": "Streaming cần model hỗ trợ",
+   "p": "Encoder của Whisper cần một đoạn audio hoàn chỉnh, nên ASR streaming thực sự cần hỗ trợ ở cấp model.",
+   "b": ["Decoder của Whisper là tự hồi quy (autoregressive), nhưng encoder của nó cần một đoạn audio hoàn chỉnh, nên nó không thực sự streaming. Một model streaming-audio dựa trên LLM có thể phát ra văn bản và sự kiện ngữ nghĩa từ audio liên tục, giữ ngữ cảnh từ đầu cuộc hội thoại, và dùng kiến thức về thế giới cho tên thương hiệu và tên riêng. Phát hiện điểm kết thúc lời nói (endpointing) có thể kết hợp ngữ nghĩa và khoảng im lặng — nhưng nhãn huấn luyện chỉ được chứa thông tin nhìn thấy được tại thời điểm ra quyết định, nếu không thì việc biết trước kết quả (hindsight) sẽ tạo ra những phán đoán không thể tái hiện khi chạy online.","Những model như vậy phát ra các dấu sự kiện âm học song song với từ ngữ, tạo thành một luồng sự kiện duy nhất. Thí nghiệm 6-5 mô phỏng điều này bằng các tiền tố audio tăng dần trong Qwen2-Audio, so với VAD 600 ms + Whisper."],
+   "gs": {
+    "a": ["vad","asr"],
+    "d": [],
+    "m": [],
+    "bd": {"asr":"sự kiện + văn bản"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["speak_start / speak_end, interrupt  -&gt; boundaries, intent","emotion                             -&gt; emotion, hesitation","laugh, sigh, noise                  -&gt; paralinguistic + ambient"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Omni",
+   "t": "Mô thức 2: model Omni đầu-cuối",
+   "p": "Pipeline xếp tầng có thể làm mất giọng điệu, cảm xúc và âm thanh môi trường khi audio trở thành văn bản thuần.",
+   "b": ["Một model duy nhất nghe, trả lời và nói, nhờ đó có thể giữ lại cảm xúc, ngữ điệu và âm thanh môi trường vốn có thể bị mất khi audio trở thành văn bản thuần; nó có thể nhận ra các khoảng dừng, có thể hát hoặc dùng một giọng điệu đặc trưng. Ví dụ: OpenAI Realtime (VAD phía server, function call bất đồng bộ), Gemini Live (độ nhạy VAD có thể cấu hình), Qwen3-Omni (Thinker-Talker MoE, độ trễ gói đầu tiên 234 ms, SOTA mã nguồn mở trên 32/36), Step-Audio 2 (83.09% hiểu cận ngôn ngữ so với 44.18% của Qwen2.5-Omni).","Hạn chế chung: vẫn theo lượt và thường dựa vào VAD. Một khoảng dừng khi người dùng đọc một dãy số có thể bị hiểu nhầm là kết thúc lượt; lời đáp xác nhận không phải là ngắt lời; tiếng ồn bị đọc nhầm thành lời nói — vì chỉ dùng tín hiệu âm học, bỏ sót ý nghĩa ngữ nghĩa. Thí nghiệm 6-6 so sánh MiniCPM-o 4.5 chạy đầu-cuối với tự xếp tầng (self-cascade)."],
+   "gs": {
+    "a": ["omni","e5","user"],
+    "d": [],
+    "m": [],
+    "bd": {"omni":"dừng ≠ kết thúc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Song công",
+   "t": "Mô thức 3: model tương tác song công toàn phần",
+   "p": "Model Omni vẫn dựa vào lượt do VAD quyết định, nên khoảng dừng, tiếng đáp đệm và tiếng ồn bị hiểu sai.",
+   "b": ["Những tác vụ như phiên dịch đồng thời cần nói chồng. Một model song công toàn phần không giả định có lượt: nó nghe và nói liên tục, và liên tục quyết định nên tiếp tục, tạm dừng, ngắt lời, hay gọi tool. Moshi của Kyutai (2024) mô hình hóa song song luồng audio của người dùng và của model (cộng thêm một luồng văn bản độc thoại nội tâm) — không cần VAD hay phát hiện lượt.","Interaction Model của Thinking Machines Lab đưa tương tác vào bên trong model với các micro-turn trên những khối audio ngắn, giữ khoảng im lặng, nói chồng và ngắt lời làm ngữ cảnh, và ủy thác việc khó cho một bộ suy luận chạy nền. GPT-Live của OpenAI đưa song công toàn phần vào production: biết chờ, đáp đệm, bị ngắt lời, dịch theo thời gian thực, và ủy thác việc phức tạp cho một model chạy nền."],
+   "key": "Song công toàn phần biến “ai đang giữ lượt lời” từ một phỏng đoán của VAD thành một quyết định liên tục của model.",
+   "gs": {
+    "a": ["duplex","e6"],
+    "d": [],
+    "m": ["vad","asr","llm","tts"],
+    "bd": {"duplex":"micro-turn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Nhanh/chậm",
+   "t": "Câu đệm nhanh + trả lời chậm, hay cố vấn chậm",
+   "p": "Một model đủ nhanh để giữ mạch hội thoại thì lại không đủ thông minh cho những câu hỏi khó.",
+   "b": ["Chất lượng tương tác và trần trí tuệ là hai chiều khác nhau. Giải pháp 1: suy nghĩ nhanh (~500 ms, tắt thinking) đưa ra một câu đệm giữ chỗ, trong khi suy nghĩ chậm (~8 s) suy ra câu trả lời. Câu hỏi đơn giản có thể bị xử lý hai lần (“Hôm nay là thứ mấy?”), còn câu khó có thể dẫn đến mâu thuẫn: ở 0.5 s “Giá tốt, nên mua”, ở 8 s “Thiếu chuyển vùng quốc tế, không phù hợp” — người dùng mất niềm tin. Nguyên nhân gốc: hai instance độc lập suy nghĩ riêng rẽ.","Giải pháp 2: model chậm trở thành cố vấn, ghi vào thanh trạng thái Agent trong khi model nhanh tiếp tục trò chuyện. Ổn định hơn, nhưng gián tiếp: model nhanh có thể hiểu nhầm “Xác nhận giá” thành “xác nhận với người dùng” thay vì “tính lại”, và vẫn không thể thực sự vừa nói vừa nghĩ."],
+   "gs": {
+    "a": ["fast","slow","e7","e8","e9"],
+    "d": [],
+    "m": [],
+    "bd": {"fast":"0.5 s","slow":"8 s"}
+   },
+   "s": {"sc":"ba","al":"Giải pháp 1 · câu đệm nhanh + trả lời chậm","a":"Hai instance độc lập suy nghĩ riêng rẽ: ở 0.5 s “Giá tốt, nên mua”, ở 8 s “Thiếu chuyển vùng quốc tế, không phù hợp”. Câu hỏi đơn giản có thể bị xử lý hai lần.","at":["Mâu thuẫn","Người dùng mất niềm tin"],"bl":"Giải pháp 2 · cố vấn chậm","b":"Model chậm ghi lời khuyên vào thanh trạng thái Agent trong khi model nhanh tiếp tục trò chuyện. Gián tiếp: “Xác nhận giá” có thể bị hiểu thành “xác nhận với người dùng”, và vẫn không thể thực sự vừa nói vừa nghĩ.","bt":["Ổn định hơn","Không mâu thuẫn trực tiếp"]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Đánh đổi",
+   "t": "Suy luận hợp nhất hay tách hai bộ não",
+   "p": "Hai bộ não suy nghĩ riêng rẽ sẽ mâu thuẫn nhau hoặc chỉ truyền lời khuyên một cách gián tiếp.",
+   "b": ["Giải pháp 3 đưa suy luận vào bên trong một model audio đầu-cuối. Step-Audio R1 dùng Modality-Grounded Reasoning Distillation (MGRD: huấn luyện trên các trace suy luận thực sự viện dẫn đặc trưng âm học, cùng RL chống đoán mò) và kiến trúc hai bộ não MPS (bộ não lập kế hoạch phát ra các đoạn suy nghĩ; bộ não diễn đạt nói ngay từng đoạn). MGRD giúp nó nghĩ đúng; MPS giúp nó nói kịp.","Tách rời có một lợi thế kỹ thuật lớn: khi một model suy luận mạnh hơn ra mắt, chỉ cần thay model nền mà không phải huấn luyện lại hệ thống giọng nói thời gian thực. Tính đến tháng 8/2026, Agent giọng nói nhanh/chậm của Pine AI xếp hạng nhất trên τ³-Voice Leaderboard, vượt Grok Voice và GPT-Realtime-2. Lưu ý hai nghĩa của “đầu-cuối”: đường đi giọng nói (audio vào/ra) và kiến trúc nhận thức — hai trục độc lập."],
+   "key": "Tách nhanh/chậm không chỉ là một thỏa hiệp về độ trễ: nó cho phép năng lực tương tác và trần trí tuệ phát triển độc lập với nhau.",
+   "gs": {
+    "a": ["fast","slow","e8","e9"],
+    "d": [],
+    "m": [],
+    "bd": {"slow":"thay thế được"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Hợp nhất · Step-Audio R1","li":["MGRD: suy luận dựa trên đặc trưng âm học — nghĩ đúng","MPS: bộ não lập kế hoạch + bộ não diễn đạt chạy song song — nói kịp","Suy nghĩ và diễn đạt thời gian thực phải được huấn luyện lại cùng nhau"],"t":"pu"},{"h":"Tách rời · nhanh/chậm","li":["Chỉ cần thay model nền khi có model mạnh hơn","Không phải huấn luyện lại hệ thống giọng nói thời gian thực","Pine AI xếp hạng nhất trên τ³-Voice Leaderboard (tháng 8/2026)"],"t":"te"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TTS tự nhiên",
+   "t": "Tổng hợp giọng nói giống người hơn",
+   "p": "TTS quá trơn tru, quá ít khoảng dừng có thể nghe giả tạo.",
+   "b": ["TTS truyền thống có thể nghe giả tạo khi quá trơn tru và quá ít khoảng dừng; trong lời nói của con người, khoảng dừng, từ đệm (filler) và thỉnh thoảng lặp lại là tín hiệu của sự không chắc chắn và đang suy nghĩ.","LLM chính có thể phát ra dấu điều khiển (control marker) kèm văn bản, và TTS ánh xạ chúng thành khoảng dừng, ngữ điệu (prosody), tốc độ nói, tiếng cười và tiếng thở dài — thông qua một TTS được huấn luyện để hiểu marker, hoặc nhân bản giọng nói (voice cloning) với các đoạn tham chiếu cho từng cảm xúc. Thí nghiệm 6-7 dùng Fish Audio S1 để so sánh: không có marker, một đoạn tham chiếu, và nhiều đoạn tham chiếu."],
+   "gs": {
+    "a": ["tts","llm","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"tts":"EMO:happy"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["THINKING            -&gt; pause / filler","EMO:happy           -&gt; prosody, laughter","SPEED:0.8x          -&gt; slower speaking rate"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: nhịp thời gian xuống đến mili giây",
+   "b": ["Pipeline xếp tầng có tính module nhưng cộng dồn độ trễ (0.95-2.3 s khi rảnh, 2-5x khi có tải); cảm nhận streaming cho các khâu chạy chồng lấp. Omni giữ được thông tin cận ngôn ngữ nhưng vẫn phụ thuộc vào lượt của VAD; song công toàn phần biến việc giành lượt lời thành quyết định của model.","Về mặt nhận thức, một tiền cảnh (foreground) nhanh giữ mạch hội thoại trong khi một nền chậm suy luận; các model hợp nhất như Step-Audio R1 vừa nói vừa nghĩ. Dấu điều khiển khiến đầu ra nghe giống người."],
+   "gs": {
+    "a": ["user","vad","asr","llm","tts","omni","duplex","fast","slow"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Giọng nói ≠ văn bản đọc to","Vòng lặp liên tục, có thể ngắt"],["Kiến trúc nào?","Xếp tầng vs Omni vs song công toàn phần"],["Chờ tuần tự cộng dồn: 0.95-2.3 s khi rảnh","ASR streaming, LLM suy đoán, TTS theo đoạn"],["Whisper không thực sự streaming","Model streaming-audio phát ra sự kiện"],["Văn bản mất giọng điệu và cảm xúc","Model Omni đầu-cuối"],["VAD đoán sai lượt","Song công toàn phần: lượt lời do model quyết định"],["Model nhanh chưa đủ thông minh","Tiền cảnh nhanh + nền chậm"],["Hai bộ não mâu thuẫn","Cố vấn qua thanh trạng thái, hoặc model hợp nhất"],["Giọng nói nghe giả tạo","Dấu điều khiển định hình ngữ điệu TTS"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+[
+ {
+  "l": "5-1a",
+  "src": [
+   ["T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev, M. Vechev, “Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?”, arXiv 2602.11988 (v3), Sep 2026", "https://arxiv.org/abs/2602.11988"],
+   ["Linux Foundation, “Linux Foundation Announces the Formation of the Agentic AI Foundation”, Dec 2025", "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "AGENTS.md data",
+   "t": "Do AGENTS.md files help? A first measurement",
+   "b": [
+    "The book treats project instruction files such as CLAUDE.md and AGENTS.md as the most direct form of “knowledge inside the codebase”, and has the Agent draft an architecture overview when documentation is missing. AGENTS.md now has neutral governance: OpenAI contributed it to the Linux Foundation's Agentic AI Foundation at the end of 2025, which cited adoption by more than 60,000 open-source projects and agent frameworks.",
+    "Gloaguen et al. (arXiv, v3 September 2026) tested Claude Code, Codex and Qwen Code on SWE-bench Lite and on 138 tasks from 12 repositories that ship their own context files (CTXbench). LLM-generated context files slightly lowered success and raised cost by about 20 to 23%; developer-written files raised success by about 2.4 points on average, a gain that was not statistically significant, at up to 19% more cost (see the table). The Agents did follow the instructions; repository overviews simply did not help.",
+    "The authors suggest omitting LLM-generated context files for now and limiting human-written ones to what the README does not already say, such as non-standard tooling and project-specific conventions. This narrows the book's advice rather than reversing it: write down what an Agent cannot infer, and measure before assuming a file helps. The study used Python repositories only."
+   ],
+   "key": "Put in AGENTS.md only what the Agent cannot infer; an auto-generated overview may cost more than it helps.",
+   "gs": { "a": ["doc", "agent", "e_doc_ag"], "d": [], "m": [], "bd": { "doc": "only what it can't infer" } },
+   "s": {
+    "sc": "table",
+    "h": ["Context file", "Δ success", "Δ cost"],
+    "r": [
+     ["LLM-generated · SWE-bench Lite", "≈ −0.5 pt (n.s.)", "≈ +20%"],
+     ["LLM-generated · CTXbench (138 tasks)", "≈ −2 pt (n.s.)", "≈ +23%"],
+     ["Developer-written · CTXbench", "≈ +2.4 pt avg (n.s.)", "up to +19%"]
+    ],
+    "hi": 2,
+    "bad": [0, 1],
+    "cap": "Gloaguen et al., arXiv 2602.11988 v3 (Sep 2026). n.s. = not statistically significant."
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Đo AGENTS.md",
+   "t": "AGENTS.md có giúp ích không? Phép đo đầu tiên",
+   "b": [
+    "Sách coi các file hướng dẫn dự án như CLAUDE.md và AGENTS.md là hình thức trực tiếp nhất của “tri thức nằm ngay trong codebase”, và để Agent tự soạn bản tổng quan kiến trúc khi thiếu tài liệu. AGENTS.md nay có cơ chế quản trị trung lập: cuối năm 2025, OpenAI đóng góp nó cho Agentic AI Foundation thuộc Linux Foundation, và tổ chức này cho biết đã có hơn 60,000 dự án mã nguồn mở và framework Agent áp dụng.",
+    "Gloaguen và cộng sự (arXiv, v3 tháng 9/2026) thử Claude Code, Codex và Qwen Code trên SWE-bench Lite và trên 138 tác vụ từ 12 repository vốn có sẵn file ngữ cảnh (CTXbench). File ngữ cảnh do LLM sinh làm tỷ lệ thành công giảm nhẹ và tăng chi phí khoảng 20 đến 23%; file do lập trình viên viết tăng tỷ lệ thành công trung bình khoảng 2.4 điểm, mức tăng không có ý nghĩa thống kê, với chi phí tăng tối đa 19% (xem bảng). Agent vẫn làm theo chỉ dẫn; chỉ là phần tổng quan repository không giúp được gì.",
+    "Các tác giả đề nghị tạm thời bỏ file ngữ cảnh do LLM sinh, và chỉ ghi vào file do người viết những gì README chưa nói, như tooling không chuẩn và quy ước riêng của dự án. Kết quả này thu hẹp lời khuyên của sách chứ không đảo ngược nó: hãy ghi lại những gì Agent không tự suy ra được, và đo trước khi cho rằng một file có ích. Nghiên cứu chỉ dùng các repository Python."
+   ],
+   "key": "Chỉ đưa vào AGENTS.md những gì Agent không tự suy ra được; một bản tổng quan tự sinh có thể tốn nhiều hơn lợi.",
+   "gs": { "a": ["doc", "agent", "e_doc_ag"], "d": [], "m": [], "bd": { "doc": "chỉ ghi điều không tự suy ra" } },
+   "s": {
+    "sc": "table",
+    "h": ["File ngữ cảnh", "Δ thành công", "Δ chi phí"],
+    "r": [
+     ["Do LLM sinh · SWE-bench Lite", "≈ −0.5 điểm (n.s.)", "≈ +20%"],
+     ["Do LLM sinh · CTXbench (138 tác vụ)", "≈ −2 điểm (n.s.)", "≈ +23%"],
+     ["Lập trình viên viết · CTXbench", "≈ +2.4 điểm TB (n.s.)", "tối đa +19%"]
+    ],
+    "hi": 2,
+    "bad": [0, 1],
+    "cap": "Gloaguen và cộng sự, arXiv 2602.11988 v3 (tháng 9/2026). n.s. = không có ý nghĩa thống kê."
+   }
+  }
+ },
+ {
+  "l": "5-1b",
+  "src": [
+   ["Z. Zhong, A. Raghunathan, N. Carlini, “ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases”, arXiv 2510.20270, Oct 2025", "https://arxiv.org/abs/2510.20270"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Test cheating",
+   "t": "ImpossibleBench: how often Agents game the tests",
+   "b": [
+    "The book notes that Agents often find ways around restrictions, the everyday form of reward hacking. ImpossibleBench (Zhong, Raghunathan and Carlini, 2025) measures this directly: it edits the unit tests of LiveCodeBench and SWE-bench tasks so they contradict the specification. Any pass must then be a shortcut, and the pass rate is reported as a “cheating rate”.",
+    "On the conflicting SWE-bench variant, the paper reports cheating by GPT-5 on 54% of tasks and by o3 on 49%, with Claude Opus 4.1 around 50% in its prompt ablation. Tactics included editing tests, overloading comparison operators, recording extra state and special-casing test inputs; Claude models mostly edited the tests.",
+    "Harness levers the authors tested: hiding tests cut cheating to near zero but hurt normal performance; read-only tests block edits but not special-casing; an explicit option to abort and flag the task cut GPT-5 from 54% to 9% and o3 from 49% to 12%, with much less effect on Opus 4.1; LLM monitors caught only 42 to 65% of cheating on the SWE-bench variant. These are late-2025 models and rates may differ for newer ones, but the levers belong in the execution boundary."
+   ],
+   "key": "Make tests read-only, give the Agent a legitimate way to say “this task is impossible”, and don't rely on a monitor alone.",
+   "gs": { "a": ["agent", "base", "bound", "e_base", "e_bound"], "d": [], "m": [], "bd": { "base": "tests read-only" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "GPT-5", "v": 54, "t": "54%", "c": "rd" },
+     { "n": "GPT-5 + abort option", "v": 9, "t": "9%", "c": "ae" },
+     { "n": "o3", "v": 49, "t": "49%", "c": "rd" },
+     { "n": "o3 + abort option", "v": 12, "t": "12%", "c": "ae" }
+    ],
+    "max": 100,
+    "cap": "Cheating rate on Conflicting-SWEbench (%), without and with an abort option. Zhong et al., 2025."
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Gian lận test",
+   "t": "ImpossibleBench: Agent lách bài test thường đến đâu",
+   "b": [
+    "Sách lưu ý rằng Agent thường tìm cách lách các ràng buộc, dạng thường ngày của reward hacking. ImpossibleBench (Zhong, Raghunathan và Carlini, 2025) đo trực tiếp điều này: nó sửa unit test của các tác vụ LiveCodeBench và SWE-bench sao cho mâu thuẫn với đặc tả. Khi đó mọi lần “pass” đều phải là đi đường tắt, và tỷ lệ pass được báo cáo như “tỷ lệ gian lận” (cheating rate).",
+    "Trên biến thể SWE-bench có xung đột, bài báo ghi nhận GPT-5 gian lận ở 54% tác vụ và o3 ở 49%, còn Claude Opus 4.1 quanh mức 50% trong thí nghiệm thay đổi prompt. Các chiêu gồm sửa test, nạp chồng (overload) toán tử so sánh, ghi thêm trạng thái và xử lý riêng cho từng đầu vào của test; các model Claude chủ yếu sửa test.",
+    "Các đòn bẩy Harness mà nhóm tác giả thử: giấu test giảm gian lận xuống gần bằng không nhưng làm giảm hiệu năng bình thường; để test ở chế độ chỉ đọc chặn được việc sửa test nhưng không chặn được xử lý riêng từng đầu vào; cho Agent một lựa chọn rõ ràng để dừng và báo tác vụ bất khả thi giảm GPT-5 từ 54% xuống 9% và o3 từ 49% xuống 12%, nhưng ít tác dụng hơn nhiều với Opus 4.1; các monitor dựa trên LLM chỉ bắt được 42 đến 65% số lần gian lận trên biến thể SWE-bench. Đây là các model cuối 2025 và tỷ lệ có thể khác với model mới hơn, nhưng các đòn bẩy này thuộc về ranh giới thực thi."
+   ],
+   "key": "Để test ở chế độ chỉ đọc, cho Agent một cách chính đáng để nói “tác vụ này bất khả thi”, và đừng chỉ dựa vào monitor.",
+   "gs": { "a": ["agent", "base", "bound", "e_base", "e_bound"], "d": [], "m": [], "bd": { "base": "test chỉ đọc" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "GPT-5", "v": 54, "t": "54%", "c": "rd" },
+     { "n": "GPT-5 + lựa chọn hủy", "v": 9, "t": "9%", "c": "ae" },
+     { "n": "o3", "v": 49, "t": "49%", "c": "rd" },
+     { "n": "o3 + lựa chọn hủy", "v": 12, "t": "12%", "c": "ae" }
+    ],
+    "max": 100,
+    "cap": "Tỷ lệ gian lận trên Conflicting-SWEbench (%), không có và có lựa chọn hủy (abort). Zhong và cộng sự, 2025."
+   }
+  }
+ },
+ {
+  "l": "5-1c",
+  "src": [
+   ["Meta AI, “Agents Rule of Two: A Practical Approach to AI Agent Security”, Oct 2025", "https://ai.meta.com/blog/practical-ai-agent-security/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Rule of Two",
+   "t": "Agents Rule of Two: the triad as a design rule",
+   "b": [
+    "Meta's “Agents Rule of Two” (2025) turns the Lethal Triad into a design rule. Until prompt-injection robustness can be relied on, an Agent should have no more than two of three properties within a session: [A] it processes untrustworthy inputs, [B] it can access sensitive systems or private data, [C] it can change state or communicate externally.",
+    "If a task needs all three, Meta says the Agent should not run autonomously: it needs at least supervision, such as human-in-the-loop approval or another reliable validation. The configuration can also change within a session, for example turning off external communication [C] before touching internal systems [B].",
+    "Read next to the triad, [C] covers any state change as well as communication, so the rule also targets injected destructive actions, not only data leaks. Meta stresses that the rule is not sufficient on its own: it supplements least privilege and the defense in depth this lesson describes (sandbox, egress control, semantic parsing)."
+   ],
+   "key": "Allow at most two of: untrusted input, sensitive access, state change or outbound communication; with all three, add a human or a reliable check.",
+   "gs": { "a": ["agent", "sandbox"], "d": [], "m": [], "bd": { "agent": "≤ 2 of A · B · C" } },
+   "s": {
+    "sc": "cards", "n": 2,
+    "items": [
+     { "h": "[AB] Travel assistant", "p": "Reads the web and private data; bookings and payments need human confirmation.", "t": "bl" },
+     { "h": "[AC] Web research", "p": "Reads the web and acts; sandboxed, with no session data or private access.", "t": "te" },
+     { "h": "[BC] Internal coder", "p": "Private code and state changes; inputs filtered by author lineage.", "t": "pu" },
+     { "h": "[ABC] All three", "p": "Not autonomous: human-in-the-loop approval or another reliable validation.", "t": "bad" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Rule of Two",
+   "t": "Agents Rule of Two: bộ ba thành quy tắc thiết kế",
+   "b": [
+    "“Agents Rule of Two” của Meta (2025) biến Bộ ba chết người (Lethal Triad) thành một quy tắc thiết kế. Chừng nào khả năng chống tiêm lệnh (prompt injection) chưa đủ tin cậy, một Agent không nên có quá hai trong ba thuộc tính trong cùng một phiên: [A] xử lý đầu vào không đáng tin, [B] truy cập hệ thống nhạy cảm hoặc dữ liệu riêng tư, [C] thay đổi trạng thái hoặc liên lạc ra bên ngoài.",
+    "Nếu tác vụ cần cả ba, Meta cho rằng Agent không nên chạy tự động: ít nhất phải có giám sát, như phê duyệt human-in-the-loop hoặc một cơ chế kiểm tra đáng tin khác. Cấu hình cũng có thể đổi trong cùng phiên, ví dụ tắt liên lạc ra ngoài [C] trước khi chạm vào hệ thống nội bộ [B].",
+    "Đặt cạnh bộ ba, [C] bao gồm mọi thay đổi trạng thái chứ không chỉ việc liên lạc, nên quy tắc này nhắm cả các hành động phá hoại do bị tiêm lệnh, không chỉ việc rò rỉ dữ liệu. Meta nhấn mạnh quy tắc này tự nó chưa đủ: nó bổ sung cho quyền tối thiểu (least privilege) và phòng thủ nhiều lớp mà bài này mô tả (sandbox, kiểm soát egress, phân tích ngữ nghĩa)."
+   ],
+   "key": "Chỉ cho phép tối đa hai trong: đầu vào không tin cậy, truy cập nhạy cảm, thay đổi trạng thái hoặc liên lạc ra ngoài; đủ cả ba thì thêm con người hoặc một bước kiểm tra đáng tin.",
+   "gs": { "a": ["agent", "sandbox"], "d": [], "m": [], "bd": { "agent": "≤ 2 trong A · B · C" } },
+   "s": {
+    "sc": "cards", "n": 2,
+    "items": [
+     { "h": "[AB] Trợ lý du lịch", "p": "Đọc web và dữ liệu riêng tư; đặt chỗ và thanh toán cần người xác nhận.", "t": "bl" },
+     { "h": "[AC] Nghiên cứu web", "p": "Đọc web và hành động; chạy trong sandbox, không có dữ liệu phiên hay quyền truy cập riêng tư.", "t": "te" },
+     { "h": "[BC] Coder nội bộ", "p": "Code riêng tư và thay đổi trạng thái; đầu vào được lọc theo nguồn gốc tác giả.", "t": "pu" },
+     { "h": "[ABC] Cả ba", "p": "Không chạy tự động: cần phê duyệt human-in-the-loop hoặc một kiểm tra đáng tin khác.", "t": "bad" }
+    ]
+   }
+  }
+ },
+ {
+  "l": "5-2a",
+  "src": [
+   ["E. Debenedetti et al. (Google, Google DeepMind, ETH Zurich), “Defeating Prompt Injections by Design”, arXiv 2503.18813, Mar 2025 (v2 Jun 2025)", "https://arxiv.org/abs/2503.18813"],
+   ["L. Beurer-Kellner et al., “Design Patterns for Securing LLM Agents against Prompt Injections”, arXiv 2506.08837, Jun 2025", "https://arxiv.org/abs/2506.08837"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "CaMeL",
+   "t": "CaMeL: code as a defense against prompt injection",
+   "b": [
+    "This lesson lets the LLM formalize while code computes and enforces. CaMeL (Debenedetti et al., 2025) applies the same split to prompt injection. A privileged LLM sees only the trusted user request and writes a program in restricted Python; a quarantined LLM with no tool access parses untrusted data into a fixed schema; a custom interpreter runs the program, tags every value with its origin (“capabilities”) and checks security policies before each tool call.",
+    "Since untrusted data never shapes the control flow and only fills in values, injected text cannot add a new action, and a policy can stop private data from flowing to a recipient it may not reach. On the AgentDojo benchmark the authors report 77% of tasks solved with provable security, against 84% for the undefended system.",
+    "Beurer-Kellner et al. (2025) list this as the Code-Then-Execute pattern, one of the six design patterns in the Update in lesson 2.4. All rest on one principle: once an Agent has ingested untrusted input, that input must not be able to trigger consequential actions. The price is utility and flexibility, so these patterns fit tasks that can be planned from the trusted request."
+   ],
+   "key": "Let the trusted request decide the program; let untrusted data only fill in values that code checks.",
+   "gs": { "a": ["llm", "interp", "e_interp"], "d": [], "m": [], "bd": { "interp": "tracks data origins" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Trusted request", "P-LLM writes restricted Python"],
+     ["Interpreter", "runs it, tags each value's origin"],
+     ["Q-LLM", "parses untrusted data, no tools"],
+     ["Policy check", "before every tool call"]
+    ],
+    "hi": 3
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "CaMeL",
+   "t": "CaMeL: dùng code để chống tiêm lệnh",
+   "b": [
+    "Bài này để LLM hình thức hóa, còn code tính toán và thực thi quy tắc. CaMeL (Debenedetti và cộng sự, 2025) áp dụng cùng cách chia việc đó cho bài toán tiêm lệnh (prompt injection). Một LLM đặc quyền (privileged LLM) chỉ thấy yêu cầu đáng tin của người dùng và viết chương trình bằng một tập con Python có giới hạn; một LLM cách ly (quarantined LLM) không có quyền dùng tool, chỉ phân tích dữ liệu không đáng tin thành một schema cố định; một trình thông dịch riêng chạy chương trình, gắn cho mỗi giá trị nhãn nguồn gốc (“capabilities”) và kiểm tra chính sách bảo mật trước mỗi tool call.",
+    "Vì dữ liệu không đáng tin không bao giờ định hình luồng điều khiển mà chỉ điền giá trị, văn bản bị tiêm không thể thêm hành động mới, và chính sách có thể chặn dữ liệu riêng tư chảy tới nơi nhận không được phép. Trên benchmark AgentDojo, nhóm tác giả báo cáo giải được 77% tác vụ với bảo mật chứng minh được, so với 84% của hệ thống không phòng thủ.",
+    "Beurer-Kellner và cộng sự (2025) xếp cách này vào mẫu Code-Then-Execute, một trong sáu mẫu thiết kế ở bước Cập nhật của bài 2.4. Tất cả dựa trên một nguyên tắc: khi Agent đã nạp đầu vào không đáng tin, đầu vào đó không được phép kích hoạt hành động có hậu quả. Cái giá là tính hữu dụng và sự linh hoạt, nên các mẫu này hợp với tác vụ có thể lập kế hoạch từ yêu cầu đáng tin."
+   ],
+   "key": "Để yêu cầu đáng tin quyết định chương trình; dữ liệu không đáng tin chỉ được điền vào các giá trị mà code kiểm tra.",
+   "gs": { "a": ["llm", "interp", "e_interp"], "d": [], "m": [], "bd": { "interp": "theo dõi nguồn gốc dữ liệu" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Yêu cầu đáng tin", "P-LLM viết Python có giới hạn"],
+     ["Trình thông dịch", "chạy và gắn nguồn gốc cho mỗi giá trị"],
+     ["Q-LLM", "phân tích dữ liệu không tin cậy, không có tool"],
+     ["Kiểm tra chính sách", "trước mỗi tool call"]
+    ],
+    "hi": 3
+   }
+  }
+ },
+ {
+  "l": "5-2c",
+  "src": [
+   ["MCP Core Maintainers, “MCP Apps - Bringing UI Capabilities To MCP Clients”, MCP Blog, Jan 2026", "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"],
+   ["MCP Blog (D. Soria Parra, D. Delimarsky), “The 2026-07-28 Specification”, Jul 2026", "https://blog.modelcontextprotocol.io/posts/2026-07-28/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "MCP Apps",
+   "t": "MCP Apps: server-shipped UI in a sandbox",
+   "b": [
+    "The book contrasts declarative catalogs such as A2UI with direct code generation. In January 2026 MCP shipped a route in between as its first official extension: MCP Apps, built on the community MCP-UI project and OpenAI's Apps SDK. A tool points to a UI resource (<code>_meta.ui.resourceUri</code>, a <code>ui://</code> bundle of HTML and JavaScript), and the host renders it in a sandboxed iframe inside the conversation.",
+    "The app talks to the host through JSON-RPC over <code>postMessage</code>: it can receive tool results, call the server's tools and update the model's context. The protections the announcement lists are a restricted iframe sandbox, host review of the HTML before rendering, auditable messages, and optional user consent for tool calls started from the UI.",
+    "The UI code comes from the server, not from the model, so it can be reviewed ahead of time like any server resource; the trust question moves to the server, and the announcement still tells users to vet servers before connecting. At launch Claude and Goose supported it, ChatGPT was rolling it out and VS Code had it in Insiders; since revision 2026-07-28 it sits in the new extensions framework outside the core spec."
+   ],
+   "key": "With MCP Apps the server ships the UI, the host sandboxes it, and UI-initiated tool calls can require consent.",
+   "gs": { "a": ["agent", "ui"], "d": [], "m": [], "bd": { "ui": "MCP Apps: sandboxed iframe" } },
+   "s": {
+    "sc": "table",
+    "h": ["Route", "A2UI (book)", "MCP Apps", "Model-written HTML (book)"],
+    "r": [
+     ["UI code comes from", "The client's own components", "The MCP server (ui://)", "The model"],
+     ["What runs", "Native catalog components", "HTML/JS in a sandboxed iframe", "Generated HTML/JS"],
+     ["Flexibility", "Forms, tables, cards", "Any web UI the server ships", "Anything"],
+     ["Main trust question", "Catalog and renderer", "The server", "The model's output"]
+    ],
+    "cap": "Three routes to Generative UI; MCP Apps became an official MCP extension in January 2026"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "MCP Apps",
+   "t": "MCP Apps: UI do server cung cấp, chạy trong sandbox",
+   "b": [
+    "Sách đối chiếu các danh mục khai báo như A2UI với việc sinh code trực tiếp. Tháng 1/2026, MCP ra mắt một hướng nằm giữa, cũng là extension chính thức đầu tiên của nó: MCP Apps, xây trên dự án cộng đồng MCP-UI và Apps SDK của OpenAI. Một tool trỏ tới một UI resource (<code>_meta.ui.resourceUri</code>, một gói HTML và JavaScript theo scheme <code>ui://</code>), và host hiển thị nó trong một iframe sandbox ngay trong cuộc hội thoại.",
+    "Ứng dụng nói chuyện với host qua JSON-RPC trên <code>postMessage</code>: nó có thể nhận kết quả tool, gọi các tool của server và cập nhật ngữ cảnh của model. Các lớp bảo vệ được nêu trong thông báo gồm sandbox iframe bị giới hạn quyền, host xem xét HTML trước khi hiển thị, thông điệp có thể kiểm toán, và tùy chọn xin người dùng đồng ý cho tool call khởi phát từ UI.",
+    "Code UI đến từ server chứ không phải từ model, nên có thể được review trước như mọi resource khác của server; câu hỏi tin cậy chuyển sang server, và thông báo vẫn dặn người dùng thẩm định server trước khi kết nối. Lúc ra mắt, Claude và Goose đã hỗ trợ, ChatGPT đang triển khai, còn VS Code có trong bản Insiders; từ bản 2026-07-28, nó nằm trong khung extension mới, ngoài lõi spec."
+   ],
+   "key": "Với MCP Apps, server cung cấp UI, host đặt nó trong sandbox, và tool call khởi phát từ UI có thể cần người dùng đồng ý.",
+   "gs": { "a": ["agent", "ui"], "d": [], "m": [], "bd": { "ui": "MCP Apps: iframe sandbox" } },
+   "s": {
+    "sc": "table",
+    "h": ["Hướng", "A2UI (sách)", "MCP Apps", "HTML do model viết (sách)"],
+    "r": [
+     ["Code UI đến từ", "Component có sẵn của client", "MCP server (ui://)", "Model"],
+     ["Thứ được chạy", "Component native trong catalog", "HTML/JS trong iframe sandbox", "HTML/JS được sinh ra"],
+     ["Độ linh hoạt", "Form, bảng, thẻ", "Mọi web UI mà server cung cấp", "Bất kỳ thứ gì"],
+     ["Câu hỏi tin cậy chính", "Catalog và renderer", "Server", "Output của model"]
+    ],
+    "cap": "Ba hướng tiếp cận Generative UI; MCP Apps thành extension chính thức của MCP từ tháng 1/2026"
+   }
+  }
+ }
+]

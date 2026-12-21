@@ -1,0 +1,200 @@
+{
+ "id": "5-2a",
+ "m": 5,
+ "t": "Code cho tư duy và quy tắc",
+ "sub": "Để LLM hiểu và hình thức hóa, còn code thì tính toán và thực thi ràng buộc.",
+ "min": 14,
+ "lv": "Trung cấp",
+ "pg": "175-179",
+ "chips": [["Hướng áp dụng","6"],["Mục tiêu K&K",">90%"],["Quy tắc chính sách","5"],["Tầng bảo vệ","3"]],
+ "learn": ["Năng lực meta là gì và sáu hướng, từ trong ra ngoài, mà việc sinh code được áp dụng","Vì sao LLM nên hình thức hóa bài toán cho trình thông dịch, engine ký hiệu và solver","Sức mạnh của model và độ dày của harness đánh đổi với nhau thế nào","Vì sao quy tắc bằng ngôn ngữ tự nhiên và quy tắc được mã hóa bổ sung cho nhau","Bảo vệ ba tầng: quy tắc trong prompt, tham số checklist, kiểm tra phía server trên dữ liệu gốc (ground truth)"],
+ "gt": {
+  "n": {
+   "user": ["Người dùng","câu hỏi / yêu cầu"],
+   "llm": ["LLM","hiểu + hình thức hóa"],
+   "interp": ["Code\nInterpreter","sympy · constraint"],
+   "prompt": ["Quy tắc\ntrong prompt","giải thích · phương án"],
+   "tool": ["cancel_\nreservation","checklist expected_*"],
+   "gate": ["Kiểm tra\nphía server","quy tắc bằng code"],
+   "db": ["Cơ sở dữ liệu","dữ liệu gốc + đồng hồ"]
+  },
+  "e": {
+   "e_user": "ngôn ngữ tự nhiên",
+   "e_interp": "code",
+   "e_interp_back": "kết quả chính xác",
+   "e_prompt": "hiểu",
+   "e_tool": "gọi",
+   "e_db": "dữ kiện"
+  },
+  "g": {"g_srv":"PHÍA SERVER"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Suy luận bằng lời trừ nhầm số",
+   "b": ["Bài toán: 40 học sinh, 60% học toán, 45% học lý, 25% học cả hai. Có bao nhiêu em chỉ học lý? Suy luận bằng ngôn ngữ tự nhiên tính ra 24, 18, 10 rồi trừ nhầm từ số học toán: 24 − 10 = 14. Code tính only_phys = phys − both = 8, là đáp án đúng.","Phân công: LLM hiểu bài toán và viết code; trình thông dịch (interpreter) làm phần tính toán chính xác."],
+   "gs": {
+    "a": ["llm","e_interp","interp","e_interp_back"],
+    "d": [],
+    "m": [],
+    "bd": {"interp":"8 ✓","llm":"14 ✗ khi suy luận lời"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["math = int(40 * 0.60)   # 24","phys = int(40 * 0.45)   # 18","both = int(40 * 0.25)   # 10","only_phys = phys - both # 8","print(only_phys)        # 8 ✓"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Meta",
+   "t": "Code là một năng lực meta",
+   "p": "LLM hiểu bài toán nhưng không thể tin cậy để tính toán hay thực thi ràng buộc một cách chính xác.",
+   "b": ["Một năng lực thông thường làm một việc cụ thể. Năng lực meta (meta-capability) tạo ra các năng lực khác: tool mới (script, chuỗi lệnh gọi API), ràng buộc mới (assertion, quy tắc kiểm tra) và hình thức biểu đạt mới (form HTML, PPT, khung hình video), tất cả được dựng ngay khi cần, vì code chính xác, thực thi được và kết hợp được.","Sáu hướng, từ trong ra ngoài theo đối tượng áp dụng: 1 Chính tư duy, 2 Quy tắc nghiệp vụ, 3 Trình bày nội dung, 4 Giao diện hệ thống, 5 Giao diện người dùng, 6 Chính Agent (tự khởi tạo, bootstrapping)."],
+   "key": "Code phục vụ tư duy (nó ép chỉ còn một cách hiểu duy nhất) và biểu đạt (code chạy được tự chứng minh tính nhất quán của nó).",
+   "gs": {
+    "a": ["user","e_user","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"layers","items":[["Chính tư duy","Code thay cho suy luận bằng ngôn ngữ tự nhiên dễ sai"],["Quy tắc nghiệp vụ","Chính sách mơ hồ thành ràng buộc chạy được"],["Trình bày nội dung","PPT, video, sản phẩm trực quan hóa"],["Giao diện hệ thống","Nối các API, thích ứng định dạng dữ liệu thay đổi"],["Giao diện người dùng","Form và giao diện tương tác"],["Chính Agent","Tạo hoặc sửa Agent: tự khởi tạo"]],"hi":[0,1]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ký hiệu",
+   "t": "Nhận định của Wolfram: engine ký hiệu",
+   "p": "Engine ký hiệu tính chính xác nhưng bộ phân tích ngữ pháp của chúng hỏng khi cách diễn đạt hơi khác đi.",
+   "b": ["Tính toán ký hiệu (symbolic computation) giữ √2 ở dạng chính xác thay vì 1.414. Wolfram Alpha trả về đáp án chính xác, nhưng bộ phân tích ngữ pháp tích hợp chỉ nhận một số cách diễn đạt hạn chế, hỏng khi đổi cách nói một chút và không làm được suy luận nhiều bước trong miền mở.","LLM lấp đúng khoảng trống đó. Mô hình mới: LLM nhận diện cấu trúc toán học hoặc logic và dịch nó sang một ngôn ngữ hình thức (Mathematica, SymPy của Python); một engine ký hiệu hoặc constraint solver thực thi để ra kết quả chính xác."],
+   "gs": {
+    "a": ["llm","interp","e_interp"],
+    "d": [],
+    "m": [],
+    "bd": {"interp":"√2 vẫn là √2"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Thí nghiệm",
+   "t": "Thí nghiệm: AIME và Knights &amp; Knaves",
+   "p": "Giao cấu trúc hình thức cho solver có thực sự thắng chain-of-thought ở các bài khó không?",
+   "b": ["Thí nghiệm 5-3: một sandbox Python với sympy (ký hiệu: giải tích, phương trình), scipy (tối ưu hóa) và numpy (ma trận). Với các bài kiểu AIME, suy luận có code hỗ trợ được kỳ vọng thắng rõ rệt chain-of-thought thuần.","Thí nghiệm 5-4: thư viện python-constraint. Câu đố Knights and Knaves được chuyển thành các biến (danh tính của từng người trên đảo) cộng các ràng buộc (“hiệp sĩ luôn nói thật”); solver tìm ra một phép gán thỏa mãn. Trên bộ dữ liệu K&amp;K Puzzle, mục tiêu là độ chính xác trên 90%."],
+   "cv": [null,">90%",null,null],
+   "gs": {
+    "a": ["interp","e_interp_back","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"interp":"solver"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đánh đổi",
+   "t": "Model và harness đánh đổi lẫn nhau",
+   "p": "Một model mạnh có thể chẳng được lợi gì từ code, vậy harness thêm vào có luôn đáng không?",
+   "b": ["Thí nghiệm 5-4 cố ý dùng một model yếu hơn. Không có code, nó thường xuyên sai, và code hỗ trợ nâng độ chính xác lên rõ rệt. Một model suy luận mạnh thường tự giải được mọi câu đố, nên lợi ích từ code tiến gần về không.","Harness nên dày tới đâu tùy vào việc ranh giới năng lực của model nằm ở đâu. Cùng một harness, đi với các model mạnh yếu khác nhau, có thể dẫn tới những kết luận trái ngược."],
+   "key": "Model mạnh → harness mỏng hơn. Model yếu → giao phần suy luận then chốt cho code và solver.",
+   "gs": {
+    "a": ["llm","interp"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"yếu vs mạnh"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Model yếu hơn","li":["Không có code thì thường xuyên sai","Code nâng độ chính xác lên rõ rệt","Harness dày hơn: giao phần suy luận then chốt cho code và solver"],"t":"or"},{"h":"Model suy luận mạnh","li":["Thường tự giải được mọi câu đố","Lợi ích từ code tiến gần về không","Harness mỏng hơn"],"t":"good"}]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Mơ hồ",
+   "t": "Quy tắc nghiệp vụ mơ hồ khi viết bằng lời",
+   "p": "Một quy tắc như “được hoàn tiền trong 7 ngày” đọc thì rõ nhưng vẫn bỏ ngỏ: ngày lịch hay ngày làm việc.",
+   "b": ["Nguyên tắc Harness: “Ràng buộc: được mã hóa, không phải được ghi trong tài liệu”. Sinh code cho phép Agent tự thực hiện việc chuyển đổi đó. “Được hoàn tiền trong vòng 7 ngày kể từ khi mua” nghe thì rõ, nhưng đó là ngày lịch hay ngày làm việc? “Mua” là lúc đặt hàng hay lúc gửi hàng? Thế nào là một “yêu cầu hoàn tiền hợp lý” hay một “trường hợp khẩn cấp”?","Code hoặc chạy được, hoặc ném lỗi; không có trạng thái lưng chừng. Quy tắc bằng ngôn ngữ tự nhiên trong system prompt vẫn quan trọng: chúng giúp model giải thích chính sách, đề xuất phương án hợp lệ (“đổi vé thay vì hủy”) và phán đoán trước tính khả thi."],
+   "gs": {
+    "a": ["prompt","e_prompt","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"prompt":"7 ngày = ?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vì sao code",
+   "t": "Quy tắc mã hóa ngăn lỗi không thể đảo ngược",
+   "p": "Hiểu sai một quy tắc có thể hủy một đơn hàng hay chuyển tiền mà không lấy lại được.",
+   "b": ["Tool kiểm tra được mã hóa cho logic chính xác, thực thi tất định (cùng đầu vào, cùng đầu ra) và xử lý đáng tin các tổ hợp phức tạp: logic Boolean nhiều điều kiện, tính toán thời gian, đối chiếu chéo nhiều nguồn. Hãy dùng cả hai: quy tắc trong prompt để hiểu, code gác cổng ở các điểm quyết định then chốt.","Giá trị thật không nằm ở hiệu quả token mà ở việc ngăn những sai lầm không thể đảo ngược. Hủy đơn, chuyển tiền hay xóa dữ liệu có thể không hoàn tác được. Một tuyến phòng thủ cuối cùng đáng giá hơn nhiều so với chi phí của nó."],
+   "gs": {
+    "a": ["prompt","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Kiểm tra bằng code","li":["Logic chính xác","Tất định: cùng đầu vào, cùng đầu ra","Tổ hợp phức tạp: logic Boolean, thời gian, đối chiếu chéo nhiều nguồn"],"t":"bl"},{"h":"Dùng cả hai","p":"Quy tắc trong prompt để hiểu; code gác cổng ở các điểm quyết định then chốt.","t":"te"},{"h":"Giá trị thật","p":"Ngăn sai lầm không thể đảo ngược: hủy đơn, chuyển tiền, xóa dữ liệu.","t":"good"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "τ-bench",
+   "t": "τ-bench: đặt việc kiểm tra vào trong tool",
+   "p": "Một chính sách hủy gồm năm quy tắc nên nằm ở đâu để model kiểm tra nó trước khi hành động?",
+   "b": ["Thay vì một validator riêng, hãy nhúng chính sách vào tool thực thi. Chính sách hủy vé máy bay từ τ-bench: 1) không được hủy nếu đã dùng bất kỳ chặng nào; 2) luôn được hủy trong vòng 24 giờ kể từ khi đặt; 3) luôn được hủy nếu hãng hủy chuyến; 4) hạng thương gia luôn được hủy; 5) hạng phổ thông cơ bản và phổ thông cần có bảo hiểm du lịch.","Docstring liệt kê đủ năm quy tắc và yêu cầu model truy vấn đơn đặt chỗ rồi kiểm tra từng quy tắc trước khi gọi."],
+   "gs": {
+    "a": ["llm","e_tool","tool"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["def cancel_reservation(reservation_id, cancellation_reason,","        expected_cabin_class=None,     # self-check only","        expected_has_insurance=None):  # self-check only","    r = db.get_reservation(reservation_id)","    now = server_clock.now()","    if r.any_segment_used: return fail(\"used segments\")","    if hours_since(r.booking_time, now) &lt;= 24: return ok()","    ..."]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Checklist",
+   "t": "Tầng 1: tham số đóng vai checklist",
+   "p": "Model gọi lệnh hủy mà không kiểm tra trước từng điều kiện của chính sách.",
+   "b": ["Để điền expected_cabin_class và expected_has_insurance, model phải truy vấn đơn trước và kiểm tra từng điều kiện, nên các tham số này đóng vai trò một checklist bắt buộc. Thấy hạng phổ thông không có bảo hiểm, nó có thể nhận ra Quy tắc 5 và không gọi tool nữa, mà nói với người dùng: “Vé phổ thông không có bảo hiểm thì không hủy được; hãy cân nhắc mua bảo hiểm trước hoặc đổi vé.”","Cách này dẫn dắt suy luận và giảm các lệnh gọi không hợp lệ, nhưng nó không phải ranh giới bảo mật. Giá trị expected_* chỉ là lời tự khai, không bao giờ là sự thật được tin cậy."],
+   "gs": {
+    "a": ["tool","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"tool":"Quy tắc 5?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Gác cổng",
+   "t": "Tầng 2: dữ liệu gốc canh cổng",
+   "p": "Giá trị do model điền có thể bị bịa ra hoặc bị chèn vào, nên không thể dùng chúng để canh cổng.",
+   "b": ["Hạng ghế, bảo hiểm, thời điểm đặt, việc đã dùng chặng và trạng thái chuyến bay đều lấy từ cơ sở dữ liệu; thời gian lấy từ đồng hồ của server. Không có dữ kiện chính sách nào đến từ model. Nếu cabin_class hay current_time do model điền, chỉ một giá trị bịa hoặc bị chèn là đủ để vượt qua cổng. Các chỗ lệch so với expected_* được ghi log để phát hiện niềm tin sai hoặc injection.","Tuyến phòng thủ cuối cùng phải dựa trên dữ liệu mà model không thể làm giả. “Xác minh độc lập” nghĩa là một nguồn dữ liệu độc lập, không chỉ là một model độc lập."],
+   "gs": {
+    "a": ["tool","e_gate","gate","e_db","db"],
+    "d": [],
+    "m": [],
+    "bd": {"gate":"log_mismatch"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: bảo vệ ba tầng",
+   "b": ["(1) Quy tắc trong prompt hỗ trợ việc hiểu và giải thích; (2) mô tả tool và tham số checklist buộc model kiểm tra điều kiện trước khi gọi; (3) kiểm tra bằng code phía server trên dữ liệu gốc của cơ sở dữ liệu là người gác cổng cuối cùng. Tầng 1-2 giảm lỗi; tầng 3 giữ cho lỗi không biến thành tổn thất không thể đảo ngược.","Thí nghiệm 5-5 kiểm chứng điều này trên τ-bench airline với một model nhỏ (Qwen3-4B): nhóm ba tầng được kỳ vọng thắng nhóm chỉ dùng quy tắc ngôn ngữ tự nhiên về tỉ lệ thành công, số lần vi phạm và số lệnh gọi không hợp lệ, và thậm chí đưa ra phương án thay thế mà không cần gọi tool."],
+   "gs": {
+    "a": ["prompt","llm","tool","gate","db","interp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Suy luận bằng lời tính sai","LLM viết code; interpreter tính toán"],["Engine ký hiệu hỏng khi đổi cách nói","LLM hình thức hóa; solver thực thi"],["Code có luôn đáng không?","Độ dày harness tùy vào model"],["Quy tắc bằng lời thì mơ hồ","Mã hóa quy tắc: chạy được hoặc ném lỗi"],["Sai lầm không thể đảo ngược","Code gác cổng ở các quyết định then chốt"],["Model bỏ qua bước kiểm tra chính sách","Tham số checklist trong tool"],["Dữ kiện do model điền có thể bị làm giả","Kiểm tra phía server trên dữ liệu gốc của DB"]]
+   }
+  }
+ ]
+}

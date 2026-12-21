@@ -1,0 +1,147 @@
+{
+ "id": "8-13",
+ "m": 8,
+ "t": "Distillation for Sample Efficiency",
+ "sub": "Turn one rollout’s single 0/1 into T token-level lessons on the states the student actually visits.",
+ "min": 12,
+ "lv": "Advanced",
+ "pg": "314-316",
+ "chips": [["ReTool RL vs SFT",">200x"],["Steps vs pure RL","~1/10"],["Over SFT baseline","+23-47 pp"]],
+ "learn": ["What sample efficiency means and why sparse feedback is the root cause","How On-Policy Distillation combines on-policy states with dense teacher supervision","Its limits: support, numerics and environment realism","On-Policy Self-Distillation (OPSD) when no stronger teacher exists"],
+ "gt": {
+  "n": {
+   "task": ["Task",""],
+   "student": ["Student","samples trajectory"],
+   "states": ["Student states","T prefixes"],
+   "teacher": ["Teacher","stronger model"],
+   "priv": ["Same model\n+ answer","OPSD privileged"],
+   "kl": ["KL loss","per token"]
+  },
+  "e": {"e2":"rollout","e4":"logits","e5":"update","e7":"stop-grad"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Why",
+   "t": "One 0/1 per costly rollout",
+   "b": ["Sample efficiency means how many effective parameter updates each expensive environment interaction buys. ReTool’s RL took more than 200× as long as its SFT (9 days vs 1 hour).","Variance and poor reuse of on-policy data matter, but the deeper cause is sparse feedback: one 0/1 per rollout. If a script says “I need the last four digits of the credit card”, the model may need hundreds of interactions to stumble on it — a human remembers after hearing it once."],
+   "gs": {
+    "a": ["task","student","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"student":"one 0/1 per rollout"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Compare",
+   "t": "Three ways to supervise",
+   "p": "SFT gives dense signal on the teacher's states; RL gives the student's states but sparse signal.",
+   "b": ["SFT / off-policy distillation: human or teacher samples; dense token supervision — but mainly on states a teacher would visit, so an early student mistake leads into unfamiliar prefixes and errors compound. On-policy RL: the student samples; relevant states, but usually sparse rewards.","On-Policy Distillation (popularized by Thinking Machines Lab, 2025): the student samples, and the teacher supplies dense token distributions on the student’s prefixes. “Policy” refers to who generates the states, not who supervises."],
+   "gs": {
+    "a": ["student"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Method","Who samples the states?","Supervision per trajectory"],
+    "r": [["SFT / off-policy distillation","Human or teacher","Dense token-level, mainly on teacher-visited states"],["On-policy RL","Current student","Usually sparse rewards"],["On-Policy Distillation","Current student","Dense teacher token distributions on student prefixes"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Mechanism",
+   "t": "Student drives, teacher annotates",
+   "p": "How do we get dense, token-level supervision on the states the student actually visits?",
+   "b": ["The student decides where it goes; the teacher gives the full next-token distribution at each state the student actually reached. A rollout of length T now yields roughly T sets of supervision — closer to real student errors than off-policy SFT, denser and lower-variance than RL, with no extra environment trajectories (only teacher inference).","It can’t create capability from nothing: the student must reach meaningful states the teacher can correct, and the teacher can’t be far outside the student’s support. If the base lacks the language or domain, cold-start with Mid-training or off-policy demos first."],
+   "gs": {
+    "a": ["student","states","teacher","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"states":"T signals"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "KL",
+   "t": "KL to the teacher, token by token",
+   "p": "What does teacher supervision look like at a single token position, and what can corrupt it?",
+   "b": ["When the student writes “first query the API, then parse the return value…”, the teacher might put 80% on “query”, 15% on “call”, 5% elsewhere at that position; the student’s distribution is pulled toward it by minimizing KL divergence.","Numerics matter here too: if the rollout engine samples from μ while the trainer computes πθ, the states are already off-policy even without a PPO ratio — verify sampler/trainer log-prob agreement before updates."],
+   "gs": {
+    "a": ["teacher","kl","student","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"teacher":"80% query"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["traj = rollout(student, task)","loss = 0","for state in traj:","    loss += KL(student_logits(state), teacher(state))","update_student(loss)"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Results",
+   "t": "Evidence: dense beats sparse",
+   "p": "Does dense on-policy supervision actually beat RL where sparse rewards fall short?",
+   "b": ["On math-like tasks, comparable performance takes roughly one tenth the training steps of pure RL. In multi-turn agents the teacher guides intermediate decisions directly — but only if the simulator keeps student states close to deployment, or the teacher’s judgments on off-distribution states are unreliable.","On a “sense of time” agent task, DPO and four RL variants were limited by sparse rewards, objective mismatch, rollout-shape mismatch and policy collapse, respectively. A frozen Qwen3-32B teacher aligned token by token on the student’s own multi-turn trajectories converged smoothly, beating the same-source SFT baseline by 23–47 pp."],
+   "key": "The bottleneck is often not a clever reward function but how little signal each interaction supplies.",
+   "cv": [null,"~1/10","+23-47 pp"],
+   "gs": {
+    "a": ["student","states","teacher","kl","e2","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "ba",
+    "al": "DPO + four RL variants",
+    "a": "Limited by, respectively: sparse rewards, objective mismatch, rollout-shape mismatch, policy collapse.",
+    "bl": "On-Policy Distillation",
+    "b": "Frozen Qwen3-32B teacher, aligned token by token on the student’s own multi-turn trajectories: converged smoothly.",
+    "bt": ["+23–47 pp over SFT baseline"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "OPSD",
+   "t": "No stronger teacher? OPSD",
+   "p": "On-Policy Distillation needs a stronger teacher, and sometimes none exists.",
+   "b": ["On-Policy Self-Distillation: the same model is teacher and student with different context. The teacher copy sees privileged information — a reference answer, verified solution, human demo or domain doc; the student sees only the problem and aligns to the teacher copy’s token distribution on its own trajectories. Explaining a path while holding the answer is usually easier than exploring.","Unlike RLVR, the reward needn’t be automatically verifiable. Limits: privileged_state must never leak to deployment; if the model can’t explain the process even with the answer, there’s no extra signal; naive OPSD can erode reasoning style, needing a retention regularizer."],
+   "gs": {
+    "a": ["states","priv","kl","student","e6","e7","e5"],
+    "d": [],
+    "m": ["teacher"],
+    "bd": {"priv":"sees answer"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["traj = rollout(model, task_without_answer)","for state in traj:","    t = stop_gradient(model(add_verified_answer(state)))","    loss += KL(model(state), t)","update(model, loss + retention_regularizer)"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: denser signal per rollout",
+   "b": ["On-Policy Distillation = on-policy states + dense teacher supervision: ~T lessons per rollout instead of one bit. OPSD replaces the external teacher with the same model holding privileged information. Neither creates knowledge the model can’t reach."],
+   "gs": {
+    "a": ["task","student","states","teacher","priv","kl","e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["One 0/1 per expensive rollout","Raise signal per interaction"],["Dense off-policy vs sparse on-policy","On-Policy Distillation combines both"],["Supervision on the student's states","Student drives, teacher annotates: ~T signals"],["What the teacher signal looks like","Token-level KL to teacher distribution"],["RL and DPO limited (sparse reward, mismatch, collapse)","~1/10 the steps; +23–47 pp over SFT"],["No stronger teacher available","OPSD: same model with privileged info"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "id": "7-9",
+ "m": 7,
+ "t": "Từ báo cáo benchmark đến bản sửa",
+ "sub": "Bằng chứng của một vòng chỉ cho phép hành động tiếp theo nằm trong phạm vi nó chống đỡ được.",
+ "min": 12,
+ "lv": "Nâng cao",
+ "pg": "264-267",
+ "chips": [["Điểm tổng","88%"],["Lát Wi-Fi","25%"],["Token / đối chứng","1×"]],
+ "learn": ["Vì sao phải kiểm tra hệ thống đánh giá trước khi đụng vào Agent","Cách đọc báo cáo để tìm cụm lỗi thay vì nhìn điểm tổng","Thí nghiệm theo giai đoạn, mỗi lần một biến: H1, H5, H5C trên AndroidWorld","Chặn việc triển khai bằng một lần chạy lại lớn hơn trong môi trường tham chiếu"],
+ "gt": {
+  "n": {
+   "check": ["Kiểm tra eval\ntrước","verifier, tài nguyên"],
+   "observe": ["Quan sát","tìm cụm lỗi"],
+   "hypo": ["Giả thuyết","rẻ nhất trước"],
+   "exper": ["Thí nghiệm","một biến"],
+   "slice": ["Lát Wi-Fi","4 task, API 35"],
+   "decide": ["Quyết định","thành công vs token"],
+   "iterate": ["Lặp lại","chạy lại 116 × 5"]
+  },
+  "e": {"e_co":"tín hiệu tin được","e_es":"chạy"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Điểm giảm có thể do bộ đánh giá, không phải Agent",
+   "b": ["Phần này là phương pháp luận cho việc tối ưu Harness lặp đi lặp lại: tìm điểm yếu của Harness (thiếu context? thiếu ràng buộc? kiểm chứng chưa đủ? phản hồi không kịp thời?), sửa chúng, rồi đánh giá lại.","Khi hiệu năng giảm, hãy kiểm tra hệ thống đánh giá trước rồi mới đến Agent. Runtime thiếu tài nguyên giết tiến trình (thất bại ngẫu nhiên), bug trong verifier đánh dấu đáp án đúng thành sai, test case trôi lệch khỏi production — trên các con số tổng, tất cả trông giống hệt sự suy giảm của model. Chỉ trace đầy đủ mới phân biệt được."],
+   "key": "Lái theo một tín hiệu méo mó thì việc hiệu chỉnh sai ngay từ bước đầu tiên.",
+   "gs": {
+    "a": ["check"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Đọc báo cáo",
+   "t": "88% che giấu một cụm lỗi nhất quán",
+   "p": "Con số tổng 88% che mất những task nào thất bại và vì sao.",
+   "b": ["Báo cáo ban đầu: mỗi task trong 116 task AndroidWorld chạy một lần, tổng khoảng 88%. Nhưng ba trong bốn task SystemWifiTurn* thất bại, trace của chúng điều hướng tới lui mà không xác nhận trạng thái cuối. Có hai cách giải thích khớp với bằng chứng: Agent không biết phải đi đâu, hoặc biểu diễn UI mà nó nhận được không đầy đủ.","Tăng giới hạn số bước sẽ gây hiểu lầm — biến “không thấy control” thành “cần kiên trì hơn”. Hãy định vị các cụm theo task và nhãn năng lực, phát lại trace, xác định thất bại phát sinh ở quan sát, suy luận, hành động hay kiểm chứng, rồi mới chọn một biến để thay đổi. Ca này là một lát cắt cố ý hẹp: bốn task Wi-Fi trên emulator API 35."],
+   "gs": {
+    "a": ["observe","slice"],
+    "d": [],
+    "m": [],
+    "bd": {"slice":"3 trên 4 thất bại"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "H1 prompt",
+   "t": "H1: thêm chỉ dẫn điều hướng",
+   "p": "Lỗi Wi-Fi có phải do thiếu kiến thức điều hướng, thứ mà thêm chỉ dẫn có thể sửa?",
+   "b": ["Kiểm tra lời giải thích rẻ nhất trước. H1 giả định thiếu kiến thức điều hướng: chỉ nhóm thử nghiệm (treatment) được thêm chỉ dẫn điều hướng Wi-Fi và kiểm tra trạng thái cuối.","Kết quả: thành công 25% → 25%, token 0.47× so với nhóm đối chứng. Không cải thiện — prompt không phải nút thắt. Giữ nguyên prompt gốc."],
+   "cv": [null,"25%","0.47×"],
+   "gs": {
+    "a": ["hypo","exper","e_oh","e_he","e_es"],
+    "d": [],
+    "m": [],
+    "bd": {"exper":"H1: 25% → 25%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "H5 cây UI",
+   "t": "H5: Agent nhìn thấy được gì?",
+   "p": "Nếu prompt không phải nút thắt, phải chăng Agent đang thiếu thứ nó cần nhìn thấy?",
+   "b": ["Vòng hai đặt câu hỏi về quan sát. H5 thay nguồn accessibility không tương thích với API 35 bằng cây UIAutomator mà AndroidWorld hỗ trợ.","Kết quả: thành công 25% → 100% — nhưng token tăng vọt lên 2.498× so với đối chứng. Đúng cơ chế, nhưng chi phí quá cao: tiếp tục tối ưu."],
+   "cv": [null,"100%","2.498×"],
+   "gs": {
+    "a": ["exper","slice","e_es"],
+    "d": [],
+    "m": [],
+    "bd": {"exper":"H5: 25% → 100%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "H5C",
+   "t": "H5C: thu gọn cây UI",
+   "p": "Cây UI đầy đủ sửa được tỷ lệ thành công nhưng tốn khoảng 2.5× token.",
+   "b": ["H5C không thêm thông tin mới: nó bỏ các node container vô hình, không có chữ, không tương tác được, để xem tỷ lệ thành công có giữ được khi bớt nhiễu không.","Kết quả: 100% → 100%, token 0.506× — giữ được thành công, token giảm một nửa. Tiến tới một lần chạy lại đầy đủ."],
+   "cv": [null,"100%","0.506×"],
+   "gs": {
+    "a": ["exper","slice"],
+    "d": [],
+    "m": [],
+    "bd": {"exper":"H5C: token ½"}
+   },
+   "s": {"sc":"table","h":["Vòng","Thay đổi duy nhất","Thành công","Token","Bước tiếp"],"r":[["H1","Thêm chỉ dẫn điều hướng","25% → 25%","0.47×","Không cải thiện; giữ prompt gốc"],["H5","Nguồn accessibility → UIAutomator","25% → 100%","2.498×","Cải thiện mạnh nhưng quá đắt; tiếp tục tối ưu"],["H5C","Thu gọn cây UIAutomator","100% → 100%","0.506×","Giữ thành công, token giảm một nửa; chạy lại đầy đủ"]],"hi":2,"cap":"Bảng 7-5: ba vòng trên lát Wi-Fi của AndroidWorld"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Bài học",
+   "t": "Vì sao thiết kế theo giai đoạn hiệu quả",
+   "p": "Vì sao kết quả mỗi vòng quy được về một nguyên nhân, và điều đó dạy ta gì?",
+   "b": ["Qua cả ba vòng, model, tham số task, seed, giới hạn bước và emulator đều được giữ cố định, còn thứ tự các nhánh được luân phiên. Vấn đề còn sót lại của vòng trước trở thành thay đổi duy nhất của vòng sau, nên việc quy nguyên nhân rất rõ ràng.","Bài học: chỉ dẫn chi tiết hơn không thể khôi phục thông tin mà Agent chưa bao giờ nhận được — hãy điều tra phần quan sát trước khi mở rộng prompt. Nhưng nhiều input hơn cũng không phải lúc nào cũng tốt: cây đầy đủ sửa được khả năng nhìn thấy nhưng làm ngập context. Không model nào bị thay; biểu diễn UI của Harness quyết định trước hết task có làm được không, rồi đến làm có kinh tế không."],
+   "gs": {
+    "a": ["decide","e_ed"],
+    "d": [],
+    "m": [],
+    "bd": {"decide":"quan sát > prompt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Cửa chặn",
+   "t": "Có cửa chặn trước khi triển khai",
+   "p": "4/4 trên một lát cắt bốn task dễ khiến bạn tuyên bố thành công trên toàn hệ thống.",
+   "b": ["Bốn task mỗi nhánh đủ để quyết định có đáng chạy lại quy mô lớn hơn không — chứ không ước lượng được tỷ lệ thành công trên AndroidWorld. Vượt qua H5C chỉ đổi được một bài kiểm tra lớn hơn: chạy năm seed trên toàn bộ 116 task trong môi trường tham chiếu Pixel 6 / API 33 với đầy đủ bộ ứng dụng bên thứ ba.","Cửa chặn: thành công không kém hơn, token ≤ 75% so với ban đầu, độ trễ ≤ 1.5×. Cho tới lúc đó, 4/4 trên lát cắt không được báo cáo là thành công 100% trên toàn hệ thống."],
+   "gs": {
+    "a": ["iterate","e_di","e_io"],
+    "d": [],
+    "m": [],
+    "bd": {"iterate":"116 × 5 seed"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Phạm vi","p":"Toàn bộ 116 task × 5 seed, Pixel 6 / API 33, đủ bộ ứng dụng bên thứ ba","t":"mid"},{"h":"Thành công","p":"Không kém hơn","t":"good"},{"h":"Token","p":"≤ 75% so với ban đầu","t":"bl"},{"h":"Độ trễ","p":"≤ 1.5×","t":"or"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: quan sát → giả thuyết → quyết định",
+   "b": ["H1 cho thấy thêm chi tiết vào prompt không giúp được; H5 tìm ra cơ chế và lộ ra vấn đề chi phí; H5C sửa vấn đề đó và đủ điều kiện để kiểm tra rộng hơn.","Một báo cáo benchmark tốt nêu nhiều hơn một con số: kết luận áp dụng ở đâu, rào chắn nào đã thất bại, và điều gì phải kiểm tra tiếp — biến kỹ thuật Agent từ “luyện đan” thành khoa học."],
+   "gs": {
+    "a": ["check","observe","hypo","exper","slice","decide","iterate"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Điểm giảm có thể do bộ đánh giá","Kiểm tra hệ thống eval trước"],["88% che giấu một cụm thất bại","Đọc cụm lỗi, phát lại trace"],["Có phải thiếu kiến thức?","H1 prompt: 25% → 25%, không cải thiện"],["Có phải thiếu quan sát?","H5 cây UI: 25% → 100%"],["Bản sửa tốn 2.5× token","H5C cây thu gọn: token giảm một nửa"],["Quy nguyên nhân từng thay đổi","Mỗi vòng một biến"],["Phóng đại thành công của lát cắt","Chặn bằng lần chạy lại đủ 116 task"]]
+   }
+  }
+ ]
+}

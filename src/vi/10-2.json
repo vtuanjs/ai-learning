@@ -1,0 +1,162 @@
+{
+ "id": "10-2",
+ "m": 10,
+ "t": "Khi nào đa Agent thật sự tốt hơn?",
+ "sub": "Cộng tác chỉ có ích khi nó mang vào thông tin mà một Agent đơn lẻ không thể có được.",
+ "min": 11,
+ "lv": "Trung cấp",
+ "pg": "347-348",
+ "chips": [["WebGen-Agent","26.4→51.9%"],["Lỗ hổng: swarm vs độc lập","266 vs 21"],["Token so với chat","~15×"]],
+ "learn": ["Tiêu chí duy nhất cho giá trị của đa Agent: nó có đưa vào thông tin mới không?","Vì sao tự review và tranh luận trên cùng văn bản không giúp gì, còn phản hồi từ thực thi, hình ảnh và tool thì có","Vì sao nhiều bước hơn không tự động cho kết quả tốt hơn (nhận biết ngân sách — budget awareness)","Cách cân nhắc chi phí token so với lợi ích thu được"],
+ "gt": {
+  "n": {
+   "gen": ["Generator","viết code / slide"],
+   "art": ["Ứng viên","artifact"],
+   "self": ["Tự review","cùng model đọc lại"],
+   "exe": ["Chạy test","phản hồi thực thi"],
+   "ren": ["Render","phản hồi ảnh chụp"],
+   "ver": ["Tool ngoài","kiểm chứng dữ kiện"],
+   "revw": ["Reviewer","phán xét bằng bằng chứng"],
+   "cost": ["Hóa đơn token","~15× một cuộc chat"]
+  },
+  "e": {"e_as":"không có tin mới","e_er":"lỗi","e_rr":"pixel","e_vr":"dữ kiện","e_rg":"danh sách cần sửa"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Tự review và tranh luận không thêm gì mới",
+   "p": "Thêm một Agent thứ hai để review hoặc tranh luận thường tốn hơn mà chẳng được gì.",
+   "b": ["Tự review — cùng một model đọc lại output của chính nó — không đưa vào thông tin mới: thường không hiệu quả, thậm chí có hại. Các Agent khác nhau tranh luận trên cùng một văn bản cũng không thêm thông tin mới, và cho kết quả tương đương một Agent đơn lẻ có cùng lượng tính toán (compute).","Trong cả hai trường hợp, “review” chỉ xử lý lại văn bản mà generator đã có sẵn."],
+   "ch": [["-","Tự review: thường vô ích, thậm chí có hại"],["-","Tranh luận cùng văn bản ≈ một Agent với cùng compute"]],
+   "gs": {
+    "a": [],
+    "d": ["self","e_as","e_sg"],
+    "m": [],
+    "bd": {"self":"không có tin mới"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tiêu chí",
+   "t": "Một câu hỏi quyết định tất cả",
+   "p": "Có kiểu cộng tác giúp ích, có kiểu không; ta cần một phép thử dự đoán được điều đó trước khi xây dựng.",
+   "b": ["Trước khi chọn bất kỳ kiến trúc nào, hãy hỏi: khi nào thật sự cần nhiều Agent? Các nghiên cứu gần đây hội tụ về một tiêu chí: sự cộng tác có cung cấp thông tin mà một Agent đơn lẻ không thể có được trong lúc tạo câu trả lời hay không?","Có thể phân loại các kiểu cộng tác theo việc chúng có đưa vào thông tin mới hay không. Chỉ riêng cột đó đã dự đoán được kiểu nào hiệu quả."],
+   "key": "Giá trị của đa Agent = lượng thông tin thu thêm (information gain), không phải số lượng Agent.",
+   "gs": {
+    "a": ["gen","art","e_ga"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Kiểu cộng tác","Có thông tin mới?","Hiệu quả"],"r":[["Cùng model đọc lại output của chính nó","✗ Không","Thường không hiệu quả, thậm chí có hại"],["Các Agent khác nhau tranh luận cùng văn bản","✗ Không","Tương đương một Agent với cùng compute"],["Reviewer dùng kết quả chạy test","✓ Có (phản hồi thực thi)","Cải thiện đáng kể"],["Reviewer dùng ảnh chụp đã render","✓ Có (phản hồi hình ảnh)","Cải thiện đáng kể"],["Reviewer kiểm chứng dữ kiện bằng tool ngoài","✓ Có (phản hồi từ tool)","Cải thiện đáng kể"]],"bad":[0,1],"cap":"Bảng 10-1: lượng thông tin thu thêm của các kiểu cộng tác"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Thực thi",
+   "t": "Phản hồi thực thi: RLEF",
+   "p": "Một reviewer chỉ đọc lại code thì không thấy lỗi biên dịch, test thất bại hay exception lúc chạy.",
+   "b": ["Reviewer dùng kết quả chạy test thì thật sự đưa vào thông tin mới. Bài báo RLEF năm 2025 (Reinforcement Learning from Execution Feedback) huấn luyện model lặp lại việc sửa code dựa trên phản hồi thực thi, và kết quả vượt rõ so với việc lấy mẫu model nhiều lần một cách độc lập.","Điểm mấu chốt: mỗi vòng lặp mang về lỗi biên dịch, test thất bại và exception lúc chạy có thật — những thông tin chưa tồn tại lúc code được viết."],
+   "gs": {
+    "a": ["exe","revw","e_ae","e_er","e_rg"],
+    "d": [],
+    "m": ["self"],
+    "bd": {"exe":"thông tin mới"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Hình ảnh",
+   "t": "Phản hồi hình ảnh: WebGen-Agent",
+   "p": "Lỗi bố cục trong code frontend hay PPT không thể thấy chỉ từ văn bản code.",
+   "b": ["Với tác vụ tạo trang web, nghiên cứu WebGen-Agent năm 2025 kết hợp ảnh chụp màn hình với mô tả của vision-language model thành phản hồi hình ảnh nhiều tầng. Điểm benchmark của Claude 3.5 Sonnet tăng từ 26.4% lên 51.9% — gần gấp đôi.","Ảnh chụp đã render của code frontend hoặc PPT cho thấy những lỗi bố cục mà riêng văn bản code không thể làm lộ ra."],
+   "ch": [["+","26.4% → 51.9% nhờ phản hồi hình ảnh"]],
+   "gs": {
+    "a": ["ren","revw","e_ar","e_rr","e_rg"],
+    "d": [],
+    "m": ["self"],
+    "bd": {"ren":"thông tin mới"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Claude 3.5 Sonnet, baseline","v":26.4,"t":"26.4%","c":"mu"},{"n":"+ phản hồi hình ảnh nhiều tầng","v":51.9,"t":"51.9%","c":"ae"}],"max":100,"cap":"WebGen-Agent (2025): điểm benchmark tạo trang web"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tool",
+   "t": "Phản hồi từ tool giải một mâu thuẫn",
+   "p": "Có nghiên cứu thấy một Agent là đủ, nhưng trong thực tế kỹ thuật, hệ đa Agent thường cho kết quả tốt hơn.",
+   "b": ["Reviewer kiểm chứng dữ kiện bằng tool bên ngoài cũng mang lại cải thiện đáng kể. Điều này giải thích một mâu thuẫn bề ngoài: một số nghiên cứu học thuật thấy một Agent là đủ, trong khi hệ đa Agent thường tốt hơn trong thực tế kỹ thuật.","Các nghiên cứu đó thường thử nghiệm các Agent tranh luận trên cùng một văn bản; còn các hệ thống kỹ thuật hiệu quả thì bổ sung phản hồi bên ngoài từ thực thi, render hoặc tool. Chỉ loại sau mới thêm thông tin — và gần như mọi cách dùng hiệu quả của kiến trúc ngang hàng, Manager và phi tập trung đều có thể hiểu qua lăng kính này."],
+   "gs": {
+    "a": ["exe","ren","ver","revw","e_av","e_vr","e_er","e_rr"],
+    "d": [],
+    "m": ["self"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Swarm",
+   "t": "Tìm kiếm mở: swarm 45 Agent",
+   "p": "Trong một không gian tìm kiếm mở, các Agent song song độc lập chỉ tìm được 21 lỗ hổng.",
+   "b": ["Trong thí nghiệm tìm lỗ hổng năm 2026 của Anthropic, 45 Agent phối hợp qua một diễn đàn chung, review phát hiện của nhau và nộp kết quả cho một Agent trọng tài riêng. Swarm có phối hợp tìm được 266 lỗ hổng với 27 triệu token; các Agent song song độc lập chỉ tìm được 21 với 6.5 triệu token.","Trong không gian tìm kiếm mở, giao tiếp giúp cả nhóm dịch chuyển sự chú ý và hình thành chuyên môn hóa — đánh đổi ngân sách token lớn hơn lấy độ bao phủ rộng hơn và nhiều con đường khám phá đa dạng hơn."],
+   "cv": [null,"266 vs 21",null],
+   "gs": {
+    "a": ["revw","gen","e_rg"],
+    "d": [],
+    "m": [],
+    "bd": {"revw":"trọng tài","gen":"×45"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Swarm có phối hợp (45 Agent)","v":266,"t":"266 · 27M token","c":"ae"},{"n":"Agent song song độc lập","v":21,"t":"21 · 6.5M token","c":"mu"}],"max":266,"cap":"Số lỗ hổng tìm được (Anthropic, 2026)"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Ngân sách",
+   "t": "Nhiều bước hơn ≠ tốt hơn: nhận biết ngân sách",
+   "p": "Cho Agent 300 bước thay vì 30 không khiến nó tìm kiếm sâu hơn.",
+   "b": ["Với 30 bước, Agent có thể chỉ kịp làm phần lõi; với 300 bước, nó có thể lập kế hoạch, triển khai, kiểm thử và tinh chỉnh. Thế nhưng bài báo năm 2025 của Google, Budget-Aware Tool-Use Enables Effective Agent Scaling, phát hiện rằng Agent thông thường thiếu khả năng nhận biết ngân sách (budget awareness): ngay cả với 300 bước, chúng có xu hướng tìm kiếm nông và sớm chững lại.","Agent cần một cơ chế điều chỉnh chiến lược theo tài nguyên còn lại — khám phá rộng trước, thu hẹp sau. BAVT (Budget-Aware Value Tree Search) năm 2026 bổ sung đánh giá giá trị ở mức từng bước, chuyển từ khám phá sang điều tra sâu khi ngân sách vơi dần. Hệ quả: Manager nên phân bổ ngân sách bước theo độ phức tạp của tác vụ con và hướng dẫn sub-agent theo trình tự lập kế hoạch → triển khai → kiểm thử → cải thiện."],
+   "gs": {
+    "a": ["gen"],
+    "d": [],
+    "m": [],
+    "bd": {"gen":"30 vs 300 bước"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Chi phí",
+   "t": "Chi phí phải tính trước khi thiết kế",
+   "p": "Khám phá song song và tinh chỉnh lặp lại khiến hóa đơn token nhân lên.",
+   "b": ["Khám phá song song và tinh chỉnh lặp lại đều tốn tiền. Anthropic công bố rằng hệ thống nghiên cứu đa Agent của họ dùng khoảng 15 lần số token của một cuộc hội thoại thông thường, và riêng lượng token sử dụng đã giải thích khoảng 80% chênh lệch hiệu năng.","Lợi ích phải bù được chi phí có thể cao gấp vài lần — thậm chí cao hơn một bậc độ lớn. Nếu không, một Agent đơn lẻ được tinh chỉnh tốt thường là lựa chọn kinh tế hơn."],
+   "ch": [["+","~15× token; token giải thích ~80% lợi ích"]],
+   "gs": {
+    "a": ["cost"],
+    "d": [],
+    "m": [],
+    "bd": {"cost":"phép thử thiết kế đầu tiên"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: mang bằng chứng, để ý hóa đơn",
+   "b": ["Không có thông tin mới (tự review, tranh luận trên cùng văn bản) → không có lợi ích thực. Có thông tin mới (kết quả thực thi, ảnh chụp, kiểm tra bằng tool, các hướng tìm kiếm phân kỳ) → lợi ích đáng kể.","Ngân sách bước cần chiến lược có nhận biết ngân sách, và toàn hệ thống phải bù lại được chi phí token đã nhân lên."],
+   "key": "Hãy hỏi “Agent thứ hai biết được điều gì mà Agent thứ nhất không thể biết?” Nếu câu trả lời là không gì cả, hãy dùng một Agent.",
+   "gs": {
+    "a": ["exe","ren","ver","revw","cost"],
+    "d": ["self"],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tự review, tranh luận cùng văn bản: không lợi","Hỏi: nó có mang thông tin mới không?"],["Reviewer không thấy lỗi lúc chạy","Phản hồi thực thi (RLEF)"],["Lỗi bố cục không thấy trong code","Phản hồi hình ảnh: 26.4% lên 51.9%"],["Nghiên cứu và thực tế kỹ thuật vênh nhau","Chỉ phản hồi bên ngoài mới thêm thông tin"],["Agent tìm độc lập không chuyên môn hóa được","Swarm có phối hợp: 266 vs 21 phát hiện"],["Nhiều bước hơn, vẫn tìm nông","Chiến lược nhận biết ngân sách (BAVT)"],["Hệ thống nghiên cứu: ~15x token của chat","Lợi ích phải bù chi phí, nếu không dùng 1 Agent"]]
+   }
+  }
+ ]
+}

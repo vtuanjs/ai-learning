@@ -1,0 +1,203 @@
+{
+ "id": "2-6",
+ "m": 2,
+ "t": "Thanh trạng thái của Agent",
+ "sub": "Đừng bắt model đếm lại ba cuộc gọi từ hàng nghìn token lịch sử. Hãy nói thẳng cho nó biết.",
+ "min": 14,
+ "lv": "Trung cấp",
+ "pg": "82-88",
+ "chips": [["Gọi tối đa mỗi nơi","3"],["Số vòng có/không TODO","15 vs 21"],["Khôi phục lỗi","60→95%"],["Token suy luận tiết kiệm","~10x"]],
+ "learn": ["Vì sao học trong ngữ cảnh (in-context learning) giống truy xuất và thiếu một lớp chưng cất (distillation)","Những gì nằm trong thanh trạng thái (status bar): kế hoạch TODO, thông tin kênh phụ (side-channel information), tóm tắt môi trường","Chèn nó ở đâu (một tin nhắn vai trò user ở cuối) và vì sao","Thay thế hay nối thêm vĩnh viễn, và công thức điểm hòa vốn","Năm kỹ thuật thực tế và rủi ro đầu độc thanh trạng thái (status-bar poisoning)"],
+ "gt": {
+  "n": {
+   "traj": ["Quỹ đạo\nthô","gọi điện, tìm kiếm"],
+   "llm": ["Model","quyết định bước tiếp"],
+   "phone": ["phone_call","Xfinity"],
+   "counter": ["Bộ đếm tool","do code duy trì"],
+   "bar": ["<agent_status>","trạng thái chưng cất"],
+   "todo": ["Danh sách TODO","kế hoạch tác vụ"],
+   "envs": ["Tóm tắt\nmôi trường","giờ, cwd, OS"],
+   "prefix": ["Prefix\nđã cache","system + tools"]
+  },
+  "e": {"e_raw":"quét & đếm lại","e_call":"gọi","e_c1":"đếm","e_bar":"tin nhắn cuối","e_pre":"không đổi"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Cuộc gọi thứ tư",
+   "b": ["System prompt ghi: gọi mỗi doanh nghiệp tối đa ba lần. Sau ba cuộc gọi, Agent thường đếm sai, gọi thêm lần thứ tư, hoặc lặp đi lặp lại việc gọi cùng một số.","Câu trả lời cho “Mình đã gọi mấy lần rồi?” nằm rải rác trong các bản ghi cuộc gọi thô trong KV Cache, xen lẫn với các lượt tìm kiếm web. Mỗi lần ra quyết định, model tốn thêm token suy luận để quét lại và đếm lại, vừa kém hiệu quả vừa dễ sai."],
+   "ch": [["-","Vi phạm giới hạn cuộc gọi"]],
+   "gs": {
+    "a": ["llm","e_call"],
+    "d": ["phone"],
+    "m": [],
+    "bd": {"phone":"cuộc gọi #4 ✗"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ý tưởng",
+   "t": "Ý tưởng: một thanh trạng thái cho model",
+   "p": "Vòng lặp vô hạn, mất trạng thái và lệch mục tiêu thường bắt nguồn từ việc model không nhìn rõ tiến độ tác vụ.",
+   "b": ["Tác vụ phức tạp phơi bày các kiểu thất bại: vòng lặp vô hạn, mất trạng thái, lệch mục tiêu. Nguyên nhân gốc thường là model không có cái nhìn rõ ràng về trạng thái môi trường và tiến độ tác vụ.","Thanh trạng thái Agent (Agent Status Bar) giống thanh trạng thái của điện thoại (giờ, pin, sóng, thông báo): không phải nội dung chính của ứng dụng, mà là bản tóm tắt trạng thái do framework chèn vào cuối ngữ cảnh: “Bạn đã gọi 3 lần”, “Bây giờ là 10:30”, “Còn 2 mục TODO”."],
+   "gs": {
+    "a": ["traj","e_raw","llm","e_call","phone"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Lý thuyết",
+   "t": "Giống truy xuất, không có lớp chưng cất",
+   "p": "Vì sao model đếm sai khi mọi bản ghi cuộc gọi đều nằm ngay trong ngữ cảnh của nó?",
+   "b": ["Trong một lượt forward, học trong ngữ cảnh giống truy xuất hơn là suy luận. Cơ chế chú ý (attention) thường có thể kéo các bản ghi thô ra từ hàng nghìn token, giống một RAG nhẹ ở mỗi lượt. (Điều này không phủ nhận khả năng suy luận nhiều bước qua chain of thought.)","Thứ còn thiếu là chưng cất tự động: ngữ cảnh không bao giờ được đếm, đánh chỉ mục hay tóm tắt tại chỗ. Mọi kết luận (có bao nhiêu mục, đã vượt giới hạn chưa, tiến độ tới đâu) đều phải tính lại từ bản ghi thô, và chi phí đó tăng khi ngữ cảnh dài ra."],
+   "key": "Attention truy xuất; nó không tự tổng hợp miễn phí.",
+   "gs": {
+    "a": ["traj","e_raw","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"đang đếm lại…"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chưng cất",
+   "t": "Chưng cất trạng thái ngầm thành sự kiện tường minh",
+   "p": "Quét lại bản ghi cuộc gọi thô ở mỗi quyết định vừa chậm vừa dễ sai.",
+   "b": ["Chỉ cần thêm số lần gọi vào mỗi kết quả gọi điện (“Đây là cuộc gọi thứ ba tới doanh nghiệp này”) là model thấy đã chạm giới hạn và dừng, giảm lỗi rõ rệt.","Thanh trạng thái trích ra vài trạng thái then chốt ẩn trong một quỹ đạo cực kỳ dư thừa và trình bày chúng với chi phí token tối thiểu. Đặt ở cuối, gần nơi bắt đầu sinh token, chúng nhận được nhiều attention hơn: điều hướng attention bằng vị trí đặt."],
+   "ch": [["+","Bộ đếm → thanh trạng thái → model"]],
+   "gs": {
+    "a": ["traj","e_c1","counter","e_c2","bar","e_bar","llm"],
+    "d": [],
+    "m": ["phone"],
+    "bd": {"bar":"đã đạt 3/3"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["&lt;agent_status&gt;","Current State:","- Tool call summary: 'phone_call' has been invoked 3 times (Xfinity: 3 times)","- Constraint check: Maximum calls to Xfinity reached (3/3)","&lt;/agent_status&gt;"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm 2-8",
+   "t": "Thí nghiệm 2-8: quan sát attention",
+   "p": "Thanh trạng thái có thực sự đổi chỗ model nhìn vào không, và khi đó model nhỏ có tuân thủ giới hạn không?",
+   "b": ["Xfinity đã được gọi 3 lần, xen giữa là các lượt tìm kiếm web; người dùng hỏi “Bạn gọi lại cho họ để theo dõi được không?”. Nhóm A (không có thanh): attention phân tán, tụ lại quanh ba bản ghi cuộc gọi; phần suy luận kiểm đếm từ dữ liệu thô. Nhóm B (có thanh nối vào cuối): attention tập trung vào thanh trạng thái và suy luận dùng các sự kiện đã chưng cất.","Qwen3-0.6B ở nhóm A thường tiếp tục gọi; ở nhóm B nó luôn tuân thủ. Nghiên cứu cho thấy một thanh trạng thái tính sẵn có thể đưa các model mở cỡ nhỏ tới gần độ chính xác của model frontier và có thể giảm token suy luận, độ trễ và chi phí mỗi vòng lặp khoảng một bậc độ lớn; lượng suy luận cho mỗi truy vấn trở nên gần như không đổi thay vì tăng dần."],
+   "key": "Có thanh trạng thái, chi phí suy luận mỗi bước giữ gần như không đổi khi ngữ cảnh dài ra.",
+   "gs": {
+    "a": ["bar","e_bar","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"tuân thủ 3/3"}
+   },
+   "s": {"sc":"ba","al":"Nhóm A: không có thanh","a":"Attention phân tán, tụ quanh ba bản ghi cuộc gọi; suy luận kiểm đếm từ dữ liệu thô. Qwen3-0.6B thường tiếp tục gọi.","bl":"Nhóm B: nối thanh vào cuối","b":"Attention tập trung vào thanh trạng thái; suy luận dùng các sự kiện đã chưng cất. Qwen3-0.6B luôn tuân thủ giới hạn."}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nội dung",
+   "t": "Thanh trạng thái chứa những gì",
+   "p": "Ngoài bộ đếm, model còn hay đánh mất những trạng thái nào trong một quỹ đạo dài?",
+   "b": ["Lập kế hoạch tác vụ: một danh sách TODO ở cuối quỹ đạo liên tục nhắc model về yêu cầu ban đầu, các ràng buộc cốt lõi và phần việc còn lại. Thông tin kênh phụ: metadata theo từng sự kiện như thời gian chính xác, vị trí, thời gian kể từ lần trả lời trước.","Tóm tắt quan sát môi trường hiện tại: giờ hệ thống, thư mục làm việc, cảnh báo thao tác bất thường (“This tool has been called N times repeatedly”). Thông tin kênh phụ được nối kèm với sự kiện của nó; kế hoạch và môi trường được cập nhật liên tục."],
+   "ch": [["+","Kế hoạch TODO"],["+","Tóm tắt môi trường"]],
+   "gs": {
+    "a": ["todo","e_t1","e_t2","envs","e_env","bar"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Lập kế hoạch tác vụ","p":"Danh sách TODO ở cuối quỹ đạo: yêu cầu ban đầu, ràng buộc cốt lõi, việc còn lại. Cập nhật liên tục.","t":"good"},{"h":"Thông tin kênh phụ","p":"Metadata theo sự kiện: thời gian chính xác, vị trí, thời gian từ lần trả lời trước. Nối kèm sự kiện.","t":"bl"},{"h":"Tóm tắt môi trường","p":"Giờ hệ thống, thư mục làm việc, cảnh báo thao tác bất thường. Cập nhật liên tục.","t":"pu"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Vị trí",
+   "t": "Chèn ở cuối dưới dạng tin nhắn user",
+   "p": "Hiển thị trạng thái bằng cách sửa tin nhắn system sẽ làm vô hiệu cache và nằm xa điểm sinh token.",
+   "b": ["Thanh trạng thái được chèn vào cuối dưới dạng tin nhắn vai trò user, không phải bằng cách sửa tin nhắn system, vì việc đó sẽ làm vô hiệu cache. Vai trò user ở đây chỉ là một khe giao thức mà Harness mượn dùng; nội dung do framework tạo ra và được bọc trong thẻ &lt;agent_status&gt;.","Nằm ngay trước điểm sinh token, nó nhận trọng số attention cao nhất; vì được nối thêm, mọi nội dung đã cache trước đó vẫn hợp lệ."],
+   "ch": [["+","Prefix tĩnh giữ nguyên"]],
+   "gs": {
+    "a": ["prefix","e_pre","bar","e_bar","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"prefix":"cache HIT"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ role: \"system\", content: \"You are a customer service assistant...\" } ← cached","... rounds of assistant tool_calls / tool results ...","{ role: \"user\", content: \"Can you call them again to follow up?\" }","{ role: \"user\", content: \"&lt;agent_status&gt;","  - phone_call invoked 3 times (Xfinity: 3/3 max)","  - Current time: 2025-09-14 10:30:45","  - TODO: [1] Cancel plan (in_progress)&lt;/agent_status&gt;\" }"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cập nhật",
+   "t": "Thay mỗi vòng hay nối thêm mãi?",
+   "p": "Gỡ các trạng thái cũ thì phá cache; giữ lại thì trạng thái lỗi thời chồng chất.",
+   "b": ["Cách 1, thay mỗi vòng: gỡ trạng thái cũ, nối trạng thái mới. Ngữ cảnh chỉ có một trạng thái, nhưng việc gỡ làm vô hiệu cache sau vị trí của nó, thường chỉ là vòng gần nhất. Cách 2, nối thêm vĩnh viễn: trạng thái cũ ở lại (&lt;system-reminder&gt; của Claude Code); hoàn toàn thân thiện với cache, nhưng trạng thái lỗi thời tích tụ dần.","Với S token mỗi trạng thái, R token thêm vào giữa các lần cập nhật, N lần cập nhật và giá đọc cache bằng α lần giá thường: C_replace ≈ (N−1)(1−α)R, C_append ≈ αSN(N−1)/2. Ưu tiên nối thêm khi αSN/2 &lt; (1−α)R (trạng thái nhỏ, khoảng cách dài, phiên có giới hạn); nếu không thì thay thế."],
+   "gs": {
+    "a": ["bar","e_bar"],
+    "d": [],
+    "m": [],
+    "bd": {"bar":"thay vs nối thêm"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["C_replace ≈ (N-1)(1-α)R","C_append  ≈ αSN(N-1)/2","append if  αSN/2 &lt; (1-α)R"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm 2-9",
+   "t": "Thí nghiệm 2-9: năm kỹ thuật",
+   "p": "Kỹ thuật thanh trạng thái nào thực sự hiệu quả trong thực tế, và hiệu quả đến mức nào?",
+   "b": ["Theo dõi timestamp (tiền tố [2025-09-14 10:30:45] trên tin nhắn user/tool, không bao giờ đặt trong system prompt). Bộ đếm lệnh gọi tool ('Tool call #3 for read_file': kiểm tra đường dẫn, rồi liệt kê thư mục, rồi dừng và tìm hướng khác). Quản lý TODO (rewrite_todo_list, update_todo_status): trung bình 15 vòng so với 21 khi không có, ít bỏ sót tác vụ con hơn.","Thông tin lỗi chi tiết (loại lỗi, JSON tham số đầy đủ, stack, gợi ý sửa): tỉ lệ khôi phục lỗi tăng từ 60% lên 95%. Nhận biết trạng thái hệ thống (giờ, cwd cập nhật sau cd, OS để chọn apt hay brew). Kết hợp lại, chúng tạo ra một trợ lý nhận biết trạng thái theo kiểu tự phát (emergent), không cần fine-tuning và ngữ cảnh vẫn dễ đọc với con người."],
+   "cv": [null,"15 vs 21","60→95%",null],
+   "gs": {
+    "a": ["counter","todo","envs","bar"],
+    "d": [],
+    "m": [],
+    "bd": {"todo":"15 vs 21 vòng","envs":"cwd, OS, giờ"}
+   },
+   "s": {"sc":"table","h":["Kỹ thuật","Thêm gì","Hiệu quả"],"r":[["Theo dõi timestamp","Tiền tố [2025-09-14 10:30:45] trên tin nhắn user/tool","Hiểu quan hệ thời gian; không bao giờ đặt trong system prompt"],["Bộ đếm lệnh gọi tool","'Tool call #3 for read_file'","Đổi chiến lược sau nhiều lần thất bại"],["Quản lý TODO","rewrite_todo_list, update_todo_status","Trung bình 15 vòng so với 21; ít bỏ sót tác vụ con"],["Thông tin lỗi chi tiết","Loại lỗi, JSON tham số đầy đủ, stack, gợi ý sửa","Khôi phục lỗi 60% → 95%"],["Nhận biết trạng thái hệ thống","Giờ, cwd (cập nhật sau cd), OS","Lựa chọn theo nền tảng: apt hay brew"]],"hi":[2,3]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Lưu ý",
+   "t": "Duy trì bằng code; đừng tin nó quá mức",
+   "p": "Model tin thanh trạng thái một cách mù quáng, và nó chỉ bao quát những chiều mà bạn đã lường trước.",
+   "b": ["Duy trì thanh trạng thái bằng code bất cứ khi nào có thể. Nếu buộc phải dùng LLM, hãy trích từng mục một rồi tổng hợp bằng code; đừng bao giờ yêu cầu nó đếm cả lô trong một lần. Model tin thanh trạng thái gần như vô điều kiện: ghi “đã gọi 3 lần” là chúng chấp nhận, nên một bộ đếm có bug hoặc một nguồn do kẻ tấn công kiểm soát (đầu độc thanh trạng thái) là nguy hiểm.","Thanh trạng thái là một phép chiếu có mất mát (lossy projection): nó chỉ tính sẵn những chiều bạn đã dự kiến. Chỉ xóa bản ghi thô khi thanh trạng thái là đủ; một câu hỏi nằm ngoài các chiều đó sẽ khiến độ chính xác sụp đổ."],
+   "key": "Thanh trạng thái cũng là một dạng nén: tất định, rẻ, nhưng có mất mát.",
+   "gs": {
+    "a": ["counter","bar"],
+    "d": [],
+    "m": [],
+    "bd": {"bar":"được tin mù quáng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: thanh trạng thái kiểu điện thoại cho model",
+   "b": ["Attention truy xuất nhưng không tổng hợp. Thanh trạng thái bổ sung lớp chưng cất còn thiếu: bộ đếm, kế hoạch TODO, thông tin kênh phụ và trạng thái môi trường, do code tính toán và nối vào dưới dạng tin nhắn user ở cuối.","Chọn thay thế hay nối thêm theo công thức hòa vốn, kết hợp các kỹ thuật để có độ bền vững tự phát, và đề phòng việc bị đầu độc cũng như việc xóa quá tay ngữ cảnh thô."],
+   "gs": {
+    "a": ["traj","counter","todo","envs","bar","llm","prefix"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Gọi lần thứ tư dù giới hạn là 3 lần","Thanh trạng thái Agent"],["Attention truy xuất, nhưng tổng hợp kém","Chưng cất trạng thái ngầm thành sự kiện tường minh"],["Đếm lại bản ghi thô ở mỗi bước","Bộ đếm do code duy trì, đặt ở cuối"],["Đánh mất kế hoạch, thời gian và môi trường","TODO, thông tin kênh phụ, tóm tắt môi trường"],["Sửa system prompt làm hỏng cache","Tin nhắn user ở cuối trong &lt;agent_status&gt;"],["Trạng thái lỗi thời vs cache miss","Thay hay nối thêm theo công thức hòa vốn"],["Tin vào thanh lỗi hoặc bị đầu độc","Duy trì bằng code; giữ bản ghi thô"]]
+   }
+  }
+ ]
+}

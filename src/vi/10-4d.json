@@ -1,0 +1,175 @@
+{
+ "id": "10-4d",
+ "m": 10,
+ "t": "Agent phi tập trung &amp; A2A",
+ "sub": "Điều phối (orchestration) có nhạc trưởng; vũ đạo (choreography) để mỗi vũ công tự quyết khi nào vào.",
+ "min": 12,
+ "lv": "Nâng cao",
+ "pg": "366-370",
+ "chips": [["Vai trò trong MetaGPT","5"],["Thành phần cốt lõi A2A","3"],["Sub-agent của Kimi swarm","tới 300"]],
+ "learn": ["Vì sao bỏ bộ điều khiển trung tâm: phân công giống con người và không có điểm lỗi đơn lẻ","Tiến trình MetaGPT → group chat của AutoGen → OpenAI Swarm","Một gói chuyển giao chứa gì và runtime ngăn vòng lặp chuyển giao ra sao","“Agent Swarm” thật ra nghĩa là gì, và A2A cho phép cộng tác xuyên tổ chức như thế nào"],
+ "gt": {
+  "n": {
+   "pm": ["Product Mgr","docs/PRD.md"],
+   "arc": ["Architect","docs/design.md"],
+   "eng": ["Engineer ×3","src/*.py"],
+   "pjm": ["Project Mgr","docs/tasks.md"],
+   "qa": ["QA Engineer","test_report.md"],
+   "pool": ["Kho thông điệp","publish / subscribe"],
+   "org": ["Agent của\ntổ chức khác","qua A2A"]
+  },
+  "e": {"e_pa":"PRD","e_ap":"thiết kế","e_pe":"tác vụ","e_eq":"code","e_qe":"báo cáo bug","e_qo":"Task + Agent Card"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Manager trung tâm là một điểm lỗi đơn lẻ",
+   "b": ["Để mô phỏng tổ chức của con người: các vai trò ngang hàng phân công và kiểm tra lẫn nhau, mỗi vai trò tự quyết định từ góc nhìn chuyên môn của mình nên liên hệ với ai — chuyển giao (“phần của tôi xong rồi, đến lượt bạn”), xin phản hồi (“thiết kế này có khả thi không?”) hoặc báo vấn đề (“các yêu cầu bạn đưa mâu thuẫn nhau”).","Nó cũng giúp tính ổn định: model hoặc API gặp sự cố, Agent bị treo hoặc lặp mãi với các tool call sai, và trong mô hình Manager, một Manager bị sập thường trở thành điểm lỗi đơn lẻ (single point of failure) lớn nhất. Giới microservices gọi hai mô hình này là điều phối (orchestration — có nhạc trưởng) và vũ đạo (choreography — mỗi vũ công tự quyết khi nào vào)."],
+   "key": "Tiến trình: MetaGPT (giả phi tập trung, dạng pipeline) → AutoGen (chat chung + bộ chọn trung tâm) → OpenAI Swarm (luồng điều khiển ngang hàng thực sự).",
+   "gs": {
+    "a": ["pm","arc","pjm","eng","qa"],
+    "d": [],
+    "m": [],
+    "bd": {"pm":"tự phán đoán","qa":"tự phán đoán"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "MetaGPT",
+   "t": "MetaGPT: mã hóa SOP",
+   "p": "Các vai trò ngang hàng cần một giao thức chung để không Agent nào phải hiểu quá trình suy nghĩ của Agent khác.",
+   "b": ["Nhận định của MetaGPT: quy trình vận hành chuẩn (Standard Operating Procedure, SOP) của một công ty phần mềm là một giao thức cộng tác đã được kiểm chứng nhiều lần. Các vai trò chạy theo trình tự cố định — Product Manager (PRD: tính năng, user story, tiêu chí nghiệm thu, độ ưu tiên) → Architect (stack như FastAPI+React, đặc tả OpenAPI, schema) → Project Manager (danh sách tác vụ, phân công tới từng file, thứ tự phụ thuộc) → các Engineer chạy song song → QA (unit test pytest + integration test API; báo cáo bug được chuyển ngược lại theo module).","Mỗi vai trò xuất ra một gói chuyển giao (handoff package) có cấu trúc; một gói hiệu quả thường có ba phần: mô tả tác vụ và tiêu chí nghiệm thu, các dữ kiện và ràng buộc đã được xác nhận, và tham chiếu tới artifact (đường dẫn, không phải nội dung). Không Agent nào cần hiểu quá trình suy nghĩ của Agent khác — chỉ cần hiểu định dạng."],
+   "gs": {
+    "a": ["pm","arc","pjm","eng","qa","e_pa","e_ap","e_pe","e_eq","e_qe"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Pub/sub",
+   "t": "Kho thông điệp + đăng ký nhận",
+   "p": "Nếu mỗi vai trò phải biết ai dùng output của mình, việc thêm hay thay một vai trò sẽ buộc phải sửa các vai trò khác.",
+   "b": ["Đóng góp thật sự của MetaGPT cho tính phi tập trung nằm ở giao tiếp: mỗi vai trò publish thông điệp có cấu trúc vào một kho (pool) mà mọi vai trò đều thấy, và các vai trò khác chỉ lấy những gì subscription của mình chọn. Bên publish không cần biết bên dùng; một vai trò mới chỉ cần khai báo subscription. Thay một model mạnh hơn cho Product Manager, và miễn là PRD vẫn đúng đặc tả, không gì khác phải thay đổi.","Cần nói rõ: luồng điều khiển của nó không phi tập trung — SOP cố định thứ tự, khiến nó là một pipeline (một workflow, theo cách gọi ở Chương 1). Việc QA nói chuyện trực tiếp với Product Manager là một mở rộng có thể hình dung ra, nhưng bản gốc không triển khai."],
+   "gs": {
+    "a": ["pool","e_p1","e_p2","e_p3","e_p4","e_p5"],
+    "d": [],
+    "m": ["e_pa","e_ap","e_pe","e_eq"],
+    "bd": {"pool":"tách rời"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "AutoGen",
+   "t": "Group chat của AutoGen: một dạng lai",
+   "p": "SOP của MetaGPT cố định thứ tự; làm sao để các Agent chọn người nói kế tiếp một cách linh hoạt?",
+   "b": ["Trong group chat của AutoGen, nhiều Agent dùng chung một cuộc hội thoại. Mỗi vòng, một bộ chọn người nói (speaker selector) — luân phiên (round-robin) hoặc một LLM đánh giá ai phù hợp nhất — chọn người nói tiếp theo; mọi phát ngôn đều hiển thị với tất cả.","Nó không hoàn toàn phi tập trung: một GroupChatManager phân xử đến lượt ai, và đó là một quyết định về luồng điều khiển. Nó kết hợp lịch sử hội thoại dùng chung với lập lịch tập trung, trong khi mỗi Agent vẫn giữ system prompt và tool riêng."],
+   "gs": {
+    "a": ["pool"],
+    "d": [],
+    "m": ["e_pa","e_ap","e_pe","e_eq","e_qe"],
+    "bd": {"pool":"một cuộc chat chung"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Swarm",
+   "t": "OpenAI Swarm: điều khiển như gậy tiếp sức",
+   "p": "AutoGen vẫn có một bộ chọn trung tâm quyết định đến lượt ai.",
+   "b": ["Trong OpenAI Swarm, mỗi Agent có vài lựa chọn chuyển giao (handoff) và có thể chuyển quyền điều khiển cho bất kỳ Agent nào khác vào bất kỳ lúc nào. Không có bộ lập lịch trung tâm: việc định tuyến được phân tán vào phán đoán riêng của từng Agent.","Khác với cộng tác dùng chung ngữ cảnh, một lần chuyển giao chỉ nên gửi một gói tác vụ tường minh và tham chiếu artifact, không gửi toàn bộ quỹ đạo riêng tư. Rủi ro là vòng lặp — A chuyển cho B, B chuyển lại cho A — nên cần các cơ chế bảo vệ như giới hạn số lần chuyển giao."],
+   "gs": {
+    "a": ["eng","qa","e_eq","e_qe"],
+    "d": ["e_qe"],
+    "m": ["pool"],
+    "bd": {"qa":"vòng chuyển giao?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chuyển giao",
+   "t": "Giao thức chuyển giao tối thiểu",
+   "p": "Các Agent chuyền quyền điều khiển qua lại có thể lặp mãi, hoặc làm lộ quỹ đạo riêng tư của chúng.",
+   "b": ["Chuyển giao biến việc cô lập ngữ cảnh thành một giao diện có thể kiểm tra: bên nhận đọc gói tác vụ và các tham chiếu, rồi thu thập bằng chứng khi cần.","Ngân sách, chuỗi Agent đã ghé qua và việc phát hiện vòng lặp do runtime giữ, không Agent đơn lẻ nào xóa được."],
+   "gs": {
+    "a": ["eng","qa","e_eq"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["handoff = { task_id, sender, recipient, goal, constraints,","            accepted_facts, artifact_refs,","            remaining_budget, visited_agents }","if recipient in handoff.visited_agents: reject(\"cycle\")","elif handoff.remaining_budget &lt;= 0: stop_and_escalate(handoff)","else:","    append(recipient, handoff.visited_agents)","    run_local_agent(handoff)"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Từ thời thượng",
+   "t": "“Agent Swarm” là hai thứ khác nhau",
+   "p": "“Agent Swarm” được dùng cho hai kiến trúc khác nhau.",
+   "b": ["Từ năm 2025, “Agent Swarm” là một từ thời thượng của nhiều hãng, không ứng với một kiến trúc duy nhất. Loại 1: mạng chuyển giao kiểu Swarm (thư viện swarm của LangGraph, handoff orchestration của Microsoft Agent Framework) — tức mô hình phi tập trung.","Loại 2: mô hình Manager ở quy mô lớn. Agent Swarm của Kimi K2.5 cho một Agent chính tạo hàng trăm sub-agent song song (giới hạn được nâng lên 300 tại GTC 2026) và huấn luyện “khi nào chia và chia thành bao nhiêu” vào trong model bằng RL cho Agent song song; K3 tiếp nối hướng này và open-source sandbox AgentEnv. Hệ thống nghiên cứu của Anthropic và Wide Research của Manus là các hình sao orchestrator-worker. Hãy phân tích cấu trúc, đừng nhìn tên gọi."],
+   "cv": [null,null,"tới 300"],
+   "gs": {
+    "a": ["pool"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Loại 1: mạng chuyển giao","li":["Kiểu OpenAI Swarm","Thư viện swarm của LangGraph","Handoff orchestration của Microsoft Agent Framework","= mô hình phi tập trung"],"t":"bl"},{"h":"Loại 2: mô hình Manager quy mô lớn","li":["Kimi K2.5: hàng trăm sub-agent song song (giới hạn 300 tại GTC 2026)","K3: open-source sandbox AgentEnv","Hệ thống nghiên cứu của Anthropic, Wide Research của Manus: hình sao orchestrator-worker"],"t":"pu"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Cùng máy",
+   "t": "Các instance ngang hàng trên một máy",
+   "p": "Các Agent có tác vụ riêng trên cùng một máy tranh giành cùng file và cùng GPU.",
+   "b": ["Một kiểu phi tập trung khác: mỗi Agent có tác vụ riêng, và giao tiếp dùng để điều phối tài nguyên chung thay vì phân công. Claude Code đã cho phép các Agent trên cùng một máy phát hiện ra nhau (list_agents ở Chương 4) và trao đổi thông điệp.","Hai Agent sửa cùng một nhóm file sẽ thương lượng cách giải quyết xung đột; nếu máy chỉ có một GPU và cả hai đều muốn chạy huấn luyện, chúng điều phối việc dùng GPU. Bước tiến hóa tiếp theo là xã hội Agent (10.6)."],
+   "gs": {
+    "a": ["pm","eng"],
+    "d": [],
+    "m": [],
+    "bd": {"pm":"tác vụ riêng","eng":"tác vụ riêng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "A2A",
+   "t": "A2A: vượt qua ranh giới tổ chức",
+   "p": "Giữa các công ty, tham số, file và bus là chưa đủ: Agent cần cơ chế khám phá, trạng thái tác vụ và tính mờ (opacity).",
+   "b": ["Trong một nhóm, tham số, file và bus là đủ. Giữa các công ty, bạn cần một giao thức chuẩn — như các tiến trình cần TCP/IP và DNS khi ra khỏi một máy. A2A (Agent2Agent) của Google (2025, sau đó được trao cho Linux Foundation) có ba thành phần: Agent Card (metadata được công bố: năng lực, phương thức vào/ra, xác thực — một tấm danh thiếp để khám phá); quản lý vòng đời tác vụ (các trạng thái submitted, in-progress, needs-input, completed, failed; hỗ trợ tác vụ chạy dài và cập nhật dạng streaming); và cộng tác mờ (opaque collaboration: chỉ trao đổi tác vụ và artifact, không bao giờ để lộ prompt, quá trình suy luận hay chi tiết tool).","MCP kết nối Agent với tool; A2A kết nối Agent với Agent. Nó không thay thế ba cơ chế kia — nó là tầng dùng khi vượt qua ranh giới tin cậy."],
+   "gs": {
+    "a": ["org","e_qo","qa"],
+    "d": [],
+    "m": [],
+    "bd": {"org":"Agent Card"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Agent Card","p":"Metadata được công bố: năng lực, phương thức vào/ra, xác thực — tấm danh thiếp để khám phá.","t":"bl"},{"h":"Vòng đời tác vụ","p":"submitted, in-progress, needs-input, completed, failed; hỗ trợ tác vụ dài và cập nhật streaming.","t":"te"},{"h":"Cộng tác mờ","p":"Chỉ trao đổi tác vụ và artifact — không bao giờ lộ prompt, suy luận hay chi tiết tool.","t":"pu"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: tách rời, giới hạn, chuẩn hóa",
+   "b": ["Phi tập trung loại bỏ điểm lỗi đơn lẻ và để các vai trò tự liên hệ theo phán đoán riêng. MetaGPT cho thấy cách tách rời qua các gói chuẩn hóa và pub/sub; AutoGen trộn chat chung với lựa chọn tập trung; Swarm chuyền quyền điều khiển như gậy tiếp sức, được bảo vệ bởi ngân sách và kiểm tra vòng lặp do runtime nắm giữ.","Xuyên tổ chức, A2A cung cấp cơ chế khám phá, trạng thái tác vụ và tính mờ."],
+   "key": "Chuyển giao gói tác vụ và đường dẫn artifact — không bao giờ chuyển chuỗi suy nghĩ riêng tư — và để runtime nắm ngân sách cùng việc phát hiện vòng lặp.",
+   "gs": {
+    "a": ["pm","arc","pjm","eng","qa","pool","org"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Manager sập: điểm lỗi đơn lẻ lớn nhất","Bỏ bộ điều khiển trung tâm (vũ đạo)"],["Các vai trò cần giao thức chung","MetaGPT: SOP + gói chuyển giao chuẩn hóa"],["Bên publish phụ thuộc bên dùng","Kho thông điệp + subscription"],["Thứ tự cố định thì cứng nhắc","Group chat của AutoGen (vẫn còn bộ chọn trung tâm)"],["Vẫn còn bộ chọn trung tâm","Swarm: chuyền quyền điều khiển như gậy tiếp sức"],["Chuyển giao vòng lặp, lộ quỹ đạo","Gói tác vụ + ngân sách do runtime giữ, kiểm tra vòng lặp"],["“Agent Swarm” mơ hồ","Phân tích cấu trúc, không nhìn tên gọi"],["Vượt qua ranh giới tin cậy","A2A: Agent Card, vòng đời tác vụ, tính mờ"]]
+   }
+  }
+ ]
+}

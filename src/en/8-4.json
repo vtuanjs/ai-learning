@@ -1,0 +1,142 @@
+{
+ "id": "8-4",
+ "m": 8,
+ "t": "Mid-training: Filling the Gaps",
+ "sub": "When pass@k stays near zero because knowledge is missing, demos and rewards can’t supply it — repair the foundation first.",
+ "min": 12,
+ "lv": "Advanced",
+ "pg": "291-292",
+ "chips": [["Gap types","2"],["Replay forms","2"],["Korean mix","80/20"]],
+ "learn": ["The two gaps Mid-training repairs: knowledge and foundational capability","Why SFT is a poor vehicle for injecting large bodies of knowledge","A five-step recipe for building Mid-training data with replay and gates","How continued pre-training taught Mistral 7B Korean — and cost English"],
+ "gt": {
+  "n": {
+   "fail": ["Failure slices","low pass@k"],
+   "corpus": ["Target corpus","docs, repos, CoT"],
+   "replay": ["Replay data","general + lifted"],
+   "mix": ["Capability mix","long text, CoT, agent"],
+   "model": ["Base model","loss on every token"],
+   "gates": ["Gates","pass@k, retention"],
+   "rag": ["RAG for facts",""],
+   "next": ["→ SFT → RL",""]
+  },
+  "e": {"e1":"what's missing"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Gaps",
+   "t": "When the model can't even understand",
+   "b": ["Knowledge gaps: general pre-training did not cover a target language, finance, medicine, law, internal enterprise documents or a class of codebases, so the model cannot even understand the concepts and terminology.","Foundational capability gaps: the task needs long-context, coding, mathematical-derivation or multimodal representations the base model has not formed. The problem is not merely the response format — even after many samples the model almost never reaches a correct solution."],
+   "gs": {
+    "a": ["model"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"pass@k ≈ 0"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Not SFT",
+   "t": "Why not inject knowledge with SFT",
+   "p": "The obvious fix, writing QA pairs and running SFT, covers only a few phrasings of the missing knowledge.",
+   "b": ["SFT can memorize a few facts, but a small QA set covers only a few phrasings: it trains how to access and express knowledge, not how to carry a large interconnected body of it. Conversely, lowering loss on domain text does not guarantee the model retrieves it when asked — research shows the order and organization of continued pre-training and instruction tuning matter.","A robust recipe is usually: Mid-training absorbs knowledge and capabilities → small-scale SFT establishes access and output protocols → RL is added if needed once success is nonzero."],
+   "key": "Mid-training for absorbing, SFT for accessing, RL for optimizing.",
+   "gs": {
+    "a": ["model","next"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Mid-training","Absorbs knowledge and capabilities"],["Small-scale SFT","Establishes access and output protocols"],["RL, if needed","Added once success is nonzero"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Definition",
+   "t": "What Mid-training is",
+   "p": "We need a way to absorb a large, interconnected body of domain text into the weights.",
+   "b": ["Mid-training takes an existing base model and continues language-model training on a target data distribution, usually keeping the next-token objective and computing loss over every token in a document, code sample or derivation. “Mid” describes its place in the pipeline; its data format and loss are those of pre-training.","Classic DAPT/TAPT research (“Don’t Stop Pretraining”) showed a second pre-training stage on domain or task-related unlabeled text can continue improving downstream performance."],
+   "gs": {
+    "a": ["model"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Build",
+   "t": "Data steps 1-2: diagnose, then build",
+   "p": "Adding data blindly wastes compute and can misdiagnose output-format errors as missing knowledge.",
+   "b": ["1. Infer data needs from the failure distribution: slice evaluations by topic, language, document type, code pattern and context length; add data only for genuine knowledge/capability gaps — don’t misdiagnose output-format errors as missing knowledge.","2. Build high-density target corpora: raw documents for terminology and facts, repositories for structure and dependencies, textbook-style derivations and cross-document samples to make implicit relations explicit. Deduplicate, filter for quality, and check for evaluation-set contamination."],
+   "gs": {
+    "a": ["fail","corpus","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Mix",
+   "t": "Data steps 3-4: mix and replay",
+   "p": "Narrow target data alone can erode general and short-context skills, and may miss the long-text and agent capabilities the task needs.",
+   "b": ["3. Mix by capability: natural long text (books, long docs, code repos); chain-of-thought data for atomic long-text skills (retrieval, multi-hop reasoning, instruction following, aggregation); and agent trajectories for planning, tool use, long-range state tracking and error recovery — distilled from a stronger open model or existing datasets.","4. Use two forms of replay at every stage: original short and general data (ideally from the base model’s pre-training set, or an open corpus such as FineWeb-2), and “old tasks lifted to the new length” — short tasks re-embedded in a long context with distractors at different positions."],
+   "gs": {
+    "a": ["corpus","replay","mix","model","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"replay":"anti-forgetting"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"3. Mix by capability","li":["Natural long text: books, long docs, code repos","Chain-of-thought: retrieval, multi-hop reasoning, instruction following, aggregation","Agent trajectories: planning, tool use, state tracking, error recovery"],"t":"bl"},{"h":"4. Replay at every stage","li":["Original short and general data: the base model's pre-training set, or an open corpus such as FineWeb-2","Old tasks lifted to the new length, with distractors at different positions"],"t":"te"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Gates",
+   "t": "Step 5: multidimensional gates",
+   "p": "Falling training loss doesn't prove the gap is fixed or that general capabilities survived.",
+   "b": ["Beyond training loss, track pass@1/pass@k on held-out domain tasks, general capabilities, prior instruction following and the target task. Domain up but retention down → mixture or learning rate too aggressive. Loss down but pass@k flat → the data may not cover the capability, or downstream SFT is missing.","Verify with LongBench v2, IFEval and Chapter 7’s agent benchmarks across context lengths: position and retrieval (needles), relations and reasoning, aggregation and statistics, instruction following, long-chain thinking, and agent primitives."],
+   "gs": {
+    "a": ["model","gates","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"gates":"capability × length"}
+   },
+   "s": {"sc":"table","h":["Signal","Diagnosis"],"r":[["Domain metrics up, retention set down","Mixture or learning rate too aggressive"],["Loss down, pass@k flat","Data may not cover the capability, or downstream SFT is missing"],["Check across context lengths","Retrieval, relations, aggregation, instructions, long chains, agent primitives"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 8-5",
+   "t": "Exp 8-5: teaching Mistral Korean",
+   "p": "Can continued pre-training teach a mostly-English 7B model a language it barely knows, and at what cost?",
+   "b": ["Mistral 7B v0.3 — mostly English, with almost no Korean — is continued-pretrained on Korean Wikipedia with roughly 80% Korean and 20% English (an experimental choice, not a universal default), then given Korean instruction SFT for conversation. Mid-training supplies the language; SFT teaches how to take instructions in it.","Blind ratings improved for Korean while English declined: catastrophic forgetting. If facts change often or need citations, RAG still beats writing them into weights; full-parameter Mid-training is costly, so validate the mixture in a small pilot first."],
+   "gs": {
+    "a": ["rag","e7","next","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"KO ↑ EN ↓"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: repair the foundation",
+   "b": ["Mid-training = pre-training’s objective on a narrowed, target distribution plus retention data. Diagnose from failures, build dense corpora, mix by capability, replay at every stage, and gate on many metrics — then hand off to SFT for protocols."],
+   "gs": {
+    "a": ["fail","corpus","replay","mix","model","gates","next","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Knowledge or capability gap, pass@k ≈ 0","Mid-training before SFT or RL"],["QA SFT covers only a few phrasings","Mid-training absorbs; SFT only adds access"],["Large domain corpus to absorb","Next-token loss over whole target documents"],["Blind data adds, misdiagnosed failures","Slice failures, build dense clean corpora"],["Narrow data causes forgetting","Mix by capability; replay at every stage"],["Loss down doesn't mean fixed","Gate on pass@k, retention, capability × length"],["Facts change often or need citations","Keep them in RAG, not the weights"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "7-11",
+ "m": 7,
+ "t": "Môi trường mô phỏng",
+ "sub": "Script chấm điểm trở thành script reward: cây cầu sang hậu huấn luyện.",
+ "min": 10,
+ "lv": "Nâng cao",
+ "pg": "269-271",
+ "chips": [["Episode","Hàng triệu"],["AWorld tăng tốc","14.6×"],["Tool AWorld","126"]],
+ "learn": ["Môi trường mô phỏng (simulation environment) khác môi trường đánh giá ra sao","Vì sao validator trở thành hàm reward cho RLVR","Hai đòi hỏi mới của huấn luyện: ngữ nghĩa reset và throughput","Phổ độ trung thực–khả năng mở rộng và ngẫu nhiên hóa miền (domain randomization)"],
+ "gt": {
+  "n": {
+   "validator": ["Validator /\nRubric","từ khâu đánh giá"],
+   "reward": ["Hàm reward","RLVR"],
+   "sim": ["Môi trường\nmô phỏng","luyện tập + tự chấm"],
+   "train": ["Hậu huấn luyện","Chương 8"],
+   "demands": ["Reset +\nThroughput","chuẩn huấn luyện"],
+   "mock": ["Mock API","triệu lần/giờ"],
+   "aworld": ["AWorld","26 MCP server"],
+   "robotwin": ["RoboTwin2","engine vật lý"],
+   "real": ["Thế giới thật","không reset được"]
+  },
+  "e": {"e_vr":"trở thành","e_st":"episode","f2":"độ trung thực →"},
+  "g": {"g_spec":"ĐỘ TRUNG THỰC ↑ · KHẢ NĂNG MỞ RỘNG ↓"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Huấn luyện không thể luyện tập trên thế giới thật",
+   "b": ["Hậu huấn luyện (post-training) ở Chương 8 cần Agent luyện tập cùng một loại task lặp đi lặp lại. Thế giới thật không đáp ứng được điều đó: nó trung thực tuyệt đối nhưng không reset được, và gọi API thật thì dễ bị chặn và gây tác dụng phụ.","Một bộ đánh giá chỉ cần vài nghìn lần chạy là rút ra kết luận; huấn luyện phải nạp hàng triệu lượt tương tác, mỗi lượt từ một trạng thái sạch, mà không để Agent đơn giản là ghi nhớ các cấu hình. Môi trường đánh giá phải trở thành gì để phục vụ huấn luyện?"],
+   "gs": {
+    "a": ["sim"],
+    "d": [],
+    "m": [],
+    "bd": {"sim":"hàng triệu episode?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mô phỏng",
+   "t": "Khi đánh giá trở thành huấn luyện",
+   "p": "Môi trường đánh giá chạy hàng nghìn lần; huấn luyện cần nơi để luyện tập hàng triệu lần.",
+   "b": ["Đích đến của đánh giá là cải tiến; dạng mạnh nhất của cải tiến là huấn luyện. Khi mục tiêu mở rộng từ đánh giá năng lực sang nuôi dưỡng năng lực (Chương 8), môi trường đánh giá trở thành môi trường mô phỏng (simulation environment): một sân chơi ảo nơi Agent luyện tập lặp lại và được chấm điểm tự động.","Khác biệt: tần suất tương tác cao hơn nhiều (hàng triệu so với hàng nghìn), cần ngẫu nhiên hóa để tránh ghi nhớ cấu hình, và phản hồi tức thì. Môi trường mô phỏng chia thành môi trường số (digital) cho xử lý thông tin và môi trường hiện thân (embodied) cho nhận thức và thao tác vật lý."],
+   "gs": {
+    "a": ["sim"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Môi trường đánh giá","a":"Hàng nghìn lần chạy để đo năng lực hiện có","bl":"Môi trường mô phỏng","b":"Hàng triệu lượt tương tác để nuôi dưỡng năng lực mới: ngẫu nhiên hóa, phản hồi tức thì"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "RLVR",
+   "t": "Validator chính là reward",
+   "p": "Học tăng cường cần một điểm số tự động cho mỗi episode.",
+   "b": ["Tài sản đánh giá chuyển thành tín hiệu huấn luyện gần như liền mạch: một Rubric hoặc validator được định nghĩa tốt về bản chất là một hàm reward cho học tăng cường với reward kiểm chứng được (Reinforcement Learning with Verifiable Rewards, RLVR). Script chấm điểm trở thành script reward.","Việc một test có pass hay một trạng thái có đạt chuẩn vừa là tiêu chí đánh giá, vừa là reward cho học tăng cường."],
+   "key": "Mỗi verifier tốt bạn xây cho đánh giá đều là một hàm reward trong tương lai.",
+   "gs": {
+    "a": ["validator","reward","sim","e_vr","e_rs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đòi hỏi",
+   "t": "Reset và throughput đạt chuẩn huấn luyện",
+   "p": "Trạng thái sót lại giữa các episode làm bẩn gradient, còn môi trường chậm khiến huấn luyện bất khả thi.",
+   "b": ["Ngữ nghĩa reset đáng tin cậy: huấn luyện chạy hàng triệu episode (một lượt tương tác trọn vẹn từ trạng thái ban đầu tới khi hoàn thành), và mỗi episode phải reset về một trạng thái sạch, tất định — nếu không, trạng thái sót lại từ episode trước sẽ làm bẩn tín hiệu gradient.","Throughput vượt xa đánh giá: vài nghìn lần chạy là đủ để rút ra kết luận, nhưng huấn luyện phải nạp hàng triệu lượt tương tác trong thời gian thực tế chấp nhận được. Mức song song và chi phí mỗi instance quyết định huấn luyện có khả thi hay không."],
+   "gs": {
+    "a": ["demands","train","e_st","e_sd"],
+    "d": [],
+    "m": [],
+    "bd": {"demands":"reset sạch"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Ngữ nghĩa reset đáng tin cậy","p":"Mỗi episode reset về trạng thái ban đầu sạch, tất định, nếu không trạng thái sót lại sẽ làm bẩn gradient","t":"bl"},{"h":"Throughput vượt xa đánh giá","p":"Vài nghìn lần chạy đủ để kết luận; huấn luyện cần hàng triệu lượt tương tác trong thời gian chấp nhận được","t":"or"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phổ",
+   "t": "Phổ độ trung thực",
+   "p": "Độ trung thực càng cao thì throughput càng giảm: huấn luyện nên chạy ở đâu trên phổ?",
+   "b": ["Độ trung thực (fidelity) đánh đổi với khả năng mở rộng. Mock API chạy ở mức unit test, hàng triệu lần mỗi giờ. Sandbox MCP của AWorld và trình giả lập AndroidWorld (116 task ứng dụng thật, UI Automator) nằm ở giữa. Isaac Gym cung cấp hàng nghìn instance song song trên GPU với độ chính xác hơi bị đánh đổi; engine vật lý của RoboTwin2 cho va chạm độ chính xác cao trên một instance CPU đơn lẻ.","Thế giới thật trung thực tuyệt đối — nhưng không reset được."],
+   "gs": {
+    "a": ["mock","aworld","robotwin","real","f1","f2","f3"],
+    "d": [],
+    "m": [],
+    "bd": {"real":"không reset được"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "AWorld",
+   "t": "Môi trường số: sandbox MCP của AWorld",
+   "p": "API thật dễ bị chặn và gây tác dụng phụ, còn chạy tuần tự thì quá chậm.",
+   "b": ["AWorld xây một sandbox MCP server có kiểm soát cho các task GAIA: 26 MCP server bao phủ 126 hàm tool, tránh bị chặn và tác dụng phụ khi gọi API thật. Mọi tool call đều phát lại được và kiểm toán được.","Kiến trúc phân tán của nó cắt thời gian chạy tuần tự từ 7695 giây xuống 525 giây (tăng tốc 14.6×), và thiết kế phi trạng thái (stateless) giữ mọi instance độc lập để song song hiệu quả."],
+   "gs": {
+    "a": ["aworld"],
+    "d": [],
+    "m": [],
+    "bd": {"aworld":"7695s → 525s"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Chạy tuần tự","v":7695,"t":"7695 s","c":"mu"},{"n":"AWorld phân tán","v":525,"t":"525 s","c":"ae"}],"max":7695,"cap":"Tăng tốc 14.6× trên task GAIA"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Hiện thân",
+   "t": "Hiện thân: OpenVLA + RoboTwin2",
+   "p": "Một môi trường mô phỏng cho thao tác vật lý trông như thế nào?",
+   "b": ["RoboTwin2 xây các task thao tác hai tay trên một engine vật lý (SAPIEN), ngẫu nhiên hóa vị trí, hướng và ngoại hình vật thể. Quan sát: ba camera RGB 224×224 (đầu + hai cổ tay) cộng trạng thái khớp 14 chiều; hành động: một vector điều khiển 14 chiều (7 DOF mỗi tay).","OpenVLA kết hợp bộ mã hóa thị giác SigLIP, backbone Llama 2 7B và một bộ giải mã hành động; Action Chunking sinh 25 hành động liên tiếp một lần (25 bước × 25 = 625 bước điều khiển) cho “Put the can into the pot”. OSWorld reset qua snapshot VM; mọi môi trường như vậy cũng cần các cơ chế cô lập và danh tính ảo ở Chương 4."],
+   "gs": {
+    "a": ["robotwin"],
+    "d": [],
+    "m": [],
+    "bd": {"robotwin":"chunk 25 hành động"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ngẫu nhiên",
+   "t": "Ngẫu nhiên hóa miền",
+   "p": "Policy được huấn luyện trong một mô phỏng cố định sẽ gãy trước ánh sáng, vật lý và độ trễ thật.",
+   "b": ["Độ trung thực cao chuyển giao sang thực tế tốt hơn nhưng tốn nhiều tính toán hơn. Ngẫu nhiên hóa là một chiều khác của độ trung thực: ngẫu nhiên hóa vừa phải cải thiện khả năng tổng quát hóa; ngẫu nhiên hóa quá mức khiến task quá khó. RoboTwin2 thay đổi vị trí trong phạm vi 60cm và hướng ±22.5°.","Ngẫu nhiên hóa miền (domain randomization) thu hẹp khoảng cách sim-to-real bằng cách thay đổi tham số vật lý, ngoại hình và nhiễu cảm biến — giống như tập cầm nắm dưới đủ kiểu ánh sáng và góc độ. Trong môi trường số, sim-to-real thể hiện qua khác biệt về render giao diện và thời gian phản hồi, được giảm thiểu bằng cách ngẫu nhiên hóa độ trễ và lỗi."],
+   "gs": {
+    "a": ["robotwin","sim"],
+    "d": [],
+    "m": [],
+    "bd": {"sim":"ngẫu nhiên hóa"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: cây cầu sang Chương 8",
+   "b": ["Validator trở thành hàm reward; môi trường đánh giá trở thành môi trường mô phỏng đòi hỏi reset sạch và throughput khổng lồ, được đặt có chủ đích trên phổ độ trung thực–khả năng mở rộng.","Hệ thống đánh giá khép kín vòng lặp — môi trường, bộ dữ liệu, phương pháp tự động, phân tích, cải tiến — và chuyển giao tài sản của nó cho hậu huấn luyện (Chương 8) và tự tiến hóa (Chương 9)."],
+   "gs": {
+    "a": ["validator","reward","sim","train","demands","mock","aworld","robotwin","real"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Không thể luyện tập trên thế giới thật","Môi trường mô phỏng"],["Huấn luyện cần reward","Validator chính là reward (RLVR)"],["Trạng thái bẩn, episode chậm","Reset sạch + throughput khổng lồ"],["Độ trung thực và khả năng mở rộng","Đặt môi trường có chủ đích trên phổ"],["API thật: bị chặn, tác dụng phụ","Sandbox MCP phát lại được (AWorld)"],["Thao tác vật lý","Mô phỏng bằng engine vật lý (RoboTwin2)"],["Khoảng cách sim-to-real","Ngẫu nhiên hóa miền vừa phải"]]
+   }
+  }
+ ]
+}

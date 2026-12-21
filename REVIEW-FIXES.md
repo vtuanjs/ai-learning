@@ -162,3 +162,137 @@ Every visible string (lessons, problem lines, recap tables, stats, badges, diagr
 **Reviewed and kept:** ch04 quiz Q10 key (the book introduces idempotency keys with exactly this transfer-timeout example, p.152); 7.7's "task-difficulty variance" explanation of paired analysis (correct statistics, consistent with the book's recommendation).
 
 Totals: 192 findings, 188 applied (199 text replacements + 4 structural edits), 4 kept as-is.
+
+
+---
+
+## Fourth pass: smart-format migration and Vietnamese translation (2026-12-21)
+
+The course moved from `course/` (one diagram per lesson, English only) to the "smart" single-file format (`index.html`, built from `src/` by `node tools/build.js`). Every lesson, quiz, card and thought question was translated into Vietnamese (default language; English stays available). Translators were told to restore any hedge the English had dropped, against the PDF text, and to change the English only for clear mismatches with the book; each change below names its page and was mirrored in Vietnamese. `node tools/check.js` (EN/VI structure, numbers, labels) reports 0 errors, 0 warnings.
+
+### Text fixes against the book (92)
+
+**ch01 + ch11**
+- 1-1 step 10, p.22: "and previews or human confirmation" → "and, when necessary, previews and human confirmation".
+- 1-1 step 11, p.24: "rules cannot express" → "rules cannot fully express"; "It generalizes broadly" → "It can generalize broadly".
+- 1-2 step 1, p.31: "Models hallucinate…" → "The model may hallucinate…".
+- 1-2 step 6, p.35: "lag by no more than about six months" → "At the time of writing, open-source models lag by no more than six months".
+- 1-2 step 7, p.36: "Agents trade latency and cost for performance" → "Agent systems typically trade latency and cost for better performance".
+- 1-2 step 11, p.43: "There are two triggers" → "There are typically two triggers".
+- A step 4, p.381: "A living Agent listens and speaks while thinking…" → "A truly living Agent should be able to listen and speak while thinking…".
+
+**ch02**
+- 2-1 step 10, p.48: "lets a mid-size model beat" → "can often let…".
+- 2-2 step 11, p.51: "performs tool calling" → "can perform".
+- 2-3 step 1, p.60: "forced recomputation" → "often forced recomputation of everything that followed".
+- 2-3 step 2, p.60: "providers call" → "usually call".
+- 2-3 step 9, p.67: "Agents fell into loops" → "often fell".
+- 2-3 step 10, p.61: "bigger the hit" → "bigger the typical hit".
+- 2-3 step 12, p.69: "KV contributes" → "often contributes".
+- 2-4 step 1, p.75: "Agent refunded" → "sometimes refunded".
+- 2-4 step 8, p.73: "examples beat" → "often beat"; "systems prepare" → "typically prepare"; key "beat ten" → "usually beat".
+- 2-5 step 1, p.77: "prompt grows" → "tends to grow".
+- 2-6 step 3, p.75: "can pull" → "can often pull".
+- 2-6 step 5, p.76: "brings…cuts" → "can bring…can cut".
+- 2-6 step 9, p.79: "15 iterations" → "15 iterations on average".
+- 2-6 step 10, p.79: "Maintain the bar with code." → "…whenever possible.".
+
+**ch03**
+- 3-1 step 1, p.105: "the logs hold personal data" → "the logs may hold personal data".
+- 3-1 step 12, p.105: "because the logs themselves are sensitive" → "…may contain sensitive information".
+- 3-2 step 8, p.103: "10 occurrences give less than twice…" → "…usually give…"; "implementations clamp it to a floor" → "…usually clamp…".
+- 3-2 step 10, p.105: "“HTTP-403” returns generic…" → "…may return…".
+- 3-3 step 6, p.122: "you can't guarantee it stays out of the answer" → "it is hard to guarantee…".
+- 3-3 step 8, p.125: "returns only the Honda" → "may return only the Honda"; "The isolated chunks look like…" → "…may look like…".
+
+**ch04**
+- 4-2 chip, p.136: "up to ~100x" → "potentially ~100x".
+- 4-2 step 8, p.136: "a local mistake stays local" → "a small mistake is usually local".
+- 4-3 step 8, p.140: "later update adds… / remote server is compromised" → "may add… / can be compromised".
+- 4-5 step 8, p.147–148: "this is cheaper… text takes a few hundred" → "this often uses fewer tokens… text usually takes only a few hundred".
+- 4-6 step 1, p.148: "takes down a service… costs real money" → "can take down… can cost".
+- 4-6 step 4, p.149: "won't make the same mistake" → "are unlikely to make the same mistake".
+- 4-6 step 7, p.150: "This takes a few hundred milliseconds" → "This normally takes…".
+- 4-6 step 9, p.151: "(over 200 lines or 10,000 characters)" → "(e.g., over…)".
+- 4-6 step 10, p.151–152: "Trusted local development can use process-level…" → "…is usually enough".
+- 4-7 step 9, p.154: "go into… / become post-training data" → "can go into… / can become…".
+
+**ch05**
+- 5-1a step 7, p.159: "It seems counterintuitive" → "It may seem counterintuitive".
+- 5-1a step 11, p.162: "(measured in Chapter 7, explained by post-training in Chapter 8)" → "(measured in Chapter 7; Chapter 8 explains how post-training may write it into the parameters)".
+- 5-1b step 10, p.166: "it has readable text" → "it usually has readable text".
+- 5-1c step 6, p.170: glob patterns had been turned into bold by the migration's markdown step; restored as code: **/*.test.ts, src/components/**/Button.tsx.
+- 5-1c step 9 and step 10 (problem), p.173: "Input filtering barely helps" → "Input filtering alone barely helps".
+- 5-2c step 10, p.192: "Code models … show four flaws" → "may show four flaws".
+- ch05 thought question 1, p.195: "Code execution brings … sandboxing mitigates this" → "may bring … mitigates some of this".
+
+**ch06**
+- 6-1 step 2, p.197: "organized" → "generally organized".
+- 6-3 step 8, p.215: "Cascades lose…" → "may lose"; "preserving … that are lost" → "which can preserve … that may be lost"; "reliant on VAD" → "generally reliant on VAD".
+- 6-3 step 10, p.216: "get processed twice" → "may be processed twice".
+- 6-3 step 12, p.218: "sounds artificial" → "can sound artificial" (problem box and text); "emits" → "can emit".
+- 6-4 summary table, p.224: "no short-term fix" → "hard to fix short-term".
+- 6-5 step 3, p.226: "never emits arbitrary joint angles" → "should not emit".
+- 6-5 step 6, p.228: → "usually express smooth motion better".
+- 6-5 step 7, p.228: → "can usually run only 1-10 inferences", "a controller may update", "hiding part of the inference wait".
+- 6-5 step 8, p.228: → "do not necessarily transfer", "A VLA mainly answers".
+- 6-5 step 9, p.229: → "Error usually grows".
+- 6-5 step 11, p.230: → "may break".
+- 6-5 summary + ch06 card 12, p.228/230: "trade smoothness for reactivity" → "trade off smoothness against reactivity" (old wording reversed the trade-off).
+
+**ch07**
+- 7-5 step 6, p.249: "the Agent can learn the judge's preferences" → "the Agent may learn…".
+- 7-5 step 7, p.251: "Later errors are usually chain reactions" → "Later errors are often just chain reactions"; "Cases surface via…" → "Cases usually surface via…".
+
+**ch08 part 1 (8-1…8-8)**
+- 8-1 step 2, p.274: "splits into four parts" → "can usually be divided into four parts".
+- 8-1 step 4, p.277: "it computes loss over whole documents" → "it usually computes…".
+- 8-1 step 11, p.276 (Table 8-1): "gaps with loss on every token" → "gaps, usually with loss on every token".
+- 8-2 step 5, p.283: "Atari exposes" → "Atari typically exposes".
+- 8-3 step 2, p.289: "Training follows" → "Training generally follows".
+- 8-4 step 2, p.291: "The robust recipe:" → "A robust recipe is usually:".
+- 8-4 step 3, p.291: "keeps improving downstream performance" → "can continue improving…".
+- 8-5 step 2, p.293: "A few thousand… establish" → "Typically, a few thousand… are enough to establish".
+- 8-5 step 7, p.294: "Two dimensions combine in production" → "Two dimensions, often combined in production".
+- 8-6 step 1, p.296: "They combine" → "They usually combine".
+- 8-6 step 3, p.296: "widen coverage" → "can further widen coverage".
+- ch08 thought question 8, p.322: "weak supervision can unlock" → "can sometimes unlock".
+- Note: book Figure 8-7 (p.288) says "Kimi K2 … Episode 1 (17 steps)" while the body says Kimi K3 and 18 steps; course follows the body text.
+
+**ch08 part 2 (8-9…8-15)**
+- 8-11 step 3, p.308: "step-by-step feedback … eases long-horizon credit assignment" → "… is observed to ease …".
+- 8-12 step 6, p.313: "GRPO spreads one trajectory advantage over all tokens" → "one trajectory-level advantage over the generated tokens".
+- 8-14 step 7, p.319: "edit_file(…) matches by exact string" → "usually matches by exact string".
+- 8-15 step 6, p.320: "may need weights" → "often still need weights".
+- 8-15 step 7 (Summary), p.320–321: "Robust systems combine methods" → "Robust systems generally combine methods".
+- 8-13 step 5 + summary row + scene, p.316 (my fix): "DPO and four RL variants failed (…)" → "were limited by …, respectively" (book: "limited by … respectively"). Problem line "where sparse rewards failed" → "fall short".
+
+**ch09**
+- 9-1 step 1, p.323: "does not change its parameters after inference" → "does not automatically change its parameters after an inference"; "Raw trajectories are lengthy and mix…" → "may be lengthy and contain…"; "can be retrieved, but nothing compares them" → "may help retrieve a case, but they do not automatically compare cases".
+- 9-1 step 2, p.323: "Unverified feedback and Prompt injection could become entrenched" → "With unverified feedback, erroneous experience and Prompt injection could become entrenched".
+- 9-1 step 3, p.325: "are more reliable than" → "are generally more reliable than".
+- 9-2a step 5, p.327: "A formal document states" → "typically states".
+- 9-3 steps 1 and 10, p.342: "fires… spreads… keeps approving" → "may fire… can spread… may keep approving".
+- 9-2b step 1, p.332 (my fix): "That repeated exploration is pure waste." → "There is no need to call the model again to rediscover the whole path."; "Knowledge documents and Prompts (9.2a) cannot fix this, and some capabilities are hard to write down at all…" → "Knowledge, instructions and programs all assume the capability can be adequately represented outside the model… Yet capabilities such as … are difficult to compress…" (book p.333 §9.2.4).
+
+**ch10**
+- 10-1 step 6, p.347: "means" → "generally means".
+- 10-2 step 7, p.348: "they search shallowly" → "they tend to search shallowly".
+- 10-3 step 1, p.349: "responsibilities change" → "may change".
+- 10-3 step 4, p.349: "friendlier to KV/prompt caching" → "usually friendlier".
+- 10-4a step 12, p.354: "The Manager or runtime sets" → "Usually the Manager or runtime sets".
+- 10-4b step 8, p.358: "independent review … trades" → "can trade" (book: "suggests … can trade").
+- 10-4c step 1, p.361: "makes it 'get lost': it forgets…" → "makes it prone to 'getting lost': it may forget…".
+- 10-5 step 9, p.372: "they no longer understand their own system" → "they may no longer understand".
+- 10-6 step 5, p.375: "Expect behavior to become less plausible." → "watching for any decline in behavioral plausibility".
+
+### "Update 2026" steps
+
+49 new steps (marked **Cập nhật 2026 / Update 2026**, teal) cover work published after the book or not in it. Each was checked by grepping `book.txt` first, cites primary sources with dates and links, and sits just before the lesson's Summary step. The book's own text is unchanged by them. Review edits:
+
+- upd/ch10 10-2 (Kim et al.): added the authors' own caveat that the 17.2× vs 4.4× error-amplification effect was not statistically significant in their regression (body + table cell, EN+VI).
+- upd/ch02 2-4: dropped the CaMeL paragraph and source; points to the 5-2a update instead. upd/ch05 5-2a points back to 2-4 for the six patterns.
+- upd/ch09 9-3: ASI06 paragraph now cross-references the 3-1 update.
+- VI dates in upd/ch02 and upd/ch03 spelled as month words, to match EN numbers.
+- upd/ch09: removed duplicate RL's Razor step under 9-2b (already covered under 8-8 in upd/ch08).
+- upd/ch11: removed METR time-horizon step under A (duplicate of upd/ch07 7-2).

@@ -1,0 +1,744 @@
+[
+ {
+  "l": "2-3",
+  "src": [
+   [
+    "Anthropic, “Prompt caching”, Claude API docs, Dec 2026",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   ],
+   [
+    "OpenAI, “Prompt caching”, API docs, Dec 2026",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+   ],
+   [
+    "Google, “Context caching”, Gemini API docs, Dec 2026",
+    "https://aistudio.google.com/docs/caching"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Cache prices",
+   "t": "Prompt caching prices, Dec 2026: three APIs converge",
+   "b": [
+    "The book puts cache reads at about one-tenth of the input price and notes that providers turn caching on in different ways. As of Dec 2026 the three largest APIs look more alike: caching is on by default or needs one flag, explicit breakpoints are optional, writes may cost more than plain input, and reads cost 0.1× or less. Anthropic now offers automatic caching with a single top-level <code>cache_control</code>; OpenAI documents implicit and explicit breakpoints for GPT-5.6 and later; Gemini 2.5 and newer models cache implicitly.",
+    "Reads got cheaper on some newer models: Anthropic lists 0.05× for Opus 5.5 and Sonnet 5.5 and 0.025× for Fable and Mythos 5.1/5.2; OpenAI lists 0.05× for some GPT-6.x models; Google lists a 95% discount on Gemini 4. Writes moved the other way: OpenAI bills GPT-5.6+ cache writes at 1.25× (2.5× for a 12-hour lifetime), Anthropic at 1.25× (5 minutes) or 2× (1 hour), and Google says Gemini 4 writes will cost 1.25× from Jan 12, 2027.",
+    "For the book's rules this widens the gap between a stable and an unstable prefix: a prefix that changes on every call pays the write premium and never gets the cheap read, so it may cost more than not caching at all. Prices change often, so check each provider's page before quoting numbers."
+   ],
+   "key": "Cheaper reads plus paid writes make “append, never rewrite” worth even more than the book's one-tenth figure suggests.",
+   "gs": {
+    "a": [
+     "sys",
+     "tools",
+     "hist",
+     "cache",
+     "llm",
+     "e_reuse",
+     "e_read"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "cache": "read ≤ 0.1× input"
+    }
+   },
+   "s": {
+    "sc": "table",
+    "h": [
+     "Dec 2026",
+     "Anthropic",
+     "OpenAI (GPT-5.6+)",
+     "Gemini 4"
+    ],
+    "r": [
+     [
+      "Turn on",
+      "Auto (one flag) or up to 4 breakpoints",
+      "On by default; implicit or explicit breakpoints",
+      "Implicit only, automatic"
+     ],
+     [
+      "Write",
+      "1.25× (5 min) · 2× (1 h)",
+      "1.25× (30 min) · 2.5× (12 h)",
+      "No surcharge; 1.25× from Jan 12, 2027"
+     ],
+     [
+      "Read",
+      "0.1×; 0.05× or 0.025× on newer models",
+      "0.1×; 0.05× on some GPT-6.x",
+      "0.05× (95% off)"
+     ],
+     [
+      "Min. prompt",
+      "512–4,096 tokens by model",
+      "1,024 tokens",
+      "4,096 tokens"
+     ]
+    ],
+    "hi": 2,
+    "cap": "Multipliers of the base input price, from each provider's docs."
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Giá cache",
+   "t": "Giá prompt caching 12/2026: ba API xích lại gần nhau",
+   "b": [
+    "Sách nêu giá đọc cache khoảng một phần mười giá input và lưu ý mỗi nhà cung cấp bật caching theo cách khác nhau. Tính đến cuối năm 2026, ba API lớn nhất đã giống nhau hơn: caching bật sẵn hoặc chỉ cần một cờ, điểm ngắt cache (cache breakpoint) tường minh là tùy chọn, ghi cache có thể đắt hơn input thường, còn đọc cache tốn 0.1× hoặc ít hơn. Anthropic nay có caching tự động chỉ với một trường <code>cache_control</code> ở cấp cao nhất; OpenAI mô tả breakpoint ngầm định và tường minh cho GPT-5.6 trở đi; các model Gemini 2.5 trở lên cache ngầm định.",
+    "Giá đọc giảm trên một số model mới: Anthropic niêm yết 0.05× cho Opus 5.5 và Sonnet 5.5, 0.025× cho Fable và Mythos 5.1/5.2; OpenAI niêm yết 0.05× cho một số model GPT-6.x; Google giảm 95% trên Gemini 4. Giá ghi thì đi theo chiều ngược lại: OpenAI tính ghi cache của GPT-5.6+ ở mức 1.25× (2.5× nếu giữ 12 giờ), Anthropic 1.25× (5 phút) hoặc 2× (1 giờ), và Google cho biết từ 12/1/2027 ghi cache trên Gemini 4 sẽ tốn 1.25×.",
+    "Với các quy tắc của sách, điều này nới rộng khoảng cách giữa prefix ổn định và prefix hay đổi: một prefix đổi ở mọi lần gọi phải trả phí ghi mà không bao giờ được hưởng giá đọc rẻ, nên có thể tốn hơn cả việc không dùng cache. Giá thay đổi thường xuyên, vì vậy hãy kiểm tra trang của từng nhà cung cấp trước khi trích dẫn con số."
+   ],
+   "key": "Đọc rẻ hơn cộng với ghi phải trả phí khiến nguyên tắc “chỉ nối thêm, không viết lại” càng đáng giá hơn so với con số một phần mười trong sách.",
+   "gs": {
+    "a": [
+     "sys",
+     "tools",
+     "hist",
+     "cache",
+     "llm",
+     "e_reuse",
+     "e_read"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "cache": "đọc ≤ 0.1× giá input"
+    }
+   },
+   "s": {
+    "sc": "table",
+    "h": [
+     "12/2026",
+     "Anthropic",
+     "OpenAI (GPT-5.6+)",
+     "Gemini 4"
+    ],
+    "r": [
+     [
+      "Cách bật",
+      "Tự động (một cờ) hoặc tối đa 4 breakpoint",
+      "Bật sẵn; breakpoint ngầm định hoặc tường minh",
+      "Chỉ ngầm định, tự động"
+     ],
+     [
+      "Ghi",
+      "1.25× (5 phút) · 2× (1 giờ)",
+      "1.25× (30 phút) · 2.5× (12 giờ)",
+      "Chưa có phụ phí; 1.25× từ 12/1/2027"
+     ],
+     [
+      "Đọc",
+      "0.1×; 0.05× hoặc 0.025× trên model mới",
+      "0.1×; 0.05× trên một số GPT-6.x",
+      "0.05× (giảm 95%)"
+     ],
+     [
+      "Prompt tối thiểu",
+      "512–4,096 token tùy model",
+      "1,024 token",
+      "4,096 token"
+     ]
+    ],
+    "hi": 2,
+    "cap": "Hệ số nhân so với giá input gốc, theo tài liệu của từng nhà cung cấp."
+   }
+  }
+ },
+ {
+  "l": "2-3",
+  "src": [
+   [
+    "Anthropic, “Cache diagnostics”, Claude API docs, Dec 2026",
+    "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+   ],
+   [
+    "Anthropic, “Claude Platform release notes” (entries of May 13 and Sep 23, 2026), 2026",
+    "https://platform.claude.com/docs/en/release-notes/overview"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Cache diag",
+   "t": "Cache diagnostics: the API names what broke the prefix",
+   "b": [
+    "The lesson's incident (one timestamp line pushed TTFT from 0.5 s to 3-5 s) was hard to trace because the only signal was a cache-read count dropping to zero. Anthropic's cache diagnostics, released in beta in May 2026 and out of beta since Sep 2026, names the cause: send the previous response's id as <code>diagnostics.previous_message_id</code>, and the API compares the two requests and reports the first point where they diverged.",
+    "Its reason types read like the book's list of harmful patterns: <code>system_changed</code> (typically a timestamp or request id interpolated into the system prompt), <code>tools_changed</code> (tools added, removed, reordered or serialized non-deterministically), <code>messages_changed</code> (history edited, truncated or re-serialized instead of appended) and <code>model_changed</code>. Each comes with an estimate of the input tokens after the divergence. The docs call it best-effort: fingerprints expire after a short time, and only the earliest divergence is reported.",
+    "It does not replace the book's discipline, but it makes that discipline testable: a multi-turn replay in CI, for example, could fail whenever a <code>*_changed</code> reason appears."
+   ],
+   "key": "Don't guess why the cache missed: ask the API, then fix the earliest divergence first.",
+   "gs": {
+    "a": [
+     "ts",
+     "e_ts",
+     "sys"
+    ],
+    "d": [
+     "cache",
+     "e_reuse"
+    ],
+    "m": [],
+    "bd": {
+     "sys": "system_changed"
+    }
+   },
+   "s": {
+    "sc": "term",
+    "title": "turn 2 response (excerpt)",
+    "lines": [
+     "\"usage\": { \"cache_read_input_tokens\": 0,",
+     "           \"cache_creation_input_tokens\": 41850 },",
+     [
+      "\"diagnostics\": { \"cache_miss_reason\": {",
+      "hi"
+     ],
+     [
+      "    \"type\": \"system_changed\",",
+      "no"
+     ],
+     [
+      "    \"cache_missed_input_tokens\": 41850 } }",
+      "hi"
+     ],
+     [
+      "# fix: keep system byte-stable; put {{now}} in the user turn",
+      "c"
+     ]
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Chẩn đoán",
+   "t": "Cache diagnostics: API chỉ ra chỗ làm vỡ prefix",
+   "b": [
+    "Sự cố trong bài (một dòng timestamp đẩy TTFT từ 0.5 s lên 3-5 s) khó truy vết vì tín hiệu duy nhất là số token đọc từ cache tụt về 0. Tính năng chẩn đoán cache (cache diagnostics) của Anthropic, ra mắt bản beta tháng 5/2026 và chính thức từ tháng 9/2026, chỉ thẳng nguyên nhân: gửi id của response trước trong <code>diagnostics.previous_message_id</code>, API sẽ so sánh hai request và báo điểm đầu tiên chúng khác nhau.",
+    "Các loại nguyên nhân gần như trùng với danh sách mẫu gây hại trong sách: <code>system_changed</code> (thường do timestamp hoặc request id được chèn vào system prompt), <code>tools_changed</code> (tool bị thêm, bớt, đổi thứ tự hoặc serialize không tất định), <code>messages_changed</code> (lịch sử bị sửa, cắt hoặc serialize lại thay vì chỉ nối thêm) và <code>model_changed</code>. Mỗi loại kèm ước lượng số token input nằm sau điểm khác biệt. Tài liệu gọi đây là cơ chế best-effort: dấu vân tay (fingerprint) hết hạn sau một thời gian ngắn, và chỉ điểm khác biệt sớm nhất được báo.",
+    "Nó không thay thế kỷ luật mà sách đề ra, nhưng biến kỷ luật đó thành thứ kiểm thử được: chẳng hạn một bài replay nhiều lượt trong CI có thể báo lỗi mỗi khi xuất hiện nguyên nhân <code>*_changed</code>."
+   ],
+   "key": "Đừng đoán vì sao cache miss: hãy hỏi API, rồi sửa điểm khác biệt sớm nhất trước.",
+   "gs": {
+    "a": [
+     "ts",
+     "e_ts",
+     "sys"
+    ],
+    "d": [
+     "cache",
+     "e_reuse"
+    ],
+    "m": [],
+    "bd": {
+     "sys": "system_changed"
+    }
+   },
+   "s": {
+    "sc": "term",
+    "title": "turn 2 response (excerpt)",
+    "lines": [
+     "\"usage\": { \"cache_read_input_tokens\": 0,",
+     "           \"cache_creation_input_tokens\": 41850 },",
+     [
+      "\"diagnostics\": { \"cache_miss_reason\": {",
+      "hi"
+     ],
+     [
+      "    \"type\": \"system_changed\",",
+      "no"
+     ],
+     [
+      "    \"cache_missed_input_tokens\": 41850 } }",
+      "hi"
+     ],
+     [
+      "# fix: keep system byte-stable; put {{now}} in the user turn",
+      "c"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "l": "2-4",
+  "src": [
+   [
+    "Nasr, Carlini, Tramèr et al., “The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses against LLM Jailbreaks and Prompt Injections”, Oct 2025",
+    "https://arxiv.org/abs/2510.09023"
+   ],
+   [
+    "Beurer-Kellner et al., “Design Patterns for Securing LLM Agents against Prompt Injections”, Jun 2025",
+    "https://arxiv.org/abs/2506.08837"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "By design",
+   "t": "Prompt injection: adaptive attacks and safe-by-design",
+   "b": [
+    "The book calls context-level defenses (source tags, roles, sanitization) a first line that lowers but cannot remove the risk. Nasr, Carlini, Tramèr and co-authors (Oct 2025) put numbers on this: adaptive attackers using gradient descent, reinforcement learning, random search and human-guided exploration bypassed 12 recent defenses against jailbreaks and prompt injection, with attack success above 90% for most, although most of those defenses had reported near-zero success rates. Their lesson: judge a defense only against attacks tuned to it.",
+    "A complementary direction limits what untrusted text can cause. Beurer-Kellner et al. (Jun 2025) state the principle: once an Agent has ingested untrusted input, it must be constrained so that this input cannot trigger consequential actions. They propose six patterns (right), each trading some flexibility for that guarantee. One of them, Code-Then-Execute, is worked through in the Update in lesson 5.2a (CaMeL)."
+   ],
+   "key": "This extends the book's layered defense: keep source tags and roles as basic hygiene, but let the architecture decide what outside text is able to trigger.",
+   "gs": {
+    "a": [
+     "ext",
+     "e_inj",
+     "agent"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "agent": "untrusted ≠ actions"
+    }
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {
+      "h": "Action-Selector",
+      "p": "Maps a request to a predefined action and never sees the tool output.",
+      "t": "te"
+     },
+     {
+      "h": "Plan-Then-Execute",
+      "p": "Fixes the plan before untrusted data arrives; the data cannot change which actions run.",
+      "t": "te"
+     },
+     {
+      "h": "LLM Map-Reduce",
+      "p": "An isolated LLM processes each untrusted item; a separate step aggregates the results.",
+      "t": "te"
+     },
+     {
+      "h": "Dual LLM",
+      "p": "A privileged LLM plans and uses tools but never sees untrusted data; a quarantined LLM without tools handles it.",
+      "t": "bl"
+     },
+     {
+      "h": "Code-Then-Execute",
+      "p": "The LLM writes a program that calls tools and other LLMs; the program then runs over the data (CaMeL).",
+      "t": "bl"
+     },
+     {
+      "h": "Context-Minimization",
+      "p": "Once the user's prompt has selected an action, it is removed from the context.",
+      "t": "bl"
+     }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Từ thiết kế",
+   "t": "Tiêm lệnh: tấn công thích ứng và an toàn từ thiết kế",
+   "b": [
+    "Sách coi các lớp phòng thủ ở tầng ngữ cảnh (gắn nhãn nguồn, phân vai, làm sạch input) là tuyến đầu: giảm được rủi ro nhưng không loại bỏ được. Nasr, Carlini, Tramèr và cộng sự (tháng Mười 2025) đã lượng hóa điều này: kẻ tấn công thích ứng (adaptive attacker) dùng gradient descent, học tăng cường (reinforcement learning), tìm kiếm ngẫu nhiên và khám phá có con người dẫn dắt đã vượt qua 12 cơ chế phòng thủ gần đây chống jailbreak và tiêm lệnh (prompt injection), với tỷ lệ tấn công thành công trên 90% ở phần lớn cơ chế, dù đa số các cơ chế này từng báo cáo tỷ lệ gần bằng không. Bài học của họ: chỉ đánh giá một cơ chế phòng thủ bằng các đòn tấn công được tinh chỉnh riêng cho nó.",
+    "Một hướng bổ sung là giới hạn những gì văn bản không tin cậy có thể gây ra. Beurer-Kellner và cộng sự (6/2025) phát biểu nguyên tắc: một khi Agent đã nạp input không tin cậy, nó phải bị ràng buộc để input đó không thể kích hoạt bất kỳ hành động có hậu quả nào. Họ đề xuất sáu mẫu thiết kế (bên phải), mỗi mẫu đánh đổi một phần linh hoạt để có được bảo đảm đó. Một trong số đó, Code-Then-Execute, được trình bày kỹ ở bước Cập nhật của bài 5.2a (CaMeL)."
+   ],
+   "key": "Điều này mở rộng nguyên tắc phòng thủ nhiều lớp trong sách: giữ nhãn nguồn và phân vai như vệ sinh cơ bản, nhưng để kiến trúc quyết định văn bản từ bên ngoài được phép kích hoạt điều gì.",
+   "gs": {
+    "a": [
+     "ext",
+     "e_inj",
+     "agent"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "agent": "không tin cậy ≠ hành động"
+    }
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {
+      "h": "Action-Selector",
+      "p": "Ánh xạ yêu cầu vào một hành động định sẵn và không bao giờ đọc output của tool.",
+      "t": "te"
+     },
+     {
+      "h": "Plan-Then-Execute",
+      "p": "Chốt kế hoạch trước khi dữ liệu không tin cậy đến; dữ liệu không thể đổi các hành động sẽ chạy.",
+      "t": "te"
+     },
+     {
+      "h": "LLM Map-Reduce",
+      "p": "Mỗi mục dữ liệu không tin cậy do một LLM cô lập xử lý; một bước riêng tổng hợp kết quả.",
+      "t": "te"
+     },
+     {
+      "h": "Dual LLM",
+      "p": "LLM đặc quyền lập kế hoạch và dùng tool nhưng không thấy dữ liệu không tin cậy; một LLM cách ly, không có tool, xử lý dữ liệu đó.",
+      "t": "bl"
+     },
+     {
+      "h": "Code-Then-Execute",
+      "p": "LLM viết một chương trình gọi tool và các LLM khác; chương trình đó rồi chạy trên dữ liệu (CaMeL).",
+      "t": "bl"
+     },
+     {
+      "h": "Context-Minimization",
+      "p": "Khi prompt của người dùng đã chọn xong hành động, nó bị xóa khỏi ngữ cảnh.",
+      "t": "bl"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "l": "2-5",
+  "src": [
+   [
+    "Anthropic, “Donating Agent Skills to the Agentic AI Foundation”, Oct 2026",
+    "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+   ],
+   [
+    "Agent Skills, “Specification”, agentskills.io, Dec 2026",
+    "https://agentskills.io/specification"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Skills spec",
+   "t": "Agent Skills: an open spec, now at the Linux Foundation",
+   "b": [
+    "The format this lesson describes is now a cross-vendor standard. Anthropic published it as an open specification at agentskills.io in Dec 2025, and on Oct 22, 2026 donated the standard, its name, GitHub organization and domain to the Agentic AI Foundation (AAIF) under the Linux Foundation, which already hosts MCP. Anthropic reports that more than 70 agent platforms have integrated Agent Skills, including ChatGPT, Cursor, GitHub Copilot and VS Code, and that engineers from Anthropic, Google, OpenAI and other companies maintain it as individuals.",
+    "The spec turns the lesson's three layers into checkable rules. A skill is a folder whose <code>SKILL.md</code> starts with YAML frontmatter: <code>name</code> (1-64 characters: lowercase letters, digits and hyphens, matching the folder name) and <code>description</code> (1-1024 characters: what it does and when to use it) are required; <code>license</code>, <code>compatibility</code>, <code>metadata</code> and an experimental <code>allowed-tools</code> are optional. It suggests about 100 tokens of metadata per skill, a body under 5,000 tokens and 500 lines, file references one level deep, and <code>skills-ref validate</code> to check a skill.",
+    "This matches the book's design and adds portability: the same folder can work across compatible Harnesses, while each runtime still decides where the catalog sits in its context, as the book notes. The AAIF lists versioned releases, a formal proposal process and security guidance as next steps."
+   ],
+   "key": "Write a Skill once against the open spec; each Harness still chooses how to show its catalog.",
+   "gs": {
+    "a": [
+     "catalog",
+     "skillmd",
+     "subdocs",
+     "scripts",
+     "e_ref",
+     "e_run"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "skillmd": "agentskills.io spec"
+    }
+   },
+   "s": {
+    "sc": "term",
+    "title": "SKILL.md",
+    "lines": [
+     [
+      "---",
+      "c"
+     ],
+     "name: pdf-processing     # required: 1-64, a-z 0-9 -, = folder name",
+     "description: Extract PDF text, fill forms, merge files.",
+     "  Use when handling PDFs.  # required: 1-1024 chars",
+     "license: Apache-2.0      # optional",
+     "allowed-tools: Bash(git:*) Read   # optional, experimental",
+     [
+      "---",
+      "c"
+     ],
+     [
+      "$ skills-ref validate ./pdf-processing",
+      "hi"
+     ]
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Đặc tả Skills",
+   "t": "Agent Skills: đặc tả mở, nay thuộc Linux Foundation",
+   "b": [
+    "Định dạng mà bài này mô tả nay đã là chuẩn chung giữa nhiều hãng. Anthropic công bố nó thành đặc tả mở (open specification) tại agentskills.io vào tháng Mười Hai 2025, và ngày 22 tháng Mười 2026 đã trao chuẩn này, cùng tên gọi, tổ chức GitHub và tên miền, cho Agentic AI Foundation (AAIF) thuộc Linux Foundation, nơi đang quản lý MCP. Anthropic cho biết hơn 70 nền tảng Agent đã tích hợp Agent Skills, gồm ChatGPT, Cursor, GitHub Copilot và VS Code, và các kỹ sư từ Anthropic, Google, OpenAI cùng các công ty khác bảo trì nó với tư cách cá nhân.",
+    "Đặc tả biến ba lớp của bài thành các quy tắc kiểm tra được. Một skill là một thư mục có file <code>SKILL.md</code> mở đầu bằng YAML frontmatter: bắt buộc có <code>name</code> (1-64 ký tự: chữ thường, chữ số và dấu gạch nối, trùng tên thư mục) và <code>description</code> (1-1024 ký tự: skill làm gì và khi nào dùng); <code>license</code>, <code>compatibility</code>, <code>metadata</code> và trường thử nghiệm <code>allowed-tools</code> là tùy chọn. Đặc tả gợi ý khoảng 100 token metadata cho mỗi skill, phần thân dưới 5,000 token và 500 dòng, tham chiếu file chỉ sâu một cấp, và dùng <code>skills-ref validate</code> để kiểm tra skill.",
+    "Điều này khớp với thiết kế trong sách và thêm tính di động: cùng một thư mục có thể chạy trên các Harness tương thích, trong khi mỗi runtime vẫn tự quyết định đặt danh mục (catalog) ở đâu trong ngữ cảnh, như sách đã lưu ý. AAIF nêu các bước tiếp theo gồm phát hành có đánh số phiên bản, quy trình đề xuất chính thức và hướng dẫn bảo mật."
+   ],
+   "key": "Viết Skill một lần theo đặc tả mở; mỗi Harness vẫn tự chọn cách hiển thị danh mục.",
+   "gs": {
+    "a": [
+     "catalog",
+     "skillmd",
+     "subdocs",
+     "scripts",
+     "e_ref",
+     "e_run"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "skillmd": "đặc tả agentskills.io"
+    }
+   },
+   "s": {
+    "sc": "term",
+    "title": "SKILL.md",
+    "lines": [
+     [
+      "---",
+      "c"
+     ],
+     "name: pdf-processing     # required: 1-64, a-z 0-9 -, = folder name",
+     "description: Extract PDF text, fill forms, merge files.",
+     "  Use when handling PDFs.  # required: 1-1024 chars",
+     "license: Apache-2.0      # optional",
+     "allowed-tools: Bash(git:*) Read   # optional, experimental",
+     [
+      "---",
+      "c"
+     ],
+     [
+      "$ skills-ref validate ./pdf-processing",
+      "hi"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "l": "2-7",
+  "src": [
+   [
+    "Chroma (K. Hong, A. Troynikov, J. Huber), “Context Rot: How Increasing Input Tokens Impacts LLM Performance”, Jul 2025",
+    "https://www.trychroma.com/research/context-rot"
+   ],
+   [
+    "Anthropic, “Effective context engineering for AI agents”, Sep 2025",
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Rot measured",
+   "t": "Context rot, measured across 18 models",
+   "b": [
+    "The book explains context rot (it fits but cannot be found) through attention spread over more tokens. Chroma's technical report (Hong, Troynikov and Huber, Jul 2025) measured it on 18 models, including GPT-4.1, Claude 4, Gemini 2.5 and Qwen3: performance varied significantly with input length even on simple tasks such as finding a needle or repeating words, and it dropped faster when the question and the needle were less similar.",
+    "Two findings bear directly on compression. A single distractor (a passage on the same topic that does not answer the question) already reduced accuracy, and the effect grew with length. In a LongMemEval test of 306 prompts, every model scored significantly higher on focused prompts (~300 tokens of relevant history) than on full ones (~113k tokens). Surprisingly, logically coherent haystacks hurt more than shuffled ones in all 18 models.",
+    "Anthropic's context-engineering guide (Sep 2025) draws the same practical conclusion: treat context as a finite resource with diminishing marginal returns and look for the smallest set of high-signal tokens. Both support the book's advice to distill and isolate instead of passing raw history along."
+   ],
+   "key": "A longer context costs accuracy even when it fits: what you leave out matters as much as what you keep.",
+   "gs": {
+    "a": [
+     "main"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "main": "18 models degrade"
+    }
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {
+      "h": "Length",
+      "p": "Scores vary with input length even on simple retrieval and copying tasks.",
+      "t": "bad"
+     },
+     {
+      "h": "Similarity",
+      "p": "The less the question resembles the needle, the faster accuracy falls as input grows.",
+      "t": "bad"
+     },
+     {
+      "h": "Distractors",
+      "p": "Even one distractor hurts, and the harm grows with length.",
+      "t": "bad"
+     },
+     {
+      "h": "Focused vs. full",
+      "p": "LongMemEval: ~300-token focused prompts beat ~113k-token full prompts for every model.",
+      "t": "good"
+     }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Đo context rot",
+   "t": "Context rot: đo trên 18 model",
+   "b": [
+    "Sách giải thích hiện tượng mục ngữ cảnh (context rot: vừa cửa sổ nhưng không tìm ra) bằng việc attention bị chia cho nhiều token hơn. Báo cáo kỹ thuật của Chroma (Hong, Troynikov và Huber, 7/2025) đã đo hiện tượng này trên 18 model, gồm GPT-4.1, Claude 4, Gemini 2.5 và Qwen3: hiệu năng thay đổi đáng kể theo độ dài input ngay cả với tác vụ đơn giản như tìm “cây kim” (needle) hay lặp lại từ, và giảm nhanh hơn khi câu hỏi và cây kim ít giống nhau.",
+    "Hai phát hiện liên quan trực tiếp tới việc nén. Chỉ một đoạn gây nhiễu (distractor: cùng chủ đề nhưng không trả lời câu hỏi) đã làm giảm độ chính xác, và tác động tăng theo độ dài. Trong bài kiểm tra LongMemEval với 306 prompt, mọi model đều đạt điểm cao hơn đáng kể với prompt tập trung (~300 token lịch sử liên quan) so với prompt đầy đủ (~113k token). Đáng ngạc nhiên là “đống cỏ” (haystack) mạch lạc về logic lại gây hại nhiều hơn bản bị xáo trộn, ở cả 18 model.",
+    "Hướng dẫn context engineering của Anthropic (9/2025) rút ra cùng kết luận thực tế: coi ngữ cảnh là tài nguyên hữu hạn với lợi ích cận biên giảm dần, và tìm tập token nhỏ nhất mang nhiều tín hiệu nhất. Cả hai đều ủng hộ lời khuyên của sách: chắt lọc và cô lập thay vì chuyển nguyên lịch sử thô."
+   ],
+   "key": "Ngữ cảnh dài hơn làm giảm độ chính xác ngay cả khi vẫn vừa cửa sổ: thứ bạn bỏ đi quan trọng không kém thứ bạn giữ lại.",
+   "gs": {
+    "a": [
+     "main"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "main": "18 model đều giảm"
+    }
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {
+      "h": "Độ dài",
+      "p": "Điểm số thay đổi theo độ dài input ngay cả với tác vụ truy xuất và sao chép đơn giản.",
+      "t": "bad"
+     },
+     {
+      "h": "Độ tương đồng",
+      "p": "Câu hỏi càng ít giống cây kim, độ chính xác càng giảm nhanh khi input dài ra.",
+      "t": "bad"
+     },
+     {
+      "h": "Đoạn gây nhiễu",
+      "p": "Chỉ một đoạn gây nhiễu cũng gây hại, và tác hại tăng theo độ dài.",
+      "t": "bad"
+     },
+     {
+      "h": "Tập trung và đầy đủ",
+      "p": "LongMemEval: prompt tập trung ~300 token thắng prompt đầy đủ ~113k token ở mọi model.",
+      "t": "good"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "l": "2-7",
+  "src": [
+   [
+    "Anthropic, “Compaction at a token threshold”, Claude API docs, Dec 2026",
+    "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold"
+   ],
+   [
+    "Anthropic, “Compaction overview”, Claude API docs, Dec 2026",
+    "https://platform.claude.com/docs/en/build-with-claude/compaction"
+   ],
+   [
+    "OpenAI, “Compaction”, API docs, Dec 2026",
+    "https://developers.openai.com/api/docs/guides/compaction"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "API compaction",
+   "t": "Compaction moves into the model API",
+   "b": [
+    "The book builds full compression (layer 5) in the Harness and mentions only in passing that the server can compact or clear the context. By late 2026 both large APIs offer it as a feature. Anthropic's threshold compaction (beta): with <code>compact_20260112</code> in <code>context_management</code>, Claude summarizes the conversation once input reaches a trigger (default 150,000 tokens, minimum 50,000), returns a <code>compaction</code> block, and later requests drop everything before that block. A newer on-demand mode lets the application choose when to compact, run it in the background and keep recent turns word for word.",
+    "OpenAI's Responses API offers the same idea through <code>context_management</code> with a <code>compact_threshold</code>, a stateless <code>/responses/compact</code> endpoint and a <code>compaction_trigger</code> input item. One difference touches the book's principle that summaries can be reviewed and reused: OpenAI's compaction item is encrypted and, in its docs' words, “not intended to be human-interpretable”, while Anthropic's block carries the summary and accepts custom summarization instructions.",
+    "The book's rules still hold: compaction rewrites the prefix, so batch it near the threshold rather than every round, and keep decisions, constraints and failed paths in documents so they survive the summary."
+   ],
+   "key": "Server-side compaction saves you the summarizer code, not the design work of deciding what must survive.",
+   "gs": {
+    "a": [
+     "trig",
+     "raw",
+     "comp",
+     "summ",
+     "main",
+     "e_trig",
+     "e_raw",
+     "e_cs",
+     "e_sm"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "comp": "server-side (API)"
+    }
+   },
+   "s": {
+    "sc": "table",
+    "h": [
+     "Feature",
+     "Anthropic Messages API",
+     "OpenAI Responses API"
+    ],
+    "r": [
+     [
+      "Automatic",
+      "compact_20260112; trigger 150,000 tokens by default (min 50,000)",
+      "context_management with compact_threshold"
+     ],
+     [
+      "On demand",
+      "Top-level compaction parameter (beta)",
+      "/responses/compact or a compaction_trigger item"
+     ],
+     [
+      "Result",
+      "A compaction block holding the summary; custom instructions allowed",
+      "An encrypted, opaque compaction item"
+     ],
+     [
+      "Afterwards",
+      "The API drops content before the block",
+      "Items before the latest compaction item can be dropped"
+     ]
+    ],
+    "hi": 2
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Nén qua API",
+   "t": "Nén ngữ cảnh chuyển vào API của model",
+   "b": [
+    "Sách xây lớp nén toàn phần (lớp 5) trong Harness và chỉ nhắc lướt rằng server có thể nén hoặc dọn ngữ cảnh. Đến cuối năm 2026, cả hai API lớn đều cung cấp việc này như một tính năng. Nén theo ngưỡng (threshold compaction, bản beta) của Anthropic: khi thêm <code>compact_20260112</code> vào <code>context_management</code>, Claude tóm tắt cuộc hội thoại khi input chạm ngưỡng kích hoạt (mặc định 150,000 token, tối thiểu 50,000), trả về một khối <code>compaction</code>, và các request sau bỏ mọi thứ nằm trước khối đó. Một chế độ mới hơn là nén theo yêu cầu (on-demand) cho phép ứng dụng chọn thời điểm nén, chạy nén ở nền và giữ nguyên văn các lượt gần nhất.",
+    "Responses API của OpenAI cung cấp cùng ý tưởng qua <code>context_management</code> với <code>compact_threshold</code>, một endpoint không trạng thái <code>/responses/compact</code> và một input item <code>compaction_trigger</code>. Có một khác biệt chạm tới nguyên tắc của sách rằng bản tóm tắt nên xem lại và tái sử dụng được: compaction item của OpenAI được mã hóa và, theo lời tài liệu, “not intended to be human-interpretable” (không nhằm để con người đọc hiểu), còn khối của Anthropic chứa bản tóm tắt và nhận chỉ dẫn tóm tắt tùy chỉnh.",
+    "Các quy tắc của sách vẫn đúng: nén viết lại prefix, nên hãy nén theo lô khi gần ngưỡng thay vì mỗi vòng, và lưu quyết định, ràng buộc và các hướng đã thất bại vào tài liệu để chúng còn nguyên sau bản tóm tắt."
+   ],
+   "key": "Nén phía server giúp bạn khỏi viết code tóm tắt, chứ không thay bạn quyết định điều gì phải được giữ lại.",
+   "gs": {
+    "a": [
+     "trig",
+     "raw",
+     "comp",
+     "summ",
+     "main",
+     "e_trig",
+     "e_raw",
+     "e_cs",
+     "e_sm"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "comp": "phía server (API)"
+    }
+   },
+   "s": {
+    "sc": "table",
+    "h": [
+     "Tính năng",
+     "Anthropic Messages API",
+     "OpenAI Responses API"
+    ],
+    "r": [
+     [
+      "Tự động",
+      "compact_20260112; ngưỡng mặc định 150,000 token (tối thiểu 50,000)",
+      "context_management với compact_threshold"
+     ],
+     [
+      "Theo yêu cầu",
+      "Tham số compaction ở cấp cao nhất (beta)",
+      "/responses/compact hoặc item compaction_trigger"
+     ],
+     [
+      "Kết quả",
+      "Khối compaction chứa bản tóm tắt; cho phép chỉ dẫn tùy chỉnh",
+      "Compaction item được mã hóa, không đọc được"
+     ],
+     [
+      "Sau đó",
+      "API bỏ nội dung nằm trước khối",
+      "Có thể bỏ các item trước compaction item mới nhất"
+     ]
+    ],
+    "hi": 2
+   }
+  }
+ }
+]

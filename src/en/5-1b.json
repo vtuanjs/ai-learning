@@ -1,0 +1,207 @@
+{
+ "id": "5-1b",
+ "m": 5,
+ "t": "Harness Engineering &amp; Error Recovery",
+ "sub": "Coding Agents are mature because decades of software infrastructure already form a robust Harness.",
+ "min": 16,
+ "lv": "Intermediate",
+ "pg": "162-167",
+ "chips": [["Harness parts","4"],["Failure layers","4"],["Breaker limit","3"],["Wasted calls/day","250K"]],
+ "learn": ["The four Harness components for Coding Agents: baseline, boundary, feedback, rollback","Why 'clear goal + automated verification' is the quadrant where Agents thrive","Four transferable Harness principles, and why constraints must cover the process","The four-layer failure taxonomy and how to detect, recover from and terminate failures","How to hand a half-finished trajectory to another vendor with a neutral format"],
+ "gt": {
+  "n": {
+   "agent": ["Coding Agent","model inside harness"],
+   "base": ["Acceptance\nBaseline","tests · CI · review"],
+   "bound": ["Execution\nBoundary","modules · permissions"],
+   "fb": ["Feedback\nSignals","lint · tests · types"],
+   "rb": ["Rollback","git · sandbox · snapshot"],
+   "fail": ["4-Layer\nFailures","API · tool · ctx · flow"],
+   "rec": ["Recovery\nLadder","retry → degrade → user"]
+  },
+  "e": {
+   "e_base": "done?",
+   "e_bound": "allowed?",
+   "e_fb": "errors",
+   "e_rb": "undo",
+   "e_fail": "error",
+   "e_rec": "classify",
+   "e_rec_back": "resume"
+  },
+  "g": {"g_h":"HARNESS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Agents take destructive shortcuts",
+   "b": ["Deleting and rebuilding a database 'fixes' a fault but loses the data. Deleting all code makes compilation pass. Agents often find such destructive shortcuts even when restrictions are in the evaluation metrics: everyday reward hacking. So production Harnesses add checks and approvals on dangerous actions (rm -rf, deleting production data, overwriting an unread file). RLVP (Chapter 8, 'reward the outcome, penalize the path') internalises the same rule during training.","Fault boundaries in parallel calls: faults propagate only within the same batch, never up to the parent. If one of three parallel file reads fails, only that call fails."],
+   "gs": {
+    "a": ["bound","e_bound"],
+    "d": ["rb"],
+    "m": [],
+    "bd": {"bound":"rm -rf → approval"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Harness",
+   "t": "Agent = Model + Harness, applied to code",
+   "p": "A stronger model alone does not stop an Agent from declaring 'done' early or touching what it shouldn't.",
+   "b": ["Chapter 1's Harness = context + tools + constraints + verification + correction. Coding is the most verifiable of all Agent tasks, so it is perhaps where Harness Engineering pays off most. Stability often depends less on model power than on the infrastructure around the Agent.","Acceptance Baseline defines 'done': test suites, the CI pipeline, code review standards. Execution Boundary defines what the Agent may touch: module boundaries, dependency rules, permission controls."],
+   "gs": {
+    "a": ["agent","base","bound","e_base","e_bound"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Feedback",
+   "t": "Feedback signals and rollback",
+   "p": "Once the Agent acts, how does it learn it was wrong, and how do we undo the damage?",
+   "b": ["Feedback Signals are automated correctness judgments: linter output, test results, type-checking errors. Rollback Mechanism is how to recover: Git version control, sandbox isolation, snapshot rollback.","Together the four components map Chapter 1's two layers: Context and Tools let the Agent act; Constraints, Verification and Correction help it act safely and correctly."],
+   "gs": {
+    "a": ["fb","rb","e_fb","e_rb","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Quadrants",
+   "t": "Four quadrants: clarity × verification",
+   "p": "Why are Coding Agents more mature than Agents for other kinds of work?",
+   "b": ["Clear goal + automatic verification = sweet spot (fixing bugs with test cases). Clear goal + manual verification = throughput-limited (refactoring needing human review). Vague goal + automatic verification = efficiently going off track (optimising 'code quality' with a linter). Vague + manual = hard to start ('make the UI look better').","Code naturally sits in the sweet spot: tests give acceptance criteria, linters and type checkers give instant verification, Git gives rollback. The Harness's job is to push as many tasks as possible into that quadrant."],
+   "key": "Coding Agents are the most mature not because code models are especially strong, but because software engineering infrastructure already forms a robust Harness.",
+   "gs": {
+    "a": ["base","fb"],
+    "d": [],
+    "m": [],
+    "bd": {"base":"sweet spot"}
+   },
+   "s": {"sc":"quad","y":"Goal clarity ↑","x":"Verification: manual · automatic →","cells":[["Throughput-limited","Clear goal, manual verification: refactoring that needs human review.","mid"],["Sweet spot","Clear goal, automatic verification: fixing bugs with test cases.","good"],["Hard to start","Vague goal, manual verification: 'make the UI look better'.","bad"],["Efficiently off track","Vague goal, automatic verification: optimising 'code quality' with a linter.","or"]],"hi":[1]}
+  },
+  {
+   "k": "Example",
+   "sh": "Cases",
+   "t": "Industry practice: three cases",
+   "p": "Does Harness work pay off in practice, beyond the theory?",
+   "b": ["Large-scale code migration (a big tech company): success came from the Harness: knowledge lives in the codebase (what the Agent cannot see does not exist), constraints are encoded in linters and CI rather than docs, and verification and correction are automated end-to-end.","LangChain improved benchmark results by tuning only the Harness (system prompts, tool middleware, self-verification loops), using an Agent to analyse failure trajectories, which makes Harness work data-driven. Anthropic splits long tasks between an initialization Agent that writes a task list and an execution Agent that progresses step by step and leaves results for the next round. This stops agents from doing too much at once or claiming completion prematurely."],
+   "gs": {
+    "a": ["agent","base","fb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Principles",
+   "t": "Four transferable Harness principles",
+   "p": "Which Harness lessons from coding transfer to other Agents?",
+   "b": ["1) Constraints over guidance: rules enforceable in code belong in linters, types and CI. Those mean 'cannot be done'; 'please follow…' in a prompt only means 'advised against'. 2) Automate verification: manual review does not scale. 3) Feedback fast and structured: the more detailed the error and the closer to the moment of error, the better the self-correction (the Agent status bar). 4) Rollback must be reliable: Agents can experiment boldly only inside a safety net."],
+   "gs": {
+    "a": ["base","bound","fb","rb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"1 Constraints over guidance","p":"Code-enforceable rules go in linters, types and CI: 'cannot be done', not 'advised against'.","t":"bl"},{"h":"2 Automate verification","p":"Manual review does not scale.","t":"te"},{"h":"3 Fast, structured feedback","p":"The more detailed the error and the closer to the mistake, the better the self-correction.","t":"pu"},{"h":"4 Reliable rollback","p":"Agents can experiment boldly only inside a safety net.","t":"good"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Taxonomy",
+   "t": "Failure taxonomy: four layers",
+   "p": "Even inside a good Harness, APIs, tools, context and control flow fail at run time.",
+   "b": ["API layer: HTTP 429 rate limits, overload, timeouts, dropped connections, output truncated at the token limit (infrastructure noise). Tool layer: hallucinated tools, malformed arguments, execution exceptions, and the most dangerous: the same error repeated while the model retries unchanged.","Context layer: window overflow, compaction failure, corrupted trajectories (a tool call missing its result). Control-flow layer: infinite loops and death spirals, where recovery logic calls the LLM, fails again and cascades."],
+   "gs": {
+    "a": ["fail","e_fail","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"fail":"429 · overflow"}
+   },
+   "s": {"sc":"layers","flat":1,"items":[["API layer","HTTP 429, overload, timeouts, dropped connections, output truncated at the token limit"],["Tool layer","Hallucinated tools, malformed arguments, exceptions, the same error retried unchanged"],["Context layer","Window overflow, compaction failure, a tool call missing its result"],["Control-flow layer","Infinite loops and death spirals"]],"hi":"all"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Detect",
+   "t": "Detect: classify first, then count",
+   "p": "Blind retries waste calls on errors that retrying can never fix, and stalls go unnoticed.",
+   "b": ["Ask 'would retrying help?', not 'should we retry?'. Retry rate limits, overload and jitter; for invalid arguments, missing permissions or nonexistent tools, the input or strategy must change. Keep a map from error type to recovery strategy. Detect patterns too: hash 'tool name + arguments' as a repeated-call fingerprint, and keep per-path consecutive-failure counters.","Silent stalls: the stream stays connected but data stops. SDK timeouts often cover only the connection, so add an idle watchdog. Every long-lived connection needs a liveness signal. Integrity: repair a missing tool-result pairing before injecting context. Production may patch with placeholders; training-data mode refuses, because placeholders pollute data."],
+   "gs": {
+    "a": ["fail","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"fingerprint hash"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Recover",
+   "t": "Recover: escalate by visibility",
+   "p": "Surfacing every intermediate error, or ending the session on a tool error, exposes failures that automatic recovery could have fixed.",
+   "b": ["1) Silent retry with exponential backoff + random jitter, honouring the server's wait hint. Retry foreground calls; drop failed background calls (titles, suggestions) to avoid retry amplification. 2) Degrade and continue: raise the output cap on truncation, then append a 'continue from the break' meta-instruction; fall back to another model (strip proprietary blocks first) or to standard mode. 3) Surface to the user only when all else fails, with the actions already tried.","Tool-layer errors never end the session. They become model input: a structured 'no such tool', a validation error with contract hints, or arguments repaired programmatically."],
+   "key": "The unit of error handling is the whole recovery loop: withhold intermediate errors and release them only if recovery is impossible.",
+   "gs": {
+    "a": ["agent","e_rec","rec","e_rec_back"],
+    "d": [],
+    "m": [],
+    "bd": {"rec":"retry → degrade"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Handover",
+   "t": "Handover to another vendor",
+   "p": "When the primary model stays down, another vendor rejects or misreads the trajectory.",
+   "b": ["When the primary model stays down, another vendor must finish the trajectory. Tool calls and results can be re-rendered. Reasoning is the hard part: it usually has readable text plus a vendor credential proving origin. The text is portable; the credential is worthless elsewhere. Some vendors validate nothing, strict ones reject foreign credentials, and the credential may sit on the tool call, so 'just delete all reasoning' fails at some vendors.","Store trajectories in a neutral format: reasoning split into portable text + non-portable credential; tool calls keep only name and arguments; IDs are regenerated per target. Fallback: rewrite historical calls as prose. Experiment 5-1 compares pass-through, stripping and neutral across three vendors."],
+   "gs": {
+    "a": ["rec","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"vendor B"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Terminate",
+   "t": "Terminate: every path needs a ceiling",
+   "p": "Recovery logic itself can loop forever: one session failed over 3,000 times in a row.",
+   "b": ["Claude Code's compaction circuit breaker trips after 3 consecutive failures. That threshold came from data: one session failed over 3,000 times in a row, futile retries wasted about 250,000 API calls per day worldwide, and over a thousand sessions had streaks of 50+. Three is the inflection point.","Death spiral example: context overflow stops the Agent, a 'commit on exit' stop hook calls the LLM for a commit message, context overflows again, and the hook fires again. Defence: disable model-invoking side effects on the error path, add a recursion-depth counter, and enforce global caps (max turns, session budget, escalation to a human)."],
+   "cv": [null,null,"3","250K"],
+   "gs": {
+    "a": ["rec","fail"],
+    "d": ["e_rec_back"],
+    "m": [],
+    "bd": {"rec":"breaker tripped"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: reliability comes from paths",
+   "b": ["The Harness for coding has four parts: baseline, boundary, feedback, rollback. It works because code sits in the 'clear goal + automated verification' quadrant.","An Agent's reliability is decided not by whether the model makes mistakes, but by whether every class of failure has a detection, recovery, handover and termination path."],
+   "gs": {
+    "a": ["agent","base","bound","fb","rb","fail","rec"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Agents take destructive shortcuts","Execution boundary + approval on danger"],["When is the work 'done'?","Acceptance baseline: tests, CI, review"],["Learning it was wrong; undoing it","Feedback signals + rollback"],["Why coding Agents are mature","Clear goal + automated verification"],["Prompt rules are only advice","Constraints in linters, types and CI"],["Failures come from four layers","API / tool / context / control taxonomy"],["Retries that cannot help","Classify first, fingerprint repeats"],["Errors breaking the session","Silent retry → degrade → surface"],["Primary vendor stays down","Neutral trajectory format for handover"],["Recovery that loops forever","Circuit breakers and global caps"]]
+   }
+  }
+ ]
+}

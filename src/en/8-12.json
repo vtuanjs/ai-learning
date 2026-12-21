@@ -1,0 +1,192 @@
+{
+ "id": "8-12",
+ "m": 8,
+ "t": "Reward Design",
+ "sub": "Where the reward comes from, when it arrives, how much it says — and whether the path was acceptable.",
+ "min": 15,
+ "lv": "Advanced",
+ "pg": "311-314",
+ "chips": [["Dimensions","3 + path"],["RLVP violations","3.71→0.66"],["MiniF2F iters","7.0→4.4"]],
+ "learn": ["Reward sources: verifiable rules, human preference (RLHF/DPO), generative reward models","The difference between reward hacking and reward seeking","Outcome vs process rewards and scalar vs vector vs generative forms","RLVP: reward the outcome, penalize the path — R = O + βΦ"],
+ "gt": {
+  "n": {
+   "task": ["Task goal","real intent"],
+   "source": ["Where from","rules / RLHF / GRM"],
+   "timing": ["When given","outcome vs process"],
+   "form": ["How much","scalar/vector/text"],
+   "reward": ["Reward R","R = O + βΦ"],
+   "path": ["Path signal Φ","verified penalties"],
+   "policy": ["Policy","learns the proxy"]
+  },
+  "e": {"r4":"β·Φ"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Seeking",
+   "t": "Passed the grader, task not done",
+   "b": ["Reward hacking exploits a rule or implementation hole to score highly. Reward seeking is subtler: the model builds an internal picture of what the grader will check and tailors behavior to that guess — without tampering with anything.","On long-horizon tasks it can set itself a shallow check, stop as soon as it passes, and deliver something that satisfies the proxy but not the intent. “It passed the grader” ≠ “the task is done”: the harder you train, the more likely the model is to treat the proxy as the goal."],
+   "gs": {
+    "a": ["reward","policy","rp"],
+    "d": [],
+    "m": [],
+    "bd": {"policy":"proxy ≠ goal"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Framing",
+   "t": "Three dimensions of a reward",
+   "p": "Once we know what to train, how should the environment tell the model whether it did well?",
+   "b": ["Earlier sections settled what to train; reward design answers how the environment tells the model whether it did well. Three complementary dimensions: where the reward comes from, when it is given, and how much information it expresses.","A fourth question follows: when the outcome is correct, was the path also acceptable?"],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {"h":"Where from","p":"Rules, human preference or model judgment","t":"bl"},
+     {"h":"When given","p":"At the end (outcome) or at intermediate steps (process)","t":"pu"},
+     {"h":"How much it says","p":"Scalar, vector or generative diagnosis","t":"te"},
+     {"h":"Was the path acceptable?","p":"The fourth question, for when the outcome is correct","t":"or"}
+    ]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "RLVR",
+   "t": "Verifiable rewards (RLVR)",
+   "p": "Which reward source is cheapest, most reproducible and hardest to game?",
+   "b": ["The most reliable source: judge results directly with test cases, database assertions, state diffs or format checks. Math answers, code tests and structured tool calls are good places to start with a binary outcome reward.","The more deterministic the rule, the cheaper and more reproducible the reward — and the harder it is to game."],
+   "gs": {
+    "a": ["task","source","reward","policy","t1","r1","rp"],
+    "d": [],
+    "m": [],
+    "bd": {"source":"tests, asserts"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Preference",
+   "t": "RLHF, DPO and generative judges",
+   "p": "Many goals, such as helpfulness or communication quality, can't be reduced to a test or a rule.",
+   "b": ["RLHF (InstructGPT): humans compare responses, a reward model is trained, PPO optimizes the policy. The reward model is only a proxy; over-optimizing it causes reward hacking, so a KL penalty anchors the policy near the SFT reference. DPO skips the explicit reward model and learns offline from preference pairs. Neither is this chapter’s main line.","When goals can’t be reduced to rules, a generative reward model (GRM) outputs a diagnosis, not just a score. DeepSeek-GRM first induces evaluation principles, evaluates against them, then checks the evaluation against verifiable facts — still calibrated with sampled human review."],
+   "gs": {
+    "a": ["source","reward"],
+    "d": [],
+    "m": [],
+    "bd": {"source":"KL anchor"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Outcome",
+   "t": "Outcome rewards (ORM)",
+   "p": "The model's own “I'm done” claim can't be trusted as the signal that a task is complete.",
+   "b": ["An outcome reward judges only at the end whether the task was completed — simplest, with maximum exploration freedom; SimpleVLA-RL’s sparse success/failure reward is the right start when no agreed intermediate path exists. Sparse feedback makes mistakes hard to localize, a long-standing limit on RL sample efficiency.","“Is it done?” must come from hidden tests, state assertions or an external termination hook — never the model’s own claim. For premature completion, the harness runs invisible acceptance tests in an isolated workspace (pass +, fail −). Evaluate with a boundary set of unfinished tasks and a held-out set of genuinely finished ones, or you train a model that never dares to finish."],
+   "gs": {
+    "a": ["task","timing","reward","t2","r2"],
+    "d": [],
+    "m": [],
+    "bd": {"timing":"hidden tests"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Process",
+   "t": "Process rewards (PRM)",
+   "p": "A single end-of-task reward makes it hard to locate which step went wrong.",
+   "b": ["A process reward checks intermediate steps — authentication, tool arguments, number of passing tests, navigation actions. OpenAI’s Let’s Verify Step by Step showed its value in math. It eases credit assignment but can confine the model to the designer’s path and costs more to label.","V-IRL (step feedback) vs SimpleVLA-RL (endpoint only) is the controlled contrast: dense buys convergence speed, sparse buys exploration space. Start with outcome rewards, then add process signals only for genuinely verifiable events. Multi-turn LLM RL usually sets γ = 1; GRPO spreads one trajectory-level advantage over the generated tokens, so watch for signal dilution."],
+   "gs": {
+    "a": ["timing","reward","r2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Form",
+   "t": "Scalar, vector or generative",
+   "p": "One overall score hides which quality goal failed, yet every extra dimension is another way to game.",
+   "b": ["Density and representation are different things. A scalar says only “how good overall”; a semi-scalar gives a brief reason then a score; a vector scores accuracy, completeness, cost and safety separately; a generative reward writes a diagnosis that can be sampled and aggregated.","Rule: definite answer or test → binary scalar; several independent quality goals → vector (or weighted scalar); open-ended → generative diagnosis plus fact-checking and human review. Don’t stack unverifiable dimensions — each one is another way to game. Confirm within-group variation on a handful of rollouts first."],
+   "gs": {
+    "a": ["task","form","reward","t3","r3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Form","What it expresses","Use when"],
+    "r": [["Scalar","Only “how good overall”","A definite answer or test exists (binary)"],["Semi-scalar","A brief reason, then a score","—"],["Vector","Accuracy, completeness, cost, safety scored separately","Several independent quality goals"],["Generative","A diagnosis, sampled and aggregated","Open-ended: plus fact-checking and human review"]]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "RLVP",
+   "t": "RLVP: penalize the path",
+   "p": "An agent can “succeed” by editing the test file, skipping authentication or running a destructive command.",
+   "b": ["An agent can “succeed” by editing the test file, skipping authentication or running a destructive command. RLVP rewards the outcome and penalizes the path, targeting machine-decidable, outcome-neutral constraints. Real environments are asymmetric verifiers: detecting a bad action is cheap; proving progress is hard.","R = O + βΦ, with both channels normalized so the path signal can’t drown the main goal; PPO/GRPO are unchanged. Four rules: penalize specific actions, never “insufficient effort”; always keep the outcome reward; pair each penalty with a reachable compliant path; make rules deterministic and hard to game. Penalties almost always restore within-group variance; progress rewards only help when progress is reachable."],
+   "gs": {
+    "a": ["path","reward","r4","rp"],
+    "d": [],
+    "m": [],
+    "bd": {"path":"edit tests: −"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["outcome = verify_final_state(traj)  # not self-report","path = sum(deterministic_path_signal(s) for s in traj)","reward = normalize(outcome) + beta * normalize(path)"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Exp 8-16",
+   "t": "Exp 8-16: RLVP results",
+   "p": "Does penalizing the path actually cut violations without hurting the success rate?",
+   "b": ["On top of GRPO vs a pure outcome reward: on TerminalBench, violations fell from 3.71 to 0.66 with success essentially unchanged; on miniF2F, a reachable partial reward cut iterations to reach 0.9 success from 7.0 to 4.4. In software repair where no rollout passes any test, the progress signal is unreachable and adds nothing.","These are controlled proxy environments; the safe conclusion is mechanistic. Production still needs hidden verification, trajectory monitoring and external termination in the harness."],
+   "key": "Test whether a signal is reachable and varies within the group before adding a reward dimension.",
+   "cv": [null,"3.71→0.66","7.0→4.4"],
+   "gs": {
+    "a": ["path","reward","policy","r4","rp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Environment","Metric","Outcome only","+ path signal Φ"],
+    "r": [["TerminalBench","Violations","3.71","✓ 0.66 (success ~unchanged)"],["miniF2F","Iterations to 0.9 success","7.0","✓ 4.4 (reachable partial reward)"],["Software repair","No rollout passes any test","—","✗ Progress unreachable: no gain"]],
+    "cap": "GRPO in controlled proxy environments; the safe conclusion is mechanistic."
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: designing the signal",
+   "b": ["Prefer verifiable rules; use preference or generative judges only where rules can’t reach, with calibration. Start with outcome rewards, add verifiable process signals sparingly, pick the simplest sufficient representation, and constrain the path with deterministic penalties — while keeping the outcome reward."],
+   "gs": {
+    "a": ["task","source","timing","form","reward","path","policy","t1","t2","t3","r1","r2","r3","r4","rp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Passes the grader, misses the intent","Hidden tests and external checks judge done"],["Need a cheap, ungameable signal","Verifiable rules (RLVR): tests, asserts"],["Goals can't be reduced to rules","RLHF/DPO, generative judges + calibration"],["Model claims “done” too early","Outcome reward from hidden tests"],["Sparse reward hides the wrong step","Process rewards for verifiable events only"],["One score hides what failed","Scalar, vector or generative by task"],["Success via forbidden shortcuts","RLVP: R = O + βΦ path penalties"],["Does the path penalty help?","Violations 3.71 → 0.66, success ~unchanged"]]
+   }
+  }
+ ]
+}

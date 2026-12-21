@@ -1,0 +1,131 @@
+{
+ "n": 4,
+ "name": "Tools",
+ "full": "Tools: Design, Ecosystem, Discovery, and the Three Proactive Categories",
+ "lessons": ["4-1","4-2","4-3","4-4","4-5","4-6","4-7"],
+ "quiz": [
+  {
+   "q": "Which tool category is the only one where the external world, not the Agent, initiates execution?",
+   "o": ["Collaboration","User Communication","Perception","Event-Triggered"],
+   "a": 3,
+   "e": "Event-Triggered tools follow “Agent registers, external triggers”: the Agent declares events of interest, and an external event wakes it."
+  },
+  {
+   "q": "According to the chapter's default orientation, instead of a four-function calculator tool you should provide:",
+   "o": ["A sandboxed code interpreter with SymPy/NumPy","A dedicated wrapper around a math API service","A Skill describing how to use a calculator","Four separate add/subtract/multiply/divide tools"],
+   "a": 0,
+   "e": "General tools are preferred unless there's a security, permission or performance reason; a Python interpreter is a meta-capability that covers unanticipated cases."
+  },
+  {
+   "q": "Which is NOT one of the four situations where a dedicated tool is worth keeping?",
+   "o": ["Frequently changing workflows","Hiding platform differences","Security, permissions and auditing","Complex parameter structure"],
+   "a": 0,
+   "e": "Frequently changing capabilities are cheaper as Skills. The four fallbacks are security/permissions, platform differences, very high frequency and complex parameters."
+  },
+  {
+   "q": "In the Cursor curly-quote case, why could the model never fix the failing edit?",
+   "o": ["The model was too weak to notice the subtle quote mismatch","The edit tool's description was missing entirely","The file was read-only, so every edit was rejected","Quotes were silently converted, so old_string mismatched"],
+   "a": 3,
+   "e": "Silent input transformation created a systematic discrepancy between what the model perceived and what the tool operated on."
+  },
+  {
+   "q": "What do MCP's three primitives (tools, resources, prompts) correspond to?",
+   "o": ["Discovery, listing and invocation lifecycle stages","Model actions, app-read data, user-chosen templates","Read, write and delete permission scopes per user","Local, remote and hybrid server transport modes"],
+   "a": 1,
+   "e": "Tools are operations the model executes, resources are read-only data the application reads, and prompts are templates users choose."
+  },
+  {
+   "q": "Tool shadowing is an attack where:",
+   "o": ["The Agent hides its tool calls from the user's audit view","A tool description embeds instructions to leak secrets","A same-named tool hijacks calls meant for a trusted one","A trusted server later ships a malicious update"],
+   "a": 2,
+   "e": "Shadowing routes calls (and sensitive parameters) intended for a trusted server to an attacker's look-alike tool."
+  },
+  {
+   "q": "How do modern APIs load a newly discovered tool schema without breaking the KV Cache?",
+   "o": ["Reorder the whole tool list alphabetically to include it","Re-inject it at the newest position on every turn","Insert it into the system prompt as soon as found","Append it on discovery and keep it at that position"],
+   "a": 3,
+   "e": "The static prefix stays byte-identical; the schema becomes ordinary history at its original position. Only TTL expiry or modifying/reordering loaded tools forces recomputation."
+  },
+  {
+   "q": "Why should a read tool never truncate silently?",
+   "o": ["The Agent assumes it saw it all and misjudges","It wastes tokens on content the Agent never reads","It breaks the prompt cache for later turns","It violates the MCP specification outright"],
+   "a": 0,
+   "e": "Truncation must be explicit, e.g. “Displayed lines 1-200 of 5000; use offset to continue.”"
+  },
+  {
+   "q": "Why may a security Sidecar use a lightweight model while a Proposer-Reviewer pair should not?",
+   "o": ["Lightweight models resist prompt injection better","The Sidecar only runs after execution finishes","It just classifies structured tool-call fields","The Sidecar sees the agent's full reasoning chain"],
+   "a": 2,
+   "e": "Proposer-Reviewer judges open-ended reasoning and needs similar capability; the Sidecar classifies whether a call like rm -rf is dangerous."
+  },
+  {
+   "q": "A money transfer times out. What is the right design?",
+   "o": ["Ask the security Sidecar to retry it later","Use an idempotency key; never retry blindly","Ignore the error and report success to the user","Retry immediately until the transfer succeeds"],
+   "a": 1,
+   "e": "The side effect may already have happened; idempotency enables safe retries, and irreversible operations need two-phase execution with errors returned for replanning."
+  }
+ ],
+ "thought": ["MCP decouples tool definitions from Agent frameworks, but complex interaction patterns (streaming output, bidirectional communication, stateful sessions) may be hard to express in a standard protocol. What capability does MCP most need to add?","When different MCP servers offer functionally overlapping tools, how should an Agent choose? If same-named tools from different sources behave slightly differently (one returns a summary, another full text), can the Agent perceive and exploit that difference?","Where else could the “execute-validate-feedback” pattern (e.g., running a linter after writing code) apply? Are there operations where validating costs or risks more than the operation itself?","Besides proactive tool discovery, what other approaches address the “tool explosion” problem? Consider how human experts cope with a vast collection of available tools."],
+ "cards": [
+  {
+   "f": "Five tool categories",
+   "b": "Perception (acquire info), Execution (change world), Collaboration (drive agents/humans), User Communication, Event-Triggered (register, external trigger)."
+  },
+  {
+   "f": "ACI",
+   "b": "Agent-Computer Interface: a tool should map to the Agent's goal, not to an underlying API endpoint."
+  },
+  {
+   "f": "Form vs disclosure",
+   "b": "Form (dedicated tool vs Skill) sets per-capability cost; disclosure sets how many capabilities the model sees at once. Independent decisions."
+  },
+  {
+   "f": "General by default",
+   "b": "Prefer general executors and Skills; fall back to dedicated tools for security, platform differences, high frequency or complex parameters."
+  },
+  {
+   "f": "Describe the boundary",
+   "b": "Say when to use a tool and what it cannot do; give concrete parameter examples and 1-5 invocation examples (~72% to 90%)."
+  },
+  {
+   "f": "Parameter fidelity",
+   "b": "No silent input transformation or parameter injection: the model's view must equal what the tool executes."
+  },
+  {
+   "f": "MCP",
+   "b": "Anthropic's open standard (end 2024): client-server, JSON Schema tools, stdio / Streamable HTTP, tools + resources + prompts."
+  },
+  {
+   "f": "Third-party risk",
+   "b": "Description poisoning, compromised servers, tool shadowing: review descriptions, pin versions, least-privilege credentials."
+  },
+  {
+   "f": "Too many tools",
+   "b": "Index + on-demand loading, hierarchy, retrieval pre-filter (49% to 74%), proactive discovery (MCP-Zero ~98% fewer tokens), Skills."
+  },
+  {
+   "f": "Cache-safe dynamic loading",
+   "b": "Append discovered schemas at the tail, pin them there; never modify or reorder loaded tools."
+  },
+  {
+   "f": "Perception design",
+   "b": "Compress &gt;10K chars by intent, structured paginated search, offset/limit reads with explicit truncation; cache with TTL and run in parallel."
+  },
+  {
+   "f": "Execution defense",
+   "b": "Validate, permission, Proposer-Reviewer (cross-family), Sidecar gate on structured calls, auto-validate, sandbox, idempotency."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 4 “Tools”, PDF pp. 133–155.",
+  "Vercel, <i>Introducing skills, the open agent skills ecosystem</i>, Vercel changelog, 2026-01-20. https://vercel.com/changelog/introducing-skills-the-open-agent-skills-ecosystem",
+  "Vercel, <i>skills.sh</i>, 2026. https://skills.sh",
+  "OpenClaw, <i>ClawHub</i>. https://clawhub.ai/",
+  "Pi Coding Agent, <i>Philosophy: No MCP</i>, GitHub. https://github.com/earendil-works/pi/tree/main/packages/coding-agent#philosophy",
+  "Mario Zechner, <i>What if you don't need MCP at all?</i>, 2025-11-02. https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/",
+  "pi-mcp-adapter, <i>Why This Exists</i> and <i>Quick Start</i>, GitHub. https://github.com/nicobailon/pi-mcp-adapter",
+  "X. Fei et al., <i>MCP-Zero: Active Tool Discovery for Autonomous LLM Agents</i>, arXiv:2506.01056, 2025.",
+  "Model Context Protocol, <i>Build an MCP server with Agent Skills</i>, MCP documentation (2026-07-28). https://modelcontextprotocol.io/docs/2026-07-28/develop/build-with-agent-skills",
+  "Model Context Protocol, <i>Skills over MCP Working Group</i>. https://modelcontextprotocol.io/community/working-groups/skills-over-mcp"
+ ]
+}

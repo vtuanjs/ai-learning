@@ -1,0 +1,134 @@
+{
+ "n": 5,
+ "name": "Coding Agents",
+ "full": "Coding Agent and Code Generation",
+ "lessons": ["5-1a","5-1b","5-1c","5-2a","5-2b","5-2c"],
+ "quiz": [
+  {
+   "q": "According to the chapter, what sits at the core of a general-purpose Agent for open-ended tasks?",
+   "o": ["A Coding Agent plus a file system","A large vector database for memory","A Computer Use agent driving a browser","A hierarchy of multi-agent planners"],
+   "a": 0,
+   "e": "From Manus to OpenClaw, successful open-ended Agents pair a Coding Agent with a file system that holds code, data, memory and intermediate results."
+  },
+  {
+   "q": "Why does OpenClaw store long-term memory in Markdown files like MEMORY.md rather than a vector database?",
+   "o": ["It saves GPU memory on the inference server","It is human-editable, ordered, and Git-versioned","Markdown files are faster to embed and index","Vector databases cannot store user preferences at all"],
+   "a": 1,
+   "e": "Plain Markdown is human-editable, avoids the temporal confusion of semantic retrieval, and supports version control and rollback via Git."
+  },
+  {
+   "q": "In the goal-clarity × verification matrix, optimising 'code quality' with a linter alone falls in which quadrant?",
+   "o": ["Sweet spot","Hard to start","Efficiently going off track","Throughput-limited"],
+   "a": 2,
+   "e": "Automated verification paired with a vague goal lets the system run efficiently in the wrong direction."
+  },
+  {
+   "q": "A tool call fails with 'invalid arguments'. What should a production Harness do?",
+   "o": ["Terminate the session and report a failure","Retry the same call with exponential backoff","Switch to another model vendor immediately","Feed a structured error back to the model"],
+   "a": 3,
+   "e": "Non-retryable errors repeat no matter how often they are retried. Tool-layer errors become model input so the model can self-correct."
+  },
+  {
+   "q": "Where did Claude Code's compaction circuit-breaker threshold of 3 consecutive failures come from?",
+   "o": ["Inflection point in production session data","Vendor rate-limit documentation for the API","A theoretical bound derived from queueing math","User surveys about acceptable retry delays"],
+   "a": 0,
+   "e": "One session failed over 3,000 times in a row and futile retries wasted about 250,000 API calls/day. Data showed most failures recover before 3 tries."
+  },
+  {
+   "q": "Which file-editing scheme does Claude Code use?",
+   "o": ["Vim-like editing commands issued by the model","Diff output applied by a separate apply model","Exact old-string to new-string replacement","Targeting edits by explicit line-number ranges"],
+   "a": 2,
+   "e": "Claude Code uses predictable find-and-replace: it succeeds only if old_str exists and is unique."
+  },
+  {
+   "q": "Why does a keyword blacklist fail to secure shell commands?",
+   "o": ["Sandboxes already block every dangerous command","It is far too slow to check every command in real time","Blacklists cannot be updated after deployment","Shell composition like $(echo rm) evades static rules"],
+   "a": 3,
+   "e": "Pipes, subshells and variable expansion create a combinatorial explosion; only semantic parsing of what a command does catches hidden dangerous operations."
+  },
+  {
+   "q": "In the τ-bench cancel_reservation design, what is the role of the expected_* parameters?",
+   "o": ["They set the current server time used for policy checks","A checklist; the server decides from DB ground truth","They decide whether the cancellation is allowed","They replace the server's own database lookup step"],
+   "a": 1,
+   "e": "expected_* values are self-reported claims logged for mismatches. All policy facts come from the database and the server clock."
+  },
+  {
+   "q": "What is the main advantage of splitting PPT generation into Proposer and Reviewer agents?",
+   "o": ["Lower per-token model cost across both agents","It removes the need for any stop conditions in the loop","One model can both write and judge each slide","Context management: each agent sees only what it needs"],
+   "a": 3,
+   "e": "A single agent would accumulate dozens of pages of screenshots per round and blow the context limit."
+  },
+  {
+   "q": "In the SQL Artifact pattern, what does the LLM NOT do?",
+   "o": ["Write the SQL query for the data","Understand what the user is asking","Read and restate the returned rows","Write the chart visualisation code"],
+   "a": 2,
+   "e": "Data flows DB → frontend → visualisation directly. The LLM writes code but never sits on the data path."
+  }
+ ],
+ "thought": ["Code execution may bring vulnerabilities, infinite loops and resource exhaustion; sandboxing mitigates some of this but limits network and file access. How do you find the optimal balance between security and capability?","Every Agent-bootstrapping iteration may introduce new biases or errors. Will they accumulate across generations, and how can degradation be prevented?","An adaptive log parser follows format evolution. If a format change is actually a bug, adaptation may hide it. How should the Agent tell 'a change that requires adaptation' from 'an anomaly that requires reporting'?","If the Reviewer's aesthetic preferences differ from the target user's (e.g. it finds a dense slide fine, the user finds it crowded), the loop may converge on the wrong local optimum. How can user-preference feedback enter the Reviewer loop?","As experience gets distilled into system-prompt rules, the rule set keeps growing. How would you garbage-collect redundant or outdated rules, and why is one successful code modification not yet continuous evolution in Chapter 9's sense?","'Teams friendly to remote work are often friendly to AI Agents.' How AI-ready is your team's knowledge documentation, and what is the biggest obstacle?","How would you design a production security strategy that must handle all four elements at once: private data, untrusted content, external communication and persistent memory?","Compare 'the Agent generates code, the system executes it' (Artifact pattern) with the Agent answering directly. What are the pros and cons, and how do you secure against destructive SQL or vulnerable HTML?","What are the advantages and limitations of 'code as rules' (checks against authoritative database records, plus checklist parameters) compared with rules in natural language?"],
+ "cards": [
+  {
+   "f": "General Agent = Coding Agent + File System",
+   "b": "For open-ended tasks, code is the cheapest way to create capabilities at runtime, and files hold memory, artifacts and experience."
+  },
+  {
+   "f": "Seven core tools",
+   "b": "Code Interpreter, Bash, Read, Write, Edit, Glob, Grep: a minimal toolbox covering perception and execution."
+  },
+  {
+   "f": "Done = tests pass",
+   "b": "Not 'code written'. Let verification decide when to stop; the test-fix inner loop averages 2-3 rounds."
+  },
+  {
+   "f": "Harness for coding",
+   "b": "Acceptance baseline, execution boundary, feedback signals, rollback. Constraints over guidance; constrain the process, not just the outcome."
+  },
+  {
+   "f": "Classify, then count",
+   "b": "Retry only retryable errors (backoff + jitter); fingerprint tool+args to catch loops; add idle watchdogs for silent stalls."
+  },
+  {
+   "f": "Recovery ladder",
+   "b": "Silent retry → degrade and continue → surface to user. Withhold intermediate errors; every path needs a ceiling (e.g. 3 failures)."
+  },
+  {
+   "f": "Neutral trajectory",
+   "b": "Split reasoning into portable text + non-portable credential; tool calls keep name + args, so another vendor can finish the job."
+  },
+  {
+   "f": "Context hygiene",
+   "b": "Line ranges with line numbers, head/tail truncation, status bar appended at the end, persistent shell, lint on write."
+  },
+  {
+   "f": "Lethal Triad (+1)",
+   "b": "Private data + untrusted content + external comms = attack loop. Persistent memory amplifies it. Defend with no-egress sandboxes and semantic command parsing."
+  },
+  {
+   "f": "Three-tier rule safeguard",
+   "b": "Prompt rules explain, checklist parameters guide, server-side validation on database ground truth decides."
+  },
+  {
+   "f": "Proposer-Reviewer",
+   "b": "Maker writes code, verifier renders and judges with a Vision LLM; stop on quality or max rounds; split agents to keep context small."
+  },
+  {
+   "f": "Keep LLM off the data path",
+   "b": "Artifact pattern for SQL/charts, A2UI manifests for UI, and authorisation in the data layer that generated code cannot bypass."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 5 “Coding Agent and Code Generation”, PDF pp. 156–196.",
+  "Bojie Li and Noah Shi, <i>Whose Side Is Your Agent On? Multi-Party Principal Loyalty in LLM Agents</i>, arXiv:2606.30383, 2026.",
+  "Simon Willison, <i>Lethal Triad</i>: private data, untrusted content, external communication (cited in §5.1.9).",
+  "Anthropic, <i>Effective harnesses for long-running agents</i>, Anthropic Engineering, November 26, 2025. https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+  "<i>τ-bench</i>: benchmark for tool use and policy compliance in simulated airline and e-commerce customer service (airline cancellation policy, Experiment 5-5).",
+  "<i>K&amp;K Puzzle</i> dataset (Knights and Knaves logic puzzles), Experiment 5-4.",
+  "<i>A2UI (Agent-to-User Interface)</i>, a declarative UI-manifest protocol.",
+  "CopilotKit, <i>AG-UI (Agent-User Interaction)</i>, an event and transport protocol for Agent frontends.",
+  "Anthropic, <i>Imagine with Claude</i>: software generated in real time.",
+  "<i>Slidev</i>, presentation framework with slides defined in Markdown and HTML (Experiments 5-6, 5-7).",
+  "OpenClaw, <i>OpenClaw</i> (official README), GitHub. https://github.com/openclaw/openclaw",
+  "Bojie Li, <i>ai-agent-book</i> companion code repository (ch5/coding-agent), GitHub. https://github.com/bojieli/ai-agent-book",
+  "Bojie Li, <i>Research project websites</i>, 01.me. https://01.me/research/"
+ ]
+}

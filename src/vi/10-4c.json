@@ -1,0 +1,223 @@
+{
+ "id": "10-4c",
+ "m": 10,
+ "t": "Mô hình Manager: điều phối",
+ "sub": "Một Agent quản lý dự án gọi các Agent khác y như gọi tool.",
+ "min": 15,
+ "lv": "Nâng cao",
+ "pg": "359-366",
+ "chips": [["Plan-and-Act (WebArena-Lite)","57.58%"],["Tăng tốc nhờ song song","~15×"],["Worker song song","10"]],
+ "learn": ["Vì sao mô hình Manager (manager pattern) coi sub-agent là tool, và vì sao Manager là nút thắt","Điều phối tuần tự và song song, bus thông điệp, và chốt kết quả ở thành công đầu tiên đã được kiểm chứng","Cách xây các thí nghiệm dịch sách, điện thoại + máy tính và tìm kiếm song song","Các dạng sản phẩm hóa: vai trò trong Lingtai và workflow do Manager viết thành code"],
+ "gt": {
+  "n": {
+   "mgr": ["Manager","kế hoạch · theo dõi · gộp"],
+   "sa": ["Agent\nthuật ngữ","glossary.json"],
+   "sb": ["Agent dịch\n×N","chapter{n}_zh.md"],
+   "sc": ["Agent\nhiệu đính","review_report.md"],
+   "sd": ["Worker\ntìm kiếm ×10","một cho mỗi site khoa"],
+   "fsm": ["FS dùng chung","Manager giữ chỉ mục"],
+   "mbus": ["Bus thông điệp","Redis / RabbitMQ"]
+  },
+  "e": {
+   "e_ma": "call_agent",
+   "e_md": "spawn ×10",
+   "e_af": "ghi",
+   "e_bf": "đọc/ghi",
+   "e_cf": "đọc tất cả",
+   "e_db": "trạng thái",
+   "e_bm": "sự kiện"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Vì sao một Agent dịch cả cuốn sách sẽ thất bại",
+   "b": ["Dịch sách kỹ thuật đòi hỏi thuật ngữ nhất quán: nếu “agent” được dịch là 智能体 ở Chương 1, thì về sau không thể thành 代理 (“proxy”). Một Agent đơn lẻ tích lũy toàn bộ bảng thuật ngữ, các chương đã dịch, đoạn hiện tại, dấu vết làm việc và kết quả tool — dễ dàng vượt context window với một cuốn sách vài trăm trang.","Tệ hơn, context quá dài khiến nó dễ “lạc đường”: nó có thể quên quy ước và dịch một thuật ngữ ở Chương 9 khác với Chương 2, lãng phí công sức vào các lần kiểm tra trùng lặp, hoặc thậm chí “nhớ” ra những quy tắc không hề tồn tại."],
+   "gs": {
+    "a": ["sb"],
+    "d": [],
+    "m": [],
+    "bd": {"sb":"智能体 ≠ 代理"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Manager",
+   "t": "Manager như một quản lý dự án",
+   "p": "Khi có nhiều tác vụ con và phụ thuộc, cần có người phân rã, giao việc, theo dõi và tích hợp.",
+   "b": ["Khi có nhiều tác vụ con, cần lập lịch động hoặc có phụ thuộc phức tạp, cộng tác ngang hàng không còn đủ sức. Manager hiểu tác vụ, chia nó thành các tác vụ con, chọn Agent phù hợp cho từng việc, theo dõi tiến độ, xử lý ngoại lệ bằng cách thử lại, thay Agent hoặc sửa kế hoạch, rồi tích hợp các output.","Mỗi Agent chuyên biệt được mô hình hóa như một tool: Manager gọi nó, truyền tham số và context, rồi nhận kết quả — chẳng khác gì gọi search. Thêm một năng lực nghĩa là đăng ký một Agent-tool mới mà không đụng tới logic của Manager, và các Agent có thể không đồng nhất (khác model, prompt, tool, thậm chí phần cứng)."],
+   "key": "Từ góc nhìn của Manager, gọi một Agent = gọi một tool (gửi request → nhận response).",
+   "gs": {
+    "a": ["mgr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tuần tự",
+   "t": "Điều phối tuần tự",
+   "p": "Các tác vụ con có phụ thuộc rõ ràng phải chạy theo thứ tự, kết quả của bước này chuyển cho bước sau.",
+   "b": ["Manager lần lượt gọi các Agent chuyên biệt; mỗi Agent trả về khi xong và Manager quyết định bước tiếp theo. Ví dụ: A thu thập dữ liệu → B phân tích → C viết báo cáo, với Manager chuyển kết quả từ bước này sang bước kia.","Luồng điều khiển tuyến tính, đơn giản — phù hợp với các tác vụ con có phụ thuộc tuần tự rõ ràng."],
+   "gs": {
+    "a": ["mgr","sa","sb","sc","e_ma","e_mb","e_mc"],
+    "d": [],
+    "m": [],
+    "bd": {"sa":"thu thập","sb":"phân tích","sc":"báo cáo"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Cô lập",
+   "t": "Bốn vai trò và cô lập ngữ cảnh",
+   "p": "Context của một Agent dịch tràn ngập bảng thuật ngữ, các chương và dấu vết làm việc, nên thuật ngữ trôi dạt giữa các chương.",
+   "b": ["Agent thuật ngữ đọc toàn bộ sách, tra từ điển và ghi glossary.json (thuật ngữ, bản dịch, từ loại, cách dùng), rồi bị hủy. Mỗi instance Agent dịch thuật nhận một chương + bảng thuật ngữ + hướng dẫn, tuân thủ nghiêm bảng thuật ngữ, đánh dấu thuật ngữ mới, và ghi chapter{n}_zh.md — song song hoặc tuần tự. Agent hiệu đính kiểm tra tính nhất quán thuật ngữ và độ trôi chảy, rồi ghi review_report.md.","Manager chỉ lưu tác vụ, kế hoạch, bản ghi các lần gọi, tiến độ và chỉ mục file — không bao giờ lưu toàn văn — và có thể gửi trả chương để sửa dựa trên báo cáo. Yêu cầu: ghi lại mức dùng context của từng Agent và so sánh một Agent đơn lẻ với mô hình Manager về chất lượng, hiệu suất và chi phí."],
+   "gs": {
+    "a": ["sa","sb","sc","fsm","e_af","e_bf","e_cf"],
+    "d": [],
+    "m": [],
+    "bd": {"fsm":"Manager chỉ giữ đường dẫn"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["glossary.json  {\"attention\": \"注意力\", \"backprop\": \"反向传播\"}","review_report.md","  P3: \"注意力\" -&gt; \"关注\" inconsistency","  P8: long sentence, suggest split"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Nút thắt",
+   "t": "Planner là nút thắt",
+   "p": "Mọi thứ phụ thuộc vào cách Manager phân rã, và context của chính nó phình ra khi số lần gọi tăng.",
+   "b": ["Manager là nút thắt một điểm: nó phải hiểu mọi tác vụ con, chọn Agent và truyền context chính xác, và context toàn cục của nó phình ra khi số lần gọi tăng. Nó cần một prompt được thiết kế kỹ, một chiến lược quản lý context và độ chi tiết phân rã tác vụ phù hợp.","Bài báo Plan-and-Act năm 2025 phát hiện rằng trong kiến trúc Planner-Executor, một planner yếu là nút thắt nghiêm trọng nhất: kế hoạch tốt vẫn chạy được ngay cả với Executor đơn giản, còn phân rã sai thì làm hỏng mọi thứ phía sau. Nó đạt 57.58% trên WebArena-Lite chủ yếu nhờ cải thiện Planner. Bài học: dành model mạnh nhất và prompt tốt nhất cho Manager."],
+   "gs": {
+    "a": ["mgr"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"đặt model mạnh nhất ở đây"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Song song",
+   "t": "Điều phối song song + bus thông điệp",
+   "p": "Các tác vụ con độc lập mà chạy nối tiếp thì phí thời gian; các Agent song song phải được giám sát và điều phối.",
+   "b": ["Khi các tác vụ con chạy cùng lúc được, Manager phải lên kế hoạch công việc song song, giám sát mọi Agent theo thời gian thực, điều phối giao tiếp giữa chúng, và quyết định ở cấp toàn hệ thống khi có thành công hay thất bại. Việc này cần một bus thông điệp (message bus) — một “bảng tin công cộng” với publish/subscribe cho thông điệp bất đồng bộ, không chặn.","Redis Pub/Sub nhẹ và giao ngay nhưng không lưu bền thông điệp, nên bên nhận đang offline sẽ bỏ lỡ; RabbitMQ và các hàng đợi tương tự lưu thông điệp xuống đĩa. Thông điệp dùng một phong bì JSON: bên gửi, đích (hoặc broadcast), loại, payload — ví dụ {\"type\":\"data_ready\",\"source\":\"agent_1\",\"file\":\"raw_data.json\"}."],
+   "gs": {
+    "a": ["mgr","sd","mbus","e_md","e_db","e_bm"],
+    "d": [],
+    "m": ["sa","sb","sc","fsm"],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Redis Pub/Sub","p":"Nhẹ và giao ngay, nhưng không lưu bền thông điệp: bên nhận đang offline sẽ bỏ lỡ.","t":"or"},{"h":"RabbitMQ và hàng đợi tương tự","p":"Lưu thông điệp xuống đĩa, nên vẫn giữ được khi bên nhận tạm thời offline.","t":"good"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chốt",
+   "t": "Chốt ở thành công đầu tiên đã kiểm chứng",
+   "p": "Các Agent song song có thể tuyên bố thành công sai, hoặc hai Agent có thể thành công gần như cùng lúc.",
+   "b": ["Manager song song phải chấp nhận “thành công đầu tiên đã được kiểm chứng”, không phải “thành công đầu tiên được tuyên bố”. Kết quả được đối chiếu với các bài kiểm tra ẩn (hidden checks) trước khi được chọn; sau đó các Agent còn lại bị hủy và Manager chờ ack hoặc timeout.","settle_once phải lũy đẳng (idempotent) — thường được bảo vệ bằng khóa hoặc transaction — nếu không, hai thành công gần như đồng thời sẽ kích hoạt bước tổng hợp hai lần."],
+   "gs": {
+    "a": ["mgr","mbus","e_bm"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"khóa"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["while workers.any_running:","    event = next_event()","    if event.type == RESULT:","        if verify(event.artifact, hidden_checks):","            if not settle_once(event): continue  # atomic claim","            broadcast_cancel(to=workers - {event.worker_id})","            await_all_ack_or_timeout()","            return assemble(event.artifact, evidence=event.evidence)","        else: record_failure(event)","return summarize_failures(workers)"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 10-4",
+   "t": "TN 10-4: một Agent tìm thấy, tất cả dừng",
+   "p": "Kiểm tra lần lượt 10 site danh bạ mất khoảng 5 phút.",
+   "b": ["Tìm giảng viên “Zhang Wei” trên 10 site danh bạ của các khoa. Manager tạo 10 Computer Use Agent (mỗi Agent một phiên trình duyệt riêng; tham số: URL, tên, ID tác vụ). Mỗi Agent liên tục gửi cập nhật trạng thái qua bus. Tại t=12s, Agent 2 báo không tìm thấy; tại t=18s, Agent 3 gửi target_found; tại t=18.1s, Manager broadcast lệnh terminate; tới t=19s, tất cả đã ack và kết quả được tổng hợp.","Tuần tự: 10 site × 30s ≈ 5 phút. Song song: 18s + 1s = 19s, nhanh hơn ~15×. Hệ thống còn phải xử lý tranh chấp (khóa báo cáo đầu tiên), timeout 2 phút cho mỗi Agent được coi là thất bại, cô lập lỗi, và bản tóm tắt khi “không ai tìm thấy”."],
+   "cv": [null,"~15×","10"],
+   "gs": {
+    "a": ["sd","mbus","mgr","e_db","e_bm","e_md"],
+    "d": [],
+    "m": [],
+    "bd": {"sd":"agent_3 tìm thấy!"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"type\": \"target_found\", \"agent_id\": \"agent_3\", \"data\": {...}}","{\"type\": \"terminate\", \"reason\": \"target_found_by_agent_3\"}"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "TN 10-3",
+   "t": "TN 10-3: Agent điện thoại + máy tính",
+   "p": "Một form cần những trường chỉ người dùng biết, được hỏi qua điện thoại trong khi trình duyệt đang được điền.",
+   "b": ["Người dùng đưa một URL đăng ký nhưng không cung cấp đủ mọi trường. Computer Agent điều khiển trình duyệt và đóng vai trò điều phối (orchestrator), gọi Phone Agent (ASR + LLM + TTS) như một tool — không có Manager riêng. Ở hướng tự chủ, chỉ Computer Agent khởi động và tự quyết định gọi initiate_phone_call_agent(purpose, required_info) — không dùng quy tắc đếm số trường.","Cả hai chạy các vòng lặp ReAct độc lập song song: Phone Agent hỏi, chép lời, kiểm tra và hỏi lại từng trường một trong khi Computer Agent điền trường trước đó, trao đổi info_collected, fill_error, format_invalid, task_completed. Tạm dừng an toàn khi hết số lần thử; chỉ submit sau khi đã kiểm tra hợp lệ và có ủy quyền tường minh."],
+   "gs": {
+    "a": ["mgr"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"Computer Agent điều phối"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Lingtai",
+   "t": "Lingtai: mô hình Manager được sản phẩm hóa",
+   "p": "Mô hình Manager trông như thế nào khi thành sản phẩm cho các Agent sống lâu dài?",
+   "b": ["Lingtai, một “ngôi nhà” cục bộ dựa trên file cho các Agent sống lâu dài, có ba vai trò: main agent (trung tâm lâu dài, trò chuyện với người dùng, giữ kế hoạch và bộ nhớ, giao việc — chính là Manager); daemon (worker song song sống ngắn cho một tác vụ ồn ào nhưng có giới hạn, chỉ mang về kết luận); và avatar (chuyên gia lâu dài có bộ nhớ, hộp thư và nhiệm vụ riêng xuyên suốt các phiên).","Skills là các playbook Markdown dùng chung (tài nguyên tích hợp sẵn). Khi context đầy, một agent sẽ lột xác (molt): viết một bản tóm tắt cẩn thận rồi khởi động lại với context mới cùng bản tóm tắt đó và bộ nhớ lưu bền. Vì danh tính, bộ nhớ và năng lực đều là file thuần, có thể thay model — “agent chính là các file của nó”."],
+   "gs": {
+    "a": ["mgr","sd","fsm"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"main agent","sd":"daemon"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Main agent","p":"Trung tâm lâu dài: trò chuyện với người dùng, giữ kế hoạch và bộ nhớ, giao việc — chính là Manager.","t":"pu"},{"h":"Daemon","p":"Worker song song sống ngắn cho một tác vụ ồn ào, có giới hạn; chỉ mang về kết luận.","t":"bl"},{"h":"Avatar","p":"Chuyên gia lâu dài với bộ nhớ, hộp thư và nhiệm vụ riêng xuyên suốt các phiên.","t":"te"}]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Workflow",
+   "t": "Manager viết workflow thành code",
+   "p": "Khi Manager nằm trong vòng lặp, mỗi lần giao việc tốn thêm một quyết định của model và context phình theo số lần gọi.",
+   "b": ["Trong điều phối tuần tự và song song, Manager nằm trong vòng lặp: mỗi lần giao việc tốn thêm một quyết định của model và context phình theo số lần gọi. Cách khác: để Manager viết workflow thành code, rồi để một runtime tất định thực thi nó.","Tool Workflow của Claude Code cung cấp agent(), parallel() và pipeline(); mỗi agent() là một sub-agent với context riêng, chỉ trả về kết luận bị ràng buộc bởi schema. Ví dụ: kiểm chứng bảy nhóm dữ kiện cho một bản thảo — nghiên cứu từng nhóm, kiểm chứng độc lập từng phát hiện, rồi tổng hợp."],
+   "gs": {
+    "a": ["mgr","sa","sb","sc","sd"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"viết code một lần"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["const results = await pipeline(","  DIMENSIONS,                                   // 7 directions","  d =&gt; agent(research(d), { schema: FINDINGS }),","  r =&gt; parallel(r.findings.map(f =&gt; () =&gt;","         agent(verify(f), { schema: VERDICT })))",")","await agent(writeProvenance(results.flat()))"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: bộ não trung tâm, đôi tay cô lập",
+   "b": ["Manager gọi các Agent như tool, tuần tự hoặc song song qua bus, chỉ giữ chỉ mục còn artifact nằm trong file. Đầu tư nhiều nhất vào Manager/planner, chỉ chốt các thành công đã kiểm chứng một cách nguyên tử, và hủy theo kiểu lan truyền.","Khi luồng công việc đã biết trước, hãy để Manager viết nó thành code và bước ra khỏi vòng lặp."],
+   "key": "Planner mạnh, cô lập context cho worker và bước chốt lũy đẳng giúp mô hình Manager vận hành tốt.",
+   "gs": {
+    "a": ["mgr","sa","sb","sc","sd","fsm","mbus"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Một Agent dịch: tràn context, thuật ngữ trôi","Manager gọi các Agent chuyên biệt như tool"],["Tác vụ con phụ thuộc nhau","Điều phối tuần tự"],["Một context chứa thuật ngữ, chương, dấu vết","Cô lập context; Manager chỉ giữ đường dẫn"],["Kế hoạch yếu làm hỏng mọi thứ phía sau","Model mạnh nhất + prompt tốt nhất cho Manager"],["Làm nối tiếp thì chậm","Điều phối song song qua bus thông điệp"],["Thành công giả hoặc trùng lặp","Chốt một lần ở thành công đầu tiên đã kiểm chứng"],["Tìm trên 10 site: ~5 phút","Song song + dừng lan truyền: 19s"],["Manager quyết định mọi lần giao việc","Manager viết workflow thành code"]]
+   }
+  }
+ ]
+}

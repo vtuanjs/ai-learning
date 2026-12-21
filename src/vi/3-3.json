@@ -1,0 +1,227 @@
+{
+ "id": "3-3",
+ "m": 3,
+ "t": "Vượt qua văn bản phẳng: tổ chức tri thức",
+ "sub": "Truy xuất trên các mảnh thô giống như đọc tiểu thuyết qua những mục từ điển ngẫu nhiên. Hãy dành tính toán ở bước lập chỉ mục để xây dựng cấu trúc.",
+ "min": 24,
+ "lv": "Nâng cao",
+ "pg": "115-130",
+ "chips": [["CR + BM25: thất bại","-49%"],["CR + rerank: thất bại","-67%"],["Tổng quan L1","~2k tok"],["Chi phí index CR","$1/M tok"]],
+ "learn": ["Vì sao RAG thô sơ thất bại với câu hỏi đếm và câu hỏi về ranh giới, và vì sao cách sửa nằm ở bước lập chỉ mục","Cây RAPTOR, đồ thị thực thể của GraphRAG và mô hình hệ thống tệp của OpenViking","Cách cập nhật tri thức: PR với Proposer/Reviewer và tái tổ chức toàn bộ định kỳ","Agentic RAG với ReAct, và các tiền tố của Contextual Retrieval","Kiến trúc bộ nhớ hai tầng cho phục vụ chủ động, cùng khám phá tri thức và bộ nhớ đa phương thức"],
+ "gt": {
+  "n": {
+   "raw": ["Bằng chứng thô","tài liệu · chat · ticket"],
+   "idx": ["Chỉ mục\nphục vụ","dẫn xuất, dựng lại được"],
+   "agent": ["Agent","LLM / vòng lặp ReAct"],
+   "raptor": ["Cây RAPTOR","tóm tắt đệ quy"],
+   "graph": ["GraphRAG","bộ ba thực thể"],
+   "fs": ["Hệ thống tệp\nL0/L1/L2","URI viking://"],
+   "proposer": ["Proposer\nAgent","diff trên nhánh"],
+   "reviewer": ["Reviewer\nAgent","đối chiếu bằng chứng thô"],
+   "cards": ["JSON Cards","tổng quan thường trú"]
+  },
+  "e": {
+   "e_naive": "chunk thô",
+   "e_topk": "top-k",
+   "e_rap": "gom cụm+tóm tắt",
+   "e_gi": "bộ ba",
+   "e_fs": "L0 → L1 → L2",
+   "e_prop": "bằng chứng mới",
+   "e_pr": "diff của PR",
+   "e_rej": "từ chối",
+   "e_merge": "merge → dựng lại",
+   "e_search": "truy vấn lại",
+   "e_cards": "luôn trong ngữ cảnh"
+  },
+  "g": {"g_org":"TỔ CHỨC TRI THỨC","g_upd":"VÒNG CẬP NHẬT"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Vì sao RAG thô sơ (naive RAG) còn xa mới đủ",
+   "b": ["Trường hợp 1: cơ sở tri thức chứa 100 tài liệu về mèo, 90 con đen và 10 con trắng. Khi được hỏi “Tỷ lệ là bao nhiêu?”, top-k = 20 chỉ lấy được một mẫu không đầy đủ (ví dụ 15 đen, 3 trắng) và model trả lời sai. Một bản tóm tắt tạo sẵn, “100 con mèo: 90 đen (90%), 10 trắng (10%)”, trả lời được chỉ với một lần truy xuất trúng.","Trường hợp 2: một kho ticket hỗ trợ của Xfinity, trong đó mỗi ticket ghi một kết quả (cựu binh John được duyệt, bác sĩ Sarah được duyệt, giáo viên Mike bị từ chối). Một y tá hỏi “tôi có đủ điều kiện không?”. Ba điều đi sai. Thiên lệch láng giềng gần nhất (nearest-neighbor bias): y tá ≈ bác sĩ, nên nó trả lời là có. Thiếu ngữ nghĩa ranh giới: không ticket nào nói “chỉ X mới đủ điều kiện”, và tăng k cũng không sửa được điều đó. Thiếu tín hiệu về độ đầy đủ: model không thể biết rằng nó chưa thấy hết. Cách sửa là một thẻ quy tắc (rule card) được tạo offline, bao gồm quân nhân, cựu binh và nhân viên y tế có giấy phép hành nghề, kể cả y tá, nhưng không gồm giáo viên."],
+   "key": "Attention là cơ chế truy xuất mềm dựa trên độ tương đồng, không phải một cỗ máy tóm tắt. Hãy đầu tư tính toán ở bước lập chỉ mục để trích xuất, trừu tượng hóa và cấu trúc hóa tri thức.",
+   "gs": {
+    "a": ["raw","idx","agent","e_naive","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"thấy 15:3, sai","idx":"top-20"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "RAPTOR",
+   "t": "RAPTOR: cây tóm tắt đệ quy",
+   "p": "Các mảnh top-k không trả lời được những câu hỏi cần tóm tắt cả tập tài liệu.",
+   "b": ["Lập chỉ mục có cấu trúc (structured indexing) để LLM tổ chức tri thức trước khi lập chỉ mục. Bỏ nhiều tính toán hơn từ đầu để đổi lấy truy xuất tốt hơn. RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) chia tài liệu thành các chunk lá, gom cụm các lá tương tự (như xếp sách thư viện theo chủ đề), viết một bản tóm tắt cha cho mỗi cụm, và đệ quy lên đến một bản tóm tắt gốc toàn cục.","Ví dụ: các lá “SSE2 hỗ trợ phép toán số nguyên 128-bit” và “SSE4.1 bổ sung lệnh so sánh chuỗi” được gom dưới nút cha “Sự phát triển của tập lệnh SIMD x86”. Truy xuất có thể làm việc ở bất kỳ mức trừu tượng nào, cho câu trả lời chính xác với câu hỏi chi tiết và nắm bắt thực sự các khái niệm vĩ mô."],
+   "key": "RAPTOR giỏi việc đi sâu từ một khái niệm xuống các chi tiết của nó: tóm tắt vĩ mô → lá vi mô.",
+   "gs": {
+    "a": ["raw","raptor","idx","e_rap","e_rapi"],
+    "d": [],
+    "m": [],
+    "bd": {"raptor":"lá → gốc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "GraphRAG",
+   "t": "GraphRAG: thực thể, quan hệ, suy luận nhiều bước",
+   "p": "Những câu hỏi nhảy qua nhiều thực thể, hoặc hai bác sĩ Zhang khác nhau, đánh bại cách truy xuất các mảnh phẳng.",
+   "b": ["GraphRAG dùng LLM để trích xuất thực thể (entity) và quan hệ dưới dạng bộ ba (triple) chủ ngữ-vị ngữ-tân ngữ, rồi chạy phát hiện cộng đồng (community detection) để tìm các cụm chặt chẽ và tóm tắt chúng. Nó mạnh ở hai điểm. Suy luận nhiều bước (multi-hop): “địa chỉ bệnh viện nơi nha sĩ của tôi làm việc” đi qua Người dùng → Dr. Zhang-A → Renai Stomatology Hospital → Địa chỉ. Phân biệt thực thể (entity disambiguation): Dr. Zhang-A (Nha khoa) và Dr. Zhang-B (Tim mạch) là các nút riêng biệt, nên không cần suy luận thêm. Điều này khác với phân biệt nghĩa của từ như với “bank”.","Giới hạn của nó: bộ ba làm suy giảm ý nghĩa. “Nếu tuần sau trời mưa, tôi sẽ hủy chuyến đi biển và đi bảo tàng” trở thành (người dùng, dự định, chuyến đi biển) và (người dùng, có phương án dự phòng, đi bảo tàng), và điều kiện bị mất. Cách làm được khuyến nghị: giữ thông tin cốt lõi bằng ngôn ngữ tự nhiên cộng metadata, và dùng đồ thị như một chỉ mục chuyên biệt cho các lĩnh vực y tế, pháp lý hoặc quan hệ gia đình."],
+   "key": "Dùng lập chỉ mục có cấu trúc cho việc tổng hợp xuyên tài liệu hoặc điều hướng nhiều cấp. Với truy vấn kiểu “tìm đoạn chứa thông tin”, như “chính sách hoàn tiền là gì?”, truy xuất lai là đủ và rẻ hơn.",
+   "gs": {
+    "a": ["graph","idx","e_gi"],
+    "d": [],
+    "m": [],
+    "bd": {"graph":"Dr. Zhang-A ≠ B"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hệ thống tệp",
+   "t": "Mô hình hệ thống tệp (OpenViking)",
+   "p": "Nạp toàn bộ tài liệu chỉ để đánh giá mức liên quan là lãng phí ngữ cảnh, và một đống file thì không thể điều hướng.",
+   "b": ["OpenViking của ByteDance Volcano Engine ánh xạ toàn bộ ngữ cảnh vào một hệ thống tệp ảo: viking://resources/ (tri thức bên ngoài), viking://user/memories/ (sở thích), viking://agent/skills và agent/memories. Khi ghi, mỗi tài nguyên được chắt lọc thành L0 Summary (~100 token, để đánh giá mức liên quan), L1 Overview (~2,000 token, để lập kế hoạch) và L2 Full Text (chỉ nạp khi cần). Mỗi thư mục có các file .abstract và .overview. Nếu L0 không liên quan, L1 và L2 không bao giờ được nạp. Điều này giống cơ chế tiết lộ dần (progressive disclosure) của Skills ở Chương 2.","Văn bản thuần Markdown cộng Git nghĩa là con người có thể đọc và sửa tri thức, có quản lý phiên bản và rollback. Yêu cầu dễ bị bỏ sót là liên kết ngang. Hãy tổ chức nó như Wikipedia, với liên kết chéo, trang mục từ và trang chỉ mục. Nhiều model không tự thêm liên kết nếu không được yêu cầu, nên prompt viết tri thức phải bắt buộc truy xuất và liên kết các mục liên quan, rồi cập nhật chỉ mục của thư mục."],
+   "key": "Bản tóm tắt luôn thường trú, toàn văn chỉ nạp khi cần. Không có liên kết chéo, một đống file sẽ không thể điều hướng.",
+   "gs": {
+    "a": ["fs","agent","e_fs"],
+    "d": [],
+    "m": [],
+    "bd": {"fs":"L0 100 · L1 2k tok"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["viking://","├── resources/        # docs, codebases, web pages","├── user/memories/    # preferences, habits","└── agent/","    ├── skills/","    └── memories/"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Cập nhật PR",
+   "t": "Cập nhật tăng dần dưới dạng Pull Request",
+   "p": "Một model ghi thẳng vào cơ sở tri thức hoặc chỉ mục online có thể làm hỏng nó mà không có review hay rollback.",
+   "b": ["Hãy đối xử với cơ sở tri thức như một codebase và với mỗi thay đổi như một PR, trong Git với diff, lịch sử và rollback chỉ bằng một cú nhấp. Không model nào được ghi thẳng vào main hay vào chỉ mục online. (1) Proposer Agent truy xuất tri thức liên quan và đề xuất diff nhỏ nhất mà vẫn đầy đủ, giữ các liên kết, metadata thời gian và tham chiếu bằng chứng. (2) Reviewer Agent đối chiếu độc lập từng khẳng định với bằng chứng thô và khi từ chối thì đưa phản hồi cụ thể tới từng dòng, có thể hành động được. (3) Hai bên lặp lại trong giới hạn số vòng tối đa hoặc ngân sách chi phí, rồi chuyển lên con người. (4) Sau khi merge, CI chạy và các chunk cùng chỉ mục bị ảnh hưởng được dựng lại tăng dần.","Tách riêng ba tầng: bằng chứng thô (chỉ ghi thêm), tri thức (Markdown hoặc code, là nguồn chuẩn (source of truth)) và phục vụ (chỉ mục dẫn xuất từ một phiên bản đã merge). Cả hai vai trò phải là Agent thực thụ có tool tìm kiếm, diff và test, được giới hạn trong tenant được ủy quyền. Ưu tiên các model có năng lực tương đương nhưng khác họ (Claude + GPT, DeepSeek + Kimi) và thực thi phân quyền: Proposer chỉ được ghi vào một nhánh."],
+   "key": "Chỉ mục là một sản phẩm dẫn xuất tái tạo được. Tri thức đã được review trong Git mới là nguồn chuẩn.",
+   "gs": {
+    "a": ["raw","proposer","reviewer","idx","e_prop","e_pr","e_rej","e_merge"],
+    "d": [],
+    "m": [],
+    "bd": {"reviewer":"khác họ model"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Tái tổ chức",
+   "t": "Tái tổ chức định kỳ, loại bỏ nội dung cũ, tenant",
+   "p": "Các cập nhật đúng ở cục bộ cộng dồn thành hỗn loạn toàn cục: dữ kiện rải rác, khẳng định cũ lẫn mới, tóm tắt trôi dạt.",
+   "b": ["Các cập nhật đúng ở cục bộ vẫn cộng dồn thành hỗn loạn toàn cục: dữ kiện rải rác, khẳng định cũ và mới tồn tại song song, bản tóm tắt trôi xa khỏi bằng chứng. Tái tổ chức toàn bộ định kỳ, tức “học khi ngủ” (sleep learning) của Chương 9 áp dụng cho tri thức, làm ba việc. (1) Khử trùng lặp, loại bỏ và gộp, đồng thời dựng lại liên kết và chỉ mục. (2) Quay về dữ liệu thô và kiểm chứng với nó, giữ một danh sách kiểm tra độ phủ để việc chia lô không biến thành lấy mẫu. (3) Giải quyết xung đột bằng cách xác định khi nào mỗi khẳng định áp dụng (thời gian, chủ thể, khu vực). Nếu không đủ bằng chứng, giữ lại xung đột và đánh dấu nó. Kết quả vẫn phải đi qua một PR Proposer → Reviewer khác họ model, rồi hệ thống chạy lại các bài kiểm tra truy xuất.","Loại bỏ nội dung lỗi thời bằng số phiên bản và ngày hiệu lực/hết hạn gắn trên từng chunk. Khi có nhiều người dùng, truy xuất phải lọc theo quyền của người gọi, và chỉ mục vector của các tenant phải được cô lập. Một khi văn bản nhạy cảm đã vào ngữ cảnh của LLM, rất khó đảm bảo nó không lọt vào câu trả lời."],
+   "key": "Chạy tái tổ chức theo lịch (hằng tuần hoặc hằng tháng) hoặc khi số mục mới, số xung đột hay chất lượng truy xuất vượt ngưỡng. Áp dụng lọc theo quyền ở tầng truy xuất.",
+   "gs": {
+    "a": ["proposer","reviewer","idx","raw","e_merge","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"dựng lại + chạy lại test"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Agentic RAG",
+   "t": "Agentic RAG: truy xuất trở thành tool",
+   "p": "Một pipeline một chiều chỉ tìm kiếm một lần và không thể nhận ra mắt xích còn thiếu trong một câu hỏi phức tạp.",
+   "b": ["RAG truyền thống là một pipeline một chiều: tra thư viện một lần, rồi viết báo cáo. Agentic RAG bọc knowledge_base_search thành một tool bên trong vòng lặp ReAct Think → Act → Observe. Agent chọn từ khóa, tìm kiếm, đánh giá xem kết quả đã đủ chưa, tinh chỉnh truy vấn hoặc gọi tool khác, và chỉ tổng hợp khi đã có đủ thông tin.","Thí nghiệm 3-8 (hỏi đáp pháp luật Trung Quốc). Với câu hỏi đơn giản như “quy định về phòng vệ chính đáng”, RAG không agentic nhanh hơn với chất lượng tương đương. Với câu hỏi “vô ý gây thương tích nghiêm trọng khi say rượu, có tiền án trộm cắp”, Agent tách câu hỏi thành các lượt tìm kiếm song song, nhận ra mắt xích còn thiếu, truy vấn lại về tái phạm và tổng hợp hình phạt nhiều tội, rồi tổng hợp một câu trả lời có căn cứ. Bảo mật: văn bản được truy xuất là con đường kinh điển cho prompt injection gián tiếp (indirect prompt injection). Hãy đánh dấu nguồn của nó là tài liệu tham khảo, không phải mệnh lệnh, và không bao giờ để nó kích hoạt hành động có tác dụng phụ khi chưa có ủy quyền riêng."],
+   "key": "Agentic RAG giải quyết vấn đề chứ không chỉ trả lời câu hỏi. Nó hy sinh một phần tốc độ để đổi lấy độ vững chắc với các truy vấn nhiều bước.",
+   "gs": {
+    "a": ["agent","idx","e_search","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"nghĩ → hành động → quan sát"}
+   },
+   "s": {"sc":"cycle","c":"ReAct","items":[["Nghĩ","Chọn từ khóa truy vấn"],["Hành động","Gọi knowledge_base_search"],["Quan sát","Đọc kết quả"],["Đánh giá","Đủ chưa? Tinh chỉnh truy vấn rồi tìm lại, hoặc tổng hợp"]],"hi":3}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm 3-9",
+   "t": "Agentic RAG trên lịch sử hội thoại",
+   "p": "Một Agent tìm kiếm trong chính lịch sử hội thoại của người dùng có xử lý được câu hỏi đa phiên không?",
+   "b": ["Thí nghiệm 3-9 coi lịch sử hội thoại của chính người dùng là một cơ sở tri thức. Nó chia lịch sử thành chunk theo cửa sổ cố định khoảng 20 lượt và cho Agent một tool search_user_memory. Cấp 1 (“Số tài khoản thanh toán của tôi là gì?”) chỉ cần một lần tìm. Ở cấp 2, multiple_vehicles: “vehicle service appointment” có thể chỉ trả về chiếc Honda. Trong cuộc chat đó Agent phát hiện có nhắc tới một chiếc Tesla, tìm kiếm lại, và hỏi: “chiếc Honda Accord đã đặt lịch vào thứ Sáu, hay chiếc Tesla Model 3 chưa đặt lịch?”","Giới hạn của nó: trong contradictory_financial_instructions, người vợ thiết lập một lệnh chuyển tiền, người chồng đổi số tiền và ngày, rồi người vợ đổi lại. Các chunk tách rời có thể trông như ba chỉ thị mâu thuẫn nhau. Cấp 3, tức liên kết một chuyến bay mới với hộ chiếu được nhắc tới từ nhiều tháng trước, không thể làm được bằng cách truy xuất các mảnh rời."],
+   "key": "Nguyên nhân gốc là chunking. Các chunk tách rời mất đi thông tin ai, khi nào và vì sao, những thứ cần để xếp hạng các dữ kiện mâu thuẫn.",
+   "gs": {
+    "a": ["agent","idx","e_search","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"chunk 20 lượt","agent":"Honda? Tesla?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Contextual",
+   "t": "Contextual Retrieval: cho chunk một danh tính",
+   "p": "Các chunk tách rời mất đi thông tin ai, khi nào và vì sao, những thứ cần để xếp hạng các dữ kiện mâu thuẫn.",
+   "b": ["Contextual Retrieval của Anthropic: trước khi lập chỉ mục, một LLM viết một tiền tố ngắn cho mỗi chunk, ví dụ “[Trích từ mục Key Performance Indicators trong Báo cáo tài chính 2025 Q2 của ACME Corporation]”. Cách này giúp cả hai chế độ: BM25 có thêm từ khóa để khớp (ACME, 2025 Q2), và vector dense có thêm bối cảnh ngữ nghĩa đúng. Nó mang tính cộng thêm và diễn ra lúc lập chỉ mục, khác với Contextual Compression ở Chương 2, vốn mang tính bớt đi và diễn ra lúc chạy.","Chi phí: một lần gọi LLM cho mỗi chunk, giữ ở mức khoảng $1 cho mỗi triệu token tài liệu nhờ prompt caching (giá khoảng 1/10 với các prefix lặp lại). Anthropic báo cáo tỷ lệ truy xuất thất bại giảm 49% khi kết hợp với BM25 và 67% khi có thêm reranking. Trong Thí nghiệm 3-11, các chunk chuyển tiền có tiền tố như [Vợ Patricia Thompson đang thiết lập lệnh chuyển khoản ban đầu] và [Chồng James Thompson đang sửa lệnh chuyển khoản trước đó], cho thấy thứ tự ưu tiên và lệnh nào có hiệu lực cuối cùng."],
+   "key": "Tiền xử lý có nhận biết ngữ cảnh ở bước lập chỉ mục là một khoản đầu tư nhỏ với lợi ích vượt trội.",
+   "cv": ["-49%","-67%",null,"$1/M tok"],
+   "gs": {
+    "a": ["idx","agent","e_topk","e_naive"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"+ tiền tố ngữ cảnh"}
+   },
+   "s": {"sc":"ba","al":"Chunk thường","a":"“Doanh thu quý hai của công ty tăng 3%.” Công ty nào? Năm nào? Truy xuất khớp với dữ liệu doanh thu của nhiều công ty không liên quan.","bl":"Chunk có ngữ cảnh","b":"“[ACME Corporation · Báo cáo tài chính 2025 Q2 · Key Performance Indicators] Doanh thu quý hai của công ty tăng 3%.” BM25 khớp được ACME và 2025 Q2; vector mang đúng bối cảnh.","bt":["−49% thất bại khi có BM25","−67% khi có reranking"]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Hai tầng",
+   "t": "Bộ nhớ hai tầng: tổng quan + chi tiết",
+   "p": "Chỉ truy xuất các mảnh thì không thể liên kết một chuyến bay mới với hộ chiếu được nhắc tới từ nhiều tháng trước.",
+   "b": ["Tại đây hai mạch của chương gặp nhau. Advanced JSON Cards giữ một vài dữ kiện then chốt thường trú trong ngữ cảnh, ví dụ “Hộ chiếu của người dùng Jessica hết hạn ngày 18 tháng 2 năm 2025”. Contextual Retrieval lấy chi tiết chính xác từ các cuộc hội thoại gốc khi cần.","Trong travel_coordination (cấp 3): (1) Xem lại dữ kiện: các card cho thấy “chuyến đi Tokyo” và “thông tin hộ chiếu”. (2) Liên hệ: chuyến bay tháng Một rất gần ngày hết hạn tháng Hai, đó là một rủi ro. (3) Kiểm chứng chi tiết: Contextual Retrieval lấy các cuộc hội thoại gốc về hộ chiếu và vé máy bay. (4) Phục vụ chủ động: “Hộ chiếu của bạn sắp hết hạn; tôi đặc biệt khuyên bạn làm thủ tục gia hạn khẩn.”"],
+   "key": "Chỉ có ngữ cảnh thường trú thì mất chi tiết vì giới hạn dung lượng. Chỉ có truy xuất thì bỏ sót liên kết xuyên phiên vì thiếu cái nhìn toàn cục. Kết hợp cả hai giúp Phục vụ chủ động khả thi trong thực tế.",
+   "gs": {
+    "a": ["cards","agent","idx","e_cards","e_search","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"cards":"hộ chiếu hết hạn 18/2","agent":"chủ động cảnh báo"}
+   },
+   "s": {"sc":"tline","items":[["Xem lại dữ kiện","Card cho thấy “chuyến đi Tokyo” và “thông tin hộ chiếu”"],["Liên hệ","Bay tháng Một, hết hạn tháng Hai: một rủi ro"],["Kiểm chứng chi tiết","Contextual Retrieval lấy các cuộc hội thoại gốc"],["Phục vụ chủ động","“Hộ chiếu của bạn sắp hết hạn…”"]],"hi":3}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Khám phá",
+   "t": "Khám phá tri thức từ dữ liệu có cấu trúc",
+   "p": "Trong ngành luật, phần lớn tri thức là ngầm: nó nằm ở cách thẩm phán cân nhắc các yếu tố qua hàng nghìn bản án.",
+   "b": ["Trong những lĩnh vực như luật, phần lớn tri thức là tri thức ngầm (tacit knowledge). Nó nằm ở cách thẩm phán cân nhắc động cơ, mức độ thiệt hại, việc tự thú và bồi thường qua hàng nghìn bản án, chứ không nằm trong điều luật. Thí nghiệm 3-12 dùng bộ dữ liệu bản án hình sự CAIL2018. Giai đoạn 1, trích xuất: một LLM đọc hàng trăm vụ án mẫu và liệt kê các yếu tố từ dưới lên, tạo ra một schema dạng mô-đun (các trường lõi như voluntary_surrender, compensation, prior_convictions cộng các phần mở rộng theo tội danh như amount_involved cho tội trộm cắp và injury_level cho tội cố ý gây thương tích). Mỗi vụ án trở thành một JSON có cấu trúc.","Giai đoạn 2, phân tích: thay vì dự đoán mức án kiểu hộp đen, hệ thống vector hóa các vụ án (one-hot cho loại tội để lừa đảo không “lớn hơn” trộm cắp; cờ 0/1; biến đổi log) và chạy KMeans để tìm các nguyên mẫu vụ án (case prototype), ví dụ “ẩu đả tay không vì cãi vã nhỏ, thương tích nhẹ”. Kết quả là một mô hình phân cấp mức quan trọng của các yếu tố (Factor Importance Hierarchy Model). Agent tư vấn đặt câu hỏi theo thứ tự quan trọng của các yếu tố, truy xuất nguyên mẫu gần nhất, và giải thích khung hình phạt điển hình."],
+   "key": "Đây là bước chuyển từ truy xuất thông tin sang khám phá tri thức (knowledge discovery). Agent đọc dữ liệu trước, rồi chắt lọc ra logic ra quyết định mà nó có thể giải thích.",
+   "gs": {
+    "a": ["raw","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"raw":"vụ án CAIL2018","agent":"hỏi theo mức quan trọng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Biên giới đa phương thức và tổng kết",
+   "b": ["Khuôn mặt và giọng nói khó diễn tả bằng lời. Cách 1: lưu ảnh đã cắt cùng một mô tả văn bản và truy xuất qua văn bản. Cách 2: giữ một embedding cho mỗi khuôn mặt hoặc giọng nói (voiceprint) trong một vùng ngữ cảnh riêng, mỗi cái khoảng một token, nên 1,000 token chứa được 1,000 khuôn mặt. Cách 3: ghi vào tham số. Fact-LoRA cho từng người dùng đọc lại được dữ kiện nhưng thất bại ở suy luận gián tiếp. User as Engram thì ghi vào các slot hash N-gram chưa dùng của một model Engram đã pretrain, mở rộng được xa hơn nhưng có thể kém chính xác hơn.","Tổng kết: RAG thô sơ thất bại với câu hỏi đếm và câu hỏi về ranh giới, nên hãy xây cấu trúc ở bước lập chỉ mục bằng RAPTOR (khái niệm → chi tiết), GraphRAG (quan hệ A ↔ B) hoặc mô hình hệ thống tệp (L0/L1/L2 cộng liên kết). Cập nhật qua các PR có review và tái tổ chức định kỳ. Để Agent điều khiển việc truy xuất, cho chunk ngữ cảnh, và kết hợp JSON Cards thường trú với truy xuất theo nhu cầu để phục vụ chủ động."],
+   "key": "Giữ phần tổng quan có cấu trúc luôn thường trú và lấy chi tiết thô khi cần. Mọi lần ghi đều phải qua một lượt review độc lập.",
+   "gs": {
+    "a": ["raw","idx","agent","raptor","graph","fs","proposer","reviewer","cards"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["RAG thô sơ sai khi đếm, xét ranh giới","Đầu tư tính toán lúc lập chỉ mục"],["Cần đi từ khái niệm → chi tiết","Cây tóm tắt đệ quy RAPTOR"],["Nhiều bước và thực thể nhập nhằng","Thực thể và quan hệ trong GraphRAG"],["Nạp toàn văn để xét mức liên quan","Hệ thống tệp L0/L1/L2 + liên kết chéo"],["Ghi không review làm hỏng tri thức","PR Proposer/Reviewer trong Git"],["Cập nhật cộng dồn thành hỗn loạn","Tái tổ chức và loại bỏ định kỳ"],["Tìm một lần bỏ sót mắt xích","Agentic RAG: truy xuất là một tool"],["Chunk mất ai, khi nào, vì sao","Tiền tố Contextual Retrieval"],["Không có liên kết xuyên phiên","Hai tầng: card thường trú + truy xuất"],["Tri thức ngầm trong các bản án","Khám phá tri thức từ dữ liệu có cấu trúc"]]
+   }
+  }
+ ]
+}

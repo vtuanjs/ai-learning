@@ -1,0 +1,159 @@
+[
+ {
+  "l": "A",
+  "src": [
+   [
+    "Linux Foundation, “Agentic AI Foundation Announces Four New Projects: Agent Skills, Open Responses, OpenEnv, and OpenSandbox”, Oct 2026",
+    "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox"
+   ],
+   [
+    "Linux Foundation, “Linux Foundation Announces the Formation of the Agentic AI Foundation”, Dec 2025",
+    "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
+   ],
+   [
+    "AAIF, “Agent Router joins AAIF”, Sep 2026",
+    "https://aaif.io/blog/agent-router-joins-aaif"
+   ]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Open stack",
+   "t": "The formula’s interfaces now have neutral homes",
+   "b": [
+    "In December 2025 the Linux Foundation formed the <b>Agentic AI Foundation</b> (AAIF) with three founding projects: MCP (from Anthropic), goose (Block’s open-source, local-first agent framework) and AGENTS.md (OpenAI). On 22 October 2026 it added Agent Skills (Anthropic), Open Responses (OpenAI), OpenEnv (Hugging Face) and OpenSandbox (Alibaba), bringing it to 10 hosted projects, alongside A2A, agentgateway and Agent Router.",
+    "Read against the book’s formula, each term now has an open, vendor-neutral interface: the LLM call (Open Responses, one request format across providers), Context (AGENTS.md, Agent Skills), Tools and their execution (MCP, OpenSandbox), collaboration (A2A), the Harness and the traffic around it (goose, agentgateway, Agent Router), and environments for training (OpenEnv). This mapping is this course’s reading, not AAIF’s.",
+    "It supports the book’s closing point: APIs turn over, but what an Agent sees, what it can do and how it is verified stay the core questions. Shared formats make Harness work more portable across models; they do not settle quality or security, which still depend on how each Agent is built and evaluated."
+   ],
+   "key": "Each term of Agent = LLM + Context + Tools now has an open standard; the durable work is what you build and verify on top.",
+   "gs": {
+    "a": [
+     "llm",
+     "ctx",
+     "tools",
+     "agent",
+     "e_la",
+     "e_ca",
+     "e_ta"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "llm": "Open Responses",
+     "ctx": "AGENTS.md · Skills",
+     "tools": "MCP · OpenSandbox"
+    }
+   },
+   "s": {
+    "sc": "table",
+    "h": [
+     "Formula term",
+     "AAIF projects (Oct 2026)",
+     "Covers"
+    ],
+    "r": [
+     [
+      "LLM call",
+      "Open Responses",
+      "one request format across model providers"
+     ],
+     [
+      "Context",
+      "AGENTS.md · Agent Skills",
+      "project guidance; know-how loaded on demand"
+     ],
+     [
+      "Tools",
+      "MCP · OpenSandbox",
+      "tool protocol; sandboxed execution"
+     ],
+     [
+      "Collaboration",
+      "A2A",
+      "agent-to-agent communication"
+     ],
+     [
+      "Harness",
+      "goose · agentgateway · Agent Router",
+      "agent framework; gateways for model, tool and agent traffic"
+     ],
+     [
+      "Training",
+      "OpenEnv",
+      "shareable, containerized RL environments"
+     ]
+    ],
+    "cap": "One reading of AAIF’s 10 hosted projects against the book’s formula"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Chuẩn mở",
+   "t": "Các giao diện của công thức đã có nhà trung lập",
+   "b": [
+    "Tháng Mười Hai năm 2025, Linux Foundation thành lập <b>Agentic AI Foundation</b> (AAIF) với ba dự án sáng lập: MCP (từ Anthropic), goose (framework agent mã nguồn mở, ưu tiên chạy cục bộ, của Block) và AGENTS.md (OpenAI). Ngày 22 tháng Mười năm 2026, AAIF thêm Agent Skills (Anthropic), Open Responses (OpenAI), OpenEnv (Hugging Face) và OpenSandbox (Alibaba), nâng tổng số lên 10 dự án, cùng với A2A, agentgateway và Agent Router.",
+    "Đối chiếu với công thức của sách, mỗi thành phần giờ đều có một giao diện mở, trung lập với nhà cung cấp: lời gọi LLM (Open Responses, một định dạng request dùng chung cho nhiều nhà cung cấp), Context (AGENTS.md, Agent Skills), Tools và việc thực thi chúng (MCP, OpenSandbox), cộng tác (A2A), Harness và lưu lượng quanh nó (goose, agentgateway, Agent Router), và môi trường huấn luyện (OpenEnv). Cách ánh xạ này là cách đọc của khóa học, không phải của AAIF.",
+    "Điều này củng cố ý kết của sách: API thay đổi liên tục, nhưng Agent thấy gì, làm được gì và được kiểm chứng ra sao vẫn là các câu hỏi cốt lõi. Định dạng chung giúp công sức làm Harness dễ mang sang model khác hơn; chúng không quyết định chất lượng hay bảo mật, những thứ vẫn phụ thuộc vào cách từng Agent được xây dựng và đánh giá."
+   ],
+   "key": "Mỗi thành phần của Agent = LLM + Context + Tools giờ đã có chuẩn mở; phần việc bền vững là những gì bạn xây và kiểm chứng bên trên.",
+   "gs": {
+    "a": [
+     "llm",
+     "ctx",
+     "tools",
+     "agent",
+     "e_la",
+     "e_ca",
+     "e_ta"
+    ],
+    "d": [],
+    "m": [],
+    "bd": {
+     "llm": "Open Responses",
+     "ctx": "AGENTS.md · Skills",
+     "tools": "MCP · OpenSandbox"
+    }
+   },
+   "s": {
+    "sc": "table",
+    "h": [
+     "Thành phần",
+     "Dự án AAIF (tháng Mười 2026)",
+     "Phạm vi"
+    ],
+    "r": [
+     [
+      "Lời gọi LLM",
+      "Open Responses",
+      "một định dạng request cho nhiều nhà cung cấp model"
+     ],
+     [
+      "Context",
+      "AGENTS.md · Agent Skills",
+      "hướng dẫn cho dự án; kiến thức nạp khi cần"
+     ],
+     [
+      "Tools",
+      "MCP · OpenSandbox",
+      "giao thức tool; thực thi trong sandbox"
+     ],
+     [
+      "Cộng tác",
+      "A2A",
+      "giao tiếp giữa các agent"
+     ],
+     [
+      "Harness",
+      "goose · agentgateway · Agent Router",
+      "framework agent; gateway cho lưu lượng model, tool và agent"
+     ],
+     [
+      "Huấn luyện",
+      "OpenEnv",
+      "môi trường RL đóng gói container, chia sẻ được"
+     ]
+    ],
+    "cap": "Một cách đọc 10 dự án do AAIF quản lý theo công thức của sách"
+   }
+  }
+ }
+]

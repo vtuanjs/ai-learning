@@ -1,0 +1,134 @@
+{
+ "n": 3,
+ "name": "Bộ nhớ & Tri thức",
+ "full": "Bộ nhớ người dùng và cơ sở tri thức",
+ "lessons": ["3-1","3-2","3-3"],
+ "quiz": [
+  {
+   "q": "Trong khung bộ nhớ ba cấp, hành vi nào thể hiện rõ nhất Cấp 3 (Phục vụ chủ động)?",
+   "o": ["Liên kết vé máy bay và khách sạn khi hủy một chuyến đi","Hỏi xem chiếc nào trong hai xe của người dùng cần bảo dưỡng","Cảnh báo hộ chiếu cũ sẽ hết hạn trước chuyến bay","Trả lại đúng số thành viên đã lưu khi được hỏi"],
+   "a": 2,
+   "e": "Cấp 3 tổng hợp những ký ức cũ, tưởng như không liên quan, để giúp người dùng trước khi được hỏi. Ví dụ về chiếc xe và chuyến đi thuộc Cấp 2, truy xuất đa phiên."
+  },
+  {
+   "q": "Mem0 v3 (tháng 4/2026) khác v2 thế nào khi xử lý “sống ở Bắc Kinh” rồi sau đó “đã chuyển đến Thượng Hải”?",
+   "o": ["UPDATE dữ kiện cũ thành Thượng Hải ngay lúc ghi","ADD cả hai dữ kiện kèm ngày và giải quyết lúc truy xuất","Chuyển cả hai dữ kiện vào kho đồ thị bên ngoài qua Mem0-g","DELETE cả hai dữ kiện và hỏi người dùng xác nhận"],
+   "a": 1,
+   "e": "v3 chuyển việc giải quyết xung đột từ lúc ghi sang lúc truy xuất. Lịch sử được giữ nguyên, và điểm LoCoMo tăng từ 71.4 lên 92.5."
+  },
+  {
+   "q": "Định dạng lưu trữ nào giải quyết vấn đề “bác sĩ Zhang nào?”",
+   "o": ["JSON Cards","Enhanced Notes","Simple Notes","Advanced JSON Cards"],
+   "a": 3,
+   "e": "Advanced JSON Cards thêm các trường backstory, person và relationship, nên ghi lại mỗi dữ kiện được lưu cho ai và vì sao."
+  },
+  {
+   "q": "Vì sao độ tương đồng cosine so sánh góc thay vì khoảng cách?",
+   "o": ["Nó bám theo ý nghĩa (hướng), không theo độ dài văn bản","Khoảng cách không xác định được trong 768 chiều","Tính góc rẻ hơn nhiều so với tính khoảng cách","Hợp nhất BM25 chỉ nhận điểm dựa trên góc"],
+   "a": 0,
+   "e": "Hai tài liệu cùng nội dung nhưng khác độ dài vẫn chỉ cùng một hướng, nên cosine coi chúng là giống nhau về ngữ nghĩa, đúng như mong muốn."
+  },
+  {
+   "q": "Trong ví dụ BM25, vì sao “distillation” (TF=3) đóng góp vào doc_1 nhiều hơn “model” (TF=5)?",
+   "o": ["Truy vấn gán cho nó một trọng số tăng thủ công","Nó hiếm hơn trong kho, nên IDF cao hơn","Việc loại stop word làm tăng trọng số của nó trong doc_1","Nó xuất hiện trong nhiều tài liệu hơn “model”"],
+   "a": 1,
+   "e": "IDF thưởng cho từ hiếm, nên mỗi lần xuất hiện của từ hiếm hơn có giá trị cao hơn (2.15 so với 1.52)."
+  },
+  {
+   "q": "Reciprocal Rank Fusion dùng gì để gộp kết quả dense và sparse?",
+   "o": ["Điểm thô đã chuẩn hóa từ cả hai danh sách","Giá trị lớn hơn giữa điểm cosine và điểm BM25","Chỉ thứ hạng: Σ 1/(k + rank), k thường là 60","Điểm cross-encoder cho từng cặp"],
+   "a": 2,
+   "e": "Điểm cosine và điểm BM25 nằm trên các thang đo khác nhau, nên RRF bỏ qua chúng và cộng các nghịch đảo thứ hạng đã được làm mượt."
+  },
+  {
+   "q": "Vì sao cross-encoder được dùng để rerank thay vì cho bước truy xuất đầu tiên?",
+   "o": ["Nó không cần GPU, khác với bước truy xuất đầu","Nó nhanh hơn bi-encoder trên kho dữ liệu lớn","Nó thay thế bước hợp nhất, nên phải chạy sau cùng","Nó đọc truy vấn và tài liệu cùng lúc: chính xác nhưng chậm"],
+   "a": 3,
+   "e": "Bi-encoder sàng lọc ở quy mô lớn. Cross-encoder chậm hơn nhưng chính xác hơn, dùng để tinh chỉnh tập ứng viên đã hợp nhất, và không thay thế bước hợp nhất."
+  },
+  {
+   "q": "Trong ví dụ giảm giá Xfinity, trở ngại nào không thể sửa chỉ bằng cách tăng top-k?",
+   "o": ["Không ticket nào nêu ranh giới của điều kiện","Tìm láng giềng gần đúng trên các ticket quá chậm","Embedding model đã chọn có quá ít chiều","Ticket liên quan xếp ngay dưới ngưỡng top-k"],
+   "a": 0,
+   "e": "Một ranh giới phổ quát và phần phủ định của nó không tồn tại trong bất kỳ ticket riêng lẻ nào. Cần một thẻ quy tắc được tạo ở bước lập chỉ mục để nêu rõ chúng."
+  },
+  {
+   "q": "Contextual Retrieval làm gì, và nó khác Contextual Compression ở Chương 2 thế nào?",
+   "o": ["Giống như nén, nó cắt bớt lịch sử lúc chạy","Thêm ngữ cảnh do LLM viết vào chunk lúc lập chỉ mục (cộng thêm)","Nó nén chunk thành các embedding dày đặc hơn","Nó là một model rerank chạy sau lần truy xuất đầu"],
+   "a": 1,
+   "e": "Contextual Retrieval neo các chunk vào ngữ cảnh nguồn của chúng, giảm thất bại truy xuất 49% khi có BM25 và 67% khi có reranking."
+  },
+  {
+   "q": "Trong mô hình hệ thống tệp của OpenViking, tầng L1 là gì?",
+   "o": ["Một chỉ mục vector của các embedding chunk","Một bản tóm tắt một câu ~100 token","Một bản tổng quan ~2,000 token để lập kế hoạch","Toàn văn của tài liệu gốc"],
+   "a": 2,
+   "e": "L0 là bản tóm tắt ~100 token để kiểm tra mức liên quan, L1 là bản tổng quan ~2k token để lập kế hoạch, và L2 là toàn văn được nạp khi cần."
+  }
+ ],
+ "thought": ["Khi cùng một người dùng đưa ra thông tin mâu thuẫn ở các phiên khác nhau (ví dụ hai địa chỉ nhà khác nhau), hệ thống bộ nhớ nên xử lý xung đột này thế nào?","Contextual Retrieval thêm ngữ cảnh của tài liệu vào mỗi chunk. Nếu tài liệu nguồn lộn xộn hoặc tự mâu thuẫn, cách này có thể lan truyền hoặc khuếch đại lỗi. Bạn sẽ thêm một tín hiệu “chất lượng thông tin” ở bước truy xuất như thế nào?","Chuyển biểu đồ thành mô tả văn bản trước khi truy xuất có thể làm mất các quan hệ không gian. Hãy nêu một ví dụ cụ thể về thông tin trong biểu đồ mà văn bản thuần không thể truyền tải đầy đủ, và thiết kế một cách để giữ lại nó.","Theo “Bitter Lesson” của Sutton, liệu hệ thống tri thức của chương này (chunking, cấu trúc chỉ mục, pipeline truy xuất) có phải chính là thiết kế thủ công? Một model đủ mạnh có thể thay thế nó chỉ bằng cách “đưa vào tất cả” không?","Khi model ngày càng mạnh, các cơ sở tri thức chuyên ngành có còn quan trọng không, hay một foundation model có thể hấp thụ toàn bộ thông tin của một lĩnh vực?","Cây chỉ mục của RAPTOR và đồ thị thực thể của GraphRAG mỗi loại giỏi trả lời những kiểu truy vấn nào?","Trong những tình huống nào mô hình hệ thống tệp có lợi thế so với RAG truyền thống dùng vector database?","Việc trích xuất các yếu tố xét xử và hệ thống phân cấp mức quan trọng của chúng theo hướng dữ liệu (ví dụ từ cơ sở dữ liệu bản án) có đạt được chất lượng của các quy tắc do chuyên gia con người soạn ra không?","Hãy thiết kế quy trình cập nhật tăng dần và tái tổ chức định kỳ cho một thư viện bộ nhớ người dùng bằng Markdown. Nếu Proposer và Reviewer dùng cùng một model và chỉ thấy những mảnh do Proposer chọn, những lỗi nào vẫn có thể được merge? Hãy cải thiện quy trình về tính độc lập của model, độ phủ bằng chứng và quyền của tool."],
+ "cards": [
+  {
+   "f": "User Memory và Knowledge Base",
+   "b": "Cùng một vấn đề ở hai quy mô: bộ nhớ cá nhân hiểu bạn và chuyên môn lĩnh vực dùng chung. Cả hai đều dựa vào truy xuất và nén."
+  },
+  {
+   "f": "Quy tắc trích xuất (extraction rules)",
+   "b": "Một lần gọi LLM sau phiên giữ lại các dữ kiện có chọn lọc (bỏ chi tiết nhất thời), được trừu tượng hóa (sở thích lâu dài) và có cấu trúc (các trường truy xuất được)."
+  },
+  {
+   "f": "Eval bộ nhớ 3 cấp",
+   "b": "L1 Nhớ lại cơ bản → L2 Truy xuất đa phiên → L3 Phục vụ chủ động, chấm điểm đầu-cuối bằng LLM-as-a-judge."
+  },
+  {
+   "f": "Ở đâu / Thế nào / Cái gì (Where / How / What)",
+   "b": "Phân cấp (log quỹ đạo, kho lưu trữ dài hạn, trạng thái nghiệp vụ), định dạng (notes → Advanced JSON Cards / code), loại (tình tiết, ngữ nghĩa, thủ tục). Ba chiều này trực giao với nhau."
+  },
+  {
+   "f": "Quy tắc chọn định dạng",
+   "b": "Advanced JSON Cards cho dữ kiện quan trọng, khối lượng nhỏ. Simple Notes cho dữ kiện khối lượng lớn, không quan trọng. Production dùng dạng lai."
+  },
+  {
+   "f": "Bài học từ Mem0 v3",
+   "b": "Chỉ ghi ADD và giải quyết xung đột lúc truy xuất (ngữ nghĩa + BM25 + thực thể + thời gian). LoCoMo 71.4 → 92.5."
+  },
+  {
+   "f": "Pipeline RAG",
+   "b": "chunk (256-1024 tok, chồng lấp 10-20%) → truy xuất dense + sparse → hợp nhất RRF (k≈60) → rerank bằng cross-encoder → sinh."
+  },
+  {
+   "f": "Dense và sparse",
+   "b": "Dense tìm theo nghĩa (kitty ≈ cat) nhưng bỏ sót ID chính xác. BM25 khớp đúng từ (HTTP-403) nhưng không hiểu từ đồng nghĩa. Hãy dùng cả hai."
+  },
+  {
+   "f": "Tính toán lúc lập chỉ mục (index-time compute)",
+   "b": "RAG thô sơ thất bại với câu hỏi đếm và câu hỏi về ranh giới. Hãy chắt lọc bản tóm tắt, thẻ quy tắc, cây RAPTOR hoặc bộ ba GraphRAG trước khi truy xuất."
+  },
+  {
+   "f": "Contextual Retrieval",
+   "b": "Mỗi chunk có một tiền tố ngữ cảnh do LLM viết lúc lập chỉ mục. Thất bại giảm 49% (+BM25) và 67% (+rerank), với chi phí khoảng $1/M token nhờ caching."
+  },
+  {
+   "f": "Cập nhật tri thức = PR",
+   "b": "Proposer tạo diff → Reviewer khác họ model đối chiếu bằng chứng thô → merge → dựng lại chỉ mục. Cộng thêm tái tổ chức toàn bộ định kỳ."
+  },
+  {
+   "f": "Bộ nhớ hai tầng",
+   "b": "Advanced JSON Cards thường trú cho phần tổng quan, cộng Contextual Retrieval lấy chi tiết khi cần. Đây là điều giúp phục vụ chủ động trở nên khả thi."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 3 “User Memory and Knowledge Base”, PDF tr. 96–132.",
+  "Adyasha Maharana et al., <i>Evaluating Very Long-Term Conversational Memory of LLM Agents</i> (LoCoMo), ACL 2024.",
+  "Bojie Li, <i>User as Code: Executable Memory for Personalized Agents</i>, arXiv:2606.16707, 2026.",
+  "Prateek Chhikara et al., <i>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</i>, arXiv:2504.19413, 2025.",
+  "Mem0, <i>Mem0 OSS v2-to-v3 migration guide</i>, tài liệu Mem0.",
+  "Di Wu et al., <i>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</i>, ICLR 2025.",
+  "Memobase, <i>memodb-io/memobase</i>, dự án mã nguồn mở.",
+  "Parth Sarthi et al., <i>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</i>, ICLR 2024.",
+  "Darren Edge et al., <i>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</i> (GraphRAG), Microsoft Research, arXiv:2404.16130, 2024.",
+  "ByteDance Volcano Engine, <i>OpenViking</i>, dự án mã nguồn mở.",
+  "Anthropic, <i>Contextual Retrieval</i>, Anthropic Engineering 2024. https://www.anthropic.com/engineering/contextual-retrieval",
+  "Chaojun Xiao et al., <i>CAIL2018: A Large-Scale Legal Dataset for Judgment Prediction</i>, arXiv:1807.02478, 2018.",
+  "Bojie Li, <i>User as Engram: Internalizing Per-User Memory as Local Parametric Edits</i>, arXiv:2606.19172, 2026."
+ ]
+}

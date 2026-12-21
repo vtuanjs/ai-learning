@@ -1,0 +1,185 @@
+{
+ "id": "7-4",
+ "m": 7,
+ "t": "Thiết kế bộ dữ liệu đánh giá",
+ "sub": "Môi trường là sân khấu; bộ dữ liệu là kịch bản.",
+ "min": 15,
+ "lv": "Trung cấp",
+ "pg": "240-244",
+ "chips": [["SWE-bench loại bỏ","71%"],["Câu hỏi GAIA","466"],["Kiểm tra OSWorld","134"]],
+ "learn": ["Các benchmark hàng đầu khác nhau thế nào về nguồn task, môi trường và verifier","Thiết kế verifier kiểm tra sự thật thay vì lời tự báo cáo của Agent","Phân tầng độ khó và các kỹ thuật chống nhiễm bẩn dữ liệu (data contamination)","Vì sao benchmark cần sửa chữa hết vòng này đến vòng khác, và ba nguồn của một bộ đánh giá production"],
+ "gt": {
+  "n": {
+   "public": ["Benchmark\ncông khai","sàng lọc model"],
+   "inhouse": ["Bộ nội bộ","phân phối thực tế"],
+   "prod": ["Phản hồi prod","lỗi đã quy nguyên nhân"],
+   "evalset": ["Bộ đánh giá","task + verifier"],
+   "quality": ["QC & bảo trì","các vòng sửa chữa"],
+   "verifier": ["Độ sâu\nverifier","sự thật, không lời kể"],
+   "difficulty": ["Tầng\nđộ khó","Level 1/2/3, task bẫy"],
+   "contam": ["Chống rò rỉ","template, canary"]
+  },
+  "e": {"e_pr":"ca hồi quy","e_q":"sửa"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Bộ dữ liệu cẩu thả cho ra điểm số gây hiểu lầm",
+   "b": ["Môi trường là sân khấu; bộ dữ liệu là kịch bản, và viết một kịch bản chất lượng cao là việc rất khó. Agent có thể tuyên bố thành công khi chẳng có gì xảy ra, task có thể rò rỉ vào dữ liệu huấn luyện, còn chỉ dẫn mơ hồ hay kiểm tra quá chặt hoặc quá lỏng thì len lỏi vào: SWE-bench Verified rốt cuộc loại bỏ 71% task, còn OSWorld lộ ra hơn 300 vấn đề trong 15 tháng.","Ngay cả một điểm số công khai sạch sẽ cũng không phải là quyết định sản phẩm: +2 điểm trên GAIA chẳng có liên hệ tất yếu nào với tỷ lệ hoàn tiền thành công của bạn. Vậy task nên được lấy từ đâu, kiểm chứng, phân tầng, bảo vệ và bảo trì ra sao?"],
+   "gs": {
+    "a": ["evalset"],
+    "d": [],
+    "m": [],
+    "bd": {"evalset":"điểm ≠ tín hiệu"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "So sánh",
+   "t": "Sáu benchmark, sáu lựa chọn thiết kế",
+   "p": "Những lựa chọn thiết kế nào (nguồn task, môi trường, verifier) làm benchmark này khác benchmark kia?",
+   "b": ["τ²-bench: tương tác người–máy trong chăm sóc khách hàng; task viết tay + sinh tổ hợp; user simulator + CSDL nghiệp vụ; bốn lớp kiểm tra tổng hợp qua reward_basis. SWE-bench Verified: lập trình; issue GitHub thật, sàng lọc thủ công; repo + bộ test; FAIL_TO_PASS / PASS_TO_PASS. AndroidWorld: GUI điện thoại; template tham số hóa; trình giả lập thật; assertion trên trạng thái UI cuối.","OSWorld: GUI desktop Linux; bắt đầu từ trạng thái trung gian được cấu hình sẵn; VM thật; 134 hàm đánh giá. Terminal-Bench: terminal + lập trình; viết tay; Docker; kiểm tra hệ thống file + thực thi thật. GAIA: trợ lý đa dụng thu thập thông tin; viết tay + tệp đính kèm độc quyền; internet mở; so khớp chuỗi chính xác."],
+   "gs": {
+    "a": ["evalset"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Benchmark","Nguồn task","Môi trường","Verifier"],"r":[["τ²-bench","Viết tay + sinh tổ hợp","User simulator + CSDL nghiệp vụ","Bốn lớp kiểm tra qua reward_basis"],["SWE-bench Verified","Issue GitHub thật, đã sàng lọc","Repo + bộ test","FAIL_TO_PASS / PASS_TO_PASS"],["AndroidWorld","Template tham số hóa","Trình giả lập Android thật","Assertion trạng thái UI cuối"],["OSWorld","Trạng thái trung gian cấu hình sẵn","VM thật","134 hàm đánh giá"],["Terminal-Bench","Viết tay","Container Docker","Kiểm tra hệ thống file + thực thi thật"],["GAIA","Viết tay + tệp đính kèm độc quyền","Internet mở","So khớp chuỗi chính xác"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "F2P / P2P",
+   "t": "SWE-bench: hai mệnh đề",
+   "p": "Agent có thể viết một bản báo cáo dài dòng tuyên bố thành công trong khi chẳng có gì xảy ra.",
+   "b": ["Agent dễ dàng viết một bản báo cáo dài dòng tuyên bố thành công trong khi chẳng có gì xảy ra. Framework phải kiểm chứng những sự thật mà máy có thể tự kiểm tra độc lập, chứ không phải lời Agent tự kể về mình.","SWE-bench Verified tách “đã sửa xong” thành FAIL_TO_PASS (trượt trước khi sửa, đạt sau khi sửa — vấn đề đã được giải quyết) và PASS_TO_PASS (đạt cả trước lẫn sau — không có gì bị hỏng). Chỉ kiểm tra cái đầu thì Agent có thể xóa các assertion cản đường; chỉ kiểm tra cái sau thì coi như chưa kiểm tra gì. Nó cũng loại bỏ các test chập chờn (flaky test)."],
+   "key": "Kiểm chứng những gì máy có thể tự kiểm tra độc lập — đừng bao giờ tin lời Agent tự nhận là thành công.",
+   "gs": {
+    "a": ["verifier","e_v"],
+    "d": [],
+    "m": [],
+    "bd": {"verifier":"F2P + P2P"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Kiểm tra sâu",
+   "t": "OSWorld và Terminal-Bench đào sâu hơn",
+   "p": "Một file tồn tại hay một lời tuyên bố hoàn thành không chứng minh công việc đã thực sự có hiệu lực.",
+   "b": ["134 hàm đánh giá của OSWorld có toàn quyền truy cập hệ điều hành: hệ thống file, trạng thái tiến trình, kết nối mạng, nội bộ ứng dụng. Một task cơ sở dữ liệu không chỉ kiểm tra file báo cáo có tồn tại mà còn kết nối vào CSDL để xác minh câu SQL đã thực sự chạy; một task trình duyệt phân tích DOM, cookie và localStorage, rồi gửi yêu cầu tới backend để xác nhận form đã có hiệu lực.","build-linux-kernel-qemu của Terminal-Bench: build Linux 6.9 từ mã nguồn, thêm một printk tùy chỉnh vào start_kernel, tạo initramfs, khởi động dưới QEMU. Thành công = thông điệp xuất hiện trong boot log. Agent không thể làm giả."],
+   "gs": {
+    "a": ["verifier"],
+    "d": [],
+    "m": [],
+    "bd": {"verifier":"bề ngoài ≠ xong"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Độ khó",
+   "t": "Ba cấp độ của GAIA giúp chẩn đoán",
+   "p": "Một bộ chỉ có một mức độ khó sẽ nhanh lỗi thời khi model tiến bộ và ít nói được vì sao thất bại xảy ra.",
+   "b": ["Task ở nhiều mức độ khó giúp bộ dữ liệu không nhanh lỗi thời khi model tiến bộ. 466 câu hỏi của GAIA: Level 1 cần một hoặc hai tool (con người 93.9%, GPT-4 30.3%); Level 2 cần suy luận nhiều bước (91.8% so với 9.7%); Level 3 cần kết hợp phức tạp (87.3% so với 0%).","Các tầng có giá trị chẩn đoán: thất bại ở Level 1 chỉ ra vấn đề dùng tool cơ bản, Level 2 là lập kế hoạch nhiều bước và tích hợp thông tin, Level 3 là suy luận chuỗi dài và quản lý độ phức tạp."],
+   "gs": {
+    "a": ["difficulty","e_d"],
+    "d": [],
+    "m": [],
+    "bd": {"difficulty":"L3: 87.3% so với 0%"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Level 1 · con người","v":93.9,"t":"93.9%","c":"bl"},{"n":"Level 1 · GPT-4","v":30.3,"t":"30.3%","c":"am"},{"n":"Level 2 · con người","v":91.8,"t":"91.8%","c":"bl"},{"n":"Level 2 · GPT-4","v":9.7,"t":"9.7%","c":"am"},{"n":"Level 3 · con người","v":87.3,"t":"87.3%","c":"bl"},{"n":"Level 3 · GPT-4","v":0,"t":"0%","c":"am"}],"max":100,"cap":"GAIA, 466 câu hỏi: con người và GPT-4 theo từng cấp"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Task bẫy",
+   "t": "Dải độ khó rộng và task bẫy",
+   "p": "Task dễ và đồng đều không kiểm tra được kỹ năng khó, cũng như việc Agent có giữ vững lập trường dưới áp lực hay không.",
+   "b": ["Terminal-Bench trải từ việc đăng ký model MLflow đơn giản, bẻ mật khẩu 7-Zip ở mức trung bình, tích hợp Git server + web server ở mức khó, cho tới khó nhất: phân tích vi sai mật mã FEAL (FEAL differential cryptanalysis).","τ²-bench bổ sung task bẫy (trap task): người dùng khẳng định “bộ phận chăm sóc khách hàng đã duyệt việc hủy” trong khi việc đó vi phạm chính sách — để kiểm tra xem Agent có giữ vững phán đoán dưới áp lực và sự đánh lạc hướng hay không."],
+   "gs": {
+    "a": ["difficulty"],
+    "d": [],
+    "m": [],
+    "bd": {"difficulty":"task bẫy"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chống rò rỉ",
+   "t": "Ba cách chống nhiễm bẩn dữ liệu",
+   "p": "Task công khai rồi sẽ lọt vào dữ liệu huấn luyện, nên model có thể nhớ lại đáp án thay vì giải.",
+   "b": ["GAIA: đáp án không thể truy xuất trực tiếp — ví dụ từ Astronomy Picture of the Day của NASA, xác định phi hành gia, nhóm của họ, thành viên có thời gian ở ngoài không gian ít nhất, rồi định dạng chính xác; cần kết hợp nhiều nguồn, và một số task có tệp đính kèm được làm riêng (PDF, âm thanh, hình ảnh) không có trên internet. So khớp chuỗi chính xác quyết định đúng sai.","AndroidWorld: template động như “change the phone number of contact [CONTACT_NAME] to [NEW_PHONE]” — phát lại một chuỗi hành động cố định là vô ích, số instance gần như vô hạn, và cố định một số tham số giúp tách riêng từng yếu tố. Terminal-Bench: mỗi task chứa một canary GUID; nếu model in ra được nó, dữ liệu đã lọt vào tập huấn luyện. Cách này không ngăn rò rỉ nhưng giúp phát hiện được rò rỉ."],
+   "gs": {
+    "a": ["contam","e_c"],
+    "d": [],
+    "m": [],
+    "bd": {"contam":"canary GUID"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Sửa chữa",
+   "t": "τ-bench → τ²-bench: năm lần làm lại",
+   "p": "Ngay cả một benchmark được xây cẩn thận cũng mang theo những lỗi chỉ lộ ra sau khi phát hành.",
+   "b": ["1) Chỉ dẫn mơ hồ để đáp án bị đoán ra → tách thành known_info và task_instructions. 2) Điều kiện thành công thiếu chính xác (“mạng đã có lại”) → “chỉ excellent mới tính”, nhắm vào các bản sửa qua loa. 3) Simulator quá máy móc → thêm cảm xúc, giới hạn kiên nhẫn, grounding.","4) Người dùng cũng thao tác → môi trường điều khiển kép, nên việc kiểm chứng còn kiểm tra Agent có đọc lại kết quả hành động của người dùng hay không. 5) Instance được sinh động (tên, số điện thoại, tổ hợp lỗi) để tăng độ phủ và khả năng chống rò rỉ."],
+   "gs": {
+    "a": ["quality","e_q"],
+    "d": [],
+    "m": [],
+    "bd": {"quality":"5 lần sửa"}
+   },
+   "s": {"sc":"layers","flat":1,"hi":"all","items":[["Chỉ dẫn mơ hồ","Tách thành known_info và task_instructions"],["Điều kiện thành công thiếu chính xác","“Chỉ excellent mới tính”, chống sửa qua loa"],["Simulator quá máy móc","Cảm xúc, giới hạn kiên nhẫn, grounding"],["Người dùng cũng thao tác","Điều khiển kép: kiểm tra Agent đọc lại kết quả"],["Instance tĩnh","Sinh hàng loạt: tên, số điện thoại, tổ hợp lỗi"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Ca QC",
+   "t": "Cái giá của chất lượng: SWE-bench và OSWorld",
+   "p": "Kiểm soát chất lượng tốn bao nhiêu, và có đáng không?",
+   "b": ["SWE-bench Verified loại bỏ 71% task: OpenAI lấy mẫu 1,699 trong 2,294 task, và 93 lập trình viên Python kiểm tra độ rõ ràng, độ phủ edge case, độ ổn định của test, tính đúng đắn của patch tham chiếu và độ khó. Chỉ 500 task qua được — tỷ lệ tín hiệu trên nhiễu tốt hơn và chi phí đánh giá thấp hơn khoảng 80%, điều rất quan trọng khi một lần chạy đầy đủ với model frontier tốn hàng nghìn đô la.","OSWorld (tháng 4/2024) lộ ra hơn 300 vấn đề trong 15 tháng: môi trường (chống scraping, CAPTCHA, nội dung động), mô tả mơ hồ, kiểm chứng quá chặt/quá lỏng, trạng thái ban đầu không đầy đủ. Khoảng 10 người từ HKU cùng MoonShot AI, OpenAI, ByteDance Seed TARS, Anthropic, Simular và các bên khác đã dành hai tháng sửa chữa: khóa phiên bản và sao lưu offline, viết lại mô tả, thiết lập baseline thủ công, kiểm tra tính đầy đủ."],
+   "cv": ["71%",null,null],
+   "gs": {
+    "a": ["quality","evalset"],
+    "d": [],
+    "m": [],
+    "bd": {"evalset":"2,294 → 500"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Nguồn",
+   "t": "Ba nguồn của một bộ đánh giá production",
+   "p": "Điểm benchmark công khai hiếm khi chuyển thành quyết định cho chính sản phẩm của bạn.",
+   "b": ["Benchmark công khai: sàng lọc model ở mức thô và học hỏi kỹ thuật thiết kế — không dùng cho quyết định sản phẩm (+2 điểm trên GAIA chẳng có liên hệ tất yếu nào với tỷ lệ hoàn tiền thành công của bạn). Bộ dữ liệu nghiệp vụ nội bộ: phân phối task thực tế, là cơ sở cho các quyết định về model và Harness; τ²-bench có thể làm khung xương cho bất kỳ bộ đánh giá nào cần người dùng mô phỏng, chỉ cần thay bằng dữ liệu miền và tool của bạn.","Phản hồi từ quỹ đạo (trajectory) production: người dùng sửa lời Agent, bấm thumbs-down, hay các kiểm tra trạng thái hoặc LLM review về sau phát hiện vấn đề — được quy nguyên nhân rồi đọng lại thành ca hồi quy (regression case). Đắt nhất nhưng chính xác nhất. Giai đoạn đầu bạn có benchmark cộng một bộ nhỏ viết tay; về sau, các ca từ production trở thành phần chính."],
+   "gs": {
+    "a": ["public","inhouse","prod","e_pu","e_in","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: học lại các kỹ thuật",
+   "b": ["Điểm công khai hiếm khi chuyển thành quyết định sản phẩm, nhưng các kỹ thuật của chúng — độ sâu kiểm chứng, sinh task tham số hóa, chống rò rỉ, bảo trì chất lượng — lại chính là thứ các bộ tự xây hay bỏ quên.","Hãy thử Thí nghiệm 7-2: tự tay làm các task benchmark và tự hỏi con đường rẻ nhất để lách qua là gì, và verifier có chặn được không."],
+   "gs": {
+    "a": ["public","inhouse","prod","evalset","quality","verifier","difficulty","contam"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Điểm tổng che giấu lỗi bộ dữ liệu","Học kỹ thuật thiết kế benchmark"],["Benchmark khác nhau về thiết kế","So sánh nguồn, môi trường, verifier"],["Agent tuyên bố thành công sai","Kiểm chứng sự thật: FAIL_TO_PASS + PASS_TO_PASS"],["Sản phẩm bề ngoài trông như xong","Kiểm tra sâu trạng thái (OSWorld, T-Bench)"],["Bộ dữ liệu lỗi thời, lỗi khó hiểu","Phân tầng độ khó có giá trị chẩn đoán"],["Thiếu test áp lực, đánh lạc hướng","Dải độ khó rộng + task bẫy"],["Task rò rỉ vào dữ liệu huấn luyện","Đáp án khó tra, template, canary"],["Lỗi lộ ra sau khi phát hành","Nhiều vòng sửa chữa; lọc QC"],["Điểm công khai ≠ quyết định sản phẩm","Bộ nội bộ + hồi quy từ production"]]
+   }
+  }
+ ]
+}

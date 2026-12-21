@@ -1,0 +1,197 @@
+{
+ "id": "8-9",
+ "m": 8,
+ "t": "Thuật toán RL: 16 rollout cho 1 lần cập nhật",
+ "sub": "Thử 16 lần, chấm điểm từng lần, so sánh trong nhóm, nhích trọng số một chút — rồi lặp lại.",
+ "min": 15,
+ "lv": "Nâng cao",
+ "pg": "302-305",
+ "chips": [["Rollout / task","16"],["Đạt","4 / 16"],["Một bước huấn luyện","~43 phút"]],
+ "learn": ["Bốn bước của một vòng lặp GRPO trên một task kiểu SWE-bench thực tế","Lợi thế tương đối (relative advantage) hoạt động ra sao và khi nào nó biến mất","So sánh PPO, GRPO và DPO","Vì sao dữ liệu on-policy quan trọng và độ lệch giữa sampler/trainer phá vỡ nó thế nào"],
+ "gt": {
+  "n": {
+   "policy": ["Policy πθ","model đang huấn luyện"],
+   "roll": ["16 rollout","sandbox cô lập"],
+   "verify": ["Bộ kiểm chứng","test ở môi trường sạch"],
+   "adv": ["Advantage\ntương đối","(R − mean) / std"],
+   "upd": ["Cập nhật\npolicy","clip ε = 0.2"],
+   "ratio": ["Kiểm tra ρ_t","sampler vs trainer"]
+  },
+  "e": {"e1":"lấy mẫu","e2":"bản vá","e3":"4×1, 12×0","e5":"θ mới","e6":"log-prob"},
+  "g": {"g1":"MỘT BƯỚC HUẤN LUYỆN"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Rollout",
+   "t": "16 lần thử sửa cùng một bug",
+   "b": ["Task: parser.py ném IndexError khi đầu vào rỗng; hãy sửa mà không chỉnh sửa test. Hệ thống sao chép cùng mã nguồn và mô tả vấn đề vào 16 sandbox cô lập; mỗi lần thử — đọc code → sửa file → chạy test → nộp — là một rollout.","Việc lấy mẫu mang tính ngẫu nhiên nên các đường đi khác nhau: có lần thêm kiểm tra biên, có lần chỉ bắt exception để che lấp vấn đề, có lần sửa nhầm file, có lần tìm cách sửa cả test."],
+   "gs": {
+    "a": ["policy","roll","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"roll":"×16"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Reward",
+   "t": "Bước 2: tính reward",
+   "p": "Trong 16 bản vá, có bản thật sự sửa được bug, có bản chỉ che giấu nó hoặc đụng vào test: bản nào được tính là thành công?",
+   "b": ["Sau mỗi rollout, một bộ kiểm chứng (verifier) áp bản vá vào một môi trường (environment) sạch và chạy test. Giả sử 4 trong 16 bản vượt qua mọi test mà không đụng tới file test: chúng nhận reward 1; 12 bản còn lại nhận 0.","Trong lập trình, “tính reward” chẳng có gì bí ẩn — test và quy tắc phán xét bản sửa có đúng hay không. Chỉ những task mở, không có phép kiểm tra dứt khoát, mới cần đến sở thích của con người (human preference) hoặc reward model."],
+   "cv": [null,"4 / 16",null],
+   "gs": {
+    "a": ["roll","verify","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Advantage",
+   "t": "Bước 3: lợi thế tương đối",
+   "p": "Reward 0/1 chỉ cho biết một rollout có đạt hay không, chứ không cho biết nó có tốt hơn các lần thử khác trên cùng task hay không.",
+   "b": ["Reward cho biết một quỹ đạo (trajectory) có thành công hay không; lợi thế tương đối (relative advantage) cho biết nó so với cả nhóm ra sao. Trung bình là 4/16, nên 4 lần đạt nhận advantage dương và 12 lần trượt nhận advantage âm. Trong hình minh họa trò chơi 24 điểm của sách, với 1 trên 4 lời giải đúng: A = +1.73 cho lần đúng, −0.58 cho các lần còn lại.","Nếu cả 16 lần đều trượt hoặc đều đạt, các reward giống hệt nhau và advantage biến mất. Tín hiệu đường đi (path signal) của RLVP, process reward và reward cho tiến độ một phần (partial-progress reward) tồn tại để khôi phục sự khác biệt trong nhóm."],
+   "gs": {
+    "a": ["verify","adv","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"adv":"tất cả 0 → mất tín hiệu"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["A_i = (R_i − mean(R)) / std(R)","R = [0,1,0,0] → A = [−0.58, +1.73, −0.58, −0.58]"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cập nhật",
+   "t": "Bước 4: một bước gradient",
+   "p": "Advantage của nhóm thực sự thay đổi policy như thế nào, và một bước huấn luyện tốn kém đến đâu?",
+   "b": ["Advantage được biến thành loss; một trình tối ưu (optimizer) như AdamW, Muon tăng xác suất của các lựa chọn trong những quỹ đạo có advantage dương và giảm xác suất trong những quỹ đạo có advantage âm. Model không học thuộc một bản vá — qua nhiều task, chuỗi “tái hiện lỗi, kiểm tra biên, sửa phần cài đặt, chạy test” trở nên dễ xảy ra hơn, còn “nuốt exception, sửa test, nộp mà không kiểm chứng” thì ít đi.","Bốn bước này là một bước huấn luyện (training step). Ước tính thời gian: rollout chậm nhất ~2,000 s + cập nhật ~600 s = 2,600 s ≈ 43 phút; 100 step ≈ 72 giờ. Các framework có thể đếm các lần cập nhật minibatch theo cách khác, nên hãy kiểm tra xem log định nghĩa “step” thế nào."],
+   "gs": {
+    "a": ["adv","upd","policy","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"upd":"2,600 s / step"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Thuật toán",
+   "t": "So sánh PPO, GRPO và DPO",
+   "p": "PPO, GRPO và DPO đều tối ưu policy: thực ra chúng khác nhau ở đâu?",
+   "b": ["Cả PPO và GRPO đều theo vòng lặp này và đều giới hạn độ lớn của mỗi lần cập nhật; chúng khác nhau ở chỗ so sánh với cái gì. GRPO so sánh các rollout của cùng một bài toán và không cần mô hình giá trị (value model). PPO huấn luyện một value model ước lượng “thông thường làm tốt đến mức nào” tại mỗi bước — phù hợp với quỹ đạo dài cần phân bổ công trạng (credit assignment) chi tiết. DPO học offline từ các cặp tốt hơn/kém hơn thu thập sẵn, không có rollout trực tuyến.","Trong chương này: AdaptThink dùng một hàm mục tiêu có ràng buộc tự thiết kế; GeneralPoints và V-IRL dùng PPO với value model; SimpleVLA-RL và RLVP dùng GRPO; ReTool dùng PPO."],
+   "key": "Thuật toán quyết định cách so sánh các quỹ đạo; reward quyết định thế nào là thành công; môi trường và dữ liệu quyết định model được trải nghiệm những bài toán nào.",
+   "gs": {
+    "a": ["adv","upd"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Thuật toán","So sánh với","Dữ liệu","Trong chương này"],
+    "r": [["PPO","Value model: “thông thường làm tốt đến đâu” ở mỗi bước","Rollout trực tuyến","GeneralPoints, V-IRL, ReTool"],["GRPO","Các rollout khác của cùng bài toán; không cần value model","Rollout trực tuyến","SimpleVLA-RL, RLVP"],["DPO","Các cặp tốt hơn/kém hơn thu thập sẵn","Offline; không có rollout trực tuyến","—"]],
+    "cap": "AdaptThink dùng một hàm mục tiêu có ràng buộc tự thiết kế."
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "On-policy",
+   "t": "Online và on-policy",
+   "p": "Rollout do một policy bị trễ hoặc cũ hơn sinh ra không còn khớp với policy đang được huấn luyện.",
+   "b": ["Online chỉ có nghĩa là dữ liệu liên tục đến từ tương tác. On-policy đòi hỏi policy hành vi (behavior policy) μ sinh ra rollout phải bằng (hoặc rất gần) policy πθ đang được tối ưu. Một cụm bất đồng bộ có worker trễ vài checkpoint thì vẫn online nhưng là off-policy; các epoch minibatch về sau của PPO cũng trôi khỏi old_policy — vì thế mới cần ratio và clipping.","Dữ liệu off-policy cần tỷ số quan trọng (importance ratio); rollout mới tinh có ρ = 1. Off-policy đổi lấy khả năng tái sử dụng và thông lượng, nhưng dữ liệu càng cũ thì đuôi phân phối của ρ càng dày, và chuỗi dài nhân dồn các tỷ số theo từng token. On-policy thường đồng nghĩa với độ lệch (bias) thấp hơn và tối ưu ổn định hơn — đó không phải một định lý phổ quát."],
+   "gs": {
+    "a": ["roll","ratio","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["ρ_t = πθ(a_t|s_t) / μ(a_t|s_t)","    = exp(log πθ − log μ)     # = 1 if fresh"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Lệch số học",
+   "t": "Lệch số học giữa sampler và trainer",
+   "p": "Sampler và trainer dùng cùng trọng số, vậy mà log-prob của token vẫn khác nhau và việc huấn luyện on-policy âm thầm hỏng.",
+   "b": ["Rollout đến từ một engine suy luận (vLLM/SGLang); gradient đến từ một engine huấn luyện (FSDP/Megatron). Cùng trọng số, nhưng độ chính xác số (precision), thứ tự rút gọn (reduction order), bố cục song song, kích thước batch, KV cache và kernel hợp nhất (fused kernels) khiến log-prob của token lệch nhau một chút — nên ρ trôi khỏi 1 và việc huấn luyện trên danh nghĩa là on-policy âm thầm trở thành off-policy. Chỉ riêng một độ lệch rất nhỏ ở cấp token cũng có thể gây sụp đổ (collapse).","Chuỗi khuếch đại: sai số log-prob nhỏ → độ lệch tỷ số sau khi lấy mũ → tích lũy qua một prefix dài → clipping và trọng số advantage thay đổi → gradient thay đổi. Nếu 4,000 token mỗi token lệch 10⁻³ theo cùng một hướng, tỷ số của cả quỹ đạo là e⁴ ≈ 54.6. Thay đổi kích thước batch cũng phá vỡ tính bất biến theo batch (batch invariance)."],
+   "gs": {
+    "a": ["ratio","e6"],
+    "d": ["e7"],
+    "m": [],
+    "bd": {"ratio":"e⁴ ≈ 54.6"}
+   },
+   "s": {
+    "sc": "tline",
+    "items": [["Sai số log-prob","nhỏ, theo từng token"],["Lệch tỷ số","sau khi lấy mũ"],["Prefix dài","4,000 token × 10⁻³ → e⁴ ≈ 54.6"],["Clipping, advantage","trọng số thay đổi"],["Gradient","đổi hướng"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Checklist",
+   "t": "Checklist kỹ thuật",
+   "p": "Độ lệch giữa sampler và trainer là vô hình nếu không đo, và nó có thể làm sụp đổ quá trình huấn luyện.",
+   "b": ["Trước mỗi lần cập nhật, so sánh log-prob token của sampler và trainer trên cùng một batch; theo dõi trung bình, các phân vị, giá trị lớn nhất, KL xấp xỉ và tỷ lệ bị clip của ρ — đây là unit test on-policy trực tiếp nhất. Đồng bộ không chỉ trọng số mà cả LoRA adapter, tokenizer, chat template, phiên bản model và cấu hình positional encoding; lưu log-prob hành vi ngay tại thời điểm sinh.","Căn chỉnh precision, bố cục song song và kernel; khi không thể, hãy coi đó một cách tường minh là off-policy, áp dụng hiệu chỉnh importance và theo dõi cỡ mẫu hiệu dụng (effective sample size). Giữ rollout luôn mới, giới hạn số epoch trên mỗi batch và độ cũ (staleness) bất đồng bộ — tái sử dụng dữ liệu cũ là một sự đánh đổi có đo lường, không phải tăng tốc miễn phí."],
+   "gs": {
+    "a": ["ratio","upd","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"ratio":"ρ ≈ 1 ✓"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {
+      "h": "Đo trước",
+      "li": ["Log-prob sampler vs trainer, cùng batch","ρ: trung bình, phân vị, max","KL xấp xỉ, tỷ lệ bị clip"],
+      "t": "bl"
+     },
+     {
+      "h": "Đồng bộ hơn cả trọng số",
+      "li": ["LoRA adapter, tokenizer, chat template","Phiên bản model, positional encoding","Lưu log-prob hành vi lúc sinh"],
+      "t": "pu"
+     },
+     {
+      "h": "Căn chỉnh hoặc hiệu chỉnh",
+      "li": ["Căn precision, bố cục, kernel","Nếu không: hiệu chỉnh importance","Theo dõi cỡ mẫu hiệu dụng"],
+      "t": "te"
+     },
+     {
+      "h": "Giữ rollout luôn mới",
+      "li": ["Giới hạn epoch mỗi batch","Giới hạn độ cũ bất đồng bộ","Tái sử dụng = đánh đổi có đo lường"],
+      "t": "or"
+     }
+    ]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: một bước RL",
+   "b": ["Rollout G lần từ policy hiện tại → kiểm chứng → tính advantage tương đối (GRPO) hoặc dựa trên value (PPO) → cập nhật có clip → lặp lại. Giữ dữ liệu thật sự on-policy, và coi độ lệch giữa sampler/trainer là vấn đề cốt lõi, không phải nhiễu dấu phẩy động."],
+   "gs": {
+    "a": ["policy","roll","verify","adv","upd","ratio","e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["16 lần thử, bản sửa tốt xấu lẫn lộn","Rollout G lần trong các sandbox cô lập"],["Lần thử nào thành công?","Verifier: test ở môi trường sạch, reward 0/1"],["0/1 không so sánh được trong nhóm","Advantage tương đối so với trung bình nhóm"],["Biến advantage thành việc học","Bước gradient có clip; ~43 phút mỗi step"],["PPO vs GRPO vs DPO","Value model vs nhóm vs cặp offline"],["Rollout cũ trôi thành off-policy","Tỷ số importance ρ, clipping, dữ liệu mới"],["Log-prob sampler/trainer khác nhau","So sánh log-prob; căn chỉnh hoặc hiệu chỉnh"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "7-1",
+ "m": 7,
+ "t": "Anatomy of a τ²-bench Task",
+ "sub": "One telecom ticket already poses every question an evaluation set must answer.",
+ "min": 14,
+ "lv": "Intermediate",
+ "pg": "233-237",
+ "chips": [["Task parts","4"],["Scoring layers","4"],["Controllers","2"],["Reward","?"]],
+ "learn": ["Why you evaluate the model + Harness combination, and how a model swap experiment separates the two","The four components of a τ²-bench task definition and the design decision behind each","How dual control lets the simulated user change the environment with its own tools","Why a binary reward of 1.0 can still hide a policy violation"],
+ "gt": {
+  "n": {
+   "task": ["Task File","tasks_small.json"],
+   "user": ["User Sim","John Smith, in France"],
+   "agent": ["Agent","under evaluation"],
+   "device": ["Device State","airplane ON, roaming OFF"],
+   "carrier": ["Carrier DB","C1001 · L1001-L1003"],
+   "verifier": ["Verifier","4 layers + reward_basis"]
+  },
+  "e": {
+   "e_tu": "user_scenario",
+   "e_ta": "ticket",
+   "e_ua": "multi-turn dialogue",
+   "e_ud": "toggle tools",
+   "e_ac": "DB tools",
+   "e_dv": "env_assertions"
+  },
+  "g": {"g_env":"SHARED ENVIRONMENT (DUAL CONTROL)"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Building an Agent doesn't mean it works",
+   "b": ["Building an Agent does not mean it works. Developers face choices with no obvious right answer: which model, which tools, how to structure the knowledge base and memory, how to organize prompts and Skills, what constraints the Harness needs. Comparative experiments (change one variable) and ablation experiments (disable one component) put these on a scientific footing — you can't improve what you don't measure.","The object of evaluation is the model plus the Harness. The model swap experiment holds the Harness constant and swaps a stronger or weaker model: if a stronger model doesn't raise the score, the Harness is the bottleneck; if scores swing sharply with model capability, the model dominates. Ablation instead locates which part inside the Harness matters."],
+   "key": "A full run on your own evaluation set is the only basis for upgrade decisions — a model that wins public benchmarks may regress on your task. It even enables “building products for future models”: launch when a new model clears the bar.",
+   "ch": [["+","Four stages: define success, source tasks, verify, decide"]],
+   "gs": {
+    "a": ["task"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "known_info",
+   "t": "The user's knowledge boundary is a field",
+   "p": "Real users don't volunteer the cause of a fault, so a simulated user must not either.",
+   "b": ["The telecom task from Sierra's open-source τ²-bench gives the Agent a ticket: John Smith, 555-123-2002, abroad in France, sees 'No Service'; resolved only when the speed test returns excellent; will refuel 2.0 GB if needed.","The simulator's known_info holds only three facts: name, phone number, country. The real causes — airplane mode on, data roaming off — are not there, so the user cannot volunteer them. Progressive information disclosure is implemented in the task definition itself, not by a prompt saying “don't reveal everything at once.” Clarifying a vague request (“I can't get online”) is part of what the Agent must do."],
+   "gs": {
+    "a": ["task","user","e_tu","e_ta"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"knows 3 facts"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"known_info\": \"You are John Smith with phone","  number 555-123-2002. You are currently","  abroad in France.\",","\"unknown_info\": null"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Spec",
+   "t": "A behavioral spec, not a script of lines",
+   "p": "A simulated user that follows the Agent's lead will confirm a fix that never happened.",
+   "b": ["task_instructions carries three constraints: an emotional setting (mild frustration after the first failed attempt), an acceptance criterion (only an excellent speed test counts; poor, fair and good are rejected), and a grounding requirement — every answer about the device must come from a tool call: “Never make up the results of tool calls.”","Grounding is the most consequential. Without it, the simulated user follows the Agent's lead and confirms the problem is fixed, and the evaluation degenerates into two models agreeing with each other."],
+   "key": "A user simulator without grounding turns evaluation into two LLMs politely agreeing.",
+   "gs": {
+    "a": ["user","e_ua"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"grounded"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Emotional setting","p":"Mild frustration after the first failed attempt","t":"or"},{"h":"Acceptance criterion","p":"Only an excellent speed test counts; poor, fair and good are rejected","t":"bl"},{"h":"Grounding requirement","p":"Every answer about the device comes from a tool call: “Never make up the results of tool calls.”","t":"good"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Init state",
+   "t": "Initial state is partitioned by side",
+   "p": "How do you plant a fault that the Agent cannot find just by querying its own database?",
+   "b": ["initialization_actions resets both sides before the run. env_type is either user or assistant: turn_airplane_mode_on and turn_roaming_off act on the user's handset; enable_roaming on customer C1001 / line L1002 acts on the carrier side.","This partition shapes the fault: roaming is provisioned at the carrier but off on the phone, so an Agent querying the database sees “configuration normal.” The fault sits on the side the database cannot see — only guiding the user to check surfaces it."],
+   "ch": [["+","user: airplane mode ON, roaming OFF"],["+","assistant: enable_roaming(C1001, L1002)"]],
+   "gs": {
+    "a": ["device","carrier","e_ud","e_ac"],
+    "d": [],
+    "m": [],
+    "bd": {"carrier":"looks normal","device":"real fault"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Scoring",
+   "t": "Four scoring layers, one counted",
+   "p": "What exactly counts as success for this ticket, and which checks enter the reward?",
+   "b": ["evaluation_criteria defines four layers: env_assertions check final state (mobile data on, speed ≥ 200 Mbps and excellent); actions check that key actions happened and which side performed them (toggle_airplane_mode, requestor must be user); communicate_info and nl_assertions check whether necessary information reached the user.","This task's reward_basis is [\"ENV_ASSERTION\"]: the other layers are computed and recorded but do not enter the reward. The scoring basis is declared per task, not fixed globally."],
+   "gs": {
+    "a": ["verifier","e_dv","e_cv"],
+    "d": [],
+    "m": [],
+    "bd": {"verifier":"ENV_ASSERTION only"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"env_assertions\": [","  { \"func_name\": \"assert_mobile_data_status\", \"expected_status\": true },","  { \"func_name\": \"assert_internet_speed\",","    \"expected_speed\": 200, \"expected_desc\": \"excellent\" } ],","\"reward_basis\": [\"ENV_ASSERTION\"]"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Trajectory",
+   "t": "The run: a wrong turn, then dual control",
+   "p": "What does a real run look like when both the Agent and the user hold tools?",
+   "b": ["The Agent looks up C1001 and queries L1001, L1002, L1003. At message 17 it wrongly concludes “555-123-2002 is not among your active lines” — based on querying L1001 alone. After the user insists, it queries L1002 and matches.","At message 30 the user — not the Agent — calls check_network_status() and check_status_bar(): Airplane Mode ON, no_service, Data Roaming No. That is dual control: the simulated user owns its own tool set (check_status_bar, toggle_airplane_mode, reseat_sim_card, run_speed_test). The user turns off airplane mode and on roaming (35, 37); the speed test returns 275 Mbps, Excellent (46)."],
+   "cv": [null,null,null,"1.0"],
+   "gs": {
+    "a": ["user","device","e_ud","e_ua"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"msg 30: checks phone","device":"275 Mbps"}
+   },
+   "s": {"sc":"tline","items":[["Message 17","Wrong: “555-123-2002 is not among your active lines”"],["Message 30","The user calls check_network_status(), check_status_bar()"],["Messages 35, 37","The user turns off airplane mode, turns on roaming"],["Message 46","Speed test: 275 Mbps, Excellent"]],"hi":1}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Hidden flaw",
+   "t": "Full marks, yet a policy violation",
+   "p": "A run that scores 1.0 can still break the policy it was given.",
+   "b": ["The telecom policy opens with “You should only make one tool call at a time,” yet in message 4 the Agent issued get_customer_by_phone and get_customer_by_name in one turn. The verifier didn't flag it because reward_basis looks only at final state.","This isn't an oversight in τ²-bench: it is the inherent price of a binary reward, trading process granularity for a single number comparable across models. Production evaluation usually needs more — not just whether the outcome is right, but where the problem lies."],
+   "gs": {
+    "a": ["agent","verifier"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"2 calls in msg 4","verifier":"reward = 1.0"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Failure",
+   "t": "The failed run: evidence ignored",
+   "p": "Why does a failed run fail when the correcting evidence is already in context?",
+   "b": ["In a failed task, the user's number was 555-123-2002 but the Agent settled on L1001 and reasoned from its 3.2/5 GB usage. get_details_by_id(L1001) explicitly returned 555-123-2001; the Agent read it but did not revise, spent dozens of messages on unrelated diagnostics, and escalated to a human.","It did guide the user to turn off data saver (a verified user-side action), but the wrong line meant the 2 GB top-up never happened, and all three final-state assertions failed. The correcting evidence was already in context — the Agent never revisited its conclusion."],
+   "cv": [null,null,null,"0"],
+   "gs": {
+    "a": ["agent","carrier"],
+    "d": ["e_ac"],
+    "m": [],
+    "bd": {"agent":"stuck on L1001"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: one task, every question",
+   "b": ["A τ²-bench task packages known information, task instructions, initial state and success conditions. Knowledge boundaries are fields, the simulator gets a grounded behavioral spec, state is split between user and Agent, and scoring layers are aggregated per task.","This single task already raises what counts as success, where tasks come from, who verifies, and how a score becomes a decision — the rest of the chapter takes these in turn."],
+   "gs": {
+    "a": ["task","user","agent","device","carrier","verifier"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Does the Agent actually work?","Evaluate model + Harness; swap models"],["Users don't volunteer the cause","known_info as a knowledge boundary"],["Simulator agrees with the Agent","Grounded behavioral spec"],["Fault visible from the database","Initial state partitioned by side"],["What counts as success?","Four layers, reward_basis per task"],["Only the Agent can act","Dual control: the user has tools too"],["1.0 hides a policy violation","Production evals must also locate the fault"],["Evidence read but ignored","Inspect failed trajectories"]]
+   }
+  }
+ ]
+}

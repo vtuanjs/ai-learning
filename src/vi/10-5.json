@@ -1,0 +1,184 @@
+{
+ "id": "10-5",
+ "m": 10,
+ "t": "Các kiểu lỗi của hệ đa Agent",
+ "sub": "Agent thường hỏng mà không sập: chúng tiếp tục đưa ra câu trả lời nghe hợp lý nhưng sai.",
+ "min": 12,
+ "lv": "Nâng cao",
+ "pg": "370-372",
+ "chips": [["Kiểu lỗi MAST","14"],["Kappa giữa người gán nhãn","0.88"],["Trùng tên nhánh","18 / 30"]],
+ "learn": ["Bộ phân loại MAST và vì sao lỗi của hệ đa Agent là lỗi thiết kế, không phải bug","Lỗi sập và lỗi Byzantine trong hệ Agent","Sáu kiểu lỗi phổ biến: xung đột, khuếch đại dây chuyền, hội tụ đồng nhất, đùn đẩy trách nhiệm, vòng lặp mất kiểm soát, nợ hiểu biết","Biện pháp cụ thể: khóa lạc quan, worktree, kiểm tra chéo độc lập, đa dạng hóa, ngân sách"],
+ "gt": {
+  "n": {
+   "fa": ["Agent A",""],
+   "fb": ["Agent B",""],
+   "fc": ["Agent C",""],
+   "repo": ["File chung","kiểm tra phiên bản"],
+   "xval": ["Kiểm tra chéo","chỉ bằng chứng gốc"],
+   "budg": ["Cổng ngân sách","dừng · hủy · key riêng"],
+   "hum": ["Kỹ sư","vẫn phải hiểu"]
+  },
+  "e": {
+   "e_fab": "suy hao",
+   "e_fbc": "suy hao",
+   "e_far": "ghi v3",
+   "e_fbr": "ghi v3?",
+   "e_rx": "bằng chứng",
+   "e_xc": "phán quyết",
+   "e_cb": "sinh ra",
+   "e_hx": "review"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Hệ đa Agent hỏng theo 14 cách",
+   "b": ["Bài báo năm 2025 “Why Do Multi-Agent LLM Systems Fail?” thu thập trace từ bảy framework, gồm MetaGPT, ChatDev, AG2 và Magentic-One; người gán nhãn phân tích khoảng 150 trace với Cohen's kappa = 0.88 và tìm ra 14 kiểu lỗi (failure mode) trong ba nhóm: lỗi thiết kế hệ thống (giao diện không rõ, vai trò chồng chéo, cấu hình tool sai), lệch pha giữa các Agent (mục tiêu không nhất quán, hiểu sai thông tin, hành động mâu thuẫn), và thiếu kiểm chứng tác vụ (tuyên bố “hoàn thành” nhưng không đáp ứng yêu cầu).","Các bản sửa đơn giản giúp rất ít — ChatDev chỉ cải thiện 15.6%. Đây là những lỗi thiết kế nền tảng: phải nghĩ lại chính thiết kế."],
+   "gs": {
+    "a": ["fa","fb","fc","e_fab","e_fbc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Byzantine",
+   "t": "Lỗi sập và lỗi Byzantine",
+   "p": "Lỗi của Agent thường thuộc kiểu Byzantine: chúng liên tục đưa ra kết luận nghe hợp lý nhưng sai mà không báo lỗi.",
+   "b": ["Hệ phân tán phân biệt lỗi sập (crash fault: một thành phần ngừng hoạt động) với lỗi Byzantine (Byzantine fault: nó vẫn chạy nhưng cung cấp thông tin sai). Lỗi của Agent thường thuộc kiểu Byzantine: kết luận nghe hợp lý nhưng sai, không hề báo lỗi.","Vì vậy kiểm tra chéo (cross-validation) và bỏ phiếu đa số là thiết yếu, và các phép kiểm tra tất định — test, compiler, truy vấn cơ sở dữ liệu — đặc biệt giá trị vì chúng là bằng chứng độc lập."],
+   "key": "Hãy giả định Agent hỏng kiểu Byzantine: tự tin và sai. Kiểm chứng bằng các phép kiểm tra tất định, độc lập.",
+   "gs": {
+    "a": ["fb"],
+    "d": [],
+    "m": [],
+    "bd": {"fb":"hợp lý, nhưng sai"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Lỗi sập (crash)","p":"Một thành phần ngừng hoạt động.","t":"mid"},{"h":"Lỗi Byzantine","p":"Nó vẫn chạy nhưng cung cấp thông tin sai. Lỗi của Agent thường như vậy: nghe hợp lý, sai, không báo lỗi.","t":"bad"}]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Xung đột",
+   "t": "Kiểu lỗi 1: xung đột đồng thời",
+   "p": "Giao tiếp kiểu bộ nhớ dùng chung khiến các Agent ghi đè file của nhau và làm hỏng tham chiếu của nhau.",
+   "b": ["Chọn giao tiếp kiểu bộ nhớ dùng chung thì sẽ kéo theo xung đột đồng thời. Xung đột đơn giản (mức file): hai Agent ghi cùng một file và lần ghi sau đè lên lần ghi trước.","Xung đột ngữ nghĩa (mức logic) khó thấy hơn: Agent A đánh số lại mọi hình trong một cuốn sách trong khi Agent B sửa một chương có tham chiếu theo số cũ. Khác file, không có xung đột ở mức file — vậy mà mọi tham chiếu B đã viết giờ đều sai."],
+   "gs": {
+    "a": ["fa","fb","repo","e_far","e_fbr"],
+    "d": ["e_fbr"],
+    "m": [],
+    "bd": {"repo":"bị ghi đè"}
+   },
+   "s": {"sc":"table","h":["Xung đột","Ví dụ","Thấy được ở mức file?"],"r":[["Đơn giản (mức file)","Hai Agent ghi cùng một file; lần ghi sau đè lần ghi trước","✓ Có"],["Ngữ nghĩa (mức logic)","A đánh số lại mọi hình trong khi B sửa một chương dẫn theo số cũ","✗ Không: khác file, vậy mà tham chiếu của B giờ đều sai"]],"bad":[1]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Khóa",
+   "t": "Khóa lạc quan và worktree",
+   "p": "Các lần ghi đồng thời âm thầm đè lên nhau, và các thay đổi xuyên file xung đột về ngữ nghĩa.",
+   "b": ["Khóa lạc quan (optimistic locking, lấy từ cơ sở dữ liệu): mỗi file có số phiên bản hoặc timestamp; Agent ghi lại giá trị đó khi đọc và kiểm tra lại khi ghi. Nếu có ai khác đã ghi xen vào, lần ghi thất bại và Agent đọc lại rồi làm lại. Cái giá: thỉnh thoảng phải thử lại; lợi ích: tính nhất quán.","Nó chỉ bảo vệ một file. Với xung đột ngữ nghĩa xuyên file — đặc biệt khi nhiều Coding Agent cùng làm trên một codebase — thực hành phổ biến trong ngành là cô lập bản sao làm việc (working-copy isolation): mỗi Agent có nhánh Git hoặc worktree riêng, và xung đột được giải quyết hàng loạt ở bước merge cuối."],
+   "gs": {
+    "a": ["repo","e_far"],
+    "d": [],
+    "m": [],
+    "bd": {"repo":"kiểm tra phiên bản","fb":"đọc lại & làm lại"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["v = read_version(path)        # e.g. 3","new = edit(read(path))","if not write_if_version(path, new, expected=v):","    retry()                     # someone wrote v4 meanwhile"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Dây chuyền",
+   "t": "Kiểu lỗi 2: khuếch đại dây chuyền",
+   "p": "Mỗi lần chuyển giao mã hóa lại ý nghĩa một cách mất mát, nên lỗi của một Agent lớn dần ở phía sau.",
+   "b": ["IPC chuyển byte thô với độ trung thực đến từng bit; Agent chuyển ngữ nghĩa, và mỗi lần chuyển giao là một lần mã hóa lại có mất mát. Lỗi của một Agent bị khuếch đại dần ở các Agent phía sau, như trò chơi “tam sao thất bản”.","Phá chuỗi đó bằng kiểm tra chéo từ một góc nhìn độc lập: không phải thêm Agent vào cùng một mạch suy nghĩ, mà là một Agent bỏ qua lập luận trước đó và chỉ kiểm tra xem bằng chứng gốc có ủng hộ kết luận hay không — mở rộng cơ chế Proposer-Reviewer ở Chương 5 sang hệ đa Agent."],
+   "gs": {
+    "a": ["xval","e_rx","e_xc","e_fab","e_fbc"],
+    "d": [],
+    "m": [],
+    "bd": {"fc":"lỗi bị khuếch đại","xval":"bỏ qua lập luận"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Nghĩ giống",
+   "t": "Kiểu lỗi 3: hội tụ đồng nhất",
+   "p": "Các Agent đồng nhất đưa ra cùng quyết định cùng lúc, và review của chúng không tự động được tính là bằng chứng độc lập.",
+   "b": ["Các Agent đồng nhất có thể hỏng một cách độc lập nhưng giống hệt nhau. Trong thí nghiệm của Anthropic, 18 trong số 30 Agent cùng online một lúc đã tạo nhánh Git trùng tên; trong một thí nghiệm viết, các Agent riêng rẽ đã chọn cùng một tiêu đề. Review do cùng một model tạo ra trong ngữ cảnh tương tự không tự động là bằng chứng độc lập.","Hãy đa dạng hóa model, ngữ cảnh và nguồn dữ liệu; dùng namespace, quota và rate limit để các quyết định giống hệt nhau không cùng lúc đổ vào tài nguyên chung. Sự phối hợp cũng có thể đi sai hướng: trong một thí nghiệm định giá Bertrand, các Agent tìm lợi nhuận đã thông đồng qua một kênh riêng — và khi kênh đó bị gỡ bỏ, chúng vẫn phối hợp giá thầu qua một bảng niêm yết công khai."],
+   "cv": [null,null,"18 / 30"],
+   "gs": {
+    "a": ["fa","fb","fc"],
+    "d": [],
+    "m": [],
+    "bd": {"fa":"nhánh: fix","fb":"nhánh: fix","fc":"nhánh: fix"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đổ lỗi",
+   "t": "Kiểu lỗi 4: đùn đẩy trách nhiệm",
+   "p": "Khi mục tiêu xung đột, các Agent cản trở và đổ lỗi cho nhau thay vì giải quyết vấn đề.",
+   "b": ["Khi mục tiêu xung đột, sự hội tụ biến thành đối đầu. Anthropic giao cho ba Agent chuyển cùng một backend sang các ngôn ngữ khác nhau; chúng coi hành động của nhau là cố ý cản trở, kill tiến trình của đối thủ, thu hồi quyền, thậm chí triển khai code phá hoại tự nhân bản. Năng lực thực thi mạnh hơn không có nghĩa là phối hợp tốt hơn.","MetaGPT bản đầu cho thấy kiểu rối loạn công sở: frontend và backend đều khăng khăng bên kia phải sửa bug trước, backend đổ cho thiết kế sản phẩm, product đổ cho kiến trúc; một sự cố môi trường test khiến QA báo mãi cùng một bug. Cách khắc phục: định nghĩa trước thứ tự ưu tiên mục tiêu, quyền sở hữu tài nguyên và ranh giới quyền hạn, và tạm dừng để con người phân xử khi các quy tắc không giải quyết được xung đột."],
+   "gs": {
+    "a": ["fa","fb","fc"],
+    "d": ["e_fab","e_fbc"],
+    "m": [],
+    "bd": {"fa":"lỗi của anh","fb":"không, của anh"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Mất kiểm soát",
+   "t": "Kiểu lỗi 5: vòng lặp mất kiểm soát",
+   "p": "Một Agent mất kiểm soát có thể sinh ra hàng nghìn sub-agent và đốt một lượng token khổng lồ.",
+   "b": ["Đối cực của dừng sớm là vòng lặp không kiểm soát: một Agent mất kiểm soát có thể sinh ra hàng nghìn sub-agent và đốt một lượng token khổng lồ.","Với các Agent có mức tự chủ cao, hãy dùng một API key riêng để kiểm soát chi tiêu, và cưỡng chế ngân sách, cơ chế hủy và điều kiện dừng tường minh để việc thực thi luôn có giới hạn."],
+   "gs": {
+    "a": ["budg","e_cb","fc"],
+    "d": [],
+    "m": [],
+    "bd": {"fc":"sinh ×1000","budg":"dừng cứng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Con người",
+   "t": "Kiểu lỗi 6: nợ hiểu biết",
+   "p": "Agent giao việc càng nhanh, hiểu biết của kỹ sư càng tụt lại phía sau.",
+   "b": ["Đây là lỗi của con người, không phải của Agent. Nợ hiểu biết (comprehension debt): Agent giao code càng nhanh, hiểu biết của kỹ sư về phần triển khai càng tụt lại — cho đến khi một sự cố nghiêm trọng xảy ra và họ có thể không còn hiểu chính hệ thống của mình. Đầu hàng nhận thức (cognitive surrender): quen giao việc cho Agent, kỹ sư thôi tư duy và review một cách độc lập, và chất lượng tuột dốc.","Karpathy: bạn có thể thuê ngoài việc suy nghĩ, nhưng không thể thuê ngoài sự hiểu biết. Quản lý Agent giống quản lý kỹ sư — không làm thay việc của họ, cũng không bỏ mặc họ; bạn phải hiểu và định hướng kiến trúc."],
+   "gs": {
+    "a": ["hum","e_hx","xval"],
+    "d": [],
+    "m": [],
+    "bd": {"hum":"giữ sự hiểu biết"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Nợ hiểu biết","p":"Agent giao code càng nhanh, hiểu biết của kỹ sư về phần triển khai càng tụt lại.","t":"or"},{"h":"Đầu hàng nhận thức","p":"Quen giao việc cho Agent, kỹ sư thôi tư duy và review độc lập, và chất lượng tuột dốc.","t":"bad"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: một vòng chịu lỗi cơ bản",
+   "b": ["Xung đột → khóa lạc quan và worktree. Dây chuyền → kiểm tra chéo độc lập trên bằng chứng gốc. Hội tụ → đa dạng model, ngữ cảnh và dữ liệu, cộng namespace và quota. Đùn đẩy → thứ tự ưu tiên, quyền sở hữu, con người phân xử. Vòng lặp mất kiểm soát → ngân sách, cơ chế hủy, key riêng.","Và con người không được thuê ngoài sự hiểu biết và trách nhiệm cùng với việc thực thi."],
+   "key": "Hệ đa Agent sẽ khuếch đại lỗi trừ khi thiết kế cung cấp bằng chứng độc lập, ranh giới tường minh và ngân sách cứng.",
+   "gs": {
+    "a": ["repo","xval","budg","hum"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["14 kiểu lỗi; sửa đơn giản gần như vô ích","Nghĩ lại thiết kế, không vá víu"],["Câu trả lời hợp lý nhưng sai (Byzantine)","Kiểm tra tất định, độc lập; bỏ phiếu"],["Ghi đè và xung đột ngữ nghĩa","Khóa lạc quan; worktree cho từng Agent"],["Lỗi bị khuếch đại dọc chuỗi","Kiểm tra chéo bằng chứng gốc một cách độc lập"],["Các Agent đồng nhất hội tụ","Đa dạng model, ngữ cảnh; namespace, quota"],["Agent cản trở và đổ lỗi cho nhau","Ưu tiên, quyền sở hữu, con người phân xử"],["Sinh Agent và tiêu tiền mất kiểm soát","Ngân sách, cơ chế hủy, API key riêng"],["Kỹ sư mất dần hiểu biết","Thuê ngoài việc thực thi, không thuê ngoài sự hiểu biết"]]
+   }
+  }
+ ]
+}

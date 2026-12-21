@@ -1,0 +1,192 @@
+{
+ "id": "6-4",
+ "m": 6,
+ "t": "Computer Use: GUI Automation",
+ "sub": "Where to click next — and, after clicking, is reality still consistent with the plan?",
+ "min": 18,
+ "lv": "Intermediate",
+ "pg": "218-224",
+ "chips": [["Loops per form","10-20"],["Per action","2-5 s"],["Grounding routes","3"],["Photon-1 pretrain","30k H200-h"]],
+ "learn": ["The Perceive-Think-Act loop and why understanding ≠ completing the task","Anthropic's three-tool action space: computer, bash, str_replace_editor","Set-of-Mark, DOM/accessibility indexing, and coordinate prediction with scaling","Observation interfaces for animation and sound, and world models for planning","Why mobile Computer Use is blocked more by ecosystems than technology"],
+ "gt": {
+  "n": {
+   "screen": ["Screen","desktop · browser · app"],
+   "obs": ["Observation","screenshot · AOI"],
+   "ground": ["Grounding","SoM · DOM · coords"],
+   "model": ["Multimodal\nmodel","thought + action"],
+   "exec": ["Executor","xdotool · Playwright"],
+   "wm": ["World model","predict next state"],
+   "mobile": ["Mobile","AccessibilityService"]
+  },
+  "e": {"e1":"capture","e3":"marked UI","e4":"click(512,250)","e5":"state changes","e6":"predicted diff"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Understanding a screen ≠ completing a task",
+   "b": ["Voice pushed timing to milliseconds but its observation is a 1D sound stream. Computer Use moves the problem onto a 2D screen: observation is continuously changing pixels, action is clicks and keystrokes at coordinates. Its core is a Perceive-Think-Act loop: (1) screenshot; (2) a multimodal model outputs a thought and an action, e.g. click(512, 250), type(\"weather\"); (3) the executor performs it; (4) wait for the UI, screenshot again. A multi-step form may take 10-20 loops.","Understanding the interface (one-shot screenshot QA) is not completing the task: completion must handle page loading, state changes, mistakes, and irreversible consequences."],
+   "key": "The challenge is reconfirming after every step that reality still matches the plan.",
+   "gs": {
+    "a": ["screen","obs","ground","model","exec","e1","e2","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "computer",
+   "t": "Action space: the computer tool",
+   "p": "A model that understands a screenshot still needs a defined way to move the mouse and type.",
+   "b": ["Anthropic's reference implementation splits capability into three tools. The GUI tool (computer) covers mouse: mouse_move, left/right/middle click, double/triple click, left_click_drag, left_mouse_down/up; scroll in four directions with modifiers; keyboard: type (character by character, 12 ms interval to mimic real typing), key (combinations like Ctrl+C), hold_key; and perception actions: screenshot, cursor_position, wait.","It is a clear action-space design, not a private protocol: any harness that translates screenshots, constraints, and results into the target model's format can drive the same loop with Claude, open-weight vision models, or self-hosted endpoints."],
+   "gs": {
+    "a": ["exec","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"exec":"mouse · keys · scroll"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "bash/editor",
+   "t": "bash, file editing, and the speed cost",
+   "p": "Not everything is a click: commands and file edits need their own tools, and each screenshot-think-click cycle is slow.",
+   "b": ["The bash tool is a persistent terminal session with a 120-second timeout; a sentinel string detects completion, and state persists across calls (after cd, the next call stays there). str_replace_editor edits by string matching — view, create, str_replace, insert, undo_edit — more precise than overwriting the whole file.","Serial screenshot-recognize-think-click means 2-5 s per action, 1/3 to 1/5 of human speed. Experiment 6-8 runs either the Anthropic Computer Use Demo (Ubuntu desktop container) or browser-use with open-weight Qwen3-VL 32B Instruct via OpenRouter or self-hosted vLLM/SGLang."],
+   "gs": {
+    "a": ["exec","model"],
+    "d": [],
+    "m": [],
+    "bd": {"exec":"2-5 s / action"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "SoM",
+   "t": "Grounding as multiple choice: Set-of-Mark",
+   "p": "The model must say where to click, and naming exact coordinates is hard.",
+   "b": ["Visual grounding asks 'Where is the search box?' Two families: turn it into a multiple-choice problem (number the elements; the model picks one) or predict raw coordinates. Multiple choice is easier — 'click [123]' instead of 'click the button at (350, 464)' — just as multiple-choice exam questions beat fill-in-the-blank.","The original Set-of-Mark (Microsoft Research, 2023, to unlock GPT-4V grounding) is purely visual: segmentation models (SAM, SEEM) cut candidate regions, overlay numbers, and the system maps the chosen number to the region center. No DOM needed, so it works on native desktop apps and games — as long as segmentation finds the regions."],
+   "gs": {
+    "a": ["ground","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"ground":"click [123]"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "DOM index",
+   "t": "Structured element indexing (browser-use)",
+   "p": "Segmentation-based marks can miss elements or add false positives.",
+   "b": ["When the UI exposes structure, annotation gets precise. browser-use (1) fetches the DOM and accessibility info through CDP (Chrome DevTools Protocol), (2) detects interactive elements, (3) assigns IDs and draws boxes on the screenshot, (4) generates a text list per ID. The model outputs an ID; the system clicks its center.","It does not save tokens — annotation data is still sent — but it gives accurate, stable localization without segmentation misses and false positives. Boundary: works for web/Accessibility API; Canvas and games fall back to pure visual methods."],
+   "gs": {
+    "a": ["ground","obs","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"ground":"CDP → IDs"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["[1] &lt;input type=\"text\" placeholder=\"Search\" aria-label=\"Search\" /&gt;","[2] &lt;button id=\"submit-btn\" aria-label=\"Submit form\" /&gt;","[3] &lt;input type=\"text\" placeholder=\"Enter your name\" value=\"\" /&gt;","[4] &lt;a href=\"/docs\" aria-label=\"Documentation\" /&gt;"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Coords",
+   "t": "Coordinate prediction and resolution scaling",
+   "p": "Coordinate predictions shift systematically when the screen resolution differs from training.",
+   "b": ["SeeClick and Claude's computer use predict coordinates directly, trained on massive screenshot-position datasets. But coordinates depend on the training resolution — Claude used XGA (1024×768), WXGA (1280×800), FWXGA (1366×768). A mismatch shifts predictions systematically, like measuring on a small map and applying it to a large one.","Implement bidirectional scaling at the tool layer and pick the target by aspect ratio. A 2560×1440 (16:9) screen maps best to FWXGA: downscale (×0.53), the model outputs (683, 384), scale back (×1.87) to ≈ (1280, 720). Stretching 16:9 into 4:3 1024×768 compresses the image horizontally and biases every click."],
+   "gs": {
+    "a": ["model","exec","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"(683, 384)","exec":"(1280, 720)"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["screen 2560x1440 (16:9) -&gt; pick FWXGA 1366x768","downscale screenshot (x0.53, ImageMagick)","model -&gt; click(683, 384)","scale up: (683*2560/1366, 384*1440/768) = (1280, 720)","execute with xdotool"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Choose",
+   "t": "Choosing a grounding route",
+   "p": "With DOM indexing, visual marks and coordinates all available, which should an Agent use where?",
+   "b": ["If structured information is available, prioritize DOM/accessibility-tree indexing for the most accurate, stable localization. If not — Photoshop-like native apps, canvas/WebGL, games — use visual annotation (friendlier for general models without special training) or coordinate prediction (more direct for GUI-trained models). Both still struggle with small elements and dense interfaces.","Experiment 6-9 uses Playwright + a multimodal model with SoM visualization saved before every decision: 'Open Google and query San Francisco weather' — select the numbered search box, type 'San Francisco weather today', submit, extract temperature and conditions."],
+   "gs": {
+    "a": ["ground"],
+    "d": [],
+    "m": [],
+    "bd": {"ground":"DOM first"}
+   },
+   "s": {"sc":"table","h":["Route","Use when","Strength"],"r":[["DOM / accessibility indexing","Structured information is available","✓ Most accurate, stable localization"],["Visual annotation (SoM)","No structure: native apps, canvas/WebGL, games","✓ Friendlier for general models without special training"],["Coordinate prediction","No structure: native apps, canvas/WebGL, games","✓ More direct for GUI-trained models"]],"cap":"Both visual routes still struggle with small elements and dense interfaces."}
+  },
+  {
+   "k": "Technique",
+   "sh": "AOI",
+   "t": "Seeing animation and hearing sound",
+   "p": "An Agent that looks every 3-5 s with no ears misses video, short notifications and meeting audio.",
+   "b": ["So far perception assumed a static screen. Real screens play video, flash short-lived notifications, and carry meeting audio; an Agent that opens its eyes every 3-5 s with no ears misses what happens between frames.","The fix is the observation interface, not the action interface: an Agent–computer observation interface (AOI) turns continuous observation into discrete events via screen keyframe capture (a small model screenshots only on meaningful change; once per second works well when changes are frequent), volume-gated speech transcription (recognize only when sound is present), and describing each screenshot as text that stays in context after the image leaves it."],
+   "ch": [["+","Keyframe capture on significant change"],["+","Volume-gated transcription — the Agent can hear"],["+","Screenshot → one-sentence text memory"]],
+   "gs": {
+    "a": ["obs","e1","screen"],
+    "d": [],
+    "m": [],
+    "bd": {"obs":"keyframes + audio"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "World model",
+   "t": "World models: predict before you click",
+   "p": "Even successful Agents take more steps and wait longer than people, because they re-plan after every click.",
+   "b": ["Observation does not remove planning latency. The OSWorld-Human efficiency study shows that even successful Agents take markedly more steps and wait longer than people. People predict what an action will do and only re-plan when the page departs from expectation. A world model maps desktop state (windows, focus, scroll, inputs, loading, permissions) + click/type/scroll/wait to the next state, enabling speculative execution.","For 'create a Python file in VS Code and write hello world', predict the file tree and editor state on success first; for deleting a file, predict in an isolated desktop whether an irreversible confirmation dialog appears and ask the user. The goal is checkable state differences, not photorealistic screenshots. Photon-1 (Induction Labs, July 2026) pretrained with only 30,000 H200 GPU-hours, predicting discrete latent tokens of the next state."],
+   "gs": {
+    "a": ["wm","e6","model"],
+    "d": [],
+    "m": [],
+    "bd": {"wm":"speculative"}
+   },
+   "s": {"sc":"ba","al":"Serial loop","a":"Screenshot → think → click, then re-observe and re-plan after every single action. Even successful Agents take markedly more steps and wait longer than people.","at":["More steps","Longer waits"],"bl":"With a world model","b":"Predict what an action will do before acting, and re-plan only when the page departs from expectation — like people do.","bt":["Checkable state differences","Speculative execution"]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Mobile",
+   "t": "Mobile: ecosystem barriers beat tech",
+   "p": "Why hasn't Computer Use taken over phones, where everyone already taps through apps?",
+   "b": ["On mobile, the action space typically uses accessibility APIs (Android's AccessibilityService) to read elements and issue taps or text. Touch changes coordinate meaning: the same (x, y) can be a tap, long press, or swipe start, so actions must name a gesture type. AndroidWorld (Chapter 7) benchmarks this.","The real blocker is often business models. Phone makers tried letting assistants operate WeChat, Taobao, Alipay and hit platform restrictions. Apps monetize traffic and attention — ads, recommendations, impulse purchases — while an Agent ignores ads, heads for the goal, and leaves. That structural conflict is a bigger obstacle to consumer adoption than CAPTCHAs."],
+   "gs": {
+    "a": ["mobile"],
+    "d": [],
+    "m": [],
+    "bd": {"mobile":"platform blocks"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"How apps monetize","li":["Traffic and attention","Ads while scrolling feeds","Recommendations and impulse purchases"],"t":"or"},{"h":"How an Agent behaves","li":["Ignores ads","Heads straight for the goal","Finishes the task and leaves"],"t":"bl"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: click, then verify",
+   "b": ["Computer Use is a Perceive-Think-Act loop over a computer/bash/editor action space. Grounding prefers DOM indexing, falls back to SoM or coordinate prediction with aspect-ratio-aware scaling.","AOIs let the Agent watch and listen between frames; world models let it predict and skip needless re-planning; on mobile, ecosystem conflicts dominate. Bottlenecks: efficiency, continuous visual understanding, and post-action state confirmation."],
+   "gs": {
+    "a": ["screen","obs","ground","model","exec","wm","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Seeing ≠ completing the task","Perceive-Think-Act loop, re-confirm"],["How does the model act?","computer + bash + editor tools"],["Where to click?","Set-of-Mark: grounding as multiple choice"],["Segmentation misses elements","DOM / accessibility indexing"],["Coordinates shift with resolution","Aspect-ratio-aware scaling"],["Misses what happens between frames","AOI: keyframes + gated audio"],["Re-planning after every click","World model predicts next state"],["Mobile apps block Agents","Business-model conflict; hard to fix short-term"]]
+   }
+  }
+ ]
+}

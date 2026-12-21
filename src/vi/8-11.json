@@ -1,0 +1,176 @@
+{
+ "id": "8-11",
+ "m": 8,
+ "t": "RL nhiều lượt và tool calling",
+ "sub": "Reward +10 ở bước 5 — trong năm quyết định, quyết định nào đã giành được nó?",
+ "min": 14,
+ "lv": "Nâng cao",
+ "pg": "307-311",
+ "chips": [["SimpleVLA-RL","17.3→91.7%"],["ReTool AIME","25→67%"],["Số tool của AWorld","126"]],
+ "learn": ["Vì sao phân bổ công trạng (credit assignment) khiến RL nhiều lượt khó hơn về chất","Process reward và outcome reward qua V-IRL và SimpleVLA-RL","Ba cấp độ của RL dùng tool và vì sao phải mask token của môi trường","ReTool và AWorld-train cho thấy gì về phản hồi từ tool và sandbox"],
+ "gt": {
+  "n": {
+   "s1": ["Bước 1-2","rẽ trái ✓ R=+1"],
+   "s3": ["Bước 3","lỡ chỗ rẽ R=−1"],
+   "s4": ["Bước 4","quay lại R=0"],
+   "s5": ["Bước 5","tới đích R=+10"],
+   "policy": ["Policy πθ","nghĩ/tìm/code"],
+   "tool": ["Sandbox tool","API / trình thông dịch"],
+   "reward": ["Reward","đúng +1 / −1"]
+  },
+  "e": {"cr":"công trạng?","c1":"gọi","c2":"phản hồi (mask)","c3":"kết quả","c4":"policy gradient"},
+  "g": {"g1":"QUỸ ĐẠO NHIỀU LƯỢT","g2":"VÒNG RL GỌI TOOL"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Công trạng",
+   "t": "Bước nào giành được reward?",
+   "b": ["Reward +10 cuối cùng nên được quy cho bước nào? Bước 3 mắc lỗi, nhưng có thể nói việc sửa sai ở bước 4 còn quan trọng hơn việc bước 1–2 làm đúng.","Một Agent chăm sóc khách hàng giải quyết vấn đề qua 10 lượt và nhận đánh giá tốt — công trạng thuộc về câu hỏi chính xác ở lượt 2 hay lời giải thích kiên nhẫn ở lượt 7? Policy phải cân nhắc giá trị của các trạng thái tương lai, không chỉ phản hồi tức thời."],
+   "gs": {
+    "a": ["s5","cr","s4"],
+    "d": [],
+    "m": [],
+    "bd": {"s4":"sửa sai then chốt?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "So sánh",
+   "t": "Một lượt và nhiều lượt",
+   "p": "Vì sao không thể đơn giản dùng lại công thức RL một lượt cho các task 10–50 bước?",
+   "b": ["Một lượt (GeneralPoints, AdaptThink): sinh suy nghĩ + câu trả lời trong một lần, kiểm chứng, R ∈ {0, 1}; không có trạng thái, reward tức thời, phân bổ công trạng đơn giản. Nhiều lượt (V-IRL, AWorld): quan sát cảnh đường phố → rẽ trái → nhận diện mốc → rẽ sai R=−1 … bước 20 tới đích R=+1.","Nhiều lượt thêm vào trạng thái xuyên bước trong điều kiện quan sát một phần (partial observability), reward bị trễ, lựa chọn giữa process reward và outcome reward, và chi phí khám phá của cả một quỹ đạo (trajectory) 10–50 bước. Đó chính là vòng lặp ReAct nghĩ → hành động → quan sát của Chương 1 và 4."],
+   "gs": {
+    "a": ["s1","s3","s4","s5","a1","a2","a3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Khía cạnh","Một lượt","Nhiều lượt"],
+    "r": [["Ví dụ","GeneralPoints, AdaptThink","V-IRL, AWorld"],["Trạng thái","Không có","Trạng thái xuyên bước, quan sát một phần"],["Reward","Tức thời, R ∈ {0, 1}","Bị trễ; chọn process hay outcome"],["Phân bổ công trạng","Đơn giản","Bước nào giành được nó?"],["Chi phí khám phá","Một lần sinh","Cả quỹ đạo 10–50 bước"]]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "V-IRL",
+   "t": "Thí nghiệm 8-12: V-IRL, phản hồi từng bước",
+   "p": "Phản hồi từng bước có thể làm dễ việc phân bổ công trạng: liệu nó có cho ra policy chuyển giao được sang thành phố mới?",
+   "b": ["V-IRL cho Agent điều hướng qua cảnh đường phố thật: huấn luyện trên các tuyến đường ở New York, kiểm thử ở các thành phố khác với cách diễn đạt chỉ đường và diện mạo hình ảnh đã thay đổi. RL vượt rõ SFT trên cả OOD về quy tắc (rule OOD) lẫn OOD về hình ảnh (visual OOD) — policy phải lập lại kế hoạch từ quan sát hiện tại, chứ không phát lại các quỹ đạo huấn luyện.","Thí nghiệm dùng PPO với value network; phản hồi từng bước (đúng +1 / sai −1) được ghi nhận là giúp việc phân bổ công trạng trên chuỗi dài dễ hơn, dù nó có thể hạn chế khám phá."],
+   "gs": {
+    "a": ["s1","s3","s4"],
+    "d": [],
+    "m": [],
+    "bd": {"s3":"−1 mỗi bước"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "SimpleVLA",
+   "t": "Thí nghiệm 8-13: SimpleVLA-RL, chỉ outcome",
+   "p": "Khi chưa biết đường đi tối ưu, process reward có thể khóa policy vào lộ trình của người thiết kế.",
+   "b": ["Trên các task robot LIBERO, SimpleVLA-RL chỉ dùng reward thành công/thất bại. Mỗi task chỉ có một bản minh họa (demonstration) để khởi động lạnh (cold start) bằng SFT; sau đó RL nâng tỷ lệ thành công từ 17.3% lên 91.7% và phát hiện ra một động tác “push-cut” chưa từng xuất hiện trong các bản minh họa.","Sự tương phản: khi tín hiệu quá trình dễ định nghĩa, chúng tăng tốc việc học; khi chưa biết đường đi tối ưu, một outcome reward thưa giữ lại nhiều không gian khám phá hơn hẳn."],
+   "gs": {
+    "a": ["s5"],
+    "d": [],
+    "m": ["s1","s3","s4"],
+    "bd": {"s5":"chỉ 0/1"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tool",
+   "t": "Tool calling: ba cấp độ",
+   "p": "Hành động bằng tool nhân số lựa chọn lên: khi nào gọi, gọi tool nào, và nối chúng thế nào.",
+   "b": ["Với tool, hành động trở thành tìm kiếm, chạy code, sửa file, truy vấn cơ sở dữ liệu và kết hợp các API — đẩy phân bổ công trạng, xây dựng môi trường (environment) và an toàn lên hàng đầu. Cấp 1: thành thạo một tool (khi nào gọi, gọi thế nào, xử lý lỗi). Cấp 2: chọn giữa nhiều tool. Cấp 3: điều phối chuỗi tool (phụ thuộc, loại trừ lẫn nhau, chi phí).","Search-R1 để model tự quyết định khi nào tìm và tìm gì; ReTool nhúng một trình thông dịch code (code interpreter) vào vòng suy nghĩ; AWorld-train cung cấp một MCP sandbox đa tool có reset trạng thái và phát lại."],
+   "gs": {
+    "a": ["policy","tool","reward","c1","c3","c4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "layers",
+    "items": [["Cấp 1: thành thạo một tool","khi nào gọi, gọi thế nào, xử lý lỗi"],["Cấp 2: chọn giữa nhiều tool","chọn tool nào để gọi"],["Cấp 3: điều phối chuỗi tool","phụ thuộc, loại trừ lẫn nhau, chi phí"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Mask",
+   "t": "Mask các token của môi trường",
+   "p": "Output của sandbox nằm trong quỹ đạo sẽ bị huấn luyện như thể chính policy đã viết ra.",
+   "b": ["Token do môi trường trả về không phải do policy sinh ra. Khi tính policy gradient, hãy mask các token phản hồi đó và chỉ lan truyền gradient qua phần suy nghĩ và tham số tool call của chính model.","Nếu không, model bị huấn luyện để dự đoán output của sandbox thay vì học cách dùng tool."],
+   "gs": {
+    "a": ["tool","policy","c2"],
+    "d": [],
+    "m": [],
+    "bd": {"c2":"không có gradient"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["&lt;think&gt;solve with sympy&lt;/think&gt;   ← train","&lt;code&gt;solve(x**2+2*x-8)&lt;/code&gt;     ← train","&lt;interpreter&gt;[-4, 2]&lt;/interpreter&gt; ← MASK"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "ReTool",
+   "t": "Thí nghiệm 8-14: ReTool",
+   "p": "RL chỉ dùng văn bản học tính toán chính xác rất chậm: phản hồi từ code ngay trong vòng lặp có giúp được không?",
+   "b": ["Model nền Qwen2.5-32B; khởi động lạnh bằng SFT ~1 giờ; RL bằng PPO ~9 ngày / 400 step; mỗi step 32 câu hỏi × 16 ứng viên = 512; 7–9 vòng tương tác mỗi phản hồi; SandboxFusion với 128 worker song song chạy sympy/numpy/scipy dưới giới hạn thời gian và bộ nhớ. Dữ liệu: DAPO-Math-17k.","AIME 2024: baseline SFT 25% → 52% sau 110 step → 67% sau 400 step. Model học được cách chủ động chạy code, đọc lỗi và tự sửa; phản hồi từ code dạy tính toán chính xác nhanh hơn RL chỉ dùng văn bản."],
+   "cv": [null,"25→67%",null],
+   "gs": {
+    "a": ["policy","tool","c1","c2"],
+    "d": [],
+    "m": [],
+    "bd": {"tool":"128 worker"}
+   },
+   "s": {
+    "sc": "bars",
+    "items": [
+     {"n":"Baseline SFT","v":25,"t":"25%","c":"mu"},
+     {"n":"Sau 110 step RL","v":52,"t":"52%","c":"bl"},
+     {"n":"Sau 400 step RL","v":67,"t":"67%","c":"ae"}
+    ],
+    "max": 100,
+    "cap": "ReTool, độ chính xác trên AIME 2024 (Qwen2.5-32B, PPO)"
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "AWorld",
+   "t": "Thí nghiệm 8-15: AWorld-train",
+   "p": "RL đa tool cần một sandbox reset được, phát lại được, chạy trọn vòng ở quy mô lớn.",
+   "b": ["Một MCP sandbox gồm 26 server và 126 hàm tool — web (Google Search, trình duyệt, Playwright), tài liệu, đa phương tiện (chuyển giọng nói thành văn bản, OCR, video), code (terminal, E2B), Excel (29 thao tác), tri thức (Wikipedia, ArXiv, Wayback). AgentLoop tối đa 32 lượt, ngữ cảnh (context) 131K, GRPO/PPO qua một adapter VeRL.","Qwen3-4B trên 8×A100, batch 32 × 16 phản hồi, GRPO lr = 1e-6, đánh giá trên GAIA (mức tham chiếu ~32% cho LLM). Rollout phân tán giúp tăng tốc thu thập dữ liệu 14.6× (7 ngày → 12 giờ). Mục tiêu là một vòng đa tool reset được, phát lại được, chạy trọn từ đầu đến cuối, không phải điểm số trên bảng xếp hạng."],
+   "gs": {
+    "a": ["tool","reward","c3"],
+    "d": [],
+    "m": [],
+    "bd": {"tool":"26 server"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: điều gì làm nhiều lượt trở nên khó",
+   "b": ["Cái khó không nằm ở một optimizer cầu kỳ hơn, mà ở chỗ phản hồi từ môi trường có đáng tin không, chuỗi hành động có kiểm chứng được không, và reward cuối cùng được quy cho các quyết định trung gian ra sao. Phản hồi dày đổi lấy tốc độ hội tụ; phản hồi thưa đổi lấy khám phá; mask output của tool giữ cho việc học tập trung vào token của chính policy."],
+   "gs": {
+    "a": ["s1","s3","s4","s5","policy","tool","reward","a1","a2","a3","cr","c1","c2","c3","c4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Có reward cuối, nhưng bước nào giành được?","Phân bổ công trạng theo giá trị trạng thái tương lai"],["Công thức một lượt không dùng lại được","Nhiều lượt: trạng thái, reward trễ, chi phí"],["Khó phân bổ công trạng trên chuỗi dài","Phản hồi từng bước (V-IRL): hội tụ nhanh hơn"],["Chưa biết đường đi tối ưu","Outcome reward thưa (SimpleVLA-RL) để khám phá"],["Tool nhân số lựa chọn hành động","Ba cấp: một tool, lựa chọn, điều phối"],["Model học dự đoán output của sandbox","Mask token môi trường khi tính gradient"],["RL chỉ văn bản học toán chính xác chậm","ReTool: code interpreter trong vòng lặp"],["Cần sandbox đa tool ở quy mô lớn","AWorld-train: MCP sandbox, rollout phân tán"]]
+   }
+  }
+ ]
+}

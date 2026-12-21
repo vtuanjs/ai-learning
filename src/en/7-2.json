@@ -1,0 +1,147 @@
+{
+ "id": "7-2",
+ "m": 7,
+ "t": "Defining Success: Pass@k vs Pass^k",
+ "sub": "Can it occasionally work a miracle — or can it deliver every single time?",
+ "min": 10,
+ "lv": "Intermediate",
+ "pg": "237-239",
+ "chips": [["Single-run p","0.6"],["Pass@5","—"],["Pass^5","—"]],
+ "learn": ["Why a 0.8 success rate means nothing without the business context","Pass@k and Best@k as capability ceilings for the 'technical wonder' phase","Pass^k as the reliability metric real businesses need","How to compute both from p, and how to define the k attempts honestly"],
+ "gt": {
+  "n": {
+   "task": ["Same Task","single-run rate p"],
+   "runs": ["k Runs","independent attempts"],
+   "passat": ["Pass@k","≥ 1 run passes"],
+   "best": ["Best@k","best continuous score"],
+   "passk": ["Pass^k","all k runs pass"],
+   "wonder": ["Wonder Demos","compiler, vuln, Manus"],
+   "biz": ["Business Ops","refunds, payments"]
+  },
+  "e": {"e1":"run k×","e2":"any","e3":"max","e5":"every"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "0.8 says nothing by itself",
+   "b": ["The previous section's run passed four of five tasks. For a refund customer-service Agent, 0.8 means one user in five does not get the refund they are owed. For a security Agent hunting vulnerabilities, four out of five is quite respectable.","The difference is how high a success rate the business scenario demands. So before counting anything, decide what 'success' must mean for this deployment."],
+   "gs": {
+    "a": ["task","runs","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Pass@k",
+   "t": "Technical wonders: Pass@k",
+   "p": "How do we credit an Agent that can succeed in principle but not every time?",
+   "b": ["Many models and Agents are still in the technical-wonder phase: a capability ceiling shown under many attempts, a generous time budget and human selection. One success proves it's possible in principle.","That is Pass@k: run the same task k times, count it passed if at least one run passes. When the output is a continuous score, take the best run — Best@k."],
+   "gs": {
+    "a": ["passat","best","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Ceilings",
+   "t": "What a ceiling looks like",
+   "p": "When is a single success out of many attempts already valuable?",
+   "b": ["Anthropic's discussion of long-running Agents: work autonomously for a week to write a C compiler from scratch; explore until it finds a counterexample to an important mathematical conjecture; review open-source software over and over until it surfaces a serious security hole that sat there for decades.","For scientific discovery, vulnerability hunting and open-ended creative work, the ceiling is valuable in itself — a human can pick the best of k candidate trajectories."],
+   "gs": {
+    "a": ["passat","wonder","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"wonder":"1 success is enough"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"C compiler","p":"Work autonomously for a week to write a C compiler from scratch","t":"pu"},{"h":"Math counterexample","p":"Explore until it finds a counterexample to an important mathematical conjecture","t":"bl"},{"h":"Decades-old security hole","p":"Review open-source software over and over until a serious hole surfaces","t":"or"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Products",
+   "t": "Manus and OpenClaw rode Pass@k",
+   "p": "Can products win with low success rates on complex tasks?",
+   "b": ["Manus drew attention by giving people a virtual computer: an audience with no intuition for Agents saw AI operate a computer for half an hour or an hour, completing a complex task step by step. OpenClaw felt like a live colleague: assigned work over instant messaging, reaching every file and online service, reporting back, even waking itself up to handle email.","Early on both had low success rates on complex tasks and steep token costs. But as general-purpose frameworks paired with the strongest models they had a high Pass@k — and those wonders, shared widely on social networks, were key to their success."],
+   "gs": {
+    "a": ["wonder"],
+    "d": [],
+    "m": ["task","runs"],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Manus","li":["Gave people a virtual computer","Operated it for half an hour or an hour on a complex task"],"t":"pu"},{"h":"OpenClaw","li":["Felt like a live colleague, assigned work over instant messaging","Reached every file and online service; reported back; woke itself up to handle email"],"t":"te"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Pass^k",
+   "t": "Business reliability: Pass^k",
+   "p": "A refund Agent that succeeds once in k tries still fails real users on the other tries.",
+   "b": ["Real businesses care about the opposite: not a single mistake across repeated attempts. Pass^k (“pass consecutive k”) runs the same task k times in a row and requires every run to pass — and none may trigger automatic-failure criteria such as safety or compliance violations or hallucinations.","It answers “can the Agent deliver reliably?” rather than “can it occasionally work a miracle?”"],
+   "gs": {
+    "a": ["passk","biz","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"biz":"zero slips"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "The math",
+   "t": "Same p, wildly different numbers",
+   "p": "How far apart can the two metrics be for the same Agent?",
+   "b": ["With independent runs and single-run success rate p: Pass@k = 1 − (1 − p)^k and Pass^k = p^k.","At p = 0.6, k = 5: Pass@5 = 1 − 0.4^5 ≈ 99.0% — it looks like at least one run almost always succeeds. But Pass^5 = 0.6^5 ≈ 7.8%: five in a row without a slip is still hard. The first measures exploration ceilings; only the second approaches what payments, refunds, permission changes and production deployments demand."],
+   "cv": [null,"99.0%","7.8%"],
+   "gs": {
+    "a": ["passat","passk"],
+    "d": [],
+    "m": [],
+    "bd": {"passat":"99.0%","passk":"7.8%"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["p = 0.6, k = 5","Pass@5 = 1 - (1 - 0.6)**5  # ≈ 0.990","Pass^5 = 0.6**5            # ≈ 0.078"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Define k",
+   "t": "Say exactly what the k attempts are",
+   "p": "'Run k times' is ambiguous, and retrying actions with side effects is not harmless.",
+   "b": ["A report must state whether k means k independent samples of the same task, or k consecutive tasks on a production pipeline.","For operations with side effects you cannot simply “retry until it works.” Sample in a sandbox or a rollback-capable environment instead, and record every failure in the reliability metric."],
+   "key": "You can't just retry a refund until it works: sample in a sandbox or rollback-capable environment and count every failure.",
+   "gs": {
+    "a": ["runs","biz"],
+    "d": [],
+    "m": [],
+    "bd": {"runs":"sandbox!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: pick the metric for the job",
+   "b": ["Pass@k / Best@k show what is possible given many tries and human selection — right for exploration and demos. Pass^k shows whether the Agent can be trusted to never slip — right for business operations.","Always match the metric to the business's tolerance for failure, and define k precisely."],
+   "cv": [null,"99.0%","7.8%"],
+   "gs": {
+    "a": ["passat","best","passk","wonder","biz"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["0.8 means nothing on its own","Define success by business tolerance"],["Showing what's possible","Pass@k any pass; Best@k best score"],["Ceilings for discovery and demos","A human picks the best of k"],["Business needs zero slips","Pass^k: every run passes"],["Same p, very different numbers","1 − (1 − p)^k vs p^k"],["Ambiguous k, side-effect retries","State k; sample in a sandbox"]]
+   }
+  }
+ ]
+}

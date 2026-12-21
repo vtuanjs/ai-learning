@@ -1,0 +1,144 @@
+{
+ "id": "7-9",
+ "m": 7,
+ "t": "From Benchmark Report to Fix",
+ "sub": "Evidence from one round authorizes only the next action its scope supports.",
+ "min": 12,
+ "lv": "Advanced",
+ "pg": "264-267",
+ "chips": [["Headline","88%"],["Wi-Fi slice","25%"],["Tokens vs Ctrl","1×"]],
+ "learn": ["Why you check the evaluation system before touching the Agent","How to read a report for failure clusters instead of headline scores","Staged one-variable experiments: H1, H5, H5C on AndroidWorld","Gating deployment on a larger, reference-environment rerun"],
+ "gt": {
+  "n": {
+   "check": ["Check Eval\nFirst","verifier, resources"],
+   "observe": ["Observe","find clusters"],
+   "hypo": ["Hypothesize","cheapest first"],
+   "exper": ["Experiment","one variable"],
+   "slice": ["Wi-Fi Slice","4 tasks, API 35"],
+   "decide": ["Decide","success vs tokens"],
+   "iterate": ["Iterate","116 × 5 rerun"]
+  },
+  "e": {"e_co":"trust signal","e_es":"run"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A drop may be the evaluator, not the Agent",
+   "b": ["This section is the methodology of iterative Harness optimization: find Harness weak points (insufficient context? missing constraints? inadequate validation? late feedback?), fix them, re-evaluate.","When performance drops, check the evaluation system before the Agent. Resource-starved runtimes killing processes (random failures), verifier bugs marking correct answers wrong, test cases drifting from production — in headline numbers all of these look identical to model degradation. Only full traces tell them apart."],
+   "key": "Steer by a distorted signal and the correction is wrong from the very first step.",
+   "gs": {
+    "a": ["check"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Read report",
+   "t": "88% hides a coherent cluster",
+   "p": "An 88% headline hides which tasks fail and why.",
+   "b": ["The starting report: one run on each of 116 AndroidWorld tasks, about 88% overall. But three of the four SystemWifiTurn* tasks failed, their traces navigating back and forth without confirming final state. Two explanations fit: the Agent didn't know where to go, or the UI representation it received was incomplete.","Raising the step limit would mislead — recasting “can't see the control” as “needs more persistence.” Locate clusters by task and capability tag, replay traces, decide whether failure arose in observation, reasoning, action or verification, then choose a variable. The case is a deliberately narrow slice: four Wi-Fi tasks on an API 35 emulator."],
+   "gs": {
+    "a": ["observe","slice"],
+    "d": [],
+    "m": [],
+    "bd": {"slice":"3 of 4 fail"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "H1 prompt",
+   "t": "H1: add navigation instructions",
+   "p": "Is the Wi-Fi failure a navigation-knowledge gap that more instructions can fix?",
+   "b": ["Test the cheapest explanation first. H1 assumed a navigation-knowledge gap: only the treatment got Wi-Fi navigation and final-state-checking instructions.","Result: success 25% → 25%, tokens 0.47× control. No gain — the prompt was not the bottleneck. Retain the original prompt."],
+   "cv": [null,"25%","0.47×"],
+   "gs": {
+    "a": ["hypo","exper","e_oh","e_he","e_es"],
+    "d": [],
+    "m": [],
+    "bd": {"exper":"H1: 25% → 25%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "H5 tree",
+   "t": "H5: what can the Agent see?",
+   "p": "If the prompt isn't the bottleneck, is the Agent missing what it needs to see?",
+   "b": ["Round two asked about observation. H5 replaced the API-35-incompatible accessibility feed with AndroidWorld's supported UIAutomator tree.","Result: success 25% → 100% — but tokens surged to 2.498× control. The right mechanism, at too high a cost: keep optimizing."],
+   "cv": [null,"100%","2.498×"],
+   "gs": {
+    "a": ["exper","slice","e_es"],
+    "d": [],
+    "m": [],
+    "bd": {"exper":"H5: 25% → 100%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "H5C",
+   "t": "H5C: compact the tree",
+   "p": "The full UI tree fixed success but cost about 2.5× the tokens.",
+   "b": ["H5C added no new information: it removed invisible, textless, non-actionable container nodes to see if success held with less noise.","Result: 100% → 100%, tokens 0.506× — success preserved, tokens halved. Advance to a full rerun."],
+   "cv": [null,"100%","0.506×"],
+   "gs": {
+    "a": ["exper","slice"],
+    "d": [],
+    "m": [],
+    "bd": {"exper":"H5C: tokens ½"}
+   },
+   "s": {"sc":"table","h":["Round","Only change","Success","Tokens","Next step"],"r":[["H1","Add navigation instructions","25% → 25%","0.47×","No gain; retain the original prompt"],["H5","Accessibility feed → UIAutomator","25% → 100%","2.498×","Strong gain but too expensive; keep optimizing"],["H5C","Compact the UIAutomator tree","100% → 100%","0.506×","Success kept, tokens halved; advance to a full rerun"]],"hi":2,"cap":"Table 7-5: three rounds on the AndroidWorld Wi-Fi slice"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Lessons",
+   "t": "Why the staged design worked",
+   "p": "Why could each round's result be attributed to one cause, and what does that teach?",
+   "b": ["Across all three rounds the model, task parameters, seed, step limit and emulator stayed fixed, and arm order alternated. The residual problem from one round became the sole change in the next, so attribution was straightforward.","Lessons: more detailed instructions can't restore information the Agent never received — investigate observation before expanding prompts. But more input isn't always better: the full tree fixed visibility while flooding context. No model changed; the Harness's UI representation decided first whether the task was possible, then whether it was economical."],
+   "gs": {
+    "a": ["decide","e_ed"],
+    "d": [],
+    "m": [],
+    "bd": {"decide":"observation > prompt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Gate",
+   "t": "Gate before you deploy",
+   "p": "4/4 on a four-task slice tempts you to claim system-wide success.",
+   "b": ["Four tasks per arm can decide whether a larger rerun is worthwhile — not estimate AndroidWorld success. Passing H5C earns only a bigger test: a five-seed run over all 116 tasks in the Pixel 6 / API 33 reference environment with the full third-party app set.","Gate: success non-inferior, tokens ≤ 75% of original, latency ≤ 1.5×. Until then, 4/4 on the slice must not be reported as 100% system-wide success."],
+   "gs": {
+    "a": ["iterate","e_di","e_io"],
+    "d": [],
+    "m": [],
+    "bd": {"iterate":"116 × 5 seeds"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Scope","p":"All 116 tasks × 5 seeds, Pixel 6 / API 33, full third-party app set","t":"mid"},{"h":"Success","p":"Non-inferior","t":"good"},{"h":"Tokens","p":"≤ 75% of original","t":"bl"},{"h":"Latency","p":"≤ 1.5×","t":"or"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: observe → hypothesize → decide",
+   "b": ["H1 showed more prompt detail wouldn't help; H5 found the mechanism and revealed a cost problem; H5C fixed it and qualified for broader testing.","A good benchmark report states more than a score: where the conclusion applies, which guardrails failed, and what must be tested next — turning Agent engineering from alchemy into science."],
+   "gs": {
+    "a": ["check","observe","hypo","exper","slice","decide","iterate"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["A drop may be the evaluator's fault","Check the eval system first"],["88% hides a failing cluster","Read failure clusters, replay traces"],["Is it missing knowledge?","H1 prompt: 25% → 25%, no gain"],["Is it missing observation?","H5 UI tree: 25% → 100%"],["Fix costs 2.5× tokens","H5C compact tree: tokens halved"],["Attributing each change","One variable per round"],["Slice success over-claimed","Gate on a full 116-task rerun"]]
+   }
+  }
+ ]
+}

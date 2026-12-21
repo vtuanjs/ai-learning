@@ -1,0 +1,232 @@
+{
+ "id": "2-2",
+ "m": 2,
+ "t": "Agent gọi LLM như thế nào",
+ "sub": "Bốn vai trò tin nhắn, một trường tools, và một vòng lặp gửi lại mọi thứ ở mỗi lần gọi.",
+ "min": 14,
+ "lv": "Cơ bản",
+ "pg": "49-60",
+ "chips": [["Vai trò tin nhắn","4"],["Lần gọi API (Vancouver)","2"],["Model chạy local","0.6B"],["Token/giây trên M2",">100"]],
+ "learn": ["Bốn vai trò tin nhắn cùng trường tools, và cách chúng ánh xạ vào năm thành phần ngữ cảnh (context) của Chương 1","Toàn bộ JSON của một lượt dùng tool gồm hai lần gọi (giờ và thời tiết ở Vancouver)","Cách viết vòng lặp lõi của Agent bằng một vòng while duy nhất trong Python","Bố cục “prefix tĩnh + quỹ đạo (trajectory)” mà mọi kỹ thuật phía sau đều dựa vào"],
+ "gt": {
+  "n": {
+   "user": ["Người dùng","giờ & thời tiết?"],
+   "fw": ["Agent\nFramework","quản lý messages"],
+   "tooldefs": ["Trường tools","schema tĩnh"],
+   "api": ["LLM API","phi trạng thái"],
+   "t1": ["Tool giờ","get_current_time"],
+   "t2": ["Tool thời tiết","get_weather"],
+   "msgs": ["messages[]","dài thêm mỗi vòng"],
+   "final": ["Trả lời cuối","không có tool_calls"]
+  },
+  "e": {
+   "e_user": "câu hỏi",
+   "e_req": "request",
+   "e_resp": "tool_calls",
+   "e_x1": "thực thi",
+   "e_x2": "thực thi",
+   "e_app": "nối thêm",
+   "e_fin": "văn bản"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Câu hỏi model không tự trả lời được",
+   "b": ["Người dùng hỏi “Bây giờ ở Vancouver là mấy giờ và thời tiết thế nào?”. Model không thể biết “bây giờ” là lúc nào hay thời tiết ra sao. Nó phải yêu cầu dùng tool, và một thành phần khác phải chạy các tool đó rồi báo lại kết quả.","Thêm nữa, mỗi lần gọi API là phi trạng thái (stateless): model không giữ lại gì từ lần gọi trước, trừ khi request mang nó theo một lần nữa. Framework phải biến một API văn bản phi trạng thái thành một vòng lặp gồm yêu cầu tool, thực thi và các lần gọi mới."],
+   "key": "Model quyết định; framework thực thi và gửi lại mọi thứ.",
+   "gs": {
+    "a": ["user","e_user","fw"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vai trò",
+   "t": "Danh sách tin nhắn và bốn vai trò",
+   "p": "Một request API chứa những gì, và định nghĩa tool nằm ở đâu?",
+   "b": ["API kiểu Chat Completions nhận một danh sách tin nhắn (messages). Mỗi tin nhắn có một vai trò (role): system (quy tắc của nhà phát triển, ưu tiên cao, thường xuất hiện một lần ở đầu), user (đầu vào của người dùng cuối), assistant (các output trước đó của model, gồm cả yêu cầu gọi tool) và tool (kết quả do framework tạo ra, liên kết qua tool_call_id).","Định nghĩa tool không phải là tin nhắn. Chúng nằm trong một trường tools riêng ở cấp cao nhất. Bốn vai trò + trường tools phủ đúng năm thành phần ngữ cảnh của Chương 1: system prompt, tin nhắn người dùng, tin nhắn assistant, kết quả tool và định nghĩa tool."],
+   "key": "4 vai trò tin nhắn + trường tools = 5 thành phần ngữ cảnh.",
+   "gs": {
+    "a": ["user","fw","tooldefs","e_tools"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Vai trò / trường","Nội dung","Thành phần (Chương 1)"],"r":[["system","Quy tắc của nhà phát triển; ưu tiên cao, thường một lần ở đầu","System prompt"],["user","Đầu vào của người dùng cuối","Tin nhắn người dùng"],["assistant","Output trước đó của model, gồm cả yêu cầu gọi tool","Tin nhắn assistant"],["tool","Kết quả tool do framework tạo ra, liên kết qua tool_call_id","Kết quả tool"],["trường tools","Khai báo các tool khả dụng và tham số của chúng; không phải tin nhắn","Định nghĩa tool"]],"hi":4}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "1 lượt",
+   "t": "Một lượt: lần gọi đơn giản nhất",
+   "p": "Request đơn giản nhất trông thế nào, và nó phải chứa gì khi API không giữ trạng thái?",
+   "b": ["Với Qwen3-0.6B chạy local, người dùng hỏi “Xin chào, bạn là ai?”. Request gồm hai tin nhắn: một tin nhắn system chứa quy tắc của nhà phát triển và một tin nhắn user. Model trả về một tin nhắn assistant.","Đây là mẫu cơ bản nhất, và nó đã cho thấy tính chất then chốt: mỗi lần gọi là phi trạng thái, nên danh sách tin nhắn của request phải chứa mọi thứ model cần."],
+   "gs": {
+    "a": ["user","e_user","fw","e_req","api"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"model\": \"Qwen3-0.6B\","," \"messages\": [","  {\"role\": \"system\", \"content\": \"You are a helpful coding assistant...\"},","  {\"role\": \"user\", \"content\": \"Hello, who are you?\"}]}",["// → {\"role\": \"assistant\", \"content\": \"Hi! I'm a coding assistant...\"}","c"]]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Lần gọi #1",
+   "t": "Lần gọi đầu: câu hỏi kèm danh sách tool",
+   "p": "Model không thể biết giờ hay thời tiết, nên request phải cung cấp tool cho nó.",
+   "b": ["Người dùng hỏi “Bây giờ ở Vancouver là mấy giờ và thời tiết thế nào?”. Model không thể biết “bây giờ” hay thời tiết, nên framework gửi tin nhắn system + user kèm một danh sách tools khai báo get_current_time(timezone) và get_weather(city, unit).","Danh sách tools đó là metadata tĩnh được đăng ký từ trước; cùng một danh sách được gửi đi dù người dùng hỏi thời tiết hay nhờ đặt vé máy bay. Một Agent thực tế thường khai báo hàng chục tool. Agent không tự chia câu hỏi thành các tác vụ con từ trước; việc phân rã đó diễn ra ở phía model."],
+   "gs": {
+    "a": ["tooldefs","e_tools","fw","e_req","api"],
+    "d": [],
+    "m": [],
+    "bd": {"api":"lần gọi #1"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "tool_calls",
+   "t": "Model trả về tool_calls, không phải văn bản",
+   "p": "Model yêu cầu những hành động mà nó không tự thực hiện được bằng cách nào?",
+   "b": ["Phản hồi có content: null và hai tool_calls: call_abc123 → get_current_time(timezone='America/Vancouver') và call_def456 → get_weather(city='Vancouver', unit='celsius').","Đây là sự phân công trung tâm trong kiến trúc Agent: model quyết định gọi tool nào với tham số gì; framework mới là bên thực sự gọi API, chạy code và trả kết quả về."],
+   "key": "Model đưa ra yêu cầu gọi; framework thực hiện việc thực thi.",
+   "gs": {
+    "a": ["api","e_resp","fw"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"role\": \"assistant\", \"content\": null,","\"tool_calls\": ["," {\"id\": \"call_abc123\", \"function\": {\"name\": \"get_current_time\",","   \"arguments\": \"{\\\"timezone\\\": \\\"America/Vancouver\\\"}\"}},"," {\"id\": \"call_def456\", \"function\": {\"name\": \"get_weather\",","   \"arguments\": \"{\\\"city\\\": \\\"Vancouver\\\", \\\"unit\\\": \\\"celsius\\\"}\"}}]"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Song song",
+   "t": "Không phụ thuộc nhau, nên chạy song song",
+   "p": "Chạy lần lượt hai lệnh gọi tool độc lập chỉ làm tăng độ trễ một cách vô ích.",
+   "b": ["Tham số của cả hai tool đều xác định được ngay từ đầu, và dịch vụ thời tiết không cần output của tool giờ. Vì vậy framework thực thi hai lệnh gọi song song, giảm độ trễ.","Nếu tham số của một tool phía sau phải lấy từ kết quả của tool trước, model sẽ yêu cầu nó ở vòng tiếp theo và các tool chạy tuần tự. Lưu ý rằng “hai lần gọi” ở đây là hai lần gọi API của model, không phải hai lệnh gọi tool nối tiếp nhau."],
+   "ch": [["+","Hai tool thực thi đồng thời"]],
+   "gs": {
+    "a": ["fw","e_x1","e_x2","t1","t2"],
+    "d": [],
+    "m": [],
+    "bd": {"t1":"05:18 thứ Bảy","t2":"13.2°C trời quang"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Lần gọi #2",
+   "t": "Lần gọi thứ hai: gửi lại toàn bộ lịch sử",
+   "p": "API phi trạng thái đã quên lần gọi #1: làm sao model thấy được quyết định của chính nó và các kết quả?",
+   "b": ["Framework gửi lại tin nhắn system, tin nhắn user, tin nhắn assistant đầu tiên được chèn lại nguyên văn, và hai tin nhắn tool mang kết quả.","Ba chi tiết then chốt: (1) toàn bộ lịch sử được đưa vào vì API là phi trạng thái; (2) tin nhắn assistant được chèn lại nguyên văn để model thấy các quyết định trước đó của mình; (3) mỗi tin nhắn tool mang một tool_call_id liên kết nó với yêu cầu tương ứng."],
+   "ch": [["+","Nối thêm assistant + 2 tin nhắn tool"]],
+   "gs": {
+    "a": ["fw","e_app","msgs","e_req","api"],
+    "d": [],
+    "m": [],
+    "bd": {"api":"lần gọi #2"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"role\": \"tool\", \"tool_call_id\": \"call_abc123\","," \"content\": \"{\\\"datetime\\\": \\\"2025-09-13T05:18:47\\\", ...}\"},","{\"role\": \"tool\", \"tool_call_id\": \"call_def456\","," \"content\": \"{\\\"temperature\\\": 13.2, \\\"conditions\\\": \\\"clear\\\", \\\"humidity\\\": 93}\"}"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Kết thúc",
+   "t": "Không có tool_calls nghĩa là dừng",
+   "p": "Làm sao Agent biết khi nào thì ngừng gọi model?",
+   "b": ["Lần này model trả về văn bản: “Hiện là 5:18 sáng thứ Bảy, ngày 13 tháng 9 năm 2025 tại Vancouver. Thời tiết: 13.2°C, trời quang, độ ẩm 93%… có lẽ bạn nên mang theo áo khoác.” Không có tool_calls, nên Agent dừng.","Chu trình request → gọi tool → thực thi → kết quả → request tiếp theo này chính là cách hiện thực vòng lặp ReAct ở cấp API. Một câu hỏi tiếp như “Còn Tokyo thì sao?” sẽ được nối vào lịch sử và chu trình lặp lại."],
+   "gs": {
+    "a": ["api","e_fin","final"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Code vòng lặp",
+   "t": "Vòng lặp lõi bằng code",
+   "p": "Cuộc trao đổi phải chạy thành một vòng lặp, và Agent có thể bị kẹt lặp lại mãi cùng những lệnh gọi tool.",
+   "b": ["Một vòng while với một nhánh duy nhất: nếu model trả về tool_calls, thực thi chúng, nối kết quả vào và tiếp tục; nếu không, in câu trả lời và thoát. Danh sách messages dài thêm sau mỗi vòng.","Code production cần giới hạn max_iterations: Agent có thể bị kẹt lặp lại mãi cùng những lệnh gọi tool. Một trách nhiệm trung tâm của framework là duy trì danh sách tin nhắn này."],
+   "gs": {
+    "a": ["fw","e_req","api","e_resp","e_x1","e_x2","e_app","msgs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["while True:","    r = client.chat.completions.create(model=M, messages=messages, tools=tools)","    msg = r.choices[0].message","    messages.append(msg)","    if not msg.tool_calls:","        print(msg.content); break","    for tc in msg.tool_calls:","        result = execute_tool(tc.function.name, tc.function.arguments)","        messages.append({\"role\": \"tool\", \"tool_call_id\": tc.id, \"content\": result})"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Bố cục",
+   "t": "Prefix tĩnh + quỹ đạo ngày càng dài",
+   "p": "Phần nào của request giữ cố định, phần nào cứ dài thêm, và vì sao điều đó quan trọng về sau?",
+   "b": ["System prompt và định nghĩa tool giữ nguyên suốt cuộc hội thoại: đó là prefix tĩnh. Tin nhắn người dùng, câu trả lời của model và kết quả tool tạo thành quỹ đạo, dài thêm sau mỗi lượt tương tác.","Bố cục này là nền cho mọi thứ phía sau: giữ prefix ổn định cho KV Cache, đặt trạng thái hiện tại ở cuối, và nén các đoạn quỹ đạo cũ khi sắp chạm ngân sách token."],
+   "key": "Giữ prefix cố định; để quỹ đạo dài thêm, nối trạng thái vào cuối, và nén bằng chứng cũ theo lô.",
+   "gs": {
+    "a": ["tooldefs","msgs"],
+    "d": [],
+    "m": [],
+    "bd": {"tooldefs":"prefix tĩnh","msgs":"quỹ đạo"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["trajectory = load_message_history(session)","status = make_status_message(derive_current_state(trajectory))","if estimated_tokens(prefix, trajectory, status) &gt; budget:","    trajectory = compress_old_evidence(trajectory,","        preserve=[decisions, constraints, failures, citations])","request.messages = [prefix] + trajectory + [status]","request.tools = stable_tools"]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm 2-1",
+   "t": "Thí nghiệm 2-1: model 0.6B gọi tool",
+   "p": "Gọi tool đáng tin cậy có cần một model đám mây khổng lồ không?",
+   "b": ["Dự án local_llm_serving chạy một model nhỏ sau vLLM hoặc Ollama (tương thích OpenAI). Ngay cả một model 0.6B cũng có thể gọi tool đáng tin cậy với prompt hợp lý, sinh hơn 100 token/giây trên chiếc Apple M2 của tác giả.","Luồng token thô hé lộ những chi tiết bị ẩn: Qwen3 suy luận bên trong thẻ &lt;think&gt; trước, rồi đến văn bản, rồi đến lệnh gọi tool, nên giao diện có thể chuyển sang trạng thái “đang suy luận” và bắt đầu thực thi tool đầu tiên ngay khi tham số của nó đã đầy đủ và được kiểm tra hợp lệ. Đổi vài ký tự ở đầu system prompt làm thời gian đến token đầu tiên (TTFT) chậm đi thấy rõ, một bản xem trước về KV Cache."],
+   "key": "Kích thước model quan trọng, nhưng không phải yếu tố duy nhất; Agent chạy trên thiết bị gần hơn nhiều người nghĩ.",
+   "gs": {
+    "a": ["api","t1","t2"],
+    "d": [],
+    "m": [],
+    "bd": {"api":"Qwen3-0.6B"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Model 0.6B","p":"Có thể gọi tool đáng tin cậy với prompt hợp lý","t":"good"},{"h":"&gt;100 token/giây","p":"Trên Apple M2 của tác giả: đủ cho tương tác thời gian thực","t":"bl"},{"h":"Thứ tự output","p":"Suy luận trong &lt;think&gt; → văn bản trả lời → lệnh gọi tool","t":"pu"},{"h":"Đổi prefix","p":"Đổi vài ký tự ở đầu system prompt → TTFT chậm hơn","t":"or"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: bộ khung ở cấp API",
+   "b": ["Các vai trò system / user / assistant / tool cùng trường tools mang toàn bộ ngữ cảnh. Model yêu cầu tool; framework thực thi, nối kết quả vào kèm tool_call_id tương ứng, rồi gọi lại cho đến khi không còn tool_calls.","Vì API là phi trạng thái, framework gửi lại mọi thứ. Kết quả là một prefix tĩnh theo sau bởi một quỹ đạo ngày càng dài, chính là cấu trúc mà phần còn lại của chương tối ưu."],
+   "gs": {
+    "a": ["user","fw","tooldefs","api","t1","t2","msgs","final"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Model không biết giờ hay thời tiết","Khai báo tool trong trường tools"],["Ngữ cảnh nằm ở đâu trong request","4 vai trò + trường tools = 5 thành phần"],["Model không tự hành động được","tool_calls: model yêu cầu, framework chạy"],["Lệnh gọi độc lập làm tăng độ trễ","Thực thi song song"],["API phi trạng thái quên lần gọi #1","Gửi lại toàn bộ lịch sử, liên kết bằng tool_call_id"],["Khi nào dừng","Không có tool_calls là câu trả lời cuối"],["Vòng lặp có thể chạy mãi","Vòng while với max_iterations"],["Phần nào cố định, phần nào dài thêm","Prefix tĩnh + quỹ đạo ngày càng dài"]]
+   }
+  }
+ ]
+}

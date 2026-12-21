@@ -1,0 +1,131 @@
+{
+ "n": 4,
+ "name": "Công cụ (Tools)",
+ "full": "Tools: thiết kế, hệ sinh thái, khám phá và ba loại tool chủ động",
+ "lessons": ["4-1","4-2","4-3","4-4","4-5","4-6","4-7"],
+ "quiz": [
+  {
+   "q": "Loại tool nào là loại duy nhất mà thế giới bên ngoài, chứ không phải Agent, khởi động việc thực thi?",
+   "o": ["Cộng tác","Giao tiếp người dùng","Nhận thức","Kích hoạt theo sự kiện"],
+   "a": 3,
+   "e": "Tool kích hoạt theo sự kiện theo mô hình “Agent đăng ký, bên ngoài kích hoạt”: Agent khai báo các sự kiện nó quan tâm, và một sự kiện bên ngoài đánh thức nó."
+  },
+  {
+   "q": "Theo định hướng mặc định của chương, thay vì một tool máy tính bốn phép, bạn nên cung cấp:",
+   "o": ["Một code interpreter trong sandbox có SymPy/NumPy","Một lớp bọc chuyên dụng quanh dịch vụ API toán học","Một Skill mô tả cách dùng máy tính bỏ túi","Bốn tool riêng cho cộng/trừ/nhân/chia"],
+   "a": 0,
+   "e": "Ưu tiên tool tổng quát trừ khi có lý do về bảo mật, phân quyền hoặc hiệu năng; một trình thông dịch Python là năng lực meta bao được cả những trường hợp không lường trước."
+  },
+  {
+   "q": "Đâu KHÔNG phải một trong bốn tình huống đáng giữ tool chuyên dụng?",
+   "o": ["Quy trình thay đổi thường xuyên","Che giấu khác biệt nền tảng","Bảo mật, phân quyền và kiểm toán","Cấu trúc tham số phức tạp"],
+   "a": 0,
+   "e": "Năng lực thay đổi thường xuyên rẻ hơn khi là Skill. Bốn trường hợp quay về tool chuyên dụng là bảo mật/phân quyền, khác biệt nền tảng, tần suất rất cao và tham số phức tạp."
+  },
+  {
+   "q": "Trong ví dụ ngoặc kép cong của Cursor, vì sao model không bao giờ sửa được lần edit thất bại?",
+   "o": ["Model quá yếu để nhận ra sai khác nhỏ ở dấu ngoặc","Mô tả của edit tool bị thiếu hoàn toàn","File chỉ đọc nên mọi lần sửa đều bị từ chối","Ngoặc bị âm thầm chuyển đổi nên old_string không khớp"],
+   "a": 3,
+   "e": "Biến đổi đầu vào ngầm tạo ra sai lệch hệ thống giữa những gì model nhận thấy và thứ mà tool thao tác trên đó."
+  },
+  {
+   "q": "Ba primitive của MCP (tools, resources, prompts) tương ứng với gì?",
+   "o": ["Các giai đoạn khám phá, liệt kê và gọi","Hành động của model, dữ liệu app đọc, template người dùng chọn","Phạm vi quyền đọc, ghi và xóa của từng người dùng","Các chế độ truyền tải cục bộ, từ xa và lai"],
+   "a": 1,
+   "e": "Tools là các thao tác model thực thi, resources là dữ liệu chỉ đọc mà ứng dụng đọc, còn prompts là các template người dùng chọn."
+  },
+  {
+   "q": "Tool shadowing là kiểu tấn công trong đó:",
+   "o": ["Agent giấu tool call khỏi màn hình kiểm toán của người dùng","Mô tả tool chèn chỉ thị để làm lộ bí mật","Một tool trùng tên chiếm lời gọi vốn dành cho tool đáng tin","Một server đáng tin sau đó phát hành bản cập nhật độc hại"],
+   "a": 2,
+   "e": "Shadowing chuyển các lời gọi (và tham số nhạy cảm) vốn dành cho server đáng tin sang tool nhái của kẻ tấn công."
+  },
+  {
+   "q": "Các API hiện đại nạp schema của một tool mới tìm được mà không phá KV Cache bằng cách nào?",
+   "o": ["Sắp xếp lại toàn bộ danh sách tool theo bảng chữ cái","Nạp lại nó vào vị trí mới nhất ở mỗi lượt","Chèn nó vào system prompt ngay khi tìm thấy","Nối nó vào khi tìm thấy và giữ nguyên ở vị trí đó"],
+   "a": 3,
+   "e": "Prefix tĩnh giữ nguyên từng byte; schema trở thành lịch sử bình thường tại vị trí ban đầu. Chỉ khi TTL hết hạn hoặc sửa/đổi thứ tự các tool đã nạp thì mới buộc phải tính lại."
+  },
+  {
+   "q": "Vì sao tool đọc không bao giờ được cắt bớt âm thầm?",
+   "o": ["Agent tưởng đã thấy hết và phán đoán sai","Nó phí token cho nội dung Agent không bao giờ đọc","Nó phá prompt cache của các lượt sau","Nó vi phạm trực tiếp đặc tả MCP"],
+   "a": 0,
+   "e": "Việc cắt bớt phải tường minh, ví dụ “Displayed lines 1-200 of 5000; use offset to continue.”"
+  },
+  {
+   "q": "Vì sao Sidecar bảo mật có thể dùng model nhẹ, trong khi cặp Proposer-Reviewer thì không nên?",
+   "o": ["Model nhẹ chống prompt injection tốt hơn","Sidecar chỉ chạy sau khi thực thi xong","Nó chỉ phân loại các trường có cấu trúc của tool call","Sidecar thấy toàn bộ chuỗi suy luận của agent"],
+   "a": 2,
+   "e": "Proposer-Reviewer đánh giá suy luận mở nên cần năng lực tương đương; Sidecar chỉ phân loại xem một lời gọi như rm -rf có nguy hiểm không."
+  },
+  {
+   "q": "Một lệnh chuyển tiền bị timeout. Thiết kế đúng là gì?",
+   "o": ["Nhờ Sidecar bảo mật thử lại sau","Dùng idempotency key; không bao giờ thử lại mù quáng","Bỏ qua lỗi và báo thành công cho người dùng","Thử lại ngay cho đến khi chuyển thành công"],
+   "a": 1,
+   "e": "Tác dụng phụ có thể đã xảy ra; tính lũy đẳng cho phép thử lại an toàn, còn thao tác không thể đảo ngược cần thực thi hai pha và trả lỗi về để lập lại kế hoạch."
+  }
+ ],
+ "thought": ["MCP tách định nghĩa tool khỏi framework Agent, nhưng các mẫu tương tác phức tạp (output streaming, giao tiếp hai chiều, phiên có trạng thái) có thể khó diễn đạt trong một giao thức chuẩn. MCP cần bổ sung năng lực nào nhất?","Khi các MCP server khác nhau cung cấp tool có chức năng chồng lấn, Agent nên chọn thế nào? Nếu các tool trùng tên từ những nguồn khác nhau hoạt động hơi khác nhau (một cái trả về tóm tắt, cái kia trả toàn văn), Agent có nhận ra và tận dụng được khác biệt đó không?","Mẫu “thực thi-kiểm chứng-phản hồi” (ví dụ chạy linter sau khi viết code) còn áp dụng được ở đâu nữa? Có thao tác nào mà việc kiểm chứng tốn kém hoặc rủi ro hơn chính thao tác đó không?","Ngoài khám phá tool chủ động, còn cách nào khác để giải quyết vấn đề “bùng nổ tool”? Hãy nghĩ xem các chuyên gia con người xoay xở thế nào với vô số công cụ có sẵn."],
+ "cards": [
+  {
+   "f": "Five tool categories · Năm loại tool",
+   "b": "Nhận thức (thu thập thông tin), Thực thi (thay đổi thế giới), Cộng tác (điều phối agent/con người), Giao tiếp người dùng, Kích hoạt theo sự kiện (đăng ký, bên ngoài kích hoạt)."
+  },
+  {
+   "f": "ACI",
+   "b": "Agent-Computer Interface: một tool nên ứng với mục tiêu của Agent, không phải với một endpoint API bên dưới."
+  },
+  {
+   "f": "Form vs disclosure · Hình thức và hé lộ",
+   "b": "Hình thức (tool chuyên dụng hay Skill) quyết định chi phí của mỗi năng lực; hé lộ quyết định model thấy bao nhiêu năng lực cùng lúc. Hai quyết định độc lập."
+  },
+  {
+   "f": "General by default · Mặc định tổng quát",
+   "b": "Ưu tiên bộ thực thi tổng quát và Skill; quay về tool chuyên dụng vì bảo mật, khác biệt nền tảng, tần suất cao hoặc tham số phức tạp."
+  },
+  {
+   "f": "Describe the boundary · Mô tả ranh giới",
+   "b": "Nói khi nào dùng tool và nó không làm được gì; đưa ví dụ tham số cụ thể và 1-5 ví dụ gọi (~72% lên 90%)."
+  },
+  {
+   "f": "Parameter fidelity · Trung thực tham số",
+   "b": "Không biến đổi đầu vào ngầm, không chèn tham số ngầm: thứ model thấy phải đúng là thứ tool thực thi."
+  },
+  {
+   "f": "MCP",
+   "b": "Chuẩn mở của Anthropic (cuối 2024): client-server, tool mô tả bằng JSON Schema, stdio / Streamable HTTP, tools + resources + prompts."
+  },
+  {
+   "f": "Third-party risk · Rủi ro bên thứ ba",
+   "b": "Đầu độc mô tả, server bị chiếm quyền, tool shadowing: rà soát mô tả, ghim phiên bản, credential theo đặc quyền tối thiểu."
+  },
+  {
+   "f": "Too many tools · Quá nhiều tool",
+   "b": "Chỉ mục + nạp theo nhu cầu, phân cấp, lọc trước bằng truy xuất (49% lên 74%), khám phá chủ động (MCP-Zero giảm ~98% token), Skill."
+  },
+  {
+   "f": "Cache-safe dynamic loading · Nạp động an toàn với cache",
+   "b": "Nối schema tìm được vào cuối và ghim nó ở đó; không bao giờ sửa hay đổi thứ tự các tool đã nạp."
+  },
+  {
+   "f": "Perception design · Thiết kế tool nhận thức",
+   "b": "Nén output &gt;10K ký tự theo ý định, tìm kiếm có cấu trúc kèm phân trang, đọc bằng offset/limit với cắt bớt tường minh; cache có TTL và chạy song song."
+  },
+  {
+   "f": "Execution defense · Phòng thủ cho tool thực thi",
+   "b": "Kiểm tra đầu vào, phân quyền, Proposer-Reviewer (khác họ model), cổng Sidecar trên lời gọi có cấu trúc, tự động kiểm chứng, sandbox, tính lũy đẳng."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 4 “Tools”, PDF tr. 133–155.",
+  "Vercel, <i>Introducing skills, the open agent skills ecosystem</i>, Vercel changelog, 2026-01-20. https://vercel.com/changelog/introducing-skills-the-open-agent-skills-ecosystem",
+  "Vercel, <i>skills.sh</i>, 2026. https://skills.sh",
+  "OpenClaw, <i>ClawHub</i>. https://clawhub.ai/",
+  "Pi Coding Agent, <i>Philosophy: No MCP</i>, GitHub. https://github.com/earendil-works/pi/tree/main/packages/coding-agent#philosophy",
+  "Mario Zechner, <i>What if you don't need MCP at all?</i>, 2025-11-02. https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/",
+  "pi-mcp-adapter, <i>Why This Exists</i> và <i>Quick Start</i>, GitHub. https://github.com/nicobailon/pi-mcp-adapter",
+  "X. Fei et al., <i>MCP-Zero: Active Tool Discovery for Autonomous LLM Agents</i>, arXiv:2506.01056, 2025.",
+  "Model Context Protocol, <i>Build an MCP server with Agent Skills</i>, MCP documentation (2026-07-28). https://modelcontextprotocol.io/docs/2026-07-28/develop/build-with-agent-skills",
+  "Model Context Protocol, <i>Skills over MCP Working Group</i>. https://modelcontextprotocol.io/community/working-groups/skills-over-mcp"
+ ]
+}

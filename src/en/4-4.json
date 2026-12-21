@@ -1,0 +1,215 @@
+{
+ "id": "4-4",
+ "m": 4,
+ "t": "Too Many Tools: Organize &amp; Discover",
+ "sub": "Past a hundred tools even the best models pick wrong. Show less, and let the Agent ask for the rest.",
+ "min": 18,
+ "lv": "Advanced",
+ "pg": "140-145",
+ "chips": [["Context eaten by 5 servers","~30%"],["Opus 4 w/ retrieval","49% to 74%"],["MCP-Zero token cut","~98%"],["Cache hit (optimized)","~95%"]],
+ "learn": ["Why tool scale hurts accuracy, tokens and the KV Cache","On-demand index loading, hierarchical categories and retrieval pre-filtering","Proactive tool discovery (MCP-Zero, tool search tools) with two-level matching","How to load tools dynamically without breaking the KV Cache","Why Skills make progressive disclosure the default"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","notices capability gap"],
+   "skills": ["Skill Catalog","names + descriptions"],
+   "disc": ["discover_tools","tool search meta-tool"],
+   "l1": ["Layer 1","server match"],
+   "l2": ["Layer 2","tool match"],
+   "idx": ["Embedding\nIndex","built offline"],
+   "ctx": ["Context","static prefix + tail"]
+  },
+  "e": {
+   "e_need": "declare need",
+   "e_l12": "top-1 server",
+   "e_inject": "append schemas",
+   "e_ctx_agent": "sees",
+   "e_skills": "read on demand"
+  },
+  "g": {"g_match":"HIERARCHICAL MATCHING"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "When the tool library becomes the problem",
+   "b": ["Form (4.2) asked what shape a capability takes; this section asks how many the model should see at once. Past a hundred tools, even the most advanced models start picking the wrong one. Flattening them into the context also burns tokens, and every change to the tool set breaks the KV Cache.","Three layers of answer, each more on-demand: hierarchical organization and on-demand loading; proactive tool discovery; and Skills, which treat tools as reference material to look up."],
+   "key": "Scale alone hurts correctness. The tool library itself must be designed.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"100+ tools?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Index",
+   "t": "Expose only an index",
+   "p": "Five MCP servers can use nearly 30% of a 200K window before the conversation even starts.",
+   "b": ["Just five MCP servers can add tens of thousands of tokens of tool definitions, nearly 30% of a 200K context window, before the conversation starts.","Cursor's mitigation: sync tool descriptions to a folder; the Agent sees only an index of tool names by default and queries specific definitions when needed. A/B testing showed a 46.9% reduction in total tokens for MCP tool tasks."],
+   "cv": ["~30%",null,null,null],
+   "gs": {
+    "a": ["ctx","e_ctx_agent"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"index only: -46.9%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Pi Agent",
+   "t": "Pi: MCP compatibility without MCP bloat",
+   "p": "Can an Agent stay MCP-compatible without paying for every MCP definition at startup?",
+   "b": ["Pi Coding Agent deliberately leaves MCP out of its core. It recommends packaging capabilities as CLI tools with READMEs loaded on demand through Skills, with MCP available through an extension.","The community extension pi-mcp-adapter shows the middle ground: the model sees one proxy tool of about 200 tokens, discovers backend tools on demand via “search → inspect definition → call,” and doesn't even start an MCP server until first use."],
+   "key": "Using MCP as the protocol and exposing every MCP definition at startup are separate decisions.",
+   "gs": {
+    "a": ["agent","ctx"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Hierarchy",
+   "t": "Organize by information source",
+   "p": "A flat list of hundreds of tools gives the model no structure for finding the right group.",
+   "b": ["With hundreds of tools, a hierarchy beats a flat list. Categorize by information source type and state the structure in the system prompt so the LLM can jump to the right group.","Search tools actively find information (web, knowledge base, file search). Read tools extract from known locations (web pages, documents, database queries). Parse tools process unstructured data (OCR, video analysis, transcription). Query tools access structured sources (weather API, stock API, public databases)."],
+   "gs": {
+    "a": ["ctx"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Search: web_search, kb_search, find_file","Read:   fetch_url, read_document, db_query","Parse:  image_ocr, analyze_video, transcribe","Query:  weather_api, stock_api, public_db"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Pre-filter",
+   "t": "Retrieval-based pre-filtering",
+   "p": "Injecting every definition wastes tokens and interferes with tool selection.",
+   "b": ["Instead of injecting every definition, shortlist candidates by semantic similarity first and inject only those. Flattening hundreds of tools wastes tokens and interferes with decisions.","Anthropic's experiments showed this on-demand retrieval raised Opus 4's tool-use benchmark accuracy from 49% to 74%."],
+   "cv": [null,"74%",null,null],
+   "gs": {
+    "a": ["idx","ctx"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"49% to 74%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Proactive",
+   "t": "From passive selection to active discovery",
+   "p": "Pre-filtering matches once against the initial query, but new needs appear mid-task.",
+   "b": ["Pre-filtering matches once, against the initial query. But “debug the file” may need file access, code analysis and command execution that nobody foresees at the start.","Proactive discovery: when the Agent hits a gap mid-task, it states the need in natural language and the system injects matching tools. MCP-Zero preloads no schemas; the Agent emits requests like “GitHub server: search repositories and return metadata,” and over about 2,800 tools it used roughly 98% fewer tokens than full injection. The common engineering version keeps a few basic tools plus a tool search tool, such as Anthropic's Tool Search Tool in the Claude API."],
+   "cv": [null,null,"~98%",null],
+   "gs": {
+    "a": ["agent","disc","e_need"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"need contributor stats"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "2 levels",
+   "t": "Two-level matching: server, then tool",
+   "p": "Matching one need directly against thousands of tools is slow and noisy.",
+   "b": ["MCP groups tools by server, like apps on a phone, so matching runs in two layers. For “I need contributor statistics for a GitHub repo”: Layer 1 scores GitHub 0.92, File System 0.31, Finance 0.23, ArXiv 0.18, Weather 0.15 and picks GitHub. Layer 2 searches GitHub's 26 tools: list_contributors 0.89, get_repo_stats 0.85, get_commit_history 0.67, search_repositories 0.41, create_issue 0.12, and returns the top 3.","This shrinks thousands of tools to dozens of servers × dozens of tools, built on an offline, incrementally updated embedding index. If both layers fall below threshold, return an explicit “not found” so the Agent can rephrase, improvise with basic tools, or create a new tool (Chapter 9)."],
+   "gs": {
+    "a": ["disc","l1","l2","e_l1","e_l12","idx","e_idx1","e_idx2"],
+    "d": [],
+    "m": [],
+    "bd": {"l1":"GitHub 0.92","l2":"list_contributors 0.89"}
+   },
+   "s": {"sc":"bars","items":[{"n":"L1 · GitHub","v":0.92,"t":"0.92","c":"ae"},{"n":"L1 · File System","v":0.31,"t":"0.31","c":"mu"},{"n":"L1 · Finance","v":0.23,"t":"0.23","c":"mu"},{"n":"L1 · ArXiv","v":0.18,"t":"0.18","c":"mu"},{"n":"L1 · Weather","v":0.15,"t":"0.15","c":"mu"},{"n":"L2 · list_contributors","v":0.89,"t":"0.89","c":"bl"},{"n":"L2 · get_repo_stats","v":0.85,"t":"0.85","c":"bl"},{"n":"L2 · get_commit_history","v":0.67,"t":"0.67","c":"bl"},{"n":"L2 · search_repositories","v":0.41,"t":"0.41","c":"mu"},{"n":"L2 · create_issue","v":0.12,"t":"0.12","c":"mu"}],"max":1,"cap":"Layer 1 picks the top server (GitHub); Layer 2 returns the top 3 of its 26 tools."}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "KV Cache",
+   "t": "Dynamic loading vs the KV Cache",
+   "p": "Loading a newly discovered tool into the system prompt invalidates the whole cache.",
+   "b": ["Naive: put every schema (~50K tokens) in the system prompt; each newly loaded tool invalidates the whole cache, giving about 0% hit rate and recomputing 50K tokens each time. Optimized: a fixed ~2K-token system prompt (role, rules, core tools), a ~200-token status bar listing available tool names, and the new schema appended at the end of the context. Hit rate is about 95%.","This is now built in: the OpenAI Responses API has tool_search and defer_loading: true (schemas appended as tool_search_output); Claude Code defers MCP tools by default via tool_reference blocks; Codex CLI's tool_search (BM25) is always on."],
+   "ch": [["-","Schemas in static prefix: ~0% cache hits"],["+","Append schema at tail: ~95% cache hits"]],
+   "cv": [null,null,null,"~95%"],
+   "gs": {
+    "a": ["l2","ctx","e_inject"],
+    "d": [],
+    "m": [],
+    "bd": {"ctx":"prefix unchanged"}
+   },
+   "s": {"sc":"ba","al":"Naive","a":"Every schema (~50K tokens) in the system prompt; each new tool invalidates the whole cache.","at":["~0% cache hits","recompute 50K tokens"],"bl":"Optimized","b":"Fixed ~2K-token system prompt, ~200-token status bar, new schema appended at the end.","bt":["~95% cache hits","incremental ~200 tokens"]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Pinned",
+   "t": "Pinned where first injected",
+   "p": "After discovery, where should a schema stay so later turns keep hitting the cache?",
+   "b": ["“Appended at the end” happens only on the turn of discovery. Afterwards the schema stays fixed in the trajectory, later messages are appended after it, and it is served from cache as ordinary history. Re-injecting it at the newest end each turn would defeat the cache.","Only two things force recomputation: the prompt cache TTL expiring (recomputes the whole prefix), and modifying, removing or reordering already-loaded tools (invalidates from that point). So tool definitions no longer have to sit at the front, but the model must be post-trained to understand definitions scattered through the context."],
+   "key": "Never remove or reorder tools already loaded; the cache is invalid from the change onward.",
+   "gs": {
+    "a": ["ctx","e_ctx_agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 4-1",
+   "t": "Experiment 4-1: discovery for a 4B model",
+   "p": "Given over 50K tokens of schemas, a 4B model picks the wrong tools or forgets them.",
+   "b": ["Qwen3-4B accesses 120+ tools on cross-domain tasks such as Apple stock price + news analysis, arXiv search + download, and GitHub contributor stats + visualization. Control: all schemas injected at once (over 50K tokens). The 4B model may pick Web Search instead of Yahoo Finance or forget tools.","Experiment: the system prompt keeps only web_search, code_interpreter and discover_tools; discover_tools returns 3-5 candidates by embedding similarity; schemas are appended as a user message and the status bar updated. Expected: big gains in accuracy and completion, keeping small models usable with hundreds of tools."],
+   "gs": {
+    "a": ["agent","disc","e_need","l1","l2","e_inject"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Aspect","Control group","Experiment group"],"r":[["System prompt","All 120+ schemas at once (over 50K tokens)","Only web_search, code_interpreter, discover_tools"],["Getting a tool","Pick from the full list","discover_tools returns 3-5 candidates by embedding similarity"],["New schemas","None: everything is preloaded","Appended as a user message; status bar updated"],["Outcome","✗ May pick Web Search over Yahoo Finance, or forget tools","✓ Expected: big gains in accuracy and completion"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Skills",
+   "t": "Skills: discovery as on-demand lookup",
+   "p": "Discovery machinery needs an embedding index, KV Cache management and training for weaker models.",
+   "b": ["The declare-match-inject machinery needs an offline embedding index, KV Cache management and training for weaker models. Skills drop the premise that every tool is a formal definition. At startup the Agent sees a thin catalog (a few hundred tokens of names and descriptions), reads a sub-skill only when the context calls for it, then follows references down to scripts or sub-documents.","This is how people use a handbook: follow the index and look up the entry you need. Dedicated tools need a whole retrieval layer (index, meta-tool, namespaces, tool_search/tool_reference) to match this; Skills get progressive disclosure by default. MCP is also moving toward delivering skills over MCP."],
+   "key": "Skills turn “which tool do I pick” into “which reference do I look up,” with no embedding infrastructure.",
+   "gs": {
+    "a": ["skills","e_skills","agent"],
+    "d": [],
+    "m": ["l1","l2","idx"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: three layers of on-demand",
+   "b": ["1) Hierarchical organization and on-demand loading: an index instead of every schema (-46.9% tokens), categories, retrieval pre-filtering (49% to 74%). 2) Proactive discovery: the Agent declares gaps mid-task, two-level server/tool matching, schemas appended to keep the cache warm. 3) Skills: a thin catalog with progressive disclosure built in.","Next, the concerns specific to each proactive category, starting with perception tools."],
+   "gs": {
+    "a": ["ctx","disc","skills"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["100+ tools: wrong picks, tokens, cache","Design the tool library itself"],["Definitions eat ~30% of the window","Expose only an index (−46.9%)"],["Flat list of hundreds","Organize by information source"],["Every definition injected","Retrieval pre-filtering (49% → 74%)"],["Needs appear mid-task","Proactive discovery (tool search)"],["Thousands of tools to match","Two levels: server, then tool"],["New tools break the cache","Append schemas at the tail; pin them"],["Heavy discovery infrastructure","Skills: thin catalog, look up on demand"]]
+   }
+  }
+ ]
+}

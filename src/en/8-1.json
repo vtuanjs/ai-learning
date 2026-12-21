@@ -1,0 +1,202 @@
+{
+ "id": "8-1",
+ "m": 8,
+ "t": "The Four Training Stages",
+ "sub": "Pre-training builds the library, Mid-training fills the gaps, SFT teaches the protocol, RL refines the policy.",
+ "min": 16,
+ "lv": "Intermediate",
+ "pg": "274-280",
+ "chips": [["Stages","4"],["SFT data","1K–tens of K"],["RL cost vs SFT","10s–100s ×"],["LoRA params","1-5%"]],
+ "learn": ["What Pre-training, Mid-training, SFT and RL each optimize and what they cost","Why SFT is mathematically the same task as pre-training (plus loss masking)","The two preconditions for RL: format support and capability support (pass@k)","Why SFT tends to memorize and RL tends to generalize in controlled experiments"],
+ "gt": {
+  "n": {
+   "pre": ["Pre-training","predict next token"],
+   "mid": ["Mid-training","target distribution"],
+   "sft": ["SFT","imitate demos"],
+   "rl": ["RL","maximize reward"],
+   "agent": ["Agent LLM","the brain"],
+   "web": ["Internet text","trillions of tokens"],
+   "dom": ["Domain corpus","+ retention data"],
+   "demo": ["Demo pairs","input → output"],
+   "env": ["Env + reward","trial and error"]
+  },
+  "e": {"e3":"format ok","d4":"reward"},
+  "g": {"g1":"FOUNDATION","g2":"BEHAVIOR SHAPING"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "One model, several different gaps",
+   "b": ["A freshly pre-trained model is erudite but not user-friendly: ask it a question and it may continue with more questions. A model that can barely read Korean cannot be fixed by teaching it how to answer. A model fine-tuned on limited demonstrations that treated J/Q/K as 10 loses performance when those values change at test time.","Each failure sits in a different place: the foundation, the protocol, or the policy. Training that targets the wrong one wastes money, and the stages differ in cost by orders of magnitude."],
+   "key": "Before training anything, ask which gap you are filling and which stage's signal can fill it.",
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"which gap?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "The map",
+   "t": "The four-stage map",
+   "p": "Capability has to be baked into the weights, but foundation, protocol and policy need different data, objectives and costs.",
+   "b": ["This chapter turns to the “brain” of the formula and asks how capability gets baked into the weights. Modern capability development can usually be divided into four parts: Pre-training lays the general foundation, Mid-training fills knowledge and capability gaps on the target distribution, and SFT and RL shape behavior according to output requirements and task objectives.","The analogy: Pre-training is a general education, Mid-training is intensive study of specialist textbooks, SFT is a teacher demonstrating solution conventions, and RL is working problems yourself and refining your approach from the outcomes."],
+   "key": "Two threads run through the chapter: in its controlled experiments “SFT memorizes, RL generalizes”, and data and environment matter more than algorithms.",
+   "gs": {
+    "a": ["pre"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Pre-training","General education: lays the general foundation"],["Mid-training","Specialist textbooks: fills knowledge and capability gaps"],["SFT","A teacher demonstrates solution conventions"],["RL","Work problems yourself, refine from the outcomes"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Pre-train",
+   "t": "Pre-training: predict the next token",
+   "p": "A model starts with no language, facts or reasoning at all: where does the foundation come from?",
+   "b": ["Show the model the start of a text and have it guess the next token: given “The capital of China is”, it should assign high probability to “Beijing”. The gap between guess and truth is the loss; repeating this over trillions of tokens forces the model to digest grammar, facts, logic and basic reasoning.","The key idea to carry forward: the model’s output is a probability distribution over the vocabulary, and training is adjusting that distribution. The four stages differ only in what is desired and what signal defines it. After pre-training the model is erudite but not user-friendly — ask a question and it may continue with more questions."],
+   "key": "Pre-training is the most expensive step (often tens of millions of dollars) and the foundation of every later capability.",
+   "gs": {
+    "a": ["pre","web","d1"],
+    "d": [],
+    "m": [],
+    "bd": {"pre":"$$$$"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Mid-train",
+   "t": "Mid-training: continue on the target data",
+   "p": "The base model never learned the target language or domain, and teaching it how to answer cannot fix that.",
+   "b": ["If a model can barely read Korean, does not know an enterprise’s internal protocols, or never formed the code and long-context representations a task needs, teaching it “how to answer” cannot fix that. Mid-training keeps the next-token objective but narrows the data to the target domain and mixes in general retention data to control forgetting.","It is also called Continued Pre-training (CPT), Domain-Adaptive (DAPT) or Task-Adaptive (TAPT) pre-training. Unlike SFT, it usually computes loss over whole documents, so it absorbs large, interconnected bodies of knowledge; a small QA SFT set only reinforces a few access paths."],
+   "key": "Prefer Mid-training for large, stable domain knowledge; prefer RAG when knowledge must stay updateable and traceable.",
+   "gs": {
+    "a": ["mid","dom","d2","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "SFT",
+   "t": "SFT = next-token prediction, new data",
+   "p": "A pre-trained model is fluent but continues questions instead of answering them in the required format.",
+   "b": ["Mathematically SFT and pre-training are the same task and minimize the same loss. Only two things differ: the data is curated “user question → ideal answer” pairs, and the loss is computed only on the response (loss masking) — question tokens are masked so the model learns how to answer, not how to ask.","Because SFT maximizes the probability of every token in the labeled response, it is extremely sample-efficient for fixed formats (a few thousand examples suffice) but can overfit surface patterns when coverage is thin. It encodes protocol knowledge — format, style, process — not large amounts of factual knowledge."],
+   "gs": {
+    "a": ["sft","demo","d3","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"loss on answer"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["sample = [Q Q Q Q | A A A A A]","loss_mask = [0 0 0 0 | 1 1 1 1 1]","loss = -sum(mask * log P(token))"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "LoRA",
+   "t": "LoRA: the default cost saver",
+   "p": "Full fine-tuning stores gradients and optimizer states for billions of parameters and risks catastrophic forgetting.",
+   "b": ["Full fine-tuning must store gradients and optimizer states for billions of parameters. LoRA freezes the original weights and attaches a small low-rank “patch” with only 1%–5% of the parameters, approaching full fine-tuning quality while perturbing the base model less, which lowers the risk of catastrophic forgetting.","Validated rules of thumb: apply LoRA to all major weight matrices, especially the MLP layers (attention-only costs accuracy); use a learning rate about 10× that of full fine-tuning; use rank 64–256 for SFT, but rank 8–32 or even 1 for RL, since each RL round carries little information. One inference server can host many adapters for multi-tenant service."],
+   "key": "The book treats LoRA as the default engineering choice for every post-training method.",
+   "gs": {
+    "a": ["sft"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"LoRA r=64-256"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "SFT vs RL",
+   "t": "SFT vs RL: different objectives",
+   "p": "SFT demos taught J/Q/K = 10 and accuracy fell when the values changed: which objective transfers better?",
+   "b": ["SFT maximizes the likelihood of the labeled answer; RL maximizes expected reward. In GeneralPoints the limited SFT demonstrations treated J/Q/K as 10, and performance fell when those values changed at test time; RL’s strategy of recomputing the answer transferred better out-of-distribution.","SFT: token-level supervision, high sample efficiency, stable and fast. RL: policy-generated trajectories plus scalar rewards, often tens to hundreds of times the cost of SFT, prone to oscillation. A biased reward can make RL overfit too — the slogan is a measured result, not a law."],
+   "key": "SFT is best for solidifying format/style/process; RL for generalizing to new scenarios and exploring better strategies.",
+   "cv": [null,null,"10s–100s ×",null],
+   "gs": {
+    "a": ["sft","rl","agent","e4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Dimension","SFT","RL"],"r":[["Objective","Maximize likelihood of the labeled answer","Maximize expected reward"],["Signal","Token-level supervision","Policy-generated trajectories + scalar rewards"],["Efficiency and cost","High sample efficiency","Often tens to hundreds of times the cost of SFT"],["Stability","Stable and fast","Prone to oscillation"],["GeneralPoints","⚠ Demos treated J/Q/K as 10; fell when values changed","✓ Recomputing the answer transferred better OOD"],["Best for","Solidifying format, style, process","Generalizing to new scenarios, exploring strategies"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Modes",
+   "t": "Mass-covering vs mode-seeking",
+   "p": "Why do SFT and RL leave differently shaped output distributions, and how does post-training shape when a model acts?",
+   "b": ["A question admits several families of good answers, each a “mode”. Maximum-likelihood SFT tends to be mass-covering: it spreads probability over every mode seen in demonstrations. RL with the common reverse-KL constraint tends to be mode-seeking: it concentrates mass on a few high-reward modes.","Post-training also shapes when a model acts. GPT-family coding models may read more of a repository before editing; Claude-family models may localize from fewer files, implement, then use test feedback. That is a policy in the parameters weighing “read one more file” against “submit and validate”; Experiment 7-9 shows the behavior moves with the model inside an identical harness."],
+   "gs": {
+    "a": ["sft","rl"],
+    "d": [],
+    "m": [],
+    "bd": {"sft":"cover modes","rl":"seek modes"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Online",
+   "t": "What online feedback adds",
+   "p": "SFT's direct signal comes only from recorded demos: what extra opportunities does online feedback give RL?",
+   "b": ["First, RL can evaluate candidates beyond a fixed demo set — SimpleVLA-RL discovered a “push-cut” action absent from human demonstrations. Second, it exploits tasks where verification is easier than generation: math can be checked, code tested, proofs verified (the strength of RLVR, and the opening for reward hacking).","Third, it trains on states the current policy actually visits. Offline imitation suffers covariate shift: in specific settings worst-case error can grow roughly as T² with trajectory length, while online data aggregation can reduce it to about T. SFT studies an existing map; RL uses reward as a compass to explore routes beyond it."],
+   "key": "Many systems use SFT for a stable starting point, then add RL once reward and environment are trustworthy.",
+   "gs": {
+    "a": ["rl","env","d4"],
+    "d": [],
+    "m": [],
+    "bd": {"env":"push-cut found"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Beyond the demo set","p":"Evaluate candidates a fixed demo set lacks: SimpleVLA-RL found a “push-cut” action.","t":"good"},{"h":"Verify, don't generate","p":"Math checked, code tested, proofs verified: RLVR's strength, and an opening for reward hacking.","t":"bl"},{"h":"States the policy visits","p":"Offline, worst-case error can grow ~T² in specific settings; online aggregation, ~T.","t":"pu"}]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Preconds",
+   "t": "Before RL: format and capability support",
+   "p": "RL starts on a model that emits unparseable output or never succeeds, so the reward has nothing to amplify.",
+   "b": ["RL learns from rewards on the model’s own outputs, so two things must hold. Format support: if the task needs JSON or a tool call and the model emits unparseable text, the reward cannot tell success from failure — hence the familiar “SFT first, RL second”. Capability support: sample held-out tasks and measure pass@1 and pass@k.","If pass@1 is low but pass@k climbs with k, the good policy is in the distribution with too little mass — RL has something to amplify. If pass@k stays near zero, a GRPO group with only a 0/1 terminal reward will likely be all zeros, the within-group advantage vanishes, and you just wait ~1/p trials for luck. Then diagnose: missing knowledge → Mid-training; capability not expressible through the interface → SFT; partial progress → partial rewards or a curriculum."],
+   "key": "RL raises the probability of existing-but-unlikely success; it cannot create knowledge from an all-zero reward. A strong base (DeepSeek-R1-Zero) can skip SFT.",
+   "gs": {
+    "a": ["rl","env","d4","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"e3":"parseable?"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["pass@k = 1 - (1 - p)^k","p = 0.05, k = 16  -&gt;  pass@16 ≈ 0.56   # illustrative"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the map of the chapter",
+   "b": ["Pre-training (very high cost) teaches language and world knowledge; Mid-training (medium-high) fills domain and foundational gaps, usually with loss on every token; SFT (low, hours to days) installs instruction following and output protocols with loss only on the response; RL (high) learns transferable decision strategies by maximizing expected reward.","Before each transition ask what is missing: the foundation, the protocol, or the policy."],
+   "key": "Training = reshaping a probability distribution. The stages differ in what is desired and which signal defines it.",
+   "gs": {
+    "a": ["pre","mid","sft","rl","agent","e1","e2","e3","e4"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["No language, facts or reasoning","Pre-training: next-token prediction at scale"],["Missing domain, language or capability","Mid-training on target data + retention mix"],["Fluent but ignores format and instructions","SFT on (question → answer), loss on answer only"],["Full fine-tuning too costly, forgets","LoRA: low-rank patch, 1%–5% of parameters"],["Demos memorized, accuracy drops when rules change","RL maximizes expected reward; transfers better"],["Need strategies beyond the demo set","Online feedback: verify, explore, on-policy states"],["RL on unparseable output or pass@k ≈ 0","Check format and capability support first"]]
+   }
+  }
+ ]
+}

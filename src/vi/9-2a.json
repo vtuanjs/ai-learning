@@ -1,0 +1,187 @@
+{
+ "id": "9-2a",
+ "m": 9,
+ "t": "Bốn phương pháp: tri thức &amp; chỉ dẫn",
+ "sub": "Một thay đổi nên nằm ở đâu phụ thuộc vào cách năng lực được biểu diễn, chứ không phải kinh nghiệm đã tồn tại bao lâu.",
+ "min": 16,
+ "lv": "Trung cấp",
+ "pg": "326-332",
+ "chips": [["Nơi chứa cập nhật","4"],["Tỷ lệ đạt TAU2","12.3%"],["Thất bại do chuyển người","19/20"]],
+ "learn": ["Bốn nơi chứa (carrier) của tiến hóa và quy tắc để chọn giữa chúng","Cách chưng cất (distillation) các quỹ đạo (trajectory) đã đánh giá thành tài liệu kinh nghiệm (pipeline năm bước)","Khi nào kinh nghiệm xứng đáng được nâng thành Prompt hay Skill, và vì sao nó phải là một diff tối thiểu (minimal diff)","Bài học từ ca chuyển cho người (escalation) trong tau2-bench và Skill làm rõ yêu cầu"],
+ "gt": {
+  "n": {
+   "signal": ["Tín hiệu\nhọc","từ bộ kiểm chứng 9.1"],
+   "route": ["Ghi vào\nđâu?","cách biểu diễn"],
+   "know": ["Tri thức","Markdown / KB"],
+   "instr": ["Chỉ dẫn","Prompt / Skill"],
+   "prog": ["Chương trình","tool / Harness"],
+   "params": ["Tham số","SFT / chưng cất / RL"],
+   "cand": ["Bản vá\ntối thiểu","diff + nguồn gốc"],
+   "gate": ["Tập biên +\ntập giữ lại","cải thiện, không hồi quy"]
+  },
+  "e": {"e_rk":"dữ kiện","e_ri":"quy tắc","e_rp":"quy trình","e_rm":"ngầm ẩn","e_cg":"kiểm chứng"},
+  "g": {"g_car":"BỐN NƠI CHỨA"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Tín hiệu báo cần đổi, nhưng không nói đổi ở đâu",
+   "b": ["Tín hiệu học cho biết Agent nên thay đổi nhưng không cho biết thay đổi ở đâu. Căn cứ chính để chọn không phải là kinh nghiệm đã tồn tại bao lâu, mà là năng lực mục tiêu có thể được biểu diễn một cách tự nhiên bằng một phương tiện cụ thể hay không.","Câu hỏi đầu tiên: năng lực đó có thể được diễn đạt trọn vẹn dưới dạng dữ kiện, quy tắc ngôn ngữ hay chương trình không? Độ ổn định, chi phí và tần suất cập nhật quyết định cách triển khai, chứ không quyết định liệu về nguyên tắc nó có thể được tham số hóa hay không."],
+   "gs": {
+    "a": ["signal","route","e_sr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nơi chứa",
+   "t": "Bốn nơi chứa bổ trợ cho nhau",
+   "p": "Dữ kiện, quy tắc ngôn ngữ, quy trình và kỹ năng ngầm khác nhau về bản chất; không một phương tiện nào chứa tốt tất cả.",
+   "b": ["Tri thức (dữ kiện, kinh nghiệm, ngoại lệ): cập nhật nhanh, truy vết được, truy xuất theo nhu cầu, nhưng phụ thuộc vào việc truy xuất và áp dụng đúng. Prompt và Skill (nguyên tắc phán đoán diễn đạt được bằng ngôn ngữ): dễ diễn giải, kiểm soát được phạm vi, nhưng dễ phình to, xung đột hoặc bị bỏ qua.","Chương trình và Harness (quy trình tất định, ràng buộc cứng): kiểm thử được, ổn định, chạy rẻ, nhưng tốn công phát triển. Tham số model (tri giác, văn phong, chiến lược ngầm): khái quát hóa mạnh và chi phí suy luận thấp, nhưng chi phí cập nhật và hồi quy cao."],
+   "key": "Không phải một chiếc thang một chiều mà là bốn nơi chứa bổ trợ cho nhau: một đầu dễ cập nhật và truy vết được, đầu kia được nội hóa và rẻ khi suy luận.",
+   "gs": {
+    "a": ["know","instr","prog","params","e_rk","e_ri","e_rp","e_rm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Nơi chứa","Phù hợp với","Điểm mạnh","Giới hạn"],"r":[["Tri thức","Dữ kiện, kinh nghiệm, ngoại lệ","Cập nhật nhanh, truy vết được, truy xuất theo nhu cầu","Phụ thuộc vào truy xuất và áp dụng đúng"],["Prompt / Skill","Nguyên tắc phán đoán diễn đạt được bằng lời","Dễ diễn giải, kiểm soát được phạm vi","Dễ phình to, xung đột hoặc bị bỏ qua"],["Chương trình / Harness","Quy trình tất định, ràng buộc cứng","Kiểm thử được, ổn định, chạy rẻ","Tốn công phát triển"],["Tham số","Tri giác, văn phong, chiến lược ngầm","Khái quát hóa mạnh, chi phí suy luận thấp","Chi phí cập nhật và hồi quy cao"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Kết hợp",
+   "t": "Một năng lực, nhiều nơi chứa",
+   "p": "Một năng lực có buộc phải nằm trong đúng một nơi chứa không?",
+   "b": ["Một Agent hình ảnh y tế dựa vào tham số để nhận diện tổn thương, vào cơ sở tri thức để có hướng dẫn chuyên môn hiện hành, và vào code để tính chỉ số rủi ro. Một model chăm sóc khách hàng có giọng điệu tự nhiên nhờ hậu huấn luyện (post-training), có policy riêng của doanh nghiệp nhờ tri thức và Skill, và đảm bảo tuân thủ then chốt nhờ code phía server.","Việc quyết định thay đổi ở đâu chỉ tạo ra một đề xuất cập nhật; đề xuất đó vẫn phải qua kiểm chứng trước khi phát hành."],
+   "gs": {
+    "a": ["know","instr","prog","params"],
+    "d": [],
+    "m": [],
+    "bd": {"know":"hướng dẫn","prog":"điểm rủi ro","params":"tổn thương"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tri thức",
+   "t": "Tri thức: kinh nghiệm hành động",
+   "p": "Những bài học lặp lại qua các quỹ đạo sẽ mất đi nếu không được ghi thành “nên làm gì trong điều kiện nào”.",
+   "b": ["Dạng tiến hóa nhẹ nhất là sắp xếp kinh nghiệm lặp lại thành tài liệu truy xuất được. Nó dùng chung cách lưu trữ và truy xuất với Chương 3 nhưng khác ở nguồn: Chương 3 trích xuất “người dùng và thế giới như thế nào”; ở đây ta trích xuất “nên làm gì trong điều kiện nào” từ quỹ đạo hành động và kết quả.","“Hãng hàng không này yêu cầu đặt suất ăn đặc biệt trước 24 giờ” là tri thức miền. “Kiểm tra hạn chót đặt suất ăn đặc biệt trước khi đặt vé, để tránh phát hiện sau khi thanh toán rằng yêu cầu không thể đáp ứng” là kinh nghiệm hành động."],
+   "gs": {
+    "a": ["know","e_rk"],
+    "d": [],
+    "m": ["instr","prog","params"],
+    "bd": {"know":"làm gì khi nào"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ba lớp",
+   "t": "Ba lớp dữ liệu, hai giai đoạn",
+   "p": "Quỹ đạo thô quá dài và nhiễu để làm tri thức, và một lần thành công may mắn không được phép thay đổi Agent ngay lập tức.",
+   "b": ["Quỹ đạo thô quá dài và nhiễu để làm đơn vị tri thức. Hãy giữ ba lớp: quỹ đạo thô bất biến để kiểm toán; bản phân tích từng lần chạy kèm kết quả và bài học ứng viên; và so sánh, phân cụm, quy nạp xuyên quỹ đạo để tạo ra tài liệu Markdown hướng tới tương lai.","Một tài liệu chính thức thường nêu tình huống áp dụng, chiến lược khuyến nghị, cách làm bị cấm, ngoại lệ, nguồn bằng chứng và thời điểm kiểm chứng gần nhất. Giống User-as-Code ở Chương 3, bạn lưu giữ bằng chứng trước và dựng tri thức có thể thay đổi ở chế độ offline, để một lần thành công may mắn hay một sự cố mạng không thể thay đổi Agent ngay lập tức."],
+   "gs": {
+    "a": ["know"],
+    "d": [],
+    "m": ["instr","prog","params"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Chưng cất",
+   "t": "Chưng cất năm bước, kiểu GAIA",
+   "p": "Một hệ thống ngây thơ vector hóa bản tóm tắt ngay sau một lần thành công, coi suy ngẫm là bằng chứng.",
+   "b": ["Pipeline: (1) lưu giữ quỹ đạo và kết quả bất biến; (2) phân tích có cấu trúc từng lần chạy (loại tác vụ, năng lực, chiến lược, lỗi); (3) gộp theo họ tác vụ thành bảng bằng chứng gồm các lần chạy ủng hộ và mâu thuẫn; (4) chỉ nâng cấp các ứng viên vượt ngưỡng hỗ trợ (support threshold); (5) kiểm tra khả năng chuyển giao (transfer) trên các tác vụ không dùng khi chưng cất.","Trên GAIA (đề thi) chạy trong AWorld (phòng thi), một hệ thống ngây thơ vector hóa bản tóm tắt sau một lần thành công. Một hệ thống chặt chẽ hơn gắn nhãn các lần chạy bằng bộ kiểm chứng đáp án rồi so sánh các đường đi trong cùng một họ tác vụ: lần thành công cho chiến lược, lần thất bại cho thấy điều cần tránh, lần thành công một phần chỉ ra đoạn bị hỏng. Suy ngẫm kiểu Reflexion có thể đề xuất bài học, nhưng suy ngẫm không phải là bằng chứng."],
+   "key": "Chỉ nội dung nhất quán với kết quả môi trường, được nhiều quỹ đạo ủng hộ và cho thấy chuyển giao tích cực mới được đưa vào tài liệu kinh nghiệm chính thức.",
+   "gs": {
+    "a": ["know"],
+    "d": [],
+    "m": ["instr","prog","params"],
+    "bd": {"know":"ngưỡng hỗ trợ"}
+   },
+   "s": {"sc":"tline","items":[["Lưu giữ","Quỹ đạo và kết quả bất biến"],["Phân tích từng lần","Loại tác vụ, năng lực, chiến lược, lỗi"],["Gộp","Bảng bằng chứng theo họ tác vụ: lần chạy ủng hộ và mâu thuẫn"],["Nâng cấp","Chỉ ứng viên vượt ngưỡng hỗ trợ"],["Kiểm tra chuyển giao","Trên các tác vụ không dùng khi chưng cất"]],"hi":3}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Prompt",
+   "t": "Chỉ dẫn: system prompt learning",
+   "p": "Tri thức chỉ để tham khảo; một lỗi chiến lược lặp lại qua nhiều quỹ đạo cần một quy tắc quy định hành động.",
+   "b": ["Tri thức là tư liệu để tham khảo; Prompt và Skill quy định cách hành động. Chỉ nâng kinh nghiệm thành chỉ dẫn khi nhiều quỹ đạo bộc lộ cùng một lỗi chiến lược và lỗi đó có thể phát biểu rõ ràng. System Prompt áp dụng cho mọi tác vụ; Skill được nạp theo nhu cầu; Harness thực thi các ràng buộc cứng.","Karpathy gọi đây là System Prompt Learning: để lại một câu rõ ràng cho chính mình trong tương lai. DSPy, OPRO và GEPA tối ưu prompt offline theo lô. Trong production, nên ưu tiên một diff tối thiểu có nguồn gốc (provenance) và rollback nhanh, được kiểm tra trên tập biên (boundary set) đã gây ra lỗi (phải cải thiện) và một tập giữ lại (retention set) vốn đang chạy tốt (không được hồi quy)."],
+   "gs": {
+    "a": ["instr","cand","gate","e_ic","e_cg"],
+    "d": [],
+    "m": ["know","prog","params"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chuyển người",
+   "t": "tau2-bench: biến việc chuyển người thành quy tắc",
+   "p": "Với một model yếu hơn, Agent viễn thông thử lại rồi chuyển cho người sau lỗi tool ở 19 trên 20 tác vụ của tập suy ra.",
+   "b": ["Policy viễn thông của tau2-bench quy định việc chuyển cho người chỉ bằng hai nguyên tắc: chỉ chuyển khi yêu cầu nằm ngoài phạm vi của Agent, và hãy cố hết sức trước. Với một model yếu hơn, sau một lỗi tool, Agent thử lại rồi chuyển cho người; 19 trên 20 tác vụ trong tập suy ra (derivation set) kết thúc như vậy.","Một model đã quy nạp một số quy tắc thực thi được từ 19 quỹ đạo thất bại đó, nối vào cuối policy. Trên các tác vụ chuyển giao tách biệt, tỷ lệ đạt tăng từ 12.3% lên 19.3%, không làm hỏng tác vụ nào trước đó đã đạt. Việc vượt quyền gọi tool phía người dùng và các lệnh gọi thiếu tham số đều giảm khoảng 80% (Thí nghiệm 9-2)."],
+   "cv": [null,"19.3%",null],
+   "gs": {
+    "a": ["instr","cand","gate"],
+    "d": [],
+    "m": [],
+    "bd": {"gate":"0 hồi quy"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Policy gốc","v":12.3,"t":"12.3%","c":"mu"},{"n":"+ quy tắc do model quy nạp","v":19.3,"t":"19.3%","c":"ae"}],"max":25,"cap":"Tỷ lệ đạt trên tác vụ chuyển giao tách biệt (Thí nghiệm 9-2); không hỏng tác vụ nào đã đạt"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Bài học",
+   "t": "Quá trình suy ra quy tắc dạy ta điều gì",
+   "p": "Quy tắc do model quy nạp có thể bỏ sót ai chịu trách nhiệm, hoặc ghi thất bại đã quan sát vào đặc tả.",
+   "b": ["Bằng chứng quyết định quy tắc: chỉ có tóm tắt thất bại thì thu được “đừng tiếp tục gọi một tool cứ trả về cùng một lỗi”; thêm bảng kê tool nào của Agent, tool nào của người dùng thì thu được “kiểm tra mạng, SIM và APN thuộc về thiết bị của người dùng”. Quy tắc thứ hai xác định ai chịu trách nhiệm.","Model coi hành vi quan sát được là hành vi đúng: các quy tắc phiên bản đầu ghi “chuyển cho người sau ba lần gọi thất bại”, tức là ghi thất bại vào đặc tả, vì việc chuyển cho người luôn bị tính là thất bại. Và lỗi gốc thường đơn giản đến bất ngờ: Agent gọi tool tra cứu với tham số là “Vui lòng cung cấp số điện thoại của bạn” năm lần. Nó biết phải hỏi người dùng; nó chỉ gửi câu đó cho tool."],
+   "key": "Sản phẩm được suy ra không thể phát hành trực tiếp; chúng phải qua kiểm chứng độc lập với bất cứ thứ gì đã tạo ra chúng.",
+   "gs": {
+    "a": ["gate"],
+    "d": ["cand"],
+    "m": [],
+    "bd": {"cand":"quy tắc sai"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Skill",
+   "t": "Prompt hàng không và Skill làm rõ yêu cầu",
+   "p": "Agent chuyển tranh chấp cho người mà không tra policy, và hỏi lại để làm rõ quá ít hoặc quá nhiều.",
+   "b": ["Hàng không: Agent gọi transfer_to_human khi có tranh chấp về phí hoàn vé hay hành lý mà không tra policy. Chỉ yêu cầu gặp người thật một cách rõ ràng hoặc vấn đề an toàn mới bắt buộc chuyển cho người; cách sửa là một quy tắc tối thiểu có ghi nguồn (Thí nghiệm 9-3).","Skill làm rõ yêu cầu: hỏi quá ít gây làm lại, hỏi quá nhiều gây gián đoạn. Ghi log tác vụ, câu hỏi, phiên bản Spec, chỉnh sửa của người dùng và việc làm lại, rồi gắn phản hồi với quỹ đạo và loại tác vụ. Nếu nhiều thay đổi về xác thực bỏ sót đăng nhập cũ, hãy yêu cầu xác nhận nhà cung cấp định danh (identity provider), đường dự phòng và khả năng tương thích; nếu các bản sửa lỗi chính tả cũng bị hỏi lại, hãy thu hẹp điều kiện kích hoạt. So sánh làm ngay / hỏi / hỏi + Spec, phân tầng theo độ phức tạp. Skill đặt câu hỏi và soạn Spec; Harness phủ quyết các thao tác ghi rủi ro cao hoặc push lên main."],
+   "gs": {
+    "a": ["instr","cand","gate"],
+    "d": [],
+    "m": [],
+    "bd": {"instr":"kích hoạt có phạm vi"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: ghi tri thức, rồi đến quy tắc",
+   "b": ["Chọn nơi chứa theo cách biểu diễn. Tài liệu tri thức chứa kinh nghiệm hành động có điều kiện, chưng cất từ nhiều quỹ đạo đã đánh giá. Chỉ dẫn chứa chiến lược diễn đạt được bằng ngôn ngữ, chỉ được nâng cấp khi có thất bại lặp lại và quy được nguyên nhân, dưới dạng một diff tối thiểu có nguồn.","Mọi ứng viên phải cải thiện tập biên, không làm hồi quy tập giữ lại, và được phán định bởi một bộ kiểm chứng độc lập với nơi tạo ra nó."],
+   "gs": {
+    "a": ["route","know","instr","cand","gate"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tín hiệu báo cần đổi, không nói đổi ở đâu","Chọn nơi chứa theo cách năng lực được biểu diễn"],["Một phương tiện không chứa hết mọi năng lực","Bốn nơi chứa: tri thức, chỉ dẫn, chương trình, tham số"],["Bài học lặp lại bị mất","Tài liệu tri thức: làm gì trong điều kiện nào"],["Log thô nhiễu; một lần thành công gây lạc hướng","3 lớp dữ liệu; chưng cất offline với ngưỡng hỗ trợ"],["Lỗi chiến lược lặp lại","Nâng thành Prompt/Skill dưới dạng diff tối thiểu có nguồn"],["Agent tau2 chuyển người sau lỗi tool","Quy tắc quy nạp: 12.3% lên 19.3%, 0 hồi quy"],["Quy tắc suy ra có thể sai","Kiểm chứng độc lập trên tập biên + tập giữ lại"]]
+   }
+  }
+ ]
+}

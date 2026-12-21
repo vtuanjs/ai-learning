@@ -1,0 +1,219 @@
+{
+ "id": "2-7",
+ "m": 2,
+ "t": "Các chiến lược nén ngữ cảnh",
+ "sub": "Nén không chỉ để vừa cửa sổ: tri thức đã chưng cất dễ dùng hơn văn bản thô.",
+ "min": 16,
+ "lv": "Nâng cao",
+ "pg": "88-94",
+ "chips": [["Token đã dùng","40,157"],["Mức giảm token","76%"],["Số vòng lặp","7"],["Ngưỡng nén thích ứng","80%"]],
+ "learn": ["Ba động lực để nén (compression): độ dài/chi phí, chất lượng suy luận, lo âu ngữ cảnh (context anxiety)","Vì sao tổng hợp cần chưng cất (distillation) (ví dụ mèo ở cửa hàng thú cưng) và suy thoái ngữ cảnh (context rot) là gì","Nén cùng tồn tại thế nào với KV Cache và với thinking gắn với prefix","Kết quả của sáu chiến lược trong Thí nghiệm 2-10 và thiết kế production năm lớp","Nguyên tắc thiết kế, và vì sao cô lập bằng sub-agent có thể tốt hơn nén"],
+ "gt": {
+  "n": {
+   "trig": ["Kiểm tra\nngân sách","80% cửa sổ"],
+   "raw": ["Kết quả tool","~52K ký tự mỗi cái"],
+   "disk": ["Lưu ra đĩa","chỉ xem trước"],
+   "comp": ["Bộ nén\nLLM","gần năng lực model chính"],
+   "query": ["Truy vấn +\nngữ cảnh","nhận biết tác vụ"],
+   "summ": ["Bản tóm tắt","+ trích dẫn nguồn"],
+   "main": ["Agent chính","cửa sổ 128K"],
+   "sub": ["Sub-agent","ngữ cảnh cô lập"]
+  },
+  "e": {
+   "e_raw": "theo lô",
+   "e_q": "kèm truy vấn",
+   "e_sm": "thay bản thô",
+   "e_trig": "kích hoạt",
+   "e_disk": "chuyển ra đĩa",
+   "e_del": "giao việc",
+   "e_back": "~vài trăm token"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Thí nghiệm 2-10: không nén thì thất bại",
+   "b": ["Tác vụ: theo dõi tình trạng công việc của các nhà đồng sáng lập OpenAI. Model: Kimi K3 (context window gốc ~1M token), cố ý giới hạn ở cửa sổ 128K.","Chiến lược 1, không nén: 7 lệnh gọi tool trả về ~367,000 ký tự (~52,000 mỗi lệnh). Đến vòng lặp thứ 5, ngữ cảnh đã vượt giới hạn 128K (~165,000 token), cơ chế chống tràn được kích hoạt và tác vụ thất bại."],
+   "cv": ["166,043","0%","5 ✗",null],
+   "gs": {
+    "a": ["raw","main"],
+    "d": ["main"],
+    "m": [],
+    "bd": {"raw":"367K ký tự"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vì sao",
+   "t": "Ba lý do để nén",
+   "p": "Tràn cửa sổ có phải lý do duy nhất để nén, hay ngữ cảnh thô gây hại ngay cả khi vẫn vừa?",
+   "b": ["Độ dài và chi phí: cửa sổ có hạn (ví dụ 128K), kết quả tool dài tới hàng chục nghìn ký tự, và vài vòng là đủ lấp đầy cửa sổ. Nhiều token hơn cũng nghĩa là chi phí và độ trễ cao hơn.","Chất lượng suy luận: dù vẫn vừa cửa sổ, kết quả thô của chừng một tá lượt tìm kiếm rải khắp ngữ cảnh làm phân tán sự chú ý; một bản tóm tắt có cấu trúc (“Đã biết: A là…, B là…, còn thiếu C”) dễ dùng hơn. Lo âu ngữ cảnh: model nghĩ cửa sổ sắp đầy có thể kết thúc sớm, nên nén từ trước khi chạm giới hạn có thể cải thiện các quyết định."],
+   "gs": {
+    "a": ["raw","main"],
+    "d": [],
+    "m": [],
+    "bd": {"main":"cửa sổ đang đầy dần"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Độ dài và chi phí","p":"Cửa sổ có hạn (ví dụ 128K); vài vòng kết quả tool lớn có thể lấp đầy nó. Nhiều token hơn, chi phí và độ trễ cao hơn.","t":"or"},{"h":"Chất lượng suy luận","p":"Kết quả thô rải khắp ngữ cảnh làm phân tán sự chú ý; một bản tóm tắt có cấu trúc dễ dùng hơn.","t":"bl"},{"h":"Lo âu ngữ cảnh","p":"Model nghĩ cửa sổ sắp đầy có thể kết thúc sớm.","t":"pu"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Mèo",
+   "t": "Truy xuất, không phải suy luận: cửa hàng thú cưng",
+   "p": "Tổng hợp trên bản ghi thô buộc model đếm lại từ đầu mỗi lần được hỏi.",
+   "b": ["Một log liệt kê 100 chuồng: “Chuồng 1: Mèo đen. Chuồng 2: Mèo trắng…” (90 đen, 10 trắng). Không có chain of thought, câu “Chuồng 37 có con mèo nào?” thì dễ (tra cứu), nhưng “Có bao nhiêu mèo đen?” thì khó: tổng hợp đòi hỏi duyệt qua mọi bản ghi và giữ một bộ đếm.","CoT đếm được, nhưng bắt đầu lại từ đầu mỗi lần được hỏi. Viết sẵn “Thống kê hiện tại: 90 mèo đen, 10 mèo trắng” một lần sẽ biến một tác vụ suy luận thành truy xuất. Thanh trạng thái thêm vào các kết luận đã tính; nén thay các bản ghi thô cồng kềnh bằng chính những kết luận đó."],
+   "key": "Nén biến các kết luận cần suy luận thành tri thức có thể truy xuất trực tiếp.",
+   "gs": {
+    "a": ["raw","main"],
+    "d": [],
+    "m": [],
+    "bd": {"raw":"90 đen / 10 trắng?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Suy thoái",
+   "t": "Suy thoái ngữ cảnh: vừa nhưng không tìm thấy",
+   "p": "Ngay cả khi mọi thứ vừa cửa sổ, các sự kiện then chốt vẫn lạc giữa nội dung không liên quan.",
+   "b": ["Tràn (overflow) nghĩa là “không chứa thêm được nữa”; suy thoái ngữ cảnh nghĩa là “vừa nhưng không tìm thấy”. Nó nguy hiểm hơn vì khó nhận ra: Agent trông vẫn ổn trong khi chất lượng quyết định âm thầm đi xuống, bỏ sót sự kiện then chốt hoặc giải lại vấn đề đã giải. Attention dàn mỏng hơn; nội dung không liên quan lấn át. Giống như tìm một cuốn sách trong thư viện đầy sách không liên quan.","Học trong ngữ cảnh (in-context learning) hoạt động như một sự tùy biến tạm thời (giống một buổi huấn luyện nhỏ mà không đổi trọng số), đó là lý do few-shot hiệu quả, và cũng là lý do hiệu quả đó không mang sang phiên sau."],
+   "key": "Đừng bắt model tìm kiếm thụ động trong tư liệu thô; hãy cung cấp tri thức đã tinh lọc, có cấu trúc.",
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {"main":"suy thoái: âm thầm tệ đi"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "vs Cache",
+   "t": "Nén và KV Cache",
+   "p": "Thay tin nhắn cũ bằng bản tóm tắt làm thay đổi ngữ cảnh, và có thể làm vô hiệu cache cùng preserved thinking.",
+   "b": ["Nén diễn ra giữa các lần gọi API, khi framework tiền xử lý danh sách tin nhắn. System prompt và tool không bao giờ bị đụng tới. Thay một kết quả tool bằng bản tóm tắt chỉ làm vô hiệu cache sau điểm đó. Đây là một đánh đổi có chủ đích: không nén thì tác vụ thất bại hoàn toàn.","Vì vậy hãy nén theo lô khi gần chạm ngưỡng, không phải ở mỗi vòng. Nếu thinking gắn với prefix, cách “tóm tắt các lượt cũ, giữ nguyên văn các lượt gần” sẽ làm vô hiệu phần thinking được giữ lại. Anthropic khuyến nghị nén toàn bộ phiên thành một bản tóm tắt (không kèm thinking cũ), hoặc dùng compaction phía server, vốn không bị tính là thay đổi prefix."],
+   "ch": [["+","Nén theo lô khi chạm ngưỡng"]],
+   "gs": {
+    "a": ["trig","e_trig","raw"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Nén đơn giản",
+   "t": "Tóm tắt không nhận biết tác vụ",
+   "p": "Tóm tắt chung chung, từng kết quả một hay gộp một lần, có giải quyết được việc tràn cửa sổ không?",
+   "b": ["Chiến lược 2, tóm tắt riêng lẻ: 2-3 đoạn cho mỗi kết quả, tỉ lệ nén 10.9% (sau nén/gốc), thành công sau 12 vòng với 276,608 token. Vấn đề: phân mảnh, nhiều trang lặp lại cùng một sự kiện.","Chiến lược 3, tóm tắt gộp: gộp mọi thứ lại, tỉ lệ 4.3%, 10 vòng, 93,449 token; đầu vào quá dài phải bị cắt bớt, mất phần đuôi. Cả hai đều thiếu hiểu biết ngữ nghĩa về mức độ liên quan."],
+   "ch": [["+","Bộ nén chung chung"]],
+   "cv": ["93,449","—","10",null],
+   "gs": {
+    "a": ["raw","e_raw","comp","e_cs","summ","e_sm","main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Theo ngữ cảnh",
+   "t": "Nén theo ngữ cảnh chiến thắng",
+   "p": "Tóm tắt chung chung không biết tác vụ cần gì, nên bị phân mảnh hoặc bị cắt cụt.",
+   "b": ["Chiến lược 4 đưa 'Given the search query: {query}' và 'Current context: {context}' vào prompt nén để bản tóm tắt có mục tiêu. Kết quả: 7 vòng, 40,157 token, tỉ lệ ~3.0%, ít hơn 76% token so với không nén, đồng hạng ít vòng nhất.","Trong một trường hợp, ~150K ký tự còn ~2K mà vẫn giữ những gì các bước sau cần: tên các nhà sáng lập và những thay đổi về vị trí của họ."],
+   "key": "Đưa ý định truy vấn và tri thức hiện có vào mọi quyết định nén.",
+   "ch": [["+","Truy vấn + ngữ cảnh hiện tại định hướng việc nén"]],
+   "cv": ["40,157","76%","7",null],
+   "gs": {
+    "a": ["query","e_q","comp","e_cs","summ","e_sm","main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"bars","items":[{"n":"1 Không nén","v":166043,"t":"166,043 ✗","c":"rd"},{"n":"2 Tóm tắt riêng lẻ","v":276608,"t":"276,608","c":"mu"},{"n":"3 Tóm tắt gộp","v":93449,"t":"93,449","c":"mu"},{"n":"4 Theo ngữ cảnh","v":40157,"t":"40,157","c":"ae"},{"n":"5 + Trích dẫn","v":222992,"t":"222,992","c":"mu"},{"n":"6 Cửa sổ thích ứng","v":174601,"t":"174,601","c":"mu"}],"max":280000,"hi":3,"cap":"Tổng token đã dùng trong Thí nghiệm 2-10; chiến lược 1 thất bại, các chiến lược còn lại đều thành công"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Biến thể",
+   "t": "Trích dẫn và cửa sổ thích ứng",
+   "p": "Bản tóm tắt làm mất đường quay về nguồn, còn nén ở mỗi vòng thì bỏ chi tiết thô quá sớm.",
+   "b": ["Chiến lược 5 gắn một URL nguồn vào mỗi sự kiện: nội dung có mất mát, nhưng có một chỉ mục không mất mát để quay về bản gốc (222,992 token, 4.1%, 10 vòng).","Chiến lược 6, cửa sổ thích ứng: chỉ nén khi số token của prompt vượt 80% cửa sổ (ví dụ vượt 102,400 token thì nén cả 10 tin nhắn tool chưa nén cùng lúc), và đánh dấu chúng [COMPRESSED] để tránh xử lý lại. 174,601 token, 7 vòng, với đầy đủ thông tin thô ở giai đoạn đầu."],
+   "cv": ["174,601","—","7","80%"],
+   "gs": {
+    "a": ["trig","e_trig","raw","summ"],
+    "d": [],
+    "m": [],
+    "bd": {"summ":"+ URL","trig":"102,400 tok"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "5 lớp",
+   "t": "Production: nén năm lớp",
+   "p": "Trong production, các loại thông tin khác nhau còn hữu ích trong những khoảng thời gian rất khác nhau.",
+   "b": ["Lấy Claude Code làm mẫu: (1) Ngân sách kết quả tool: output lớn được lưu ra đĩa, model chỉ thấy bản xem trước; quyết định thay thế được đóng băng để giữ nhất quán cache. (2) Xóa nhiễu trực tiếp: bỏ nội dung giá trị thấp mà không tóm tắt. (3) Vi nén ở cấp API: server gỡ bỏ những kết quả tool cụ thể (cache sau điểm đó phải dựng lại, nên dùng khi gần tràn).","(4) Tóm tắt lưu trữ, theo từng vòng như git log chứ không như git squash. (5) Nén toàn bộ bằng LLM là biện pháp cuối cùng: thử nén bộ nhớ phiên (session memory) trước, và dùng cầu dao ngắt (circuit breaker) cho các lần thất bại liên tiếp, vì nhiều phiên bị kẹt trong vòng lặp nén thất bại."],
+   "key": "Chọn phương pháp nén phù hợp với khoảng thời gian mỗi loại thông tin còn hữu ích.",
+   "ch": [["+","Chuyển ra đĩa kèm bản xem trước"]],
+   "gs": {
+    "a": ["raw","e_disk","disk","comp","summ"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"layers","items":[["1 Ngân sách kết quả tool","Output lớn lưu ra đĩa, chỉ xem trước; quyết định được đóng băng"],["2 Xóa nhiễu trực tiếp","Bỏ nội dung giá trị thấp, không tóm tắt"],["3 Vi nén ở cấp API","Server gỡ kết quả tool cụ thể; dùng khi gần tràn"],["4 Tóm tắt lưu trữ","Theo từng vòng, như git log, không phải git squash"],["5 Nén toàn bộ bằng LLM","Biện pháp cuối: thử session memory trước, có circuit breaker"]]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nguyên tắc",
+   "t": "Bốn nguyên tắc thiết kế",
+   "p": "Nén rất dễ làm rơi ngày tháng, tên người, quyết định ban đầu, lý do đằng sau ràng buộc và các hướng đã thất bại.",
+   "b": ["Giá trị không đồng đều: điểm quyết định (danh sách nhân sự) &gt; bằng chứng hỗ trợ (chi tiết tin tức) &gt; nhiễu (thanh điều hướng, quảng cáo chân trang). Toàn vẹn ngữ nghĩa: “Sutskever rời OpenAI vào tháng 5/2024” không được thành “Sutskever đã rời đi”. Liên quan đến tác vụ: cùng nội dung được nén khác nhau cho “tìm các nhà sáng lập” và “tìm hiểu lý lịch của họ”. Nén là hiểu: bộ nén nên có năng lực gần với model chính.","Nén dễ làm mất nhất các quyết định kiến trúc ban đầu, lý do đằng sau ràng buộc và các hướng đã thất bại, nên Agent nên lưu tiến độ vào tài liệu, không chỉ trong lịch sử thực thi."],
+   "gs": {
+    "a": ["comp","query","summ"],
+    "d": [],
+    "m": [],
+    "bd": {"comp":"giữ ngày & tên"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Sub-agent",
+   "t": "Cô lập thay vì nén",
+   "p": "Việc khám phá làm ngập ngữ cảnh chính bằng hàng chục file trước khi nén kịp giúp gì.",
+   "b": ["Tốt hơn việc dọn nhiễu về sau: giữ nhiễu ở ngoài ngay từ đầu. Để “tìm hàm xử lý payment callback”, một Agent chính tự tìm kiếm sẽ kéo vào hàng chục file và hàng chục nghìn token. Một sub-agent tìm kiếm khám phá trong ngữ cảnh riêng của nó và trả về đúng một kết luận: “Hàm là handle_callback trong src/payment/callbacks.py, có thêm hai nơi gọi khác.”","Ngữ cảnh chính chỉ thêm hai tin nhắn và prefix KV của nó không bị đụng tới. Cái giá: sub-agent không có ngữ cảnh chính, nên mô tả tác vụ phải tự đầy đủ. Task tool của Claude Code và các sub-agent truy xuất trong Deep Research dùng mẫu này."],
+   "key": "Nén là biện pháp chữa cháy về sau và có mất mát; cô lập giữ nhiễu ở ngoài ngay từ đầu.",
+   "ch": [["+","Sub-agent với ngữ cảnh cô lập"]],
+   "gs": {
+    "a": ["main","e_del","sub","e_back"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: chưng cất, gom lô, cô lập",
+   "b": ["Nén vì độ dài, chất lượng suy luận và lo âu ngữ cảnh. Attention truy xuất chứ không tổng hợp, và ngữ cảnh dài sẽ suy thoái, nên hãy đưa cho model tri thức đã chưng cất.","Nén giữa các lần gọi theo lô khi chạm ngưỡng, nén theo ngữ cảnh kèm trích dẫn, phân lớp trong production, giữ lại quyết định/ràng buộc/thất bại/nguồn, và ưu tiên cô lập bằng sub-agent khi việc khám phá có thể làm ngập ngữ cảnh chính."],
+   "gs": {
+    "a": ["trig","raw","disk","comp","query","summ","main","sub"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Kết quả tool thô làm tràn cửa sổ","Nén ngữ cảnh"],["Văn bản thô hại suy luận dù vẫn vừa","Chưng cất: biến tổng hợp thành truy xuất"],["Suy thoái ngữ cảnh: vừa nhưng không tìm thấy","Tri thức tinh lọc, có cấu trúc"],["Nén vs KV Cache và thinking","Gom lô gần ngưỡng; tóm tắt cả phiên"],["Tóm tắt chung chung bị phân mảnh/cắt cụt","Nén theo ngữ cảnh (−76% token)"],["Mất nguồn; chi tiết thô bị cắt quá sớm","Trích dẫn và cửa sổ thích ứng"],["Thông tin hữu ích trong thời gian khác nhau","Nén năm lớp trong production"],["Mất ngày tháng, quyết định, thất bại","Bốn nguyên tắc + tài liệu tiến độ"],["Khám phá làm ngập ngữ cảnh chính","Cô lập trong sub-agent"]]
+   }
+  }
+ ]
+}

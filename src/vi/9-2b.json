@@ -1,0 +1,224 @@
+{
+ "id": "9-2b",
+ "m": 9,
+ "t": "Chương trình, tham số &amp; các tầng meta",
+ "sub": "Biên dịch kinh nghiệm ổn định thành code, nội hóa những gì không thể viết ra, và cuối cùng tối ưu chính bộ tối ưu.",
+ "min": 18,
+ "lv": "Nâng cao",
+ "pg": "332-338",
+ "chips": [["Tăng tốc PreAct","8.5-13x"],["Lệnh gọi LLM khi phát lại","0"],["Tầng tối ưu","5"]],
+ "learn": ["Vòng đời sáu giai đoạn biến một lần khám phá trên trình duyệt thành workflow kiểm chứng được và có thể vô hiệu hóa","Cách biến việc tự sửa đổi thành một quy trình phát hành kiểm toán được với hợp đồng thay đổi (change contract)","Khả năng kết hợp (composability) theo thời gian và theo không gian trong DeepSeek Harness (Cordis)","Khi nào năng lực nên nằm trong tham số, và năm tầng của việc “cập nhật phương pháp cập nhật”, gồm cả Dream-RSI"],
+ "gt": {
+  "n": {
+   "agent": ["Agent đầy đủ","quan sát, suy luận, làm"],
+   "capture": ["Ghi lại","hành động + locator"],
+   "param": ["Tham số hóa","{recipient} {subject}"],
+   "checks": ["Kiểm tra\ntrạng thái","trước / sau / cuối"],
+   "validate": ["Kiểm chứng\nsandbox","reset + phát lại toàn bộ"],
+   "library": ["Thư viện\nnăng lực","chỉ bản đã kiểm chứng"],
+   "replay": ["Phát lại","Playwright, không LLM"],
+   "invalid": ["Vùng\nvô hiệu","giữ lại để kiểm toán"]
+  },
+  "e": {"e_ac":"khám phá","e_vl":"đạt hết","e_lr":"khớp","e_ri":"kiểm tra thất bại","e_ia":"fallback"},
+  "g": {"g_cand":"PIPELINE ỨNG VIÊN"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Lần nào cũng suy luận lại cùng một đường đi",
+   "b": ["Lần đầu gửi email, một Agent đa phương thức tìm ra nút soạn thư, ô người nhận, tiêu đề, nội dung và nút gửi. Email tiếp theo đi đúng con đường đó, vậy mà nếu không có chương trình được lưu lại, Agent vẫn phải khám phá lại từ pixel và DOM, từng bước một. Không cần gọi lại model để khám phá lại cả con đường.","Tri thức, chỉ dẫn và chương trình đều giả định năng lực cần có biểu diễn được đủ tốt bên ngoài model, bằng văn bản, quy tắc hoặc code. Thế nhưng những năng lực như hiểu hình ảnh y tế, ngữ điệu giọng nói tự nhiên, hay loại bỏ “chất AI” rập khuôn lại khó nén vào vài quy tắc hay workflow."],
+   "key": "Có những kinh nghiệm nên thôi được đọc lại mà bắt đầu được thực thi; có những kinh nghiệm phải được nội hóa vì không thể viết ra.",
+   "gs": {
+    "a": ["agent","capture"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"lần nào cũng khám phá lại"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chương trình",
+   "t": "Biên dịch kinh nghiệm thành chương trình",
+   "p": "Những thao tác ổn định, lặp lại, kiểm chứng được lại bị suy luận lại từ đầu trong mỗi lần chạy.",
+   "b": ["Khi kinh nghiệm mô tả các thao tác ổn định, lặp lại và kiểm chứng được, việc đọc lại tài liệu và suy luận mỗi lần là lãng phí. Hãy biên dịch nó thành workflow, tool hoặc code Harness, biến một lần khám phá thành một chương trình lặp lại được.","Đối tượng có thể sửa không chỉ là tool mới: ở tầng thao tác, workflow trình duyệt có tham số và adapter API; ở tầng điều khiển, định tuyến, retry, circuit breaker, nén ngữ cảnh; ở tầng kiểm chứng, kiểm tra tham số, bộ kiểm chứng trạng thái, kiểm thử hồi quy; ở tầng kiến trúc, thêm một Reviewer Agent hoặc nối lại luồng giữa lập kế hoạch và thực thi."],
+   "gs": {
+    "a": ["agent","capture","e_ac"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Tầng thao tác","p":"Workflow trình duyệt có tham số, adapter API","t":"bl"},{"h":"Tầng điều khiển","p":"Định tuyến, retry, circuit breaker, nén ngữ cảnh","t":"te"},{"h":"Tầng kiểm chứng","p":"Kiểm tra tham số, bộ kiểm chứng trạng thái, kiểm thử hồi quy","t":"pu"},{"h":"Tầng kiến trúc","p":"Thêm Reviewer Agent, nối lại lập kế hoạch và thực thi","t":"or"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Ghi lại",
+   "t": "Ghi lại và tham số hóa",
+   "p": "Làm sao một lần khám phá trên trình duyệt trở thành workflow tái sử dụng được thay vì một thành công chỉ có một lần?",
+   "b": ["Giống như ghi macro trong bảng tính: lần đầu gửi email, một Agent đa phương thức tìm ra nút soạn thư, ô người nhận, tiêu đề, nội dung và nút gửi. Email tiếp theo đi cùng con đường đó, nên không cần khám phá lại từ pixel và DOM.","Ghi lại thao tác điều hướng, nhấp chuột, nhập liệu và chọn mục kèm tham số, URL và bằng chứng định vị phần tử (locator) như XPath, CSS, id, role, aria-label, data-testid. Locator giúp tìm lại phần tử; chúng không chứng minh tác vụ đã hoàn thành. Sau đó thay các giá trị cố định như test@example.com bằng {recipient}, {subject}, {content}, giữ nguyên các thao tác ổn định."],
+   "gs": {
+    "a": ["capture","param","e_cp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["fill(locator='[aria-label=To]', text='{recipient}')","fill(locator='[name=subject]', text='{subject}')","fill(locator='[role=textbox]', text='{content}')"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Kiểm chứng",
+   "t": "Kiểm tra trạng thái và kiểm chứng trong sandbox",
+   "p": "Thực hiện xong mọi thao tác không có nghĩa là hoàn thành tác vụ, và thành công lần đầu có thể chỉ là may mắn.",
+   "b": ["Thêm kiểm tra trước và sau thao tác (“nút gửi đang hiển thị”, “URL thuộc trang đích”) và một kiểm tra trạng thái cuối cho cả workflow (“danh sách thư đã gửi có thư mới”). Thực hiện một thao tác không phải là hoàn thành tác vụ; kiểm tra cuối phải đọc trạng thái thực của trang hoặc backend.","Thành công lần đầu chỉ tạo ra một ứng viên. Reset sandbox về một trạng thái ban đầu độc lập và phát lại (replay) toàn bộ; chỉ công bố là đã kiểm chứng nếu mọi kiểm tra đều đạt. Nếu một tác vụ có tác dụng phụ (gửi thư, đặt hàng) không có callback reset an toàn, hãy giữ nó ở dạng ứng viên kiểm toán được, tuyệt đối không kiểm chứng bằng cách lặp lại trên production."],
+   "gs": {
+    "a": ["checks","validate","library","e_pc","e_cv","e_vl"],
+    "d": [],
+    "m": [],
+    "bd": {"validate":"ứng viên"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Phát lại",
+   "t": "Khớp và phát lại không cần LLM",
+   "p": "Gọi LLM từng bước trên một workflow đã biết thì chậm; phát lại phải nhanh nhưng vẫn bắt được lỗi.",
+   "b": ["Tác vụ mới tìm trong thư viện chính thức theo ý định và từ khóa, trích tham số hiện tại và thực thi bằng Playwright. Phát lại không cần gọi LLM từng bước nhưng vẫn chờ phần tử sẵn sàng và chạy mọi kiểm tra trạng thái. Trong PreAct, các chương trình như vậy giúp tăng tốc đầu-cuối 8.5-13x trên các tác vụ lặp lại.","Nếu không có kiểm chứng trước thao tác, sau thao tác và kiểm chứng độc lập trước khi lưu, bạn sẽ gặp một ảo giác nguy hiểm: độ phủ phát lại 100 phần trăm, mọi nút đều được nhấp, nhưng một trường bị bỏ trống và tác vụ chưa bao giờ hoàn thành."],
+   "gs": {
+    "a": ["library","replay","e_lr"],
+    "d": [],
+    "m": [],
+    "bd": {"replay":"8.5-13x"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Vô hiệu hóa",
+   "t": "Vô hiệu hóa và học lại",
+   "p": "Khi trang web hoặc API thay đổi, workflow cũ có thể tiếp tục khớp một cách âm thầm và báo thành công giả.",
+   "b": ["Nếu thiếu phần tử, một kiểm tra trạng thái thất bại, schema API thay đổi hoặc trạng thái cuối sai: dừng ngay các thao tác tiếp theo, chuyển phiên bản cũ từ thư viện tìm kiếm được sang vùng vô hiệu (invalid area), và quay về Agent đầy đủ để khám phá lại từ đầu. Giữ file cũ để kiểm toán, nhưng không bao giờ để nó khớp âm thầm.","Thí nghiệm 9-5 chạy bốn giai đoạn: khám phá và ghi lại, validation_reset và phát lại, tái sử dụng với tham số mới, rồi đổi một locator để workflow cũ trả về fallback_required=True. Một baseline chỉ kiểm tra “thao tác chạy không có ngoại lệ” được đem ra so sánh về tỷ lệ thành công giả."],
+   "gs": {
+    "a": ["replay","invalid","agent","e_ri","e_ia"],
+    "d": ["e_ri"],
+    "m": [],
+    "bd": {"invalid":"fallback_required"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Tự sửa đổi",
+   "t": "Tự sửa đổi như một lần phát hành",
+   "p": "Một Agent tự vá code của mình có thể ghi đè tiến trình đang chạy hoặc đưa ra các hồi quy chưa được review.",
+   "b": ["Agent sửa code của mình không bao giờ ghi đè tiến trình đang chạy. Tạo nhánh từ bản ổn định, để một Coding Agent viết bản vá tối thiểu, chạy kiểm tra tĩnh, unit test, quét bảo mật, phát lại lỗi và kiểm thử hồi quy trên tác vụ cũ, rồi canary. Một Skill hướng dẫn worktree, Spec, test, commit và PR; Harness chặn việc hoàn tất nếu Agent commit thẳng lên main hoặc bỏ qua PR.","Mỗi yêu cầu là một hợp đồng thay đổi có thể bác bỏ (falsifiable): bằng chứng lỗi, nguyên nhân gốc, thành phần đích, thay đổi, cải thiện kỳ vọng, hồi quy có thể xảy ra, và test cho cả hai. Agentic Harness Engineering bổ sung khả năng quan sát (observability) ở mức thành phần, kinh nghiệm và quyết định, kèm dự đoán tác động. Self-Harness còn cung cấp hành vi thành công cần giữ và các sửa đổi từng bị từ chối."],
+   "gs": {
+    "a": ["capture","param","checks","validate","library"],
+    "d": [],
+    "m": [],
+    "bd": {
+     "capture": "cụm lỗi",
+     "param": "bản vá tối thiểu",
+     "checks": "tĩnh + test",
+     "validate": "phát lại + hồi quy",
+     "library": "canary"
+    }
+   },
+   "s": {"sc":"tline","items":[["Tạo nhánh","Nhánh ứng viên từ bản ổn định"],["Bản vá tối thiểu","Do một Coding Agent viết"],["Kiểm tra","Kiểm tra tĩnh, unit test, quét bảo mật"],["Phát lại + hồi quy","Phát lại lỗi, hồi quy trên tác vụ cũ"],["Canary","Chỉ khi đó mới có bản đủ điều kiện canary"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Tạo tool",
+   "t": "Tạo tool và cổng an toàn",
+   "p": "Một tool hay bản vá tự tạo có thể không an toàn, sửa sai tầng, hoặc tự phê duyệt việc phát hành của chính nó.",
+   "b": ["Alita: được hỏi con số được nói đến sau khi khủng long lần đầu xuất hiện trong một video YouTube 360 VR do diễn viên lồng tiếng Gollum dẫn chuyện, Agent nhận ra mình không đọc được phụ đề, tìm và thử youtube-transcript-api, đóng gói nó thành tool và trích ra 100000000. Tool mới chỉ vào thư viện sau khi qua quét an toàn, kiểm thử và được tái sử dụng thành công.","Thí nghiệm 9-6: các lỗi được đánh dấu retryable=false vẫn bị thử lại liên tục. Thêm một câu vào Prompt là sửa sai tầng; ứng viên vá retry_policy.py, phải chặn các lệnh gọi không được thử lại nhưng vẫn giữ retry cho timeout tạm thời, và chỉ được ghi vào một thư mục cách ly. Thí nghiệm 9-7: một ứng viên cổng xác nhận do gpt-4o-mini tạo đã trượt kiểm tra phát lại và kiểm tra token dùng một lần, nên bị từ chối."],
+   "key": "Agent tạo bản vá không bao giờ được sửa code ổn định, bộ kiểm chứng, log kiểm toán, hay cổng phê duyệt việc phát hành của chính nó.",
+   "gs": {
+    "a": ["checks","validate"],
+    "d": ["e_vl"],
+    "m": [],
+    "bd": {"validate":"reject_candidate"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "dsh",
+   "t": "DeepSeek Harness: mọi thứ là plugin",
+   "p": "Tự tiến hóa thêm và gỡ thành phần khi đang chạy; một thành phần đã gỡ không được để lại dấu vết.",
+   "b": ["Bài báo nền tảng của nó, Cordis, chỉ ra rằng cách kết hợp thông thường là tĩnh; tự tiến hóa là kết hợp động. Kết hợp theo thời gian: mọi thay đổi do một thành phần tạo ra có thể được hoàn tác khi gỡ nó không? Kết hợp theo không gian: các thành phần có thể khai báo, phân giải phụ thuộc và phản ứng khi phụ thuộc thay đổi không? Cordis nâng effect thành hiệu ứng khả nghịch (reversible effects), mỗi phép biến đổi mang theo một phép nghịch đảo được theo dõi, và nâng coeffect thành coeffect phản ứng (reactive coeffects).","Vì vậy dsh biến adapter model, registry tool, log phiên làm việc, thậm chí cả vòng lặp chính thành plugin, không có nhân đặc quyền mà chỉ con người được bảo trì. Nhưng plugin do model viết chỉ tồn tại trong bộ nhớ; muốn lưu bền phải đi đường worktree cộng PR. Và việc thay đổi tool hay đoạn Prompt hiển thị sẽ làm KV Cache mất hiệu lực từ prefix đó trở đi."],
+   "key": "Trần của tự tiến hóa không phụ thuộc vào việc model viết code giỏi đến đâu, mà vào việc hệ thống chủ của nó có khả năng kết hợp đến mức nào.",
+   "gs": {
+    "a": ["library","replay"],
+    "d": [],
+    "m": [],
+    "bd": {"library":"nạp / gỡ","replay":"khả nghịch"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tham số",
+   "t": "Mã hóa kinh nghiệm vào tham số",
+   "p": "Tri giác, ngữ điệu và văn phong rất khó nén vào vài quy tắc hay workflow.",
+   "b": ["Hiểu hình ảnh y tế, ngữ điệu giọng nói tự nhiên, loại bỏ “chất AI” rập khuôn và lập kế hoạch dài hạn đều khó nén vào vài quy tắc hay workflow; chúng cần hậu huấn luyện (post-training). Việc đặt dấu ngoặc kép cong nằm ở giữa: code phân tích cú pháp, Skill nêu các ngoại lệ, huấn luyện nội hóa mẫu hình.","Cách biểu diễn, chứ không phải độ ổn định, quyết định phương tiện: thiết bị chẩn đoán hình ảnh mới có thể vẫn cần LoRA, trong khi một quy tắc duyệt chuyển khoản đã ổn định từ lâu vẫn cần code phía server. Biến các quỹ đạo (trajectory) đã đánh giá thành dữ liệu: minh họa cho SFT, dữ liệu ưu tiên (preference) thành cặp, reward đáng tin cho RL. Loại bỏ dữ liệu riêng tư, lọc lỗi, giữ một tập hồi quy độc lập và kiểm tra hiện tượng quên sau đó."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": ["capture","param","checks","validate","library","replay","invalid"],
+    "bd": {"agent":"SFT / cặp / RL"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Meta",
+   "t": "Cập nhật phương pháp cập nhật",
+   "p": "Chỉ tối ưu nội dung sản phẩm (artifact) thì phương pháp tạo ra nó vẫn cố định, còn viết lại toàn bộ thì xóa mất chi tiết hiếm.",
+   "b": ["Một trục trực giao: tối ưu nội dung sản phẩm, hay phương pháp tạo ra nó? Năm tầng: quy tắc hay bộ nhớ riêng lẻ, ngữ cảnh có cấu trúc, workflow, code Harness, code bộ tối ưu. Sửa nội dung có bán kính ảnh hưởng nhỏ và nên là mặc định, nhưng viết lại toàn bộ nhiều lần sẽ xóa dần các chi tiết hiếm; ACE giữ ngữ cảnh dưới dạng các mục có ID ổn định, được gộp và loại trùng một cách tất định.","Meta Context Engineering tách vòng trong (tối ưu ngữ cảnh) khỏi vòng ngoài (sửa cách tìm kiếm, chọn lọc, lọc bỏ, định dạng). AFlow tìm kiếm workflow dưới dạng đồ thị code; Meta-Harness để một Coding Agent xem mã nguồn Harness, điểm số và quỹ đạo. Code cùng lịch sử đánh giá của nó trở thành đối tượng của tìm kiếm liên tục."],
+   "gs": {
+    "a": ["param","checks"],
+    "d": [],
+    "m": [],
+    "bd": {"param":"nội dung","checks":"phương pháp"}
+   },
+   "s": {"sc":"layers","items":[["Quy tắc hay bộ nhớ riêng lẻ","Sửa nội dung: bán kính ảnh hưởng nhỏ, là mặc định"],["Ngữ cảnh có cấu trúc","MCE: vòng ngoài sửa tìm kiếm, chọn lọc, lọc bỏ, định dạng"],["Workflow","AFlow tìm workflow dưới dạng đồ thị code"],["Code Harness","Meta-Harness: Coding Agent xem mã nguồn, điểm số, quỹ đạo"],["Code bộ tối ưu","Code sinh ra các lời giải ứng viên"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Dream-RSI",
+   "t": "Dream-RSI: lịch sử làm trình mô phỏng",
+   "p": "Chạy lại Agent và bộ đánh giá cho mỗi chiến lược khám phá (exploration policy) ứng viên là tốn kém.",
+   "b": ["Tối ưu một chiến lược khám phá sẽ tốn kém nếu mỗi ứng viên phải chạy lại Agent và bộ đánh giá. Dream-RSI lưu một quá trình khám phá đã hoàn tất thành cây khám phá (discovery tree), mỗi nút gồm ảnh chụp workspace, sản phẩm, chẩn đoán, điểm số, rồi phát lại nó. Chiến lược dùng giao diện online và chỉ thấy cây con đã mở rộng tới lúc đó, nên không thể nhìn trước.","Vòng lặp: khám phá online làm mọc thêm cây, thế giới phát lại gom chúng lại, “mơ” offline sửa code chiến lược và so sánh chất lượng, chi phí, mức song song. Giữ lại chiến lược hiện tại đảm bảo điểm phát lại trung bình không tệ hơn, nhưng chỉ trong phạm vi lịch sử đó. Đây không phải phương tiện thứ năm: đầu ra vẫn là code Harness."],
+   "gs": {
+    "a": ["library","replay","e_lr"],
+    "d": [],
+    "m": [],
+    "bd": {"library":"cây khám phá","replay":"mơ offline"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết và phép thử Hermes",
+   "b": ["Chương trình: ghi lại, tham số hóa, kiểm tra trạng thái, kiểm chứng trong sandbox đã reset, phát lại, và vô hiệu hóa khi thất bại. Tự sửa đổi là một lần phát hành có cổng kiểm soát kèm hợp đồng thay đổi. Tham số chứa những gì văn bản và code không chứa được. Trục meta tối ưu cách tạo ra sản phẩm, dùng lịch sử có thể phát lại.","Thí nghiệm 9-8 đưa cho Hermes cả mười chương và mã nguồn của chính nó. Nó chọn biến kết quả thực thi thành tín hiệu học thận trọng; ba lần review độc lập đã từ chối vì lệch định dạng dữ liệu, đường dẫn và cách đếm, và lần thứ tư chấp nhận. Bị từ chối là một phần của vòng lặp. Điều đó không chứng minh tỷ lệ thành công ở tác vụ hạ nguồn tốt hơn; muốn vậy cần một thí nghiệm ablation."],
+   "gs": {
+    "a": ["capture","param","checks","validate","library","replay","invalid","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Lần nào cũng khám phá lại cùng đường đi","Biên dịch kinh nghiệm ổn định thành chương trình"],["Bản ghi giá trị cố định không khái quát được","Ghi kèm locator; tham số hóa giá trị cố định"],["Chạy hết thao tác, tác vụ vẫn chưa xong","Kiểm tra trạng thái + phát lại trong sandbox đã reset"],["Gọi LLM từng bước thì chậm","Khớp và phát lại không cần LLM: 8.5-13x"],["Trang đổi, thành công giả âm thầm","Vô hiệu hóa, chuyển sang vùng vô hiệu, fallback"],["Tự vá có thể làm hỏng hệ thống đang chạy","Hợp đồng thay đổi, PR, test, phát hành canary"],["Thành phần đã gỡ để lại dấu vết","Hệ chủ có khả năng kết hợp: hiệu ứng khả nghịch (Cordis)"],["Năng lực khó đưa vào quy tắc hay code","Hậu huấn luyện: SFT, cặp preference, RL"],["Bản thân phương pháp cập nhật cố định","Các tầng meta; phát lại lịch sử (Dream-RSI)"]]
+   }
+  }
+ ]
+}

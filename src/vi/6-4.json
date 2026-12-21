@@ -1,0 +1,192 @@
+{
+ "id": "6-4",
+ "m": 6,
+ "t": "Computer Use: tự động hóa GUI",
+ "sub": "Nhấp vào đâu tiếp theo — và sau khi nhấp, thực tế có còn khớp với kế hoạch không?",
+ "min": 18,
+ "lv": "Trung cấp",
+ "pg": "218-224",
+ "chips": [["Vòng lặp mỗi biểu mẫu","10-20"],["Mỗi hành động","2-5 s"],["Cách định vị","3"],["Pretrain Photon-1","30k H200-h"]],
+ "learn": ["Vòng lặp Perceive-Think-Act và vì sao hiểu giao diện ≠ hoàn thành tác vụ","Không gian hành động ba tool của Anthropic: computer, bash, str_replace_editor","Set-of-Mark, đánh chỉ mục DOM/accessibility, và dự đoán tọa độ kèm co giãn độ phân giải","Giao diện quan sát cho hoạt ảnh và âm thanh, và mô hình thế giới để lập kế hoạch","Vì sao Computer Use trên di động bị cản bởi hệ sinh thái nhiều hơn là bởi công nghệ"],
+ "gt": {
+  "n": {
+   "screen": ["Màn hình","desktop · web · ứng dụng"],
+   "obs": ["Quan sát","ảnh chụp · AOI"],
+   "ground": ["Định vị","SoM · DOM · tọa độ"],
+   "model": ["Model\nđa phương thức","suy nghĩ + hành động"],
+   "exec": ["Bộ thực thi","xdotool · Playwright"],
+   "wm": ["Mô hình\nthế giới","dự đoán trạng thái tiếp"],
+   "mobile": ["Di động","AccessibilityService"]
+  },
+  "e": {"e1":"chụp","e3":"UI đã đánh số","e4":"click(512,250)","e5":"trạng thái đổi","e6":"khác biệt dự đoán"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Hiểu màn hình ≠ hoàn thành tác vụ",
+   "b": ["Giọng nói đẩy nhịp thời gian xuống mức mili giây nhưng quan sát của nó là một luồng âm thanh 1D. Computer Use đưa bài toán lên màn hình 2D: quan sát là các điểm ảnh liên tục thay đổi, hành động là nhấp chuột và gõ phím tại các tọa độ. Cốt lõi của nó là vòng lặp Perceive-Think-Act (cảm nhận - suy nghĩ - hành động): (1) chụp màn hình; (2) một model đa phương thức (multimodal) xuất ra một suy nghĩ và một hành động, ví dụ click(512, 250), type(\"weather\"); (3) bộ thực thi (executor) thực hiện hành động; (4) chờ UI phản hồi, chụp màn hình lại. Một biểu mẫu nhiều bước có thể cần 10-20 vòng lặp.","Hiểu giao diện (hỏi đáp một lần trên ảnh chụp màn hình) không phải là hoàn thành tác vụ: hoàn thành tác vụ phải xử lý việc tải trang, thay đổi trạng thái, sai sót và những hậu quả không thể đảo ngược."],
+   "key": "Thách thức là xác nhận lại sau mỗi bước rằng thực tế vẫn khớp với kế hoạch.",
+   "gs": {
+    "a": ["screen","obs","ground","model","exec","e1","e2","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "computer",
+   "t": "Không gian hành động: tool computer",
+   "p": "Một model hiểu được ảnh chụp màn hình vẫn cần một cách được định nghĩa rõ để di chuột và gõ phím.",
+   "b": ["Bản hiện thực tham chiếu của Anthropic chia năng lực thành ba tool. Tool GUI (computer) bao gồm chuột: mouse_move, nhấp trái/phải/giữa, nhấp đúp/nhấp ba, left_click_drag, left_mouse_down/up; cuộn theo bốn hướng kèm phím bổ trợ; bàn phím: type (gõ từng ký tự, cách nhau 12 ms để mô phỏng gõ thật), key (tổ hợp phím như Ctrl+C), hold_key; và các hành động cảm nhận: screenshot, cursor_position, wait.","Đây là một thiết kế không gian hành động (action space) rõ ràng, không phải một giao thức riêng: bất kỳ Harness nào chuyển được ảnh chụp màn hình, ràng buộc và kết quả sang định dạng của model đích đều có thể điều khiển cùng vòng lặp đó với Claude, các model thị giác open-weight, hoặc endpoint tự host."],
+   "gs": {
+    "a": ["exec","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"exec":"chuột · phím · cuộn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "bash/editor",
+   "t": "bash, chỉnh sửa tệp, và cái giá về tốc độ",
+   "p": "Không phải mọi thứ đều là cú nhấp: lệnh và chỉnh sửa tệp cần tool riêng, và mỗi chu kỳ chụp-nghĩ-nhấp đều chậm.",
+   "b": ["Tool bash là một phiên terminal bền vững với timeout 120 giây; một chuỗi sentinel giúp phát hiện lệnh đã xong, và trạng thái được giữ qua các lần gọi (sau cd, lần gọi kế tiếp vẫn ở thư mục đó). str_replace_editor chỉnh sửa bằng so khớp chuỗi — view, create, str_replace, insert, undo_edit — chính xác hơn ghi đè toàn bộ tệp.","Chuỗi tuần tự chụp màn hình-nhận diện-suy nghĩ-nhấp nghĩa là 2-5 s cho mỗi hành động, bằng 1/3 đến 1/5 tốc độ của con người. Thí nghiệm 6-8 chạy Anthropic Computer Use Demo (container desktop Ubuntu) hoặc browser-use với model open-weight Qwen3-VL 32B Instruct qua OpenRouter hoặc vLLM/SGLang tự host."],
+   "gs": {
+    "a": ["exec","model"],
+    "d": [],
+    "m": [],
+    "bd": {"exec":"2-5 s / hành động"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "SoM",
+   "t": "Định vị như câu hỏi trắc nghiệm: Set-of-Mark",
+   "p": "Model phải nói được cần nhấp vào đâu, và việc nêu chính xác tọa độ là khó.",
+   "b": ["Định vị trực quan (visual grounding) hỏi “Ô tìm kiếm ở đâu?” Có hai nhóm cách: biến nó thành bài toán trắc nghiệm (đánh số các phần tử; model chọn một) hoặc dự đoán trực tiếp tọa độ. Trắc nghiệm dễ hơn — “click [123]” thay vì “click vào nút tại (350, 464)” — giống như câu hỏi trắc nghiệm trong đề thi dễ hơn câu điền vào chỗ trống.","Set-of-Mark gốc (Microsoft Research, 2023, nhằm khai mở năng lực định vị của GPT-4V) là phương pháp thuần thị giác: các model phân đoạn (SAM, SEEM) cắt ra các vùng ứng viên, phủ số lên, và hệ thống ánh xạ số được chọn về tâm của vùng. Không cần DOM, nên nó dùng được cho ứng dụng desktop gốc và trò chơi — miễn là model phân đoạn tìm ra được các vùng."],
+   "gs": {
+    "a": ["ground","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"ground":"click [123]"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chỉ mục DOM",
+   "t": "Đánh chỉ mục phần tử có cấu trúc (browser-use)",
+   "p": "Đánh dấu dựa trên phân đoạn có thể bỏ sót phần tử hoặc tạo ra dương tính giả.",
+   "b": ["Khi UI cung cấp cấu trúc, việc đánh dấu trở nên chính xác. browser-use (1) lấy DOM và thông tin accessibility qua CDP (Chrome DevTools Protocol), (2) phát hiện các phần tử tương tác được, (3) gán ID và vẽ khung lên ảnh chụp màn hình, (4) sinh danh sách văn bản cho từng ID. Model xuất ra một ID; hệ thống nhấp vào tâm của phần tử đó.","Cách này không tiết kiệm token — dữ liệu đánh dấu vẫn được gửi đi — nhưng cho định vị chính xác, ổn định, không bị bỏ sót hay dương tính giả như khi phân đoạn. Giới hạn: dùng được cho web/Accessibility API; Canvas và trò chơi phải quay về các phương pháp thuần thị giác."],
+   "gs": {
+    "a": ["ground","obs","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"ground":"CDP → ID"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["[1] &lt;input type=\"text\" placeholder=\"Search\" aria-label=\"Search\" /&gt;","[2] &lt;button id=\"submit-btn\" aria-label=\"Submit form\" /&gt;","[3] &lt;input type=\"text\" placeholder=\"Enter your name\" value=\"\" /&gt;","[4] &lt;a href=\"/docs\" aria-label=\"Documentation\" /&gt;"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Tọa độ",
+   "t": "Dự đoán tọa độ và co giãn độ phân giải",
+   "p": "Dự đoán tọa độ bị lệch có hệ thống khi độ phân giải màn hình khác với lúc huấn luyện.",
+   "b": ["SeeClick và computer use của Claude dự đoán tọa độ trực tiếp, được huấn luyện trên các tập dữ liệu khổng lồ gồm ảnh chụp màn hình và vị trí phần tử. Nhưng tọa độ phụ thuộc vào độ phân giải huấn luyện — Claude dùng XGA (1024×768), WXGA (1280×800), FWXGA (1366×768). Khi không khớp, dự đoán bị lệch có hệ thống, giống như đo trên bản đồ nhỏ rồi áp dụng lên bản đồ lớn.","Hãy hiện thực co giãn hai chiều ở tầng tool và chọn độ phân giải đích theo tỷ lệ khung hình. Màn hình 2560×1440 (16:9) khớp nhất với FWXGA: thu nhỏ (×0.53), model xuất ra (683, 384), phóng ngược lại (×1.87) thành ≈ (1280, 720). Kéo giãn ảnh 16:9 thành 1024×768 tỷ lệ 4:3 sẽ nén ảnh theo chiều ngang và làm lệch mọi cú nhấp."],
+   "gs": {
+    "a": ["model","exec","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"(683, 384)","exec":"(1280, 720)"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["screen 2560x1440 (16:9) -&gt; pick FWXGA 1366x768","downscale screenshot (x0.53, ImageMagick)","model -&gt; click(683, 384)","scale up: (683*2560/1366, 384*1440/768) = (1280, 720)","execute with xdotool"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Lựa chọn",
+   "t": "Chọn cách định vị",
+   "p": "Khi có cả chỉ mục DOM, đánh dấu thị giác và tọa độ, Agent nên dùng cách nào ở đâu?",
+   "b": ["Nếu có thông tin cấu trúc, hãy ưu tiên đánh chỉ mục DOM/cây accessibility để định vị chính xác, ổn định nhất. Nếu không — ứng dụng gốc kiểu Photoshop, canvas/WebGL, trò chơi — dùng đánh dấu thị giác (thân thiện hơn với model tổng quát chưa được huấn luyện chuyên biệt) hoặc dự đoán tọa độ (trực tiếp hơn với model đã được huấn luyện cho GUI). Cả hai vẫn gặp khó với phần tử nhỏ và giao diện dày đặc.","Thí nghiệm 6-9 dùng Playwright + một model đa phương thức, lưu ảnh trực quan hóa SoM trước mỗi quyết định: “Mở Google và tra thời tiết San Francisco” — chọn ô tìm kiếm đã đánh số, gõ “San Francisco weather today”, gửi, rồi trích nhiệt độ và tình trạng thời tiết."],
+   "gs": {
+    "a": ["ground"],
+    "d": [],
+    "m": [],
+    "bd": {"ground":"ưu tiên DOM"}
+   },
+   "s": {"sc":"table","h":["Cách","Dùng khi","Điểm mạnh"],"r":[["Chỉ mục DOM / accessibility","Có thông tin cấu trúc","✓ Định vị chính xác, ổn định nhất"],["Đánh dấu thị giác (SoM)","Không có cấu trúc: app gốc, canvas/WebGL, trò chơi","✓ Thân thiện hơn với model tổng quát chưa huấn luyện chuyên biệt"],["Dự đoán tọa độ","Không có cấu trúc: app gốc, canvas/WebGL, trò chơi","✓ Trực tiếp hơn với model đã huấn luyện cho GUI"]],"cap":"Cả hai cách thị giác vẫn gặp khó với phần tử nhỏ và giao diện dày đặc."}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "AOI",
+   "t": "Nhìn được hoạt ảnh và nghe được âm thanh",
+   "p": "Một Agent chỉ nhìn mỗi 3-5 s và không có tai sẽ bỏ lỡ video, thông báo ngắn và âm thanh cuộc họp.",
+   "b": ["Cho đến đây, việc cảm nhận giả định màn hình là tĩnh. Màn hình thật phát video, nháy lên những thông báo ngắn ngủi, và mang âm thanh cuộc họp; một Agent chỉ mở mắt mỗi 3-5 s và không có tai sẽ bỏ lỡ những gì xảy ra giữa các khung hình.","Cách khắc phục nằm ở giao diện quan sát, không phải giao diện hành động: một giao diện quan sát Agent–máy tính (AOI) biến quan sát liên tục thành các sự kiện rời rạc thông qua chụp khung hình chính (keyframe) của màn hình (một model nhỏ chỉ chụp khi có thay đổi đáng kể; chụp mỗi giây một lần đã hoạt động tốt khi thay đổi diễn ra thường xuyên), chép lời nói có cổng âm lượng (chỉ nhận dạng khi có âm thanh), và mô tả mỗi ảnh chụp màn hình thành văn bản, phần văn bản này vẫn ở lại trong ngữ cảnh sau khi ảnh đã rời khỏi đó."],
+   "ch": [["+","Chụp keyframe khi có thay đổi đáng kể"],["+","Chép lời có cổng âm lượng — Agent nghe được"],["+","Ảnh chụp màn hình → ghi nhớ bằng một câu văn bản"]],
+   "gs": {
+    "a": ["obs","e1","screen"],
+    "d": [],
+    "m": [],
+    "bd": {"obs":"keyframe + âm thanh"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Dự đoán trước",
+   "t": "Mô hình thế giới: dự đoán trước khi nhấp",
+   "p": "Ngay cả các Agent thành công cũng tốn nhiều bước và chờ lâu hơn con người, vì chúng lập kế hoạch lại sau mỗi cú nhấp.",
+   "b": ["Quan sát không loại bỏ được độ trễ lập kế hoạch. Nghiên cứu hiệu suất OSWorld-Human cho thấy ngay cả các Agent thành công cũng tốn nhiều bước hơn đáng kể và chờ lâu hơn con người. Con người dự đoán một hành động sẽ gây ra điều gì và chỉ lập kế hoạch lại khi trang web đi chệch khỏi kỳ vọng. Một mô hình thế giới (world model) ánh xạ trạng thái desktop (cửa sổ, focus, vị trí cuộn, ô nhập liệu, trạng thái tải, quyền) + click/type/scroll/wait sang trạng thái kế tiếp, cho phép thực thi suy đoán (speculative execution).","Với “tạo một tệp Python trong VS Code và viết hello world”, trước hết hãy dự đoán cây tệp và trạng thái editor khi thành công; với việc xóa tệp, hãy dự đoán trong một desktop cô lập xem có xuất hiện hộp thoại xác nhận không thể đảo ngược hay không và hỏi người dùng. Mục tiêu là những khác biệt trạng thái có thể kiểm tra, không phải ảnh chụp màn hình chân thực. Photon-1 (Induction Labs, tháng 7/2026) đã pretrain chỉ với 30,000 giờ GPU H200, dự đoán các latent token rời rạc của trạng thái kế tiếp."],
+   "gs": {
+    "a": ["wm","e6","model"],
+    "d": [],
+    "m": [],
+    "bd": {"wm":"suy đoán"}
+   },
+   "s": {"sc":"ba","al":"Vòng lặp tuần tự","a":"Chụp màn hình → suy nghĩ → nhấp, rồi quan sát lại và lập kế hoạch lại sau từng hành động. Ngay cả Agent thành công cũng tốn nhiều bước hơn đáng kể và chờ lâu hơn con người.","at":["Nhiều bước hơn","Chờ lâu hơn"],"bl":"Có mô hình thế giới","b":"Dự đoán một hành động sẽ gây ra điều gì trước khi làm, và chỉ lập kế hoạch lại khi trang đi chệch khỏi kỳ vọng — giống như con người.","bt":["Khác biệt trạng thái kiểm tra được","Thực thi suy đoán"]}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Di động",
+   "t": "Di động: rào cản hệ sinh thái lớn hơn công nghệ",
+   "p": "Vì sao Computer Use chưa chinh phục được điện thoại, nơi ai cũng đã quen chạm qua các app?",
+   "b": ["Trên di động, không gian hành động thường dùng các API trợ năng (AccessibilityService của Android) để đọc phần tử và phát lệnh chạm hoặc nhập văn bản. Cảm ứng thay đổi ý nghĩa của tọa độ: cùng một (x, y) có thể là chạm, nhấn giữ, hoặc điểm bắt đầu của cú vuốt, nên hành động phải nêu rõ loại cử chỉ. AndroidWorld (Chương 7) là benchmark cho việc này.","Rào cản thực sự thường là mô hình kinh doanh. Các nhà sản xuất điện thoại đã thử cho trợ lý điều khiển WeChat, Taobao, Alipay và vấp phải hạn chế từ nền tảng. Các app kiếm tiền từ lưu lượng và sự chú ý — quảng cáo, gợi ý, mua sắm bốc đồng — trong khi Agent bỏ qua quảng cáo, đi thẳng đến mục tiêu rồi rời đi. Xung đột mang tính cấu trúc đó là trở ngại lớn hơn cả CAPTCHA đối với việc phổ cập đến người tiêu dùng."],
+   "gs": {
+    "a": ["mobile"],
+    "d": [],
+    "m": [],
+    "bd": {"mobile":"nền tảng chặn"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"App kiếm tiền thế nào","li":["Lưu lượng và sự chú ý","Quảng cáo khi lướt feed","Gợi ý và mua sắm bốc đồng"],"t":"or"},{"h":"Agent hành xử thế nào","li":["Bỏ qua quảng cáo","Đi thẳng đến mục tiêu","Xong việc rồi rời đi"],"t":"bl"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: nhấp, rồi kiểm chứng",
+   "b": ["Computer Use là một vòng lặp Perceive-Think-Act trên không gian hành động computer/bash/editor. Việc định vị ưu tiên chỉ mục DOM, khi không có thì dùng SoM hoặc dự đoán tọa độ kèm co giãn theo tỷ lệ khung hình.","AOI cho phép Agent xem và nghe giữa các khung hình; mô hình thế giới cho phép nó dự đoán và bỏ qua việc lập kế hoạch lại không cần thiết; trên di động, xung đột hệ sinh thái là yếu tố chi phối. Các nút thắt: hiệu suất, hiểu thị giác liên tục, và xác nhận trạng thái sau hành động."],
+   "gs": {
+    "a": ["screen","obs","ground","model","exec","wm","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Thấy ≠ hoàn thành tác vụ","Vòng lặp Perceive-Think-Act, xác nhận lại"],["Model hành động bằng cách nào?","Tool computer + bash + editor"],["Nhấp vào đâu?","Set-of-Mark: định vị như câu trắc nghiệm"],["Phân đoạn bỏ sót phần tử","Chỉ mục DOM / accessibility"],["Tọa độ lệch theo độ phân giải","Co giãn theo tỷ lệ khung hình"],["Bỏ lỡ những gì xảy ra giữa các khung hình","AOI: keyframe + âm thanh có cổng"],["Lập kế hoạch lại sau mỗi cú nhấp","Mô hình thế giới dự đoán trạng thái kế tiếp"],["App di động chặn Agent","Xung đột mô hình kinh doanh; khó giải quyết ngắn hạn"]]
+   }
+  }
+ ]
+}

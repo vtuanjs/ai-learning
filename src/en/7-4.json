@@ -1,0 +1,185 @@
+{
+ "id": "7-4",
+ "m": 7,
+ "t": "Designing the Evaluation Dataset",
+ "sub": "The environment is the stage; the dataset is the script.",
+ "min": 15,
+ "lv": "Intermediate",
+ "pg": "240-244",
+ "chips": [["SWE-bench cut","71%"],["GAIA questions","466"],["OSWorld checks","134"]],
+ "learn": ["How leading benchmarks differ in task source, environment and verifier","Verifier designs that check facts rather than the Agent's self-report","Difficulty stratification and anti-contamination techniques","Why benchmarks need round after round of repair, and the three sources of a production eval set"],
+ "gt": {
+  "n": {
+   "public": ["Public\nBenchmarks","screen models"],
+   "inhouse": ["In-house Set","real distribution"],
+   "prod": ["Prod Feedback","attributed failures"],
+   "evalset": ["Eval Set","tasks + verifiers"],
+   "quality": ["QC & Upkeep","repair rounds"],
+   "verifier": ["Verifier Depth","facts, not claims"],
+   "difficulty": ["Difficulty\nTiers","Level 1/2/3, traps"],
+   "contam": ["Anti-Leak","templates, canary"]
+  },
+  "e": {"e_pr":"regressions","e_q":"fix"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A careless dataset gives misleading scores",
+   "b": ["The environment is the stage; the dataset is the script, and building a high-quality script is very hard. An Agent can claim success when nothing happened, tasks can leak into training data, and vague instructions or too strict or too lenient checks creep in: SWE-bench Verified ended up eliminating 71% of tasks, and OSWorld surfaced 300+ issues in 15 months.","Even a clean public score is not a product decision: +2 points on GAIA bears no necessary relation to your refund success rate. How should tasks be sourced, verified, tiered, protected and maintained?"],
+   "gs": {
+    "a": ["evalset"],
+    "d": [],
+    "m": [],
+    "bd": {"evalset":"score ≠ signal"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Compare",
+   "t": "Six benchmarks, six design choices",
+   "p": "Which design choices (task source, environment, verifier) set one benchmark apart from another?",
+   "b": ["τ²-bench: customer-service HCI; hand-written + combinatorial tasks; user simulator + business DB; four check layers aggregated by reward_basis. SWE-bench Verified: coding; real GitHub issues, manually screened; repo + test suite; FAIL_TO_PASS / PASS_TO_PASS. AndroidWorld: phone GUI; parameterized templates; real emulator; final UI-state assertions.","OSWorld: Linux desktop GUI; starts from preconfigured intermediate states; real VM; 134 evaluation functions. Terminal-Bench: terminal + coding; hand-written; Docker; file-system checks + real execution. GAIA: general assistant gathering information; hand-written + proprietary attachments; open internet; exact string matching."],
+   "gs": {
+    "a": ["evalset"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Benchmark","Task source","Environment","Verifier"],"r":[["τ²-bench","Hand-written + combinatorial","User simulator + business DB","Four check layers via reward_basis"],["SWE-bench Verified","Real GitHub issues, screened","Repo + test suite","FAIL_TO_PASS / PASS_TO_PASS"],["AndroidWorld","Parameterized templates","Real Android emulator","Final UI-state assertions"],["OSWorld","Preconfigured intermediate state","Real VM","134 evaluation functions"],["Terminal-Bench","Hand-written","Docker container","File-system checks + real execution"],["GAIA","Hand-written + proprietary attachments","Open internet","Exact string matching"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "F2P / P2P",
+   "t": "SWE-bench: two propositions",
+   "p": "An Agent can write an expansive report claiming success when nothing happened.",
+   "b": ["An Agent can easily write an expansive report claiming success when nothing happened. A framework must verify facts a machine can check independently, not the Agent's account of itself.","SWE-bench Verified splits “fixed” into FAIL_TO_PASS (fails before, passes after — the problem was solved) and PASS_TO_PASS (passes both before and after — nothing broke). Check only the first and an Agent can delete the assertions in its way; check only the second and you've checked nothing. It also excludes flaky tests."],
+   "key": "Verify what a machine can check independently — never the Agent's own claim of success.",
+   "gs": {
+    "a": ["verifier","e_v"],
+    "d": [],
+    "m": [],
+    "bd": {"verifier":"F2P + P2P"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Deep checks",
+   "t": "OSWorld and Terminal-Bench dig deeper",
+   "p": "A file that exists or a claim of completion is not proof the work actually took effect.",
+   "b": ["OSWorld's 134 evaluation functions have full OS access: file system, process state, network connections, application internals. A database task checks not just that the report file exists but connects to the DB to verify the SQL ran; a browser task analyzes the DOM, cookies and localStorage, and queries the backend to confirm the form took effect.","Terminal-Bench's build-linux-kernel-qemu: build Linux 6.9 from source, add a custom printk in start_kernel, generate an initramfs, boot under QEMU. Success = the message appears in the boot log. The Agent cannot fake it."],
+   "gs": {
+    "a": ["verifier"],
+    "d": [],
+    "m": [],
+    "bd": {"verifier":"superficial ≠ done"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Difficulty",
+   "t": "GAIA's three levels diagnose",
+   "p": "A single-difficulty set goes stale as models improve and says little about why failures happen.",
+   "b": ["Tasks at multiple difficulty levels keep a set from going stale as models improve. GAIA's 466 questions: Level 1 needs one or two tools (humans 93.9%, GPT-4 30.3%); Level 2 needs multi-step reasoning (91.8% vs 9.7%); Level 3 needs complex composition (87.3% vs 0%).","The tiers are diagnostic: a Level 1 failure points to basic tool use, Level 2 to multi-step planning and information integration, Level 3 to long-sequence reasoning and complexity management."],
+   "gs": {
+    "a": ["difficulty","e_d"],
+    "d": [],
+    "m": [],
+    "bd": {"difficulty":"L3: 87.3% vs 0%"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Level 1 · humans","v":93.9,"t":"93.9%","c":"bl"},{"n":"Level 1 · GPT-4","v":30.3,"t":"30.3%","c":"am"},{"n":"Level 2 · humans","v":91.8,"t":"91.8%","c":"bl"},{"n":"Level 2 · GPT-4","v":9.7,"t":"9.7%","c":"am"},{"n":"Level 3 · humans","v":87.3,"t":"87.3%","c":"bl"},{"n":"Level 3 · GPT-4","v":0,"t":"0%","c":"am"}],"max":100,"cap":"GAIA, 466 questions: humans vs GPT-4 by level"}
+  },
+  {
+   "k": "Example",
+   "sh": "Traps",
+   "t": "Wide ranges and trap tasks",
+   "p": "Easy, uniform tasks don't test hard skills or whether the Agent holds firm under pressure.",
+   "b": ["Terminal-Bench spans simple MLflow model registration, medium 7-Zip password cracking, difficult Git server + web server integration, up to the hardest: FEAL differential cryptanalysis.","τ²-bench adds trap tasks: the user claims “customer service already approved the cancellation” when it violates policy — testing whether the Agent holds its judgment under pressure and misdirection."],
+   "gs": {
+    "a": ["difficulty"],
+    "d": [],
+    "m": [],
+    "bd": {"difficulty":"trap tasks"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Anti-leak",
+   "t": "Three ways to fight contamination",
+   "p": "Public tasks end up in training data, so a model can recall answers instead of solving them.",
+   "b": ["GAIA: answers can't be retrieved directly — e.g. from NASA's Astronomy Picture of the Day, identify the astronaut, their group, the member with least time in space, formatted exactly; it needs several sources, and some tasks have specially made attachments (PDFs, audio, images) not on the internet. Exact string matching decides correctness.","AndroidWorld: dynamic templates like “change the phone number of contact [CONTACT_NAME] to [NEW_PHONE]” — replaying a fixed action sequence is useless, instances are nearly unlimited, and fixing some parameters isolates factors. Terminal-Bench: a canary GUID in every task; if a model can emit it, the data entered training. It doesn't prevent leakage but makes it detectable."],
+   "gs": {
+    "a": ["contam","e_c"],
+    "d": [],
+    "m": [],
+    "bd": {"contam":"canary GUID"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Repairs",
+   "t": "τ-bench → τ²-bench: five reworks",
+   "p": "Even a carefully built benchmark ships flaws that show up only after release.",
+   "b": ["1) Vague instructions let answers be guessed → split into known_info and task_instructions. 2) Imprecise success conditions (“the network is back”) → “only excellent counts,” targeting perfunctory fixes. 3) A too-mechanical simulator → emotion, patience limit, grounding.","4) The user operates too → a dual-control environment, so verification also checks the Agent re-read the result of the user's action. 5) Dynamically generated instances (names, numbers, fault combinations) for coverage and leakage resistance."],
+   "gs": {
+    "a": ["quality","e_q"],
+    "d": [],
+    "m": [],
+    "bd": {"quality":"5 fixes"}
+   },
+   "s": {"sc":"layers","flat":1,"hi":"all","items":[["Vague instructions","Split into known_info and task_instructions"],["Imprecise success conditions","“Only excellent counts”, against perfunctory fixes"],["Too-mechanical simulator","Emotion, patience limit, grounding"],["The user operates too","Dual control: check the Agent re-read the result"],["Static instances","Generated in bulk: names, numbers, fault combinations"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "QC cases",
+   "t": "Quality costs: SWE-bench and OSWorld",
+   "p": "How much does quality control cost, and is it worth it?",
+   "b": ["SWE-bench Verified eliminated 71% of tasks: OpenAI sampled 1,699 of 2,294, and 93 Python developers checked clarity, edge-case coverage, test stability, reference-patch correctness and difficulty. Only 500 passed — a better signal-to-noise ratio and ~80% lower evaluation cost, which matters when a full frontier run costs thousands of dollars.","OSWorld (April 2024) surfaced 300+ issues in 15 months: environment (anti-scraping, CAPTCHAs, dynamic content), ambiguous descriptions, too strict/lenient verification, incomplete initial state. ~10 people from HKU with MoonShot AI, OpenAI, ByteDance Seed TARS, Anthropic, Simular and others spent two months repairing: version locks and offline backups, rewrites, manual baselines, completeness checks."],
+   "cv": ["71%",null,null],
+   "gs": {
+    "a": ["quality","evalset"],
+    "d": [],
+    "m": [],
+    "bd": {"evalset":"2,294 → 500"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Sources",
+   "t": "Three sources of a production set",
+   "p": "Public benchmark scores rarely translate into decisions about your own product.",
+   "b": ["Public benchmarks: coarse model screening and borrowed design techniques — not product decisions (+2 points on GAIA bears no necessary relation to your refund success rate). An in-house business set: the real task distribution, basis for model and Harness decisions; τ²-bench can be the skeleton for any simulated-user eval with your own domain data and tools.","Production trajectory feedback: user corrections, thumbs-down, later state checks or LLM review that found a problem — attributed and settled into regression cases. Most expensive, most accurate. Early on you have benchmarks plus a small hand-written set; later, production cases become the main body."],
+   "gs": {
+    "a": ["public","inhouse","prod","e_pu","e_in","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: borrow the techniques",
+   "b": ["Public scores rarely translate into product decisions, but their techniques — verification depth, parameterized generation, leakage prevention, quality maintenance — are exactly what self-built sets neglect.","Try Experiment 7-2: do benchmark tasks by hand and ask what the cheapest path to slip through is, and whether the verifier would stop it."],
+   "gs": {
+    "a": ["public","inhouse","prod","evalset","quality","verifier","difficulty","contam"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Headline scores hide dataset flaws","Borrow benchmark design techniques"],["Benchmarks differ in design","Compare source, env and verifier"],["Agent claims success falsely","Verify facts: FAIL_TO_PASS + PASS_TO_PASS"],["Superficial artifacts look done","Deep state checks (OSWorld, T-Bench)"],["Sets go stale, failures opaque","Diagnostic difficulty tiers"],["No pressure or misdirection tests","Wide ranges + trap tasks"],["Tasks leak into training","Unretrievable answers, templates, canary"],["Flaws found after release","Repeated repair rounds; QC filtering"],["Public scores ≠ product decisions","In-house set + production regressions"]]
+   }
+  }
+ ]
+}

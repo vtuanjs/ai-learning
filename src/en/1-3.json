@@ -1,0 +1,153 @@
+{
+ "id": "1-3",
+ "m": 1,
+ "t": "Design Patterns Across the Book",
+ "sub": "Five named patterns that recur in nearly every later chapter.",
+ "min": 9,
+ "lv": "Intermediate",
+ "pg": "44-45",
+ "chips": [["Patterns","5"],["Used in","Ch 2–10"]],
+ "learn": ["Explain why the reviewer must work in a separate context from the proposer","Use progressive disclosure to save context budget and improve selection","Know why append-only state is cacheable, replayable and auditable","Validate every change on a boundary set and a retention set, kept minimal and reversible"],
+ "gt": {
+  "n": {
+   "catalog": ["Catalogue","details on demand"],
+   "proposer": ["Proposer","creates artifact"],
+   "diff": ["Minimal diff","reversible"],
+   "reviewer": ["Reviewer","judges artifact"],
+   "bset": ["Boundary set","should change"],
+   "rset": ["Retention set","must not change"],
+   "log": ["Append-only\nlog","never edited"]
+  },
+  "e": {"e1":"propose","e2":"artifact","e3":"load","e4":"history","e5":"test","e6":"and","e7":"append"},
+  "g": {"gR":"SEPARATE CONTEXT"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Every change to an Agent can go wrong",
+   "b": ["Later chapters keep changing an Agent system: knowledge updates, tool calls, code patches, prompt and program updates. The same few risks come up across these chapters, and so do the patterns the book uses to answer them.","The model reviews its own work and misses its blind spots. Everything is put into context at once, wasting budget and hurting selection. An edit early in the prefix invalidates the cache. A fix tested only on what it targeted is overfitting mistaken for progress. A wholesale rewrite breaks something and nobody can trace which change caused it."],
+   "key": "The same problems recur, so the patterns that answer them are named once and reused.",
+   "gs": {
+    "a": ["proposer","diff","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Intro",
+   "t": "A shared vocabulary of patterns",
+   "p": "The same problems recur across later chapters, so each needs one named, reusable answer.",
+   "b": ["Later chapters keep reusing the same group of design patterns, so the book names and defines them once here: Proposer-Reviewer, Progressive Disclosure, Append-only, Boundary Set + Retention Set, and Minimal Diff + Reversible.","Together they describe how a change moves through an Agent system: proposed with only the context it needs, reviewed independently, tested on the right samples, recorded without rewriting history, and kept small enough to revert."],
+   "gs": {
+    "a": ["proposer","diff","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"proposer":"drafts a change"}
+   },
+   "s": {
+    "sc": "tline",
+    "items": [["Propose","with only the context it needs · Progressive Disclosure"],["Review","independently · Proposer-Reviewer"],["Test","on the right samples · Boundary + Retention sets"],["Record","without rewriting history · Append-only"],["Revert","small enough to undo · Minimal Diff, Reversible"]]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Disclosure",
+   "t": "Progressive Disclosure",
+   "p": "Loading everything into context at once wastes the budget and makes the right item harder to select.",
+   "b": ["Don't put everything into context at once. Offer a searchable catalogue first and load the details on demand. This improves two things at once: the context budget and selection accuracy.","Agent Skills (Chapter 2) are the archetype: the metadata stays resident and the body loads on demand. Variants include layered retrieval (Chapter 3), proactive tool discovery and paginated truncation (Chapter 4), and Agent discovery (Chapter 10)."],
+   "gs": {
+    "a": ["catalog","e3","proposer"],
+    "d": [],
+    "m": [],
+    "bd": {"catalog":"metadata resident","proposer":"body on demand"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Reviewer",
+   "t": "Proposer-Reviewer",
+   "p": "A model may struggle to see its own blind spots or notice that its context was compromised.",
+   "b": ["Creator and reviewer work in separate contexts. The reviewer judges the artifact itself (the rendered result, test output, or structured call arguments), not the creator's reasoning.","The premise is that self-review is unreliable. A model may struggle to see its own blind spots or to detect that its context has been compromised by prompt injection. It appears in Chapter 3 (knowledge updates), Chapter 4 (pre-approval and post-validation of tool calls, with the Sidecar as a read-only variant), Chapter 5 (the PPT, video and log experiments), Chapter 7 (UI evaluation), Chapter 9 (reviewing update proposals) and Chapter 10 (why an Agent must not review itself)."],
+   "key": "Review the artifact, not the reasoning, and never in the creator's own context.",
+   "ch": [["+","Reviewer in an isolated context"]],
+   "gs": {
+    "a": ["reviewer","e2","diff"],
+    "d": [],
+    "m": [],
+    "bd": {"reviewer":"sees output only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Two sets",
+   "t": "Boundary Set + Retention Set",
+   "p": "Testing only what a change targets mistakes overfitting for progress; testing only the rest hides ineffective changes.",
+   "b": ["Validate every change on two sets: the samples it is supposed to change (boundary set) and the samples it must not affect (retention set).","If you test only the boundary set, you mistake overfitting for progress. If you test only the retention set, you mistake an ineffective change for a safe one. The pair underpins Chapter 7's regression tasks, Chapter 8's training/evaluation isolation, and Chapter 9's validation of update proposals."],
+   "key": "A change is good only if it fixes what it targeted and breaks nothing it shouldn't touch.",
+   "gs": {
+    "a": ["bset","rset","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"bset":"fixed?","rset":"unchanged?"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Validated on","Result"],
+    "r": [["Boundary set only","✗ Overfitting mistaken for progress"],["Retention set only","✗ An ineffective change mistaken for a safe one"],["Both sets","✓ Fixes what it targeted, breaks nothing it shouldn't touch"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Append-only",
+   "t": "Append-only",
+   "p": "Revising state in place breaks the KV cache, and loses the ability to replay and audit what happened.",
+   "b": ["State evolves by appending, and nothing already written is revised in place. This buys cacheability, replayability and auditability.","Chapter 2 shows the KV-cache benefit of a stable prefix: a change earlier in the prefix invalidates more of the cache. Chapter 3's event-based memory, and Chapter 4's practice of appending newly discovered tool schemas to the trajectory instead of inserting them into the prefix, follow the same rule. The ReAct trajectory itself is an append-only log."],
+   "key": "Edits early in the prefix invalidate everything after them; appends keep the cache warm.",
+   "gs": {
+    "a": ["log","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"log":"cache · replay · audit"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Minimal diff",
+   "t": "Minimal Diff, Reversible",
+   "p": "When a large rewrite breaks something, nobody can tell which part of it caused the failure.",
+   "b": ["Keep each change as small as possible, with its provenance attached, and independently revertible instead of rewritten wholesale. That makes attribution possible: when something breaks, it can be traced to one specific change.","Examples: Chapter 3's knowledge updates, Chapter 5's code patches, Chapter 9's prompt and program updates. The three update paths from 1.1 (in-context adaptation, external-artifact updates, parameter updates) are ordered from most to least reversible."],
+   "gs": {
+    "a": ["diff","e1","log"],
+    "d": [],
+    "m": [],
+    "bd": {"diff":"small · traceable","log":"revert one entry"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the five patterns",
+   "b": ["Proposer-Reviewer: separate contexts, judge the artifact. Progressive Disclosure: catalogue first, details on demand. Append-only: never rewrite, for cache, replay and audit. Boundary + Retention sets: test what should change and what must not. Minimal Diff, Reversible: small, attributed, revertible changes.","Look for these names in later chapters. They are the reusable building blocks behind memory updates, tool approval, evaluation, training and self-improvement."],
+   "gs": {
+    "a": ["catalog","proposer","diff","reviewer","bset","rset","log"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Self-review misses blind spots","Proposer-Reviewer in separate contexts"],["Everything loaded at once","Progressive Disclosure: catalogue first"],["Overfitting looks like progress","Boundary set + Retention set"],["In-place edits break cache and audit","Append-only state"],["Breakage can't be attributed","Minimal Diff, Reversible"]]
+   }
+  }
+ ]
+}

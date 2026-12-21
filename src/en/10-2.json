@@ -1,0 +1,162 @@
+{
+ "id": "10-2",
+ "m": 10,
+ "t": "When Is Multi-Agent Truly Better?",
+ "sub": "Collaboration only helps when it brings in information a single Agent could not get.",
+ "min": 11,
+ "lv": "Intermediate",
+ "pg": "347-348",
+ "chips": [["WebGen-Agent","26.4→51.9%"],["Vulns: swarm vs independent","266 vs 21"],["Tokens vs chat","~15×"]],
+ "learn": ["The single criterion for multi-agent value: does it introduce new information?","Why self-review and same-text debate do not help, while execution, visual and tool feedback do","Why more steps do not automatically mean better performance (budget awareness)","How to weigh the token cost against the gain"],
+ "gt": {
+  "n": {
+   "gen": ["Generator","writes code / slides"],
+   "art": ["Candidate","artifact"],
+   "self": ["Self-review","same model re-reads"],
+   "exe": ["Run tests","execution feedback"],
+   "ren": ["Render","screenshot feedback"],
+   "ver": ["External tool","fact verification"],
+   "revw": ["Reviewer","judges with evidence"],
+   "cost": ["Token bill","~15× a chat"]
+  },
+  "e": {"e_as":"no new info","e_er":"errors","e_rr":"pixels","e_vr":"facts","e_rg":"fix list"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Self-review and debate add nothing new",
+   "p": "Adding a second Agent to review or debate often costs more and gains nothing.",
+   "b": ["Self-review by the same model re-reading its own output introduces no new information: it is usually ineffective or even harmful. Different Agents debating the same text also add no new information, and perform comparably to a single Agent given equal compute.","In both cases the “review” only re-processes text the generator already had."],
+   "ch": [["-","Self-review: usually ineffective, even harmful"],["-","Same-text debate ≈ single Agent at equal compute"]],
+   "gs": {
+    "a": [],
+    "d": ["self","e_as","e_sg"],
+    "m": [],
+    "bd": {"self":"no new info"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Criterion",
+   "t": "One question decides it",
+   "p": "Some collaboration helps and some doesn't; we need a test that predicts which, before building.",
+   "b": ["Before choosing any architecture, ask: when are multiple Agents truly needed? Recent studies converge on one criterion: does the collaboration provide information that a single Agent could not obtain while producing its answer?","Collaboration modes can be classified by whether they introduce new information. That single column predicts which ones work."],
+   "key": "Multi-agent value = information gain, not head count.",
+   "gs": {
+    "a": ["gen","art","e_ga"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Collaboration mode","New information?","Effect"],"r":[["Same model re-reads its own output","✗ No","Usually ineffective or even harmful"],["Different Agents debate the same text","✗ No","Comparable to one Agent at equal compute"],["Reviewer uses test execution results","✓ Yes (execution feedback)","Significant improvement"],["Reviewer uses rendered screenshots","✓ Yes (visual feedback)","Significant improvement"],["Reviewer verifies facts with external tools","✓ Yes (tool feedback)","Significant improvement"]],"bad":[0,1],"cap":"Table 10-1: information gain of collaboration modes"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Execution",
+   "t": "Execution feedback: RLEF",
+   "p": "A reviewer that only rereads code can't see the compile errors, failing tests and runtime exceptions.",
+   "b": ["A reviewer that uses test execution results does introduce new information. The 2025 RLEF paper (Reinforcement Learning from Execution Feedback) trained a model to iterate on code using execution feedback, and it clearly outperformed sampling the model many times independently.","The key: each iteration brings real compile errors, test failures and runtime exceptions — information that did not exist when the code was written."],
+   "gs": {
+    "a": ["exe","revw","e_ae","e_er","e_rg"],
+    "d": [],
+    "m": ["self"],
+    "bd": {"exe":"new info"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Visual",
+   "t": "Visual feedback: WebGen-Agent",
+   "p": "Layout bugs in frontend or PPT code are invisible in the code text alone.",
+   "b": ["For webpage generation, the 2025 WebGen-Agent study combined screenshots with vision-language-model descriptions as multi-level visual feedback. Claude 3.5 Sonnet's benchmark score rose from 26.4% to 51.9% — nearly double.","Rendered screenshots for frontend or PPT code show layout bugs the code text alone cannot reveal."],
+   "ch": [["+","26.4% → 51.9% with visual feedback"]],
+   "gs": {
+    "a": ["ren","revw","e_ar","e_rr","e_rg"],
+    "d": [],
+    "m": ["self"],
+    "bd": {"ren":"new info"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Claude 3.5 Sonnet, baseline","v":26.4,"t":"26.4%","c":"mu"},{"n":"+ multi-level visual feedback","v":51.9,"t":"51.9%","c":"ae"}],"max":100,"cap":"WebGen-Agent (2025): benchmark score on webpage generation"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Tools",
+   "t": "Tool feedback resolves a contradiction",
+   "p": "Some studies find one Agent is enough, yet in engineering practice multi-agent systems often perform better.",
+   "b": ["A reviewer that verifies facts with external tools also brings significant improvement. This explains an apparent contradiction: some academic studies find one Agent is enough, while multi-agent systems often perform better in engineering practice.","The studies usually test Agents debating the same text; effective engineering systems add external feedback from execution, rendering or tools. Only the latter adds information — and nearly every effective use of peer, manager and decentralized architectures can be understood through this lens."],
+   "gs": {
+    "a": ["exe","ren","ver","revw","e_av","e_vr","e_er","e_rr"],
+    "d": [],
+    "m": ["self"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Swarm",
+   "t": "Open search: the 45-Agent swarm",
+   "p": "In an open search space, independent parallel Agents found only 21 vulnerabilities.",
+   "b": ["In Anthropic's 2026 vulnerability-discovery experiment, 45 Agents coordinated through a shared forum, reviewed one another's findings and submitted results to a separate arbiter Agent. The coordinated swarm found 266 vulnerabilities using 27 million tokens; independent parallel Agents found only 21 using 6.5 million tokens.","In an open search space, communication lets the group shift attention and develop specializations — trading a larger token budget for broader coverage and more varied discovery paths."],
+   "cv": [null,"266 vs 21",null],
+   "gs": {
+    "a": ["revw","gen","e_rg"],
+    "d": [],
+    "m": [],
+    "bd": {"revw":"arbiter","gen":"×45"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Coordinated swarm (45 Agents)","v":266,"t":"266 · 27M tokens","c":"ae"},{"n":"Independent parallel Agents","v":21,"t":"21 · 6.5M tokens","c":"mu"}],"max":266,"cap":"Vulnerabilities found (Anthropic, 2026)"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Budget",
+   "t": "More steps ≠ better: budget awareness",
+   "p": "Giving an Agent 300 steps instead of 30 does not make it search deeper.",
+   "b": ["With 30 steps an Agent might only build core features; with 300 it could plan, implement, test and refine. Yet Google's 2025 paper Budget-Aware Tool-Use Enables Effective Agent Scaling found that standard Agents lack budget awareness: even with 300 steps they tend to search shallowly and plateau early.","Agents need a mechanism that adapts strategy to remaining resources — explore broadly first, narrow later. The 2026 BAVT (Budget-Aware Value Tree Search) adds step-level value evaluation, shifting from exploration to deep investigation as the budget shrinks. Implication: a Manager should allocate step budgets by subtask complexity and guide sub-agents to plan → implement → test → improve."],
+   "gs": {
+    "a": ["gen"],
+    "d": [],
+    "m": [],
+    "bd": {"gen":"30 vs 300 steps"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Cost",
+   "t": "Cost comes before design",
+   "p": "Parallel exploration and iterative refinement multiply the token bill.",
+   "b": ["Parallel exploration and iterative refinement cost money. Anthropic disclosed that its multi-agent research system uses about 15 times the tokens of a normal conversation, and token usage alone explains about 80% of the performance difference.","The gain must justify costs that may be several times — even an order of magnitude — higher. Otherwise a well-tuned single Agent is usually the better bargain."],
+   "ch": [["+","~15× tokens; tokens explain ~80% of the gain"]],
+   "gs": {
+    "a": ["cost"],
+    "d": [],
+    "m": [],
+    "bd": {"cost":"first design test"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: bring evidence, mind the bill",
+   "b": ["No new information (self-review, same-text debate) → no real gain. New information (execution results, screenshots, tool checks, divergent search paths) → significant gains.","Step budgets need budget-aware strategies, and the whole system must earn back its multiplied token cost."],
+   "key": "Ask “what does the second Agent know that the first could not?” If the answer is nothing, use one Agent.",
+   "gs": {
+    "a": ["exe","ren","ver","revw","cost"],
+    "d": ["self"],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Self-review, same-text debate: no gain","Ask: does it bring new information?"],["Reviewer can't see runtime failures","Execution feedback (RLEF)"],["Layout bugs invisible in code","Visual feedback: 26.4% to 51.9%"],["Studies vs engineering disagree","Only external feedback adds information"],["Independent searchers can't specialize","Coordinated swarm: 266 vs 21 findings"],["More steps, still shallow search","Budget-aware strategies (BAVT)"],["Research system: ~15x a chat's tokens","Gain must earn back the cost, else 1 Agent"]]
+   }
+  }
+ ]
+}

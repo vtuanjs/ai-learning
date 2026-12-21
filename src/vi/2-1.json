@@ -1,0 +1,183 @@
+{
+ "id": "2-1",
+ "m": 2,
+ "t": "Ngữ cảnh quyết định năng lực",
+ "sub": "Một nhân viên mới xuất sắc mà thiếu bối cảnh sẽ lãng phí phần lớn trí tuệ. Agent cũng vậy.",
+ "min": 10,
+ "lv": "Cơ bản",
+ "pg": "47-49",
+ "chips": [["Loại ngữ cảnh tối thiểu","3"],["Linux kernel (tài liệu)","30+ năm"],["Trạng thái API giữ lại","Không"]],
+ "learn": ["Vì sao model đạt điểm cao trên benchmark lại gây thất vọng ở tác vụ kinh doanh thực tế","Ba nhóm ngữ cảnh (context) tối thiểu: mã nguồn, quy trình, môi trường","Vì sao thiết kế ngữ cảnh (context engineering) là bài toán tổ chức, không chỉ là bài toán kỹ thuật","ReAct hình thức hóa ngữ cảnh như thế nào: c_t = (o1, a1, …, o_t)"],
+ "gt": {
+  "n": {
+   "task": ["Sửa bug này","cùng một chỉ thị"],
+   "ct": ["Context c_t","những gì model thấy"],
+   "llm": ["Agent","policy π(a_t | c_t)"],
+   "code": ["Ngữ cảnh mã","cấu trúc, quy chuẩn"],
+   "process": ["Quy trình","git, review, CI/CD"],
+   "envcfg": ["Cấu hình\nmôi trường","CSDL test, API key"],
+   "docs": ["Tài liệu nhóm","công khai, tra cứu được"],
+   "env": ["Môi trường","đối tượng bên ngoài"]
+  },
+  "e": {"e_task":"yêu cầu","e_ctllm":"c_t","e_act":"hành động a_t","e_obs":"quan sát o_t"},
+  "g": {"g_min":"NGỮ CẢNH TỐI THIỂU"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Mạnh trên benchmark, yếu ở tác vụ thực tế",
+   "b": ["LLM đạt điểm cao trên các benchmark chuẩn hóa nhưng thường gây thất vọng trong môi trường kinh doanh thực tế. Tác vụ cụ thể cần những kiến thức nền mà model đa dụng đơn giản là không biết: kiến trúc sản phẩm, quy tắc nghiệp vụ, quy ước nội bộ.","Hãy hình dung một kỹ sư rất giỏi vừa gia nhập nhóm mới. Lý thuyết sâu, lập trình tốt, nhưng chưa biết gì về kiến trúc, logic nghiệp vụ, nợ kỹ thuật hay chuẩn mực của nhóm. Nếu các quyết định then chốt chỉ nằm trong đầu từng người, ngay cả kỹ sư xuất sắc cũng sẽ chật vật. Agent ngày nay đối mặt đúng vấn đề này."],
+   "key": "Ngữ cảnh là toàn bộ thông tin AI thực sự nhìn thấy tại một điểm ra quyết định: chỉ dẫn hệ thống, mô tả tool, lịch sử hội thoại và nhiều thứ khác.",
+   "gs": {
+    "a": ["task","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"giỏi nhưng “mù”"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mã nguồn",
+   "t": "Nhóm 1: ngữ cảnh mã nguồn",
+   "p": "Thiếu ngữ cảnh mã nguồn, Agent có thể viết code đúng cú pháp nhưng bỏ qua phong cách và kiến trúc của dự án.",
+   "b": ["Đưa cho một Coding Agent chỉ thị “Giúp tôi sửa bug này”. Thành công hay không phụ thuộc vào ngữ cảnh mà nó nhận được.","Ngữ cảnh mã nguồn gồm cấu trúc codebase, trách nhiệm của từng module, các cấu trúc dữ liệu cốt lõi và quy chuẩn viết code. Thiếu nó, Agent có thể tạo ra code đúng cú pháp nhưng không nhất quán với phong cách hoặc kiến trúc của dự án."],
+   "ch": [["+","Ngữ cảnh mã nguồn đưa vào c_t"]],
+   "gs": {
+    "a": ["code","e_code","ct"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Quy trình",
+   "t": "Nhóm 2: yêu cầu về quy trình",
+   "p": "Không có quy tắc quy trình của nhóm, Agent có thể commit code chưa test thẳng lên nhánh chính.",
+   "b": ["Yêu cầu quy trình bao gồm chiến lược phân nhánh Git, quy ước commit, quy trình review và các yêu cầu CI/CD.","Thiếu chúng, Agent có thể vô tư commit code chưa được test thẳng lên nhánh chính."],
+   "ch": [["+","Quy tắc quy trình đưa vào c_t"]],
+   "gs": {
+    "a": ["process","e_proc","ct"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Môi trường",
+   "t": "Nhóm 3: cấu hình môi trường",
+   "p": "Thiếu cấu hình môi trường, một bản sửa chạy được trên máy local có thể hỏng ngay trong môi trường test.",
+   "b": ["Cấu hình môi trường: thiết lập môi trường phát triển, chuỗi kết nối cơ sở dữ liệu test, quy trình triển khai môi trường test, cách quản lý API key. Thiếu nó, một bản sửa chạy được trên máy local có thể hỏng ngay trong môi trường test.","Mã nguồn, quy trình và môi trường tạo thành ngữ cảnh tối thiểu mà một Agent cần. Lưu ý rằng thứ đi vào ngữ cảnh là quan sát, mô tả hoặc cấu hình của môi trường (environment), chứ không phải bản thân môi trường."],
+   "key": "Mã nguồn + quy trình + môi trường = ngữ cảnh tối thiểu để Agent làm việc hiệu quả.",
+   "ch": [["+","Mô tả môi trường đưa vào c_t"]],
+   "gs": {
+    "a": ["envcfg","e_env","ct"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chất lượng",
+   "t": "Chất lượng ngữ cảnh thắng sức mạnh thuần của model",
+   "p": "Rất dễ bị cám dỗ mua một model mạnh hơn thay vì cung cấp kiến thức nền mà tác vụ cần.",
+   "b": ["Năng lực vốn có của model chỉ là nền móng. Một model năng lực vừa phải với ngữ cảnh được tổ chức tốt thường có thể vượt qua một model mạnh hơn nhưng thiếu ngữ cảnh.","Vì vậy thiết kế ngữ cảnh không phải là “thêm chữ vào prompt”. Đó là việc thiết kế, tổ chức và cung cấp một cách có hệ thống kiến thức nền mà model cần để hoàn thành tác vụ."],
+   "key": "Chất lượng ngữ cảnh mới là chìa khóa thực sự của năng lực Agent.",
+   "gs": {
+    "a": ["ct","e_ctllm","llm","e_code","e_proc","e_env"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Model mạnh hơn, thiếu ngữ cảnh","p":"Năng lực vốn có chỉ là nền móng; thiếu kiến thức nền mà tác vụ cần, phần lớn năng lực đó bị lãng phí.","t":"bad"},{"h":"Model vừa phải, ngữ cảnh tổ chức tốt","p":"Thường có thể vượt qua model mạnh hơn: chất lượng ngữ cảnh mới là chìa khóa.","t":"good"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Tổ chức",
+   "t": "Cũng là một bài toán tổ chức",
+   "p": "Tri thức then chốt nằm trong đầu các kỹ sư lâu năm và trong các cuộc chat riêng, nơi không Agent nào đọc được.",
+   "b": ["Ở nhiều nhóm, tri thức then chốt là tri thức ngầm: quyết định kiến trúc nằm trong trí nhớ của kỹ sư lâu năm, quy tắc nghiệp vụ được truyền đạt không chính thức, và ngữ cảnh bị chôn trong các cuộc chat riêng. Một môi trường thông tin kém sẽ giới hạn ngay cả một Agent mạnh.","Linux kernel cho thấy điều ngược lại: các lập trình viên khắp thế giới đã duy trì nó hơn ba mươi năm nhờ một văn hóa minh bạch, dựa trên tài liệu. Thảo luận công khai, quyết định được ghi lại, lịch sử đọc được, nên tự nhiên thân thiện với AI."],
+   "key": "Hãy coi Agent là một thành viên mới của nhóm mỗi khi nó bắt đầu một tác vụ. Xây dựng một nhóm AI-native trước hết là nỗ lực về tài liệu.",
+   "ch": [["+","Tri thức nhóm được tài liệu hóa"]],
+   "gs": {
+    "a": ["docs","e_d1","e_d2","e_d3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"ba","al":"Tri thức ngầm","a":"Quyết định kiến trúc nằm trong trí nhớ kỹ sư lâu năm, quy tắc nghiệp vụ truyền đạt không chính thức, ngữ cảnh bị chôn trong chat riêng.","bl":"Linux kernel","b":"Thảo luận công khai, quyết định được ghi lại, lịch sử đọc được: thông tin công khai, tra cứu được và có cấu trúc."}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Weng",
+   "t": "“Nếu người khác có toàn bộ ngữ cảnh của tôi…”",
+   "p": "Làm việc nhóm đổ vỡ vì ngữ cảnh không nhất quán, và AI với con người không cùng chung một môi trường.",
+   "b": ["Nhà nghiên cứu Jiayi Weng của OpenAI: “Với cả con người lẫn model, điều quan trọng nhất là Context.” Về công việc của chính mình, anh nói: “Nếu người khác có toàn bộ ngữ cảnh của tôi, họ cũng làm được.”","Anh cũng nhận xét rằng vấn đề cốt lõi của làm việc nhóm là sự không nhất quán về ngữ cảnh, và một lý do khiến AI chưa thể thay thế con người trong ngắn hạn là AI và con người không cùng chung một môi trường. Thiết kế ngữ cảnh nhắm đúng vào khoảng trống này."],
+   "gs": {
+    "a": ["ct","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"ct":"đầy đủ + chính xác"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "ReAct c_t",
+   "t": "Định nghĩa hình thức của ngữ cảnh trong ReAct",
+   "p": "Chính xác thì ngữ cảnh mà Agent dựa vào để hành động tại bước thời gian t là gì?",
+   "b": ["Bài báo ReAct mở đầu bằng: tại bước thời gian t, một agent nhận một quan sát (observation) o_t từ môi trường và thực hiện một hành động (action) a_t theo một policy π(a_t | c_t), trong đó c_t = (o1, a1, …, o_{t-1}, a_{t-1}, o_t) là ngữ cảnh.","Với một LLM Agent, tin nhắn người dùng và kết quả tool là quan sát; câu trả lời của model và yêu cầu gọi tool là hành động. Chúng xen kẽ và tích lũy thành lịch sử tương tác. Hành động tiếp theo phụ thuộc vào toàn bộ ngữ cảnh đã tích lũy, không chỉ đầu vào mới nhất."],
+   "ch": [["+","Vòng lặp Hành động → Môi trường → Quan sát"]],
+   "gs": {
+    "a": ["e_act","env","e_obs","ct","e_ctllm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["c_t = (o_1, a_1, ..., o_{t-1}, a_{t-1}, o_t)","a_t ~ π(a_t | c_t)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phi trạng thái",
+   "t": "API phi trạng thái: dựng lại c_t ở mỗi lần gọi",
+   "p": "API của model không nhớ gì giữa các lần gọi, nên mỗi request đều phải lấy c_t từ đâu đó.",
+   "b": ["Một request API thực tế đặt system prompt và định nghĩa tool trước lịch sử này. Vì API của model là phi trạng thái (stateless), framework của Agent phải dựng lại đủ ngữ cảnh cho mỗi lần gọi.","Cách không mất mát thông tin là đưa vào toàn bộ lịch sử tin nhắn. Hệ thống production có thể tóm tắt và nén, nhưng không được âm thầm bỏ đi thông tin cần để xác định hành động tiếp theo."],
+   "key": "Mọi kỹ thuật trong chương này đều trả lời một câu hỏi: làm sao cung cấp cho model một c_t đủ thông tin với chi phí thấp hơn?",
+   "gs": {
+    "a": ["ct","llm","env","e_obs","e_act"],
+    "d": [],
+    "m": [],
+    "bd": {"ct":"dựng lại mỗi lần gọi"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: ngữ cảnh đặt ra giới hạn trên",
+   "b": ["Tác vụ cụ thể cần kiến thức mà model đa dụng không có. Ngữ cảnh tối thiểu gồm mã nguồn, quy trình và môi trường. Ngữ cảnh tốt thường có thể giúp một model cỡ trung vượt qua một model mạnh hơn nhưng thiếu thông tin.","Thiết kế ngữ cảnh cũng là chuyện tổ chức: tri thức được tài liệu hóa, công khai, có cấu trúc giúp nhóm thân thiện với AI. Về mặt hình thức, Agent hành động dựa trên c_t, tức các quan sát và hành động đã tích lũy, thứ mà API phi trạng thái buộc bạn dựng lại ở mỗi lần gọi."],
+   "gs": {
+    "a": ["code","process","envcfg","docs","ct","llm","env"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Model đa dụng thiếu kiến thức nghiệp vụ","Thiết kế ngữ cảnh"],["Code lệch phong cách dự án","Ngữ cảnh mã nguồn"],["Commit code chưa test lên main","Yêu cầu quy trình"],["Chạy được ở local, hỏng ở môi trường test","Cấu hình môi trường"],["Muốn mua luôn một model lớn hơn","Chất lượng ngữ cảnh thắng sức mạnh model"],["Tri thức kẹt trong đầu và chat riêng","Tri thức nhóm tài liệu hóa, công khai"],["Agent hành động dựa trên gì","c_t = quan sát + hành động tích lũy"],["API phi trạng thái quên hết","Dựng lại c_t ở mỗi lần gọi"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "id": "7-6",
+ "m": 7,
+ "t": "Evaluation-Driven Model Selection",
+ "sub": "Not 'which model is strongest' but 'which is best on my tasks, at what cost'.",
+ "min": 16,
+ "lv": "Intermediate",
+ "pg": "257-262",
+ "chips": [["2000 think @ 50 t/s","40s"],["Cost saved","—"],["RE-Bench 2h","4×"]],
+ "learn": ["Prefill vs decode, TTFT, thinking latency and p95 tail latency","How to weigh cost, performance metrics, rate limits and budget–capability curves","Why model behavior (action threshold) is a selection dimension","How Agent costs grow non-linearly and how to measure optimizations together"],
+ "gt": {
+  "n": {
+   "models": ["Candidates","Claude, Gemini, …"],
+   "behavior": ["Action\nThreshold","read vs edit"],
+   "evalset": ["Own Eval Set","your tasks"],
+   "latency": ["Latency","TTFT, decode, p95"],
+   "cost": ["Cost","per task, cached"],
+   "perf": ["Performance","Pass@1 / Pass^k"],
+   "decision": ["Routing\nDecision","differentiated"]
+  },
+  "e": {"e_me":"run"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A cheaper model beats yours on benchmarks",
+   "b": ["Your Agent runs on Claude; Gemini releases a cheaper model that beats it on public benchmarks. The real question: on my tasks, is it better, by how much, and what's the switching cost?","A team with an eval system answers in hours: it may find the new model better and cheaper on simple tasks but 5% worse on complex multi-round tool orchestration. Once the gap exceeds sampling noise, the decision is differentiated: migrate simple tasks, keep complex ones — not a blind wholesale switch."],
+   "gs": {
+    "a": ["models","evalset","decision"],
+    "d": [],
+    "m": [],
+    "bd": {"decision":"split by task"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Prefill",
+   "t": "Two stages explain latency",
+   "p": "Throughput and latency figures are tangled, and long thinking can make a model feel slow.",
+   "b": ["Selection is evaluation-driven trade-offs, not “choose the strongest.” Throughput and latency untangle with one fact: inference runs in two stages. Prefill reads the whole context at once and sets Time To First Token — longer context, higher TTFT. Decode generates token by token, setting tokens/second.","Decode speed also dictates thinking time: at 50 tokens/s, 2000 thinking tokens take 40 seconds just thinking."],
+   "gs": {
+    "a": ["models","evalset","latency","e_me","e_el"],
+    "d": [],
+    "m": [],
+    "bd": {"latency":"TTFT = queue + prefill"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Metrics",
+   "t": "Latency metrics that matter",
+   "p": "Average latency hides the minority of requests that suffer severe slowdowns.",
+   "b": ["Input / output throughput map to prefill / decode speed. TTFT = queuing + prefill: user-perceived responsiveness. Thinking latency: thinking tokens vary severalfold across models and length isn't necessarily correlated with effectiveness — measure it on your own workload.","p95 tail latency — what 95% of requests won't exceed — reflects real experience better than the average, which many fast requests can pull down while a minority suffers severe slowdowns."],
+   "gs": {
+    "a": ["latency"],
+    "d": [],
+    "m": [],
+    "bd": {"latency":"watch p95"}
+   },
+   "s": {"sc":"table","h":["Metric","What it tells you"],"r":[["Input / output throughput","Prefill / decode speed"],["TTFT","Queuing + prefill: user-perceived responsiveness"],["Thinking latency","Thinking tokens vary severalfold; measure on your workload"],["p95 tail latency","What 95% of requests won't exceed; better than the average"]],"hi":3}
+  },
+  {
+   "k": "Technique",
+   "sh": "Cost/perf",
+   "t": "Cost and performance, in context",
+   "p": "A cheap per-token price can still cost more per task through retries.",
+   "b": ["Cost covers input / output / cache token prices — but never in isolation: a cheap model with a low success rate can cost more through retries. Compute average cost per task and cost-performance ratio.","Performance: daily scenarios → Pass@1; critical operations → Pass^k; exploratory tasks → Pass@k or Best@k; open-ended tasks → multi-dimensional Rubric scoring."],
+   "gs": {
+    "a": ["cost","perf","e_ec","e_ep"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Budgets",
+   "t": "Rate limits and budget curves",
+   "p": "Rate limits and robustness also matter, and a single score at a fixed budget can't show long-horizon ability.",
+   "b": ["RPM / TPM limits cap concurrency, and some APIs adjust quotas dynamically at peak hours. Robustness: out-of-distribution data, adversarial inputs, long-running stability (mode collapse, attention drift).","A single score at a fixed budget doesn't show long-horizon ability. RE-Bench: at 2 hours per environment the best Agent scored about 4× human experts; humans benefited more from time, narrowly surpassed the best Agent at 8 hours, and scored about 2× higher with 32 total hours. Compare several budget points near your real workload's duration."],
+   "gs": {
+    "a": ["perf"],
+    "d": [],
+    "m": [],
+    "bd": {"perf":"2h: 4× · 32h: humans 2×"}
+   },
+   "s": {"sc":"tline","items":[["2 hours","Best Agent scores about 4× human experts"],["8 hours","Humans narrowly surpass the best Agent"],["32 hours total","Humans score about 2× higher (multiple attempts)"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Behavior",
+   "t": "Behavior: when to stop reading",
+   "p": "Two models with similar scores can still behave differently: explore first or edit early.",
+   "b": ["Models differ in default behavior. Some Coding Agents explore broadly — architecture, callers, tests — before editing; others localize from less evidence, edit early and use test feedback. The first assigns more cost to premature edits; the second more opportunity cost to reading one more file.","The tendency comes from the Harness's system prompt and the model's behavioral policy, shaped by post-training (SFT trajectories, process and outcome rewards). Experiment 7-9 fixes prompt, tools, repos, tests and turn limit to isolate the model, and runs --policy explore-first as a separate campaign to measure the Harness."],
+   "gs": {
+    "a": ["behavior","e_mb"],
+    "d": [],
+    "m": [],
+    "bd": {"behavior":"explore vs edit"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Cost math",
+   "t": "Why Agent costs grow non-linearly",
+   "p": "Agent costs grow faster than the number of rounds.",
+   "b": ["Model inference: each call resends all history and tool outputs. Without KV Cache, round 1 sends 1000 tokens, round 2 2000, round 3 3000 — 6000 total, not 3000. Thinking tokens are billed though hidden.","Tool calls: API fees, sandbox resources, and the indirect token cost — one web search can return 2000–5000 tokens, rebilled as input every later round. Infrastructure: vector DBs, queues, relational DBs, logging and tracing storage."],
+   "gs": {
+    "a": ["cost"],
+    "d": [],
+    "m": [],
+    "bd": {"cost":"context accumulates"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["round 1: 1000 tokens","round 2: 2000 tokens","round 3: 3000 tokens","total  = 6000  (not 3 x 1000)"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Measured",
+   "t": "Measured: savings don't add up",
+   "p": "Do cost optimizations like caching and compression add up when combined?",
+   "b": ["An eight-turn refund workflow on gpt-4o-mini, four arms. Baseline: 20,700 input tokens, $0.003776 (input grew 1,113 → 3,668 per turn; tool results 9,544 tokens). Stable prefix: 13,568 cached, $0.002707, −28.3%. Compression: 16,177 tokens, $0.003115, −17.5%. Both: $0.002643, −30.0% — not 45.8%, because compression also shortens the cacheable prefix.","Measure combined optimizations on the full workflow; give each lever (KV cache reuse, compression, tiered routing) its own switch. Also: async batch processing for non-real-time work, real-time cost monitoring by task/model/user, and a per-task cost cap that terminates looping Agents."],
+   "cv": [null,"30%",null],
+   "gs": {
+    "a": ["cost"],
+    "d": [],
+    "m": [],
+    "bd": {"cost":"28.3 + 17.5 ≠ 30"}
+   },
+   "s": {"sc":"table","h":["Configuration","Input tokens","Cached","Total cost","Savings"],"r":[["No cache, no compression","20,700","0","$0.003776","—"],["Stable prefix only","20,386","13,568","$0.002707","28.3%"],["History compression only","16,177","0","$0.003115","17.5%"],["Stable prefix + compression","16,035","6,144","$0.002643","30.0%"]],"hi":3,"cap":"Eight-turn refund workflow, gpt-4o-mini (Table 7-4)"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Routing",
+   "t": "Mix models — then validate the mix",
+   "p": "Routing 'simple-looking' requests to a light model can produce wrong decisions.",
+   "b": ["Lightweight models on simple requests cut cost; powerful ones on complex tasks protect quality; specialists (image understanding, code) collaborate via sub-agents.","Any heterogeneous combination must itself be validated. Questions like “which is larger, 9.9 or 9.11?” or “the car wash is 50 meters away — should I walk or drive?” look simple, get routed to a lightweight model, and produce wrong decisions."],
+   "gs": {
+    "a": ["decision","e_ld","e_cd","e_pd"],
+    "d": [],
+    "m": [],
+    "bd": {"decision":"9.9 vs 9.11?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: select on your workload",
+   "b": ["Latency (TTFT, thinking, p95), cost per task, the right performance metric, rate limits, budget curves and default behavior all feed the decision — measured on your own eval set.","Selection is continuous: rerun whenever models change, and validate every routing mix."],
+   "gs": {
+    "a": ["models","behavior","evalset","latency","cost","perf","decision"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["New model wins public benchmarks","Rerun your own eval set in hours"],["Latency numbers are tangled","Prefill → TTFT, decode → tokens/s"],["Averages hide slow requests","Measure p95 and thinking latency"],["Cheap tokens, costly tasks","Cost per task + right success metric"],["Scores omit limits and long horizons","Rate limits + budget curves"],["Same score, different behavior","Measure the action threshold"],["Costs grow non-linearly","Account for resent context and tools"],["Savings don't add up","Measure combined levers end to end"],["Router misroutes easy-looking asks","Validate the model mix"]]
+   }
+  }
+ ]
+}

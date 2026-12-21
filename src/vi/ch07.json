@@ -1,0 +1,135 @@
+{
+ "n": 7,
+ "name": "Đánh giá Agent",
+ "full": "Đánh giá Agent",
+ "lessons": ["7-1","7-2","7-3","7-4","7-5","7-6","7-7","7-8","7-9","7-10","7-11"],
+ "quiz": [
+  {
+   "q": "Trong thí nghiệm hoán đổi model, bạn giữ nguyên Harness và thay vào một model mạnh hơn nhiều, nhưng điểm gần như không nhích. Cách đọc trực tiếp nhất là gì?",
+   "o": ["Nên dùng Pass@k, không phải Pass^k","Bộ đánh giá đã bị nhiễm bẩn","Harness là nút thắt","Model là nút thắt"],
+   "a": 2,
+   "e": "Nếu model mạnh hơn không làm điểm tăng, giới hạn nằm ở Harness (prompt, thiết kế tool, vòng phản hồi), không phải ở năng lực model."
+  },
+  {
+   "q": "Với các lần chạy độc lập và tỷ lệ thành công mỗi lần p = 0.6, Pass@5 và Pass^5 xấp xỉ bao nhiêu?",
+   "o": ["7.8% và 99.0%","92% và 40%","60% và 60%","99.0% và 7.8%"],
+   "a": 3,
+   "e": "Pass@5 = 1 − 0.4^5 ≈ 99.0%; Pass^5 = 0.6^5 ≈ 7.8%. Chỉ con số sau mới phản ánh độ tin cậy nghiệp vụ."
+  },
+  {
+   "q": "Vì sao user simulator của τ²-bench mang yêu cầu grounding (“Never make up the results of tool calls”)?",
+   "o": ["Để simulator chạy theo Agent nhanh hơn","Nếu không, người dùng mô phỏng sẽ cứ thế xác nhận bản sửa","Để giảm chi phí token của mỗi lượt mô phỏng","Để thỏa mãn quy tắc tổng hợp reward_basis"],
+   "a": 1,
+   "e": "Không có grounding, simulator sẽ chạy theo Agent và xác nhận sự cố đã được khắc phục, khiến việc đánh giá suy biến."
+  },
+  {
+   "q": "SWE-bench Verified kiểm tra cả FAIL_TO_PASS lẫn PASS_TO_PASS. Chỉ kiểm tra FAIL_TO_PASS thì sẽ cho phép điều gì?",
+   "o": ["Agent qua được bằng cách xóa assertion","Cả bộ test chạy mất ít thời gian hơn","Tự động phát hiện test chập chờn","Không gì thêm; kiểm tra như vậy là đủ"],
+   "a": 0,
+   "e": "Chỉ FAIL_TO_PASS thì có thể bị lách bằng cách xóa hoặc viết lại các assertion cản đường Agent; PASS_TO_PASS còn chứng minh không có gì khác bị hỏng."
+  },
+  {
+   "q": "Canary GUID của Terminal-Bench đạt được điều gì?",
+   "o": ["Giúp phát hiện được rò rỉ vào dữ liệu huấn luyện","Xác minh boot log kernel của container","Ngăn benchmark rò rỉ vào dữ liệu huấn luyện","Ngẫu nhiên hóa tham số task cho mỗi lần chạy"],
+   "a": 0,
+   "e": "Nếu model in ra được GUID, dữ liệu đã lọt vào tập huấn luyện. Nó không ngăn rò rỉ nhưng giúp phát hiện được rò rỉ."
+  },
+  {
+   "q": "Một Agent được xây trên Claude. Cách bố trí chấm điểm nào chống chịu tốt nhất trước kiểu khai thác theo Định luật Goodhart?",
+   "o": ["So khớp từ khóa với đáp án tham chiếu","Một judge Claude với Rubric dài","Các judge GPT-5 và Gemini dùng cùng Rubric","Để Agent tự chấm theo chính Rubric đó"],
+   "a": 2,
+   "e": "Chấm điểm đa nguồn không đồng nhất dùng các họ model khác nhau, mà thiên kiến của chúng thường trực giao nhau, nên Agent hiếm khi đánh lừa được tất cả cùng lúc."
+  },
+  {
+   "q": "Khi quy nguyên nhân thất bại, edit_file trả về lỗi không khớp old_string và Agent thử lại ba lần mà không ghi được file. Nên ghi nhận thế nào?",
+   "o": ["Bốn nguyên nhân gốc độc lập, mỗi lần thử một","Model kết thúc bất thường giữa chừng","Dừng task quá sớm trước khi ghi","Một lỗi tool call; các lần thử lại là hệ quả"],
+   "a": 3,
+   "e": "Quy về lỗi đầu tiên đã đẩy task đi chệch hướng; các lần thử lại về sau là triệu chứng hạ nguồn."
+  },
+  {
+   "q": "Điều gì phân biệt task hồi quy tiền tố quỹ đạo với task end-to-end?",
+   "o": ["Chạy toàn bộ workflow từ trạng thái ban đầu","Chỉ kiểm tra hành động kế tiếp từ trạng thái đóng băng trước lỗi","Chỉ kiểm tra trạng thái môi trường cuối cùng ở bước cuối","Xếp hạng hai quỹ đạo bằng so sánh theo cặp"],
+   "a": 1,
+   "e": "Task tiền tố cô lập một ranh giới quyết định với chi phí thấp; đáp án là một tập hành động chấp nhận được cộng các hành động bị cấm."
+  },
+  {
+   "q": "Với 100 case và tỷ lệ thành công 70%, model mới đạt 73%. Bạn nên kết luận gì?",
+   "o": ["Nằm trong nhiễu (~±9pp); cần thêm bằng chứng","Chuyển sang xếp hạng Elo thay vì tỷ lệ thành công","Chuyển ngay — 3 điểm là chiến thắng rõ ràng","Model cũ tốt hơn; mức tăng chỉ là may mắn"],
+   "a": 0,
+   "e": "SE ≈ √(0.7·0.3/100) cho khoảng tin cậy 95% vào khoảng ±9pp, nên 73 so với 70 không có ý nghĩa thống kê."
+  },
+  {
+   "q": "Riêng prefix ổn định tiết kiệm 28.3% và riêng nén lịch sử tiết kiệm 17.5%. Kết hợp lại tiết kiệm 30%. Vì sao không phải 45.8%?",
+   "o": ["Thinking token chỉ được thêm ở lần chạy kết hợp","gpt-4o-mini không hỗ trợ prompt caching","Sai số đo ngẫu nhiên trong số đếm token","Lợi ích chồng lấn: nén làm giảm phần cache tái sử dụng"],
+   "a": 3,
+   "e": "Các tối ưu tương tác với nhau; luôn đo toàn bộ workflow kết hợp thay vì cộng các mức tiết kiệm riêng lẻ."
+  }
+ ],
+ "thought": ["LLM-as-a-Judge dùng một model ngôn ngữ để đánh giá một model ngôn ngữ. Cách này có điểm mù hệ thống không, chẳng hạn luôn ưu ái một phong cách trả lời mà con người không thích? Làm sao phát hiện và hiệu chỉnh những thiên kiến đó?","Một khi dữ liệu benchmark được công khai, nó nhanh chóng bị hút vào dữ liệu huấn luyện. Trò mèo vờn chuột này có hồi kết không? Hãy thiết kế một phương pháp đánh giá về căn bản chống được rò rỉ dữ liệu.","Bốn tiêu chí Rubric của Scale AI nhằm loại bỏ tính chủ quan, nhưng những chiều như “Câu trả lời có hữu ích không?” hay “Giọng điệu có phù hợp không?” vốn dĩ chủ quan. Làm sao thiết kế Rubric đáng tin cậy cho chúng?","Người dùng mô phỏng của τ-bench bản thân là một LLM và có thể đánh giá thấp các trường hợp biên như người dùng kích động về cảm xúc hoặc diễn đạt không rõ ràng. Làm sao kiểm chứng chất lượng của người dùng mô phỏng?","Xếp hạng theo cặp Bradley-Terry giả định sở thích có tính bắc cầu, điều mà con người thường vi phạm. Trong đánh giá Agent, sở thích không bắc cầu có thể xuất hiện ở đâu, và điều đó ảnh hưởng thế nào đến độ tin cậy của bảng xếp hạng?","Với một Agent có tỷ lệ thành công mỗi lần chạy chỉ 60%, bạn sẽ kết hợp chi phí thất bại, chi phí thử lại và tác dụng phụ ra sao để quyết định nên báo cáo Pass@k hay Pass^k, và k nên lớn đến đâu?","Kiểm chứng một giả thuyết duy nhất có thể cần hàng trăm lần chạy đánh giá. Làm sao tối đa hóa lượng thông tin thu được từ đánh giá với ngân sách tính toán có hạn?","Trong thí điểm AndroidWorld, cây element đầy đủ nâng tỷ lệ thành công từ 25% lên 100% với 2.498× token, còn việc cắt tỉa giữ 100% với 0.506×. Bạn sẽ thiết kế quy tắc cắt tỉa tự động thế nào để loại các node UI rỗng nghĩa mà không bỏ mất thông tin cần cho accessibility, kiểm chứng trạng thái hay các hành động sau đó?","Tiết lộ thông tin dần dần chỉ hé lộ thông tin khi Agent hỏi. Điều này ảnh hưởng thế nào tới kết quả đánh giá, và kết luận có còn đáng tin nếu chiến lược tiết lộ của simulator khác đáng kể so với người dùng thật?"],
+ "cards": [
+  {
+   "f": "Đánh giá model + Harness",
+   "b": "Hoán đổi model (giữ nguyên Harness) xác định nút thắt nằm ở model hay Harness; ablation xác định thành phần nào bên trong Harness quan trọng."
+  },
+  {
+   "f": "Pass@k và Pass^k",
+   "b": "Pass@k = 1 − (1−p)^k đo trần năng lực; Pass^k = p^k đo độ tin cậy nghiệp vụ (p=0.6, k=5: 99.0% so với 7.8%)."
+  },
+  {
+   "f": "Năm thành phần của môi trường",
+   "b": "Dataset, trạng thái môi trường đặt lại được, Tools nguyên tử, Rubric, giao thức tương tác — cộng user simulator cho task tương tác người–máy."
+  },
+  {
+   "f": "User simulator có grounding",
+   "b": "Mô hình hóa hiểu biết của người dùng thành một trường (known_info) và yêu cầu câu trả lời phải đến từ tool call, nếu không việc đánh giá thành hai model đồng ý với nhau."
+  },
+  {
+   "f": "Kiểm chứng sự thật, không phải lời tuyên bố",
+   "b": "FAIL_TO_PASS + PASS_TO_PASS, 134 hàm kiểm tra trạng thái của OSWorld, boot log kernel thật — không bao giờ dựa vào lời tự báo cáo của Agent."
+  },
+  {
+   "f": "Chống nhiễm bẩn (anti-contamination)",
+   "b": "Đáp án đa nguồn và tệp đính kèm riêng (GAIA), template tham số hóa (AndroidWorld), canary GUID (Terminal-Bench)."
+  },
+  {
+   "f": "Ba nguồn của bộ đánh giá",
+   "b": "Benchmark công khai để sàng lọc model, bộ nghiệp vụ nội bộ để ra quyết định, phản hồi production cho hồi quy (chính xác nhất)."
+  },
+  {
+   "f": "Assert được thì assert, không được thì chấm",
+   "b": "Tất định → Checklist → Rubric + LLM → Theo cặp; dùng judge đa nguồn, mục veto, và phòng thủ trước thiên kiến độ dài và thiên kiến vị trí."
+  },
+  {
+   "f": "Quy nguyên nhân thất bại (failure attribution)",
+   "b": "Tìm lỗi đầu tiên, ghi thành JSON/YAML có cấu trúc kèm bằng chứng, tách nguyên nhân gốc khỏi hệ quả; quy tắc trước, LLM sau."
+  },
+  {
+   "f": "Hồi quy tiền tố quỹ đạo (trajectory-prefix regression)",
+   "b": "Đóng băng trạng thái ngay trước lỗi đầu tiên và chỉ kiểm tra hành động kế tiếp so với một tập hành động chấp nhận được cộng các hành động bị cấm."
+  },
+  {
+   "f": "Ý nghĩa thống kê trước khi chuyển đổi",
+   "b": "SE ≈ √(p(1−p)/n); ở n=100, 70% ± 9pp. Dùng kiểm định ghép cặp, 3–5 seed, và tái lập trước khi hành động."
+  },
+  {
+   "f": "Kiểm tra hệ thống eval trước",
+   "b": "Khi điểm giảm, loại trừ bug verifier, tiến trình bị giết do thiếu tài nguyên và test trôi lệch; rồi mỗi vòng chỉ đổi một biến (H1 → H5 → H5C)."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 7 “Evaluating Agents”, PDF tr. 233–273.",
+  "Victor Barres, Honghua Dong, Soham Ray, Xujie Si, Karthik Narasimhan, <i>τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment</i>, arXiv:2506.07982, 2025.",
+  "Shunyu Yao, Noah Shinn, Pedram Razavi, Karthik Narasimhan, <i>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</i>, arXiv:2406.12045, 2024.",
+  "OpenAI, <i>Introducing SWE-bench Verified</i>, OpenAI blog, 2024.",
+  "Christopher Rawles et al., <i>AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents</i>, ICLR 2025 (arXiv:2405.14573).",
+  "Tianbao Xie et al., <i>OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</i>, NeurIPS 2024 (arXiv:2404.07972).",
+  "Mike A. Merrill et al., <i>Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces</i>, ICLR 2026 (arXiv:2601.11868).",
+  "Grégoire Mialon et al., <i>GAIA: A Benchmark for General AI Assistants</i>, ICLR 2024 (arXiv:2311.12983).",
+  "Anisha Gunjal et al. (Scale AI), <i>Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains</i>, arXiv:2507.17746, 2025.",
+  "Wei-Lin Chiang et al., <i>Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference</i>, ICML 2024 (arXiv:2403.04132).",
+  "Ralph A. Bradley, Milton E. Terry, <i>Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons</i>, Biometrika 39(3/4), 1952.",
+  "Hjalmar Wijk et al., <i>RE-Bench: Evaluating Frontier AI R&amp;D Capabilities of Language Model Agents against Human Experts</i>, arXiv:2411.15114, 2025.",
+  "Moo Jin Kim et al., <i>OpenVLA: An Open-Source Vision-Language-Action Model</i>, CoRL 2024 (arXiv:2406.09246).",
+  "Tianxing Chen et al., <i>RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation</i>, arXiv:2506.18088, 2025."
+ ]
+}

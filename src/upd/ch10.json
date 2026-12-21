@@ -1,0 +1,265 @@
+[
+ {
+  "l": "10-1",
+  "src": [
+   ["Cognition (Walden Yan), “Don’t Build Multi-Agents”, Jun 2025", "https://cognition.com/blog/dont-build-multi-agents"],
+   ["Cognition (Walden Yan), “Multi-Agents: What’s Actually Working”, Apr 2026", "https://cognition.com/blog/multi-agents-working"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "One writer",
+   "t": "One writer, many contributors",
+   "b": [
+    "Cognition, maker of the Devin coding Agent, argued in Jun 2025 against parallel multi-agent designs with two principles: share context — full agent traces, not just messages — and remember that actions carry implicit decisions, so parallel workers make conflicting choices. Their example: asked for a Flappy Bird clone, one sub-agent built a Mario-style background and another a bird that did not look or move like the original.",
+    "Their Apr 2026 follow-up narrows the rule instead of dropping it. The multi-agent patterns they report working in production keep writes single-threaded, while extra Agents contribute intelligence rather than actions: a code-review loop, a larger “smart friend” model consulted on hard steps, and — still maturing — a manager delegating to child Agents. Their reviewer worked best with a clean context, without the coder’s history.",
+    "In the book’s terms: shared context suits the single writer, isolated context suits reviewers who must bring independent evidence (10.2), and any design with concurrent writers inherits the conflicts of 10.5. This is one company’s engineering experience, not a controlled benchmark."
+   ],
+   "key": "Let many Agents think, but let one Agent write.",
+   "s": {
+    "sc": "ba",
+    "al": "Parallel writers",
+    "a": "Sub-agents act from partial context; their implicit decisions collide when the results are merged.",
+    "at": ["mismatched Flappy Bird parts"],
+    "bl": "One writer, many contributors",
+    "b": "One Agent owns the trajectory and every write; the others review, advise or research and return findings.",
+    "bt": ["review loop", "smart friend"]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Một Agent ghi",
+   "t": "Một Agent ghi, nhiều Agent góp sức",
+   "b": [
+    "Cognition, công ty làm coding Agent Devin, đã phản đối thiết kế multi-agent song song vào tháng 6/2025 bằng hai nguyên tắc: chia sẻ ngữ cảnh (context) — toàn bộ trace của Agent chứ không chỉ các tin nhắn — và nhớ rằng mỗi hành động mang theo quyết định ngầm (implicit decision), nên các worker song song sẽ đưa ra lựa chọn mâu thuẫn nhau. Ví dụ của họ: khi được yêu cầu làm bản sao Flappy Bird, một sub-agent dựng nền kiểu Mario, sub-agent kia làm một chú chim trông và bay chẳng giống bản gốc.",
+    "Bài viết tiếp theo vào tháng 4/2026 thu hẹp quy tắc thay vì bỏ nó. Những mẫu multi-agent mà họ báo cáo là chạy tốt trong production đều giữ việc ghi (write) đơn luồng, còn các Agent bổ sung đóng góp trí tuệ chứ không hành động: một vòng code review, một model lớn hơn làm “người bạn thông minh” (smart friend) được hỏi ý ở các bước khó, và — vẫn đang hoàn thiện — một manager giao việc cho các Agent con. Reviewer của họ làm tốt nhất với ngữ cảnh sạch, không mang lịch sử của Agent viết code.",
+    "Theo thuật ngữ của sách: ngữ cảnh chia sẻ hợp với Agent duy nhất được ghi, ngữ cảnh cô lập hợp với các reviewer cần mang bằng chứng độc lập (10.2), và mọi thiết kế có nhiều Agent cùng ghi đồng thời đều thừa hưởng các xung đột ở 10.5. Đây là kinh nghiệm kỹ thuật của một công ty, không phải benchmark có kiểm soát."
+   ],
+   "key": "Để nhiều Agent cùng nghĩ, nhưng chỉ một Agent được ghi.",
+   "s": {
+    "sc": "ba",
+    "al": "Nhiều Agent cùng ghi",
+    "a": "Các sub-agent hành động từ ngữ cảnh cục bộ; quyết định ngầm của chúng va chạm khi gộp kết quả.",
+    "at": ["các phần Flappy Bird lệch nhau"],
+    "bl": "Một Agent ghi, nhiều Agent góp sức",
+    "b": "Một Agent nắm trajectory và mọi thao tác ghi; các Agent khác review, tư vấn hoặc tìm hiểu rồi trả lại kết quả.",
+    "bt": ["vòng review", "smart friend"]
+   }
+  }
+ },
+ {
+  "l": "10-2",
+  "src": [
+   ["Kim, Yubin et al. (Google Research, Google DeepMind, MIT), “Towards a Science of Scaling Agent Systems”, Dec 2025 (v3 Apr 2026)", "https://arxiv.org/abs/2512.08296"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Scaling study",
+   "t": "When do more Agents help? A controlled study",
+   "b": [
+    "Researchers from Google Research, Google DeepMind and MIT (Kim et al., first posted late 2025, revised Apr 2026) compared a single Agent with four multi-agent architectures — independent, centralized, decentralized and hybrid — over 260 configurations, six benchmarks and three LLM families, with tools, prompts and compute standardized.",
+    "The effect depended on task structure. Relative to one Agent, centralized coordination gained +80.8% on decomposable financial analysis (Finance-Agent), while every multi-agent variant lost on sequential planning (PlanCraft, −39.1% to −70.0%). Returns from adding Agents turned negative once a single Agent already scored above about 45%, tool-heavy tasks paid a coordination overhead, and the authors report trace-level error amplification of 17.2× for independent Agents versus 4.4× under a central coordinator, though in their regression analysis this effect was not statistically significant. Their model picked the best architecture for 87% of held-out configurations.",
+    "This puts numbers on the book’s criterion: extra Agents pay off when the work splits into parallel parts and a central step checks the results, and can hurt when each step depends on the last. The thresholds come from their benchmarks and models; treat them as starting points, not laws."
+   ],
+   "key": "Match the coordination structure to the task structure: decomposable work with a checker may gain; sequential work often loses.",
+   "s": {
+    "sc": "table",
+    "h": ["Finding", "Their number"],
+    "r": [
+     ["Decomposable finance (Finance-Agent), centralized", "✓ +80.8% vs one Agent"],
+     ["Sequential planning (PlanCraft), every variant", "✗ −39.1% to −70.0%"],
+     ["Single-Agent score above which more Agents stop paying", "⚠ ~45%"],
+     ["Error amplification: independent vs centralized", "17.2× vs 4.4× (not significant in their regression)"],
+     ["Best architecture predicted on held-out configurations", "87%"]
+    ],
+    "hi": 0,
+    "bad": [1],
+    "cap": "Kim et al., “Towards a Science of Scaling Agent Systems” (260 configurations)"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Đo scaling",
+   "t": "Khi nào thêm Agent thì có lợi? Một nghiên cứu có kiểm soát",
+   "b": [
+    "Các nhà nghiên cứu từ Google Research, Google DeepMind và MIT (Kim và cộng sự, đăng lần đầu cuối 2025, sửa đổi tháng 4/2026) so sánh một Agent đơn lẻ với bốn kiến trúc multi-agent — độc lập (independent), tập trung (centralized), phi tập trung (decentralized) và lai (hybrid) — trên 260 cấu hình, sáu benchmark và ba họ LLM, với tool, prompt và compute được chuẩn hóa.",
+    "Hiệu quả phụ thuộc vào cấu trúc task. So với một Agent, điều phối tập trung tăng +80.8% trên phân tích tài chính chia nhỏ được (Finance-Agent), trong khi mọi biến thể multi-agent đều giảm trên lập kế hoạch tuần tự (PlanCraft, −39.1% đến −70.0%). Lợi ích của việc thêm Agent chuyển thành âm khi một Agent đơn lẻ đã đạt trên khoảng 45%, các task dùng nhiều tool phải trả chi phí điều phối, và các tác giả báo cáo mức khuếch đại lỗi ở cấp trace là 17.2× với Agent độc lập so với 4.4× khi có bộ điều phối trung tâm, dù trong phân tích hồi quy của họ hiệu ứng này không có ý nghĩa thống kê. Mô hình của họ chọn đúng kiến trúc tốt nhất cho 87% cấu hình được giữ lại để kiểm tra (held-out).",
+    "Điều này gắn con số vào tiêu chí của sách: thêm Agent đáng giá khi công việc tách được thành các phần song song và có một bước trung tâm kiểm tra kết quả, và có thể gây hại khi mỗi bước phụ thuộc vào bước trước. Các ngưỡng này đến từ benchmark và model của họ; hãy coi chúng là điểm xuất phát, không phải định luật."
+   ],
+   "key": "Khớp cấu trúc điều phối với cấu trúc task: việc chia nhỏ được và có bộ kiểm tra có thể được lợi; việc tuần tự thường bị thiệt.",
+   "s": {
+    "sc": "table",
+    "h": ["Phát hiện", "Con số của họ"],
+    "r": [
+     ["Tài chính chia nhỏ được (Finance-Agent), tập trung", "✓ +80.8% so với một Agent"],
+     ["Lập kế hoạch tuần tự (PlanCraft), mọi biến thể", "✗ −39.1% đến −70.0%"],
+     ["Điểm của một Agent mà trên đó thêm Agent hết có lợi", "⚠ ~45%"],
+     ["Khuếch đại lỗi: độc lập so với tập trung", "17.2× so với 4.4× (không có ý nghĩa thống kê trong hồi quy)"],
+     ["Dự đoán đúng kiến trúc tốt nhất trên cấu hình held-out", "87%"]
+    ],
+    "hi": 0,
+    "bad": [1],
+    "cap": "Kim và cộng sự, “Towards a Science of Scaling Agent Systems” (260 cấu hình)"
+   }
+  }
+ },
+ {
+  "l": "10-4d",
+  "src": [
+   ["A2A Project (Linux Foundation), “Agent2Agent (A2A) Protocol Specification”, v1.0, 2026", "https://a2a-protocol.org/latest/specification/"],
+   ["A2A Project, GitHub releases (v0.3.0 Jul 2025, v1.0.0 Mar 2026, v1.0.1 May 2026)", "https://github.com/a2aproject/A2A/releases"],
+   ["Linux Foundation, “A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms…”, Apr 2026", "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "A2A v1.0",
+   "t": "A2A reaches a stable v1.0",
+   "b": [
+    "A2A, now hosted by the Linux Foundation, shipped v0.3 on 30 Jul 2025 and its first stable specification, v1.0.0, on 12 Mar 2026 (patch v1.0.1 in May 2026). v1.0 makes the protobuf definition the normative source and specifies three equivalent bindings — JSON-RPC, gRPC and HTTP+JSON — with version negotiation through an <code>A2A-Version</code> header; an Agent can expose interfaces for several protocol versions at once.",
+    "Agent Cards are discovered at <code>/.well-known/agent-card.json</code> and may be signed with JWS (RFC 7515) over a canonical JSON form (RFC 8785). Task states became an enum: <code>TASK_STATE_SUBMITTED</code>, <code>WORKING</code>, <code>INPUT_REQUIRED</code>, <code>AUTH_REQUIRED</code>, <code>COMPLETED</code>, <code>FAILED</code>, <code>CANCELED</code>, <code>REJECTED</code>. v1.0 also adds a <code>tenant</code> field for routing many Agents through one endpoint, a ListTasks operation, and OAuth device-code and PKCE flows in place of the removed implicit and password flows.",
+    "The Linux Foundation reported more than 150 supporting organizations in Apr 2026, with A2A in Azure AI Foundry, Copilot Studio and Amazon Bedrock AgentCore. For the book’s picture this makes its three elements concrete — card, task lifecycle, opacity — and adds the identity and auth pieces needed once a peer sits outside your trust boundary. v1.0 breaks compatibility with v0.3 in places, so pin the version you implement."
+   ],
+   "key": "The book’s A2A is now a stable, versioned spec: pin a version, sign your Agent Card, and handle every task state.",
+   "gs": { "a": ["org", "e_qo", "qa"], "d": [], "m": [], "bd": { "org": "A2A v1.0 · signed card" } },
+   "s": {
+    "sc": "table",
+    "h": ["Area", "What v1.0 specifies"],
+    "r": [
+     ["Discovery", "Agent Card at /.well-known/agent-card.json, optional JWS signature"],
+     ["Transport", "JSON-RPC, gRPC, HTTP+JSON: equivalent bindings"],
+     ["Versioning", "A2A-Version header; several protocol versions per Agent"],
+     ["Lifecycle", "TASK_STATE_* enum incl. INPUT_REQUIRED, AUTH_REQUIRED, REJECTED"],
+     ["Security", "OAuth device code + PKCE; implicit and password flows removed"],
+     ["Multi-tenancy", "tenant field: one endpoint, many Agents"]
+    ],
+    "hi": [0, 3],
+    "cap": "A2A specification v1.0 (Mar 2026); v1.0.1 (May 2026) fixes bugs"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "A2A v1.0",
+   "t": "A2A đạt bản ổn định v1.0",
+   "b": [
+    "A2A, nay do Linux Foundation quản lý, phát hành v0.3 ngày 30/7/2025 và đặc tả ổn định đầu tiên v1.0.0 ngày 12/3/2026 (bản vá v1.0.1 vào tháng 5/2026). v1.0 lấy định nghĩa protobuf làm nguồn chuẩn (normative) và đặc tả ba binding tương đương — JSON-RPC, gRPC và HTTP+JSON — với cơ chế thương lượng phiên bản (version negotiation) qua header <code>A2A-Version</code>; một Agent có thể cùng lúc mở giao diện cho nhiều phiên bản giao thức.",
+    "Agent Card được tìm thấy tại <code>/.well-known/agent-card.json</code> và có thể được ký bằng JWS (RFC 7515) trên dạng JSON chuẩn hóa (RFC 8785). Trạng thái task trở thành một enum: <code>TASK_STATE_SUBMITTED</code>, <code>WORKING</code>, <code>INPUT_REQUIRED</code>, <code>AUTH_REQUIRED</code>, <code>COMPLETED</code>, <code>FAILED</code>, <code>CANCELED</code>, <code>REJECTED</code>. v1.0 còn thêm trường <code>tenant</code> để định tuyến nhiều Agent qua một endpoint, thao tác ListTasks, và các luồng OAuth device code và PKCE thay cho luồng implicit và password đã bị loại bỏ.",
+    "Linux Foundation cho biết đã có hơn 150 tổ chức ủng hộ vào tháng 4/2026, với A2A có mặt trong Azure AI Foundry, Copilot Studio và Amazon Bedrock AgentCore. Với bức tranh của sách, điều này cụ thể hóa ba thành phần — card, vòng đời task, tính mờ (opacity) — và bổ sung các mảnh danh tính và xác thực cần có khi đối tác nằm ngoài ranh giới tin cậy (trust boundary) của bạn. v1.0 phá vỡ tương thích với v0.3 ở một số chỗ, nên hãy cố định (pin) phiên bản bạn triển khai."
+   ],
+   "key": "A2A trong sách giờ là một đặc tả ổn định có phiên bản: pin phiên bản, ký Agent Card, và xử lý mọi trạng thái task.",
+   "gs": { "a": ["org", "e_qo", "qa"], "d": [], "m": [], "bd": { "org": "A2A v1.0 · card có chữ ký" } },
+   "s": {
+    "sc": "table",
+    "h": ["Hạng mục", "v1.0 đặc tả gì"],
+    "r": [
+     ["Khám phá", "Agent Card tại /.well-known/agent-card.json, chữ ký JWS tùy chọn"],
+     ["Truyền tải", "JSON-RPC, gRPC, HTTP+JSON: các binding tương đương"],
+     ["Phiên bản", "Header A2A-Version; một Agent hỗ trợ nhiều phiên bản giao thức"],
+     ["Vòng đời", "Enum TASK_STATE_*, gồm INPUT_REQUIRED, AUTH_REQUIRED, REJECTED"],
+     ["Bảo mật", "OAuth device code + PKCE; bỏ luồng implicit và password"],
+     ["Đa tenant", "Trường tenant: một endpoint, nhiều Agent"]
+    ],
+    "hi": [0, 3],
+    "cap": "Đặc tả A2A v1.0 (3/2026); v1.0.1 (5/2026) sửa lỗi"
+   }
+  }
+ },
+ {
+  "l": "10-5",
+  "src": [
+   ["Zhang, Shaokun, Ming Yin et al., “Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems”, ICML 2025 (spotlight)", "https://arxiv.org/abs/2505.00212"],
+   ["Who&amp;When code and dataset, ag2ai/Agents_Failure_Attribution", "https://github.com/ag2ai/Agents_Failure_Attribution"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Who&amp;When",
+   "t": "Which Agent failed, and when?",
+   "b": [
+    "Zhang et al. (ICML 2025 spotlight) built Who&amp;When: failure logs from 127 LLM multi-agent systems on GAIA and AssistantBench tasks — systems generated with AG2’s CaptainAgent plus the hand-crafted Magentic-One — each annotated with the responsible Agent, the decisive error step and an explanation.",
+    "They tested three ways for an LLM to attribute a failure: all-at-once (read the whole log), step-by-step (stop at the first wrong step) and binary search. The best method named the responsible Agent in about 53.5% of cases but the decisive step in only 14.2%; all-at-once was better at finding the Agent, step-by-step at finding the step, and reasoning models such as o1 and DeepSeek R1 did not reliably do better.",
+    "This is the multi-agent version of Chapter 7’s first-error attribution, and it shows how hard automating it still is. An LLM attributor can narrow the search; logging every handoff with sender, recipient, goal and evidence, as the book’s handoff protocol does, is what lets a person confirm the cause."
+   ],
+   "key": "Automatic blame in multi-agent logs is still unreliable — log every handoff so a person can trace the first error.",
+   "gs": { "a": ["fa", "fb", "fc", "e_fab", "e_fbc"], "d": [], "m": [], "bd": { "fb": "who? at which step?" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "Responsible Agent", "v": 53.5, "t": "53.5%", "c": "am" },
+     { "n": "Decisive error step", "v": 14.2, "t": "14.2%", "c": "rd" }
+    ],
+    "max": 100,
+    "cap": "Who&amp;When (ICML 2025): best automated attribution accuracy"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Who&amp;When",
+   "t": "Agent nào gây lỗi, và vào lúc nào?",
+   "b": [
+    "Zhang và cộng sự (ICML 2025, spotlight) xây dựng Who&amp;When: log thất bại từ 127 hệ multi-agent dùng LLM trên các task GAIA và AssistantBench — gồm các hệ do CaptainAgent của AG2 sinh ra và hệ Magentic-One được thiết kế thủ công — mỗi log được gán nhãn Agent chịu trách nhiệm, bước lỗi quyết định và lời giải thích.",
+    "Họ thử ba cách để một LLM quy lỗi (failure attribution): all-at-once (đọc toàn bộ log), step-by-step (dừng ở bước sai đầu tiên) và tìm kiếm nhị phân (binary search). Phương pháp tốt nhất xác định đúng Agent chịu trách nhiệm trong khoảng 53.5% trường hợp nhưng chỉ đúng bước quyết định trong 14.2%; all-at-once giỏi hơn trong việc tìm Agent, step-by-step giỏi hơn trong việc tìm bước, và các model suy luận như o1 và DeepSeek R1 không tốt hơn một cách ổn định.",
+    "Đây là phiên bản multi-agent của việc quy về lỗi đầu tiên ở Chương 7, và nó cho thấy tự động hóa việc này vẫn còn khó. Một LLM quy lỗi có thể thu hẹp phạm vi tìm kiếm; ghi log mọi lần bàn giao (handoff) với người gửi, người nhận, mục tiêu và bằng chứng, như giao thức handoff của sách, mới là thứ cho phép con người xác nhận nguyên nhân."
+   ],
+   "key": "Quy lỗi tự động trong log multi-agent vẫn chưa đáng tin — hãy ghi log mọi lần handoff để con người lần ra lỗi đầu tiên.",
+   "gs": { "a": ["fa", "fb", "fc", "e_fab", "e_fbc"], "d": [], "m": [], "bd": { "fb": "ai? ở bước nào?" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "Agent chịu trách nhiệm", "v": 53.5, "t": "53.5%", "c": "am" },
+     { "n": "Bước lỗi quyết định", "v": 14.2, "t": "14.2%", "c": "rd" }
+    ],
+    "max": 100,
+    "cap": "Who&amp;When (ICML 2025): độ chính xác quy lỗi tự động tốt nhất"
+   }
+  }
+ },
+ {
+  "l": "10-5",
+  "src": [
+   ["OWASP GenAI Security Project, “OWASP Top 10 for Agentic Applications”, Version 2026, Dec 2025", "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"],
+   ["OWASP GenAI Security Project (J. Sotiropoulos), “OWASP Top 10 for Agentic Applications – The Benchmark for Agentic Security in the Age of Autonomous AI”, Dec 2025", "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "OWASP ASI07/08",
+   "t": "OWASP: inter-agent messages and cascades",
+   "b": [
+    "The OWASP GenAI Security Project’s Top 10 for Agentic Applications (Version 2026, published late 2025) has two entries aimed at multi-agent systems. ASI07 Insecure Inter-Agent Communication: messages between Agents without authentication, integrity or semantic validation can be intercepted, spoofed, replayed or downgraded — including a fake peer registered in A2A discovery or a spoofed MCP descriptor. ASI08 Cascading Failures: one fault, such as a hallucination, poisoned memory or a spoofed message, propagates across Agents and compounds into system-wide harm.",
+    "Its mitigations line up with this lesson’s loop: mutual authentication, signed messages, nonces and timestamps against replay, pinned protocol versions, and signed Agent Cards from attested registries; for cascades, isolation and least privilege, short-lived task-scoped credentials, a policy engine between planner and executor, rate limits and circuit breakers, and tamper-evident logs of every inter-agent message.",
+    "The book treats cascades as a reliability problem (Byzantine faults, lossy handoffs); OWASP adds that an attacker can start the same chain on purpose. Its listed symptoms — rapid fan-out, retry loops between Agents, queue storms, repeated identical intents — double as monitoring alerts."
+   ],
+   "key": "Treat every inter-agent message as untrusted input, and give every chain a circuit breaker.",
+   "gs": { "a": ["e_fab", "e_fbc", "xval", "budg"], "d": [], "m": [], "bd": { "xval": "verify before forwarding", "budg": "circuit breaker" } },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     { "h": "ASI07 Insecure Inter-Agent Communication", "li": ["Spoofed, tampered or replayed messages", "Protocol downgrade", "Fake peer in A2A discovery"], "t": "bad" },
+     { "h": "ASI07 mitigations", "li": ["Mutual auth + signed messages", "Nonces, timestamps, version pinning", "Signed Agent Cards"], "t": "good" },
+     { "h": "ASI08 Cascading Failures", "li": ["Planner errors executed unchecked", "Poisoned memory keeps steering plans", "Feedback loops between Agents"], "t": "bad" },
+     { "h": "ASI08 mitigations", "li": ["Isolation, least privilege", "Policy engine between planner and executor", "Rate limits, circuit breakers, tamper-evident logs"], "t": "good" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "OWASP ASI07/08",
+   "t": "OWASP: tin nhắn giữa các Agent và lỗi dây chuyền",
+   "b": [
+    "Top 10 for Agentic Applications của OWASP GenAI Security Project (Version 2026, công bố cuối 2025) có hai mục nhắm vào hệ multi-agent. ASI07 Insecure Inter-Agent Communication (giao tiếp giữa các Agent thiếu an toàn): tin nhắn giữa các Agent không có xác thực, bảo toàn (integrity) hoặc kiểm tra ngữ nghĩa có thể bị chặn, giả mạo, phát lại (replay) hoặc ép hạ cấp giao thức (downgrade) — kể cả một peer giả được đăng ký vào cơ chế khám phá của A2A hay một MCP descriptor giả mạo. ASI08 Cascading Failures (lỗi dây chuyền): một lỗi đơn lẻ, như ảo giác (hallucination), bộ nhớ bị đầu độc hay một tin nhắn giả, lan qua các Agent và cộng dồn thành tác hại trên toàn hệ thống.",
+    "Các biện pháp giảm thiểu khớp với vòng lặp của bài này: xác thực hai chiều (mutual authentication), ký tin nhắn, nonce và timestamp để chống phát lại, cố định phiên bản giao thức, và Agent Card có chữ ký từ registry được chứng thực (attested); với lỗi dây chuyền là cô lập và đặc quyền tối thiểu (least privilege), credential ngắn hạn gắn với từng task, một policy engine đứng giữa planner và executor, giới hạn tốc độ (rate limit) và circuit breaker, cùng log chống sửa đổi (tamper-evident) cho mọi tin nhắn giữa các Agent.",
+    "Sách xem lỗi dây chuyền là bài toán độ tin cậy (lỗi Byzantine, bàn giao làm mất thông tin); OWASP bổ sung rằng kẻ tấn công có thể cố ý khởi động chính chuỗi đó. Các triệu chứng họ liệt kê — lan tỏa nhanh (fan-out), vòng retry giữa các Agent, bão hàng đợi (queue storm), các intent giống hệt nhau lặp lại — cũng chính là các cảnh báo giám sát."
+   ],
+   "key": "Coi mọi tin nhắn giữa các Agent là input không đáng tin, và gắn circuit breaker cho mọi chuỗi.",
+   "gs": { "a": ["e_fab", "e_fbc", "xval", "budg"], "d": [], "m": [], "bd": { "xval": "kiểm tra trước khi chuyển", "budg": "circuit breaker" } },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     { "h": "ASI07 Giao tiếp giữa các Agent thiếu an toàn", "li": ["Tin nhắn bị giả mạo, sửa đổi hoặc phát lại", "Ép hạ cấp giao thức", "Peer giả trong cơ chế khám phá A2A"], "t": "bad" },
+     { "h": "Giảm thiểu ASI07", "li": ["Xác thực hai chiều + ký tin nhắn", "Nonce, timestamp, cố định phiên bản", "Agent Card có chữ ký"], "t": "good" },
+     { "h": "ASI08 Lỗi dây chuyền", "li": ["Lỗi của planner được thực thi không kiểm tra", "Bộ nhớ bị đầu độc tiếp tục chi phối kế hoạch", "Vòng phản hồi giữa các Agent"], "t": "bad" },
+     { "h": "Giảm thiểu ASI08", "li": ["Cô lập, đặc quyền tối thiểu", "Policy engine đứng giữa planner và executor", "Giới hạn tốc độ, circuit breaker, log chống sửa"], "t": "good" }
+    ]
+   }
+  }
+ }
+]

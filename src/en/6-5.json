@@ -1,0 +1,219 @@
+{
+ "id": "6-5",
+ "m": 6,
+ "t": "Robot Manipulation with XLeRobot",
+ "sub": "Put the red cup in the tray, the yellow paper in the bin — then look again. Every action changes the next frame.",
+ "min": 20,
+ "lv": "Advanced",
+ "pg": "224-230",
+ "chips": [["Experiments","5"],["Agent tools","5"],["Low-level control","50-1000 Hz"],["VLA inference","1-10 Hz"]],
+ "learn": ["How teleoperation diagnoses whether hardware or algorithms are the bottleneck","The layered control stack: goal, planning, skills, VLA, low-level control","VLA action representations and the action-chunking trade-off","What world models add — and why fresh observation remains the final truth","Open-loop vs step-checked vs predictive execution, and sim-to-real transfer"],
+ "gt": {
+  "n": {
+   "user": ["Task goal","tidy the desk"],
+   "planner": ["Planner","long-horizon order"],
+   "skills": ["Skills","pick · place · verify"],
+   "vla": ["VLA policy","1-10 Hz"],
+   "ctrl": ["Low-level\ncontrol","50-1000 Hz · e-stop"],
+   "arm": ["XLeRobot\narm","real or simulated"],
+   "cam": ["Camera","fresh observation"],
+   "wm": ["World model","action → outcome"]
+  },
+  "e": {
+   "e1": "goal",
+   "e2": "next subtask",
+   "e3": "pick(red_cup)",
+   "e4": "action chunk",
+   "e5": "joint cmds",
+   "e6": "scene",
+   "e7": "verify_state",
+   "e8": "candidates",
+   "e9": "predicted risk"
+  },
+  "g": {"g1":"PHYSICAL LOOP"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Every action changes the next frame",
+   "b": ["The whole section uses one task: 'put the red cup in the tray, put the yellow scrap paper in the bin, then observe again and confirm the state of the desk.' Experiments 6-10 and 6-12 run on real XLeRobot hardware (arm, calibration, emergency stop, on-site observer); 6-11, 6-13, 6-14 are local-GPU simulations with the same goal, action semantics, and success conditions.","Robotics is harder than answering about a picture: every action changes the next moment. A usable system must answer: (1) what task does the person want? (2) which subtask comes next? (3) what actions does the current skill emit? (4) after execution, does reality still match the plan?"],
+   "key": "The bottleneck is usually not another static QA benchmark but whether the model keeps closing the loop under limited perception and control bandwidth.",
+   "gs": {
+    "a": ["user","arm","cam","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Teleop",
+   "t": "Teleop first: the arm or the algorithm?",
+   "p": "When a robot fails the desk task, is the cheap arm or the algorithm to blame?",
+   "b": ["Keep camera, arm, gripper, layout, and success conditions fixed, and let a human close the loop (keyboard, Xbox, Joy-Con, VR). A few-hundred-dollar XLeRobot arm completes the multi-step desk task under teleoperation — diagnostic evidence that for this task the hardware is not the bottleneck; the algorithm is. Humans naturally slow near the cup, fix a slipping grasp, re-look after a missed pinch, and check outcomes.","Experiment 6-10 records camera, inputs, arm state, timing, failed grasps, retries; acceptance needs cup in tray, paper in bin, arm in a safe pose, no collision, no out-of-bounds motion. Experiment 6-11 adds an ideal controller in a 2D simulator (never misperceives) to measure the control ceiling: success rate, steps, path length."],
+   "gs": {
+    "a": ["user","arm","cam","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"human teleop","arm":"few hundred $"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Layers",
+   "t": "Separate work by timescale",
+   "p": "High-level latency drags down control, and control detail floods the planner.",
+   "b": ["Task goal (minutes): 'put the cup and the paper away'. Long-horizon planning (seconds-minutes): cup, then paper, then check. Basic skills (~1-3 s): pick(red_cup), place(red_cup, tray). VLA / skill policy (~1-10 Hz inference): a short motion of the gripper. Low-level control and safety (~50-1000 Hz): joint or end-effector commands, speed limits, emergency stop.","Keep 'task order' and 'the action right now' separate, or high-level latency drags down control and control floods the planner with detail. For XLeRobot the model should not emit arbitrary joint angles; it selects bounded skills (pick, place, verify_state, stop) that a calibrated, speed-limited executor with timeouts turns into motion."],
+   "gs": {
+    "a": ["user","planner","skills","vla","ctrl","e1","e2","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Task goal          minutes      'put cup and paper away'","Planning           s - min      cup -&gt; paper -&gt; check","Skills             ~1-3 s       pick(red_cup), place(...)","VLA / skill policy ~1-10 Hz     short gripper motion","Low-level control  ~50-1000 Hz  joints, speed limit, e-stop"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Planning",
+   "t": "Long-horizon planning with checkpoints",
+   "p": "'Tidy up the desk' cannot go straight to an action model, and one failed grasp shouldn't restart everything.",
+   "b": ["'Tidy up the desk' cannot go straight to an action model. The planner lists objects and goals, decides order, and writes start condition, completion condition, and risk limits per step: handle the red cup → clear the yellow paper → check the desk. 'Handle the red cup' becomes pick(red_cup) → place(red_cup, tray) → verify_state().","Each skill is a checkpoint: a failed grasp retries only that step; if someone moves an object or the goal changes, only affected later steps are replanned. Tools stay simple: one call does one thing, fixed range of motion, a timeout, and immediate re-observation."],
+   "gs": {
+    "a": ["planner","skills","cam","e2","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"planner":"checkpoint"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["handle red cup -&gt; clear yellow paper -&gt; check desk","","pick(red_cup) -&gt; place(red_cup, tray) -&gt; verify_state()"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 6-12",
+   "t": "An Agent drives the real arm",
+   "p": "Can a model loop replace the human teleoperator, and what does it still lack?",
+   "b": ["Experiment 6-12 keeps 6-10's hardware, layout, instruction, and success conditions, replacing the human with an Agent. An embodied reasoning model such as Gemini Robotics-ER 1.5 observes and plans via a RoboCrew-style loop exposing only five tools: observe_scene, pick, place, verify_state, stop.","After every skill it must re-observe and check the postcondition; a failed grasp may only retry the current skill; it must call stop if the user says stop, an object leaves the workspace, or state cannot be confirmed. It cannot emit joint angles or skip a real check because it said 'done'. The human may only start, e-stop, and supervise — so 6-10 vs 6-12 isolates what the model loop still lacks."],
+   "ch": [["-","Human operator"],["+","observe_scene · pick · place · verify_state · stop"]],
+   "gs": {
+    "a": ["planner","skills","cam","arm","e2","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"planner":"Gemini Robotics-ER 1.5"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "VLA",
+   "t": "VLA: how a skill actually moves",
+   "p": "A pick(red_cup) call names the desired state change, not the motion that achieves it.",
+   "b": ["Vision-Language-Action: current observation + skill instruction → action. The planner submits pick(red_cup); the VLA decides the approach direction, when the gripper closes, and the lift trajectory. The executor re-photographs; only once the cup is confirmed held may place(red_cup, tray) follow. A tool call defines the desired state change; the VLA realizes it through continuous motion.","RT-2 and OpenVLA cut actions into discrete tokens emitted like text; π₀ produces continuous, smooth trajectories. Tokens combine more easily with language models; continuous trajectories usually express smooth motion better. The real trade-off is action representation, not merely model size."],
+   "gs": {
+    "a": ["vla","skills","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"vla":"tokens vs π₀"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Discrete tokens · RT-2, OpenVLA","li":["Actions cut into tokens, emitted like text","Combine more easily with language models"],"t":"bl"},{"h":"Continuous trajectories · π₀","li":["Produces continuous, smooth trajectories","Usually expresses smooth motion better"],"t":"pu"}]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Chunking",
+   "t": "Action chunking: smooth vs. reactive",
+   "p": "A model infers 1-10 times per second, while a controller may update tens to thousands of times.",
+   "b": ["A large model can usually run only 1-10 inferences per second; a controller may update tens to thousands of times per second. Action chunking: the model generates a short segment of future actions, a control thread executes it at high rate, and the model prepares the next chunk in the background — hiding part of the inference wait inside execution.","The cost: longer chunks mean smoother motion but fewer new frames seen. If the cup is knocked while XLeRobot reaches for it, the arm may still execute actions generated from the old frame."],
+   "key": "Action chunking is a trade-off between smoothness and reaction speed, not free acceleration.",
+   "gs": {
+    "a": ["vla","ctrl","arm","e4","e5"],
+    "d": ["e6"],
+    "m": [],
+    "bd": {"arm":"cup knocked!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "VLA limits",
+   "t": "The limits of VLAs",
+   "p": "Why can't a VLA alone handle a cup it has never seen, or foresee what its action will cause?",
+   "b": ["Limited training data: robot demos are far scarcer than internet text and images — seeing the word 'cup' is not seeing cups of every material and friction. Imitation without consequence: behaviour cloning learns 'what the demonstrator did next', never 'what will this action cause'. Robots differ: DoF, frames, grippers, and actuator latencies vary, so actions do not necessarily transfer. Observations go stale once a chunk starts.","Knowing what a cup is does not mean knowing how friction, contact, liquid sloshing, and a power cable change the future. A VLA mainly answers 'what to do now'; another model must judge 'what may happen afterwards'."],
+   "gs": {
+    "a": ["vla"],
+    "d": [],
+    "m": ["user","planner"],
+    "bd": {"vla":"what now?"}
+   },
+   "s": {"sc":"cards","n":4,"items":[{"h":"Limited training data","p":"Robot demos are far scarcer than internet text and images.","t":"or"},{"h":"Imitation without consequence","p":"Behaviour cloning learns what the demonstrator did next, not what an action will cause.","t":"bad"},{"h":"Robots differ","p":"DoF, frames, grippers and actuator latencies vary; actions do not necessarily transfer.","t":"pu"},{"h":"Observations go stale","p":"Once a chunk starts, an object may move while the model decides from the old frame.","t":"bl"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "World model",
+   "t": "World models: action-outcome predictors",
+   "p": "A VLA answers 'what to do now' but cannot judge what may happen afterwards.",
+   "b": ["A world model learns: current state + candidate action → predicted next state → compare candidates → choose, replan, or stop safely. It must understand state, predict outcomes of different actions, and pass predictions to the planner. Video-describing VLMs or frame generators are not automatically robot world models. V-JEPA 2 predicts in internal state; World-Action Models learn action-to-future-observation; both can work alongside a VLA.","Uses: before acting (compare grasp/push/wait), during execution (divergence → shorten, stop, replan), and in training (learn transitions from video, sim, failures). If the yellow paper is under the red cup, compare 'grab paper first', 'move cup first', 'approach from another side'. Error usually grows with horizon, and 'can generate video' (e.g. Genie 3, Cosmos) ≠ 'can guide robot action'."],
+   "key": "Prediction informs the choice; the real camera observation remains the final truth.",
+   "gs": {
+    "a": ["wm","planner","e8","e9"],
+    "d": [],
+    "m": [],
+    "bd": {"wm":"paper under cup?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 6-13",
+   "t": "Open-loop vs. checked vs. predictive",
+   "p": "Does checking or predicting actually beat generating the whole action sequence once?",
+   "b": ["Experiment 6-13 moves 6-12's task, state, success conditions, and five tools into a simulator with occasional recoverable grasp failures. Open-loop generates the full sequence once and never re-observes; step-by-step checking re-reads state after every pick/place and retries only the current skill; predictive execution adds a short-horizon world model to rank candidate skills.","It compares success rate, tool-call overhead, and recovery, requiring every success to be confirmed by a fresh verify_state. The lesson: open-loop carries one local failure to the end; step checking recovers; prediction helps rank — but completion is decided by environment feedback."],
+   "gs": {
+    "a": ["planner","skills","vla","ctrl","arm","cam","wm","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"cam":"verify_state"}
+   },
+   "s": {"sc":"table","h":["Loop","How it runs","Outcome"],"r":[["Open-loop","Generates the full sequence once; never re-observes","✗ Carries one local failure to the end"],["Step-by-step checking","Re-reads state after every pick/place; retries only the current skill","✓ Can recover"],["Predictive execution","Adds a short-horizon world model to rank candidate skills","✓ Helps rank candidates"]],"bad":[0],"cap":"Every success must be confirmed by a fresh verify_state: completion is decided by environment feedback."}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Sim2real",
+   "t": "From simulation to a real robot",
+   "p": "Lighting, friction, noise and latency on the real robot can break motions that were stable in simulation.",
+   "b": ["Stable in sim does not mean success on the real XLeRobot. Real deployment brings different backgrounds, lighting, camera positions, occlusion, friction, sensor noise, and actuator latency; big enough gaps may break motions learned in simulation.","Experiment 6-14 trains four visual policies of identical structure — fixed scene, varied background, varied object appearance, and all of background + appearance + lighting + noise — and tests each in the original and a changed environment. It asks a narrow question: does widening visual variation during training help adapt to a new camera view? Real deployment still needs camera calibration, actuator tests, and a full safety loop."],
+   "gs": {
+    "a": ["cam","arm","vla"],
+    "d": [],
+    "m": [],
+    "bd": {"cam":"new lighting"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: close the physical loop",
+   "b": ["Teleop and an ideal simulator show the ceiling; the gap is algorithmic. Layer the stack by timescale; plan with checkpoints; expose bounded skills; let a VLA realize them with chunked actions that trade off smoothness against reactivity.","World models rank candidate actions, but success is always confirmed by a fresh observation; sim-to-real needs visual variation plus real calibration and safety."],
+   "gs": {
+    "a": ["user","planner","skills","vla","ctrl","arm","cam","wm","e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Every action changes the next frame","Keep closing the loop"],["Hardware or algorithm?","Teleop + ideal simulator set the ceiling"],["Planning and control interfere","Layer the stack by timescale"],["Long tasks, local failures","Plan with checkpoints, bounded skills"],["Turning a skill into motion","VLA: tokens vs continuous trajectories"],["Inference slower than control","Action chunking (smooth vs reactive)"],["VLA can't foresee consequences","World model ranks candidate actions"],["Open-loop carries failures to the end","Re-observe; fresh verify_state decides"],["Sim success ≠ real success","Visual variation + real calibration"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "n": 7,
+ "name": "Evaluating Agents",
+ "full": "Evaluating Agents",
+ "lessons": ["7-1","7-2","7-3","7-4","7-5","7-6","7-7","7-8","7-9","7-10","7-11"],
+ "quiz": [
+  {
+   "q": "In a model swap experiment, you hold the Harness constant and plug in a much stronger model, but the score barely moves. What is the most direct reading?",
+   "o": ["It should use Pass@k, not Pass^k","The eval set is contaminated","The Harness is the bottleneck","The model is the bottleneck"],
+   "a": 2,
+   "e": "If a stronger model doesn't raise the score, the limit lies in the Harness (prompts, tools, feedback loops), not model capability."
+  },
+  {
+   "q": "With independent runs and single-run success p = 0.6, what are Pass@5 and Pass^5 approximately?",
+   "o": ["7.8% and 99.0%","92% and 40%","60% and 60%","99.0% and 7.8%"],
+   "a": 3,
+   "e": "Pass@5 = 1 − 0.4^5 ≈ 99.0%; Pass^5 = 0.6^5 ≈ 7.8%. Only the latter reflects business reliability."
+  },
+  {
+   "q": "Why does the τ²-bench user simulator carry a grounding requirement (“Never make up the results of tool calls”)?",
+   "o": ["So the simulator follows the Agent's lead more quickly","Otherwise the simulated user just confirms the fix","To cut the token cost of each simulated turn","To satisfy the reward_basis aggregation rule"],
+   "a": 1,
+   "e": "Without grounding, the simulator follows the Agent and confirms the problem is fixed, so evaluation degenerates."
+  },
+  {
+   "q": "SWE-bench Verified checks both FAIL_TO_PASS and PASS_TO_PASS. What does checking only FAIL_TO_PASS allow?",
+   "o": ["An Agent to pass by deleting assertions","The full suite to run in less total time","Flaky tests to be detected automatically","Nothing more; it is a sufficient check"],
+   "a": 0,
+   "e": "FAIL_TO_PASS alone can be gamed by deleting or rewriting the assertions that block the Agent; PASS_TO_PASS also proves nothing else broke."
+  },
+  {
+   "q": "What does Terminal-Bench's canary GUID achieve?",
+   "o": ["Makes leakage into training data detectable","Verifies the container's kernel boot log","Prevents benchmark leakage into training","Randomizes task parameters for each run"],
+   "a": 0,
+   "e": "If a model can output the GUID, the data entered training. It doesn't prevent leakage but makes it detectable."
+  },
+  {
+   "q": "An Agent is built on Claude. Which judging setup best resists Goodhart-style exploitation?",
+   "o": ["Keyword matching against a reference answer","A single Claude judge with a long Rubric","GPT-5 and Gemini judges using the same Rubric","Letting the Agent self-grade against the same Rubric"],
+   "a": 2,
+   "e": "Multi-source heterogeneous judging uses different families, whose biases are often orthogonal, so the Agent can rarely fool all of them at once."
+  },
+  {
+   "q": "In failure attribution, edit_file returns an old_string mismatch and the Agent retries three times without writing. How should this be recorded?",
+   "o": ["Four independent root causes, one per attempt","Abnormal termination of the model mid-task","Stopping the task too early before writing","One tool-call error; the retries are consequences"],
+   "a": 3,
+   "e": "Attribute the first error that sent the task off course; later retries are downstream symptoms."
+  },
+  {
+   "q": "What distinguishes a trajectory-prefix regression task from an end-to-end one?",
+   "o": ["It runs the whole workflow from the initial state","Tests only the next action from a frozen pre-error state","It checks only the final environment state at the very end","It ranks two trajectories by pairwise comparison"],
+   "a": 1,
+   "e": "Prefix tasks isolate one decision boundary cheaply; answers are an acceptable set plus forbidden actions."
+  },
+  {
+   "q": "With 100 cases and a 70% success rate, the new model scores 73%. What should you conclude?",
+   "o": ["It is within noise (~±9pp); gather more evidence","Switch to Elo ratings instead of success rate","Switch immediately — 3 points is a clear win","The old model is better; the gain is a fluke"],
+   "a": 0,
+   "e": "SE ≈ √(0.7·0.3/100) gives a 95% CI of about ±9pp, so 73 vs 70 is not significant."
+  },
+  {
+   "q": "A stable prefix alone saved 28.3% and history compression alone 17.5%. Together they saved 30%. Why not 45.8%?",
+   "o": ["Thinking tokens were added only in the combined run","gpt-4o-mini does not support prompt caching","Random measurement error in the token counts","The gains overlap: compression cut cache reuse"],
+   "a": 3,
+   "e": "Optimizations interact; always measure the combined workflow rather than adding isolated savings."
+  }
+ ],
+ "thought": ["LLM-as-a-Judge uses a language model to evaluate a language model. Does this have systematic blind spots, such as consistently favoring a style of response that humans don't prefer? How can such biases be detected and corrected?","Once benchmark data is public it is quickly absorbed into training data. Does this cat-and-mouse game have an endgame? Design an evaluation method that fundamentally resists data leakage.","Scale AI's four Rubric criteria aim to eliminate subjectivity, yet dimensions like “Is the answer helpful?” or “Is the tone appropriate?” are inherently subjective. How can reliable Rubrics be designed for them?","τ-bench's simulated user is itself an LLM and may underestimate edge cases such as emotionally agitated or unclear users. How can the quality of the simulated user be validated?","Bradley-Terry pairwise ranking assumes transitive preferences, which humans often violate. Where might non-transitive preferences appear in Agent evaluation, and how does that affect ranking reliability?","For an Agent with a single-run success rate of only 60%, how would you combine failure cost, retry cost and side effects to decide whether to report Pass@k or Pass^k, and how large k should be?","Validating a single hypothesis may require hundreds of evaluation runs. How can you maximize the information gained from evaluation under a limited compute budget?","In the AndroidWorld pilot, the full element tree raised success from 25% to 100% at 2.498× tokens, and pruning kept 100% at 0.506×. How would you design automatic pruning rules that remove semantically empty UI nodes without discarding information needed for accessibility, state verification or later actions?","Progressive information disclosure reveals information only as the Agent asks. How does this affect evaluation results, and are conclusions still reliable if the simulator's disclosure strategy differs significantly from real users?"],
+ "cards": [
+  {
+   "f": "Evaluate model + Harness",
+   "b": "Model swap (fixed Harness) locates model vs Harness bottlenecks; ablation locates which Harness component matters."
+  },
+  {
+   "f": "Pass@k vs Pass^k",
+   "b": "Pass@k = 1 − (1−p)^k measures the capability ceiling; Pass^k = p^k measures business reliability (p=0.6, k=5: 99.0% vs 7.8%)."
+  },
+  {
+   "f": "Five environment components",
+   "b": "Dataset, resettable Environment State, atomic Tools, Rubric, Interaction Protocol — plus a user simulator for HCI tasks."
+  },
+  {
+   "f": "Grounded user simulator",
+   "b": "Model the user's knowledge as a field (known_info) and require answers to come from tool calls, or evaluation becomes two models agreeing."
+  },
+  {
+   "f": "Verify facts, not claims",
+   "b": "FAIL_TO_PASS + PASS_TO_PASS, OSWorld's 134 state checks, real kernel boot logs — never the Agent's own report."
+  },
+  {
+   "f": "Anti-contamination",
+   "b": "Multi-source answers and private attachments (GAIA), parameterized templates (AndroidWorld), canary GUIDs (Terminal-Bench)."
+  },
+  {
+   "f": "Three eval-set sources",
+   "b": "Public benchmarks to screen models, in-house business set for decisions, production feedback for regressions (most accurate)."
+  },
+  {
+   "f": "Assert what you can, judge what you can't",
+   "b": "Deterministic → Checklist → Rubric + LLM → Pairwise; use multi-source judges, veto items, and defenses against length and position bias."
+  },
+  {
+   "f": "Failure attribution",
+   "b": "Find the first error, record it as structured JSON/YAML with evidence, separate root cause from consequence; rules first, LLM second."
+  },
+  {
+   "f": "Trajectory-prefix regression",
+   "b": "Freeze state just before the first error and test only the next action against an acceptable action set plus forbidden actions."
+  },
+  {
+   "f": "Significance before switching",
+   "b": "SE ≈ √(p(1−p)/n); at n=100, 70% ± 9pp. Use paired tests, 3–5 seeds, and reproduce before acting."
+  },
+  {
+   "f": "Check the eval system first",
+   "b": "When scores drop, rule out verifier bugs, resource kills and test drift; then change one variable per round (H1 → H5 → H5C)."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 7 “Evaluating Agents”, PDF pp. 233–273.",
+  "Victor Barres, Honghua Dong, Soham Ray, Xujie Si, Karthik Narasimhan, <i>τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment</i>, arXiv:2506.07982, 2025.",
+  "Shunyu Yao, Noah Shinn, Pedram Razavi, Karthik Narasimhan, <i>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</i>, arXiv:2406.12045, 2024.",
+  "OpenAI, <i>Introducing SWE-bench Verified</i>, OpenAI blog, 2024.",
+  "Christopher Rawles et al., <i>AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents</i>, ICLR 2025 (arXiv:2405.14573).",
+  "Tianbao Xie et al., <i>OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</i>, NeurIPS 2024 (arXiv:2404.07972).",
+  "Mike A. Merrill et al., <i>Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces</i>, ICLR 2026 (arXiv:2601.11868).",
+  "Grégoire Mialon et al., <i>GAIA: A Benchmark for General AI Assistants</i>, ICLR 2024 (arXiv:2311.12983).",
+  "Anisha Gunjal et al. (Scale AI), <i>Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains</i>, arXiv:2507.17746, 2025.",
+  "Wei-Lin Chiang et al., <i>Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference</i>, ICML 2024 (arXiv:2403.04132).",
+  "Ralph A. Bradley, Milton E. Terry, <i>Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons</i>, Biometrika 39(3/4), 1952.",
+  "Hjalmar Wijk et al., <i>RE-Bench: Evaluating Frontier AI R&amp;D Capabilities of Language Model Agents against Human Experts</i>, arXiv:2411.15114, 2025.",
+  "Moo Jin Kim et al., <i>OpenVLA: An Open-Source Vision-Language-Action Model</i>, CoRL 2024 (arXiv:2406.09246).",
+  "Tianxing Chen et al., <i>RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation</i>, arXiv:2506.18088, 2025."
+ ]
+}

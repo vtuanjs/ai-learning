@@ -1,0 +1,135 @@
+{
+ "n": 2,
+ "name": "Thiết kế ngữ cảnh",
+ "full": "Thiết kế ngữ cảnh (Context Engineering)",
+ "lessons": ["2-1","2-2","2-3","2-4","2-5","2-6","2-7"],
+ "quiz": [
+  {
+   "q": "Ba nhóm nào tạo thành ngữ cảnh tối thiểu mà một Coding Agent cần để sửa một bug?",
+   "o": ["System prompt, tool, bộ nhớ","Trọng số, prompt, temperature","Mã nguồn, quy trình, môi trường","Benchmark, tài liệu, unit test"],
+   "a": 2,
+   "e": "Chương này nêu ngữ cảnh mã nguồn, yêu cầu quy trình và cấu hình môi trường là ngữ cảnh tối thiểu."
+  },
+  {
+   "q": "Trong các API kiểu Chat Completions, định nghĩa tool được đặt ở đâu?",
+   "o": ["Trong một tin nhắn vai trò tool","Trong trường tools ở cấp cao nhất","Bên trong tin nhắn user đầu tiên","Trong văn bản của tin nhắn system"],
+   "a": 1,
+   "e": "Định nghĩa tool không phải là tin nhắn; chúng nằm trong trường tools. Bốn vai trò + trường tools phủ đủ năm thành phần ngữ cảnh."
+  },
+  {
+   "q": "Vì sao lần gọi API thứ hai trong ví dụ Vancouver phải gửi lại các tin nhắn system, user và assistant?",
+   "o": ["Vì API là phi trạng thái","Để cố ý tạo một cache miss","Vì việc tính phí đòi hỏi như vậy","Để model chọn lại quyết định của mình"],
+   "a": 0,
+   "e": "API của model không giữ trạng thái, nên framework phải đưa lịch sử liên quan vào mỗi request."
+  },
+  {
+   "q": "Một kỹ sư thêm 'Current time: {{now}}' vào system prompt. Điều gì xảy ra?",
+   "o": ["Chat Template từ chối request sai định dạng","Không gì thay đổi; model bỏ qua dòng đó","Prefix đổi ở mỗi lần gọi, nên prompt cache hỏng","Độ chính xác gọi tool giảm khoảng 45 phần trăm"],
+   "a": 2,
+   "e": "Trong sự cố, TTFT tăng từ 0.5 s lên 3-5 s và hóa đơn gần như gấp đôi; dữ liệu động nên được nối vào cuối."
+  },
+  {
+   "q": "Trong thiết kế ranh giới cache của Claude Code, 3 điều kiện runtime nhị phân đặt trước ranh giới tạo ra bao nhiêu biến thể khóa cache?",
+   "o": ["6","9","3","8"],
+   "a": 3,
+   "e": "N điều kiện nhị phân tạo ra 2^N biến thể: 2×2×2 = 8, nên các phần tử động phải nằm sau ranh giới."
+  },
+  {
+   "q": "Trong thí nghiệm ablation trên Tau-Bench, thay đổi nào gây hại nhiều nhất cho tỉ lệ thành công?",
+   "o": ["Thêm vài ví dụ few-shot vào prompt","Làm phẳng quy trình có thứ tự thành các quy tắc rời rạc","Chuyển sang giọng thân mật, dùng nhiều emoji","Bọc mọi phần của prompt trong thẻ XML"],
+   "a": 1,
+   "e": "Quy tắc lộn xộn làm tỉ lệ thành công giảm hơn 30%; giọng điệu ảnh hưởng hạn chế; bỏ mô tả tool làm lỗi gọi tool tăng 45%."
+  },
+  {
+   "q": "Agent Status Bar nên được chèn ở đâu và bằng cách nào?",
+   "o": ["Dưới dạng schema trạng thái trong trường tools","Viết lại vào system prompt ở mỗi lượt","Dưới dạng tin nhắn vai trò user ở cuối ngữ cảnh","Dưới dạng tin nhắn assistant ẩn ở đầu"],
+   "a": 2,
+   "e": "Nối vào cuối giữ nguyên prefix đã cache và đặt trạng thái ở nơi nhận được nhiều attention nhất."
+  },
+  {
+   "q": "Trong Thí nghiệm 2-10, chiến lược nào dùng ít token nhất mà vẫn thành công?",
+   "o": ["Nén theo ngữ cảnh","Tóm tắt gộp","Cửa sổ thích ứng","Tóm tắt riêng lẻ"],
+   "a": 0,
+   "e": "Nén theo ngữ cảnh dùng 40,157 token trong 7 vòng (tỉ lệ ~3.0%), ít hơn 76% token so với không nén."
+  },
+  {
+   "q": "“Suy thoái ngữ cảnh” (context rot) là gì?",
+   "o": ["Context window bị tràn và token cũ bị rơi","Thông tin vừa cửa sổ nhưng khó tìm thấy","KV Cache hết hạn sau một khoảng không hoạt động","Các Skill đã lưu dần lỗi thời theo thời gian"],
+   "a": 1,
+   "e": "Tràn nghĩa là không chứa vừa; suy thoái nghĩa là vừa nhưng không tìm thấy."
+  },
+  {
+   "q": "Lớp 1 trong cơ chế hé lộ dần của Skills chứa gì?",
+   "o": ["Lịch sử lệnh gọi tool gần đây của Agent","Toàn bộ chỉ dẫn workflow trong SKILL.md","Các script đi kèm và file tham khảo","Metadata name và description từ frontmatter"],
+   "a": 3,
+   "e": "Một danh mục nhỏ luôn hiển thị (~300 token) giúp Agent quyết định mức liên quan trước khi nạp bất kỳ phần thân nào."
+  }
+ ],
+ "thought": ["Cửa sổ trượt gây ra các lệnh gọi tool lặp lại, nhưng giữ toàn bộ lịch sử thì ngữ cảnh tăng không giới hạn. Hãy thiết kế một chiến lược tránh mất thông tin, kiểm soát độ dài và giữ nguyên prefix của KV Cache.","Template của Qwen3 chỉ giữ phần suy luận nằm sau tin nhắn user thực sự cuối cùng. Bạn sẽ xử lý các vòng ReAct có hàng trăm lệnh gọi tool thế nào? So sánh DeepSeek R1 (bỏ toàn bộ suy luận) với V4 (gửi lại toàn bộ reasoning_content): ưu, nhược điểm, và sự đảo chiều này cho thấy điều gì?","Nén theo ngữ cảnh rút ~148K ký tự xuống ~2,000. Điều này có gây nguy cơ mất thông tin không thể khôi phục không, và bạn sẽ xử lý thế nào?","Nếu chính thanh trạng thái bị sai (ví dụ bộ đếm tool có bug), Agent có thể hành động gây hại dựa trên nó. Làm sao giảm thiểu vấn đề độ tin cậy của meta-thông tin này?","Prompt lộn xộn làm tỉ lệ thành công giảm hơn 30%, nhưng system prompt lại được nhiều người sửa qua thời gian. Những thực hành kỹ thuật nào giữ cho chúng không xuống cấp?","Nếu học trong ngữ cảnh về bản chất là truy xuất chứ không phải suy luận, các chiến lược chỉ đơn thuần thêm thông tin vào ngữ cảnh cần được đánh giá lại. Nên vượt qua giới hạn này thế nào?","Skills chỉ được nạp khi Agent đánh giá là cần, nhưng một model không biết mình không biết gì thì không thể kích hoạt chúng. Làm sao giải quyết vấn đề siêu nhận thức (metacognition) này?","Sau khi nạp chỉ dẫn từ SKILL.md, các thao tác tiếp theo có tuân theo chúng một cách đáng tin cậy không? Các model khác nhau thế nào về mức hỗ trợ mẫu Skills?","Với nhiều tool và một bộ tool thay đổi thường xuyên, bạn sẽ thiết kế bố cục ngữ cảnh thế nào để tối đa hóa tỉ lệ cache hit?"],
+ "cards": [
+  {
+   "f": "Chất lượng ngữ cảnh (context quality) &gt; kích thước model",
+   "b": "Một model năng lực vừa phải với ngữ cảnh được tổ chức tốt thường thắng một model mạnh hơn nhưng thiếu ngữ cảnh."
+  },
+  {
+   "f": "Ngữ cảnh tối thiểu (minimum context)",
+   "b": "Mã nguồn (cấu trúc, quy chuẩn), quy trình (git, review, CI/CD) và môi trường (thiết lập, CSDL test, key)."
+  },
+  {
+   "f": "c_t = (o1, a1, …, o_t)",
+   "b": "Agent hành động dựa trên mọi quan sát và hành động đã tích lũy; API phi trạng thái buộc framework dựng lại nó ở mỗi lần gọi."
+  },
+  {
+   "f": "4 vai trò + trường tools (4 roles + tools field)",
+   "b": "Tin nhắn system, user, assistant, tool cùng trường tools ở cấp cao nhất phủ đủ năm thành phần ngữ cảnh; kết quả tool liên kết qua tool_call_id."
+  },
+  {
+   "f": "Prefix tĩnh + quỹ đạo (static prefix + trajectory)",
+   "b": "Đóng băng system prompt và định nghĩa tool; nối mọi thứ động vào quỹ đạo ngày càng dài."
+  },
+  {
+   "f": "Ba quy tắc KV Cache",
+   "b": "Không bao giờ đổi prefix, nối thông tin động vào cuối, dùng định dạng API chuẩn (không tự nối tin nhắn thủ công)."
+  },
+  {
+   "f": "Kinh tế học Prompt Cache",
+   "b": "Đọc từ cache tốn khoảng 1/10 giá; một token động nằm sớm trong prompt buộc tính lại mọi thứ phía sau nó."
+  },
+  {
+   "f": "SOP thay vì chất đống quy tắc (SOP over rule stacking)",
+   "b": "Prompt có cấu trúc, theo quy trình (XML + Markdown) tránh được mức giảm thành công hơn 30% của quy tắc lộn xộn; quy tắc nghiệp vụ thực thi được tốt hơn quy tắc mơ hồ."
+  },
+  {
+   "f": "Phòng thủ injection (injection defense)",
+   "b": "Gắn nhãn nguồn cho nội dung bên ngoài, tôn trọng vai trò, làm sạch đầu vào; đây chỉ là tuyến đầu trước các kiểm soát ở cấp thực thi."
+  },
+  {
+   "f": "Skills = hé lộ dần (progressive disclosure)",
+   "b": "Danh mục metadata ~300 token luôn hiển thị, SKILL.md ~2K nạp theo nhu cầu, tài liệu con đọc có chọn lọc; nối thêm một lần, thân thiện với cache."
+  },
+  {
+   "f": "Thanh trạng thái (Agent Status Bar)",
+   "b": "Trạng thái chưng cất do code duy trì (số đếm, TODO, môi trường), nối vào dưới dạng tin nhắn user ở cuối; biến việc đếm lại thành truy xuất."
+  },
+  {
+   "f": "Nén thông minh, hoặc cô lập",
+   "b": "Nén theo lô, theo ngữ cảnh khi gần ngưỡng (ít hơn 76% token); giữ lại quyết định, ràng buộc, thất bại, nguồn; giao việc khám phá nhiều nhiễu cho sub-agent."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 2 “Context Engineering”, PDF tr. 47–95.",
+  "Shunyu Yao et al., <i>ReAct: Synergizing Reasoning and Acting in Language Models</i>, ICLR 2023. https://arxiv.org/abs/2210.03629",
+  "Liu et al., <i>Lost in the Middle: How Language Models Use Long Contexts</i>, TACL 2024.",
+  "Anthropic, <i>Preserved thinking</i>, Claude API documentation. https://platform.claude.com/docs/en/build-with-claude/preserved-thinking",
+  "Bojie Li, <i>Models Take Notes at Prefill: KV Cache Can Be Editable and Composable</i>, arXiv:2606.17107, 2026.",
+  "OpenAI, <i>Tool search</i>, Responses API documentation. https://developers.openai.com/api/docs/guides/tools-tool-search",
+  "Anthropic, <i>Scale with MCP tool search</i>, Claude Code documentation. https://code.claude.com/docs/en/mcp",
+  "Anthropic, <i>Equipping Agents for the Real World with Agent Skills</i>, 2025.",
+  "Anthropic, <i>PPTX Skill</i>, 2025. https://github.com/anthropics/skills/",
+  "OpenAI, <i>Build skills</i>, Codex documentation. https://developers.openai.com/codex/skills/",
+  "Baoyu, <i>Stop Using Prompts to Remove the AI Flavor; the Direction Is Wrong</i>, February 14, 2026. https://baoyu.io/blog/2026-02-14/remove-ai-writing-flavor",
+  "Bojie Li and Noah Shi, <i>Distill, Don’t Retrieve: Inference-Time Context Distillation for LLM Agent Reasoning</i>, 2026. https://01.me/research/context-distillation",
+  "Prithvi Rajasekaran, <i>Harness design for long-running application development</i>, Anthropic Engineering, 2026.",
+  "Benoit Dherin et al., <i>Learning without training</i>, 2025."
+ ]
+}

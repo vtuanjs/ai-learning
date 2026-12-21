@@ -1,0 +1,227 @@
+{
+ "id": "3-3",
+ "m": 3,
+ "t": "Beyond Flat Text: Knowledge Org.",
+ "sub": "Retrieval over raw fragments is like reading a novel through random dictionary entries. Spend compute at index time to build structure.",
+ "min": 24,
+ "lv": "Advanced",
+ "pg": "115-130",
+ "chips": [["CR + BM25 fails","-49%"],["CR + rerank fails","-67%"],["L1 overview","~2k tok"],["CR index cost","$1/M tok"]],
+ "learn": ["Why naive RAG fails on counting and boundary questions, and why the fix is at index time","RAPTOR trees vs GraphRAG entity graphs vs OpenViking's filesystem paradigm","How to update knowledge: Proposer/Reviewer PRs and periodic full reorganization","Agentic RAG with ReAct, and Contextual Retrieval prefixes","The two-tier memory architecture for proactive service, plus knowledge discovery and multimodal memory"],
+ "gt": {
+  "n": {
+   "raw": ["Raw Evidence","docs · chats · tickets"],
+   "idx": ["Serving\nIndex","derived, rebuildable"],
+   "agent": ["Agent","LLM / ReAct loop"],
+   "raptor": ["RAPTOR Tree","recursive summaries"],
+   "graph": ["GraphRAG","entity triples"],
+   "fs": ["Filesystem\nL0/L1/L2","viking:// URIs"],
+   "proposer": ["Proposer\nAgent","diff on branch"],
+   "reviewer": ["Reviewer\nAgent","checks raw evidence"],
+   "cards": ["JSON Cards","resident overview"]
+  },
+  "e": {
+   "e_naive": "raw chunks",
+   "e_topk": "top-k",
+   "e_rap": "cluster+summarize",
+   "e_gi": "triples",
+   "e_fs": "L0 → L1 → L2",
+   "e_prop": "new evidence",
+   "e_pr": "PR diff",
+   "e_rej": "reject",
+   "e_merge": "merge → rebuild",
+   "e_search": "re-query",
+   "e_cards": "always in context"
+  },
+  "g": {"g_org":"KNOWLEDGE ORGANIZATION","g_upd":"UPDATE LOOP"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Why naive RAG is nowhere near enough",
+   "b": ["Case 1: the knowledge base holds 100 cat documents, 90 black and 10 white. Asked “What is the ratio?”, top-k = 20 retrieves a partial sample (say 15 black, 3 white) and the model answers wrongly. One pre-generated summary, “100 cats: 90 black (90%), 10 white (10%)”, answers it in a single hit.","Case 2: an Xfinity support archive where each ticket records one outcome (Veteran John approved, Doctor Sarah approved, Teacher Mike rejected). A nurse asks “am I eligible?” Three things go wrong. Nearest-neighbor bias: nurse ≈ doctor, so it says yes. Missing boundary semantics: no single ticket says “only X qualify”, and a larger k can't fix that. Missing completeness signals: the model can't tell it hasn't seen everything. The fix is an offline rule card covering service members, veterans and licensed medical professionals including nurses, but not teachers."],
+   "key": "Attention is similarity-based soft retrieval, not a summarizing engine. Invest compute at indexing time to extract, abstract and structure knowledge.",
+   "gs": {
+    "a": ["raw","idx","agent","e_naive","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"sees 15:3, wrong","idx":"top-20"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "RAPTOR",
+   "t": "RAPTOR: a tree of recursive summaries",
+   "p": "Top-k fragments can't answer questions that need a summary of the whole collection.",
+   "b": ["Structured indexing has an LLM organize knowledge before indexing it. More compute up front buys better retrieval. RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) splits documents into leaf chunks, clusters similar leaves (like sorting library books by topic), writes a parent summary for each cluster, and recurses up to a global root summary.","Example: leaves “SSE2 supports 128-bit integer operations” and “SSE4.1 adds string comparison instructions” cluster under the parent “Evolution of x86 SIMD Instruction Sets”. Retrieval can work at any level of abstraction, giving precise answers to detail questions and a real grasp of macro concepts."],
+   "key": "RAPTOR is good at drilling down from a concept to its details: macro summary → micro leaf.",
+   "gs": {
+    "a": ["raw","raptor","idx","e_rap","e_rapi"],
+    "d": [],
+    "m": [],
+    "bd": {"raptor":"leaves → root"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "GraphRAG",
+   "t": "GraphRAG: entities, relations, multi-hop",
+   "p": "Questions that hop across entities, or two different Dr. Zhangs, defeat flat fragment retrieval.",
+   "b": ["GraphRAG uses an LLM to extract entities and relationships as subject-predicate-object triples, then runs community detection to find tight clusters and summarize them. It is strong in two ways. Multi-hop reasoning: “address of the hospital where my dentist works” traverses User → Dr. Zhang-A → Renai Stomatology Hospital → Address. Entity disambiguation: Dr. Zhang-A (Dentistry) and Dr. Zhang-B (Cardiology) are distinct nodes, so no extra reasoning is needed. This differs from word-sense disambiguation like “bank”.","Its limit: triples degrade meaning. “If it rains next week, I'll cancel my beach trip and go to the museum” becomes (user, plans, beach trip) and (user, has backup plan, museum trip), and the condition is lost. Recommended practice: keep core information in natural language plus metadata, and use graphs as a specialized index for medical, legal or family-relationship domains."],
+   "key": "Use structured indexing for cross-document synthesis or multi-level navigation. For “find the fragment” queries like “what is the refund policy?”, hybrid retrieval is enough and cheaper.",
+   "gs": {
+    "a": ["graph","idx","e_gi"],
+    "d": [],
+    "m": [],
+    "bd": {"graph":"Dr. Zhang-A ≠ B"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Filesystem",
+   "t": "The filesystem paradigm (OpenViking)",
+   "p": "Loading full documents just to judge relevance wastes context, and a pile of files can't be navigated.",
+   "b": ["ByteDance Volcano Engine's OpenViking maps all context into a virtual filesystem: viking://resources/ (external knowledge), viking://user/memories/ (preferences), viking://agent/skills and agent/memories. On write, each resource is distilled into L0 Summary (~100 tokens, for judging relevance), L1 Overview (~2,000 tokens, for planning) and L2 Full Text (loaded only when needed). Each directory gets .abstract and .overview files. If L0 is irrelevant, L1 and L2 are never loaded. This mirrors the progressive disclosure of Skills from Chapter 2.","Markdown plain text plus Git means humans can read and fix the knowledge, with versioning and rollback. The easy-to-miss requirement is horizontal links. Organize it like Wikipedia, with cross-links, entry pages and index pages. Many models don't add links unprompted, so the writing prompt must require retrieving and linking related entries and updating the directory index."],
+   "key": "Summaries stay resident and full text loads on demand. Without cross-links, a pile of files can't be navigated.",
+   "gs": {
+    "a": ["fs","agent","e_fs"],
+    "d": [],
+    "m": [],
+    "bd": {"fs":"L0 100 · L1 2k tok"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["viking://","├── resources/        # docs, codebases, web pages","├── user/memories/    # preferences, habits","└── agent/","    ├── skills/","    └── memories/"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "PR updates",
+   "t": "Incremental updates as Pull Requests",
+   "p": "A model writing straight into the knowledge base or online index can corrupt it with no review or rollback.",
+   "b": ["Treat the knowledge base like a codebase and every change like a PR, in Git with diffs, history and one-click rollback. No model writes directly to main or to the online index. (1) The Proposer Agent retrieves related knowledge and proposes the smallest complete diff, keeping links, temporal metadata and evidence references. (2) The Reviewer Agent independently checks every claim against the raw evidence and rejects with actionable, line-specific feedback. (3) They iterate under a max-iteration or cost budget, then escalate to a human. (4) After merge, CI runs and the affected chunks and indexes are rebuilt incrementally.","Keep three layers separate: raw evidence (append-only), knowledge (Markdown or code, the source of truth) and serving (indexes derived from a merged version). Both roles must be real Agents with search, diff and test tools, scoped to the authorized tenant. Prefer models of similar strength from different families (Claude + GPT, DeepSeek + Kimi) and enforce permissions: the Proposer writes to a branch only."],
+   "key": "The index is a reproducible derivative. The reviewed knowledge in Git is the source of truth.",
+   "gs": {
+    "a": ["raw","proposer","reviewer","idx","e_prop","e_pr","e_rej","e_merge"],
+    "d": [],
+    "m": [],
+    "bd": {"reviewer":"different model family"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Reorganize",
+   "t": "Periodic reorganization, retirement, tenancy",
+   "p": "Locally correct updates add up to global mess: scattered facts, old and new claims, drifting summaries.",
+   "b": ["Locally correct updates still add up to global mess: scattered facts, old and new claims side by side, summaries drifting from evidence. Periodic full reorganization (Chapter 9's “sleep learning” applied to knowledge) does three things. (1) Deduplicate, retire and merge, rebuilding links and indexes. (2) Return to the raw data and verify against it, keeping a coverage checklist so batching doesn't turn into sampling. (3) Resolve conflicts by finding when each claim applies (time, subject, region). If evidence is insufficient, keep the conflict and flag it. The output still goes through a Proposer → heterogeneous Reviewer PR, then the system replays retrieval tests.","Retire obsolete content using version numbers and effective/expiry dates on chunks. With multiple users, retrieval must filter on the caller's permissions, and tenants' vector indexes must be isolated. Once sensitive text reaches the LLM context, it is hard to guarantee it stays out of the answer."],
+   "key": "Run reorganization on a schedule (weekly or monthly) or when new-entry count, conflict count or retrieval quality crosses a threshold. Apply permission filtering in the retrieval layer.",
+   "gs": {
+    "a": ["proposer","reviewer","idx","raw","e_merge","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"rebuild + replay tests"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Agentic RAG",
+   "t": "Agentic RAG: retrieval becomes a tool",
+   "p": "A one-way pipeline searches once and can't notice a missing link on a complex question.",
+   "b": ["Traditional RAG is a one-way pipeline: one library search, then write the report. Agentic RAG wraps knowledge_base_search as a tool inside a ReAct Think → Act → Observe loop. The Agent picks keywords, searches, judges whether the results are enough, refines the query or calls other tools, and synthesizes only when it has enough.","Experiment 3-8 (Chinese judicial Q&amp;A). On simple questions like “rules on self-defense”, non-agentic RAG is faster with comparable quality. On “negligent serious injury while intoxicated, with a prior theft conviction”, the Agent decomposes the question into parallel searches, notices the missing link, re-queries on recidivism and concurrent punishment, and synthesizes a grounded answer. Security: retrieved text is the classic vector for indirect prompt injection. Mark its source as reference, not command, and never let it trigger side-effecting actions without separate authorization."],
+   "key": "Agentic RAG solves problems instead of just answering questions. It gives up some speed for robustness on multi-hop queries.",
+   "gs": {
+    "a": ["agent","idx","e_search","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"think → act → observe"}
+   },
+   "s": {"sc":"cycle","c":"ReAct","items":[["Think","Pick the query keywords"],["Act","Call knowledge_base_search"],["Observe","Read the results"],["Judge","Enough? Refine the query and search again, or synthesize"]],"hi":3}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 3-9",
+   "t": "Agentic RAG over conversation history",
+   "p": "Can an Agent searching the user's own conversation history handle multi-session questions?",
+   "b": ["Experiment 3-9 treats the user's own conversation history as a knowledge base. It chunks it in fixed windows of about 20 turns and gives the Agent a search_user_memory tool. Level 1 (“What is my checking account number?”) needs one search. On Level 2, multiple_vehicles: “vehicle service appointment” may return only the Honda. In that chat the Agent spots a mention of a Tesla, searches again, and asks: “the Honda Accord scheduled Friday, or the Tesla Model 3 not yet scheduled?”","Its limits: in contradictory_financial_instructions, the wife sets up a transfer, the husband changes the amount and date, and the wife changes it back. The isolated chunks may look like three contradictory instructions. Level 3, linking a new flight to a passport mentioned months ago, can't be done by retrieving fragments."],
+   "key": "The root cause is chunking. Isolated chunks lose the who, when and why needed to rank conflicting facts.",
+   "gs": {
+    "a": ["agent","idx","e_search","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"20-turn chunks","agent":"Honda? Tesla?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Contextual",
+   "t": "Contextual Retrieval: give chunks identity",
+   "p": "Isolated chunks lose the who, when and why needed to rank conflicting facts.",
+   "b": ["Anthropic's Contextual Retrieval: before indexing, an LLM writes a short prefix for each chunk, e.g. “[Excerpted from the Key Performance Indicators section of ACME Corporation's 2025 Q2 Financial Report]”. This helps both modes: BM25 gains matchable keywords (ACME, 2025 Q2), and the dense vector gains the right semantic background. It is additive and happens at index time, unlike Chapter 2's Contextual Compression, which is subtractive and happens at runtime.","Cost: one LLM call per chunk, kept to about $1 per million document tokens with prompt caching (roughly 1/10 price on repeated prefixes). Anthropic reports retrieval failure down 49% with BM25 and 67% with reranking. In Experiment 3-11, the transfer chunks get prefixes like [Wife Patricia Thompson is setting up the initial wire transfer] and [Husband James Thompson is modifying the previous wire transfer], which reveal priority and final validity."],
+   "key": "Context-aware preprocessing at indexing time is a small investment with an outsized return.",
+   "cv": ["-49%","-67%",null,"$1/M tok"],
+   "gs": {
+    "a": ["idx","agent","e_topk","e_naive"],
+    "d": [],
+    "m": [],
+    "bd": {"idx":"+ context prefix"}
+   },
+   "s": {"sc":"ba","al":"Plain chunk","a":"“The company's second-quarter revenue grew by 3%.” Which company? Which year? Retrieval matches revenue data of many unrelated companies.","bl":"Contextual chunk","b":"“[ACME Corporation · 2025 Q2 Financial Report · Key Performance Indicators] The company's second-quarter revenue grew by 3%.” BM25 can match ACME and 2025 Q2; the vector carries the right background.","bt":["−49% failures with BM25","−67% with reranking"]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Two-tier",
+   "t": "Two-tier memory: overview + details",
+   "p": "Retrieving fragments alone can't link a new flight to a passport mentioned months ago.",
+   "b": ["Here the chapter's two threads meet. Advanced JSON Cards keep a few key facts resident in context, e.g. “User Jessica's passport expires on February 18, 2025”. Contextual Retrieval pulls exact details from the raw conversations on demand.","In travel_coordination (Level 3): (1) Fact review: the cards show “Tokyo trip” and “passport info”. (2) Association: the January flight is close to the February expiry, which is a risk. (3) Detail verification: Contextual Retrieval fetches the original passport and ticket conversations. (4) Proactive service: “Your passport is about to expire; I strongly recommend expedited renewal.”"],
+   "key": "Resident context alone loses details to capacity limits. Retrieval alone misses cross-session links for lack of a global view. Combining them makes Proactive Service workable in practice.",
+   "gs": {
+    "a": ["cards","agent","idx","e_cards","e_search","e_topk"],
+    "d": [],
+    "m": [],
+    "bd": {"cards":"passport exp. Feb 18","agent":"warn proactively"}
+   },
+   "s": {"sc":"tline","items":[["Fact review","Cards show “Tokyo trip” and “passport info”"],["Association","January flight, February expiry: a risk"],["Detail check","Contextual Retrieval fetches the original conversations"],["Proactive service","“Your passport is about to expire…”"]],"hi":3}
+  },
+  {
+   "k": "Example",
+   "sh": "Discovery",
+   "t": "Knowledge discovery from structured data",
+   "p": "In law much knowledge is tacit: it lives in how judges weigh factors across thousands of precedents.",
+   "b": ["In fields like law, much of the knowledge is tacit. It lives in how judges weigh motive, harm, surrender and compensation across thousands of precedents, not in the statutes. Experiment 3-12 uses the CAIL2018 criminal-judgment dataset. Phase 1, extraction: an LLM reads hundreds of sample cases and lists factors bottom-up, producing a modular schema (core fields like voluntary_surrender, compensation, prior_convictions plus crime-specific extensions like amount_involved for theft and injury_level for injury). Each case becomes structured JSON.","Phase 2, analysis: rather than black-box prediction of sentences, the system vectorizes cases (one-hot for crime type, so fraud ≠ “bigger” than theft; 0/1 flags; log transforms) and runs KMeans to find case prototypes, e.g. “unarmed brawl over a minor quarrel, minor injury”. The result is a Factor Importance Hierarchy Model. The advisory Agent asks questions in order of factor importance, retrieves the nearest prototype, and explains the typical sentencing range."],
+   "key": "This moves from information retrieval to knowledge discovery. The Agent reads the data first and distills decision logic it can explain.",
+   "gs": {
+    "a": ["raw","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"raw":"CAIL2018 cases","agent":"asks by importance"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Multimodal frontier and recap",
+   "b": ["Faces and voices are hard to put into words. Approach 1: store the cropped image plus a text description and retrieve through the text. Approach 2: keep one embedding per face or voiceprint in a dedicated context region, roughly one token each, so 1,000 tokens hold 1,000 faces. Approach 3: write into parameters. Per-user fact-LoRAs recite facts but fail at indirect reasoning. User as Engram instead writes into unused hash N-gram slots of a pretrained Engram model, which scales further but may be less precise.","Recap: naive RAG fails on counting and boundaries, so structure at index time with RAPTOR (concept → detail), GraphRAG (A ↔ B relations) or the filesystem paradigm (L0/L1/L2 plus links). Update through reviewed PRs and periodic reorganization. Let an Agent drive retrieval, give chunks context, and pair resident JSON Cards with on-demand retrieval for proactive service."],
+   "key": "Keep the structured overview resident and fetch raw details on demand. Every write goes through an independent review.",
+   "gs": {
+    "a": ["raw","idx","agent","raptor","graph","fs","proposer","reviewer","cards"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Naive RAG fails on counts, boundaries","Invest compute at index time"],["Need concept → detail navigation","RAPTOR recursive summary tree"],["Multi-hop and entity ambiguity","GraphRAG entities and relations"],["Full text loaded to judge relevance","Filesystem L0/L1/L2 + cross-links"],["Unreviewed writes corrupt knowledge","Proposer/Reviewer PRs in Git"],["Updates add up to global mess","Periodic reorganization and retirement"],["One-shot search misses links","Agentic RAG: retrieval as a tool"],["Chunks lose who, when, why","Contextual Retrieval prefixes"],["No cross-session links","Two-tier: resident cards + retrieval"],["Tacit knowledge in precedents","Knowledge discovery from structured data"]]
+   }
+  }
+ ]
+}

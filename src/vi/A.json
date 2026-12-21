@@ -1,0 +1,179 @@
+{
+ "id": "A",
+ "m": 11,
+ "t": "Lời bạt: Quay lại công thức",
+ "sub": "Agent = LLM + Context + Tools. Hai đám mây vẫn còn đó, và model cùng Harness sẽ tiếp tục cùng nhau tiến hoá.",
+ "min": 10,
+ "lv": "Cơ bản",
+ "pg": "381-383",
+ "chips": [["Thành phần công thức","3"],["Đám mây còn lại","2"],["Tăng nhờ riêng Harness","52.8→66.5%"]],
+ "learn": ["Ba mạch lớn của cuốn sách quy về Agent = LLM + Context + Tools như thế nào","Hai đám mây: tương tác streaming thời gian thực và học từ kinh nghiệm","Giả thuyết Thế giới nhỏ và Thế giới lớn","Vì sao model sẽ “ăn” Harness từng lớp một nhưng không bao giờ ăn hết"],
+ "gt": {
+  "n": {
+   "llm": ["LLM","suy luận"],
+   "ctx": ["Context","những gì nó thấy"],
+   "tools": ["Tools","những gì nó làm được"],
+   "agent": ["Agent","làm đúng, có kiểm chứng"],
+   "cloud1": ["Tương tác\nthời gian thực","đám mây 1"],
+   "cloud2": ["Học từ\nkinh nghiệm","đám mây 2"],
+   "users": ["Nghiệp vụ thật","thách thức thật"],
+   "harness": ["Harness","vá chỗ yếu"],
+   "model2": ["Model kế tiếp","nội hoá bản vá"]
+  },
+  "e": {"e_uh":"thách thức","e_hm":"tín hiệu huấn luyện","e_mu":"phục vụ"},
+  "g": {"g_f":"AGENT = LLM + CONTEXT + TOOLS"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Hai đám mây vẫn treo trên bầu trời Agent",
+   "b": ["Mười chương đã xây dựng Agent từ LLM + Context + Tools, rồi đánh giá, tiến hoá và tổ chức chúng. Thế nhưng, giống như hai đám mây mà Kelvin nói về vật lý năm 1900, hai vấn đề vẫn còn đó. Phần lớn Agent hoạt động theo kiểu hỏi-đáp từng lượt (request-response), nhưng thế giới không chờ đợi. Và khi làm việc, những cái bẫy và mẹo vặt của mỗi tác vụ phần lớn bị bỏ đi cùng với ngữ cảnh (context).","Câu hỏi thứ ba đặt ra cho mọi người xây dựng Agent: nếu mỗi thế hệ model hấp thụ thêm những gì Harness từng làm, thì công sức nào sẽ còn lại lâu dài?"],
+   "gs": {
+    "a": ["agent","cloud1","cloud2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Công thức",
+   "t": "Mười chương, một công thức",
+   "p": "Mười chương kỹ thuật khó nắm được nếu xem chúng là những chủ đề rời rạc.",
+   "b": ["Cuốn sách mở đầu bằng Agent = LLM + Context + Tools, được hiểu ở ba tầng: triển khai, trực giác và học thuật, cùng với phổ điều phối (orchestration spectrum) từ workflow tới Agent tự chủ.","Xây dựng (Chương 2-6): ngữ cảnh, bộ nhớ và tri thức, tool, sinh code như một năng lực meta (meta-capability), tương tác vượt ra ngoài văn bản. Đánh giá và Tiến hoá (Chương 7-9): tín hiệu đáng tin cậy, hậu huấn luyện (post-training), tiến hoá liên tục. Cộng tác (Chương 10): tổ chức ngữ cảnh, tool và trách nhiệm theo kiểu đa agent."],
+   "gs": {
+    "a": ["llm","ctx","tools","agent","e_la","e_ca","e_ta"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hội tụ",
+   "t": "Chương 9 là điểm hội tụ",
+   "p": "Xây dựng, đánh giá và cộng tác trông như những kệ sách riêng rẽ, nhưng việc cải tiến dài hạn ở Chương 9 phụ thuộc vào mọi nền tảng trước đó.",
+   "b": ["Ba tầng này không phải những kệ sách độc lập. Không có quỹ đạo (trajectory) và hệ thống tri thức, kinh nghiệm không có chỗ để lưu; không có năng lực code, Agent không thể sửa tool và Harness; không có đánh giá, nó không phân biệt được tiến bộ với thoái lui.","Chương 9 là nơi cuốn sách chuyển từ “làm sao xây dựng một Agent” sang “làm sao giúp một Agent cải tiến trong dài hạn”."],
+   "gs": {
+    "a": ["agent","ctx","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"cải tiến theo thời gian"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Đám mây 1",
+   "t": "Đám mây 1: tương tác thời gian thực",
+   "p": "Agent hỏi-đáp từng lượt không theo kịp một thế giới không chịu chờ đợi.",
+   "b": ["Giống như hai đám mây mà Kelvin nói về vật lý năm 1900, có hai đám mây đang treo trên bầu trời Agent. Thứ nhất: phần lớn Agent hoạt động theo kiểu hỏi-đáp từng lượt, nhưng thế giới không chờ đợi. Một Agent thực sự “sống” cần có khả năng vừa nghĩ vừa nghe và nói, và tự nhận ra một email cần được xử lý dù không ai yêu cầu.","Hai con đường: tách kiến trúc nhanh/chậm (một frontend nhanh giữ nhịp, một backend chậm suy nghĩ sâu) và tăng tốc inference. Xiaomi MiMo đã đẩy một model 1T tham số vượt 1000 token/s trên một node 8 GPU; Taalas HC1 khắc cứng một model 8B vào chip, đạt khoảng 17000 token/s với thời gian phản hồi dưới 100 ms."],
+   "gs": {
+    "a": ["cloud1","e_a1"],
+    "d": [],
+    "m": [],
+    "bd": {"cloud1":"17000 tok/s"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {"h":"Tách nhanh/chậm","p":"Một model frontend nhanh giữ nhịp hội thoại; một model backend chậm lo phần suy nghĩ sâu.","t":"bl"},
+     {"h":"Inference nhanh hơn","li":["Xiaomi MiMo: model 1T tham số vượt 1000 token/s trên một node 8 GPU","Taalas HC1: model 8B khắc cứng vào chip, khoảng 17000 token/s, dưới 100 ms"],"t":"or"}
+    ]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đám mây 2",
+   "t": "Đám mây 2: tích luỹ kinh nghiệm",
+   "p": "Khi làm việc, những cái bẫy và mẹo vặt của mỗi tác vụ bị bỏ đi cùng với ngữ cảnh.",
+   "b": ["Model ngày nay giống một thiên tài có trí nhớ siêu việt nhưng không học thêm được gì mới: chúng ghi nhớ tri thức của nhân loại trong lúc huấn luyện, nhưng khi làm việc, những cái bẫy và mẹo vặt của mỗi tác vụ phần lớn bị bỏ đi cùng với ngữ cảnh.","Điều này có quan trọng hay không phụ thuộc vào hai giả thuyết đối lập nhau."],
+   "gs": {
+    "a": ["cloud2","e_a2"],
+    "d": [],
+    "m": ["cloud1"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hai thế giới",
+   "t": "Thế giới nhỏ và Thế giới lớn",
+   "p": "Việc bỏ đi kinh nghiệm thu được khi làm việc có quan trọng không? Hai giả thuyết đối lập trả lời khác nhau.",
+   "b": ["Thế giới nhỏ (Small World): một model với hàng nghìn tỷ tham số đã chứa gần như toàn bộ tri thức tổng quát quan trọng; học một lần là đủ. Lập trình là lĩnh vực AI mạnh nhất vì đó là lĩnh vực cởi mở nhất của nhân loại; các phòng lab giờ đi từng ngành một để chưng cất (distill) chuyên môn. Nút thắt là dữ liệu.","Thế giới lớn (Big World): chuẩn code, phong cách trình bày của một công ty, hay tính khí của một khách hàng không có trong bất kỳ kho dữ liệu huấn luyện nào và liên tục thay đổi, nên model phải tiếp tục học sau khi triển khai, qua bộ nhớ ở Chương 3 và tiến hoá ở Chương 9. RSI và AI for Science đẩy Agent tới những biên giới chưa có sẵn câu trả lời."],
+   "key": "Năng lực mạnh nhất của model rốt cuộc sẽ không phải là ghi nhớ, mà là học hỏi và thích nghi.",
+   "gs": {
+    "a": ["cloud2"],
+    "d": [],
+    "m": [],
+    "bd": {"cloud2":"Thế giới lớn"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {"h":"Thế giới nhỏ","p":"Một model hàng nghìn tỷ tham số đã chứa gần như toàn bộ tri thức tổng quát quan trọng. Học một lần là đủ; nút thắt là dữ liệu.","t":"bl"},
+     {"h":"Thế giới lớn","p":"Chuẩn mực và phong cách của một công ty, hay tính khí của một khách hàng, không có trong kho dữ liệu huấn luyện nào và liên tục thay đổi. Model phải tiếp tục học sau khi triển khai.","t":"pu"}
+    ]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Bánh đà",
+   "t": "Model và Agent cùng tiến hoá",
+   "p": "Code dự phòng kiểu “spaghetti” chồng chất trong Harness ở bất cứ chỗ nào model còn chưa vững.",
+   "b": ["Model và Agent không phải thượng nguồn và hạ nguồn của nhau; chúng cùng tiến lên. Mỗi đoạn code dự phòng kiểu “spaghetti” (nén nhiều tầng, cơ chế thử lại chỉ ngắt sau hàng nghìn lần thất bại, kiểm tra quyền mặc định là “không an toàn”) đánh dấu một chỗ model còn chưa vững.","Người dùng đặt ra thách thức thật; Harness vá những gì model chưa làm được; các bản vá đó trở thành tín hiệu huấn luyện; model kế tiếp nội hoá chúng và đoạn code đó có thể bị xoá. Một bánh đà (flywheel) tự củng cố."],
+   "gs": {
+    "a": ["users","harness","model2","e_uh","e_hm","e_mu"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ăn Harness?",
+   "t": "Model có “ăn” mất Harness không?",
+   "p": "Mỗi thế hệ model nội hoá thêm những gì Harness làm. Liệu cuối cùng model có “ăn” mất Harness?",
+   "b": ["Có, từng lớp một, nhưng không bao giờ trọn vẹn. Cơ chế ngắt lời và chen ngang ở Chương 6 đã chuyển vào trong model. Nhưng huấn luyện mất hàng tháng còn nghiệp vụ không thể chờ; model không thể nội hoá mọi ràng buộc thực tế; và mỗi thế hệ mở ra một biên giới mới, nơi nó kém tin cậy nhất. Harness dịch chuyển theo biên giới đó: các phương pháp tổng quát rốt cuộc sẽ thắng, nhưng con đường tới đó được lát bằng Harness.","Bánh đà quay nhanh nhất trong tay những ai nắm cả hai đầu, như Anthropic với Claude Code. Trong một thí nghiệm, chỉ thay đổi harness, giữ nguyên model, đã nâng độ chính xác tác vụ từ 52.8% lên 66.5%: đòn bẩy lớn, chính vì model vẫn chưa tới được đó."],
+   "gs": {
+    "a": ["harness","model2","e_hm"],
+    "d": [],
+    "m": [],
+    "bd": {"harness":"52.8% lên 66.5%"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {"h":"Huấn luyện chậm","p":"Huấn luyện mất hàng tháng, còn nghiệp vụ thì không thể chờ.","t":"or"},
+     {"h":"Không đủ mọi ràng buộc","p":"Model không thể nội hoá mọi ràng buộc thực tế của nghiệp vụ.","t":"mid"},
+     {"h":"Biên giới mới","p":"Mỗi thế hệ mở ra một biên giới mới, nơi nó kém tin cậy nhất.","t":"pu"}
+    ]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: điều gì còn lại lâu dài",
+   "b": ["Người xây model: hãy làm bánh đà quay để phản hồi thực tế chảy vào huấn luyện thật nhanh. Người xây ứng dụng: Harness là đòn bẩy sắc bén trong ngắn hạn, nhưng mỗi thế hệ model xoá đi một phần lợi thế chỉ dựa vào Harness; những con hào bền vững thường nằm ngoài công nghệ: dữ liệu độc quyền, kênh phân phối, niềm tin, hiệu ứng mạng lưới, và các kịch bản vật lý cần người và Agent cùng làm việc. Hãy dùng Harness để mua thời gian.","API và bảng xếp hạng sẽ thay đổi; ba câu hỏi thì không: nó thấy gì, nó làm được gì, và làm sao kiểm chứng nó đang làm đúng. Văn bản, hình minh hoạ và code thí nghiệm của cuốn sách đều là mã nguồn mở. Giờ thì, hãy đi tạo ra điều gì đó."],
+   "gs": {
+    "a": ["llm","ctx","tools","agent","users","harness","model2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Mười chương, rất nhiều kỹ thuật","Agent = LLM + Context + Tools, ba mạch lớn"],["Các tầng trông như kệ sách rời rạc","Chương 9 hội tụ chúng vào việc cải tiến"],["Đám mây 1: thế giới không chờ đợi","Tách nhanh/chậm, inference nhanh hơn"],["Đám mây 2: kinh nghiệm bị bỏ đi","Tiếp tục học sau khi triển khai"],["Thế giới nhỏ hay Thế giới lớn?","Học hỏi và thích nghi là năng lực then chốt"],["Harness vá chỗ model còn yếu","Bánh đà cùng tiến hoá: bản vá huấn luyện model"],["Model có ăn mất Harness?","Từng lớp một, không bao giờ trọn vẹn"],["Điều gì còn lại lâu dài?","Dữ liệu, phân phối, niềm tin; 3 câu hỏi bền vững"]]
+   }
+  }
+ ]
+}

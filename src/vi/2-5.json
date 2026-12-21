@@ -1,0 +1,193 @@
+{
+ "id": "2-5",
+ "m": 2,
+ "t": "Prompt động và Agent Skills",
+ "sub": "Đưa mục lục ra trước; chỉ mở sổ tay khi tác vụ cần đến.",
+ "min": 13,
+ "lv": "Trung cấp",
+ "pg": "77-81",
+ "chips": [["Số lớp hé lộ","3"],["Kích thước danh mục","~300 tok"],["Thân SKILL.md","~2K tok"],["Tool lõi cần có","7"]],
+ "learn": ["Vì sao một system prompt khổng lồ lãng phí token và làm loãng sự chú ý","Ba lớp của cơ chế hé lộ dần (progressive disclosure): metadata, SKILL.md, tài liệu con","Skills được kích hoạt thế nào và nằm ở đâu trong quỹ đạo (trajectory)","Cách viết một Skill dùng được và vì sao Skills thân thiện với cache nhưng không miễn phí"],
+ "gt": {
+  "n": {
+   "bad": ["Prompt\nnguyên khối","mọi thứ cùng lúc"],
+   "user": ["Tác vụ\nngười dùng","PPT từ bài báo"],
+   "agent": ["Agent","quyết định nạp"],
+   "catalog": ["L1 Metadata","name + description"],
+   "skillmd": ["L2 SKILL.md","workflow cốt lõi"],
+   "subdocs": ["L3 Tài liệu","html2pptx.md, ref"],
+   "scripts": ["scripts/*.py","thumbnail.py"],
+   "cache": ["Cache của\nquỹ đạo","emit-once"]
+  },
+  "e": {
+   "e_user": "tác vụ",
+   "e_bad": "mọi quy tắc",
+   "e_cat": "luôn hiển thị",
+   "e_load": "nạp skill",
+   "e_ref": "tham chiếu",
+   "e_run": "đi kèm",
+   "e_app": "nối thêm"
+  },
+  "g": {"g_pd":"HÉ LỘ DẦN"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "System prompt phình to",
+   "b": ["Khi Agent bao quát nhiều tình huống hơn, system prompt của nó có xu hướng dài ra: quy tắc hoàn tiền cho chăm sóc khách hàng, chuẩn viết code, định dạng tài liệu…","Dồn tất cả vào một prompt gây lãng phí token (phần lớn nội dung không liên quan đến tác vụ hiện tại) và làm loãng sự chú ý (nội dung không liên quan kéo sự tập trung khỏi nội dung then chốt, điều mà chương này về sau gọi là suy thoái ngữ cảnh, context rot)."],
+   "gs": {
+    "a": ["bad","e_bad","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"bad":"lãng phí token"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Skills",
+   "t": "Skills: tri thức nạp theo nhu cầu",
+   "p": "Một prompt cho mọi tình huống lãng phí token vào quy tắc không liên quan và làm loãng sự chú ý.",
+   "b": ["Bước tiến tự nhiên từ prompt tĩnh sang prompt động: thay vì nạp mọi tri thức một lần, hãy để Agent nạp khi cần. Agent Skills mô-đun hóa năng lực thành các gói tri thức độc lập, nạp được, mỗi gói là một tập prompt và file đóng vai trò sổ tay vận hành cho một tác vụ cụ thể.","Skills dùng cơ chế hé lộ dần: hiển thị phần tóm tắt kiểu mục lục trước, chỉ nạp toàn bộ nội dung khi cần, như một danh mục mà từ đó Agent lấy ra đúng cuốn sổ tay liên quan."],
+   "ch": [["-","Prompt nguyên khối"],["+","Skills dạng mô-đun"]],
+   "gs": {
+    "a": ["user","e_user","agent"],
+    "d": ["bad","e_bad"],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Metadata",
+   "t": "Lớp 1: danh mục metadata",
+   "p": "Làm sao Agent biết có những tri thức nào mà không phải trả toàn bộ chi phí nạp chúng?",
+   "b": ["SKILL.md của mỗi Skill bắt đầu bằng YAML frontmatter (giới hạn bởi ---) chứa name và description. Danh mục hiển thị trước khi nạp bất kỳ phần thân nào, nên Agent đánh giá được mức liên quan mà không phải trả toàn bộ chi phí; nó thường vào khoảng 300 token.","Ví dụ: {name: 'PPTX', desc: 'Create PowerPoint presentations from content'}, {name: 'PDF', desc: 'Extract and analyze PDF documents'}."],
+   "ch": [["+","Danh mục nhỏ luôn hiển thị"]],
+   "cv": [null,"~300 tok",null,null],
+   "gs": {
+    "a": ["catalog","e_cat","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["---","c"],"name: pptx","description: Create PowerPoint presentations from content.","  Use when ... Do not use when ...",["---","c"]]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Định tuyến",
+   "t": "Description chính là điều kiện định tuyến",
+   "p": "Một description mơ hồ như 'Help with backend' sẽ kích hoạt với gần như mọi tác vụ backend.",
+   "b": ["Description là thứ mà việc định tuyến (routing) dựa vào. Giữ nó ngắn (vì nó luôn có mặt), nhưng viết nó như một điều kiện định tuyến chứ không phải một bản tóm tắt tính năng.","Nêu rõ ranh giới 'Use when' và 'Do not use when', kèm các ví dụ phản diện tiêu biểu để giảm kích hoạt nhầm. 'Help with backend' kích hoạt với gần như mọi tác vụ backend; một description tốt nói khi nào nên dùng Skill, chứ không chỉ nói nó làm được gì."],
+   "key": "Viết description như quy tắc khi nào nên dùng, không phải lời quảng cáo năng lực.",
+   "gs": {
+    "a": ["catalog","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"catalog":"Use when / Don't"}
+   },
+   "s": {"sc":"ba","al":"Tóm tắt tính năng","a":"'Help with backend': kích hoạt với gần như mọi tác vụ backend.","bl":"Điều kiện định tuyến","b":"Ngắn gọn, có ranh giới 'Use when' và 'Do not use when' cùng các ví dụ phản diện tiêu biểu: nói khi nào nên dùng Skill."}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "SKILL.md",
+   "t": "Lớp 2: workflow cốt lõi trong SKILL.md",
+   "p": "Khi một Skill đã liên quan, toàn bộ workflow của nó thực sự đi vào ngữ cảnh (context) bằng cách nào?",
+   "b": ["Khi cần một Skill, toàn bộ SKILL.md (~2K token) được nạp. Có hai cách kích hoạt: người dùng gõ một slash command như /pptx và client tự mở rộng nó tại chỗ (không cần tool call), hoặc model đọc danh mục rồi gọi tool Skill (thêm một vòng ReAct).","Trong Claude Code, cả hai đường đều đặt phần thân thành một tin nhắn user tại điểm gọi; ở đường do model kích hoạt, tool_result chỉ là một placeholder ('Launching skill: pptx'). Runtime không có tool Skill sẽ đọc SKILL.md bằng tool đọc file. PPTX Skill bao gồm trích xuất văn bản bằng markitdown, giải nén ra XML, sửa slide{N}.xml và đóng gói lại."],
+   "ch": [["+","Thân Skill nạp theo nhu cầu"]],
+   "gs": {
+    "a": ["agent","e_load","skillmd"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ role: \"assistant\", tool_calls: [Skill(skill: \"pptx\")] }","{ role: \"tool\", content: \"Launching skill: pptx\" }   ← placeholder","{ role: \"user\", isMeta: true,","  content: \"# PPTX Skill\\n## Workflow: 1. Use markitdown...\" }"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tài liệu con",
+   "t": "Lớp 3: đào sâu có chọn lọc",
+   "p": "Toàn bộ tài liệu tham khảo của một Skill là quá nhiều để nạp cho mọi tác vụ dùng Skill đó.",
+   "b": ["SKILL.md tham chiếu tới các file sâu hơn: html2pptx.md (workflow đầy đủ từ HTML template → PPT), reference.md (chi tiết định dạng XML), và scripts/ như thumbnail.py. Agent chỉ đọc những file mà tác vụ của nó cần.","Skills có thể đóng gói kèm code thực thi được và template, ví dụ template slide và script phân tích bài thuyết trình."],
+   "ch": [["+","Tài liệu con và script"]],
+   "gs": {
+    "a": ["skillmd","e_ref","subdocs","e_run","scripts"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cache",
+   "t": "Skills trong quỹ đạo và cache",
+   "p": "Nạp Skills giữa hội thoại có phá KV cache không, và việc đó có miễn phí không?",
+   "b": ["Cả danh sách skill (~300 token) lẫn nội dung skill (~2K) đều là emit-once: trả cache_creation một lần, rồi vĩnh viễn thành một phần của prefix đã cache. Lượt 1 (nạp skill PPTX) ≈ 2.5k token cache creation; lượt 2 (đọc PDF) ≈ 0.5k; lượt 3 (viết HTML) ≈ 0.4k.","Vị trí tin nhắn không bao giờ dịch chuyển; nội dung mới chỉ được nối thêm. Nhưng “thân thiện với KV Cache” không có nghĩa là “không tốn gì”: danh mục và mỗi phần thân phải được xử lý trong lần đầu chúng xuất hiện."],
+   "key": "Giữ một danh mục nhỏ luôn tìm thấy được và nạp phần thân theo nhu cầu: nạp động với chi phí ngữ cảnh được kiểm soát.",
+   "ch": [["+","Nội dung Skill nối thêm, prefix không đổi"]],
+   "gs": {
+    "a": ["skillmd","e_app","cache"],
+    "d": [],
+    "m": [],
+    "bd": {"cache":"2.5k → 0.5k → 0.4k"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Lượt 1: nạp skill PPTX","v":2.5,"t":"≈2.5k","c":"or"},{"n":"Lượt 2: đọc PDF","v":0.5,"t":"≈0.5k","c":"bl"},{"n":"Lượt 3: viết HTML","v":0.4,"t":"≈0.4k","c":"bl"}],"max":2.5,"cap":"Token cache_creation mỗi lượt; nội dung trước đó là cache HIT"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Cách viết",
+   "t": "Cách viết một Skill dùng được",
+   "p": "Một Skill chỉ là danh sách từ cấm ngày càng dài thì không cho Agent biết cách phán đoán.",
+   "b": ["Theo A Visual Guide to Skills của Baoyu, hãy bắt đầu với bốn phần: vai trò và người đọc (ai, tác vụ nào, chuẩn chất lượng nào); nguyên tắc cốt lõi (3-5 phán đoán kèm ví dụ đúng và sai); điều cấm (lỗi thường gặp, hành động ngoài phạm vi, ngoại lệ); tài liệu tham khảo (thuật ngữ, template, tài liệu con). Ưu tiên “phạm vi + hành động + ngoại lệ + kiểm chứng” hơn là danh sách từ cấm ngày càng dài.","Thí nghiệm 2-7: soạn một Skill viết lách từ 3-5 bài viết của chính bạn, dùng nó cho một tác vụ thật, sửa từng câu, rồi đưa những chỉnh sửa lặp lại vào lại Skill."],
+   "gs": {
+    "a": ["skillmd","subdocs"],
+    "d": [],
+    "m": [],
+    "bd": {"skillmd":"4 phần: vai trò→tham khảo"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Vai trò và người đọc","p":"Phục vụ ai, bao quát tác vụ nào, output phải đạt chuẩn chất lượng nào","t":"bl"},{"h":"Nguyên tắc cốt lõi","p":"3-5 phán đoán quan trọng, kèm ví dụ đúng và ví dụ sai","t":"good"},{"h":"Điều cấm","p":"Lỗi thường gặp, hành động ngoài phạm vi, cách diễn đạt gây nhầm, kèm các ngoại lệ hợp lệ","t":"bad"},{"h":"Tài liệu tham khảo","p":"Thuật ngữ, template, ví dụ, tài liệu con chi tiết hơn","t":"pu"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hệ sinh thái",
+   "t": "Skills, tool và hệ sinh thái",
+   "p": "Thêm một tool chuyên dụng cho mỗi năng lực khiến bộ tool và prefix đã cache cứ lớn dần.",
+   "b": ["Với mô hình Skill + bộ thực thi đa dụng, bộ tool vẫn nhỏ (Chương 5 cho thấy chỉ cần bảy tool lõi) trong khi nội dung Skill được nạp theo nhu cầu mà không đụng tới prefix đã cache. Skills có thể được phát triển, kiểm thử, quản lý phiên bản và chia sẻ như các gói pip hay npm; repository của Anthropic bao gồm PPTX, PDF, DOCX, phân tích dữ liệu và nhiều thứ khác.","Thí nghiệm 2-6: tạo một bộ slide 10-15 trang từ PDF của một bài báo bằng PPTX Skill. Agent tìm thấy Skill trong danh mục, nạp SKILL.md, rồi html2pptx.md, rồi dùng các script. Nguyên tắc: bám theo các chế độ tương tác mà nhà cung cấp đã huấn luyện model của họ."],
+   "gs": {
+    "a": ["catalog","skillmd","subdocs","scripts","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: danh mục trước, phần thân theo nhu cầu",
+   "b": ["Skills thay prompt nguyên khối bằng ba lớp: danh mục ~300 token với description dùng để định tuyến, SKILL.md ~2K token nạp theo nhu cầu, và tài liệu con/script được đọc có chọn lọc.","Phần thân được nối vào quỹ đạo một lần, nên cache của prefix vẫn nguyên vẹn. Hãy review Skills của bên thứ ba như review code: chúng nạp nội dung bên ngoài dưới dạng chỉ dẫn."],
+   "gs": {
+    "a": ["user","agent","catalog","skillmd","subdocs","scripts","cache"],
+    "d": [],
+    "m": ["bad"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Prompt nguyên khối lãng phí token","Skills nạp theo nhu cầu"],["Biết có những gì, với chi phí thấp","L1: danh mục metadata ~300 token"],["Skill kích hoạt nhầm tác vụ","Description dạng Use when / Don't"],["Đưa workflow vào ngữ cảnh","L2: SKILL.md qua slash command hoặc tool"],["Tài liệu tham khảo quá lớn","L3: tài liệu con và script đọc có chọn lọc"],["Nạp giữa phiên và cache","Nối thêm một lần; prefix không đổi"],["Skill không hướng dẫn cách phán đoán","Vai trò, nguyên tắc, điều cấm, tham khảo"],["Bộ tool ngày càng phình","Ít tool + Skills dạng gói"]]
+   }
+  }
+ ]
+}

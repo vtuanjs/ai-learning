@@ -1,0 +1,147 @@
+{
+ "id": "7-2",
+ "m": 7,
+ "t": "Định nghĩa thành công: Pass@k và Pass^k",
+ "sub": "Thỉnh thoảng làm được phép màu — hay lần nào cũng giao được việc?",
+ "min": 10,
+ "lv": "Trung cấp",
+ "pg": "237-239",
+ "chips": [["p mỗi lần chạy","0.6"],["Pass@5","—"],["Pass^5","—"]],
+ "learn": ["Vì sao tỷ lệ thành công 0.8 chẳng nói lên điều gì nếu thiếu bối cảnh kinh doanh","Pass@k và Best@k là thước đo trần năng lực (capability ceiling) cho giai đoạn 'kỳ tích kỹ thuật'","Pass^k là thước đo độ tin cậy mà doanh nghiệp thực tế cần","Cách tính cả hai từ p, và cách định nghĩa k lần thử một cách trung thực"],
+ "gt": {
+  "n": {
+   "task": ["Cùng một task","tỷ lệ mỗi lần chạy p"],
+   "runs": ["k lần chạy","các lần thử độc lập"],
+   "passat": ["Pass@k","≥ 1 lần đạt"],
+   "best": ["Best@k","điểm liên tục cao nhất"],
+   "passk": ["Pass^k","cả k lần đều đạt"],
+   "wonder": ["Kỳ tích\nkỹ thuật","compiler, lỗ hổng, Manus"],
+   "biz": ["Nghiệp vụ","hoàn tiền, thanh toán"]
+  },
+  "e": {"e1":"chạy k×","e2":"bất kỳ","e3":"max","e5":"mọi lần"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Bản thân con số 0.8 chẳng nói lên điều gì",
+   "b": ["Lần chạy ở phần trước đạt bốn trên năm task. Với một Agent chăm sóc khách hàng xử lý hoàn tiền, 0.8 nghĩa là cứ năm người dùng thì có một người không nhận được khoản hoàn tiền mà họ đáng được nhận. Với một Agent bảo mật đi săn lỗ hổng, trúng bốn trên năm đã là khá đáng nể.","Khác biệt nằm ở mức tỷ lệ thành công mà kịch bản kinh doanh đòi hỏi. Vì vậy trước khi đếm bất cứ thứ gì, hãy quyết định 'thành công' phải có nghĩa là gì cho lần triển khai này."],
+   "gs": {
+    "a": ["task","runs","e1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Pass@k",
+   "t": "Kỳ tích kỹ thuật: Pass@k",
+   "p": "Ghi nhận thế nào cho một Agent về nguyên tắc có thể thành công nhưng không phải lần nào cũng thành công?",
+   "b": ["Nhiều model và Agent vẫn đang ở giai đoạn kỳ tích kỹ thuật (technical wonder): trần năng lực được thể hiện qua nhiều lần thử, ngân sách thời gian rộng rãi và sự chọn lọc của con người. Một lần thành công là đủ chứng minh điều đó khả thi về nguyên tắc.","Đó chính là Pass@k: chạy cùng một task k lần, tính là đạt nếu ít nhất một lần đạt. Khi đầu ra là điểm liên tục, lấy lần chạy tốt nhất — Best@k."],
+   "gs": {
+    "a": ["passat","best","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Trần năng lực",
+   "t": "Trần năng lực trông như thế nào",
+   "p": "Khi nào một lần thành công giữa nhiều lần thử đã có giá trị?",
+   "b": ["Anthropic, khi bàn về các Agent chạy dài hạn, nêu ví dụ: tự làm việc suốt một tuần để viết một trình biên dịch C từ đầu; khám phá cho tới khi tìm ra phản ví dụ cho một giả thuyết toán học quan trọng; rà soát phần mềm mã nguồn mở hết lần này đến lần khác cho tới khi phát hiện một lỗ hổng bảo mật nghiêm trọng đã nằm đó hàng chục năm.","Với khám phá khoa học, săn lỗ hổng và sáng tạo mở, bản thân trần năng lực đã có giá trị — con người có thể chọn quỹ đạo (trajectory) tốt nhất trong k ứng viên."],
+   "gs": {
+    "a": ["passat","wonder","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"wonder":"1 lần thành công là đủ"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Trình biên dịch C","p":"Tự làm việc suốt một tuần để viết trình biên dịch C từ đầu","t":"pu"},{"h":"Phản ví dụ toán học","p":"Khám phá cho tới khi tìm ra phản ví dụ cho một giả thuyết toán học quan trọng","t":"bl"},{"h":"Lỗ hổng hàng chục năm","p":"Rà soát phần mềm mã nguồn mở nhiều lần cho tới khi lộ ra một lỗ hổng nghiêm trọng","t":"or"}]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Sản phẩm",
+   "t": "Manus và OpenClaw đã thắng nhờ Pass@k",
+   "p": "Sản phẩm có thể thành công khi tỷ lệ thành công trên task phức tạp còn thấp không?",
+   "b": ["Manus gây chú ý khi trao cho mọi người một chiếc máy tính ảo: những khán giả chưa có trực giác gì về Agent được thấy AI điều khiển máy tính trong nửa tiếng hay một tiếng, hoàn thành một task phức tạp từng bước một. OpenClaw thì tạo cảm giác như một đồng nghiệp thật: được giao việc qua ứng dụng nhắn tin, truy cập được mọi file và dịch vụ trực tuyến, tự báo cáo lại, thậm chí tự thức dậy để xử lý email.","Ban đầu cả hai đều có tỷ lệ thành công thấp trên task phức tạp và chi phí token cao. Nhưng là các framework đa dụng kết hợp với những model mạnh nhất, chúng có Pass@k cao — và những kỳ tích đó, được chia sẻ rộng rãi trên mạng xã hội, là chìa khóa cho thành công của chúng."],
+   "gs": {
+    "a": ["wonder"],
+    "d": [],
+    "m": ["task","runs"],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Manus","li":["Trao cho mọi người một chiếc máy tính ảo","Điều khiển máy nửa tiếng hay một tiếng cho một task phức tạp"],"t":"pu"},{"h":"OpenClaw","li":["Như một đồng nghiệp thật, được giao việc qua ứng dụng nhắn tin","Truy cập mọi file và dịch vụ trực tuyến; tự báo cáo; tự thức dậy xử lý email"],"t":"te"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Pass^k",
+   "t": "Độ tin cậy nghiệp vụ: Pass^k",
+   "p": "Một Agent hoàn tiền thành công một lần trong k lần thử vẫn làm hỏng việc của người dùng thật ở những lần còn lại.",
+   "b": ["Doanh nghiệp thực tế quan tâm điều ngược lại: không một lỗi nào qua nhiều lần thử lặp lại. Pass^k (“pass liên tiếp k lần”) chạy cùng một task k lần liên tiếp và yêu cầu lần nào cũng đạt — và không lần nào được kích hoạt các tiêu chí tự động đánh trượt như vi phạm an toàn hay tuân thủ, hoặc ảo giác (hallucination).","Nó trả lời câu hỏi “Agent có giao việc ổn định được không?” chứ không phải “thỉnh thoảng nó có làm được phép màu không?”"],
+   "gs": {
+    "a": ["passk","biz","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {"biz":"không một lần trượt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Phép tính",
+   "t": "Cùng p, hai con số khác nhau một trời một vực",
+   "p": "Với cùng một Agent, hai thước đo có thể lệch nhau đến mức nào?",
+   "b": ["Với các lần chạy độc lập và tỷ lệ thành công mỗi lần là p: Pass@k = 1 − (1 − p)^k và Pass^k = p^k.","Với p = 0.6, k = 5: Pass@5 = 1 − 0.4^5 ≈ 99.0% — trông như hầu như lúc nào cũng có ít nhất một lần thành công. Nhưng Pass^5 = 0.6^5 ≈ 7.8%: năm lần liên tiếp không sai lần nào vẫn rất khó. Con số đầu đo trần năng lực khi khám phá; chỉ con số thứ hai mới tiến gần tới mức mà thanh toán, hoàn tiền, thay đổi quyền truy cập và triển khai production đòi hỏi."],
+   "cv": [null,"99.0%","7.8%"],
+   "gs": {
+    "a": ["passat","passk"],
+    "d": [],
+    "m": [],
+    "bd": {"passat":"99.0%","passk":"7.8%"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["p = 0.6, k = 5","Pass@5 = 1 - (1 - 0.6)**5  # ≈ 0.990","Pass^5 = 0.6**5            # ≈ 0.078"]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Định nghĩa k",
+   "t": "Nói rõ k lần thử là gì",
+   "p": "'Chạy k lần' là mơ hồ, và việc thử lại các hành động có tác dụng phụ không hề vô hại.",
+   "b": ["Báo cáo phải nói rõ k là k mẫu độc lập của cùng một task, hay k task liên tiếp trên một pipeline production.","Với các thao tác có tác dụng phụ (side effect), bạn không thể cứ “thử lại cho tới khi được”. Thay vào đó, hãy lấy mẫu trong sandbox hoặc môi trường có khả năng rollback, và ghi mọi lần thất bại vào thước đo độ tin cậy."],
+   "key": "Không thể cứ thử lại một lệnh hoàn tiền cho tới khi được: hãy lấy mẫu trong sandbox hoặc môi trường có rollback và đếm mọi lần thất bại.",
+   "gs": {
+    "a": ["runs","biz"],
+    "d": [],
+    "m": [],
+    "bd": {"runs":"sandbox!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: chọn đúng thước đo cho đúng việc",
+   "b": ["Pass@k / Best@k cho thấy điều gì là khả thi khi có nhiều lần thử và sự chọn lọc của con người — phù hợp cho khám phá và trình diễn. Pass^k cho thấy có thể tin Agent không bao giờ trượt hay không — phù hợp cho vận hành nghiệp vụ.","Luôn khớp thước đo với mức chịu đựng thất bại của doanh nghiệp, và định nghĩa k thật chính xác."],
+   "cv": [null,"99.0%","7.8%"],
+   "gs": {
+    "a": ["passat","best","passk","wonder","biz"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["0.8 tự nó chẳng nói lên gì","Định nghĩa thành công theo mức chịu lỗi"],["Cho thấy điều gì khả thi","Pass@k: một lần đạt; Best@k: điểm cao nhất"],["Trần năng lực cho khám phá, demo","Con người chọn kết quả tốt nhất trong k"],["Nghiệp vụ cần không một lần trượt","Pass^k: lần nào cũng đạt"],["Cùng p, hai con số rất khác","1 − (1 − p)^k so với p^k"],["k mơ hồ, thử lại gây tác dụng phụ","Nói rõ k; lấy mẫu trong sandbox"]]
+   }
+  }
+ ]
+}

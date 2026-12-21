@@ -1,0 +1,223 @@
+{
+ "id": "10-4c",
+ "m": 10,
+ "t": "Manager Pattern: Orchestration",
+ "sub": "A project manager Agent that calls other Agents exactly like tools.",
+ "min": 15,
+ "lv": "Advanced",
+ "pg": "359-366",
+ "chips": [["Plan-and-Act (WebArena-Lite)","57.58%"],["Parallel speedup","~15×"],["Parallel workers","10"]],
+ "learn": ["Why the manager pattern models sub-agents as tools, and why the Manager is the bottleneck","Sequential vs parallel coordination, message buses, and settling on the first verified success","How the book-translation, phone+computer and parallel-search experiments are built","Productized forms: Lingtai's roles and Manager-written workflow code"],
+ "gt": {
+  "n": {
+   "mgr": ["Manager","plan · track · integrate"],
+   "sa": ["Glossary\nAgent","glossary.json"],
+   "sb": ["Translation\n×N","chapter{n}_zh.md"],
+   "sc": ["Proofreading\nAgent","review_report.md"],
+   "sd": ["Search\nworkers ×10","one per college site"],
+   "fsm": ["Shared FS","Manager keeps index"],
+   "mbus": ["Message bus","Redis / RabbitMQ"]
+  },
+  "e": {
+   "e_ma": "call_agent",
+   "e_md": "spawn ×10",
+   "e_af": "write",
+   "e_bf": "rw",
+   "e_cf": "read all",
+   "e_db": "status",
+   "e_bm": "events"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Why one translator fails a whole book",
+   "b": ["Translating a technical book requires consistent terminology: if “agent” becomes 智能体 in Chapter 1, it cannot become 代理 (“proxy”) later. A single Agent accumulates the whole glossary, translated chapters, current paragraph, work traces and tool results — easily exceeding the window for a book of several hundred pages.","Worse, an overlong context makes it prone to “getting lost”: it may forget conventions and translate a term differently in Chapter 9 than in Chapter 2, waste effort on redundant checks, or even “remember” rules that do not exist."],
+   "gs": {
+    "a": ["sb"],
+    "d": [],
+    "m": [],
+    "bd": {"sb":"智能体 ≠ 代理"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Manager",
+   "t": "The Manager as project manager",
+   "p": "With many subtasks and dependencies, someone must decompose, assign, track and integrate the work.",
+   "b": ["When there are many subtasks, dynamic scheduling or complex dependencies, peer collaboration is out of its depth. The Manager understands the task, breaks it into subtasks, picks the right Agent for each, tracks progress, handles exceptions by retrying, replacing Agents or revising the plan, and integrates the outputs.","Each specialized Agent is modeled as a tool: the Manager calls it, passes parameters and context, and receives the result — no different from calling search. Adding a capability means registering a new Agent-tool without touching the Manager's logic, and Agents can be heterogeneous (different models, prompts, tools, even hardware)."],
+   "key": "From the Manager's perspective, calling an Agent = calling a tool (send request → receive response).",
+   "gs": {
+    "a": ["mgr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Sequential",
+   "t": "Sequential coordination",
+   "p": "Subtasks with clear dependencies must run in order, with each result passed to the next.",
+   "b": ["The Manager calls specialized Agents one after another; each returns on completion and the Manager decides the next step. For example: A collects data → B analyzes → C writes the report, with the Manager passing results along.","Linear, simple control flow — suited to subtasks with clear sequential dependencies."],
+   "gs": {
+    "a": ["mgr","sa","sb","sc","e_ma","e_mb","e_mc"],
+    "d": [],
+    "m": [],
+    "bd": {"sa":"collect","sb":"analyze","sc":"report"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Isolation",
+   "t": "Four roles and context isolation",
+   "p": "One translator's context overflows with glossary, chapters and work traces, so terms drift between chapters.",
+   "b": ["Glossary Agent reads the full book, consults dictionaries and writes glossary.json (term, translation, part of speech, usage), then is destroyed. Translation Agent instances each get one chapter + glossary + guide, follow the glossary strictly, flag new terms, and write chapter{n}_zh.md — in parallel or sequence. Proofreading Agent checks term consistency and fluency and writes review_report.md.","The Manager stores only the task, plan, call records, progress and a file index — never the full text — and can send chapters back for revision based on the report. Requirements: record each Agent's context usage and compare single-Agent vs manager on quality, efficiency and cost."],
+   "gs": {
+    "a": ["sa","sb","sc","fsm","e_af","e_bf","e_cf"],
+    "d": [],
+    "m": [],
+    "bd": {"fsm":"only paths in Manager"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["glossary.json  {\"attention\": \"注意力\", \"backprop\": \"反向传播\"}","review_report.md","  P3: \"注意力\" -&gt; \"关注\" inconsistency","  P8: long sentence, suggest split"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Bottleneck",
+   "t": "The planner is the bottleneck",
+   "p": "Everything depends on the Manager's decomposition, and its own context balloons as calls accumulate.",
+   "b": ["The Manager is a single-point bottleneck: it must understand every subtask, choose Agents and pass context accurately, and its global context balloons as calls accumulate. It needs a careful prompt, a context-management strategy and the right task granularity.","The 2025 Plan-and-Act paper found that in a Planner-Executor architecture a weak planner is the most critical bottleneck: a good plan works even with a simple Executor, while a wrong decomposition dooms everything after it. It reached 57.58% on WebArena-Lite mainly by improving the Planner. Lesson: give the strongest model and best prompt to the Manager."],
+   "gs": {
+    "a": ["mgr"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"strongest model here"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Parallel",
+   "t": "Parallel coordination + message bus",
+   "p": "Independent subtasks run one after another waste time; parallel Agents must be monitored and coordinated.",
+   "b": ["When subtasks can run at once, the Manager must plan parallel work, monitor all Agents in real time, coordinate their communication, and decide system-wide on success or failure. That needs a message bus — a “public bulletin board” with publish/subscribe for asynchronous, non-blocking messages.","Redis Pub/Sub is lightweight and immediate but does not persist messages, so offline receivers miss them; RabbitMQ and similar queues persist to disk. Messages use a JSON envelope: sender, target (or broadcast), type, payload — e.g. {\"type\":\"data_ready\",\"source\":\"agent_1\",\"file\":\"raw_data.json\"}."],
+   "gs": {
+    "a": ["mgr","sd","mbus","e_md","e_db","e_bm"],
+    "d": [],
+    "m": ["sa","sb","sc","fsm"],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Redis Pub/Sub","p":"Lightweight and immediate, but does not persist messages: an offline receiver misses them.","t":"or"},{"h":"RabbitMQ and similar queues","p":"Persist messages to disk, so they are kept while a receiver is temporarily offline.","t":"good"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Settle",
+   "t": "Settle on the first verified success",
+   "p": "Parallel Agents may claim success falsely, or two may succeed almost at once.",
+   "b": ["A parallel manager must accept “the first verified success,” not “the first claimed success.” Results are checked against hidden checks before winning; then the rest are cancelled and the Manager waits for acks or a timeout.","settle_once must be idempotent — usually guarded by a lock or transaction — or two near-simultaneous successes will trigger aggregation twice."],
+   "gs": {
+    "a": ["mgr","mbus","e_bm"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"lock"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["while workers.any_running:","    event = next_event()","    if event.type == RESULT:","        if verify(event.artifact, hidden_checks):","            if not settle_once(event): continue  # atomic claim","            broadcast_cancel(to=workers - {event.worker_id})","            await_all_ack_or_timeout()","            return assemble(event.artifact, evidence=event.evidence)","        else: record_failure(event)","return summarize_failures(workers)"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 10-4",
+   "t": "Exp 10-4: one finds, all stop",
+   "p": "Checking 10 directory sites one by one takes about 5 minutes.",
+   "b": ["Find faculty member “Zhang Wei” across 10 college directory sites. The Manager spawns 10 Computer Use Agents (own browser session each; params: URL, name, task ID). Each streams status updates over the bus. At t=12s Agent 2 reports not found; at t=18s Agent 3 sends target_found; at t=18.1s the Manager broadcasts terminate; by t=19s all ack and results are aggregated.","Serial: 10 sites × 30s ≈ 5 minutes. Parallel: 18s + 1s = 19s, ~15× faster. It must also handle races (lock the first report), per-Agent 2-minute timeouts treated as failures, isolated errors, and the “nobody found it” summary."],
+   "cv": [null,"~15×","10"],
+   "gs": {
+    "a": ["sd","mbus","mgr","e_db","e_bm","e_md"],
+    "d": [],
+    "m": [],
+    "bd": {"sd":"agent_3 found!"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"type\": \"target_found\", \"agent_id\": \"agent_3\", \"data\": {...}}","{\"type\": \"terminate\", \"reason\": \"target_found_by_agent_3\"}"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 10-3",
+   "t": "Exp 10-3: phone + computer Agents",
+   "p": "A form needs fields only the user knows, gathered by phone while the browser is being filled.",
+   "b": ["The user gives a registration URL but not all fields. The Computer Agent operates the browser and acts as orchestrator, invoking the Phone Agent (ASR + LLM + TTS) as a tool — no separate Manager. In the autonomous path only the Computer Agent starts and decides itself to call initiate_phone_call_agent(purpose, required_info) — not a field-count rule.","Both run independent ReAct loops in parallel: the Phone Agent asks, transcribes, validates and re-asks one field at a time while the Computer Agent fills the previous one, exchanging info_collected, fill_error, format_invalid, task_completed. Pause safely on exhausted retries; submit only after validation and explicit authorization."],
+   "gs": {
+    "a": ["mgr"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"Computer Agent as orchestrator"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Lingtai",
+   "t": "Lingtai: a productized manager",
+   "p": "What does the manager pattern look like as a product for long-lived Agents?",
+   "b": ["Lingtai, a local file-based home for long-lived Agents, has three roles: the main agent (persistent hub that talks to the user, holds plan and memory, spawns work — the Manager); daemons (short-lived parallel workers for one noisy, bounded task, returning only their conclusion); and avatars (persistent specialists with their own memory, mailbox and duties across sessions).","Skills are shared Markdown playbooks (built-in resources). When context fills, an agent molts: writes a careful summary and restarts fresh with it plus durable memory. Since identity, memory and capabilities are plain files, the model can be swapped — “the agent is its files.”"],
+   "gs": {
+    "a": ["mgr","sd","fsm"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"main agent","sd":"daemons"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Main agent","p":"Persistent hub: talks to the user, holds plan and memory, spawns work — the Manager.","t":"pu"},{"h":"Daemons","p":"Short-lived parallel workers for one noisy, bounded task; return only their conclusion.","t":"bl"},{"h":"Avatars","p":"Persistent specialists with their own memory, mailbox and duties across sessions.","t":"te"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Workflow",
+   "t": "Manager writes the workflow as code",
+   "p": "With the Manager in the loop, every dispatch costs another model decision and context grows with calls.",
+   "b": ["In sequential and parallel coordination, the Manager stays in the loop: every dispatch costs another model decision and context grows with calls. Alternative: have the Manager write the workflow as code, then let a deterministic runtime execute it.","Claude Code's Workflow tool offers agent(), parallel() and pipeline(); each agent() is a sub-agent with its own context, returning only schema-constrained conclusions. Example: verify seven groups of facts for a manuscript — research each, verify each finding independently, then summarize."],
+   "gs": {
+    "a": ["mgr","sa","sb","sc","sd"],
+    "d": [],
+    "m": [],
+    "bd": {"mgr":"writes code once"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["const results = await pipeline(","  DIMENSIONS,                                   // 7 directions","  d =&gt; agent(research(d), { schema: FINDINGS }),","  r =&gt; parallel(r.findings.map(f =&gt; () =&gt;","         agent(verify(f), { schema: VERDICT })))",")","await agent(writeProvenance(results.flat()))"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: central brain, isolated hands",
+   "b": ["The Manager calls Agents as tools, sequentially or in parallel over a bus, keeping only an index while artifacts live in files. Invest most in the Manager/planner, settle only verified successes atomically, and cascade termination.","When the flow is known, let the Manager write it as code and step out of the loop."],
+   "key": "A strong planner, context isolation for workers, and idempotent settlement make the manager pattern work.",
+   "gs": {
+    "a": ["mgr","sa","sb","sc","sd","fsm","mbus"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["One translator: overflow, drifting terms","Manager calls specialized Agents as tools"],["Dependent subtasks","Sequential coordination"],["One context holds glossary, chapters, traces","Context isolation; Manager keeps only paths"],["Weak plan dooms everything after","Strongest model + best prompt for Manager"],["Serial work is slow","Parallel coordination over a message bus"],["False or duplicate successes","Settle once on first verified success"],["Search 10 sites: ~5 minutes","Parallel + cascade terminate: 19s"],["Manager decides every dispatch","Manager writes the workflow as code"]]
+   }
+  }
+ ]
+}

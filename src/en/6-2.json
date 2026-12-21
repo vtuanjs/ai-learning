@@ -1,0 +1,218 @@
+{
+ "id": "6-2",
+ "m": 6,
+ "t": "Async and Event-Driven Agents",
+ "sub": "When the world comes looking for you: events wake the Agent, queues order them, and safe points decide when to listen.",
+ "min": 22,
+ "lv": "Advanced",
+ "pg": "198-211",
+ "chips": [["Strategies","3"],["Trigger tool types","3"],["Compat rules","5"],["Native","GPT-6 Astra"]],
+ "learn": ["Why a synchronous 'checkout counter' Agent fails real assistant scenarios","OpenClaw's Hooks/Cron/Heartbeat and why PineClaw needed a real-time Channel","Event-triggered tools, user communication tools, and virtual identity","Cancellation, queued, and parallel processing — and how to pick among them","Placeholders, task handles, and native async (GPT-6 Astra) for interruptions"],
+ "gt": {
+  "n": {
+   "src": ["Event sources","email · timer · webhook"],
+   "queue": ["Event queue","priority-ordered"],
+   "router": ["Event router","light LLM: urgency"],
+   "agent": ["Agent loop","observe → think → act"],
+   "user": ["User","IM · SMS · email · phone"],
+   "tools": ["Tools","task handles"],
+   "vm": ["Virtual\nidentity","VM · phone · /workspace"]
+  },
+  "e": {
+   "e1": "push",
+   "e3": "strategy",
+   "e4": "call",
+   "e5": "tool.result",
+   "e6": "notify",
+   "e7": "user.input",
+   "e8": "act as Agent"
+  },
+  "g": {"g1":"AGENT RUNTIME"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A checkout counter can't be a secretary",
+   "b": ["A synchronous Agent is like a single checkout counter: one customer at a time, next number only after the current one is done. A real assistant is more like a secretary with emails, calls, and visitors on the desk, choosing by urgency and switching mid-way when something more urgent arrives.","Real assistants need three capabilities: asynchronous execution as the norm (long tasks must not block interaction), dynamic judgment of event priority (cancel, queue, or run in parallel), and smooth interruption and resumption."],
+   "key": "First check whether the model and API support this message timing. Using asyncio in your code does not mean the model has native asynchronous capabilities.",
+   "gs": {
+    "a": ["src","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"one at a time?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Event stream",
+   "t": "Everything becomes an event stream",
+   "p": "Polling for new messages is inefficient, and a synchronous loop has no place for events that arrive mid-task.",
+   "b": ["Instead of polling for new messages (inefficient), an event-driven architecture triggers processing when something arrives. All inputs, outputs, thoughts, and external interactions are modeled as an event stream — event records arranged on a timeline.","Event sources such as on_email_reply, on_timer_expire, on_webhook, and on_user_message feed a queue (user.input normal, email.reply normal, user.interrupt URGENT, timer.trigger normal). The processing loop fetches an event, lets a router LLM determine urgency, appends it to the trace, runs LLM inference, dispatches tools, and handles results — then loops."],
+   "gs": {
+    "a": ["src","queue","router","agent","e1","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"queue":"user.interrupt!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "OpenClaw",
+   "t": "OpenClaw: time-driven autonomy and its gap",
+   "p": "Time-driven Heartbeat polling gives a live phone call no immediate path in, so the user may be alerted too late and the rep hangs up.",
+   "b": ["OpenClaw receives multi-channel messages through a Gateway control plane and offers three built-in mechanisms: Hooks (lifecycle events like session creation/reset), Cron (e.g. 0 9 * * 5 = 9 AM every Friday), and Heartbeat (wake every N minutes to check for work). Only Cron and Heartbeat let the Agent act without a user message, and both are time-driven.","The gap: third-party sources (a new email, an API callback) have no immediate ingress path. PineClaw — Pine AI's plugin for an assistant that makes real phone calls to negotiate bills or cancel subscriptions — needs the user NOW for an OTP, a three-way call, or accepting a price reduction. With Heartbeat polling, the user might not be alerted in time; the rep hangs up and the call fails. PineClaw's Channel mechanism pushes call events to the Agent immediately."],
+   "key": "True proactive service needs events that actively notify the Agent, not just an Agent that periodically checks.",
+   "gs": {
+    "a": ["src","e1","queue"],
+    "d": [],
+    "m": [],
+    "bd": {"src":"PineClaw Channel"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Triggers",
+   "t": "Event-triggered tools: the world wakes you",
+   "p": "Which tools let the world wake the Agent instead of the Agent burning tokens checking?",
+   "b": ["Timers (set_timer): one-shot — on Saturday the user asks to call the bank's mortgage department, so the Agent schedules 'call the bank next Monday at 10:00 AM'; recurring — check server health every hour, or poll services that cannot push. Background task monitoring (monitor_shell): instead of burning tokens polling a long command or missing a hang, Claude Code's monitor tool watches new output, including keyword matches. External event channels (connect_channel): push emails, API callbacks, IM messages in real time.","Design rules: define clear trigger conditions and filters so irrelevant events do not wake the Agent, and put enough context in the payload to minimize follow-up queries."],
+   "ch": [["+","set_timer — one-shot and recurring"],["+","monitor_shell — watch background output"],["+","connect_channel — real-time external push"]],
+   "gs": {
+    "a": ["tools","e4","e5","queue"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"set_timer"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"set_timer","li":["One-shot: 'call the bank next Monday at 10:00 AM'","Recurring: check server health every hour","Polls services that cannot push"],"t":"bl"},{"h":"monitor_shell","li":["Watches new output of a long background command","Including keyword matches","No tokens burned polling; a hang is not missed"],"t":"te"},{"h":"connect_channel","li":["Pushes emails, API callbacks, IM messages","In real time","e.g. PineClaw's Channel"],"t":"pu"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Reach user",
+   "t": "User communication tools: reach the user",
+   "p": "In a plain ReAct session the Agent can only answer, never reach the user on its own.",
+   "b": ["In a native ReAct loop (Claude Code, Manus), every assistant message goes straight to the user inside a session that often exposes tool calls. OpenClaw breaks this: both sides can message at any time, giving a 'human-like presence' like a secretary, via dedicated messaging tools that send images and files and trigger push notifications by urgency.","Channels extend to IM, SMS, email, phone, and push; the Agent picks by urgency, user status, content, and preferences. Notifications double as re-engagement: alert on long-task completion, and use periodic summaries to build habits. Design for async delivery (user may be offline), read/unread tracking, and cross-channel consistency. Some Agents also try Generative UI."],
+   "gs": {
+    "a": ["user","e6","e7","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"user":"push by urgency"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Identity",
+   "t": "Virtual identity and isolated environments",
+   "p": "An Agent running the user's own accounts exposes the user's whole digital identity on one error.",
+   "b": ["Should the Agent run the user's personal accounts, or hold its own identity? One error or compromise in direct management exposes the user's entire digital identity. Safer: an independent virtual identity — like a secretary's own office phone and mailbox — working under a transparent, clearly declared identity, backed by VMs/containers and Android emulators that run 24/7, crash harmlessly, and cannot freely read local files.","Two practical challenges: anti-bot checks (data center IPs get flagged; residential proxies help) and real-account access, solved with Human-in-the-Loop auth over VNC/RDP, then reusing the session token. Data moves through a shared file system like /workspace/shared — the Agent passes path strings, not file contents."],
+   "gs": {
+    "a": ["vm","e8"],
+    "d": [],
+    "m": [],
+    "bd": {"vm":"/workspace/shared"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Event loop",
+   "t": "The event loop and structured events",
+   "p": "A synchronous interface can't take events at any moment, and unlabelled inputs invite prompt injection.",
+   "b": ["An async Agent is a long-running loop: take a batch of events off the queue, append to the trajectory, call the LLM once, execute tools, return to wait — like a Go goroutine in for { select { ... } }. With synchronous interfaces, events are consumed only at SAFE POINTS (end of reasoning, tool return). Cancelling a tool still needs its executor to honor a signal, like ctx.Done(); a 'stop' does not undo actions already taken.","Each input is modeled as a structured event with Source (who), Channel (how), Content (what), and Context (background). This prevents mistaking user input for a tool result — or a tool result with hidden instructions for a user command (prompt injection). n8n-style triggers are the Agent's senses."],
+   "gs": {
+    "a": ["queue","router","agent","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{","  \"source\": {\"type\": \"email\", \"sender\": \"client@example.com\"},","  \"channel\": \"gmail_webhook\",","  \"content\": {\"subject\": \"Refund Request\",","              \"body\": \"Order #12345, requesting a refund...\"},","  \"context\": {\"priority\": \"high\", \"customer_tier\": \"vip\",","              \"related_orders\": [\"#12345\"]}","}"]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Strategies",
+   "t": "Three strategies: cancel, queue, or parallel",
+   "p": "Should a new event stop the current task, wait for it, or run alongside it?",
+   "b": ["Cancellation (urgent, e.g. 'Stop! I said the wrong thing'): force a safe point early — cancel the stream or send a cancel signal, drain the queue, append everything plus the urgent event, re-invoke the LLM. Queued (routine): enqueue without interrupting, and when a tool.result returns, append all queued events at once — e.g. 'only show results from the last month' arrives during a search and is batched with its results. Parallel (independent, light, quick: 'What's the weather like today?' during a long data analysis): answer in a parallel session and append it marked 'executed in parallel with the main task'.","Urgent: user.interrupt, supervisor.instruction, agent.interrupt, urgent alerts like payment failures. Non-urgent: user.input, agent.input, tool.result, timer.trigger. Since semantics decide, use a lightweight classification LLM as the event router. Experiment 6-1 builds an email Agent that handles a meeting invite, a customer complaint, and an ad with no user intervention."],
+   "key": "A cancellation point must be where work can wind down safely; an unfinished tool result gets an explicit placeholder and must never be faked as success.",
+   "gs": {
+    "a": ["router","e3","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"router":"cancel | queue | parallel"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Cancel · urgent","li":["'Stop! I said the wrong thing'","Force a safe point early: cancel the stream or send a cancel signal","Drain the queue, append all + the urgent event, re-invoke the LLM"],"t":"bad"},{"h":"Queue · routine","li":["'Only show results from the last month'","Enqueue without interrupting","When a tool.result returns, append all queued events at once"],"t":"mid"},{"h":"Parallel · independent","li":["'What's the weather like today?'","Answer in a parallel session","Append it, marked 'executed in parallel with the main task'"],"t":"te"}]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Placeholders",
+   "t": "Compatibility via placeholders",
+   "p": "Interfaces that demand every tool call get its result break when an interruption arrives mid-tool.",
+   "b": ["If the interface demands every tool call get its result before continuing, an interruption mid-tool breaks the format. Core idea: normally show the LLM a standard synchronous trajectory; only on interruption insert placeholders. Five rules: (1) record completed assistant messages and tool calls promptly, preserving server-managed reasoning state; (2) record tool results only on completion; (3) on interruption, write a placeholder result ('The tool is executing in the background, please prioritize the new event'); (4) without native steering, cancel unfinished generation and resend — don't assume partial output can be fed back as a valid prefix; (5) queue non-interrupting events for batch append.","Example: search_contacts is pending when the user asks for tomorrow's weather. A placeholder pairs the call, the weather is answered, then the real result arrives as a new event with a source and task ID."],
+   "key": "Risk: the model may confuse 'task started' with 'task completed'. Evaluation should check for fabricated data that has not arrived yet.",
+   "gs": {
+    "a": ["tools","e5","agent"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"placeholder"}
+   },
+   "s": {"sc":"layers","flat":1,"items":[["1 · Record promptly","Completed assistant messages and tool calls; preserve server-managed reasoning state"],["2 · Results on completion","Record a tool result only when the call is complete"],["3 · Placeholder on interrupt","'The tool is executing in the background, please prioritize the new event'"],["4 · No native steering?","Cancel unfinished generation and resend; don't assume partial output is a valid prefix"],["5 · Queue the rest","Non-interrupting events are appended in a batch"]],"hi":2}
+  },
+  {
+   "k": "Example",
+   "sh": "Handles",
+   "t": "Task handles and the 'last event' trap",
+   "p": "A tool named phone_call implies the call is done, and models tend to answer only the last event in a batch.",
+   "b": ["phone_call implies call-equals-completion. Split it: initiate_phone_call returns a task ID and status ('Call initiated, dialing…'), and progress arrives as events (phone_call_connected, phone_call_ended). The name and description themselves should signal async semantics.","In a batch, models tend to answer only the last event. Fix it with a prompt instruction plus status-bar markers and a summary line. Experiment 6-2 runs three scripts at 3%, 2%, 1% per second: when A finishes (~33 s) the Agent queries B ≈ 66% and C ≈ 33%, cancels C via cancel_tool(task_id), and reports A + B plus C's cancellation record."],
+   "gs": {
+    "a": ["tools","queue","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"queue":"4 unprocessed"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["[Unprocessed Event 1/4] Tool result from database_query: ...","[Unprocessed Event 2/4] User supplementary note: Only look at Beijing data","[Unprocessed Event 3/4] System reminder: Report deadline is in 30 minutes","[Unprocessed Event 4/4] User asks: What's the progress?","There are 4 unprocessed events above (1 tool result,","2 user messages, 1 system reminder). Cover all of them."]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Native",
+   "t": "Model-native async: GPT-6 Astra",
+   "p": "Placeholders are a workaround: what changes when the model natively supports async calls and steering?",
+   "b": ["GPT-6 Astra supports Async tool calling (separate starting an action from getting its result: while venue lookup runs, prepare the agenda and checklist, then compare venues on real data) and Mid-turn steering (the user adds 'the budget has decreased' or 'attendance changed' while the Agent is still working; completed work is kept and new constraints enter later steps).","Changing a plan does not stop running tools or undo actions — execution, cancellation, and state stay the runtime's job. Reliability still needs three checks: result ownership and pending state (no invented data), task resumption and action control (changing a plan ≠ stopping), and integrating multiple updates (budget AND attendance, not just the last). Experiment 6-3 compares sync tools, native async, and steering."],
+   "key": "Native async decides whether messages CAN arrive mid-task; reliability depends on whether the model and system USE them correctly.",
+   "gs": {
+    "a": ["agent","tools","user","e4","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"mid-turn steering"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the world can now wake the Agent",
+   "b": ["Event-triggered tools let the world wake the Agent; user communication tools let the Agent reach the user; virtual identity and isolated environments let it act independently and auditably; the event loop with structured events and an urgency router decides cancel, queue, or parallel.","Without native async, placeholders, task handles, and status-bar markers keep a synchronous interface working; with native async, the runtime still owns execution and state."],
+   "gs": {
+    "a": ["src","queue","router","agent","tools","user","vm","e1","e2","e3","e4","e5","e6","e7","e8"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["One-at-a-time checkout counter","Event-driven, interruptible secretary"],["Polling misses and wastes","Event stream + queue + router"],["Time-driven only (Cron, Heartbeat)","Real-time channels push events"],["World can't wake the Agent","set_timer, monitor_shell, connect_channel"],["Agent can't reach the user","Messaging tools by urgency"],["Personal accounts at risk","Virtual identity + isolated VMs"],["Mid-round events; inputs confused","Structured events, safe points"],["Cancel, queue or parallel?","Urgency router picks the strategy"],["Sync format breaks mid-tool","Placeholders and task handles"],["Native async ≠ reliable use","Check ownership, resumption, all updates"]]
+   }
+  }
+ ]
+}

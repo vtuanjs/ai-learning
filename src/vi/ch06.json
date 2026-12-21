@@ -1,0 +1,136 @@
+{
+ "n": 6,
+ "name": "Tương tác",
+ "full": "Tương tác: mở rộng không gian quan sát và không gian hành động",
+ "lessons": ["6-1","6-2","6-3","6-4","6-5"],
+ "quiz": [
+  {
+   "q": "Theo chương này, luân phiên lượt (turn-taking) là loại gì?",
+   "o": ["Một quy ước của model và giao diện của nó","Một yêu cầu bắt buộc của mọi kiến trúc LLM","Một cơ chế an toàn chống hành động mất kiểm soát","Một thuộc tính cố định của môi trường thực"],
+   "a": 0,
+   "e": "Luân phiên lượt bắt nguồn từ các giao diện đồng bộ; thế giới thực vẫn thay đổi trong lúc model suy nghĩ, và bất đồng bộ gốc (ví dụ GPT-6 Astra) nới lỏng quy ước này."
+  },
+  {
+   "q": "Vì sao PineClaw cần cơ chế Channel thay vì dựa vào Heartbeat của OpenClaw?",
+   "o": ["Biểu thức cron không biểu diễn được ngày trong tuần","Hỏi vòng có thể phát hiện yêu cầu OTP quá muộn","Heartbeat không gửi được hình ảnh cho người dùng","Hooks bị vô hiệu hóa với code bên thứ ba"],
+   "a": 1,
+   "e": "Hỏi vòng theo thời gian làm chậm các sự kiện từ bên thứ ba; cần một đường đẩy thời gian thực khi người dùng phải phản hồi trong vài giây giữa cuộc gọi."
+  },
+  {
+   "q": "Trong lúc chờ kết quả tìm kiếm, người dùng thêm “chỉ hiện kết quả trong tháng gần nhất”. Chiến lược nào phù hợp?",
+   "o": ["Xử lý song song","Xử lý xếp hàng đợi","Hủy tìm kiếm","Bỏ qua tin nhắn"],
+   "a": 1,
+   "e": "Đây là sự kiện thường lệ và có liên quan: nó được xếp hàng đợi rồi nối cùng kết quả tool, tránh thêm một vòng qua lại."
+  },
+  {
+   "q": "Trong cách tiếp cận tương thích với giao diện đồng bộ, điều gì xảy ra khi người dùng ngắt lời trong lúc tool vẫn đang chạy?",
+   "o": ["Kết quả tool đang chờ được ghi là thành công hoàn toàn","Toàn bộ quỹ đạo bị bỏ đi và bắt đầu lại","Lần ngắt phải chờ đến khi tool chạy xong","Một kết quả giữ chỗ “chưa hoàn thành” được chèn vào trước"],
+   "a": 3,
+   "e": "Quy tắc 3: kết quả giữ chỗ giữ cho cặp lời gọi/kết quả hợp lệ; kết quả thật đến sau dưới dạng một sự kiện mới kèm task ID."
+  },
+  {
+   "q": "Vì sao đổi tên phone_call thành initiate_phone_call?",
+   "o": ["Để báo hiệu nó khởi động một tác vụ hoàn tất qua sự kiện","Để cuộc gọi chặn đồng bộ cho đến khi xong","Để giảm số token dùng cho tên tool","Để tuân thủ quy tắc đặt động từ lên đầu của nhà cung cấp model"],
+   "a": 0,
+   "e": "Tách việc khởi động khỏi việc hoàn tất và thể hiện điều đó ngay trong tên giúp model suy ra ngữ nghĩa bất đồng bộ."
+  },
+  {
+   "q": "Độ trễ tốt nhất/tệ nhất khi rảnh của một pipeline giọng nói xếp tầng tuần tự cho một câu trả lời ngắn là khoảng bao nhiêu?",
+   "o": ["50 ms / 200 ms","234 ms / 500 ms","950 ms / 2300 ms","3000 ms / 8000 ms"],
+   "a": 2,
+   "e": "VAD + ASR + LLM TTFT + sinh văn bản + TTS cộng lại khoảng 0.9-2.3 s khi không tải; xếp hàng nhân con số này lên 2-5x."
+  },
+  {
+   "q": "Hạn chế chính còn lại của các model giọng nói Omni đầu-cuối là gì?",
+   "o": ["Chúng vẫn dựa vào phát hiện lượt dựa trên VAD","Chúng không thể trực tiếp sinh audio đầu ra","Chúng không thể gọi bất kỳ tool bên ngoài nào","Chúng bỏ đi mọi thông tin cảm xúc và giọng điệu"],
+   "a": 0,
+   "e": "Omni giữ được thông tin cận ngôn ngữ nhưng vẫn theo lượt; một khoảng dừng khi đọc dãy số có thể bị nhầm là kết thúc lượt."
+  },
+  {
+   "q": "Một màn hình 2560x1440 được dùng với computer use của Claude. Nên co ảnh chụp màn hình về độ phân giải đích nào?",
+   "o": ["WXGA 1280x800","FWXGA 1366x768","XGA 1024x768","Gốc 2560x1440"],
+   "a": 1,
+   "e": "FWXGA có tỷ lệ khung hình gần 16:9 nhất; đầu ra (683, 384) của model ánh xạ ngược về khoảng (1280, 720)."
+  },
+  {
+   "q": "Việc điều khiển từ xa XLeRobot thành công với tác vụ dọn bàn cho thấy điều gì?",
+   "o": ["Không còn cần mô phỏng để huấn luyện nó","Policy VLA hiện tại đã đủ dùng","Nút thắt không phải phần cứng mà là thuật toán","Cánh tay giá rẻ xử lý được mọi môi trường gia đình"],
+   "a": 2,
+   "e": "Cố định phần cứng và thay bằng người điều khiển cho thấy cánh tay vượt qua các ngưỡng của tác vụ; phần còn thiếu là các năng lực vòng kín."
+  },
+  {
+   "q": "Đánh đổi cốt lõi của việc chia khúc hành động trong VLA là gì?",
+   "o": ["Chi phí vs. chứng nhận an toàn","Số token vs. số điểm ảnh","Độ chính xác vs. số tham số","Độ mượt vs. tốc độ phản ứng"],
+   "a": 3,
+   "e": "Khúc dài hơn giấu độ trễ suy luận và chuyển động mượt hơn, nhưng cánh tay có thể tiếp tục thực thi hành động dựa trên một khung hình đã cũ."
+  }
+ ],
+ "thought": ["Nếu bản thân việc đánh giá mức ưu tiên của sự kiện đòi hỏi hiểu ngữ nghĩa, ai nên phán đoán độ khẩn cấp — một rules engine hay một lời gọi LLM khác? Mỗi cách tốn kém gì?","Với 20 sự kiện tồn đọng (10 kết quả tool, 5 tin nhắn người dùng, 5 cảnh báo hệ thống), bạn sẽ sắp xếp thứ tự và định dạng chúng thế nào để model không bỏ sót gì?","Khi nào Agent nên hành động bằng danh tính ảo của riêng nó, và khi nào nên trực tiếp điều khiển tài khoản cá nhân của người dùng?","Model giọng nói đầu-cuối gộp ASR-LLM-TTS lại và rất khó debug. Bạn sẽ thiết kế khả năng quan sát (observability) cho một Agent giọng nói đầu-cuối như thế nào?","“Vừa nói vừa nghĩ” của Agent (ví dụ MPS của Step-Audio R1) có nên bắt chước từ đệm, phát ngôn vội và tự sửa lời như con người không?","Khi đánh dấu SoM hoặc DOM không đầy đủ với các control không chuẩn hoặc thay đổi động, Computer Use có nên quay về dự đoán tọa độ không?","Dữ liệu điều khiển từ xa chất lượng thấp từ người vận hành thiếu kỹ năng ảnh hưởng thế nào đến việc huấn luyện VLA, và làm sao lọc tự động dữ liệu đó ngay trong lúc thu thập?","Trong năm năm tới, Agent nên ưu tiên model hợp nhất mạnh hơn hay các model tương tác nhanh và suy luận sâu tách rời, có thể thay thế? Hãy cân nhắc độ trễ, khả năng quan sát, nhịp nâng cấp và rủi ro.","Computer Use nên đặt cược vào cách tiếp cận thuần thị giác hay duy trì cả đường cấu trúc (DOM/accessibility) lẫn đường thị giác? Chi phí và lợi ích là gì?","Làm sao để chia khúc hành động giữ được hiệu quả mà vẫn phản ứng được khi môi trường thay đổi giữa chừng?","Làm sao để phân loại rủi ro, thao tác có thể đảo ngược, kiểm chứng trạng thái, phân quyền và dừng an toàn ngăn tương tác nhanh gây ra hậu quả không thể đảo ngược trong giọng nói, Computer Use và robot?","Chọn một cơ chế nền tảng (đánh thức, điểm an toàn, hủy, giành quyền ưu tiên, tách nhanh/chậm) và so sánh cách hiện thực nó trong xử lý hướng sự kiện với chia khúc hành động của robot. Điều gì tạo nên sự khác biệt?"],
+ "cards": [
+  {
+   "f": "Three expansion directions · Ba hướng mở rộng",
+   "b": "Nội dung (Chương 2-5), phương thức (hình thức: giọng nói, màn hình, khớp) và nhịp thời gian (nhịp: được đẩy đến, có thể ngắt, có thể bị giành quyền)."
+  },
+  {
+   "f": "Turn-taking là một quy ước",
+   "b": "Nó thuộc về giao diện, không thuộc về thế giới; email, lời ngắt ngang và chiếc cốc bị xê dịch đều không chờ model."
+  },
+  {
+   "f": "Event stream + safe point · Luồng sự kiện + điểm an toàn",
+   "b": "Mô hình hóa mọi đầu vào thành sự kiện có cấu trúc (source, channel, content, context); giao diện đồng bộ chỉ tiêu thụ chúng tại các điểm an toàn."
+  },
+  {
+   "f": "Cancel / Queue / Parallel · Hủy / Xếp hàng / Song song",
+   "b": "Khẩn cấp → tạo sớm một điểm an toàn; thường lệ → gộp cùng kết quả tool kế tiếp; truy vấn nhẹ, độc lập → trả lời trong một phiên song song."
+  },
+  {
+   "f": "Placeholder · giữ chỗ, không bao giờ làm giả",
+   "b": "Khi bị ngắt, đánh dấu tường minh kết quả tool chưa hoàn thành; kết quả thật đến sau dưới dạng sự kiện kèm task ID."
+  },
+  {
+   "f": "Task handle",
+   "b": "initiate_X trả về task ID ngay; việc hoàn tất đến dưới dạng sự kiện — bản thân cái tên nên nói rõ là “bất đồng bộ”."
+  },
+  {
+   "f": "Native async ≠ độ tin cậy",
+   "b": "Tool bất đồng bộ và mid-turn steering cho phép tin nhắn đến giữa chừng; runtime vẫn chịu trách nhiệm thực thi, hủy và trạng thái."
+  },
+  {
+   "f": "Voice latency · Độ trễ giọng nói",
+   "b": "Xếp tầng ≈ 0.95-2.3 s khi rảnh và 2-5x khi có tải (S/(1−ρ)); ASR streaming, LLM suy đoán và TTS tăng dần cho các khâu chạy chồng lấp."
+  },
+  {
+   "f": "Fast/slow separation · Tách nhanh/chậm",
+   "b": "Tiền cảnh nhanh giữ mạch hội thoại trong khi nền chậm, có thể thay thế, đảm nhận suy luận — xếp hạng nhất trên τ³-Voice (Pine AI, 8/2026)."
+  },
+  {
+   "f": "Grounding priority · Thứ tự ưu tiên định vị",
+   "b": "Chỉ mục DOM/accessibility trước; nếu không có thì dùng dấu thị giác SoM hoặc dự đoán tọa độ với co giãn khớp tỷ lệ khung hình."
+  },
+  {
+   "f": "Robot control stack · Ngăn xếp điều khiển robot",
+   "b": "Mục tiêu → kế hoạch → kỹ năng có giới hạn → VLA (1-10 Hz) → điều khiển cấp thấp (50-1000 Hz); không bao giờ để model phát ra góc khớp thô."
+  },
+  {
+   "f": "Fresh observation · Quan sát mới là sự thật",
+   "b": "Chia khúc hành động đánh đổi giữa độ mượt và khả năng phản ứng; mô hình thế giới xếp hạng các lựa chọn, nhưng thành công chỉ được xác nhận bằng một quan sát mới."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 6 “Interaction: Expanding the Observation and Action Spaces”, PDF tr. 197–232.",
+  "OpenAI, <i>Async tool calling</i> and <i>Using GPT-6 Astra</i>, checked 2026-09-05.",
+  "OpenAI, <i>Mid-turn steering</i>, checked 2026-09-05.",
+  "OpenAI, <i>Introducing GPT-Live</i>, OpenAI 2026-07-08. https://openai.com/index/introducing-gpt-live/",
+  "Thinking Machines Lab, <i>Interaction Models: A Scalable Approach to Human-AI Collaboration</i>, Thinking Machines Lab blog 2026-05. https://thinkingmachines.ai/blog/interaction-models/",
+  "Pine AI, <i>The Most Natural Human-Computer Interface Is Your Voice</i>, Pine AI blog 2026-06-23 (cập nhật 2026-08-06). https://www.19pine.ai/blog/pine-ai-the-most-natural-human-computer-interface-is-your-voice",
+  "Bojie Li, Noah Shi, <i>Agent-Computer Observation Interfaces Enable Dynamic Computer Use</i>, arXiv:2606.29472, 2026.",
+  "David Li, Jonathan Li, <i>Scaling Video Pretraining with Imagination Models</i>, Induction Labs 2026-07-23. https://www.inductionlabs.com/news/scaling-video-pretraining",
+  "XLeRobot, <i>Teleop documentation</i>, tài liệu XLeRobot. https://xlerobot.readthedocs.io/en/latest/software/getting_started/XLeRobot_teleop.html",
+  "Google DeepMind, <i>Gemini Robotics-ER 1.5</i>, trang model. https://deepmind.google/models/gemini-robotics/gemini-robotics-er/",
+  "XLeRobot, <i>LLM Agent control</i>, tài liệu XLeRobot. https://xlerobot.readthedocs.io/en/latest/software/getting_started/LLM_agent.html",
+  "Moo Jin Kim et al., <i>OpenVLA: An Open-Source Vision-Language-Action Model</i>, arXiv:2406.09246, 2024. https://arxiv.org/abs/2406.09246",
+  "Meta AI, <i>Introducing the V-JEPA 2 world model and new benchmarks for physical reasoning</i>, Meta AI blog 2025-06-11 (báo cáo kỹ thuật arXiv:2506.09985). https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
+  "Jack Parker-Holder, Shlomi Fruchter, <i>Genie 3: A new frontier for world models</i>, Google DeepMind blog 2025-08-05. https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+  "LeRobot, <i>Sim2Real tutorial</i>, GitHub. https://github.com/StoneT2000/lerobot-sim2real/blob/87d6c1d969f6e0ca4dc5697940804e231118a63a/docs/zero_shot_rgb_sim2real.md"
+ ]
+}

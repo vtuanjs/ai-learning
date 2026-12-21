@@ -1,0 +1,250 @@
+{
+ "id": "3-1",
+ "m": 3,
+ "t": "Hệ thống bộ nhớ người dùng",
+ "sub": "Một Agent nhớ được bạn không lưu từng lời. Nó trích xuất, nén và thẩm định những dữ kiện đáng giữ.",
+ "min": 16,
+ "lv": "Trung cấp",
+ "pg": "96-105",
+ "chips": [["Cấp đánh giá","3"],["Định dạng lưu","4"],["Loại nhận thức","3"],["Mem0 v3 LoCoMo","92.5"]],
+ "learn": ["Cách một lần gọi LLM sau phiên trích xuất ký ức lâu dài (tính chọn lọc, trừu tượng hóa, cấu trúc hóa)","Khung đánh giá ba cấp: nhớ lại cơ bản, truy xuất đa phiên, phục vụ chủ động","Lưu ở đâu, lưu thế nào, lưu gì: phân cấp bộ nhớ, bốn định dạng lưu trữ, các loại bộ nhớ theo nhận thức","Mem0 và Memobase đánh đổi khác nhau ra sao, và ký ức được nén như thế nào","Vì sao việc làm sạch PII trong log nên chạy trên một model local"],
+ "gt": {
+  "n": {
+   "user": ["Người dùng","chat qua nhiều phiên"],
+   "traj": ["Quỹ đạo","log chỉ ghi thêm"],
+   "extract": ["Trích xuất\nLLM","gọi sau khi hết phiên"],
+   "ltm": ["Bộ nhớ\ndài hạn","khóa theo user ID"],
+   "eval": ["Eval 3 cấp","nhớ→đa phiên→chủ động"],
+   "state": ["Trạng thái\nnghiệp vụ",""],
+   "formats": ["Định dạng\nlưu trữ","notes → JSON → code"],
+   "consol": ["Nén &\nhợp nhất","chấm điểm·gom·trừu tượng"],
+   "sanitize": ["Bộ lọc PII","Qwen3 0.6B chạy local"]
+  },
+  "e": {
+   "e_conv": "hội thoại",
+   "e_ext": "hết phiên",
+   "e_facts": "dữ kiện",
+   "e_eval": "phiên kiểm thử",
+   "e_load": "kích hoạt",
+   "e_state": "giai đoạn tác vụ",
+   "e_fmt": "lưu thế nào",
+   "e_consol": "nén",
+   "e_logs": "log",
+   "e_clean": "đã che"
+  },
+  "g": {"g_ltm":"TẦNG LIÊN PHIÊN"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Agent quên bạn khi cuộc chat kết thúc",
+   "b": ["Chương 2 quản lý ngữ cảnh (context) trong một lần tương tác, và học trong ngữ cảnh (in-context learning) chỉ có tác dụng bên trong cửa sổ hiện tại. Một người dùng đặt vé bay đi Tokyo, thích ghế cạnh cửa sổ, ăn chay và đưa số United MileagePlus. Khi phiên kết thúc, không thông tin nào trong số đó được mang sang phiên sau.","Lưu mọi câu nói không phải là lời giải: tích lũy không giới hạn làm tốn chỗ lưu trữ và kéo giảm độ chính xác truy xuất, còn log có thể chứa dữ liệu cá nhân không được để lộ. Thế nhưng một trợ lý thực thụ cần làm nhiều hơn việc nhớ lại: khi một chuyến bay quốc tế được đặt, nó nên nhận ra hộ chiếu đã lưu từ nhiều tháng trước sắp hết hạn."],
+   "gs": {
+    "a": ["user","traj","e_conv"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Trích xuất",
+   "t": "Ghi nhớ người dùng sau khi cuộc chat kết thúc",
+   "p": "Khi phiên kết thúc, dữ kiện nào đáng giữ lại, và giữ ở dạng nào?",
+   "b": ["Chương 2 quản lý ngữ cảnh trong một lần tương tác. Bộ nhớ bền vững hoạt động ở hai quy mô: bộ nhớ người dùng (User Memory), mang tính cá nhân, nơi Agent học sở thích và nhu cầu của từng người dùng; và cơ sở tri thức (Knowledge Base), tri thức tập thể dùng chung cho mọi người dùng. Cái thứ nhất tạo ra một “trợ lý cá nhân hiểu bạn”; cái thứ hai tạo ra một “chuyên gia lĩnh vực”.","Bộ nhớ người dùng không lưu từng câu nói. Sau khi cuộc hội thoại kết thúc, framework thực hiện một lần gọi LLM riêng để trích xuất những gì đáng giữ. Trong ví dụ của sách, một người dùng đặt vé bay đi Tokyo, thích ghế cạnh cửa sổ, ăn chay và đưa số United MileagePlus. Khác với học trong ngữ cảnh, vốn chỉ có tác dụng bên trong cửa sổ hiện tại, những dữ kiện này tồn tại lâu hơn phiên."],
+   "key": "Việc trích xuất tuân theo đồng thời ba quy tắc. Tính chọn lọc (selectivity) bỏ những chi tiết ngắn hạn như “tìm kiếm trả về 3 lựa chọn”. Trừu tượng hóa (abstraction) biến một lần chọn ghế cạnh cửa sổ thành một sở thích lâu dài. Cấu trúc hóa (structure) lưu dữ kiện trong các trường có thể truy xuất.",
+   "gs": {
+    "a": ["user","traj","extract","ltm","e_conv","e_ext","e_facts"],
+    "d": [],
+    "m": [],
+    "bd": {"extract":"thêm 1 lần gọi LLM"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Extracted memories:","- User prefers window seats (preference)","- User is vegetarian, needs special meals (dietary)","- United MileagePlus number: 12345678 (loyalty)","- User has travel plans to Tokyo (recent activity)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cấp đánh giá",
+   "t": "Bộ nhớ thế nào là tốt? Ba cấp độ",
+   "p": "Không có thước đo thì ta không thể biết một hệ thống bộ nhớ có thực sự giúp người dùng hay không.",
+   "b": ["Hãy đặt thước đo trước. LoCoMo (Long-term Conversational Memory) xây dựng các cuộc hội thoại trung bình khoảng 300 lượt, trải qua tới 35 phiên. Nó kiểm tra QA (câu hỏi một bước, nhiều bước, về thời gian, miền mở và đối kháng), tóm tắt sự kiện và hội thoại đa phương thức. Dựa trên LoCoMo, các benchmark tương tự và các sản phẩm thương mại, tác giả tổng hợp tám nhóm năng lực: lưu giữ thông tin cá nhân, theo dõi sở thích, chuyển ngữ cảnh, cập nhật ký ức, liên tục qua nhiều phiên, suy luận phức tạp, nhận thức thời gian và giải quyết xung đột.","Khung ba cấp hướng tới Agent của sách: Cấp 1, Nhớ lại cơ bản (Basic Recall): “Số thành viên của tôi là 12345” được trả lại chính xác. Cấp 2, Truy xuất đa phiên (Multi-Session Retrieval): người dùng có hai xe nói “đặt lịch bảo dưỡng xe của tôi”, nên phải hỏi lại là xe nào; hủy “chuyến đi Los Angeles” phải liên kết cả vé máy bay lẫn khách sạn. Cấp 3, Phục vụ chủ động (Proactive Service): khi một chuyến bay quốc tế được đặt, nhận ra hộ chiếu đã lưu từ nhiều tháng trước sắp hết hạn."],
+   "key": "Cấp 3 mới là phép thử thực sự của một trợ lý. Nó tìm ra mối liên hệ sâu giữa những ký ức trông như không liên quan và hành động trước khi có ai yêu cầu.",
+   "gs": {
+    "a": ["eval","e_eval","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"eval":"L1 · L2 · L3"}
+   },
+   "s": {"sc":"layers","items":[["Cấp 1 · Nhớ lại cơ bản","“Số thành viên của tôi là 12345” được trả lại chính xác"],["Cấp 2 · Truy xuất đa phiên","Hai xe: hỏi xe nào. Hủy chuyến đi: liên kết vé bay và khách sạn"],["Cấp 3 · Phục vụ chủ động","Chuyến bay quốc tế mới: cảnh báo hộ chiếu đã lưu sắp hết hạn"]],"hi":2}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm 3-1",
+   "t": "Thí nghiệm 3-1: chấm điểm hệ thống bộ nhớ",
+   "p": "Để so sánh các thiết kế bộ nhớ, ta cần những test case đa phiên cụ thể và một cách chấm điểm các câu trả lời mà chúng tạo ra.",
+   "b": ["Bộ đánh giá có 20 test case cho mỗi cấp. Test case cấp 1 thường chỉ gồm một phiên. Test case cấp 2 và 3 trải qua nhiều phiên ở các thời điểm và thực thể khác nhau, khoảng 50 lượt mỗi case.","Agent được kiểm thử xây dựng ký ức từ phiên đầu tiên, rồi chỉnh sửa chúng sau mỗi phiên tiếp theo. Từ đó trở đi nó chỉ thấy bộ nhớ của mình, không bao giờ thấy lịch sử gốc. Cuối cùng nó trả lời một câu hỏi mới của người dùng dựa trên bộ nhớ. Một LLM-as-a-judge so sánh câu trả lời đó với câu trả lời tham chiếu để cho ra điểm reward. Thí nghiệm 3-9 và 3-11 về sau dùng lại bộ này (dự án user-memory)."],
+   "key": "Bài kiểm tra là đầu-cuối (end-to-end). Nó chấm xem câu trả lời rút ra từ bộ nhớ có đúng không, chứ không chấm file bộ nhớ trông có đẹp không.",
+   "gs": {
+    "a": ["eval","traj","extract","ltm","e_eval","e_ext","e_facts"],
+    "d": [],
+    "m": [],
+    "bd": {"ltm":"chỉ bộ nhớ","traj":"~50 lượt"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phân cấp",
+   "t": "Ở đâu: quỹ đạo và bộ nhớ dài hạn",
+   "p": "Bộ nhớ nên nằm ở đâu: trong bản ghi thô của một lần chạy, hay trong một kho tồn tại lâu hơn các phiên?",
+   "b": ["Thiết kế bộ nhớ có ba chiều độc lập: lưu ở đâu, lưu thế nào và lưu gì. Ở đâu: quỹ đạo (trajectory) là bản ghi đầy đủ của một lần chạy Agent (tin nhắn người dùng, phản hồi của model, kết quả tool). Nó chỉ ghi thêm (append-only): sự kiện được nối vào và không bao giờ bị sửa. Ngữ cảnh lúc chạy được gửi cho model vẫn có thể là một góc nhìn đã nén của nó.","Bộ nhớ dài hạn của người dùng (User Long-Term Memory) tồn tại bền vững qua các phiên và các instance, thường gắn với user ID dưới dạng cặp key-value. Nó chứa sở thích, tóm tắt tương tác và các dữ kiện đã trích xuất, và Agent đọc, cập nhật nó qua các tool call tường minh. Một số Agent còn giữ trạng thái nghiệp vụ (Business State), tức các giai đoạn tác vụ do developer định nghĩa như “cần làm rõ” hay “chờ thanh toán”, điều này quan trọng trong thiết kế hướng sự kiện (Chương 6)."],
+   "key": "Quỹ đạo là log: thô, theo thứ tự thời gian, không bao giờ bị viết lại. Bộ nhớ dài hạn là kho lưu trữ (archive): được chắt lọc qua nhiều phiên và liên tục được viết lại, gộp và cắt tỉa.",
+   "gs": {
+    "a": ["traj","ltm","state","e_load","e_state"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"log","ltm":"kho lưu trữ"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "4 định dạng",
+   "t": "Lưu thế nào: bốn định dạng",
+   "p": "Dữ kiện nguyên tử mất liên kết với nhau, còn đoạn văn đầy đủ thì dư thừa và khó cập nhật.",
+   "b": ["Simple Notes: dữ kiện nguyên tử như “User email: john@example.com”. O(1) và rất rẻ, nhưng mất liên kết. “Senior Engineer tại TechCorp, xây dựng hệ thống gợi ý” bị tách thành ba dữ kiện rời rạc. Enhanced Notes: một đoạn văn đầy đủ kèm ngữ cảnh. Giàu ngữ nghĩa, nhưng dư thừa, khó cập nhật, và văn bản dài thì khó truy xuất.","JSON Cards: cấu trúc ba cấp Danh mục → Danh mục con → Key-Value (personal.contact.email, work.position.title). Nó hỗ trợ cập nhật một phần, nhưng phân loại cứng nhắc: “làm side project bằng Python vào cuối tuần” đồng thời là sở thích về thời gian, về kỹ thuật và về hoạt động. Advanced JSON Cards thêm backstory, person, relationship và timestamp, chuyển từ lưu trữ thông tin sang quản lý tri thức (knowledge management)."],
+   "key": "Đi từ Simple Notes đến Advanced JSON Cards, mỗi bước đều đánh đổi sự đơn giản để lấy khả năng biểu đạt.",
+   "ch": [["+","Simple Notes: O(1), mất liên kết"],["+","Enhanced Notes: giàu nhưng dư thừa"],["+","JSON Cards: cập nhật một phần, cứng nhắc"],["+","Advanced Cards: backstory/person/relationship"]],
+   "gs": {
+    "a": ["ltm","formats","e_fmt"],
+    "d": [],
+    "m": [],
+    "bd": {"formats":"đơn giản → nâng cao"}
+   },
+   "s": {"sc":"table","h":["Định dạng","Điểm mạnh","Điểm yếu"],"r":[["Simple Notes","✓ Dữ kiện nguyên tử, O(1), rất rẻ","✗ Mất liên kết giữa các dữ kiện"],["Enhanced Notes","✓ Đoạn văn đầy đủ, giàu ngữ nghĩa","✗ Dư thừa, khó cập nhật, khó truy xuất"],["JSON Cards","✓ Cấu trúc ba cấp, cập nhật một phần","✗ Phân loại cứng nhắc"],["Advanced JSON Cards","✓ Có backstory, person, relationship, timestamp","✗ Tốn kém hơn khi tạo và duy trì"]],"hi":3,"cap":"Đơn giản → giàu biểu đạt"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Phân biệt",
+   "t": "Advanced JSON Cards: bác sĩ Zhang nào?",
+   "p": "Lưu trữ key-value đơn giản không phân biệt được bác sĩ Zhang là nha sĩ của người dùng hay bác sĩ tim mạch của bố họ.",
+   "b": ["Cùng một thông tin có thể mang nghĩa khác nhau trong những ngữ cảnh khác nhau. “Bác sĩ Zhang” có thể là nha sĩ của chính người dùng, hoặc bác sĩ tim mạch của bố người dùng. Lưu trữ key-value đơn giản không thể phân biệt hai trường hợp này. Backstory ghi lại vì sao dữ kiện được lưu, còn person cùng relationship ghi lại dữ kiện đó dành cho ai. Khi đó yêu cầu “sắp xếp khám sức khỏe định kỳ cho gia đình tôi” có thể tìm ra mọi thành viên trong gia đình và tiền sử sức khỏe của họ.","Quy tắc kinh nghiệm: dùng Advanced JSON Cards cho dữ liệu quan trọng, khối lượng nhỏ (sở thích, các mối quan hệ chính) và Simple Notes cho khối lượng lớn dữ kiện không quan trọng. Trong Thí nghiệm 3-2, Simple Notes vượt qua phần lớn case cấp 1 với chi phí thấp nhất nhưng thường xuyên mất điểm ở cấp 2/3. Advanced Cards thắng ở khả năng phân biệt thực thể và liên kết giữa các phiên, nhưng mỗi lần gọi bảo trì sau phiên chậm hơn và tốn kém hơn nhiều."],
+   "key": "Phần lớn hệ thống production là dạng lai. Các loại thông tin khác nhau trong cùng một Agent đi vào các định dạng khác nhau.",
+   "gs": {
+    "a": ["formats","ltm"],
+    "d": [],
+    "m": [],
+    "bd": {"formats":"person · relationship"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["// illustrative memory card","c"],"{ \"fact\": \"&lt;doctor name&gt;, &lt;specialty&gt;, &lt;hospital&gt;\",","  \"person\": \"father\",","  \"relationship\": \"father's doctor\",","  \"backstory\": \"&lt;why this fact was recorded&gt;\",","  \"timestamp\": \"...\" }"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Dạng code",
+   "t": "User as Code: bộ nhớ thực thi được",
+   "p": "Ký ức dạng văn bản để việc đếm, kiểm tra mâu thuẫn và áp quy tắc ràng buộc cho LLM “tính nhẩm”.",
+   "b": ["Cả bốn định dạng đều là văn bản. Chúng nhớ lại tốt từng dữ kiện riêng lẻ, nhưng để việc tổng hợp, phát hiện mâu thuẫn và thực thi ràng buộc cho LLM “tính nhẩm”. User as Code biến trạng thái người dùng thành các đối tượng có kiểu, thực thi được (PassportInfo, Trip) và viết quy tắc thành các hàm thông thường.","Nó mượn ý tưởng write-ahead log cộng checkpoint. Sau mỗi phiên, dữ kiện được nối vào một log chỉ ghi thêm, và trạng thái có kiểu được dựng lại định kỳ từ toàn bộ log. Khi đó code tất định (deterministic) có thể đếm số chuyến đi quốc tế trong năm 2025 (=&gt; 2), đối chiếu thuốc đang dùng với các nhóm thuốc gây dị ứng, và phát cảnh báo mỗi khi một chuyến đi quốc tế khởi hành ít hơn 180 ngày trước ngày hộ chiếu hết hạn."],
+   "key": "Biểu diễn và suy luận dùng chung một phương tiện kiểm chứng được. Log thô được giữ làm bằng chứng, còn trạng thái dẫn xuất có thể truy vấn và thực thi.",
+   "gs": {
+    "a": ["ltm","formats","e_fmt"],
+    "d": [],
+    "m": [],
+    "bd": {"formats":"code: days<180 → cảnh báo"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["def check():","  for trip in state.trips:","    if trip.is_international:","      days = date_difference(state.passport.expiry_date,","                             trip.departure_date)","      if days &lt; 180:","        alert(\"passport expires too soon\", trip, days)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nhận thức",
+   "t": "Lưu gì: tình tiết, ngữ nghĩa, thủ tục",
+   "p": "Agent phải nhớ những loại thông tin nào, và chúng liên quan thế nào tới context window của nó?",
+   "b": ["Khoa học nhận thức chia bộ nhớ thành bộ nhớ làm việc (working memory), tức context window của Agent: quỹ đạo cộng các ký ức được kích hoạt từ kho dài hạn; và bộ nhớ dài hạn (long-term memory). Bộ nhớ dài hạn có ba loại. Tình tiết (episodic): các sự kiện cụ thể (“đã đặt chuyến bay ANA đi Tokyo thứ Sáu tới”). Ngữ nghĩa (semantic): các đặc điểm ổn định được trừu tượng hóa qua nhiều lần tương tác (“ăn chay”, “thích ghế cạnh cửa sổ”). Thủ tục (procedural): các quy trình đã học (“tìm chuyến bay thẳng → xác nhận ghế → dùng số khách hàng thân thiết → đặt suất ăn”).","Ba hệ phân loại tổ chức bộ nhớ: phân cấp bộ nhớ trả lời câu hỏi ở đâu, định dạng lưu trữ trả lời thế nào, loại nhận thức trả lời cái gì. Chúng trực giao với nhau. Một sở thích thuộc loại ngữ nghĩa có thể nằm trong Simple Notes, và một quy trình có thể nằm trong một Advanced JSON Card."],
+   "key": "Bộ nhớ làm việc là một tập con động, đã được lọc và cắt theo mức liên quan. Quỹ đạo là chuỗi đầy đủ, bất biến. Cả hai cùng phục vụ quyết định hiện tại, nhưng chúng không phải là một.",
+   "gs": {
+    "a": ["ltm","traj","e_load"],
+    "d": [],
+    "m": [],
+    "bd": {"ltm":"tình tiết·ngữ nghĩa·thủ tục","traj":"bộ nhớ làm việc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Mem0",
+   "t": "Framework: Mem0 v2 → v3, Memobase",
+   "p": "Giải quyết xung đột bằng cách ghi đè lúc ghi có thể xóa vĩnh viễn lịch sử khi một lần cập nhật bị sai.",
+   "b": ["Mem0 v2 (bài báo 2025) giải quyết xung đột lúc ghi. Một LLM trích xuất các dữ kiện ứng viên, một lượt vector search tìm các ký ức gần đó, và một LLM thứ hai chọn ADD / UPDATE / DELETE / NOOP. “Sống ở Bắc Kinh” bị ghi đè thành “sống ở Thượng Hải”. Kho lưu trữ gọn gàng, nhưng một lần cập nhật sai có thể xóa lịch sử vĩnh viễn, và mỗi ứng viên tốn một lượt truy xuất cộng một lần gọi LLM thứ hai.","Mem0 v3 (tháng 4/2026) chỉ gọi trích xuất một lần, chỉ ghi ADD, và giữ cả hai dữ kiện kèm ngày. Lúc truy vấn, nó giải quyết xung đột bằng truy xuất lai (hybrid retrieval): ngữ nghĩa + BM25 + khớp thực thể + xếp hạng theo thời gian. Kết quả được báo cáo: LoCoMo 71.4 → 92.5 (+21.1), LongMemEval 67.8 → 94.4 (+26.6). Memobase đi theo hướng khác: các slot User Profile cấu hình được (topic → subtopic) cộng Event Memory theo dòng thời gian, với trích xuất theo lô có bộ đệm (buffered batch) để san đều chi phí gọi LLM."],
+   "key": "Chuyển việc giải quyết xung đột từ lúc ghi sang lúc truy xuất giúp giữ nguyên bằng chứng và để nhiều tín hiệu truy xuất cùng đưa dữ kiện hiện hành lên.",
+   "ch": [["-","v2: UPDATE/DELETE lúc ghi"],["+","v3: chỉ ADD, giữ nguyên lịch sử"],["~","Xung đột được giải quyết lúc truy xuất"]],
+   "cv": [null,null,null,"92.5"],
+   "gs": {
+    "a": ["extract","ltm","e_facts"],
+    "d": [],
+    "m": [],
+    "bd": {"ltm":"chỉ ADD","extract":"trích xuất 1 lần"}
+   },
+   "s": {"sc":"ba","al":"v2 · bài báo 2025","a":"Trích xuất ứng viên → vector search → một LLM thứ hai chọn ADD / UPDATE / DELETE / NOOP. “Sống ở Bắc Kinh” bị ghi đè thành “sống ở Thượng Hải”.","at":["UPDATE / DELETE lúc ghi","Lịch sử có thể mất"],"bl":"v3 · tháng 4/2026","b":"Một lần gọi trích xuất, chỉ ADD: giữ cả hai dữ kiện kèm ngày. Truy xuất lai (ngữ nghĩa + BM25 + thực thể + thời gian) giải quyết xung đột lúc truy vấn.","bt":["LoCoMo 71.4 → 92.5","LongMemEval 67.8 → 94.4"]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Nén",
+   "t": "Nén bộ nhớ theo ba tầng",
+   "p": "Tích lũy không giới hạn làm tốn chỗ lưu trữ và kéo giảm độ chính xác truy xuất.",
+   "b": ["Tích lũy không giới hạn làm tốn chỗ lưu trữ và kéo giảm độ chính xác truy xuất. Tầng 1 lọc theo điểm quan trọng, được tính từ tần suất truy cập, mức suy giảm theo thời gian, cường độ cảm xúc và tính độc nhất. Một ký ức được truy cập 5 lần, 3 ngày tuổi, có dấu hiệu cảm xúc mạnh và không trùng lặp sẽ đạt điểm cao. Một ký ức được truy cập một lần, 90 ngày tuổi, không có cảm xúc và có ba bản gần trùng thì có thể rơi xuống dưới ngưỡng.","Tầng 2 gom cụm các ký ức tương tự thành một bản tóm tắt đại diện (“thường hỏi về thời tiết, đặc biệt là mưa”) và chuyển bản gốc sang kho lưu trữ thứ cấp. Tầng 3 trừu tượng hóa các tình tiết thành bộ nhớ ngữ nghĩa hoặc thủ tục, ví dụ học được từ nhiều cuộc chat mua sắm rằng người dùng “ưa sản phẩm đáng đồng tiền và coi trọng đánh giá của người dùng”."],
+   "key": "Việc nén đi theo các loại nhận thức. Các tình tiết cụ thể dần được chắt lọc thành tri thức ngữ nghĩa và thủ tục tổng quát.",
+   "gs": {
+    "a": ["ltm","consol","e_consol"],
+    "d": [],
+    "m": [],
+    "bd": {"consol":"chấm điểm → gom → trừu tượng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Quyền riêng tư",
+   "t": "Quyền riêng tư: làm sạch log bằng model local",
+   "p": "Log có thể chứa dữ liệu cá nhân, nên gửi chúng lên cloud API để làm sạch là đi ngược mục đích.",
+   "b": ["Dữ liệu cá nhân phải phục vụ cá nhân hóa mà không lọt vào ngữ cảnh của LLM hay log hệ thống. Thí nghiệm 3-3 chạy Qwen3 0.6B local qua Ollama (có thể đổi sang qwen3:1.7b hoặc 4b) để phát hiện PII. Gửi log lên cloud API để làm sạch là đi ngược mục đích, vì bản thân log có thể chứa thông tin nhạy cảm.","Nó nhận ra dữ liệu có cấu trúc (số căn cước, số thẻ ngân hàng), dữ liệu bán cấu trúc (địa chỉ) và bí mật diễn đạt bằng ngôn ngữ tự nhiên (“Mật khẩu của tôi là abc123”). Nó trả về loại, vị trí và độ tin cậy dưới dạng output theo JSON Schema. So với regex, nó đạt recall trên 95% với ít dương tính giả (false positive) hơn nhiều. Khi cần thông lượng rất cao, regex lọc trước các mẫu rõ ràng và LLM phân tích phần còn lại."],
+   "key": "Làm sạch trước khi bất cứ thứ gì rời khỏi ranh giới tin cậy (trust boundary) của bạn. Để regex xử lý các trường hợp rẻ, và để một LLM local nhỏ xử lý các trường hợp tinh vi.",
+   "gs": {
+    "a": ["traj","sanitize","ltm","e_logs","e_clean"],
+    "d": [],
+    "m": [],
+    "bd": {"sanitize":">95% recall"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: hệ thống bộ nhớ người dùng",
+   "b": ["Một lần gọi LLM sau phiên trích xuất các dữ kiện có chọn lọc, đã trừu tượng hóa và có cấu trúc. Chúng được đánh giá bằng khung ba cấp (nhớ lại → đa phiên → chủ động), được lưu trong một phân cấp (log quỹ đạo và kho lưu trữ dài hạn), ở một trong bốn định dạng hoặc dưới dạng code thực thi được, và được phân loại thành tình tiết, ngữ nghĩa hoặc thủ tục.","Các framework như Mem0 (chỉ ADD cộng truy xuất lai) và Memobase (profile cộng sự kiện) bao phủ một phần không gian thiết kế này. Nén theo tầng giữ cho bộ nhớ có giới hạn, và làm sạch local giữ cho nó riêng tư. Vấn đề còn bỏ ngỏ là truy xuất: với hàng nghìn ký ức, làm sao tìm đúng vài ký ức cần thiết? Đó là điều RAG sẽ trả lời tiếp theo."],
+   "key": "Lưu ở đâu, lưu thế nào và lưu gì là những lựa chọn độc lập. Truy xuất là nút thắt cổ chai tiếp theo.",
+   "gs": {
+    "a": ["user","traj","extract","ltm","formats","consol","sanitize","eval"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Dữ kiện biến mất khi phiên kết thúc","Gọi LLM trích xuất sau phiên"],["Bộ nhớ có tốt không?","3 cấp: nhớ lại, đa phiên, chủ động"],["Cần test cụ thể để so sánh thiết kế","Eval end-to-end chỉ từ bộ nhớ"],["Lưu ở đâu","Log quỹ đạo và kho lưu trữ dài hạn"],["Dữ kiện mất liên kết hoặc phình to","Bốn định dạng, lai theo loại dữ liệu"],["Bác sĩ Zhang nào?","Advanced JSON Cards có person, relationship"],["LLM tính nhẩm trên bộ nhớ","User as Code: trạng thái có kiểu + quy tắc"],["Ghi đè xóa mất lịch sử","Chỉ ADD, giải quyết lúc truy xuất (Mem0 v3)"],["Bộ nhớ phình to không giới hạn","Chấm điểm → gom cụm → trừu tượng hóa"],["PII lộ qua log","LLM local nhỏ làm sạch, regex lọc trước khi tải lớn"]]
+   }
+  }
+ ]
+}

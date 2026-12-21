@@ -1,0 +1,120 @@
+{
+ "id": "8-3",
+ "m": 8,
+ "t": "Cơ bản về pre-training model",
+ "sub": "Hậu huấn luyện tối ưu bên trong không gian mà pre-training đã dựng — trần của nó được đặt ra từ đây.",
+ "min": 9,
+ "lv": "Trung cấp",
+ "pg": "289-290",
+ "chips": [["MiniMind","100M tham số"],["Thời gian train","~14 giờ"],["Tổng chi phí","$34"]],
+ "learn": ["Pipeline tokenization → pre-training → hậu huấn luyện","Dự đoán token tiếp theo như bài toán tối thiểu hoá cross-entropy","QK Norm và Muon tăng gấp ba tốc độ hội tụ với ngân sách nhỏ ra sao","Công thức VLM: vision encoder đóng băng + lớp chiếu + LLM"],
+ "gt": {
+  "n": {
+   "text": ["Văn bản thô","“I like programming”"],
+   "tok": ["Tokenizer","I/like/program/ming"],
+   "llm": ["LLM","MiniMind 100M"],
+   "dist": ["P(x_t | x<t)","phân phối"],
+   "loss": ["Loss","−Σ log P"],
+   "img": ["Ảnh","224×224"],
+   "vit": ["CLIP ViT","đóng băng, 196 token"],
+   "proj": ["Lớp chiếu","Linear(768, 512)"],
+   "desc": ["Mô tả","“thác nước lớn…”"]
+  },
+  "e": {"e2":"token","e5":"cập nhật","v3":"token hình ảnh"},
+  "g": {"g1":"VLM (THÍ NGHIỆM 8-4)"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vì sao",
+   "t": "Hậu huấn luyện chạm trần đã đặt từ trước",
+   "b": ["SFT và RL tối ưu bên trong không gian biểu diễn (representation space) mà pre-training đã thiết lập; cấu trúc kiến thức đặt ra trong pre-training quyết định trần của hậu huấn luyện (post-training).","Phần đọc thêm này xây dựng trực giác qua hai thí nghiệm bổ trợ: huấn luyện một language model nhỏ từ đầu, và mở rộng nó với khả năng thị giác."],
+   "key": "Hậu huấn luyện không thể vượt quá trần biểu diễn do pre-training đặt ra.",
+   "gs": {
+    "a": ["llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tokenize",
+   "t": "Từ văn bản đến token",
+   "p": "Trước khi model học được bất cứ điều gì, văn bản thô phải trở thành những đơn vị rời rạc mà nó xử lý được.",
+   "b": ["Huấn luyện thường đi theo trình tự tokenization → pre-training (kèm Mid-training khi cần) → hậu huấn luyện. Tokenization tách văn bản thành các đơn vị rời rạc — “I like programming” có thể thành “I”, “like”, “program”, “ming” — là những đơn vị nhỏ nhất mà model xử lý.","Sau đó pre-training cho model xem phần đầu một đoạn văn và yêu cầu nó dự đoán token tiếp theo."],
+   "gs": {
+    "a": ["text","tok","llm","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Loss",
+   "t": "Loss của dự đoán token tiếp theo",
+   "p": "Mục tiêu duy nhất nào biến hàng nghìn tỷ token thành ngữ pháp, kiến thức và khả năng suy luận cơ bản?",
+   "b": ["Model xuất ra một phân phối xác suất cho token tiếp theo; so sánh với token thật sẽ cho ra loss cross-entropy, và tham số được điều chỉnh để giảm nó. Trên lượng văn bản khổng lồ, mục tiêu đơn giản này tạo ra quy tắc ngôn ngữ → kiến thức thế giới → suy luận cơ bản.","Sau pre-training, đầu ra trôi chảy nhưng thiếu cấu trúc và không làm theo chỉ dẫn. Hậu huấn luyện — SFT trên các cặp đã gán nhãn và tối ưu theo sở thích (preference optimization) như DPO — biến nó thành một trợ lý."],
+   "gs": {
+    "a": ["llm","dist","loss","e3","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"dist":"token đầu 42%"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Loss = −Σ log P(x_t | x_1 … x_{t−1})","→ minimize cross-entropy"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-3",
+   "t": "Thí nghiệm 8-3: một LLM từ con số 0 với $34",
+   "p": "Huấn luyện một language model từ đầu có vẻ ngoài tầm với nếu chỉ có một GPU phổ thông và ngân sách nhỏ.",
+   "b": ["MiniMind, một model 100 triệu tham số, được huấn luyện trọn vẹn trên một GPU phổ thông. Hai cải tiến thuật toán — QK Norm và optimizer Muon — tăng gấp ba tốc độ hội tụ và cải thiện rõ chất lượng sinh văn bản: tổng cộng khoảng 14 giờ và $34.","Theo từng giai đoạn: sau pre-training, model trả lời được “Ngọn núi cao nhất thế giới là gì?” nhưng định dạng không chuẩn; sau SFT, khả năng làm theo chỉ dẫn và định dạng cải thiện rõ rệt; tối ưu theo sở thích tiếp tục giảm lỗi dữ kiện và cách diễn đạt thiếu tự nhiên. Model vẫn sai ở các bài toán phức tạp."],
+   "key": "Với ngân sách nhỏ cố định, cải tiến thuật toán đáng tiền hơn là đơn thuần tăng kích thước.",
+   "gs": {
+    "a": ["llm","loss"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"Muon nhanh 3×"}
+   },
+   "s": {"sc":"tline","items":[["Sau pre-training","Trả lời được “Ngọn núi cao nhất thế giới là gì?”, nhưng định dạng không chuẩn"],["Sau SFT","Làm theo chỉ dẫn và định dạng cải thiện rõ rệt"],["Sau tối ưu theo sở thích","Ít lỗi dữ kiện và diễn đạt thiếu tự nhiên hơn; vẫn sai ở bài toán phức tạp"]],"hi":2}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "TN 8-4",
+   "t": "Thí nghiệm 8-4: tự huấn luyện một VLM",
+   "p": "Một LLM chỉ có văn bản thì không nhìn được ảnh: làm sao thêm thị giác mà không phá hỏng những gì nó đã học?",
+   "b": ["Một VLM phải căn chỉnh “cái được nhìn thấy” với “cái được nói ra”. Một CLIP ViT đóng băng biến ảnh 224×224 thành 196 token hình ảnh có số chiều 768. Một lớp chiếu (projection layer), Linear(768, 512) với ~400K tham số, là phần duy nhất được huấn luyện từ đầu — bộ “phiên dịch” sang không gian 512 chiều của MiniMind. LLM sinh ra phần mô tả.","Chiến lược: đóng băng LLM và chỉ huấn luyện lớp chiếu trong giai đoạn căn chỉnh, rồi mở băng LLM để SFT trên các cặp ảnh–mô tả chất lượng cao — tránh quên thảm khốc (catastrophic forgetting). Thêm một đầu ra hành động vào cùng kiến trúc này sẽ cho ra các model VLA ở Chương 6."],
+   "gs": {
+    "a": ["img","vit","proj","llm","desc","v1","v2","v3","v4"],
+    "d": [],
+    "m": ["text","tok","dist","loss"],
+    "bd": {"vit":"đóng băng","proj":"được huấn luyện"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: pre-training mang lại gì",
+   "b": ["Với ngân sách hạn chế, cải tiến thuật toán và kiến trúc thường hiệu quả hơn tăng quy mô thuần tuý. Lớp chiếu hiệu quả và dễ mở rộng, nhưng khả năng biểu đạt hạn chế của nó có thể thành nút thắt cho việc hiểu sâu xuyên phương thức (cross-modal).","Pre-training cung cấp kiến thức mô tả và khả năng mô hình hoá ngôn ngữ — không phải khả năng làm theo chỉ dẫn hay hành vi hướng nhiệm vụ. Và SFT/RL không thể bỏ qua một ngôn ngữ hay lĩnh vực mà pre-training chưa từng bao phủ: lỗ hổng đó là việc của Mid-training."],
+   "gs": {
+    "a": ["text","tok","llm","dist","loss","img","vit","proj","desc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Hậu huấn luyện không vượt được model nền","Hiểu pre-training đặt nền những gì"],["Văn bản thô không phải thứ model xử lý được","Tokenization thành các đơn vị rời rạc"],["Văn bản thuần trở thành kiến thức bằng cách nào?","Dự đoán token tiếp theo, loss cross-entropy"],["Đầu ra sau pre-training bỏ qua chỉ dẫn","SFT, rồi tối ưu theo sở thích (DPO)"],["Huấn luyện từ đầu với ngân sách rất nhỏ","QK Norm + Muon: nhanh gấp 3, khoảng $34"],["Thêm thị giác mà không quên kiến thức cũ","ViT đóng băng + lớp chiếu được huấn luyện, rồi SFT"]]
+   }
+  }
+ ]
+}

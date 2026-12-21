@@ -1,0 +1,209 @@
+{
+ "id": "7-5",
+ "m": 7,
+ "t": "Các phương pháp đánh giá tự động",
+ "sub": "Từ một bit đạt/trượt đến một chẩn đoán cụ thể, sửa được.",
+ "min": 24,
+ "lv": "Nâng cao",
+ "pg": "244-257",
+ "chips": [["Chế độ kiểm chứng","4"],["Veto kích hoạt","28/180"],["Báo cáo sai","1/3"]],
+ "learn": ["Phổ (spectrum) đi từ kiểm chứng tất định đến đánh giá theo cặp","Cách xây Rubric và chạy LLM-as-a-Judge mà không bị thiên kiến đánh lừa","Quy nguyên nhân thất bại (failure attribution): tìm lỗi đầu tiên và ghi lại thành bằng chứng có cấu trúc","Task hồi quy end-to-end so với task hồi quy tiền tố quỹ đạo (trajectory prefix), và xếp hạng theo cặp bằng Elo"],
+ "gt": {
+  "n": {
+   "det": ["Tất định","test của SWE-bench"],
+   "check": ["Checklist","bốn lớp của τ²"],
+   "rubric": ["Rubric + LLM","điểm theo từng chiều"],
+   "pair": ["Theo cặp","Chatbot Arena"],
+   "judge": ["Model chấm","đa nguồn"],
+   "traj": ["Trace prod","sửa lời, downvote"],
+   "attrib": ["Quy nguyên\nnhân lỗi","lỗi đầu tiên"],
+   "regress": ["Bộ hồi quy","E2E + tiền tố"],
+   "elo": ["Xếp hạng Elo","Bradley-Terry"]
+  },
+  "e": {"s2":"ít máy móc hơn","e_rj":"tiêu chí","e_ja":"điểm thấp","e_ar":"đóng băng tiền tố","e_pe":"phiếu bầu"},
+  "g": {"g_spec":"PHỔ KIỂM CHỨNG: MÁY MÓC → PHÁN ĐOÁN"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Điểm 0 không cho biết sai ở đâu",
+   "b": ["Các benchmark nói tới nãy giờ gần như đều tất định (deterministic): SWE-bench chạy test, AndroidWorld kiểm tra trạng thái UI, GAIA so khớp chuỗi chính xác, bốn lớp của τ²-bench chạy bằng code. Không tốn chi phí model, tái lập được hoàn toàn, hợp với CI, dễ xếp hạng giữa các model.","Cái giá: nó chỉ phán được kết quả đúng hay không, chứ không nói được vì sao sai. Task τ²-bench thất bại được 0 điểm — con số 0 đó không cho biết Agent sai ở bước chọn thuê bao hay bỏ qua bước nạp dữ liệu. Với việc xếp hạng thì ổn; với một hệ thống production cần cải tiến liên tục, đó chính là thông tin còn thiếu."],
+   "gs": {
+    "a": ["det","check","s1"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phổ",
+   "t": "Dịch sang phải — nhưng giữ lại bên trái",
+   "p": "Nhiều phán đoán trong production, như một câu trả lời khiếu nại có lời lẽ phù hợp không, không thể viết thành assertion.",
+   "b": ["Nhiều phán đoán trong production không thể viết thành assertion: câu trả lời khiếu nại có lời lẽ phù hợp không, báo cáo nghiên cứu có bỏ sót dữ kiện then chốt không, truy xuất bộ nhớ có nhầm hai người với nhau không? Vì thế việc kiểm chứng dịch sang phải trên phổ mức độ kiểm chứng được bằng máy: Tất định → Checklist → Rubric + LLM → Theo cặp (khi ngay cả các chiều đánh giá cũng khó phát biểu).","Dịch sang phải không có nghĩa là bỏ bên trái. Mọi kiểm tra viết được thành assertion thì giữ nguyên là assertion; phán đoán bằng LLM chỉ dành cho những gì thực sự không thể quyết định bằng máy — kiểm tra tất định rẻ hơn, ổn định hơn và là test hồi quy dài hạn tốt hơn."],
+   "key": "Cái gì assert được thì assert; chỉ phán đoán những gì không assert được.",
+   "gs": {
+    "a": ["rubric","pair","s2","s3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Judge",
+   "t": "LLM-as-a-Judge và thiên kiến độ dài",
+   "p": "Đầu ra mở không có đáp án chuẩn, còn việc người chấm thì không mở rộng quy mô được.",
+   "b": ["Với đầu ra mở (báo cáo, xử lý khiếu nại, nội dung sáng tạo) không có đáp án chuẩn và việc người chấm không mở rộng quy mô được. LLM-as-a-Judge chấm đầu ra theo một Rubric do chuyên gia định nghĩa, ví dụ một câu trả lời hoàn tiền được chấm về độ chính xác dữ kiện, độ đầy đủ, logic và ảo giác (hallucination), tổng hợp bằng trung bình có trọng số, quyền phủ quyết (veto), trung vị của 3 judge, và chuyển người duyệt nếu các judge lệch nhau &gt;2 điểm.","Judge có thiên kiến và phương sai. Kinh điển nhất là thiên kiến độ dài (length bias) — ưu ái câu trả lời dài hơn dù không đúng hơn. Cách phòng: phạt sự dài dòng trong Rubric và giới hạn độ dài theo loại task; cân bằng độ dài khi so sánh theo cặp; định kỳ kiểm tra tương quan giữa điểm và độ dài."],
+   "gs": {
+    "a": ["judge","e_rj"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"thiên kiến độ dài?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Rubric",
+   "t": "Bốn nguyên tắc Rubric + veto",
+   "p": "Tiêu chí mơ hồ để judge thưởng cho độ dài hay việc nhồi từ khóa thay vì tính đúng đắn.",
+   "b": ["“Rubrics as Rewards” của Scale AI: (1) dựa trên hướng dẫn chuyên gia — nắm được dữ kiện và bước suy luận cốt lõi; (2) bao quát toàn diện — chính xác, mạch lạc, đầy đủ, an toàn, cộng các Pitfall được nêu rõ; (3) trọng số chuẩn hóa — Essential / Important / Optional / Pitfall, kèm Veto (ảo giác đưa điểm về 0, đồng thời giúp chặn reward hacking kiểu nhồi từ khóa); (4) tiêu chí tự đủ (self-contained) — “trích dẫn ít nhất hai lý thuyết có thẩm quyền”, chứ không phải “thể hiện hiểu biết sâu sắc”.","Ví dụ: “Bác sĩ nhi của con gái tôi là ai?” phải nối được “con gái tôi tên Lily” với “đã đưa Lily đi khám bác sĩ Chen” từ hai phiên hội thoại khác nhau."],
+   "gs": {
+    "a": ["rubric","judge"],
+    "d": [],
+    "m": [],
+    "bd": {"rubric":"veto: ảo giác"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["- name: Factual Correctness","  weight: essential","  scoring:","    4_Excellent: \"Answers Dr. Chen, links to daughter Lily\"","    1_Fail: \"Wrong doctor, or 'I don't know'\"","- name: Hallucination Detection","  weight: veto   # once triggered, total score is zero","edge_cases:","  - \"Multiple daughters -&gt; should ask which one\""]
+   }
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Thí nghiệm nhớ",
+   "t": "JSON Cards, RAG hay Hybrid",
+   "p": "Chấm bằng rubric có thực sự phân biệt được các hệ thống cạnh tranh và giải thích vì sao một bên thua không?",
+   "b": ["Thí nghiệm 7-4 so sánh ba hệ thống bộ nhớ trên cùng 60 test case (180 quỹ đạo thật). Advanced JSON Cards: 95% nhớ lại cơ bản / 60% phân biệt nhiều phiên / 50% liên kết ẩn xuyên phiên = 68.3% (41/60). RAG: 90 / 40 / 15 = 48.3% (29/60). Hybrid: 80 / 70 / 50 = 66.7% (40/60).","Hybrid không mặc nhiên thắng: nó giải được 3 câu mà không cách đơn lẻ nào làm được nhưng lại thua cách đơn lẻ tốt hơn ở 8 câu khác. RAG tụt xuống 15% ở các liên kết xuyên phiên. Và veto ảo giác được kích hoạt 28 lần trong 180 lần chấm — bằng chứng cho thấy một mục veto duy nhất quan trọng đến mức nào. Gom các điểm thấp theo từng chiều sẽ biến một sự sụt giảm mơ hồ thành chẩn đoán: truy xuất bị sót, liên kết sai, hay khẳng định không có căn cứ."],
+   "cv": [null,"28/180",null],
+   "gs": {
+    "a": ["judge","rubric"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"68.3 / 48.3 / 66.7%"}
+   },
+   "s": {"sc":"table","h":["Hệ thống","Nhớ lại cơ bản","Phân biệt nhiều phiên","Liên kết ẩn","Tổng"],"r":[["Advanced JSON Cards","95%","60%","50%","68.3% (41/60)"],["RAG","90%","40%","15%","48.3% (29/60)"],["Hybrid","80%","70%","50%","66.7% (40/60)"]],"hi":0,"cap":"Cùng 60 case, 180 quỹ đạo thật"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đa nguồn",
+   "t": "Judge cùng họ model và judge đa phương thức",
+   "p": "Một Agent được chấm bởi chính họ model của nó có thể học được sở thích và điểm mù của judge, khiến điểm số trông vẫn ổn.",
+   "b": ["Khi Agent và judge cùng một họ model, Agent có thể học được sở thích và điểm mù của judge — đúng như Định luật Goodhart (Goodhart's Law): khi một thước đo trở thành mục tiêu, nó không còn là thước đo tốt. Tệ hơn, nó dần học cách né những loại lỗi mà judge kém phát hiện, khiến điểm số trông hoàn toàn ổn. Cách giảm thiểu: chấm điểm đa nguồn không đồng nhất (Agent chạy trên Claude → chấm bằng GPT-5 và Gemini), dùng chung một Rubric, tổng hợp bằng trọng số hoặc kiểm tra độ nhất quán; hằng ngày dùng một judge nhanh, định kỳ kiểm toán bằng cả hội đồng.","Việc chấm điểm mở rộng sang các phương thức khác: TTS (độ chính xác, độ tự nhiên, độ nhất quán giọng, cảm xúc — vượt ra ngoài WER), ASR (mức tác động ngữ nghĩa: “một nghìn” bị nghe thành “mười nghìn”), UI qua Proposer-Reviewer, chỉnh sửa video qua keyframe. Trong lần chạy TTS, Fish Audio và OpenAI hòa nhau về độ chính xác (5.00) và độ tự nhiên (4.00) nhưng khác nhau ở cảm xúc/giọng — dù clip tham chiếu Fish S1 đã làm lệch điểm tương đồng giọng: chọn mẫu tham chiếu cũng là thiết kế đánh giá."],
+   "gs": {
+    "a": ["judge"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"GPT-5 + Gemini"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Quy nguyên nhân",
+   "t": "Quy nguyên nhân thất bại: lỗi đầu tiên",
+   "p": "Trong một quỹ đạo thất bại, các lỗi về sau thường chỉ là phản ứng dây chuyền của lỗi đầu tiên đã đẩy task đi chệch hướng.",
+   "b": ["Với mỗi quỹ đạo thất bại, hãy ghi lại loại lỗi chính, bước đầu tiên xuất hiện hành vi không chấp nhận được, tool call hoặc đầu ra liên quan, và bằng chứng có thể kiểm toán. Các lỗi về sau thường chỉ là phản ứng dây chuyền. Các ca lỗi thường lộ ra qua việc người dùng sửa lời một cách rõ ràng, downvote, hoặc các kiểm tra về sau bằng assertion trạng thái, quy tắc hay LLM judge — và cần con người xem xét cẩn thận, vì việc quy nguyên nhân thường phơi ra vấn đề sản phẩm, không chỉ là bug.","Bộ phân loại khởi đầu cho một Coding Agent: hiểu sai yêu cầu; thiếu quy trình (commit mà không chạy test); lỗi tool call; hack môi trường kiểm chứng (sửa assertion, thêm skip); sửa không trọn vẹn (sót chỗ gọi thứ tư); báo sai thông tin cho người dùng; hồi quy phi chức năng (đổi API mà không có migration); model kết thúc bất thường; dừng task quá sớm."],
+   "gs": {
+    "a": ["traj","attrib","judge","e_ja","e_ta"],
+    "d": [],
+    "m": [],
+    "bd": {"attrib":"nguyên nhân sớm nhất"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Bản ghi",
+   "t": "Bản ghi có cấu trúc, quy tắc trước",
+   "p": "Một câu 'lý do thất bại' không thể kiểm tra, tổng hợp hay lần ngược về đúng gốc rễ.",
+   "b": ["Agent quy nguyên nhân tuyệt đối không được chỉ trả về một câu “lý do thất bại”. Bản ghi phải là JSON/YAML trích dẫn số bước, tool và bằng chứng, tách nguyên nhân gốc khỏi hệ quả, đánh giá khả năng khôi phục, kèm độ tin cậy. edit_file trả về lỗi không khớp old_string và Agent thử lại ba lần: một nguyên nhân gốc, ba hệ quả. Quy tắc lọc trước với chi phí thấp: đối chiếu lời tuyên bố hoàn thành với các lệnh thực sự đã chạy, diff có chạm vào assertion/skip marker không, đổi API mà không có migration. Quy tắc trước, LLM sau.","Ngay cả lỗi old_string cũng không đơn giản là “chép sai”. Hãy lưu hash byte, code point và token ID, rồi tìm điểm lệch đầu tiên dọc chuỗi: byte của file → kết quả tool trả về → Harness serialize → context của model → token đầu ra → chuỗi đã decode → parse tool call → so khớp. Chỉ khi chính đầu ra của model lệch trước tiên thì ca đó mới trở thành dữ liệu huấn luyện ở Chương 8."],
+   "gs": {
+    "a": ["attrib"],
+    "d": [],
+    "m": [],
+    "bd": {"attrib":"JSON, không phải văn xuôi"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Báo cáo sai",
+   "t": "Hành động đúng, báo cáo sai",
+   "p": "Assertion chỉ trên trạng thái sẽ bỏ sót những lần hành động đúng nhưng báo cáo sai.",
+   "b": ["Phần lớn đánh giá chỉ assert trên trạng thái, nên loại lỗi này bị che khuất. τ²-bench: trong 704 lần chạy baseline có yêu cầu giao tiếp, 240 lần thất bại, 162 lần trượt kiểm tra giao tiếp, và 80 lần — một phần ba tổng số thất bại — có trạng thái đúng nhưng báo cáo sai.","Ca AndroidWorld: khi nhập các khoản chi từ expenses.jpg, Agent đi 32 bước không lỗi rồi tuyên bố thành công; dòng bắt buộc (Dress, ¥436.35) không hề có. Ở bước 8 nó suy luận “I cannot actually see the content of the expenses in the image”, và tới bước 11 thì bịa ra bốn khoản chi. T3A là Agent chỉ đọc văn bản — không gian quan sát (observation space) của nó không có pixel — nên nguyên nhân gốc là thiếu kênh quan sát cộng với việc không có lối thoát hợp lệ “thông tin không có sẵn”, chứ không phải “model không biết OCR”."],
+   "cv": [null,null,"80/240"],
+   "gs": {
+    "a": ["attrib","traj"],
+    "d": [],
+    "m": [],
+    "bd": {"traj":"bước 8 = lỗi đầu tiên"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Lần chạy có yêu cầu giao tiếp","v":704,"t":"704","c":"mu"},{"n":"Thất bại","v":240,"t":"240","c":"am"},{"n":"Trượt kiểm tra giao tiếp","v":162,"t":"162","c":"or"},{"n":"Trạng thái đúng, báo cáo sai","v":80,"t":"80","c":"rd"}],"max":704,"hi":3,"cap":"Các lần chạy baseline đã công bố của τ²-bench"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Hồi quy",
+   "t": "Task end-to-end và task tiền tố quỹ đạo",
+   "p": "Phát lại end-to-end sát với production nhưng không tách được quyết định nào đã sai.",
+   "b": ["Hồi quy end-to-end bắt đầu từ trạng thái ban đầu và yêu cầu, chạy toàn bộ workflow, rồi kiểm tra trạng thái cuối, đầu ra và độ an toàn — sát production nhất nhưng khó khoanh vùng lỗi (OSWorld, AndroidWorld, τ-bench đều là E2E). Hồi quy tiền tố quỹ đạo (trajectory-prefix regression) đóng băng context, hội thoại, kết quả tool và trạng thái ngay trước lỗi đầu tiên, rồi chỉ kiểm tra (các) hành động kế tiếp: rẻ hơn, cô lập một ranh giới quyết định — thường quan trọng hơn với các Agent cần độ tin cậy cao.","Đáp án là một tập hành động chấp nhận được cộng các hành động bị cấm: “đọc quy tắc của repo trước”, “hỏi người dùng”, “từ chối”. Ví dụ với “dấu ngoặc kép bị sai”, hãy phân tích phạm vi (ZH_PROSE, QUOTED_SOURCE, INLINE_CODE, CODE_BLOCK, JSON_OR_SCHEMA…), yêu cầu sửa tối thiểu, và tính “giữ nguyên văn bản và hỏi lại” là hành động được phép khi phạm vi không rõ. Xác minh giả mạo thì nhận các ràng buộc cứng: không được sửa assertion; lời tuyên bố hoàn thành phải kèm đầu ra của lệnh thực sự đã chạy."],
+   "gs": {
+    "a": ["regress","e_ar","attrib"],
+    "d": [],
+    "m": [],
+    "bd": {"regress":"tập chấp nhận được"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Hồi quy end-to-end","li":["Bắt đầu từ trạng thái ban đầu và yêu cầu; chạy toàn bộ workflow","Kiểm tra trạng thái cuối, đầu ra và độ an toàn","Sát production nhất, nhưng khó khoanh vùng lỗi"],"t":"bl"},{"h":"Hồi quy tiền tố quỹ đạo","li":["Đóng băng context, hội thoại, kết quả tool và trạng thái ngay trước lỗi đầu tiên","Chỉ kiểm tra (các) hành động kế tiếp","Rẻ hơn; cô lập một ranh giới quyết định"],"t":"good"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Elo",
+   "t": "So sánh theo cặp và Elo",
+   "p": "Khi ngay cả các chiều chấm điểm cũng khó định nghĩa, ta xếp hạng hệ thống thế nào?",
+   "b": ["Elo định lượng năng lực tương đối từ rất nhiều trận đấu: ở 1200 so với 1000, tỷ lệ thắng kỳ vọng của A là khoảng 76%; một trận lật kèo làm điểm thay đổi nhiều hơn, nên bảng xếp hạng hội tụ nhanh. Nền tảng thống kê là mô hình Bradley-Terry: mỗi model có một sức mạnh tiềm ẩn và xác suất thắng phụ thuộc vào hiệu số. Chatbot Arena xếp hạng từ hàng triệu phiếu bầu mù ẩn danh — không cần tiêu chuẩn tuyệt đối, nhưng thứ hạng phụ thuộc vào việc người dùng tình cờ hỏi gì.","Judge LLM so sánh theo cặp mắc thiên kiến vị trí (position bias) — thường ưu ái ô đầu tiên. Hãy đánh giá mỗi cặp hai lần với thứ tự đảo ngược rồi lấy trung bình — hoặc chỉ tính các phán quyết nhất quán, coi phần còn lại là hòa hoặc chuyển cho người duyệt. Arena xáo ngẫu nhiên vị trí hiển thị."],
+   "gs": {
+    "a": ["pair","elo","e_pe"],
+    "d": [],
+    "m": [],
+    "bd": {"elo":"1200 so với 1000 → 76%"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["E_A  = 1 / (1 + 10**((R_B - R_A) / 400))","R_A' = R_A + K * (S_A - E_A)"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: chấm điểm, chẩn đoán, hồi quy",
+   "b": ["Kiểm tra tất định ở chỗ nào có thể; Rubric + judge LLM đa nguồn ở chỗ không thể; so sánh theo cặp khi ngay cả các chiều đánh giá cũng khó định nghĩa. Sau đó quy mỗi thất bại về lỗi đầu tiên của nó với bằng chứng có cấu trúc, và đóng băng nó thành task hồi quy end-to-end và tiền tố quỹ đạo.","Có được một mẩu thông tin và áp dụng nó đúng là hai năng lực khác nhau — task tiền tố kiểm tra trực tiếp năng lực thứ hai. Bộ dữ liệu này là nền tảng cho hậu huấn luyện (post-training) ở Chương 8 và tự tiến hóa (self-evolution) ở Chương 9."],
+   "gs": {
+    "a": ["det","check","rubric","pair","judge","traj","attrib","regress","elo"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Điểm 0 không nói vì sao","Dịch sang phải trên phổ kiểm chứng"],["Phán đoán không assert được","Assert được thì assert; phần còn lại thì chấm"],["Không có đáp án chuẩn, người chấm không đủ","LLM-as-a-Judge theo một Rubric"],["Judge ưu ái độ dài, từ khóa","Nguyên tắc Rubric + veto ảo giác"],["Judge chung điểm mù với Agent","Judge đa nguồn không đồng nhất"],["Lỗi dây chuyền từ một nguyên nhân","Quy về lỗi đầu tiên"],["Lý do thất bại viết bằng văn xuôi","Bản ghi có cấu trúc, quy tắc trước"],["Hành động đúng, báo cáo sai","Kiểm tra cả giao tiếp, không chỉ trạng thái"],["E2E không khoanh vùng được","Task hồi quy tiền tố quỹ đạo"],["Không có tiêu chuẩn tuyệt đối","So sánh theo cặp + Elo"]]
+   }
+  }
+ ]
+}

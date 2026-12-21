@@ -1,0 +1,175 @@
+{
+ "id": "10-4d",
+ "m": 10,
+ "t": "Decentralized Agents &amp; A2A",
+ "sub": "Orchestration has a conductor; choreography lets each dancer decide when to enter.",
+ "min": 12,
+ "lv": "Advanced",
+ "pg": "366-370",
+ "chips": [["MetaGPT roles","5"],["A2A core elements","3"],["Kimi swarm sub-agents","up to 300"]],
+ "learn": ["Why remove the central controller: human-like division of labor and no single point of failure","The progression MetaGPT → AutoGen group chat → OpenAI Swarm","What a handoff package contains and how runtimes prevent handoff cycles","What “Agent Swarm” really means, and how A2A enables cross-organization collaboration"],
+ "gt": {
+  "n": {
+   "pm": ["Product Mgr","docs/PRD.md"],
+   "arc": ["Architect","docs/design.md"],
+   "eng": ["Engineer ×3","src/*.py"],
+   "pjm": ["Project Mgr","docs/tasks.md"],
+   "qa": ["QA Engineer","test_report.md"],
+   "pool": ["Message pool","publish / subscribe"],
+   "org": ["Other org's\nAgent","via A2A"]
+  },
+  "e": {"e_pa":"PRD","e_ap":"design","e_pe":"tasks","e_eq":"code","e_qe":"bug report","e_qo":"Task + Agent Card"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A central Manager is a single point of failure",
+   "b": ["To emulate human organizations: roles of equal standing divide the labor and check one another, each deciding from its professional angle whom to contact — handing off (“my part is done, over to you”), asking for feedback (“is this design feasible?”) or reporting a problem (“your requirements contradict each other”).","It also helps stability: models or APIs fail, Agents hang or loop on bad tool calls, and in the manager pattern a crashed Manager often becomes the largest single point of failure. Microservices call the two patterns orchestration (a conductor) and choreography (each dancer decides when to enter)."],
+   "key": "Progression: MetaGPT (pseudo-decentralized pipeline) → AutoGen (shared chat + central selector) → OpenAI Swarm (truly peer control flow).",
+   "gs": {
+    "a": ["pm","arc","pjm","eng","qa"],
+    "d": [],
+    "m": [],
+    "bd": {"pm":"own judgment","qa":"own judgment"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "MetaGPT",
+   "t": "MetaGPT: encode the SOP",
+   "p": "Equal-standing roles need a shared protocol so no Agent needs another's thought process.",
+   "b": ["MetaGPT's insight: a software company's Standard Operating Procedures are a repeatedly validated collaboration protocol. Roles run in a fixed sequence — Product Manager (PRD: features, user stories, acceptance criteria, priority) → Architect (stack such as FastAPI+React, OpenAPI spec, schema) → Project Manager (task list, file-level assignment, dependency order) → Engineers in parallel → QA (pytest unit + API integration tests; bug reports routed back by module).","Each emits a structured handoff package; an effective one usually has three parts: the task description and acceptance criteria, confirmed facts and constraints, and references to artifacts (paths, not contents). No Agent needs another's thought process — only the format."],
+   "gs": {
+    "a": ["pm","arc","pjm","eng","qa","e_pa","e_ap","e_pe","e_eq","e_qe"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Pub/sub",
+   "t": "Message pool + subscription",
+   "p": "If each role must know who consumes its output, adding or swapping a role means changing others.",
+   "b": ["MetaGPT's real contribution to decentralization is communication: each role publishes structured messages into a pool visible to all, and others take only what their subscriptions select. Publishers need not know consumers; a new role just declares its subscriptions. Swap in a stronger Product Manager model and, as long as the PRD still meets spec, nothing else changes.","Be clear: its control flow is not decentralized — the SOP fixes the order, making it a pipeline (a workflow, in Chapter 1's terms). QA talking directly to the Product Manager is an imaginable extension the original does not implement."],
+   "gs": {
+    "a": ["pool","e_p1","e_p2","e_p3","e_p4","e_p5"],
+    "d": [],
+    "m": ["e_pa","e_ap","e_pe","e_eq"],
+    "bd": {"pool":"decoupling"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "AutoGen",
+   "t": "AutoGen group chat: a hybrid",
+   "p": "MetaGPT's SOP fixes the order; how can Agents pick the next speaker dynamically?",
+   "b": ["In AutoGen's group chat, several Agents share one conversation. Each round a speaker selector — round-robin or an LLM judging who is best placed — picks the next speaker; every utterance is visible to all.","It is not fully decentralized: a GroupChatManager adjudicates whose turn it is, and that is a control-flow decision. It combines shared conversation history with centralized scheduling, while each Agent keeps its own system prompt and tools."],
+   "gs": {
+    "a": ["pool"],
+    "d": [],
+    "m": ["e_pa","e_ap","e_pe","e_eq","e_qe"],
+    "bd": {"pool":"one public chat"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Swarm",
+   "t": "OpenAI Swarm: control as a baton",
+   "p": "AutoGen still has a central selector deciding whose turn it is.",
+   "b": ["In OpenAI Swarm each Agent has several handoff options and can transfer control to any other Agent at any moment. No central scheduler: routing is distributed into each Agent's own judgment.","Unlike shared-context collaboration, a handoff should send only an explicit task package and artifact references, not the full private trajectory. The risk is cycling — A hands to B, B hands back to A — so protections such as a cap on handoffs are required."],
+   "gs": {
+    "a": ["eng","qa","e_eq","e_qe"],
+    "d": ["e_qe"],
+    "m": ["pool"],
+    "bd": {"qa":"handoff loop?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Handoff",
+   "t": "The minimal handoff protocol",
+   "p": "Agents passing control back and forth can cycle forever, or leak their private trajectories.",
+   "b": ["The handoff turns context isolation into an inspectable interface: the recipient reads the task package and references and gathers evidence as needed.","The budget, visit chain and cycle detection are kept by the runtime and cannot be deleted by any single Agent."],
+   "gs": {
+    "a": ["eng","qa","e_eq"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["handoff = { task_id, sender, recipient, goal, constraints,","            accepted_facts, artifact_refs,","            remaining_budget, visited_agents }","if recipient in handoff.visited_agents: reject(\"cycle\")","elif handoff.remaining_budget &lt;= 0: stop_and_escalate(handoff)","else:","    append(recipient, handoff.visited_agents)","    run_local_agent(handoff)"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Buzzword",
+   "t": "“Agent Swarm” is two different things",
+   "p": "'Agent Swarm' is used for two different architectures.",
+   "b": ["Since 2025 “Agent Swarm” is a cross-vendor buzzword with no single architecture. Kind 1: Swarm-style handoff networks (LangGraph's swarm library, Microsoft Agent Framework's handoff orchestration) — the decentralized pattern.","Kind 2: the manager pattern at scale. Kimi K2.5's Agent Swarm has a main Agent spawn hundreds of parallel sub-agents (limit raised to 300 at GTC 2026) and trains “when to split and into how many” into the model via parallel-Agent RL; K3 continued it and open-sourced the AgentEnv sandbox. Anthropic's research system and Manus's Wide Research are orchestrator-worker stars. Analyze the structure, not the name."],
+   "cv": [null,null,"up to 300"],
+   "gs": {
+    "a": ["pool"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Kind 1: handoff networks","li":["OpenAI Swarm style","LangGraph's swarm library","Microsoft Agent Framework handoff orchestration","= the decentralized pattern"],"t":"bl"},{"h":"Kind 2: manager pattern at scale","li":["Kimi K2.5: hundreds of parallel sub-agents (limit 300 at GTC 2026)","K3: open-sourced the AgentEnv sandbox","Anthropic's research system, Manus's Wide Research: orchestrator-worker stars"],"t":"pu"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Same box",
+   "t": "Peer instances on one machine",
+   "p": "Agents with their own tasks on one machine contend for the same files and the same GPU.",
+   "b": ["Another kind of decentralization: every Agent has its own task, and communication coordinates shared resources rather than dividing labor. Claude Code already lets Agents on the same machine discover each other (list_agents from Chapter 4) and exchange messages.","Two Agents editing the same files negotiate how to resolve the conflict; if the machine has one GPU and both want to train, they coordinate its use. The further evolution is the Agent society (10.6)."],
+   "gs": {
+    "a": ["pm","eng"],
+    "d": [],
+    "m": [],
+    "bd": {"pm":"own task","eng":"own task"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "A2A",
+   "t": "A2A: crossing organizational lines",
+   "p": "Across companies, parameters, files and a bus aren't enough: Agents need discovery, task states and opacity.",
+   "b": ["Within one team, parameters, files and a bus suffice. Across companies you need a standard protocol — as processes needed TCP/IP and DNS beyond the machine. Google's A2A (Agent2Agent, 2025, later donated to the Linux Foundation) has three elements: the Agent Card (published metadata: capabilities, I/O modalities, authentication — a business card for discovery); task lifecycle management (states submitted, in-progress, needs-input, completed, failed; long-running tasks and streaming updates); and opaque collaboration (only tasks and artifacts, never prompts, reasoning or tool internals).","MCP connects Agents to tools; A2A connects Agents to Agents. It does not replace the three mechanisms — it is the layer used across trust boundaries."],
+   "gs": {
+    "a": ["org","e_qo","qa"],
+    "d": [],
+    "m": [],
+    "bd": {"org":"Agent Card"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Agent Card","p":"Published metadata: capabilities, I/O modalities, authentication — a business card for discovery.","t":"bl"},{"h":"Task lifecycle","p":"submitted, in-progress, needs-input, completed, failed; long-running tasks, streaming updates.","t":"te"},{"h":"Opaque collaboration","p":"Only tasks and artifacts — never prompts, reasoning or tool internals.","t":"pu"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: decouple, bound, standardize",
+   "b": ["Decentralization removes the single point of failure and lets roles reach out on their own judgment. MetaGPT shows decoupling via standardized packages and pub/sub; AutoGen mixes shared chat with central selection; Swarm passes control like a baton, guarded by runtime-held budgets and cycle checks.","Across organizations, A2A provides discovery, task states and opacity."],
+   "key": "Hand off task packages and artifact paths — never private chains of thought — and let the runtime own budgets and cycle detection.",
+   "gs": {
+    "a": ["pm","arc","pjm","eng","qa","pool","org"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Manager crash: largest single point of failure","Remove the central controller (choreography)"],["Roles need a common protocol","MetaGPT: SOP + standardized handoff packages"],["Publishers coupled to consumers","Message pool + subscriptions"],["Fixed order is rigid","AutoGen group chat (central selector remains)"],["Central selector remains","Swarm: control passed like a baton"],["Handoff cycles, leaked trajectories","Task package + runtime-held budget, cycle check"],["'Agent Swarm' is ambiguous","Analyze the structure, not the name"],["Crossing trust boundaries","A2A: Agent Card, task lifecycle, opacity"]]
+   }
+  }
+ ]
+}

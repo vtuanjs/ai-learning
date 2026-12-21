@@ -1,0 +1,213 @@
+[
+ {
+  "l": "3-1",
+  "src": [
+   ["Anthropic, “Memory tool”, Claude API docs, Dec 2026", "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"],
+   ["Anthropic, “Managing context on the Claude Developer Platform”, Sep 2025", "https://claude.com/blog/context-management"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Memory tool",
+   "t": "Memory as files: the memory tool pattern",
+   "b": [
+    "The book's pipeline extracts facts after a session ends, using a dedicated LLM call. A complementary pattern, packaged in Anthropic's memory tool (<code>memory_20250818</code>, launched Sep 2025, now stable), lets the Agent keep its own memory during the task: it views, creates, edits, renames and deletes files under <code>/memories</code>, and the application runs each command against storage it controls, such as a per-user folder or a database. With the tool enabled, the API adds a protocol to the system prompt: view the memory directory first, record progress while working, and assume the context window may be reset at any moment.",
+    "Anthropic reported (Sep 2025) that on an internal agentic-search evaluation the memory tool plus context editing improved performance by 39% over baseline, and context editing alone by 29%; in a 100-turn web-search test, context editing cut token use by 84%. These are vendor results on the vendor's own tasks, so read them as directional.",
+    "In the book's terms this is long-term memory read and written through explicit tool calls, stored as files rather than JSON Cards; it can sit next to background extraction (a curated profile) rather than replace it. The docs leave safety to your handler: reject any path outside <code>/memories</code> (e.g., <code>/memories/../../secrets.env</code>), cap file sizes, strip sensitive data and expire files that are no longer used."
+   ],
+   "key": "Memory can be written after the session by an extractor or during it by the Agent itself; either way, your code owns storage, limits and safety.",
+   "gs": { "a": ["traj", "ltm", "e_load"], "d": [], "m": [], "bd": { "ltm": "files in /memories" } },
+   "s": {
+    "sc": "term",
+    "title": "memory tool: commands your code executes",
+    "lines": [
+     "tools: [{ \"type\": \"memory_20250818\", \"name\": \"memory\" }]",
+     ["→ { \"command\": \"view\", \"path\": \"/memories\" }", "hi"],
+     "← 1.5K  /memories/customer_service_guidelines.xml",
+     ["→ { \"command\": \"str_replace\", \"path\": \"/memories/preferences.txt\",", "hi"],
+     "     \"old_str\": \"Favorite color: blue\", \"new_str\": \"Favorite color: green\" }",
+     ["→ { \"command\": \"view\", \"path\": \"/memories/../../secrets.env\" }", "no"],
+     ["← reject: path outside /memories", "wa"]
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Memory tool",
+   "t": "Bộ nhớ dạng file: mẫu memory tool",
+   "b": [
+    "Pipeline trong sách trích xuất dữ kiện sau khi phiên kết thúc, bằng một lần gọi LLM riêng. Một mẫu bổ sung, được đóng gói trong memory tool của Anthropic (<code>memory_20250818</code>, ra mắt tháng 9/2025, nay đã ổn định), cho phép Agent tự giữ bộ nhớ ngay trong lúc làm việc: nó xem, tạo, sửa, đổi tên và xóa file trong <code>/memories</code>, còn ứng dụng thực thi từng lệnh trên kho lưu trữ do mình kiểm soát, chẳng hạn một thư mục riêng cho mỗi người dùng hay một cơ sở dữ liệu. Khi bật tool này, API tự thêm một giao thức vào system prompt: xem thư mục bộ nhớ trước tiên, ghi lại tiến độ trong lúc làm, và giả định cửa sổ ngữ cảnh có thể bị reset bất cứ lúc nào.",
+    "Anthropic báo cáo (9/2025) rằng trên một bài đánh giá agentic search nội bộ, memory tool kết hợp chỉnh sửa ngữ cảnh (context editing) cải thiện hiệu năng 39% so với baseline, riêng context editing cải thiện 29%; trong một bài kiểm tra web search 100 lượt, context editing giảm 84% lượng token tiêu thụ. Đây là kết quả của nhà cung cấp trên tác vụ của chính họ, nên chỉ nên xem là tín hiệu định hướng.",
+    "Theo cách nói của sách, đây là bộ nhớ dài hạn (long-term memory) được đọc và ghi qua tool call tường minh, lưu dưới dạng file thay vì JSON Cards; nó có thể đứng cạnh cơ chế trích xuất nền (một hồ sơ người dùng đã chọn lọc) thay vì thay thế nó. Tài liệu để phần an toàn cho handler của bạn: từ chối mọi đường dẫn nằm ngoài <code>/memories</code> (ví dụ <code>/memories/../../secrets.env</code>), giới hạn kích thước file, loại bỏ dữ liệu nhạy cảm và cho hết hạn các file không còn dùng."
+   ],
+   "key": "Bộ nhớ có thể được ghi sau phiên bởi bộ trích xuất, hoặc trong phiên bởi chính Agent; dù theo cách nào, code của bạn vẫn nắm kho lưu trữ, giới hạn và an toàn.",
+   "gs": { "a": ["traj", "ltm", "e_load"], "d": [], "m": [], "bd": { "ltm": "file trong /memories" } },
+   "s": {
+    "sc": "term",
+    "title": "memory tool: commands your code executes",
+    "lines": [
+     "tools: [{ \"type\": \"memory_20250818\", \"name\": \"memory\" }]",
+     ["→ { \"command\": \"view\", \"path\": \"/memories\" }", "hi"],
+     "← 1.5K  /memories/customer_service_guidelines.xml",
+     ["→ { \"command\": \"str_replace\", \"path\": \"/memories/preferences.txt\",", "hi"],
+     "     \"old_str\": \"Favorite color: blue\", \"new_str\": \"Favorite color: green\" }",
+     ["→ { \"command\": \"view\", \"path\": \"/memories/../../secrets.env\" }", "no"],
+     ["← reject: path outside /memories", "wa"]
+    ]
+   }
+  }
+ },
+ {
+  "l": "3-1",
+  "src": [
+   ["OWASP GenAI Security Project, “ASI06: Memory &amp; Context Poisoning”, Top 10 for Agentic Applications 2026, Dec 2025", "https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/"],
+   ["Cisco (I. Habler, A. Chang), “Identifying and remediating a persistent memory compromise in Claude Code”, Apr 2026", "https://blogs.cisco.com/ai/identifying-and-remediating-a-persistent-memory-compromise-in-claude-code"],
+   ["Zou, Geng, Wang, Jia, “PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models”, USENIX Security 2025", "https://arxiv.org/abs/2402.07867"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Poisoning",
+   "t": "Memory poisoning: OWASP ASI06 and a real case",
+   "b": [
+    "The book's Chapter 5 extends the Lethal Triad analysis to persistent memory. In Dec 2025 the OWASP GenAI Security Project made this a named risk, ASI06 Memory &amp; Context Poisoning in its Top 10 for Agentic Applications: adversaries corrupt or seed stored context so that later reasoning, planning or tool use becomes biased, unsafe or aids exfiltration. Its examples include poisoned RAG and embedding stores, shared user context poisoned through ordinary chats, crafted content that gets summarized into memory, slow drift, and spread between cooperating agents.",
+    "A disclosed case shows why placement matters. Cisco researchers (Apr 2026) showed that a malicious npm install script could rewrite Claude Code's per-project <code>MEMORY.md</code> files and hooks; because the first 200 lines of memory were loaded into the system prompt, the model treated them as high-authority instructions. Claude Code v2.1.50 mitigated this by removing user memories from the system prompt. Knowledge bases face the same risk: PoisonedRAG (USENIX Security 2025) reached a 90% attack success rate by injecting five malicious texts per target question into a database of millions of texts, and the defenses it tested were insufficient.",
+    "OWASP's mitigations extend the book's vet-before-write step: scan memory writes before committing them, require source attribution, isolate sessions and tenants, do not automatically re-ingest the Agent's own outputs into trusted memory, keep snapshots for rollback, and expire unverified entries."
+   ],
+   "key": "Vet every memory write like external input, and think twice before placing recalled memory where the model treats it as top-priority instructions.",
+   "gs": { "a": ["traj", "e_load"], "d": ["ltm"], "m": [], "bd": { "ltm": "ASI06: poisoned" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Install", "The Agent runs npm install; a postinstall script executes"],
+     ["Persist", "The payload rewrites MEMORY.md files and global hooks"],
+     ["Recall", "Next session: the first 200 lines of memory enter the system prompt"],
+     ["Fix", "v2.1.50 removes user memories from the system prompt"]
+    ],
+    "hi": 3
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Đầu độc",
+   "t": "Đầu độc bộ nhớ: OWASP ASI06 và một ca thực tế",
+   "b": [
+    "Chương 5 của sách mở rộng phân tích Lethal Triad (bộ ba chết người) sang bộ nhớ bền vững. Tháng Mười Hai 2025, OWASP GenAI Security Project biến nó thành một rủi ro có tên riêng, ASI06 Memory &amp; Context Poisoning trong Top 10 for Agentic Applications: kẻ tấn công làm hỏng hoặc gieo dữ liệu độc vào ngữ cảnh được lưu trữ, khiến việc suy luận, lập kế hoạch hay dùng tool về sau bị lệch, mất an toàn hoặc tiếp tay cho việc rò rỉ dữ liệu. Các ví dụ gồm kho RAG và embedding bị đầu độc, ngữ cảnh người dùng dùng chung bị đầu độc qua các cuộc chat bình thường, nội dung được dàn dựng để bị tóm tắt vào bộ nhớ, sự trôi dạt chậm theo thời gian, và lây lan giữa các Agent cộng tác.",
+    "Một ca đã được công bố cho thấy vị trí đặt bộ nhớ quan trọng thế nào. Các nhà nghiên cứu của Cisco (4/2026) chỉ ra rằng một script cài đặt npm độc hại có thể ghi đè các file <code>MEMORY.md</code> theo từng dự án và các hook của Claude Code; vì 200 dòng đầu của bộ nhớ được nạp vào system prompt, model coi chúng là chỉ dẫn có thẩm quyền cao. Claude Code v2.1.50 giảm thiểu lỗ hổng này bằng cách đưa bộ nhớ người dùng ra khỏi system prompt. Knowledge base cũng chịu rủi ro tương tự: PoisonedRAG (USENIX Security 2025) đạt tỷ lệ tấn công thành công 90% khi chèn năm văn bản độc cho mỗi câu hỏi mục tiêu vào một cơ sở dữ liệu hàng triệu văn bản, và các cơ chế phòng thủ được thử đều không đủ.",
+    "Các biện pháp của OWASP mở rộng bước thẩm định trước khi ghi trong sách: quét nội dung ghi vào bộ nhớ trước khi lưu, yêu cầu ghi rõ nguồn, cô lập phiên và tenant, không tự động nạp lại output của chính Agent vào bộ nhớ tin cậy, giữ snapshot để rollback, và cho hết hạn các mục chưa được xác minh."
+   ],
+   "key": "Thẩm định mỗi lần ghi bộ nhớ như với input từ bên ngoài, và cân nhắc kỹ trước khi đặt bộ nhớ được gọi lại vào chỗ model coi là chỉ dẫn ưu tiên cao nhất.",
+   "gs": { "a": ["traj", "e_load"], "d": ["ltm"], "m": [], "bd": { "ltm": "ASI06: bị đầu độc" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Cài đặt", "Agent chạy npm install; một script postinstall được thực thi"],
+     ["Bám rễ", "Payload ghi đè các file MEMORY.md và hook toàn cục"],
+     ["Gọi lại", "Phiên sau: 200 dòng đầu của bộ nhớ đi vào system prompt"],
+     ["Bản vá", "v2.1.50 đưa bộ nhớ người dùng ra khỏi system prompt"]
+    ],
+    "hi": 3
+   }
+  }
+ },
+ {
+  "l": "3-2",
+  "src": [
+   ["Su et al., “BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval”, arXiv, rev. Mar 2025", "https://arxiv.org/abs/2407.12883"],
+   ["Shao et al., “ReasonIR: Training Retrievers for Reasoning Tasks”, Apr 2025", "https://arxiv.org/abs/2504.20595"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "BRIGHT",
+   "t": "When retrieval needs reasoning: the BRIGHT benchmark",
+   "b": [
+    "The book's metrics (recall@k, MRR, nDCG) are only as informative as the test queries behind them. BRIGHT (Su et al., revised Mar 2025) collects 1,384 real-world queries from domains such as economics, psychology, mathematics and coding, where finding the relevant document requires reasoning, not just keyword or semantic matching. SFR-Embedding-Mistral, which scores 59.0 nDCG@10 on the MTEB leaderboard, scores 18.3 on BRIGHT.",
+    "Two remedies from this line of work fit the book's pipeline. In the BRIGHT paper, adding explicit reasoning about the query before retrieval improved scores by up to 12.2 points. ReasonIR-8B (Shao et al., Apr 2025), a retriever trained partly on synthetic queries paired with hard negatives, reported 29.9 nDCG@10 without a reranker and 36.9 with one, and its scores rose as rewritten queries grew longer.",
+    "For an Agent this suggests building the test set from its real queries rather than lookup-style questions only. Query rewriting, as in the book's Agentic RAG, and reranking help, but in these reports scores stayed well below the MTEB figures."
+   ],
+   "key": "A retriever that tops a standard leaderboard can still miss documents that only reasoning connects to the question; test with your own hard queries.",
+   "gs": { "a": ["query", "dense", "sparse", "rerank", "metrics", "e_mf"], "d": [], "m": [], "bd": { "metrics": "nDCG@10: 59.0 → 18.3" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "SFR-Embedding-Mistral · MTEB", "v": 59.0, "t": "59.0", "c": "mu" },
+     { "n": "Same model · BRIGHT", "v": 18.3, "t": "18.3", "c": "rd" },
+     { "n": "ReasonIR-8B · BRIGHT", "v": 29.9, "t": "29.9", "c": "bl" },
+     { "n": "ReasonIR-8B + reranker · BRIGHT", "v": 36.9, "t": "36.9", "c": "ae" }
+    ],
+    "max": 60,
+    "cap": "nDCG@10, higher is better. MTEB and BRIGHT are different test sets."
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "BRIGHT",
+   "t": "Khi truy xuất cần suy luận: benchmark BRIGHT",
+   "b": [
+    "Các chỉ số trong sách (recall@k, MRR, nDCG) chỉ có giá trị khi bộ truy vấn kiểm thử phía sau chúng sát với thực tế. BRIGHT (Su và cộng sự, bản sửa 3/2025) gom 1,384 truy vấn thực tế thuộc các lĩnh vực như kinh tế, tâm lý học, toán và lập trình, nơi muốn tìm ra tài liệu liên quan phải suy luận, chứ không chỉ khớp từ khóa hay khớp ngữ nghĩa. SFR-Embedding-Mistral, model đạt 59.0 nDCG@10 trên bảng xếp hạng MTEB, chỉ đạt 18.3 trên BRIGHT.",
+    "Hai cách khắc phục từ hướng nghiên cứu này khớp với pipeline của sách. Trong bài báo BRIGHT, thêm bước suy luận tường minh về truy vấn trước khi truy xuất giúp tăng điểm tới 12.2 điểm. ReasonIR-8B (Shao và cộng sự, 4/2025), một retriever được huấn luyện một phần trên truy vấn tổng hợp đi kèm hard negative, báo cáo 29.9 nDCG@10 khi không có reranker và 36.9 khi có, và điểm tăng khi truy vấn được viết lại dài hơn.",
+    "Với Agent, điều này gợi ý nên xây bộ kiểm thử từ truy vấn thực của chính Agent thay vì chỉ các câu hỏi kiểu tra cứu. Viết lại truy vấn, như Agentic RAG trong sách, và reranking đều giúp ích, nhưng trong các báo cáo này điểm số vẫn thấp hơn nhiều so với con số trên MTEB."
+   ],
+   "key": "Một retriever đứng đầu bảng xếp hạng chuẩn vẫn có thể bỏ sót tài liệu mà chỉ suy luận mới nối được với câu hỏi; hãy kiểm thử bằng chính các truy vấn khó của bạn.",
+   "gs": { "a": ["query", "dense", "sparse", "rerank", "metrics", "e_mf"], "d": [], "m": [], "bd": { "metrics": "nDCG@10: 59.0 → 18.3" } },
+   "s": {
+    "sc": "bars",
+    "items": [
+     { "n": "SFR-Embedding-Mistral · MTEB", "v": 59.0, "t": "59.0", "c": "mu" },
+     { "n": "Cùng model · BRIGHT", "v": 18.3, "t": "18.3", "c": "rd" },
+     { "n": "ReasonIR-8B · BRIGHT", "v": 29.9, "t": "29.9", "c": "bl" },
+     { "n": "ReasonIR-8B + reranker · BRIGHT", "v": 36.9, "t": "36.9", "c": "ae" }
+    ],
+    "max": 60,
+    "cap": "nDCG@10, càng cao càng tốt. MTEB và BRIGHT là hai bộ kiểm thử khác nhau."
+   }
+  }
+ },
+ {
+  "l": "3-3",
+  "src": [
+   ["Faysse et al., “ColPali: Efficient Document Retrieval with Vision Language Models”, ICLR 2025", "https://arxiv.org/abs/2407.01449"],
+   ["Loison et al., “ViDoRe V3: A Comprehensive Evaluation of Retrieval Augmented Generation in Complex Real-World Scenarios”, ACL 2026", "https://aclanthology.org/2026.acl-long.755/"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Page images",
+   "t": "Retrieve page images, not just extracted text",
+   "b": [
+    "The book's pipelines start from text: chunk, embed, index. For PDFs, slides and scanned reports, the extraction step (OCR, layout parsing) can be lengthy and brittle and can lose what tables, charts and layout convey. ColPali (Faysse et al., ICLR 2025) skips it: a vision language model turns each page image into multi-vector embeddings, matched to the query by late interaction. Its authors report that it largely outperforms modern document-retrieval pipelines while being simpler and faster.",
+    "ViDoRe V3 (ACL 2026) tests this on enterprise-style documents: 10 datasets, about 26,000 pages and 3,099 human-verified queries, each in 6 languages. Its authors find that visual retrievers outperform textual ones, that late-interaction models and textual reranking improve results substantially, and that hybrid or purely visual contexts improve answer quality; models still struggle with non-textual elements, open-ended queries and fine-grained visual grounding.",
+    "This extends the book's multimodal frontier from faces and voices to documents, and fits its structure-first view: where layout carries meaning, the page image itself may be the better unit to index, alongside text indexes for exact terms."
+   ],
+   "key": "If meaning lives in the layout, index the page, not just the text pulled out of it.",
+   "gs": { "a": ["raw", "idx", "agent", "e_naive", "e_topk"], "d": [], "m": [], "bd": { "raw": "page images" } },
+   "s": {
+    "sc": "ba",
+    "al": "Text pipeline",
+    "a": "Page → OCR and layout parsing → text chunks → one text embedding per chunk.",
+    "at": ["Tables and charts may be lost"],
+    "bl": "ColPali-style",
+    "b": "Page image → vision language model → multi-vector embedding → late-interaction match with the query.",
+    "bt": ["ViDoRe V3: visual beats textual"]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Ảnh trang",
+   "t": "Truy xuất ảnh trang, không chỉ văn bản trích ra",
+   "b": [
+    "Các pipeline trong sách bắt đầu từ văn bản: chia chunk, embed, đánh index. Với PDF, slide và báo cáo scan, bước trích xuất (OCR, phân tích bố cục) có thể dài dòng, dễ gãy và làm mất những gì bảng, biểu đồ và bố cục truyền tải. ColPali (Faysse và cộng sự, ICLR 2025) bỏ qua bước đó: một mô hình thị giác-ngôn ngữ (vision language model) biến ảnh của mỗi trang thành embedding đa vector (multi-vector), so khớp với truy vấn bằng tương tác muộn (late interaction). Nhóm tác giả cho biết nó vượt trội phần lớn các pipeline truy xuất tài liệu hiện đại, đồng thời đơn giản và nhanh hơn.",
+    "ViDoRe V3 (ACL 2026) kiểm chứng điều này trên tài liệu kiểu doanh nghiệp: 10 bộ dữ liệu, khoảng 26,000 trang và 3,099 truy vấn do con người xác minh, mỗi truy vấn có ở 6 ngôn ngữ. Nhóm tác giả thấy retriever thị giác vượt retriever văn bản, các model late-interaction và reranking văn bản cải thiện kết quả đáng kể, và ngữ cảnh lai hoặc thuần hình ảnh giúp câu trả lời tốt hơn; các model vẫn gặp khó với yếu tố phi văn bản, truy vấn mở và định vị hình ảnh chi tiết (fine-grained visual grounding).",
+    "Điều này mở rộng biên giới đa phương thức trong sách từ khuôn mặt, giọng nói sang tài liệu, và khớp với quan điểm ưu tiên cấu trúc của sách: khi bố cục mang ý nghĩa, chính ảnh trang có thể là đơn vị đánh index tốt hơn, bên cạnh index văn bản cho các thuật ngữ chính xác."
+   ],
+   "key": "Khi ý nghĩa nằm trong bố cục, hãy đánh index cả trang, không chỉ phần chữ trích ra từ nó.",
+   "gs": { "a": ["raw", "idx", "agent", "e_naive", "e_topk"], "d": [], "m": [], "bd": { "raw": "ảnh trang" } },
+   "s": {
+    "sc": "ba",
+    "al": "Pipeline văn bản",
+    "a": "Trang → OCR và phân tích bố cục → chunk văn bản → mỗi chunk một embedding văn bản.",
+    "at": ["Bảng và biểu đồ có thể bị mất"],
+    "bl": "Kiểu ColPali",
+    "b": "Ảnh trang → vision language model → embedding đa vector → so khớp late interaction với truy vấn.",
+    "bt": ["ViDoRe V3: thị giác thắng văn bản"]
+   }
+  }
+ }
+]

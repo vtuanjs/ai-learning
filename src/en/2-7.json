@@ -1,0 +1,219 @@
+{
+ "id": "2-7",
+ "m": 2,
+ "t": "Context Compression Strategies",
+ "sub": "Compression isn't just about fitting the window: distilled knowledge is easier to use than raw text.",
+ "min": 16,
+ "lv": "Advanced",
+ "pg": "88-94",
+ "chips": [["Tokens used","40,157"],["Token reduction","76%"],["Iterations","7"],["Adaptive trigger","80%"]],
+ "learn": ["The three motivations for compression: length/cost, reasoning quality, context anxiety","Why aggregation needs distillation (pet store cats) and what context rot is","How compression coexists with the KV Cache and with prefix-bound thinking","Results of six strategies in Experiment 2-10 and a five-layer production design","Design principles, and why sub-agent isolation can beat compression"],
+ "gt": {
+  "n": {
+   "trig": ["Budget check","80% of window"],
+   "raw": ["Tool results","~52K chars each"],
+   "disk": ["Disk store","preview only"],
+   "comp": ["Compressor\nLLM","near main capability"],
+   "query": ["Query +\ncontext","task awareness"],
+   "summ": ["Summary","+ source citations"],
+   "main": ["Main Agent","128K window"],
+   "sub": ["Sub-agent","isolated context"]
+  },
+  "e": {
+   "e_raw": "batch",
+   "e_q": "given query",
+   "e_sm": "replaces raw",
+   "e_trig": "trigger",
+   "e_disk": "offload",
+   "e_del": "delegate",
+   "e_back": "~few hundred tok"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Experiment 2-10: without compression, fail",
+   "b": ["Task: track the employment status of OpenAI co-founders. Model: Kimi K3 (native ~1M tokens), deliberately limited to a 128K window.","Strategy 1, no compression: 7 tool calls returned ~367,000 characters (~52,000 each). By iteration 5 the context passed the 128K limit (~165,000 tokens), overflow protection fired, and the task failed."],
+   "cv": ["166,043","0%","5 ✗",null],
+   "gs": {
+    "a": ["raw","main"],
+    "d": ["main"],
+    "m": [],
+    "bd": {"raw":"367K chars"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Why",
+   "t": "Three reasons to compress",
+   "p": "Is overflow the only reason to compress, or does raw context hurt even when it fits?",
+   "b": ["Length and cost: windows are limited (e.g., 128K), tool results run to tens of thousands of characters, and a few rounds can fill the window. More tokens also mean higher cost and latency.","Reasoning quality: even if it fits, a dozen raw search results scattered through context disperse attention; a structured summary ('Known so far: A is…, B is…, still missing C') is more usable. Context anxiety: a model that thinks its window is nearly full may wrap up early, so compressing well before the limit can improve decisions."],
+   "gs": {
+    "a": ["raw","main"],
+    "d": [],
+    "m": [],
+    "bd": {"main":"window filling"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Length and cost","p":"Windows are limited (e.g., 128K); a few rounds of large tool results can fill them. More tokens, more cost and latency.","t":"or"},{"h":"Reasoning quality","p":"Raw results scattered through context disperse attention; a structured summary is more usable.","t":"bl"},{"h":"Context anxiety","p":"A model that thinks its window is nearly full may wrap up early.","t":"pu"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Cats",
+   "t": "Retrieval, not reasoning: the pet store",
+   "p": "Aggregating over raw records forces the model to recount from scratch every time it is asked.",
+   "b": ["A log lists 100 cages: 'Cage 1: Black cat. Cage 2: White cat…' (90 black, 10 white). Without chain of thought, 'Which cat is in cage 37?' is easy (lookup), but 'How many black cats?' is hard: aggregation requires traversing everything and keeping a count.","CoT can count, but restarts from scratch each time it's asked. Writing 'Current statistics: 90 black cats, 10 white cats' once turns a reasoning task into a retrieval. The status bar adds computed conclusions; compression replaces bloated raw records with them."],
+   "key": "Compression turns conclusions that require reasoning into knowledge that can be retrieved directly.",
+   "gs": {
+    "a": ["raw","main"],
+    "d": [],
+    "m": [],
+    "bd": {"raw":"90 black / 10 white?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Rot",
+   "t": "Context rot: it fits but can't be found",
+   "p": "Even when everything fits, key facts get lost among irrelevant content.",
+   "b": ["Overflow means 'cannot fit anymore'; context rot means 'fits but cannot be found'. It's more insidious: the Agent looks fine while decision quality quietly degrades, missing key facts or re-solving solved problems. Attention spreads thinner; irrelevant content dominates. Like finding one book in a library full of irrelevant ones.","In-context learning acts like temporary customization (similar to a small training session without changing weights), which is why few-shot works, and why it doesn't carry over to the next session."],
+   "key": "Don't make the model search passively through raw material; provide refined, structured knowledge.",
+   "gs": {
+    "a": ["main"],
+    "d": [],
+    "m": [],
+    "bd": {"main":"rot: quietly worse"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "vs Cache",
+   "t": "Compression and the KV Cache",
+   "p": "Replacing old messages with summaries changes the context, which can invalidate the cache and preserved thinking.",
+   "b": ["Compression happens between API calls when the framework preprocesses the message list. System prompt and tools are never touched. Replacing a tool result with a summary invalidates the cache after that point only. It's a conscious trade: without compression the task fails outright.","So compress in batches when nearing a threshold, not every round. If thinking is bound to the prefix, 'summarize old turns, keep recent verbatim' invalidates the retained thinking. Anthropic recommends compressing the whole session into one summary (no old thinking), or server-side compaction, which doesn't count as a prefix change."],
+   "ch": [["+","Threshold-triggered batch compression"]],
+   "gs": {
+    "a": ["trig","e_trig","raw"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Naive",
+   "t": "Non-task-aware summaries",
+   "p": "Do generic summaries, one per result or one combined, solve the overflow?",
+   "b": ["Strategy 2, individual summaries: 2-3 paragraphs per result, 10.9% compression ratio (compressed/original), success in 12 iterations with 276,608 tokens. Problem: fragmentation, with pages repeating the same event.","Strategy 3, combined summary: everything merged, 4.3% ratio, 10 iterations, 93,449 tokens; very long input must be truncated, losing the tail. Both lack semantic understanding of relevance."],
+   "ch": [["+","Generic compressor"]],
+   "cv": ["93,449","—","10",null],
+   "gs": {
+    "a": ["raw","e_raw","comp","e_cs","summ","e_sm","main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Ctx-aware",
+   "t": "Context-aware compression wins",
+   "p": "Generic summaries don't know what the task needs, so they fragment or truncate.",
+   "b": ["Strategy 4 feeds 'Given the search query: {query}' and 'Current context: {context}' into the compression prompt so summaries are targeted. Result: 7 iterations, 40,157 tokens, ~3.0% ratio, 76% fewer tokens than no compression, tied for fewest iterations.","In one instance ~150K characters became ~2K while keeping what later steps needed: founder names and position changes."],
+   "key": "Incorporate query intent and existing knowledge into every compression decision.",
+   "ch": [["+","Query + current context steer compression"]],
+   "cv": ["40,157","76%","7",null],
+   "gs": {
+    "a": ["query","e_q","comp","e_cs","summ","e_sm","main"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"bars","items":[{"n":"1 No compression","v":166043,"t":"166,043 ✗","c":"rd"},{"n":"2 Individual summary","v":276608,"t":"276,608","c":"mu"},{"n":"3 Combined summary","v":93449,"t":"93,449","c":"mu"},{"n":"4 Context-aware","v":40157,"t":"40,157","c":"ae"},{"n":"5 + Citations","v":222992,"t":"222,992","c":"mu"},{"n":"6 Adaptive window","v":174601,"t":"174,601","c":"mu"}],"max":280000,"hi":3,"cap":"Total tokens used in Experiment 2-10; strategy 1 failed, all others succeeded"}
+  },
+  {
+   "k": "Example",
+   "sh": "Variants",
+   "t": "Citations and adaptive windowing",
+   "p": "Summaries lose the way back to sources, and compressing every round throws away raw detail early.",
+   "b": ["Strategy 5 adds a source URL to each fact: lossy content, but a lossless index back to the original (222,992 tokens, 4.1%, 10 iterations).","Strategy 6, adaptive window: compress only when prompt tokens exceed 80% of the window (e.g., past 102,400 tokens, compress all 10 uncompressed tool messages at once), and mark them [COMPRESSED] to avoid reprocessing. 174,601 tokens, 7 iterations, with full raw information early on."],
+   "cv": ["174,601","—","7","80%"],
+   "gs": {
+    "a": ["trig","e_trig","raw","summ"],
+    "d": [],
+    "m": [],
+    "bd": {"summ":"+ URLs","trig":"102,400 tok"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "5 layers",
+   "t": "Production: five-layer compression",
+   "p": "In production, different kinds of information stay useful for very different lengths of time.",
+   "b": ["Modeled on Claude Code: (1) Tool result budget: large outputs go to disk, the model sees a preview; decisions frozen for cache consistency. (2) Direct noise deletion: drop low-value content without summarizing. (3) API-level micro-compression: the server removes specific tool results (cache after that point rebuilt, so use near overflow).","(4) Archival summarization, round by round like git log rather than git squash. (5) Full LLM compression as last resort: try session memory first, and use a circuit breaker for consecutive failures, since many sessions loop on failed compression."],
+   "key": "Match the compression method to how long each kind of information stays useful.",
+   "ch": [["+","Disk offload with previews"]],
+   "gs": {
+    "a": ["raw","e_disk","disk","comp","summ"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"layers","items":[["1 Tool result budget","Large outputs on disk, preview only; decisions frozen"],["2 Direct noise deletion","Drop low-value content without summarizing"],["3 API-level micro-compression","Server removes specific tool results; use near overflow"],["4 Archival summarization","Round by round, like git log, not git squash"],["5 Full LLM compression","Last resort: session memory first, circuit breaker"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Principles",
+   "t": "Four design principles",
+   "p": "Compression easily drops dates, names, early decisions, reasons behind constraints and failed paths.",
+   "b": ["Non-uniform value: decision points (personnel lists) &gt; supporting evidence (news details) &gt; noise (nav bars, footer ads). Semantic integrity: 'Sutskever left OpenAI in May 2024' must not become 'Sutskever left'. Task relevance: same content compresses differently for 'find the founders' vs 'learn their background'. Compression is understanding: the compressor should be close to the main model.","Compression most easily loses early architectural decisions, reasons behind constraints and failed paths, so the Agent should save progress in documents, not only in its execution history."],
+   "gs": {
+    "a": ["comp","query","summ"],
+    "d": [],
+    "m": [],
+    "bd": {"comp":"keep dates & names"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Sub-agent",
+   "t": "Isolation over compression",
+   "p": "Exploration floods the main context with dozens of files before compression can help.",
+   "b": ["Better than removing noise later: keep it out. To 'find the function that handles payment callbacks', a searching main Agent pulls in dozens of files and tens of thousands of tokens. A search sub-agent explores in its own context and returns one conclusion: 'The function is handle_callback in src/payment/callbacks.py, with two other call sites.'","The main context gains just two messages and its KV prefix is untouched. The cost: the sub-agent lacks the main context, so the task description must be self-contained. Claude Code's Task tool and Deep Research retrieval sub-agents use this pattern."],
+   "key": "Compression is a lossy post-hoc remedy; isolation keeps noise out from the start.",
+   "ch": [["+","Sub-agent with isolated context"]],
+   "gs": {
+    "a": ["main","e_del","sub","e_back"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: distill, batch, isolate",
+   "b": ["Compress for length, reasoning quality and context anxiety. Attention retrieves rather than aggregates, and long contexts rot, so give the model distilled knowledge.","Compress between calls in threshold-triggered batches, make it context-aware with citations, layer it in production, preserve decisions/constraints/failures/sources, and prefer sub-agent isolation when exploration would flood the main context."],
+   "gs": {
+    "a": ["trig","raw","disk","comp","query","summ","main","sub"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Raw tool results overflow the window","Compress the context"],["Raw text hurts reasoning even if it fits","Distill: aggregation becomes retrieval"],["Context rot: fits but can't be found","Refined, structured knowledge"],["Compression vs KV Cache and thinking","Batch near threshold; whole-session summary"],["Generic summaries fragment/truncate","Context-aware compression (−76% tokens)"],["Lost sources; raw detail cut too early","Citations and adaptive windowing"],["Info useful for different durations","Five-layer production compression"],["Losing dates, decisions, failures","Four design principles + progress docs"],["Exploration floods main context","Isolate it in a sub-agent"]]
+   }
+  }
+ ]
+}

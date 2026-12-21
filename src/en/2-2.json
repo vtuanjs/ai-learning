@@ -1,0 +1,232 @@
+{
+ "id": "2-2",
+ "m": 2,
+ "t": "How Agents Call LLMs",
+ "sub": "Four message roles, a tools field, and a loop that resends everything every time.",
+ "min": 14,
+ "lv": "Beginner",
+ "pg": "49-60",
+ "chips": [["Message roles","4"],["API calls (Vancouver)","2"],["Local model","0.6B"],["Tokens/sec on M2",">100"]],
+ "learn": ["The four message roles plus the tools field and how they map to Chapter 1's five context components","The full JSON of a two-call tool-use exchange (Vancouver time and weather)","How the Agent core loop is written as a single Python while loop","The 'static prefix + trajectory' layout every later technique builds on"],
+ "gt": {
+  "n": {
+   "user": ["User","time & weather?"],
+   "fw": ["Agent\nFramework","maintains messages"],
+   "tooldefs": ["tools field","static schemas"],
+   "api": ["LLM API","stateless"],
+   "t1": ["Time tool","get_current_time"],
+   "t2": ["Weather tool","get_weather"],
+   "msgs": ["messages[]","grows each round"],
+   "final": ["Final reply","no tool_calls"]
+  },
+  "e": {
+   "e_user": "question",
+   "e_req": "request",
+   "e_resp": "tool_calls",
+   "e_x1": "execute",
+   "e_x2": "execute",
+   "e_app": "append",
+   "e_fin": "text"
+  },
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A question the model can't answer alone",
+   "b": ["The user asks 'What's the current time and weather in Vancouver?'. The model cannot know 'now' or the weather. It has to request tools, and something else has to run them and report the results back.","On top of that, each API call is stateless: the model keeps nothing from the previous call unless the request carries it again. The framework has to turn a stateless text API into a loop of tool requests, executions and new calls."],
+   "key": "The model decides; the framework executes and resends everything.",
+   "gs": {
+    "a": ["user","e_user","fw"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Roles",
+   "t": "The message list and its four roles",
+   "p": "What goes into an API request, and where do the tool definitions live?",
+   "b": ["Chat Completions-style APIs take a message list (messages). Each message has a role: system (developer rules, high priority, usually once at the start), user (end-user input), assistant (previous model outputs, including tool-call requests) and tool (results the framework produced, linked by tool_call_id).","Tool definitions are not messages. They go in a separate top-level tools field. Four roles + the tools field exactly cover Chapter 1's five context components: system prompt, user messages, assistant messages, tool results and tool definitions."],
+   "key": "4 message roles + the tools field = the 5 context components.",
+   "gs": {
+    "a": ["user","fw","tooldefs","e_tools"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Role / field","Contents","Chapter 1 component"],"r":[["system","Developer rules; high priority, usually once at the start","System prompt"],["user","End-user input","User messages"],["assistant","Previous model outputs, including tool-call requests","Assistant messages"],["tool","Tool results from the framework, linked by tool_call_id","Tool results"],["tools field","Declares available tools and their parameters; not a message","Tool definitions"]],"hi":4}
+  },
+  {
+   "k": "Example",
+   "sh": "1 turn",
+   "t": "Single turn: the simplest call",
+   "p": "What does the simplest request look like, and what must it contain when the API keeps no state?",
+   "b": ["With a locally deployed Qwen3-0.6B, the user asks 'Hello, who are you?'. The request holds two messages: a system message with developer rules and a user message. The model returns one assistant message.","This is the most basic pattern, and it already shows the key property: each call is stateless, so the request's message list must contain everything the model needs."],
+   "gs": {
+    "a": ["user","e_user","fw","e_req","api"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"model\": \"Qwen3-0.6B\","," \"messages\": [","  {\"role\": \"system\", \"content\": \"You are a helpful coding assistant...\"},","  {\"role\": \"user\", \"content\": \"Hello, who are you?\"}]}",["// → {\"role\": \"assistant\", \"content\": \"Hi! I'm a coding assistant...\"}","c"]]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Call #1",
+   "t": "First call: question plus tool menu",
+   "p": "The model can't know the time or the weather, so the request must offer it tools.",
+   "b": ["The user asks 'What's the current time and weather in Vancouver?'. The model cannot know 'now' or the weather, so the framework sends system + user messages plus a tools list declaring get_current_time(timezone) and get_weather(city, unit).","That tools list is static metadata registered ahead of time; the same list goes out whether the user asks about weather or booking a flight. A real Agent often declares dozens. The Agent did not pre-split the question into subtasks; that decomposition happens on the model's side."],
+   "gs": {
+    "a": ["tooldefs","e_tools","fw","e_req","api"],
+    "d": [],
+    "m": [],
+    "bd": {"api":"call #1"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "tool_calls",
+   "t": "Model answers with tool_calls, not text",
+   "p": "How does the model ask for actions it cannot perform itself?",
+   "b": ["The response has content: null and two tool_calls: call_abc123 → get_current_time(timezone='America/Vancouver') and call_def456 → get_weather(city='Vancouver', unit='celsius').","This is the central division of labor in Agent architecture: the model decides which tool to call and with what arguments; the framework actually calls APIs, runs code and returns results."],
+   "key": "The model issues call requests; the framework performs the execution.",
+   "gs": {
+    "a": ["api","e_resp","fw"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["\"role\": \"assistant\", \"content\": null,","\"tool_calls\": ["," {\"id\": \"call_abc123\", \"function\": {\"name\": \"get_current_time\",","   \"arguments\": \"{\\\"timezone\\\": \\\"America/Vancouver\\\"}\"}},"," {\"id\": \"call_def456\", \"function\": {\"name\": \"get_weather\",","   \"arguments\": \"{\\\"city\\\": \\\"Vancouver\\\", \\\"unit\\\": \\\"celsius\\\"}\"}}]"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Parallel",
+   "t": "No dependency, so run them in parallel",
+   "p": "Running two independent tool calls one after another adds latency for nothing.",
+   "b": ["Both tools' arguments can be determined up front, and the weather service does not need the time tool's output. So the framework executes the two calls in parallel, cutting latency.","If a later tool's arguments had to come from an earlier tool's result, the model would request it in a subsequent round and the tools would run serially. Note that 'two calls' here means two calls to the model API, not two sequential tool calls."],
+   "ch": [["+","Two tools executed concurrently"]],
+   "gs": {
+    "a": ["fw","e_x1","e_x2","t1","t2"],
+    "d": [],
+    "m": [],
+    "bd": {"t1":"05:18 Sat","t2":"13.2°C clear"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Call #2",
+   "t": "Second call: resend the full history",
+   "p": "The stateless API has forgotten call #1: how does the model see its own decision and the results?",
+   "b": ["The framework sends back the system message, the user message, the first assistant message inserted verbatim, and two tool messages carrying the results.","Three key details: (1) the full history is included because the API is stateless; (2) the assistant message is reinserted verbatim so the model sees its previous decisions; (3) each tool message carries a tool_call_id linking it to its request."],
+   "ch": [["+","assistant + 2 tool messages appended"]],
+   "gs": {
+    "a": ["fw","e_app","msgs","e_req","api"],
+    "d": [],
+    "m": [],
+    "bd": {"api":"call #2"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{\"role\": \"tool\", \"tool_call_id\": \"call_abc123\","," \"content\": \"{\\\"datetime\\\": \\\"2025-09-13T05:18:47\\\", ...}\"},","{\"role\": \"tool\", \"tool_call_id\": \"call_def456\","," \"content\": \"{\\\"temperature\\\": 13.2, \\\"conditions\\\": \\\"clear\\\", \\\"humidity\\\": 93}\"}"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Final",
+   "t": "No tool_calls means stop",
+   "p": "How does the Agent know when to stop calling the model?",
+   "b": ["The model now returns text: 'It's currently 5:18 AM on Saturday, September 13, 2025 in Vancouver. Weather: 13.2°C with clear skies and 93% humidity… you might want to grab a jacket.' No tool_calls, so the Agent stops.","This request → tool call → execution → results → next request cycle is the API-level implementation of the ReAct loop. A follow-up like 'What about Tokyo?' is appended to the history and the cycle repeats."],
+   "gs": {
+    "a": ["api","e_fin","final"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Loop code",
+   "t": "The core loop in code",
+   "p": "The exchange must run as a loop, and an Agent can get stuck repeating the same tool calls forever.",
+   "b": ["One while loop with a single branch: if the model returns tool_calls, execute them, append results and continue; otherwise print the answer and exit. The messages list keeps growing every round.","Production code needs a max_iterations cap: Agents can get stuck repeating the same tool calls forever. One central responsibility of a framework is maintaining this message list."],
+   "gs": {
+    "a": ["fw","e_req","api","e_resp","e_x1","e_x2","e_app","msgs"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["while True:","    r = client.chat.completions.create(model=M, messages=messages, tools=tools)","    msg = r.choices[0].message","    messages.append(msg)","    if not msg.tool_calls:","        print(msg.content); break","    for tc in msg.tool_calls:","        result = execute_tool(tc.function.name, tc.function.arguments)","        messages.append({\"role\": \"tool\", \"tool_call_id\": tc.id, \"content\": result})"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Layout",
+   "t": "Static prefix + growing trajectory",
+   "p": "Which parts of the request stay fixed and which keep growing, and why does that matter later?",
+   "b": ["System prompt and tool definitions stay unchanged throughout the conversation: the static prefix. User messages, model replies and tool results form the trajectory, which grows with each interaction.","This layout underpins everything later: keep the prefix stable for the KV Cache, place current state at the tail, and compress older trajectory segments when the token budget nears."],
+   "key": "Keep the prefix fixed; let the trajectory grow, append state at the tail, and compress old evidence in batches.",
+   "gs": {
+    "a": ["tooldefs","msgs"],
+    "d": [],
+    "m": [],
+    "bd": {"tooldefs":"static prefix","msgs":"trajectory"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["trajectory = load_message_history(session)","status = make_status_message(derive_current_state(trajectory))","if estimated_tokens(prefix, trajectory, status) &gt; budget:","    trajectory = compress_old_evidence(trajectory,","        preserve=[decisions, constraints, failures, citations])","request.messages = [prefix] + trajectory + [status]","request.tools = stable_tools"]
+   }
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 2-1",
+   "t": "Experiment 2-1: a 0.6B model calls tools",
+   "p": "Does reliable tool calling need a huge cloud model?",
+   "b": ["The local_llm_serving project runs a small model behind vLLM or Ollama (OpenAI-compatible). Even a 0.6B model can perform tool calling reliably with sensible prompts, generating over 100 tokens/s on the author's Apple M2.","Raw token streams reveal hidden details: Qwen3 reasons inside &lt;think&gt; tags first, then text, then tool calls, so a UI can switch to a 'reasoning' state and start executing the first tool as soon as its arguments are complete and validated. Changing a few characters at the start of the system prompt visibly slows time to first token (TTFT), a preview of KV Cache."],
+   "key": "Model size matters, but it is not the only factor; on-device Agents are closer than many expect.",
+   "gs": {
+    "a": ["api","t1","t2"],
+    "d": [],
+    "m": [],
+    "bd": {"api":"Qwen3-0.6B"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"0.6B model","p":"Can perform tool calling reliably with sensible prompts","t":"good"},{"h":"&gt;100 tokens/s","p":"On the author's Apple M2: enough for real-time interaction","t":"bl"},{"h":"Output order","p":"&lt;think&gt; reasoning → text reply → tool calls","t":"pu"},{"h":"Prefix change","p":"A few characters changed at the start of the system prompt → slower TTFT","t":"or"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the API skeleton",
+   "b": ["system / user / assistant / tool roles plus the tools field carry all context. The model requests tools; the framework executes them, appends results with matching tool_call_id, and calls again until no tool_calls are returned.","Because the API is stateless, the framework resends everything. The result is a static prefix followed by a growing trajectory, the structure the rest of the chapter optimizes."],
+   "gs": {
+    "a": ["user","fw","tooldefs","api","t1","t2","msgs","final"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Model can't know time or weather","Declare tools in the tools field"],["Where context goes in a request","4 roles + tools field = 5 components"],["Model can't act by itself","tool_calls: model requests, framework runs"],["Independent calls add latency","Execute them in parallel"],["Stateless API forgets call #1","Resend full history, link by tool_call_id"],["When to stop","No tool_calls means final answer"],["Loop may repeat forever","while loop with max_iterations"],["What stays fixed vs grows","Static prefix + growing trajectory"]]
+   }
+  }
+ ]
+}

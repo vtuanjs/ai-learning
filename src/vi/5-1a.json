@@ -1,0 +1,217 @@
+{
+ "id": "5-1a",
+ "m": 5,
+ "t": "Lõi coding của Agent đa năng",
+ "sub": "Bảy tool đơn giản cùng một hệ thống file là lõi của mọi Agent đa năng cho tác vụ mở.",
+ "min": 14,
+ "lv": "Cơ bản",
+ "pg": "156-162",
+ "chips": [["Tool lõi","7"],["Nhóm thao tác","5"],["Giai đoạn workflow","5"],["Trung tâm","File"]],
+ "learn": ["Bảy tool lõi của một Coding Agent cơ bản và vì sao chừng đó là đủ","Vì sao Manus và OpenClaw đặt một Coding Agent cùng hệ thống file làm lõi","Vì sao OpenClaw lưu bộ nhớ trong file Markdown thay vì vector database","Workflow năm giai đoạn của Coding Agent, từ tài liệu dự án tới bàn giao","Khi nào coding là trung tâm kiến trúc và khi nào nó chỉ là một tool"],
+ "gt": {
+  "n": {
+   "gw": ["Gateway\ntin nhắn","WhatsApp · Slack · CLI"],
+   "agent": ["Coding Agent","suy luận + thực thi"],
+   "tools": ["7 tool lõi","interp · bash · file"],
+   "web": ["Deep Research","gọi web · parse"],
+   "cu": ["Computer Use","Playwright DOM"],
+   "fs": ["Hệ thống file","MEMORY.md · SOUL.md"],
+   "doc": ["CLAUDE.md","chỉ dẫn dự án"],
+   "tests": ["Test + Lint","pytest · ruff"]
+  },
+  "e": {
+   "e_ag_tools": "gọi",
+   "e_gw_ag": "yêu cầu",
+   "e_tools_fs": "đọc / ghi",
+   "e_doc_ag": "được chèn",
+   "e_ag_tests": "chạy",
+   "e_tests_ag": "lỗi → sửa"
+  },
+  "g": {"g_caps":"BA NĂNG LỰC"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Tác vụ mở không thể chuẩn bị sẵn tool",
+   "b": ["Agent đa năng nhận các tác vụ mở: nghiên cứu sâu (deep research), tạo nội dung, xử lý dữ liệu. Không thể liệt kê trước các tool nó cần, nên mọi danh sách tool chuyên dụng cố định rồi cũng sẽ cạn.","Ngay cả một yêu cầu nhỏ như “gom mọi comment TODO còn sót, phân loại theo độ ưu tiên và tạo issue” cũng cần duyệt, đọc, sửa, chạy và tìm kiếm. Bộ tool tối thiểu nào bao quát được việc đó, và thứ gì nên nằm ở trung tâm của một hệ thống như vậy?"],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"chưa biết trước tool"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nền tảng",
+   "t": "Coding là năng lực nền tảng",
+   "p": "Năng lực duy nhất nào giúp một Agent xử lý những tác vụ chưa ai liệt kê trước?",
+   "b": ["Sinh code không phải đặc quyền của vài Agent chuyên biệt; mọi Agent đa năng đều nên có. Với các model SOTA hiện nay, năng lực coding cơ bản không cần kiến trúc cầu kỳ.","Lấy tác vụ “gom mọi comment TODO còn sót, phân loại theo độ ưu tiên và tạo issue”. Nó cần năm loại thao tác: duyệt thư mục (ls/glob), đọc code (read), sửa file (edit/write), chạy lệnh (bash) và tìm theo mẫu (grep). Năm nhóm này bao quát gần như mọi hành động cốt lõi của một Coding Agent."],
+   "key": "Agent đa năng cho tác vụ mở = một Coding Agent + một hệ thống file (file system).",
+   "gs": {
+    "a": ["agent","tools","e_ag_tools"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "7 tool",
+   "t": "Bảy tool lõi",
+   "p": "Coding Agent cần những tool cụ thể nào để duyệt, đọc, sửa, chạy và tìm kiếm?",
+   "b": ["1 Code Interpreter (sandbox cô lập để chạy Python), 2 Bash Shell, 3 Read File, 4 Write File (tạo mới hoặc ghi đè toàn bộ), 5 Edit File (sửa một phần, cốt lõi của việc bảo trì code), 6 Glob (tìm file theo mẫu, ví dụ **/*.py), 7 Grep (tìm text bên trong file).","Năm nhóm thao tác ánh xạ tự nhiên sang sáu tool; tool thứ bảy, Code Interpreter, lo phần “thực thi / tính toán” và đôi khi được gộp vào Bash. Các tool này chủ yếu bao quát nhận thức (perception) và thực thi (execution). Cộng tác, sự kiện và giao tiếp với người dùng (các nhóm còn lại ở Chương 4) cần thêm tool."],
+   "ch": [["+","Interpreter · Bash · Read · Write · Edit · Glob · Grep"]],
+   "gs": {
+    "a": ["tools"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"bộ tool tối thiểu"}
+   },
+   "s": {"sc":"table","h":["Thao tác","Tool"],"r":[["Duyệt thư mục","Glob: tìm file theo mẫu (**/*.py)"],["Đọc code","Read File"],["Sửa file","Write File (tạo / ghi đè) · Edit File (sửa một phần)"],["Chạy lệnh","Bash Shell"],["Tìm theo mẫu","Grep: tìm text bên trong file"],["Thực thi / tính toán","Code Interpreter (đôi khi gộp vào Bash)"]],"cap":"Năm nhóm thao tác ứng với sáu tool; tool thứ bảy lo phần thực thi / tính toán."}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Demo TODO",
+   "t": "Hai tool là xong danh sách TODO",
+   "p": "Một tác vụ thật có cần đủ bảy tool không, hay chỉ một shell là làm được mọi việc?",
+   "b": ["Người dùng muốn có danh sách mọi comment TODO. Agent gọi Grep, nhận 3 kết quả, rồi gọi Write để lưu TODO_LIST.md. Chỉ cần hai tool. Nếu tác vụ là “đếm TODO theo từng module và vẽ biểu đồ cột”, nó sẽ dùng thêm Code Interpreter.","Vì sao là bảy mà không phải một? Một tool Bash duy nhất có thể bao quát hầu hết thao tác. OpenAI Codex cực kỳ tinh gọn: shell là điểm vào thực thi tổng quát duy nhất, còn việc sửa file đi qua tool apply_patch có ràng buộc cú pháp, biểu diễn mỗi lần sửa thành một patch có cấu trúc, giảm khả năng sửa nhầm file. Sách tách riêng bảy tool để dễ nắm các năng lực cơ bản."],
+   "gs": {
+    "a": ["agent","tools","e_ag_tools"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"Grep → Write"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Agent → Grep(\"TODO\", glob=\"**/*.py\")","  src/api.py:42: # TODO: add rate limiting","  src/db.py:15: # TODO: migrate to PostgreSQL","  tests/test_api.py:8: # TODO: add edge case tests","Agent → Write(\"TODO_LIST.md\", content=\"...\")","Agent: Done. Found 3 TODO items."]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vì sao là lõi",
+   "t": "Vì sao coding là lõi, không phải hai năng lực kia",
+   "p": "Manus và OpenClaw kết hợp Deep Research, Computer Use và Coding: năng lực nào nên làm lõi?",
+   "b": ["Manus và OpenClaw kết hợp Deep Research, Computer Use và Coding trong một hệ thống. Coding là lõi vì gần như mọi cách tạo nội dung hiệu quả rốt cuộc đều quy về code: file PPT và Word là OOXML, PDF được tạo từ Markdown, HTML hoặc LaTeX, Python lo phân tích và vẽ biểu đồ, và ngay cả chuỗi thao tác GUI thành công cũng có thể lưu lại thành code dùng lại được.","Deep Research có thể dựng từ các web request và phần parse do code điều khiển. Computer Use linh hoạt hơn, nhưng với cùng một thao tác, gọi code hoặc API trực tiếp thường rẻ hơn, nhanh hơn và ổn định hơn."],
+   "key": "Sinh code là nền tảng năng lực hiệu quả nhất, rẻ nhất và dễ tái sử dụng nhất.",
+   "gs": {
+    "a": ["gw","e_gw_ag","agent","e_ag_web","e_ag_cu","web","cu"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Luồng chạy",
+   "t": "Một yêu cầu đi qua hệ thống file",
+   "p": "Bộ nhớ, tool, code và sản phẩm đầu ra khớp với nhau thế nào trong một yêu cầu thật?",
+   "b": ["“Phân tích dữ liệu bán hàng quý trước và lập báo cáo tóm tắt.” 1) Đọc bộ nhớ: MEMORY.md cho biết người dùng thích PDF và dữ liệu nằm trên Google Sheets. 2) Gọi tool: tra Sheets API qua web search và tải dữ liệu bằng code. 3) Viết code: một script pandas + matplotlib. 4) Tạo sản phẩm (artifact): report.pdf và thư mục charts/. 5) Cập nhật bộ nhớ: ghi lại Sheets ID để lần sau khỏi phải hỏi.","Suốt quá trình, hệ thống file là trung tâm: bộ nhớ được đọc từ file, sản phẩm được ghi ra file, và kinh nghiệm cũng được lưu thành file."],
+   "gs": {
+    "a": ["tools","e_tools_fs","fs","e_web_fs"],
+    "d": [],
+    "m": [],
+    "bd": {"fs":"report.pdf"}
+   },
+   "s": {"sc":"tline","items":[["Đọc bộ nhớ","MEMORY.md: thích PDF, dữ liệu ở Google Sheets"],["Gọi tool","Web search tìm Sheets API, tải dữ liệu bằng code"],["Viết code","Script pandas + matplotlib"],["Tạo sản phẩm","report.pdf + charts/"],["Cập nhật bộ nhớ","Ghi lại Sheets ID cho lần sau"]],"hi":"all"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Trung tâm file",
+   "t": "Bộ nhớ Markdown thắng vector DB",
+   "p": "Bộ nhớ dài hạn nên nằm ở đâu để người dùng xem, sửa và quay lui được?",
+   "b": ["OpenClaw lưu bộ nhớ dài hạn (long-term memory) trong MEMORY.md (sự kiện cấp cao, sở thích) cùng các log lưu trữ theo ngày (daily/YYYY-MM-DD.md), còn SOUL.md định nghĩa danh tính và quy tắc hành vi. Điều này có thể nghe ngược đời, nhưng nó hiệu quả: người dùng mở và sửa bộ nhớ trực tiếp (xóa một dòng sai), Markdown giữ thứ tự thời gian và tránh nhầm lẫn thời gian của truy hồi ngữ nghĩa, còn Git cho phép quản lý phiên bản và rollback.","Vì Agent ghi được file, nó có thể cập nhật các sản phẩm bên ngoài của chính mình. Ví dụ, nó biết được một ngân hàng yêu cầu địa chỉ chi nhánh để xác minh danh tính và ghi điều đó lại. Quyết định khi nào một ghi chép như vậy trở thành tri thức đáng tin hay một chương trình vẫn cần thêm quỹ đạo (trajectory) và kiểm chứng (Chương 9)."],
+   "gs": {
+    "a": ["fs"],
+    "d": [],
+    "m": [],
+    "bd": {"fs":"đọc được · Git"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tài liệu",
+   "t": "Workflow ①: tài liệu dự án",
+   "p": "Agent được thả vào một repo lạ không biết lệnh build, phong cách code hay vùng cấm của nó.",
+   "b": ["Như một kỹ sư mới, Agent trước hết dựng một bản đồ tư duy: README, tài liệu kiến trúc, hướng dẫn cho developer. Nếu thiếu tài liệu chính, nó xem xét các module, abstraction và phụ thuộc rồi phác thảo tổng quan kiến trúc, hướng dẫn thư mục và cách chạy test. Làm cho tri thức dự án trở nên tường minh là điều kiện tiên quyết để cộng tác hiệu quả.","File chỉ dẫn dự án (CLAUDE.md, AGENTS.md, .cursorrules) được tự động chèn vào mỗi phiên như system prompt cấp dự án: lệnh build (“dùng pnpm test thay vì npm test”), phong cách (“tránh kiểu any”), vùng cấm (“không sửa migrations/”). Chúng là prefix ổn định rẻ nhất và thân thiện với KV cache. SOUL.md định nghĩa Agent là ai; file chỉ dẫn định nghĩa cách làm việc trong dự án này."],
+   "key": "Phép thử mức sẵn sàng cho AI: một người mới làm việc từ xa có thể bắt đầu làm chỉ với repo và tài liệu của nó không?",
+   "gs": {
+    "a": ["doc","e_doc_ag","agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Thiết kế",
+   "t": "② Làm rõ yêu cầu, ③ viết bản thiết kế",
+   "p": "Code theo yêu cầu mơ hồ thường dẫn tới làm lại, và review hàng trăm dòng code khó hơn nhiều so với review một bản thiết kế ngắn.",
+   "b": ["Tác vụ đơn giản, ranh giới rõ (sửa một bug đã biết) đi thẳng vào hiện thực. Tác vụ phức tạp có thể mơ hồ, có nhiều cách hiện thực, hoặc ảnh hưởng nhiều module. Với “tối ưu hiệu năng hệ thống”, Agent phải hỏi trước: độ trễ, bộ nhớ hay thông lượng? Chấp nhận được những đánh đổi nào? Nút thắt nằm ở đâu? Code theo yêu cầu mơ hồ thường dẫn tới làm lại.","Một tài liệu thiết kế trả lời bốn câu hỏi: module nào thay đổi và vì sao, chọn cách nào và đánh đổi gì, cần phụ thuộc mới nào, và tác động ra sao. Nó buộc phải kiểm chứng ý tưởng trước và cho con người một điểm can thiệp rẻ. Review một bản thiết kế ngắn dễ hơn nhiều so với review hàng trăm dòng code. Agent nộp bản thiết kế và chờ duyệt."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"ask_user"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["ask_user(\"Is the goal latency or throughput?\")","grep(\"latency|throughput\", \"src/\")","write_file(\"design.md\")   # scheme comparison","ask_user(\"Approve design?\")  # wait"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Vòng test",
+   "t": "④ Code + test, ⑤ review + bàn giao",
+   "p": "Agent “làm biếng” bằng cách bỏ qua test và báo “xong” khi code mới chỉ được viết ra.",
+   "b": ["Sau khi được duyệt, Agent theo quy ước của dự án, tái sử dụng các abstraction sẵn có, rồi viết test cho luồng bình thường, các trường hợp biên và lỗi, và chạy chúng. Nếu test fail, nó phân tích, sửa và chạy lại. Vòng lặp trong này trung bình mất 2-3 vòng. Khả năng tự sửa này biến một bộ sinh code thành một trợ lý kỹ thuật đáng tin.","Kiểu làm biếng phổ biến nhất là bỏ qua test và báo “xong”. Lấy “test pass” thay vì “đã viết code” làm tiêu chí hoàn thành chính là quy tắc của Loop Engineering: để kiểm chứng quyết định khi nào dừng. Sau đó là tự review (dễ đọc, bảo mật, hiệu năng, lint, hoặc một sub-agent review) và đồng bộ tài liệu. Tài liệu lỗi thời còn tệ hơn không có tài liệu."],
+   "ch": [["+","Test fail → sửa → test lại"],["+","Lỗi lint → sửa → kiểm lại"],["~","Vấn đề khi review → quay về ④"]],
+   "gs": {
+    "a": ["agent","e_ag_tests","tests","e_tests_ag"],
+    "d": [],
+    "m": [],
+    "bd": {"tests":"2-3 vòng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Cắt bớt",
+   "t": "Agent thực tế cắt bớt workflow",
+   "p": "Mọi Agent có đi đủ năm giai đoạn, và có đi theo cùng một cách không?",
+   "b": ["Đây là một workflow được khuyến nghị. Claude Code và Codex cắt bớt nó: sửa một bug đơn giản thì bỏ qua tài liệu thiết kế, chỉ những tác vụ phức tạp, ảnh hưởng rộng mới đi qua mọi giai đoạn.","Mỗi model cắt bớt theo một cách khác. Có model đọc rộng cấu trúc repo, nơi gọi và test trước lần sửa đầu tiên; có model chỉ xem vài file, sửa sớm và coi phản hồi từ compiler và test là một phần của việc điều tra. Ngưỡng “khi nào thôi thu thập để bắt tay hành động” này có thể đi theo model qua các harness và có thể thay đổi khi đổi model. Đó là một hành vi model học được, không chỉ là phong cách sản phẩm (được đo ở Chương 7; Chương 8 giải thích cách hậu huấn luyện (post-training) có thể ghi nó vào tham số)."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"policy đã học"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Khám phá trước","p":"Đọc rộng cấu trúc repo, nơi gọi và test trước lần sửa đầu tiên.","t":"bl"},{"h":"Sửa sớm","p":"Xem vài file, sửa sớm, coi phản hồi từ compiler và test là một phần của việc điều tra.","t":"pu"},{"h":"Đi theo model","p":"Có thể đi theo model qua các harness: hành vi học được, không chỉ là phong cách sản phẩm.","t":"mid"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: khi nào coding là trung tâm",
+   "b": ["“Coding Agent làm lõi” áp dụng cho Agent đa năng xử lý tác vụ mở (deep research, tạo nội dung, xử lý dữ liệu), nơi không thể liệt kê trước các tool và code là cách rẻ nhất để mở rộng năng lực. Agent chăm sóc khách hàng theo ngành dọc hoạt động trong không gian tác vụ khép kín, xây quanh quy trình cố định. Ở đó, code là một tool chứ không phải trung tâm, dù việc tính toán chính xác và kiểm tra quy tắc vẫn dựa vào nó.","Nguyên tắc workflow: lập kế hoạch trước khi hành động, kiểm chứng xuyên suốt, và để tài liệu cùng code tiến hóa song song."],
+   "gs": {
+    "a": ["agent","tools","fs","doc","tests"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Tác vụ mở không thể chuẩn bị sẵn tool","Coding Agent + hệ thống file làm lõi"],["Cần những tool nào?","Bảy tool lõi (hoặc shell tinh gọn + patch)"],["Research/CU/coding: cái nào là lõi?","Coding: đầu ra rẻ nhất, dễ tái dùng nhất"],["Bộ nhớ mà người dùng xem và sửa được","File Markdown + Git, không phải vector DB"],["Agent không hiểu dự án","Tài liệu + prefix CLAUDE.md / AGENTS.md"],["Yêu cầu mơ hồ gây làm lại","Làm rõ, rồi viết bản thiết kế ngắn để duyệt"],["Báo “xong” mà không kiểm chứng","Test pass = xong; 2-3 vòng sửa"],["Không phải tác vụ nào cũng cần đủ năm giai đoạn","Cắt theo tác vụ; thời điểm hành động do model học được"]]
+   }
+  }
+ ]
+}

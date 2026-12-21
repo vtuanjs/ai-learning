@@ -1,0 +1,200 @@
+{
+ "id": "5-2a",
+ "m": 5,
+ "t": "Code for Thinking and Rules",
+ "sub": "Let the LLM understand and formalise, and let code compute and enforce.",
+ "min": 14,
+ "lv": "Intermediate",
+ "pg": "175-179",
+ "chips": [["Directions","6"],["K&K target",">90%"],["Policy rules","5"],["Safeguard tiers","3"]],
+ "learn": ["What a meta-capability is and the six inside-out directions code generation applies to","Why LLMs should formalise problems for interpreters, symbolic engines and solvers","How model strength and harness thickness trade off against each other","Why natural-language rules and codified rules are complementary","The three-tier safeguard: prompt rules, checklist parameters, server-side ground-truth validation"],
+ "gt": {
+  "n": {
+   "user": ["User","question / request"],
+   "llm": ["LLM","understand + formalise"],
+   "interp": ["Code\nInterpreter","sympy · constraint"],
+   "prompt": ["Prompt\nRules","explain · alternatives"],
+   "tool": ["cancel_\nreservation","expected_* checklist"],
+   "gate": ["Server\nValidation","rules in code"],
+   "db": ["Database","ground truth + clock"]
+  },
+  "e": {
+   "e_user": "NL",
+   "e_interp": "code",
+   "e_interp_back": "exact result",
+   "e_prompt": "understand",
+   "e_tool": "call",
+   "e_db": "facts"
+  },
+  "g": {"g_srv":"SERVER SIDE"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Prose reasoning subtracts the wrong number",
+   "b": ["Problem: 40 students, 60% take math, 45% physics, 25% both. How many take only physics? Natural-language reasoning computes 24, 18, 10 and then wrongly subtracts from math: 24 − 10 = 14. Code computes only_phys = phys − both = 8, which is correct.","Division of labour: the LLM understands the problem and writes the code; the interpreter does the precise calculation."],
+   "gs": {
+    "a": ["llm","e_interp","interp","e_interp_back"],
+    "d": [],
+    "m": [],
+    "bd": {"interp":"8 ✓","llm":"14 ✗ in prose"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["math = int(40 * 0.60)   # 24","phys = int(40 * 0.45)   # 18","both = int(40 * 0.25)   # 10","only_phys = phys - both # 8","print(only_phys)        # 8 ✓"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Meta",
+   "t": "Code as a meta-capability",
+   "p": "LLMs understand problems but cannot be trusted to compute or enforce exactly.",
+   "b": ["An ordinary capability does one specific thing. A meta-capability creates other capabilities: new tools (scripts, API call sequences), new constraints (assertions, validation rules) and new forms of expression (HTML forms, PPTs, video frames), all built on the fly, because code is precise, executable and composable.","Six directions, inside out by target: 1 Thinking itself, 2 Business rules, 3 Content presentation, 4 System interfaces, 5 User interfaces, 6 The Agent itself (bootstrapping)."],
+   "key": "Code serves thinking (it enforces one unambiguous reading) and expression (running code proves its own consistency).",
+   "gs": {
+    "a": ["user","e_user","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"layers","items":[["Thinking itself","Code replaces error-prone natural-language reasoning"],["Business rules","Vague policies become executable constraints"],["Content presentation","PPTs, videos, visualisation artifacts"],["System interfaces","Bridge APIs, adapt to evolving data formats"],["User interfaces","Forms and interactive interfaces"],["The Agent itself","Create or repair Agents: bootstrapping"]],"hi":[0,1]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Symbolic",
+   "t": "Wolfram's insight: symbolic engines",
+   "p": "Symbolic engines are exact but their grammar parsers break on slight rewording.",
+   "b": ["Symbolic computation keeps √2 exact instead of 1.414. Wolfram Alpha returns exact answers, but its built-in grammar parser recognises only limited phrasings, breaks on slight rewording and cannot do open-domain multi-step reasoning.","LLMs fill exactly that gap. The new model: the LLM identifies the mathematical or logical structure and translates it into a formal language (Mathematica, Python's SymPy); a symbolic engine or constraint solver executes it for the exact result."],
+   "gs": {
+    "a": ["llm","interp","e_interp"],
+    "d": [],
+    "m": [],
+    "bd": {"interp":"√2 stays √2"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Experiments",
+   "t": "Experiments: AIME and Knights &amp; Knaves",
+   "p": "Does handing formal structure to solvers actually beat chain-of-thought on hard problems?",
+   "b": ["Experiment 5-3: a Python sandbox with sympy (symbolic: calculus, equations), scipy (optimisation) and numpy (matrices). On AIME-style problems, code-assisted reasoning should beat pure chain-of-thought significantly.","Experiment 5-4: the python-constraint library. Knights and Knaves puzzles become variables (each islander's identity) plus constraints ('knights tell the truth'); the solver finds an assignment. On the K&amp;K Puzzle dataset the target is over 90% accuracy."],
+   "cv": [null,">90%",null,null],
+   "gs": {
+    "a": ["interp","e_interp_back","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"interp":"solver"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Trade-off",
+   "t": "Model and harness trade off",
+   "p": "A strong model may gain nothing from code, so is the extra harness always worth it?",
+   "b": ["Experiment 5-4 deliberately uses a weaker model. Without code it makes frequent errors, and code assistance lifts accuracy dramatically. A strong reasoning model often solves every puzzle unaided, so the gain from code converges to near zero.","How thick the harness should be depends on where the model's capability boundary lies. The same harness paired with models of different strength can support opposite conclusions."],
+   "key": "Strong model → thinner harness. Weak model → offload key reasoning to code and solvers.",
+   "gs": {
+    "a": ["llm","interp"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"weak vs strong"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Weaker model","li":["Frequent errors without code","Code lifts accuracy dramatically","Thicker harness: offload key reasoning to code and solvers"],"t":"or"},{"h":"Strong reasoning model","li":["Often solves every puzzle unaided","Gain from code converges to near zero","Thinner harness"],"t":"good"}]}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Ambiguity",
+   "t": "Business rules are ambiguous in prose",
+   "p": "A rule like 'refundable within 7 days' reads clearly but leaves calendar vs business days open.",
+   "b": ["Harness principle: 'Constraints: encoded, not documented'. Code generation lets the Agent do that conversion itself. 'Refundable within 7 days of purchase' sounds clear, but is that calendar or business days? Is purchase the order or the shipment? What is a 'reasonable refund' or an 'emergency'?","Code either runs or throws; there is no in-between. Natural-language rules in the system prompt still matter: they let the model explain policy, propose compliant alternatives ('rebook instead of cancel') and pre-judge feasibility."],
+   "gs": {
+    "a": ["prompt","e_prompt","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"prompt":"7 days = ?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Why code",
+   "t": "Codified rules prevent irreversible errors",
+   "p": "One misread rule can cancel an order or move money irreversibly.",
+   "b": ["Codified validation tools give precise logic, deterministic execution (same input, same output) and reliable handling of complex combinations: multi-condition Boolean logic, time calculations, cross-source checks. Use both: prompt rules for understanding, code gatekeepers at key decision points.","The real value is not token efficiency but preventing irreversible mistakes. Cancelling an order, transferring funds or deleting data may be impossible to undo. A last line of defence is worth far more than it costs."],
+   "gs": {
+    "a": ["prompt","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Codified validation","li":["Precise logic","Deterministic: same input, same output","Complex combinations: Boolean logic, time, cross-source checks"],"t":"bl"},{"h":"Use both","p":"Prompt rules for understanding; code gatekeepers at key decision points.","t":"te"},{"h":"Real value","p":"Preventing irreversible mistakes: cancelling orders, transferring funds, deleting data.","t":"good"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "τ-bench",
+   "t": "τ-bench: put validation inside the tool",
+   "p": "Where should a five-rule cancellation policy live so the model checks it before acting?",
+   "b": ["Instead of a separate validator, embed the policy in the execution tool. The airline cancellation policy from τ-bench: 1) no cancel if any segment used; 2) always within 24 hours of booking; 3) always if the airline cancelled; 4) business class always; 5) basic economy and economy need travel insurance.","The docstring lists all five rules and asks the model to query the order and check each one before calling."],
+   "gs": {
+    "a": ["llm","e_tool","tool"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["def cancel_reservation(reservation_id, cancellation_reason,","        expected_cabin_class=None,     # self-check only","        expected_has_insurance=None):  # self-check only","    r = db.get_reservation(reservation_id)","    now = server_clock.now()","    if r.any_segment_used: return fail(\"used segments\")","    if hours_since(r.booking_time, now) &lt;= 24: return ok()","    ..."]
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Checklist",
+   "t": "Level 1: parameters as a checklist",
+   "p": "The model calls cancel without first verifying each condition of the policy.",
+   "b": ["To fill expected_cabin_class and expected_has_insurance, the model must first query the order and verify each condition, so the parameters act as a mandatory checklist. Seeing economy without insurance, it may notice Rule 5 and not call at all, instead telling the user: 'Economy without insurance cannot be cancelled; consider buying insurance first or changing the booking.'","This guides reasoning and reduces invalid calls, but it is not a security boundary. expected_* values are self-reported claims, never trusted facts."],
+   "gs": {
+    "a": ["tool","llm"],
+    "d": [],
+    "m": [],
+    "bd": {"tool":"Rule 5?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Gatekeeper",
+   "t": "Level 2: ground truth guards the gate",
+   "p": "Values the model fills in can be hallucinated or injected, so they cannot guard the gate.",
+   "b": ["Cabin class, insurance, booking time, segment usage and flight status all come from the database; time comes from the server clock. No policy fact comes from the model. If cabin_class or current_time were model-filled, one hallucinated or injected value could bypass the gate. Mismatches with expected_* are logged to detect wrong beliefs or injection.","The last line of defence must stand on data the model cannot forge. 'Independent verification' means an independent data source, not just an independent model."],
+   "gs": {
+    "a": ["tool","e_gate","gate","e_db","db"],
+    "d": [],
+    "m": [],
+    "bd": {"gate":"log_mismatch"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: the three-tier safeguard",
+   "b": ["(1) Prompt rules aid understanding and explanation; (2) tool descriptions and checklist parameters make the model verify conditions before calling; (3) server-side code validation on database ground truth is the final gatekeeper. Tiers 1-2 reduce errors; tier 3 keeps errors from becoming irreversible losses.","Experiment 5-5 tests this on τ-bench airline with a small model (Qwen3-4B): the three-tier group should beat pure natural-language rules on success rate, violations and invalid calls, and should even offer alternatives without calling the tool."],
+   "gs": {
+    "a": ["prompt","llm","tool","gate","db","interp"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Prose reasoning miscounts","LLM writes code; interpreter computes"],["Symbolic engines break on rewording","LLM formalises; solver executes"],["Is code always worth it?","Harness thickness depends on the model"],["Prose rules are ambiguous","Codify rules: run or throw"],["Irreversible mistakes","Code gatekeeper at key decisions"],["Model skips the policy check","Checklist parameters in the tool"],["Model-filled facts can be forged","Server validation on DB ground truth"]]
+   }
+  }
+ ]
+}

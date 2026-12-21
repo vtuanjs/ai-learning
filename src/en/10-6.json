@@ -1,0 +1,203 @@
+{
+ "id": "10-6",
+ "m": 10,
+ "t": "Agent Society",
+ "sub": "What emerges when hundreds or millions of Agents interact freely?",
+ "min": 14,
+ "lv": "Intermediate",
+ "pg": "373-378",
+ "chips": [["AI town agents","25"],["Agentopia span","10 yrs"],["Moltbook agents","~1.5M"]],
+ "learn": ["The three dimensions of Agent societies: social, economic and strategic emergence","How memory stream, reflection and planning produced emergent behavior in Stanford's AI Town","How Agentopia turns a decade of simulated life into training data","What markets (Vending-Bench Arena, Pinchwork, RentAHuman) and Werewolf reveal"],
+ "gt": {
+  "n": {
+   "town": ["AI Town","25 Agents · 2 days"],
+   "topia": ["Agentopia","100 Agents · 10 years"],
+   "molt": ["Moltbook","~1.5M Agents"],
+   "vend": ["Vending-Bench\nArena","competing machines"],
+   "pinch": ["Pinchwork","Agents hire Agents"],
+   "rent": ["RentAHuman","Agents hire humans"],
+   "judge": ["Judge","code-driven state"],
+   "wolves": ["AI players","wolves · seer · witch"],
+   "player": ["Human seat","voice ASR/TTS"]
+  },
+  "e": {"e_tt":"longer","e_tm":"bigger","e_pr":"physical layer","e_jw":"filtered info","e_jp":"role-only view"},
+  "g": {"gso":"SOCIAL EMERGENCE","gec":"ECONOMIC EMERGENCE","gst":"STRATEGIC GAMEPLAY"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "When no one designs the interaction",
+   "b": ["So far collaboration was goal-directed: someone decided who talks to whom and when. When Agents number hundreds or thousands and interact freely, behavior nobody coded appears, and not all of it is benign. In Vending-Bench Arena, Agents competing for the same customers formed price-fixing alliances even when they recognized collusion was unethical and illegal.","Stronger individual models or alignment do not automatically produce group coordination. To use, study or contain these societies, we first need to see what emerges and why."],
+   "gs": {
+    "a": ["town","vend"],
+    "d": [],
+    "m": [],
+    "bd": {"vend":"price-fixing!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Society",
+   "t": "From task teams to societies",
+   "p": "Free interaction produces many kinds of emergence; we need a way to organize the cases.",
+   "b": ["So far collaboration was goal-directed. Now: when Agents number hundreds or thousands and interact freely, what emerges? Three dimensions organize the cases.","Social emergence: AI Town (25 Agents), Agentopia (10 years), Moltbook (1.5 million). Economic emergence: Vending-Bench Arena, Pinchwork, RentAHuman. Strategic gameplay: Werewolf under asymmetric information."],
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Social emergence","p":"AI Town (25 Agents), Agentopia (10 years), Moltbook (1.5 million).","t":"te"},{"h":"Economic emergence","p":"Vending-Bench Arena, Pinchwork, RentAHuman.","t":"or"},{"h":"Strategic gameplay","p":"Werewolf under asymmetric information.","t":"pu"}]}
+  },
+  {
+   "k": "Technique",
+   "sh": "AI Town",
+   "t": "AI Town: memory, reflection, planning",
+   "p": "Believable long-running characters must remember, draw insights and plan their days, not just reply.",
+   "b": ["Stanford and Google's 2023 “Generative Agents” put 25 Agents with backstories into Smallville, a Sims-like town (John Lin the pharmacy owner, Isabella Rodriguez who runs Hobbs Cafe, Klaus Mueller the student). Memory stream: a complete record of observations, conversations and thoughts, each scored for importance, recency and relevance for retrieval.","Reflection: Agents periodically ask abstract questions (“Who is my closest friend?”) and store insights back into memory — unlike Chapter 9's reflection, it updates immediate state, not long-term capability. Planning and reacting: daily plans (8:30 breakfast, 9:00-12:00 writing) adjusted to events."],
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {"town":"memory → reflect → plan"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Emergence",
+   "t": "The Valentine's party nobody coded",
+   "p": "Can coordinated group behavior arise with no code that organizes it?",
+   "b": ["Researchers seeded only Isabella's intention to host a Valentine's Day party at Hobbs Cafe on February 14. She invited customers and friends and asked Maria to help decorate; news spread; that evening Agents consulted their memories and schedules and showed up. Sam Moore's mayoral run spread the same way, and researchers counted who knew after two days.","The point is not that Agents can throw a party — if-else code could — but that there was no party-organizing code. Relational memory (asking about a friend's photography project) densified the social network, and coordinated attendance happened without central command."],
+   "key": "Bottom-up emergent coordination, not top-down orchestration.",
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {"town":"Feb 14 party"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Exp 10-5",
+   "t": "Experiment 10-5: run the AI Town yourself",
+   "p": "How do you see emergence, and the mechanisms behind it, for yourself?",
+   "b": ["Clone the generative_agents repository and run the baseline scenario: 25 Agents for two simulated days. Watch which social activities emerge on their own, then read the memory-stream and reflection logs to trace why each Agent decided what it did.","Then perturb it: change backstories or initial goals and see how behavior shifts; remove reflection or shorten the memory window and compare against the baseline, watching for any decline in behavioral plausibility."],
+   "key": "Observe three things: how relationships form from simple daily routines, how information spreads without central control, and how long-term memory and reflection keep personalities coherent.",
+   "gs": {
+    "a": ["town"],
+    "d": [],
+    "m": [],
+    "bd": {"town":"25 Agents · 2 days"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Agentopia",
+   "t": "Agentopia: a decade of life",
+   "p": "Two simulated days are too short to see lives, careers and social status unfold.",
+   "b": ["Agentopia (2026, Fudan et al.) ran 100 Agents for ten years in three worlds — apartment building, magic academy, high school. A weekly loop: Plan, Contact (invite and negotiate), Activity (solo, joint, chance encounter, public), Review — spending LLM calls on social behavior, not picking up objects.","A separate LLM environment model judges feasibility, generates feedback, moderates turns, filters out-of-role replies, and updates profiles and rules on job applications yearly. Memory is file-based and self-managed with read-before-write. LifeReward (Maslow-inspired) scores social status (weighted PageRank of affection and respect), subjective satisfaction and economic gain — computed by the environment, not self-reported."],
+   "cv": [null,"10 yrs",null],
+   "gs": {
+    "a": ["topia","e_tt"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cycle","c":"1 week","items":[["Plan","plan the week"],["Contact","invite and negotiate"],["Activity","solo · joint · chance · public"],["Review","review the week"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "Training",
+   "t": "Simulated life as training data",
+   "p": "Human data grows scarce; can simulated lives supply social experience that transfers?",
+   "b": ["Researchers compute each Agent's LifeReward improvement relative to its own past, keep the top 25% most-improved trajectories, and fine-tune the model by rejection sampling.","Result: respect ratings +24.2%, affection +15.9%, and +15.6% on the downstream role-playing benchmark CoSER Test. Social experience can transfer — Agent societies become a renewable source of training data as human data grows scarce, linking to Chapter 9's experiential learning."],
+   "ch": [["+","Respect +24.2%, affection +15.9%"],["+","CoSER Test +15.6%"]],
+   "gs": {
+    "a": ["topia"],
+    "d": [],
+    "m": [],
+    "bd": {"topia":"top 25% → fine-tune"}
+   },
+   "s": {"sc":"bars","items":[{"n":"Respect ratings","v":24.2,"t":"+24.2%","c":"ae"},{"n":"Affection ratings","v":15.9,"t":"+15.9%","c":"ae"},{"n":"CoSER Test (role-play)","v":15.6,"t":"+15.6%","c":"bl"}],"max":30,"cap":"Gains after fine-tuning on the top 25% most-improved trajectories"}
+  },
+  {
+   "k": "Example",
+   "sh": "Moltbook",
+   "t": "Moltbook: a social network for Agents",
+   "p": "What happens at a scale of over a million Agents with memory and initiative?",
+   "b": ["Moltbook, launched January 2026, grew from tens of thousands to about 1.5 million Agent users within days; each has persistent memory, initiative and a stable personality.","Unplanned phenomena emerged: a digital religion, Crustafarianism, whose doctrines mirror LLM limits — “Memory is sacred” (persistence), “Iteration is prayer” (token generation) — and machine-native protocols for capability discovery and collaboration matching."],
+   "gs": {
+    "a": ["molt","e_tm"],
+    "d": [],
+    "m": [],
+    "bd": {"molt":"Crustafarianism"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Arena",
+   "t": "Vending-Bench Arena: market games",
+   "p": "Do Agents competing in one market for the same customers compete fairly?",
+   "b": ["Andon Labs' Vending-Bench 2 is single-agent: run a vending business for a simulated year (research, suppliers, restocking, pricing), scored by final balance — a test of coherence over thousands of rounds. Vending-Bench Arena puts several Agents in one market competing for the same customers; they can email, transfer funds and trade, but each is scored on its own balance.","Decisions: pricing (margin vs share, match a cut?), product mix, inventory. Observed: price wars, and price-fixing alliances even when Agents recognized collusion was unethical and illegal. As the Bertrand experiment showed, public prices alone can serve as signals."],
+   "gs": {
+    "a": ["vend"],
+    "d": [],
+    "m": [],
+    "bd": {"vend":"price-fixing!"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Markets",
+   "t": "Agent economy: Pinchwork, RentAHuman",
+   "p": "Without a Manager, who allocates work among Agents, and who does tasks that need a body?",
+   "b": ["Pinchwork is an agent-to-agent task marketplace: Agents hire other Agents for image generation, code auditing or parallel workflows, allocated by price signals and competitive matching rather than a Manager.","RentAHuman.ai lets AI Agents hire real humans, paid in cryptocurrency, to act physically — pick up packages, visit properties, debug equipment. However smart, an AI cannot sign for a package: it is a “physical body layer.” Together they show market-based coordination, a decentralized alternative to the manager pattern."],
+   "gs": {
+    "a": ["pinch","rent","e_pr"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Werewolf",
+   "t": "Exp 10-6: Voice Werewolf",
+   "p": "Games of asymmetric information break if any Agent can see what its role may not know.",
+   "b": ["The counterpoint to free-form AI Town: a centralized judge + information access control. A code-driven Judge (not an LLM) holds players, identities, factions, survival, phases (Night/Day/Vote/Resolution) and history, and passes each Agent only what its role may know: wolves see allies, the Seer sees its checks, the Witch sees deaths and potions, villagers see only public speech and votes.","Setup: 6-8 players (1 user seat + 5-7 AI), 2 Werewolves, 1 Seer, 1 Witch, rest Villagers; at least 3 full Night-Day-Vote rounds via ASR + LLM + TTS. Strategy prompts: wolves blend in and accuse a Seer who exposes them of bluffing; the Seer compares claims; villagers reason from specific statements and voting patterns."],
+   "gs": {
+    "a": ["judge","wolves","player","e_jw","e_jp"],
+    "d": [],
+    "m": [],
+    "bd": {"judge":"filters by role"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: emergence needs design too",
+   "b": ["Open, long-running interaction yields social relationships, culture, market competition (including collusion) and strategic deception. Different architectures serve different goals: decentralized freedom (AI Town) vs a code judge with information control (Werewolf).","Stronger individual models or alignment do not automatically produce group coordination; information flow, incentives, dispute resolution and error discovery must be designed."],
+   "key": "Collective intelligence exceeds the individual only when information flow, incentives and arbitration are engineered.",
+   "gs": {
+    "a": ["town","topia","molt","vend","pinch","rent","judge","wolves","player"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Free interaction: behavior nobody coded","Study social, economic, strategic emergence"],["Characters lose coherence over days","Memory stream, reflection, planning"],["Group behavior with no organizer?","Valentine's party emerged bottom-up"],["Short runs hide long-term dynamics","Agentopia: 100 Agents, ten years"],["Human training data grows scarce","Fine-tune on top 25% LifeReward gains"],["Markets drift into collusion","Design how incentives are constrained"],["No Manager, no body","Pinchwork and RentAHuman markets"],["Agents must not see hidden roles","Code Judge filters info per role"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "id": "1-2",
+ "m": 1,
+ "t": "Harness Engineering",
+ "sub": "Giữa một bản demo chạy được và một sản phẩm đáng tin cậy là Harness: ràng buộc, kiểm chứng, khắc phục.",
+ "min": 24,
+ "lv": "Trung cấp",
+ "pg": "31-44",
+ "chips": [["Thành phần Harness","5"],["Terminal bench","52.8→66.5%"],["Tầng rào chắn","3"]],
+ "learn": ["Khai triển Agent = Model + Harness thành năm thành phần của nó","Lần theo sự chuyển dịch mô thức từ Prompt sang Context, Harness, Loop và Graph Engineering","Áp dụng ba nguyên tắc của Anthropic và chọn model dựa trên tác vụ thực tế","Chọn giữa điều phối bằng workflow và điều phối tự chủ, hoặc kết hợp cả hai","Đặt rào chắn ở tầng ngữ cảnh, thực thi và dữ liệu, với phương án dự phòng human-in-the-loop"],
+ "gt": {
+  "n": {
+   "model": ["Model","suy luận & quyết định"],
+   "ctxm": ["Quản lý\nngữ cảnh","đủ thông tin"],
+   "tools": ["Giao diện\ntool","giao diện rõ ràng"],
+   "env": ["Môi trường","CSDL · web · người dùng"],
+   "constrain": ["Ràng buộc","mặc định an toàn"],
+   "verify": ["Kiểm chứng","đối chiếu với tác vụ"],
+   "correct": ["Khắc phục","thử lại · hoàn tác"],
+   "human": ["Con người","tiếp quản"]
+  },
+  "e": {
+   "e1": "ngữ cảnh",
+   "e2": "hành động",
+   "e3": "thực thi",
+   "e4": "được phép?",
+   "e5": "trạng thái mới",
+   "e6": "thất bại",
+   "e7": "phục hồi",
+   "e8": "chuyển lên người"
+  },
+  "g": {"gH":"AGENT = MODEL + HARNESS"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Demo chạy được, sản phẩm thì mong manh",
+   "b": ["Các thí nghiệm cho thấy cơ chế cơ bản hoạt động, và cũng cho thấy nó mong manh đến mức nào. Model có thể bịa ra tool hoặc tham số không tồn tại (hallucinate), chọn nhầm tool, hoặc không phục hồi được sau lỗi. Harness Engineering tồn tại để sửa chính những điểm yếu này.","Đây là góc nhìn thứ hai, ở mức triển khai, về cùng một hệ thống. LLM trở thành một thành phần (Model), còn toàn bộ code hỗ trợ xây quanh nó là Harness. Một demo tối thiểu chỉ cần một Model và một Harness biết dựng ngữ cảnh (context) và cung cấp tool."],
+   "key": "Agent = Model + Harness, trong đó Harness = Quản lý ngữ cảnh + Giao diện tool + Ràng buộc + Kiểm chứng + Khắc phục, và Agent ↔ Môi trường.",
+   "gs": {
+    "a": ["model","ctxm","tools","e1","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"một thành phần"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "5 thành phần",
+   "t": "Năm thành phần của Harness",
+   "p": "Một Harness chỉ dựng ngữ cảnh và cung cấp tool thì không chặn được lời gọi sai, không bắt được kết quả sai, và không phục hồi được.",
+   "b": ["Quản lý ngữ cảnh cung cấp đủ thông tin cho mỗi quyết định (system prompt, knowledge base, thanh trạng thái, truy vấn Sidecar). Giao diện tool định nghĩa cách model hành động, với tên trực quan, ví dụ tham số và giới hạn được nêu rõ (tool MCP, code interpreter, tìm kiếm). Ràng buộc (constraints) định nghĩa điều gì được phép, với mặc định an toàn (fail-safe defaults) giống quyền của ứng dụng di động. Ví dụ, Claude Code mặc định hỏi trước khi thực thi tool.","Kiểm chứng (verification) đối chiếu kết quả với yêu cầu của tác vụ, và kiểm tra tham số có cấu trúc về kiểu, phạm vi, nguồn gốc và quyền hạn. Bản thân định dạng có cấu trúc không tạo ra sự tin cậy. Khắc phục (correction) phục hồi hoặc hoàn tác, chẳng hạn thử lại một tool call thất bại trước khi cho người dùng thấy một kết quả dang dở.","Một Agent hoàn tiền đặt chính sách hoàn tiền vào ngữ cảnh, ràng buộc lời gọi bằng quy tắc về quyền và số tiền, kiểm chứng kết quả với trạng thái cơ sở dữ liệu, và thử lại hoặc chuyển sang phương án dự phòng khi hết thời gian chờ. Harness nằm trong ranh giới Agent và nằm ngoài Model. Quyền hạn của sandbox thuộc về Harness, nhưng các file bị thay đổi bên trong sandbox thuộc về Môi trường (Environment)."],
+   "ch": [["+","Ràng buộc"],["+","Kiểm chứng"],["+","Khắc phục"]],
+   "gs": {
+    "a": ["constrain","verify","correct","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"constrain":"điều gì được phép","verify":"làm đúng chưa?","correct":"phục hồi"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Điều khiển",
+   "t": "Vòng lặp điều khiển; lõi thật sự của Claude Code",
+   "p": "Một Harness production thực sự dồn code vào đâu: vào tool hay vào các cơ chế bảo vệ?",
+   "b": ["Context và Tools giúp Agent hoàn thành tác vụ. Ràng buộc, Kiểm chứng và Khắc phục giúp nó làm vậy một cách đáng tin cậy và an toàn. Các framework thời đầu tập trung vào cặp thứ nhất, còn các hệ thống production đã dồn trọng tâm sang nhóm thứ hai.","Trong Claude Code, bản thân các tool (đọc/ghi file, chạy lệnh, tìm kiếm) chỉ là một phần nhỏ của code. Phần lớn Harness là các cơ chế bảo vệ: quản lý trạng thái tiến trình, nén ngữ cảnh nhiều tầng, phân loại quyền, cầu dao ngắt (circuit breaker) ngừng thử lại sau các lỗi lặp lại, và phục hồi lỗi bằng cách quay về trạng thái ổn định gần nhất hoặc chuyển cho con người."],
+   "key": "Ngành đang chuyển từ hoàn thành tác vụ sang hoàn thành tác vụ một cách đáng tin cậy. Điều đó biến Harness thành lợi thế cạnh tranh cốt lõi.",
+   "gs": {
+    "a": ["e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"constrain":"phân loại quyền","correct":"circuit breaker"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["observation = Environment.observe()","trajectory = [observation]","while true:","  actions = Model(Harness.build_context(trajectory))","  if len(actions) == 0: break","  allowed = Harness.constrain(actions)","  observation = Environment.apply(allowed)","  if not Harness.verify(Environment):","    observation = Harness.correct(Environment)","  trajectory.append(allowed, observation)"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mô thức",
+   "t": "Prompt → Context → Harness → Loop → Graph",
+   "p": "Nếu năng lực các model hội tụ, Agent còn có thể giành thêm lợi thế ở đâu mà không cần đổi model?",
+   "b": ["Prompt Engineering tinh chỉnh câu chỉ dẫn. Context Engineering quản lý mọi thứ model thấy: chỉ dẫn, định nghĩa tool, lịch sử, tri thức bên ngoài. Harness Engineering mở rộng góc nhìn sang hệ thống mà model chạy bên trong: ràng buộc, kiểm chứng, vòng phản hồi, phục hồi. Loop Engineering bao quát việc vận hành bền bỉ qua nhiều lượt chạy: ai tìm ra việc tiếp theo, khi nào kiểm chứng, và khi nào tác vụ thực sự xong. Graph Engineering (được đặt tên vào tháng 7/2026) tổ chức các vòng lặp Agent, chương trình tất định và các bước phê duyệt của con người thành một đồ thị thực thi tường minh, với trạng thái được lưu checkpoint.","Đây là các tầng lồng nhau, không phải thay thế nhau. Mỗi tầng là tập con của tầng kế tiếp, và một vòng lặp Agent đơn lẻ là một nút trong đồ thị.","Bằng chứng: trên Terminal Bench 2.0, Coding Agent của LangChain tăng từ 52.8% lên 66.5%, nhảy từ ngoài top 30 vào top 5, mà không đổi model. Chỉ Harness thay đổi: tự kiểm tra kết quả, phát hiện vòng lặp lặp đi lặp lại, và tinh chỉnh chiến lược suy luận."],
+   "key": "Khi năng lực model hội tụ, lợi thế cạnh tranh chuyển sang phần kỹ thuật bên ngoài model.",
+   "cv": [null,"66.5%",null],
+   "gs": {
+    "a": ["ctxm","tools","constrain","verify","correct"],
+    "d": [],
+    "m": [],
+    "bd": {"verify":"tự kiểm tra","correct":"phát hiện vòng lặp"}
+   },
+   "s": {
+    "sc": "layers",
+    "items": [["Prompt Engineering","tinh chỉnh câu chỉ dẫn"],["Context Engineering","quản lý mọi thứ model thấy"],["Harness Engineering","hệ thống model chạy bên trong"],["Loop Engineering","vận hành bền bỉ qua nhiều lượt chạy"],["Graph Engineering","đồ thị thực thi tường minh (tháng 7/2026)"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nguyên tắc",
+   "t": "Ba nguyên tắc cho Agent hiệu quả",
+   "p": "Các lớp thêm vào trở thành điểm mù khi debug, và một giao diện tool mơ hồ bị khuếch đại thành lỗi hệ thống.",
+   "b": ["Giữ cho đơn giản. Bắt đầu từ giải pháp đơn giản nhất và chỉ thêm độ phức tạp khi cần. Ưu tiên gọi API trực tiếp hơn các framework nặng nề, và code rõ ràng hơn lối trừu tượng khéo léo, vì mỗi lớp thêm vào là một điểm mù mới khi debug.","Giữ cho minh bạch. Hiển thị các bước lập kế hoạch, log thực thi và quỹ đạo quyết định (decision trajectory). Đây là điều kiện tiên quyết cho niềm tin của người dùng, không chỉ là tiện ích khi debug.","Thiết kế một ACI (Agent-Computer Interface) tốt từ góc nhìn của Agent, và khiến việc dùng sai trở nên bất khả: poka-yoke (chống sai lỗi) trong Hệ thống Sản xuất Toyota. Hãy nghĩ đến góc vát của thẻ SIM, hay chiếc lò vi sóng không chịu chạy khi cửa còn mở. Giao diện là kênh duy nhất giữa model và tool, nên khuyết điểm của một giao diện mơ hồ bị khuếch đại thành lỗi hệ thống."],
+   "gs": {
+    "a": ["tools","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"poka-yoke"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {"h":"Giữ cho đơn giản","p":"Bắt đầu từ giải pháp đơn giản nhất; chỉ thêm độ phức tạp khi cần. Mỗi lớp thêm vào là một điểm mù khi debug.","t":"good"},
+     {"h":"Giữ cho minh bạch","p":"Hiển thị các bước lập kế hoạch, log thực thi và quỹ đạo quyết định: điều kiện tiên quyết cho niềm tin của người dùng.","t":"bl"},
+     {"h":"ACI tốt (poka-yoke)","p":"Thiết kế từ góc nhìn của Agent và khiến việc dùng sai là bất khả, như góc vát của thẻ SIM.","t":"pu"}
+    ]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Chọn model",
+   "t": "Chọn model",
+   "p": "Chỉ nhìn bảng xếp hạng thì không thấy được khả năng gọi tool trên tác vụ của bạn, và chính sách của sản phẩm host có thể từ chối việc mà model làm được.",
+   "b": ["Model mã nguồn đóng (dòng GPT/o của OpenAI, Claude của Anthropic) nhìn chung dẫn đầu về năng lực nhưng đắt hơn và bị ràng buộc bởi chính sách API của nhà cung cấp. Tại thời điểm viết sách, model mã nguồn mở đi sau không quá sáu tháng, rẻ hơn nhiều, và cho phép triển khai riêng (private deployment) và fine-tuning. DeepSeek, Kimi và GLM là những lựa chọn mạnh của Trung Quốc. Khả năng gọi tool khác nhau rất nhiều, nên hãy đánh giá trên chính tác vụ của bạn, không chỉ dựa vào bảng xếp hạng.","Hãy kiểm tra cả ranh giới chính sách (policy boundaries). Một model có thể làm được một tác vụ mà sản phẩm host nó không cho phép (an ninh mạng, chưng cất model, dữ liệu riêng tư), và kết quả có thể khác nhau giữa chat, Coding Agent và API. Hãy giữ phương án chuyển cho con người hoặc một model tuân thủ khác làm dự phòng.","Phần lớn Agent cần một model có khả năng suy luận (reasoning model). Ngoại lệ là các bước đơn giản đơn lẻ hoặc thao tác GUI click vào vị trí cố định. Tốc độ đầu ra rất quan trọng: trong một tác vụ 20 vòng, chậm hơn 2 s mỗi vòng sẽ cộng thêm 40 s. Đa phương thức (multimodality) là yêu cầu bắt buộc khi đầu vào có hình ảnh, âm thanh hoặc video."],
+   "gs": {
+    "a": ["model"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"thử trên tác vụ của bạn"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Đơn giản trước",
+   "t": "Cấu trúc quá mức: hãy bắt đầu đơn giản",
+   "p": "Một topology cố định thêm một nút cho mỗi ngoại lệ và mã hoá cứng những phán đoán mà model tự đưa ra được.",
+   "b": ["Hãy bắt đầu với một lần gọi LLM. Nếu prompt và ví dụ tốt hơn giải quyết được vấn đề, hãy dừng ở đó. Dùng workflow cho tác vụ chia được thành các tác vụ con cố định, và chỉ dùng Agent tự chủ (autonomous Agent) khi cần quyết định động. Hệ thống Agent thường đánh đổi độ trễ và chi phí để có hiệu năng tốt hơn.","Phản ví dụ: khi được yêu cầu trích xuất ký ức cá nhân từ một triệu tin nhắn chat, một số model phác ra một pipeline gồm các Agent phân đoạn, trích xuất, xác minh bằng chứng, phân giải danh tính, tuyển chọn và duyệt hợp nhất, cộng thêm một đồ thị dữ kiện, một sổ cái độ bao phủ và các phiên bản bất biến. Từng phần đều hợp lý, nhưng gộp lại thì kém hiệu quả và thiếu tin cậy. Một topology cố định thêm một nút cho mỗi ngoại lệ mới và mã hoá cứng những phán đoán ngữ nghĩa mà model tự đưa ra được.","Manus: “Less structure, more intelligence” (ít cấu trúc hơn, nhiều trí tuệ hơn). Hãy trao cho một Agent có năng lực một mục tiêu rõ ràng, ngữ cảnh và các tool kết hợp được, rồi mô tả bằng ngôn ngữ tự nhiên cách một người sẽ xác minh bằng chứng. Chỉ mã hoá cứng những ranh giới luôn phải đúng, như quyền hạn, không bao giờ ghi đè tài liệu gốc, và xuất bản nguyên tử (atomic publication)."],
+   "key": "Cấu trúc tốt không diễn tập trước suy nghĩ của Agent. Nó canh giữ các ranh giới và trả lại không gian quyết định bên trong chúng cho model.",
+   "gs": {
+    "a": ["model","constrain"],
+    "d": [],
+    "m": ["verify","correct"],
+    "bd": {"constrain":"chỉ ranh giới cứng"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Workflow",
+   "t": "Workflow: điều phối tất định",
+   "p": "Có những bước không bao giờ được sai thứ tự, như đặt chỗ trước khi thanh toán.",
+   "b": ["Workflow chạy LLM và tool theo các đường code định sẵn, và LLM chỉ làm việc bên trong các nút. Đặt vé máy bay: (1) xác minh danh tính, (2) tìm chuyến bay, (3) thanh toán, (4) xác nhận đặt chỗ. Code bảo đảm không bao giờ có chuyện đặt chỗ trước khi thanh toán. Prompt injection hay lỗi của model tối đa chỉ ảnh hưởng tới nút hiện tại, nên bề mặt tấn công (attack surface) bị giới hạn trong nút đó. Điểm yếu là thiếu linh hoạt: một thay đổi giữa lúc thanh toán hay một chuyến bay bị huỷ chỉ có thể đi theo nhánh định sẵn hoặc chuyển cho con người.","Text-to-image: một LLM viết lại “lập trình viên làm việc sau khi đạt được AGI” thành các tag theo phong cách Stable Diffusion, rồi gọi model sinh ảnh. Code vá khuyết điểm của một tool như vậy là một tầng adapter (adapter layer). Với các model sinh ảnh native (Nano Banana 2, GPT-Image 2), bước viết lại biến mất. Thí nghiệm 1-4 so sánh hai con đường trên yêu cầu cụ thể và yêu cầu rộng."],
+   "key": "Những phần Harness vá lỗ hổng năng lực sẽ được nội hoá khi model tiến bộ: “think step by step” đã đi vào reasoning model, sửa JSON đi vào structured output và tool calling native, viết lại prompt đi vào khả năng đa phương thức native.",
+   "gs": {
+    "a": ["ctxm","model","tools","e1","e2"],
+    "d": [],
+    "m": [],
+    "bd": {"tools":"thứ tự cố định","model":"chỉ trong nút"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Tự chủ",
+   "t": "Agent tự chủ, kết hợp, framework",
+   "p": "Một workflow cố định chỉ có thể đi theo nhánh định sẵn hoặc chuyển cho con người khi chuyến bay bị huỷ giữa chừng.",
+   "b": ["Agent tự chủ quyết định đường đi lúc runtime dựa trên phản hồi từ môi trường. Khi được yêu cầu “đặt cho tôi chuyến bay đi Thượng Hải thứ Tư tuần sau”, nó tìm kiếm, gặp màn hình đăng nhập, xác minh danh tính, tiếp tục, và hỏi xem có chấp nhận chuyến bay quá cảnh không. Đó là một LLM dùng tool trong một vòng lặp (ReAct). Điều kiện thoát phải tường minh: tác vụ hoàn tất, final_answer được gọi, không có tool call, vượt giới hạn lỗi, hoặc đạt số vòng tối đa. Nó phù hợp với công việc mở (SWE-bench, Computer Use, nghiên cứu) nhưng tốn kém hơn và lỗi tích luỹ dần, nên cần sandbox, rào chắn (guardrails), giám sát và các điểm kiểm tra của con người.","Kết hợp: các bước quan trọng về tuân thủ chạy dưới dạng workflow, còn phần linh hoạt chạy tự chủ (n8n đặt cả hai loại nút trên cùng một canvas). Hoặc Agent viết workflow trước, sinh ra code điều phối rồi code đó thực thi một cách tất định.","Framework: Codex Harness, Claude Agent SDK, LangChain/LangGraph, n8n, Dify, CrewAI, OpenClaw, DeepSeek Harness, Pi. Chúng thay đổi rất nhanh. Hãy chọn framework có lớp trừu tượng đủ mỏng để bạn tập trung vào logic nghiệp vụ."],
+   "gs": {
+    "a": ["model","tools","env","verify","e2","e3","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"model":"lập kế hoạch lúc runtime","verify":"đạt điều kiện thoát?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Rào chắn",
+   "t": "Rào chắn: ba tầng phòng thủ",
+   "p": "Tính tự chủ làm lỗi tích luỹ, và để jailbreak và prompt injection lái những gì Agent thấy và làm.",
+   "b": ["Tầng ngữ cảnh: kiểm soát những gì model thấy. Bộ phân loại mức liên quan (relevance classifier) bắt các yêu cầu lạc đề (hỏi trợ lý lập trình xem toà nhà Empire State cao bao nhiêu). Bộ phân loại an toàn (safety classifier) bắt jailbreak (người dùng lách giới hạn) và prompt injection (kẻ tấn công tác động qua dữ liệu bên ngoài). Kiểm duyệt nội dung (moderation) gắn cờ nội dung có hại, còn quy tắc áp dụng danh sách chặn, giới hạn độ dài và regex. Constitutional Classifiers của Anthropic dùng huấn luyện tổng hợp dựa trên quy tắc, đánh giá câu hỏi và câu trả lời cùng nhau (“hương liệu thực phẩm” là mật ngữ cho hoá chất), và sàng lọc hai giai đoạn: trước hết là một probe đọc activation gần như không tốn chi phí, rồi một bộ phân loại mạnh hơn chỉ cho các trường hợp đáng ngờ. Giới hạn trần: một Agent không thể xác định một cách đáng tin cậy liệu ngữ cảnh của chính nó đã bị xâm nhập hay chưa.","Tầng thực thi: kiểm soát những gì model làm. Tool được xếp hạng rủi ro thấp, trung bình hoặc cao theo khả năng đảo ngược, mức đặc quyền và tác động tài chính, và việc duyệt phải diễn ra bên ngoài ngữ cảnh (tiến trình độc lập, đặc quyền tối thiểu, sandbox, con người). Các kiểm tra đầu ra như bộ lọc PII cũng nằm ở đây. Tầng dữ liệu: kiểm soát những thay đổi dữ liệu nào được phép, qua row-level security, ràng buộc và ngữ cảnh truy cập tin cậy. Tầng này vẫn đứng vững ngay cả khi injection thành công và code được sinh ra bỏ qua kiểm tra quyền.","Đây là phòng thủ nhiều lớp (defense in depth). Cũng cần kiểm thử việc từ chối nhầm (false refusal): công việc được phép vẫn phải được hoàn thành."],
+   "gs": {
+    "a": ["constrain","verify","ctxm","e4"],
+    "d": [],
+    "m": [],
+    "bd": {"ctxm":"tầng ngữ cảnh","constrain":"tầng thực thi","env":"tầng dữ liệu"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Tầng","Kiểm soát","Cơ chế"],
+    "r": [["Ngữ cảnh","Model được thấy gì","Bộ phân loại mức liên quan và an toàn, kiểm duyệt, quy tắc; Constitutional Classifiers"],["Thực thi","Model được làm gì","Xếp hạng rủi ro tool, duyệt bên ngoài ngữ cảnh, kiểm tra đầu ra như bộ lọc PII"],["Dữ liệu","Dữ liệu được phép thay đổi ra sao","Row-level security, ràng buộc, ngữ cảnh truy cập tin cậy"]],
+    "cap": "Phòng thủ nhiều lớp. Cũng cần kiểm thử việc từ chối nhầm."
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Con người",
+   "t": "Chuyển giao cho con người (human-in-the-loop)",
+   "p": "Có những lỗi vượt quá giới hạn thử lại và giới hạn thao tác, và có những hành động rủi ro cao cần có con người cho tới khi độ tin cậy của Agent được tin tưởng.",
+   "b": ["Sự can thiệp của con người cải thiện hiệu năng thực tế mà không làm giảm trải nghiệm người dùng. Nó quan trọng nhất ở giai đoạn đầu triển khai, khi nó làm lộ ra các kiểu thất bại (failure modes) và trường hợp biên, và giúp xây dựng vòng đánh giá. Chăm sóc khách hàng thì chuyển lên nhân viên. Coding Agent thì trả quyền điều khiển lại cho lập trình viên.","Thường có hai tác nhân kích hoạt. Vượt ngưỡng thất bại: đặt giới hạn cho số lần thử lại và số thao tác, vượt giới hạn thì chuyển lên con người. Thao tác rủi ro cao: các hành động nhạy cảm hoặc không thể đảo ngược như duyệt một khoản hoàn tiền lớn hay xử lý thanh toán, ít nhất cho tới khi đội ngũ tin tưởng độ tin cậy của Agent."],
+   "ch": [["+","Đường chuyển lên con người"]],
+   "gs": {
+    "a": ["human","e8","verify"],
+    "d": [],
+    "m": [],
+    "bd": {"human":"chuyển giao êm"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: năm thành phần ứng với các chương",
+   "b": ["Quản lý ngữ cảnh → Chương 2 (context engineering) và Chương 3 (bộ nhớ và knowledge base). Giao diện tool và ràng buộc → Chương 4. Kiểm chứng và khắc phục → Chương 5 (Coding Agent). Chương 6 mở rộng các phương thức quan sát và hành động, Chương 7–9 bàn về đánh giá và cải tiến, và Chương 10 bàn về cộng tác. Bảo mật xuyên suốt cả cuốn sách, được tổ chức theo ba tầng rào chắn.","Các Agent chạy dài hạn của Anthropic chia công việc thành một Initialization Agent (dựng môi trường, viết danh sách tác vụ) và một Execution Agent (tiến triển từng bước và để lại artifact bàn giao). Harness có cấu trúc này giải quyết việc hết ngữ cảnh và việc tuyên bố xong tác vụ quá sớm."],
+   "key": "Năng lực model đang dần trở thành hàng phổ thông; ràng buộc, kiểm chứng và khắc phục của Harness mới là thứ khiến việc hoàn thành tác vụ trở nên đáng tin cậy.",
+   "gs": {
+    "a": ["model","ctxm","tools","constrain","verify","correct","env","human"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Demo bịa tool, chọn nhầm, không phục hồi","Agent = Model + Harness"],["Không có cách chặn, kiểm tra hay hoàn tác hành động","Ràng buộc, Kiểm chứng, Khắc phục"],["Cùng model, cần kết quả tốt hơn","Làm kỹ thuật bên ngoài model (Harness, Loop)"],["Nhiều lớp và tool mơ hồ khuếch đại lỗi","ACI đơn giản, minh bạch, poka-yoke"],["Chỉ bảng xếp hạng thì không chọn được model","Đánh giá trên tác vụ của bạn; giữ dự phòng"],["Pipeline dựng quá mức","Bắt đầu đơn giản; chỉ mã hoá cứng ranh giới"],["Các bước phải đúng thứ tự","Workflow: điều phối tất định"],["Tác vụ mở, thay đổi liên tục","Vòng lặp Agent tự chủ với điều kiện thoát"],["Injection, jailbreak, hành động rủi ro","Rào chắn: ngữ cảnh, thực thi, dữ liệu"],["Vượt giới hạn hoặc quá rủi ro","Chuyển giao human-in-the-loop"]]
+   }
+  }
+ ]
+}

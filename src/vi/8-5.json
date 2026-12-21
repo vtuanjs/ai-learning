@@ -1,0 +1,162 @@
+{
+ "id": "8-5",
+ "m": 8,
+ "t": "SFT: củng cố giao thức",
+ "sub": "Giá trị cốt lõi của SFT không phải dữ kiện mới — nó ghi ánh xạ, định dạng và văn phong vào trọng số.",
+ "min": 14,
+ "lv": "Trung cấp",
+ "pg": "293-296",
+ "chips": [["Dữ liệu điển hình","1K–hàng chục K"],["Tăng tốc nhờ chưng cất","20-30x"],["Phục hồi qua CoT","70-80%"]],
+ "learn": ["Ba nguồn dữ liệu SFT và pipeline xây dựng chuẩn","SFT giọng nói và SFT đa ngôn ngữ củng cố văn phong và khuôn mẫu suy nghĩ ra sao","Chưng cất prompt so với chưng cất CoT, và rejection sampling fine-tuning (RFT)","Vì sao 10K mẫu sạch tốt hơn 100K mẫu bẩn"],
+ "gt": {
+  "n": {
+   "human": ["Chuyên gia","dữ liệu hạt giống"],
+   "teacher": ["Model thầy","cặp tổng hợp"],
+   "rs": ["Rejection\nsampling","verifier giữ mẫu đúng"],
+   "pairs": ["Cặp (x, y)","sạch, đa dạng"],
+   "train": ["Huấn luyện SFT","−Σ log P(y|x)"],
+   "voice": ["SFT giọng nói","giao thức văn phong"],
+   "multi": ["Đa ngôn ngữ","khuôn mẫu suy nghĩ"],
+   "dist": ["Chưng cất","ánh xạ từ model thầy"]
+  },
+  "e": {},
+  "g": {"g1":"NGUỒN DỮ LIỆU","g2":"GIAO THỨC ĐƯỢC CỦNG CỐ"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Hành vi chỉ sống trong prompt",
+   "b": ["Nếu không huấn luyện, mọi định dạng, văn phong và quy trình mà model phải tuân theo đều phải nhắc lại trong prompt ở mỗi lần gọi. Tác vụ phức tạp thường cần system prompt dài từ hàng nghìn đến hàng chục nghìn token, và model suy luận còn thêm thinking token, làm tăng độ trễ và chi phí ở mỗi lần gọi.","Một số thói quen đến từ chính dữ liệu huấn luyện: hầu hết thinking model suy luận bằng tiếng Anh bất kể câu hỏi bằng ngôn ngữ nào, vì các mẫu minh hoạ suy nghĩ chất lượng cao phần lớn viết bằng tiếng Anh. Câu hỏi là làm sao ghi những giao thức này vào trọng số, và dữ liệu minh hoạ lấy từ đâu."],
+   "gs": {
+    "a": ["train"],
+    "d": [],
+    "m": [],
+    "bd": {"train":"prompt dài"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Giao thức",
+   "t": "Giá trị thật của SFT: giao thức",
+   "p": "Định dạng, văn phong và quy trình phải nhắc lại trong prompt dài ở mỗi lần gọi, thay vì nằm sẵn trong model.",
+   "b": ["Giá trị cốt lõi của SFT không phải nạp kiến thức mà là củng cố giao thức (protocol): ghi ánh xạ, định dạng tương tác và chuẩn văn phong vào tham số để model tuân thủ lúc suy luận mà không cần prompt dài. Thông thường, vài nghìn đến hàng chục nghìn ví dụ chất lượng cao là đủ để thiết lập khả năng hội thoại và làm theo chỉ dẫn.","Phần đánh giá của pipeline cho thấy sự đánh đổi: tuân thủ định dạng ✓, hiểu chỉ dẫn ✓, nhất quán văn phong ✓ — khái quát hoá ngoài phân phối ✗. Ở những nơi cần chiến lược đa dạng hoặc có dịch chuyển phân phối, SFT có thể thiên về tái tạo các mẫu đã được minh hoạ."],
+   "gs": {
+    "a": ["train"],
+    "d": [],
+    "m": [],
+    "bd": {"train":"hội tụ trong vài giờ"}
+   },
+   "s": {"sc":"table","h":["Tiêu chí đánh giá","Sau SFT"],"r":[["Tuân thủ định dạng","✓"],["Hiểu chỉ dẫn","✓"],["Nhất quán văn phong","✓"],["Khái quát hoá ngoài phân phối","✗"]],"bad":[3]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Nguồn",
+   "t": "Ba nguồn dữ liệu SFT",
+   "p": "Các cặp (đầu vào, đầu ra lý tưởng) cho SFT lấy từ đâu với chất lượng và chi phí chấp nhận được?",
+   "b": ["Mẫu minh hoạ của chuyên gia: trần chất lượng cao nhất nhưng đắt và chậm — tốt nhất dùng làm dữ liệu hạt giống (seed data) để định nghĩa định dạng và văn phong. Model thầy (teacher model) sinh dữ liệu: một model mạnh sản xuất hàng loạt cặp input–output, sau đó được lọc và chưng cất (distillation) vào model trò (Thí nghiệm 8-8, 8-9).","Rejection sampling: model tự lấy mẫu vài ứng viên cho cùng một bài toán, một bộ kiểm chứng (verifier) giữ lại các ứng viên đúng, và model được huấn luyện trên chúng (Thí nghiệm 8-9). Ba nguồn này thường được kết hợp."],
+   "gs": {
+    "a": ["human","teacher","rs","h","t","r"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Pipeline",
+   "t": "Xây dữ liệu: sạch thắng nhiều",
+   "p": "SFT có thể chép trung thành mọi thứ có trong dữ liệu, nên mẫu nhiễu có thể bị ghi vào trọng số.",
+   "b": ["Dù đi theo nguồn nào: định nghĩa phân phối nhiệm vụ và schema đầu ra → sinh ứng viên hàng loạt → lọc bằng kiểm tra theo quy tắc, kiểm tra định dạng và kiểm tra ngẫu nhiên bởi con người → khử trùng lặp, cân bằng tỉ lệ trộn, đảm bảo đa dạng.","Không cần chạy theo số lượng: thay vì chất đống một trăm nghìn mẫu bẩn, hãy tinh chỉnh mười nghìn mẫu sạch — mỗi chút nhiễu đều là thứ SFT có thể ghi trung thành vào tham số."],
+   "key": "SFT là một cỗ máy sao chép trung thành: nó học nhiễu trong dữ liệu của bạn chăm chỉ y như học tín hiệu.",
+   "gs": {
+    "a": ["pairs","train","p"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["Định nghĩa","Phân phối nhiệm vụ và schema đầu ra"],["Sinh","Ứng viên hàng loạt"],["Lọc","Kiểm tra theo quy tắc, kiểm tra định dạng, kiểm tra ngẫu nhiên bởi con người"],["Tuyển chọn","Khử trùng lặp, cân bằng tỉ lệ trộn, đảm bảo đa dạng"]]}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Giọng nói",
+   "t": "Thí nghiệm 8-6: SFT giọng nói",
+   "p": "Làm sao để một model giọng nói giữ được âm sắc của một người nói và phát ra tiếng cười hay tiếng thở dài đúng lúc?",
+   "b": ["Orpheus nén dạng sóng âm thành chuỗi token; ghép audio tham chiếu của cùng một người nói dạy nó “nói bằng giọng người này”, giữ âm sắc nhất quán giữa các câu. Sesame trừu tượng hoá các hiện tượng cận ngôn ngữ (paralinguistics) như tiếng cười, tiếng thở dài thành các token đặc biệt như &lt;laugh&gt; và &lt;sigh&gt;.","SFT củng cố giao thức điều khiển văn phong, không phải dữ kiện. Các kiểu lỗi: quá ít người nói khiến ai cũng nghe giống nhau, và token bị quá khớp (overfitting) sinh ra “tiếng cười máy móc”. Độ đa dạng và chất lượng gán nhãn là then chốt."],
+   "gs": {
+    "a": ["train","voice","o1"],
+    "d": [],
+    "m": [],
+    "bd": {"voice":"<laugh>"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Đa ngôn ngữ",
+   "t": "Thí nghiệm 8-7: suy nghĩ bằng mọi ngôn ngữ",
+   "p": "Thinking model suy luận bằng tiếng Anh bất kể ngôn ngữ của câu hỏi: SFT có đổi được ngôn ngữ suy nghĩ không?",
+   "b": ["Hầu hết thinking model suy luận bằng tiếng Anh bất kể câu hỏi bằng ngôn ngữ nào, vì các mẫu minh hoạ suy nghĩ chất lượng cao phần lớn bằng tiếng Anh. SFT trên gpt-oss-20b thêm “reasoning language: German” (v.v.) vào system instruction và huấn luyện trên các ví dụ suy luận bằng tiếng Anh, Tây Ban Nha, Pháp…","Dữ liệu huấn luyện hoàn toàn không có tiếng Trung, vậy mà đặt ngôn ngữ suy luận là tiếng Trung lại cho ra chuỗi suy nghĩ trọn vẹn bằng tiếng Trung. Đây không phải SFT tự khái quát hoá: pre-training đa ngôn ngữ đã xây một không gian biểu diễn chung xuyên ngôn ngữ, và SFT chỉ kích hoạt nó."],
+   "gs": {
+    "a": ["train","multi","o2"],
+    "d": [],
+    "m": [],
+    "bd": {"multi":"zero-shot 中文"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Nén prompt",
+   "t": "Thí nghiệm 8-8: chưng cất prompt",
+   "p": "System prompt dài cộng thinking token khiến mọi lần gọi trên production đều chậm và đắt.",
+   "b": ["Tác vụ phức tạp thường cần system prompt dài từ hàng nghìn đến hàng chục nghìn token, cộng thêm thinking token. Chưng cất prompt (prompt distillation) nén một “model thầy với prompt dài + suy nghĩ” thành một “model trò với prompt ngắn/không prompt + không suy nghĩ”: dữ liệu huấn luyện chỉ giữ đầu vào của người dùng và kết luận cuối cùng của model thầy.","Hai chiều, thường được kết hợp trên production: lớn → nhỏ, và có suy nghĩ → không suy nghĩ (phản hồi nhanh hơn 20–30×). Model trò thừa hưởng giới hạn của model thầy — lỗi ở phần đuôi dài bị “đóng cứng”, và độ bền vững nhờ tool bị mất. Hãy dùng khi sản phẩm đã ổn định; giữ prompt chỉnh sửa được khi còn đang khám phá."],
+   "cv": [null,"20-30x",null],
+   "gs": {
+    "a": ["teacher","dist","o3","t"],
+    "d": [],
+    "m": [],
+    "bd": {"dist":"không cần prompt"}
+   },
+   "s": {"sc":"ba","al":"Model thầy","a":"System prompt dài (hàng nghìn đến hàng chục nghìn token) + thinking token ở mỗi lần gọi.","at":["chậm","tốn kém"],"bl":"Model trò","b":"Prompt ngắn hoặc không prompt, không suy nghĩ: chỉ học từ đầu vào của người dùng → kết luận cuối của model thầy.","bt":["nhanh hơn 20–30× (suy nghĩ → không suy nghĩ)","thừa hưởng giới hạn của model thầy"]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chưng cất CoT",
+   "t": "Thí nghiệm 8-9: chưng cất CoT và RFT",
+   "p": "Làm sao một model trò phục hồi được khả năng suy luận của model thầy khi chỉ học từ các quỹ đạo đúng?",
+   "b": ["Chưng cất CoT chuyển toàn bộ quỹ đạo suy nghĩ (trajectory) của model thầy; một model trò cùng kích thước có thể phục hồi 70–80% năng lực của model thầy (xem các model Qwen/Llama chưng cất từ DeepSeek-R1). Bước 1: thu thập quỹ đạo “suy nghĩ + đáp án” và loại các quỹ đạo sai bằng một verifier theo quy tắc — đó là rejection sampling; SFT trên dữ liệu đó là RFT. Bước 2: SFT trên “bài toán → &lt;think&gt;…&lt;/think&gt; + đáp án”. Bước 3: so sánh model trò trước/sau với model thầy.","Các model đóng thường ẩn CoT gốc (“bức tường suy nghĩ”), nên sách dùng các model thầy mở như DeepSeek V4, Kimi K3, GLM 5.2. Các coding agent (Codex, Claude Code) từ chối viết code chưng cất; Kimi K3 thì đã làm. Với model ≤200B, một model thầy mã nguồn mở SOTA là hoàn toàn đủ."],
+   "cv": [null,null,"70-80%"],
+   "gs": {
+    "a": ["rs","teacher","pairs","train","dist","r","t","p","o3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["trajs = [teacher(q) for q in tasks for _ in range(n)]","keep  = [t for t in trajs if verify(t.answer)]  # RFT","sft(student, keep)"]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: ánh xạ ổn định vào trọng số",
+   "b": ["SFT giọng nói củng cố khả năng điều khiển văn phong, SFT đa ngôn ngữ củng cố khuôn mẫu tổ chức suy nghĩ, SFT chưng cất củng cố ánh xạ trực tiếp từ đầu vào sang đầu ra. Chưng cất thừa hưởng cả lỗi hệ thống lẫn thói quen dài dòng của model thầy.","Mục tiêu càng rõ, định dạng càng sạch và đánh giá càng ổn định thì SFT cải thiện hiệu năng càng hiệu quả về mẫu."],
+   "gs": {
+    "a": ["human","teacher","rs","pairs","train","voice","multi","dist","h","t","r","p","o1","o2","o3"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Giao thức phải nhắc lại trong prompt dài","SFT ghi ánh xạ, định dạng, văn phong vào trọng số"],["Dữ liệu SFT lấy từ đâu?","Hạt giống từ chuyên gia, model thầy sinh, rejection sampling"],["SFT sao chép trung thành cả nhiễu","Lọc, khử trùng lặp, cân bằng: 10K sạch &gt; 100K bẩn"],["Giọng nói và cận ngôn ngữ nhất quán","SFT giọng nói với audio tham chiếu, token đặc biệt"],["Model chỉ suy nghĩ bằng tiếng Anh","SFT ngôn ngữ suy luận kích hoạt không gian chung"],["Prompt dài làm lần gọi chậm và đắt","Chưng cất prompt vào một model trò prompt ngắn"],["Model nhỏ thiếu khả năng suy luận của thầy","Chưng cất CoT + RFT trên quỹ đạo đã kiểm chứng"]]
+   }
+  }
+ ]
+}

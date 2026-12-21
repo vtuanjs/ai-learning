@@ -1,0 +1,172 @@
+{
+ "id": "8-15",
+ "m": 8,
+ "t": "Bài học thực tiễn về hậu huấn luyện",
+ "sub": "Model học được gì phụ thuộc vào việc tín hiệu đã dạy nó điều gì — và tín hiệu đến từ dữ liệu và môi trường.",
+ "min": 10,
+ "lv": "Trung cấp",
+ "pg": "319-321",
+ "chips": [["Số bẫy","11"],["Thời gian RL so với SFT","10-100x"],["Đòn bẩy kết hợp","6"]],
+ "learn": ["Mười một cái bẫy thường gặp khi hậu huấn luyện (post-training) và cách tránh","Nguyên tắc cốt lõi: kiểm chứng giả định ở quy mô nhỏ trước khi mở rộng","RAG, ICL, code, Mid-training, SFT/RL và chưng cất (distillation) phân chia công việc ra sao"],
+ "gt": {
+  "n": {
+   "agent": ["Agent\nvững chắc","hệ thống kết hợp"],
+   "rag": ["RAG","sự kiện động"],
+   "icl": ["ICL","chiến lược nhanh"],
+   "code": ["Code\nchương trình","ràng buộc cứng"],
+   "mid": ["Mid-training","tri thức ổn định"],
+   "sftrl": ["SFT + RL","hành vi khó diễn đạt"],
+   "dist": ["Chưng cất","lớn → nhỏ"]
+  },
+  "e": {},
+  "g": {"g1":"BÊN NGOÀI TRỌNG SỐ","g2":"BÊN TRONG TRỌNG SỐ"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "1-3",
+   "t": "Bẫy 1-3: sai giai đoạn, sai cửa sổ",
+   "b": ["1. Nhồi cả một kho tri thức vào SFT, hoặc giao toàn bộ tri thức cho tham số — khối tri thức ổn định đưa vào Mid-training rồi dùng SFT để dạy cách truy xuất; các sự kiện cần cập nhật, trích dẫn, kiểm soát truy cập hoặc xóa bỏ thuộc về RAG. 2. Đưa RL vào trước khi định dạng ổn định — JSON không parse được khiến tín hiệu trở nên thưa hoặc méo; hãy đặt ngưỡng ổn định định dạng trước, ổn định bằng SFT hoặc giải mã có ràng buộc (constrained decoding).","3. Coi context window danh nghĩa là context window hiệu dụng — nhận được 128K token nhờ positional encoding không có nghĩa là truy xuất, suy luận và lập kế hoạch được ở 128K. Đặt cổng kiểm tra cho từng độ dài, phát lại dữ liệu ngắn, kiểm tra ma trận năng lực × độ dài."],
+   "gs": {
+    "a": ["mid","sftrl","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"sftrl":"định dạng trước"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "4-6",
+   "t": "Bẫy 4-6: tín hiệu và mô phỏng",
+   "p": "Ngay cả khi đúng giai đoạn, RL vẫn thất bại với rollout toàn 0, reward dễ gian lận hoặc bộ mô phỏng thiếu chân thực.",
+   "b": ["4. Áp dụng RL khi pass@k gần bằng 0 — rollout toàn thất bại không có quỹ đạo dương nào và GRPO mất advantage trong nhóm; hãy bổ sung năng lực, mở rộng vùng hỗ trợ (support), hoặc dùng một giáo trình (curriculum) có thể đạt tới. 5. Reward thiết kế kém → reward hacking; hãy đánh giá mục tiêu cuối cùng, không phải một proxy trung gian.","6. Bỏ qua độ trung thực (fidelity) của mô phỏng — phản hồi môi trường thiếu chân thực sinh ra policy thất bại trong tình huống thật; một mô phỏng có độ trung thực cao có thể tốn kém hơn cả việc huấn luyện."],
+   "gs": {
+    "a": ["sftrl"],
+    "d": [],
+    "m": [],
+    "bd": {"sftrl":"pass@k ≈ 0?"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {
+      "h": "4. RL khi pass@k ≈ 0",
+      "li": ["Rollout toàn trượt, không advantage","Bổ sung năng lực, mở rộng support","Hoặc giáo trình đạt tới được"],
+      "t": "bad"
+     },
+     {
+      "h": "5. Reward thiết kế kém",
+      "li": ["Dẫn tới reward hacking","Đánh giá mục tiêu cuối cùng","Không phải proxy trung gian"],
+      "t": "or"
+     },
+     {
+      "h": "6. Bỏ qua độ trung thực",
+      "li": ["Phản hồi môi trường thiếu thực tế","Policy thất bại trong tình huống thật","Độ trung thực có thể tốn hơn huấn luyện"],
+      "t": "pu"
+     }
+    ]
+   }
+  },
+  {
+   "k": "Bẫy",
+   "sh": "7-9",
+   "t": "Bẫy 7-9: tính ổn định",
+   "p": "Những lượt huấn luyện khởi đầu tốt vẫn có thể học thuộc, sụp đổ hoặc âm thầm trở thành off-policy.",
+   "b": ["7. Huấn luyện quá mức làm suy giảm khả năng tổng quát — loss huấn luyện giảm trong khi validation xấu đi nghĩa là model đang học thuộc; Mid-training có thể quên, SFT có thể overfit các minh họa, RL có thể overfit reward và phân phối task; cả ba đều cần tập duy trì (retention set) và dừng sớm (early stopping). 8. Hàm giá trị sụp đổ và khám phá không đủ — ước lượng value kém của PPO làm lệch advantage và khiến đường cong dao động; nhiệt độ (temperature) quá thấp nhốt Agent trong một cực trị cục bộ.","9. Coi sai lệch số học giữa huấn luyện và suy luận là nhiễu vô hại — nếu ρ ≠ 1 trước khi cập nhật, việc huấn luyện on-policy đã âm thầm trở thành off-policy; hãy theo dõi chênh lệch log-prob, KL xấp xỉ, tỷ lệ bị clip và độ cũ (staleness)."],
+   "gs": {
+    "a": ["mid","sftrl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {
+      "h": "7. Huấn luyện quá mức",
+      "li": ["Train loss ↓, validation xấu đi","Mid-training quên; SFT, RL overfit","Tập duy trì, dừng sớm"],
+      "t": "bad"
+     },
+     {
+      "h": "8. Value sụp đổ, ít khám phá",
+      "li": ["Value PPO kém làm lệch advantage","Đường cong huấn luyện dao động","Temperature quá thấp: cực trị cục bộ"],
+      "t": "or"
+     },
+     {
+      "h": "9. Coi sai lệch số là nhiễu",
+      "li": ["ρ ≠ 1 trước khi cập nhật","Âm thầm thành off-policy","Theo dõi log-prob, KL, clip, độ cũ"],
+      "t": "pu"
+     }
+    ]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "10-11",
+   "t": "Bẫy 10-11 và nguyên tắc cốt lõi",
+   "p": "Phát hiện bất kỳ bẫy nào trong số này chỉ sau một lượt chạy toàn quy mô là cách lãng phí compute nhiều nhất.",
+   "b": ["10. Đánh giá thấp chi phí compute của RL — một task làm được với SFT có thể cần thời gian huấn luyện gấp 10–100× khi dùng RL; nếu phân phối test khớp với phân phối huấn luyện, SFT có thể đã đủ. 11. Dữ liệu chất lượng thấp — Mid-training hấp thụ các liên kết sai, SFT học cả nhiễu trong minh họa, một reward RL bị lệch khuếch đại theo hướng sai.","Nguyên tắc cốt lõi: kiểm chứng các giả định then chốt ở quy mô nhỏ trước — một corpus Mid-training nhỏ để xem đường cong tri thức và quên, một tập SFT nhỏ để kiểm tra độ ổn định định dạng, một batch rollout nhỏ để xem pass@k, biến thiên reward và độ khớp giữa sampler/trainer."],
+   "key": "Thất bại nhanh dễ chấp nhận hơn thất bại ở quy mô lớn.",
+   "cv": [null,"10-100x",null],
+   "gs": {
+    "a": ["sftrl","mid"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Sợi chỉ",
+   "t": "Một sợi chỉ xuyên suốt chương",
+   "p": "Chương này trải từ Mid-training, SFT, RL, reward đến tool: sợi chỉ duy nhất xuyên suốt tất cả là gì?",
+   "b": ["Mid-training lấp các lỗ hổng tri thức và nền tảng; SFT học định dạng và giao thức một cách hiệu quả; RL hướng tới kết quả đã cải thiện khả năng tổng quát OOD trong các thí nghiệm có kiểm soát. Task nhiều lượt thêm bài toán phân bổ công trạng (credit assignment), thiết kế reward mở rộng sang tín hiệu đường đi, và việc dùng tool mang tới bùng nổ tổ hợp.","Sợi chỉ duy nhất: model học được gì phụ thuộc vào việc tín hiệu huấn luyện đã dạy nó điều gì, và chất lượng của tín hiệu đó chủ yếu được quyết định bởi dữ liệu và môi trường (environment), không phải thuật toán."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Phối hợp",
+   "t": "RAG, ICL và hậu huấn luyện cùng nhau",
+   "p": "Không phải năng lực nào cũng nên nằm trong trọng số: cái nào giao cho RAG, ICL, code hay hậu huấn luyện?",
+   "b": ["Chúng tác động ở những chỗ khác nhau. ICL: thích nghi tức thì, không thay đổi tham số, thông qua ví dụ, quy tắc và trạng thái — độ trễ và chi phí tăng theo context. RAG: sự kiện bên ngoài cập nhật được, truy vết được. Hậu huấn luyện: tri giác nhiều chiều, phong cách sinh và các policy quyết định ngầm nằm trong tham số.","Câu hỏi quyết định không hẳn là “task có ổn định không?” mà là “năng lực đó có diễn đạt được bằng ký hiệu bên ngoài không?”. Nhận dạng ảnh y khoa hay một giọng nói tự nhiên thường vẫn cần trọng số ngay cả trong một miền liên tục thay đổi; một quy tắc phê duyệt chuyển khoản ổn định lâu dài nên được code thực thi một cách tất định, chứ không dựa vào trí nhớ của model."],
+   "gs": {
+    "a": ["rag","icl","code","agent","e1","e2","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"code":"quy tắc phê duyệt"}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Đòn bẩy","Tác động ở đâu","Phù hợp cho"],
+    "r": [["ICL","Context, không đổi tham số","Thích nghi tức thì; độ trễ và chi phí tăng theo context"],["RAG","Tri thức bên ngoài","Sự kiện và bằng chứng cập nhật được, truy vết được"],["Hậu huấn luyện","Tham số","Tri giác, phong cách sinh, policy quyết định ngầm"],["Code chương trình","Logic tất định","Quy tắc cứng, ví dụ quy tắc phê duyệt chuyển khoản ổn định lâu dài"]]
+   }
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: một tổ hợp vững chắc",
+   "b": ["Các hệ thống vững chắc thường kết hợp nhiều phương pháp: RAG cho sự kiện động và bằng chứng, ICL cho các chiến lược nhanh diễn đạt được bằng ngôn ngữ, code chương trình cho quy trình tất định và ràng buộc cứng, Mid-training cho tri thức miền ổn định và năng lực nền tảng, SFT và RL cho những hành vi mà quy tắc bên ngoài không diễn đạt hết — và chưng cất để chuyển hành vi của một model lớn có năng lực sang một model nhỏ rẻ hơn."],
+   "gs": {
+    "a": ["agent","rag","icl","code","mid","sftrl","dist","e1","e2","e3","e4","e5","e6"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Sai giai đoạn, context window danh nghĩa","Đúng giai đoạn cho từng lỗ hổng; cổng cho từng độ dài"],["pass@k ≈ 0, reward tệ, mô phỏng thiếu thực tế","Giáo trình, reward cấp mục tiêu, độ trung thực"],["Overfit, sụp đổ, trôi sang off-policy","Tập duy trì, dừng sớm, theo dõi ρ"],["Bẫy chỉ lộ ra ở quy mô lớn","Kiểm chứng giả định then chốt ở quy mô nhỏ trước"],["Điều gì xuyên suốt cả chương?","Chất lượng tín hiệu đến từ dữ liệu và môi trường"],["Mỗi năng lực nên nằm ở đâu?","RAG, ICL, code, Mid-training, SFT/RL, chưng cất"]]
+   }
+  }
+ ]
+}

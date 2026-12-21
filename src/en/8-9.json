@@ -1,0 +1,197 @@
+{
+ "id": "8-9",
+ "m": 8,
+ "t": "RL Algorithms: 16 Rollouts to 1 Update",
+ "sub": "Try 16 times, score each, compare within the group, nudge the weights — then do it again.",
+ "min": 15,
+ "lv": "Advanced",
+ "pg": "302-305",
+ "chips": [["Rollouts / task","16"],["Passed","4 / 16"],["One step","~43 min"]],
+ "learn": ["The four steps of a GRPO iteration on a real SWE-bench-style task","How relative advantage works and when it vanishes","PPO vs GRPO vs DPO","Why on-policy data matters and how sampler/trainer mismatch breaks it"],
+ "gt": {
+  "n": {
+   "policy": ["Policy πθ","model being trained"],
+   "roll": ["16 rollouts","isolated sandboxes"],
+   "verify": ["Verifier","run tests, clean env"],
+   "adv": ["Relative adv.","(R − mean) / std"],
+   "upd": ["Policy update","clip ε = 0.2"],
+   "ratio": ["ρ_t check","sampler vs trainer"]
+  },
+  "e": {"e1":"sample","e2":"patches","e3":"4×1, 12×0","e5":"new θ","e6":"log-probs"},
+  "g": {"g1":"ONE TRAINING STEP"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Rollouts",
+   "t": "16 attempts at one bug fix",
+   "b": ["Task: parser.py raises IndexError on empty input; fix it without modifying the tests. The system copies the same code and problem into 16 isolated sandboxes; each attempt — read code → edit files → run tests → submit — is one rollout.","Sampling is stochastic, so paths differ: some add the boundary check, some just catch the exception and paper over it, some edit the wrong file, some try to modify the tests."],
+   "gs": {
+    "a": ["policy","roll","e1"],
+    "d": [],
+    "m": [],
+    "bd": {"roll":"×16"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Reward",
+   "t": "Step 2: compute the reward",
+   "p": "Some of the 16 patches really fix the bug, others hide it or touch tests: which ones count as success?",
+   "b": ["After each rollout a verifier applies the patch in a clean environment and runs the tests. Suppose 4 of 16 pass all tests without touching test files: they get reward 1; the other 12 get 0.","In coding, “computing the reward” is nothing mysterious — tests and rules judge whether the fix is correct. Only open-ended tasks without a definitive test need human preference or a reward model."],
+   "cv": [null,"4 / 16",null],
+   "gs": {
+    "a": ["roll","verify","e2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Advantage",
+   "t": "Step 3: relative advantage",
+   "p": "A 0/1 reward says whether one rollout passed, not whether it beat the others on the same task.",
+   "b": ["Reward says whether one trajectory succeeded; relative advantage says how it compares with the group. The mean is 4/16, so the 4 passes get positive advantage and the 12 failures negative. In the book’s 24-game figure with 1 of 4 correct: A = +1.73 for the winner, −0.58 for the others.","If all 16 fail or all succeed, rewards are identical and the advantage vanishes. RLVP path signals, process rewards and partial-progress rewards exist to restore within-group differences."],
+   "gs": {
+    "a": ["verify","adv","e3"],
+    "d": [],
+    "m": [],
+    "bd": {"adv":"all 0 → no signal"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["A_i = (R_i − mean(R)) / std(R)","R = [0,1,0,0] → A = [−0.58, +1.73, −0.58, −0.58]"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Update",
+   "t": "Step 4: one gradient step",
+   "p": "How do group advantages actually change the policy, and what does one training step cost?",
+   "b": ["Advantages become a loss; an optimizer (AdamW, Muon) raises the probability of choices in positive-advantage trajectories and lowers it in negative ones. It doesn’t memorize a patch — across many tasks, “reproduce, check the boundary, change the implementation, run tests” grows likelier, and “swallow the exception, edit the tests, submit unverified” less likely.","These four steps are one training step. Time estimate: slowest rollout ~2,000 s + update ~600 s = 2,600 s ≈ 43 minutes; 100 steps ≈ 72 hours. Frameworks may count minibatch updates differently, so check how a log defines “step”."],
+   "gs": {
+    "a": ["adv","upd","policy","e4","e5"],
+    "d": [],
+    "m": [],
+    "bd": {"upd":"2,600 s / step"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Algorithms",
+   "t": "PPO vs GRPO vs DPO",
+   "p": "PPO, GRPO and DPO all optimize the policy: what actually differs between them?",
+   "b": ["Both PPO and GRPO follow this loop and limit update size; they differ in what they compare against. GRPO compares rollouts of the same problem and needs no value model. PPO trains a value model estimating “how well one typically does” at each step — suiting long trajectories needing fine-grained credit assignment. DPO learns offline from pre-collected better/worse pairs with no online rollouts.","In this chapter: AdaptThink uses a custom constrained objective; GeneralPoints and V-IRL use PPO with a value model; SimpleVLA-RL and RLVP use GRPO; ReTool uses PPO."],
+   "key": "The algorithm decides how trajectories are compared; the reward decides what success is; the environment and data decide which problems the model experiences.",
+   "gs": {
+    "a": ["adv","upd"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Algorithm","Compares against","Data","In this chapter"],
+    "r": [["PPO","A value model: “how well one typically does” at each step","Online rollouts","GeneralPoints, V-IRL, ReTool"],["GRPO","Other rollouts of the same problem; no value model","Online rollouts","SimpleVLA-RL, RLVP"],["DPO","Pre-collected better/worse pairs","Offline; no online rollouts","—"]],
+    "cap": "AdaptThink uses a custom constrained objective."
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "On-policy",
+   "t": "Online vs on-policy",
+   "p": "Rollouts produced by a lagging or older policy no longer match the policy being trained.",
+   "b": ["Online only means data keeps coming from interaction. On-policy requires the behavior policy μ that generated rollouts to equal (or be very close to) the policy πθ being optimized. An async cluster whose workers lag several checkpoints is online but off-policy; PPO’s later minibatch epochs also drift from old_policy — hence ratio and clipping.","Off-policy data needs an importance ratio; fresh rollouts have ρ = 1. Off-policy buys reuse and throughput, but staleness fattens ρ’s tails, and long sequences multiply per-token ratios. On-policy usually means lower bias and more stable optimization — not a universal theorem."],
+   "gs": {
+    "a": ["roll","ratio","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["ρ_t = πθ(a_t|s_t) / μ(a_t|s_t)","    = exp(log πθ − log μ)     # = 1 if fresh"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Mismatch",
+   "t": "Sampler/trainer numerical mismatch",
+   "p": "Same weights in sampler and trainer, yet token log-probs differ and on-policy training silently breaks.",
+   "b": ["Rollouts come from an inference engine (vLLM/SGLang); gradients from a training engine (FSDP/Megatron). Same weights, but precision, reduction order, parallel layout, batch size, KV cache and fused kernels make token log-probs differ slightly — so ρ drifts from 1 and nominal on-policy training silently becomes off-policy. A tiny token-level mismatch alone can trigger collapse.","Amplification chain: small log-prob error → exponentiated ratio deviation → accumulation over a long prefix → changed clipping and advantage weighting → changed gradient. If 4,000 tokens each deviate by 10⁻³ in one direction, the trajectory ratio is e⁴ ≈ 54.6. Changing batch size breaks batch invariance too."],
+   "gs": {
+    "a": ["ratio","e6"],
+    "d": ["e7"],
+    "m": [],
+    "bd": {"ratio":"e⁴ ≈ 54.6"}
+   },
+   "s": {
+    "sc": "tline",
+    "items": [["Log-prob error","small, per token"],["Ratio deviation","exponentiated"],["Long prefix","4,000 tokens × 10⁻³ → e⁴ ≈ 54.6"],["Clipping, advantage","weighting changes"],["Gradient","direction changes"]],
+    "hi": 2
+   }
+  },
+  {
+   "k": "Solution",
+   "sh": "Checklist",
+   "t": "Engineering checklist",
+   "p": "Sampler/trainer mismatch is invisible unless measured, and it can collapse training.",
+   "b": ["Before any update, compare sampler and trainer token log-probs on the same batch; monitor mean, quantiles, max, approximate KL and clipped fraction of ρ — the most direct on-policy unit test. Synchronize not just weights but LoRA adapter, tokenizer, chat template, model revision and positional-encoding config; store the behavior log-prob at generation time.","Align precision, parallel layout and kernels; where impossible, treat it explicitly as off-policy with importance correction and watch effective sample size. Keep rollouts fresh and limit epochs per batch and async staleness — reusing old data is a measured trade-off, not a free speedup."],
+   "gs": {
+    "a": ["ratio","upd","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {"ratio":"ρ ≈ 1 ✓"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {
+      "h": "Measure first",
+      "li": ["Sampler vs trainer log-probs, same batch","ρ: mean, quantiles, max","Approx. KL, clipped fraction"],
+      "t": "bl"
+     },
+     {
+      "h": "Sync more than weights",
+      "li": ["LoRA adapter, tokenizer, chat template","Model revision, positional encoding","Store behavior log-prob at generation"],
+      "t": "pu"
+     },
+     {
+      "h": "Align or correct",
+      "li": ["Align precision, layout, kernels","Else: importance correction","Watch effective sample size"],
+      "t": "te"
+     },
+     {
+      "h": "Keep rollouts fresh",
+      "li": ["Limit epochs per batch","Limit async staleness","Reuse = measured trade-off"],
+      "t": "or"
+     }
+    ]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: one RL step",
+   "b": ["Roll out G times from the current policy → verify → compute relative (GRPO) or value-based (PPO) advantage → clipped update → repeat. Keep the data truly on-policy, and treat sampler/trainer mismatch as a core problem, not floating-point noise."],
+   "gs": {
+    "a": ["policy","roll","verify","adv","upd","ratio","e1","e2","e3","e4","e5","e6","e7"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["16 attempts, good and bad fixes mixed","Roll out G times in isolated sandboxes"],["Which attempts succeeded?","Verifier: tests in a clean env, reward 0/1"],["0/1 doesn't compare within the group","Relative advantage vs group mean"],["Turning advantages into learning","Clipped gradient step; ~43 min per step"],["PPO vs GRPO vs DPO","Value model vs group vs offline pairs"],["Stale rollouts drift off-policy","Importance ratio ρ, clipping, fresh data"],["Sampler/trainer log-probs differ","Compare log-probs; align or correct"]]
+   }
+  }
+ ]
+}

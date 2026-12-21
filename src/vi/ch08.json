@@ -1,0 +1,136 @@
+{
+ "n": 8,
+ "name": "Hậu huấn luyện model",
+ "full": "Hậu huấn luyện model: Mid-training, SFT, RL và chưng cất",
+ "lessons": ["8-1","8-2","8-3","8-4","8-5","8-6","8-7","8-8","8-9","8-10","8-11","8-12","8-13","8-14","8-15"],
+ "quiz": [
+  {
+   "q": "Khác biệt kỹ thuật thực chất duy nhất giữa SFT và pre-training là gì?",
+   "o": ["SFT còn huấn luyện thêm một value network riêng","SFT dùng một hàm loss hoàn toàn khác","SFT chỉ tính loss trên token của câu trả lời","SFT tối đa hoá reward kỳ vọng, không phải likelihood"],
+   "a": 2,
+   "e": "Cả hai đều tối thiểu hoá cross-entropy của token tiếp theo; SFT đổi dữ liệu thành các cặp câu hỏi→câu trả lời và che token của câu hỏi khỏi loss."
+  },
+  {
+   "q": "pass@k của model nền vẫn gần 0 trên nhiệm vụ đích dù lấy mẫu hợp lý, và các thất bại tập trung quanh những khái niệm chuyên ngành còn thiếu. Bạn nên làm gì trước?",
+   "o": ["Thêm nhiều cặp hỏi–đáp SFT hơn","Mid-training trên ngữ liệu văn bản của lĩnh vực đích","Đổi thuật toán RL từ PPO sang GRPO","Chạy GRPO với nhiều rollout hơn cho mỗi task"],
+   "a": 1,
+   "e": "Rollout toàn 0 không cho RL thứ gì để khuếch đại; lỗ hổng kiến thức và nền tảng được sửa bằng Mid-training trước SFT hoặc RL."
+  },
+  {
+   "q": "Trong GRPO, điều gì xảy ra khi cả 16 rollout của một task đều thất bại?",
+   "o": ["Advantage biến mất, nên không có tín hiệu học","Policy nhận một cập nhật âm rất lớn","Hệ số phạt KL tự động tăng gấp đôi","Value network thay thế làm baseline"],
+   "a": 0,
+   "e": "Advantage được tính so với trung bình của nhóm; reward giống hệt nhau không để lại khác biệt nào để học, đó là lý do tồn tại các tín hiệu về lối đi (path) và về tiến triển một phần."
+  },
+  {
+   "q": "Trong GeneralPoints, độ chính xác OOD về luật trên GP-L thay đổi ra sao khi SFT thêm so với khi RL thêm?",
+   "o": ["SFT tăng 11.5%→15.0%; RL giảm còn 3.4%","Cả hai cải thiện gần như ngang nhau","Không bên nào thay đổi quá 1 điểm","SFT giảm 11.5%→3.4%; RL tăng 11.5%→15.0%"],
+   "a": 3,
+   "e": "SFT củng cố “J/Q/K = 10” và làm giảm hiệu năng OOD, trong khi RL huấn luyện theo kết quả học được cách tính lại và cải thiện."
+  },
+  {
+   "q": "Vì sao token do sandbox của tool trả về phải được che (mask) khi tính policy gradient?",
+   "o": ["Chúng có thể chứa dữ liệu riêng tư từ sandbox","Không phải đầu ra của policy; model sẽ học đoán output sandbox","PPO không tính được gradient nào cho các token đó","Chúng quá dài để vừa context window huấn luyện"],
+   "a": 1,
+   "e": "Gradient chỉ nên chảy qua phần suy nghĩ và tham số tool call do chính model tạo ra."
+  },
+  {
+   "q": "Phát biểu nào mô tả đúng nhất độ lệch số học giữa sampler và trainer?",
+   "o": ["Chỉ liên quan khi fine-tuning với LoRA adapter","Nhiễu dấu phẩy động vô hại mà clip của PPO sửa được","Chênh lệch log-prob đẩy ρ lệch khỏi 1, biến thành off-policy","Chỉ là vấn đề của thuật toán off-policy như DPO"],
+   "a": 2,
+   "e": "Sai số khuếch đại qua chuỗi dài (ví dụ 4,000 token × 10⁻³ → e⁴ ≈ 54.6), nên phải so sánh log-prob trước khi cập nhật."
+  },
+  {
+   "q": "RLVP thêm gì vào một reward kết quả tiêu chuẩn?",
+   "o": ["Một tín hiệu lối đi tất định Φ: R = O + βΦ","Hệ số phạt KL lớn hơn cho policy","Một reward model được học, chấm từng bước","Cặp preference của con người cho mỗi rollout"],
+   "a": 0,
+   "e": "Nó thưởng theo kết quả và phạt theo lối đi mà không thay đổi PPO/GRPO; trên TerminalBench, số vi phạm giảm 3.71→0.66 trong khi tỉ lệ thành công gần như không đổi."
+  },
+  {
+   "q": "Điều gì khiến On-Policy Distillation hiệu quả về mẫu hơn RL thuần?",
+   "o": ["Nó hoàn toàn không cần model thầy","Nó không cần tương tác với môi trường","Nó phát lại offline các quỹ đạo đã lưu của model thầy","Tín hiệu dày đặc từ model thầy trên trạng thái do model trò lấy mẫu"],
+   "a": 3,
+   "e": "Nó kết hợp tính phù hợp của trạng thái on-policy với giám sát dày đặc, đạt hiệu năng toán tương đương với khoảng 1/10 số bước."
+  },
+  {
+   "q": "Khi sửa lỗi hoàn thành sớm bằng DPO, vì sao một tập duy trì (retention set) là thiết yếu?",
+   "o": ["Để sinh thêm cặp preference cho DPO","Để đo giới hạn độ dài của tokenizer","Nếu không, model có thể sửa quá tay và không bao giờ kết thúc","Vì về mặt toán học, loss DPO đòi hỏi nó"],
+   "a": 2,
+   "e": "Tập ranh giới kiểm tra việc tiếp tục kiểm chứng ở các task chưa xong; tập duy trì kiểm tra việc kết thúc bình thường ở các task đã xong."
+  },
+  {
+   "q": "Rủi ro chính khi huấn luyện với môi trường do LLM mô phỏng (ví dụ ZeroSearch, bộ mô phỏng người dùng) là gì?",
+   "o": ["Nó không thể tạo ra bất kỳ tín hiệu reward dùng được nào","Giới hạn của nó thành trần; lỗ hổng của nó bị khai thác","Nó luôn chậm hơn nhiều so với môi trường thật","Nó cần On-Policy Distillation mới hoạt động"],
+   "a": 1,
+   "e": "Câu trả lời thận trọng là kết hợp: mô phỏng để có số lượng, cộng tương tác thật để hiệu chỉnh độ lệch của bộ mô phỏng."
+  }
+ ],
+ "thought": ["Quên thảm khốc (catastrophic forgetting) đặc biệt phiền phức với agent (ví dụ mất khả năng tool calling tổng quát). LoRA giảm rủi ro nhưng không miễn nhiễm — những chiến lược nào có thể giảm thêm việc quên năng lực khi fine-tuning?","Hậu huấn luyện ghi năng lực vào trọng số (“trí nhớ cơ bắp”), còn ICL đặt năng lực vào đầu vào. Bạn sẽ dùng tiêu chí nào để quyết định một năng lực nên đi theo con đường nào?","Chưng cất model Chat, Reasoning và Agentic: chính xác thì điều gì được chưng cất ở mỗi loại (văn phong đầu ra, quỹ đạo suy luận, policy tương tác), nên học những token nào, và tín hiệu thành công trễ, thưa thớt thay đổi thách thức ra sao?","Trong tương tác agent nhiều lượt, rất khó quy một thành công hay thất bại cuối cùng cho lượt 3 thay vì lượt 7. Bạn sẽ thiết kế chiến lược phân bổ reward thế nào?","Với ngân sách cố định $10,000 để cải thiện một agent chăm sóc khách hàng, bạn sẽ chia nó thế nào giữa ngữ cảnh và kiến thức, Prompt/Skills, ràng buộc bằng chương trình và huấn luyện tham số — và điều gì quyết định cách chia?","Học tự chủ khi mẫu khan hiếm và không có hàm reward rõ ràng được một số người xem là mục tiêu tối thượng của hậu huấn luyện. Các phương pháp RL hiện nay còn cách mục tiêu đó bao xa, và đột phá tiếp theo nhiều khả năng đến từ đâu?","LoRA rẻ. Liệu có thể huấn luyện một LoRA riêng cho mỗi người dùng hay khách hàng, ghi bộ nhớ vào tham số thay vì vào knowledge base? Khi nào điều đó có ích, và khi nào phản tác dụng?","On-Policy Distillation dựa vào một model thầy mạnh hơn, nhưng nghiên cứu Weak-to-Strong Generalization của OpenAI cho thấy giám sát yếu đôi khi có thể mở khoá năng lực tiềm ẩn ở một model mạnh hơn. Áp dụng vào huấn luyện Agent, liệu điều này có cho phép chưng cất ngược, nơi “model nhỏ dạy model lớn”?","Điều gì đáng được thưởng hơn: một quá trình đúng dẫn đến kết quả sai, hay một quá trình sai tình cờ cho ra kết quả đúng? Bạn sẽ cân bằng PRM và ORM thế nào trong tool calling nhiều bước?","Các benchmark như SWE-Bench Verified, τ²-bench và AndroidWorld có thể dùng cho cả đánh giá lẫn huấn luyện. Làm sao khai thác giá trị huấn luyện của chúng mà vẫn giữ được tính độc lập của đánh giá?","Model nền có pass@1 rất thấp trên một nhiệm vụ đích. Bạn sẽ kết hợp pass@k, tỉ lệ parse thành công, tỉ lệ tiến triển một phần và quy nguyên nhân thất bại thế nào để chọn Mid-training, SFT hay RL — và các chỉ số này phải thoả điều kiện gì trước khi chuyển giai đoạn?","Động lực huấn luyện của ReTool (Thí nghiệm 8-14) cho thấy một vài phản hồi cực dài kéo giãn cả chu kỳ huấn luyện: hầu hết rollout đã xong, nhưng batch phải chờ những phản hồi dài nhất và mức sử dụng GPU vẫn thấp. Làm sao cải thiện mức sử dụng cụm máy khi có những phản hồi đuôi dài như vậy?","Khi huấn luyện với môi trường do LLM mô phỏng, những hành vi reward hacking cụ thể nào có thể khai thác thiên lệch của bộ mô phỏng, và bạn sẽ ngăn chúng thế nào?"],
+ "cards": [
+  {
+   "f": "Bốn giai đoạn (four stages)",
+   "b": "Pre-training = nền tảng; Mid-training = lấp lỗ hổng kiến thức/năng lực; SFT = giao thức (định dạng, văn phong, quy trình); RL = policy (tối đa hoá reward kỳ vọng)."
+  },
+  {
+   "f": "SFT = NTP + loss masking",
+   "b": "Cùng loss dự đoán token tiếp theo như pre-training, trên các cặp input–output được tuyển chọn, với loss chỉ tính trên phần trả lời."
+  },
+  {
+   "f": "Mid-training",
+   "b": "Tiếp tục huấn luyện next-token trên phân phối đích kèm replay dữ liệu duy trì; dùng cho khối kiến thức lớn, ổn định, còn RAG cho dữ kiện động."
+  },
+  {
+   "f": "pass@k = 1 − (1 − p)^k",
+   "b": "Nếu pass@k tăng theo k, RL có cái để khuếch đại; nếu nó vẫn gần 0, hãy sửa nền tảng trước."
+  },
+  {
+   "f": "SFT ghi nhớ, RL khái quát hoá (SFT memorizes, RL generalizes)",
+   "b": "Một xu hướng đo được trong GeneralPoints/V-IRL (OOD hình ảnh: SFT −9.9 pp, RL +17.6 pp), không phải quy luật phổ quát; RL vẫn cần một định dạng parse được."
+  },
+  {
+   "f": "Quy tắc LoRA (LoRA rules)",
+   "b": "1–5% tham số; áp lên mọi ma trận kể cả MLP; LR ≈ 10× full fine-tuning; rank 64–256 cho SFT, 8–32 (thậm chí 1) cho RL."
+  },
+  {
+   "f": "Một bước GRPO (GRPO step)",
+   "b": "G rollout → kiểm chứng → A = (R − mean)/std → cập nhật có clip; reward giống hệt nhau cho advantage bằng 0."
+  },
+  {
+   "f": "On-policy ≠ online",
+   "b": "On-policy cần policy của sampler ≈ policy đang được huấn luyện (ρ ≈ 1); kiểm tra log-prob của sampler/trainer trước mỗi lần cập nhật."
+  },
+  {
+   "f": "Môi trường trước tiên (environment first)",
+   "b": "Sát thực tế, reset được, chạy song song, tái lập được, có verifier tất định và cô lập task giữa train/eval; bộ mô phỏng LLM giới hạn huấn luyện ở mức thiên lệch của chính nó."
+  },
+  {
+   "f": "RLVP: R = O + βΦ",
+   "b": "Thưởng theo kết quả, phạt các vi phạm lối đi kiểm chứng được; giữ reward kết quả, làm luật tất định và khó lách, và kèm theo mỗi hình phạt một lối đi tuân thủ có thể đi tới."
+  },
+  {
+   "f": "On-Policy Distillation",
+   "b": "Model trò lấy mẫu, model thầy cho phân phối token trên trạng thái của trò: ~T tín hiệu mỗi rollout, ~1/10 số bước của RL trên tác vụ kiểu toán; OPSD dùng chính model đó với đáp án đặc quyền."
+  },
+  {
+   "f": "Dữ liệu &gt; thuật toán (data &gt; algorithm)",
+   "b": "Ngữ liệu sửa nền tảng, demo đặt giao thức, môi trường và reward dẫn dắt RL; kiểm chứng ở quy mô nhỏ trước khi mở rộng."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 8 “Model Post-Training”, PDF tr. 274–322.",
+  "John Schulman and Thinking Machines Lab, <i>LoRA Without Regret</i>, 2025.",
+  "Shunyu Yao, <i>The Second Half</i>, April 10, 2025. https://ysymyth.github.io/The-Second-Half/",
+  "Suchin Gururangan et al., <i>Don’t Stop Pretraining: Adapt Language Models to Domains and Tasks</i>, ACL 2020. https://aclanthology.org/2020.acl-main.740/",
+  "Zhengbao Jiang et al., <i>Instruction-tuned Language Models are Better Knowledge Learners</i>, ACL 2024. https://aclanthology.org/2024.acl-long.296/",
+  "Tianzhe Chu et al., <i>SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training</i>, arXiv:2501.17161, 2025. https://arxiv.org/abs/2501.17161",
+  "Long Ouyang et al., <i>Training Language Models to Follow Instructions with Human Feedback</i>, OpenAI 2022.",
+  "Rafael Rafailov et al., <i>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</i>, 2023.",
+  "Hunter Lightman et al., <i>Let’s Verify Step by Step</i>, OpenAI 2023.",
+  "Chujie Zheng et al., <i>Stabilizing Reinforcement Learning with LLMs: Formulation and Practices</i>, arXiv:2512.01374, 2025. https://arxiv.org/abs/2512.01374",
+  "Horace He and Thinking Machines Lab, <i>Defeating Nondeterminism in LLM Inference</i>, 2025. https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+  "Qiying Yu et al., <i>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</i>, arXiv:2503.14476, 2025. https://arxiv.org/abs/2503.14476",
+  "Jiazhan Feng et al., <i>ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</i>, arXiv:2504.11536, 2025. https://arxiv.org/abs/2504.11536",
+  "Bojie Li and Noah Shi, <i>RLVP: Penalize the Path, Reward the Outcome</i>, arXiv:2607.07435, 2026.",
+  "Thinking Machines Lab, <i>On-Policy Distillation</i>, 2025."
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "vi": {
+    "diag": "<b>Agent = LLM + Context + Tools</b> (công thức của cả cuốn sách): một động cơ suy luận, một tập thông tin làm việc và các giao diện hành động, nối với nhau bằng một vòng lặp. Nhìn ở mức triển khai: <b>Agent = Model + Harness</b>, trong đó Harness = quản lý context + giao diện tool + ràng buộc + kiểm chứng + sửa lỗi (Context management, Tool interfaces, Constraints, Verification, Correction).",
+    "frames": [
+      {
+        "h": "Năm phần của Harness, và chương nào nói về chúng",
+        "items": [
+          ["Quản lý context (Context management)", "Cung cấp đủ thông tin cho từng quyết định: system prompt, knowledge base, thanh trạng thái, truy vấn Sidecar. Chương 2 (context engineering) và Chương 3 (memory và knowledge base).", ["2-1", "2-3", "2-6", "2-7", "3-1", "3-2"]],
+          ["Giao diện tool và ràng buộc (Tool interfaces, Constraints)", "Tool quy định model hành động thế nào: tên dễ hiểu, ví dụ tham số, nêu rõ giới hạn. Ràng buộc quy định điều gì được phép, với mặc định an toàn khi lỗi (fail-safe). Chương 4.", ["4-1", "4-2", "4-4", "4-6"]],
+          ["Kiểm chứng và sửa lỗi (Verification, Correction)", "Đối chiếu kết quả với yêu cầu của nhiệm vụ, kiểm tra kiểu, phạm vi, nguồn gốc và quyền của tham số; khôi phục hoặc rollback khi hỏng. Chương 5 (Coding Agent).", ["5-1a", "5-1b", "5-2a"]],
+          ["Mở rộng quan sát và hành động (Observation, Action spaces)", "Chương 6 mở rộng phương thức (modality) và nhịp thời gian (timing) của Agent: sự kiện, giọng nói, thao tác GUI, robot.", ["6-1", "6-2", "6-3", "6-4"]],
+          ["Đánh giá và cải tiến (Evaluation, Improvement)", "Chương 7–9: tín hiệu đánh giá đáng tin cậy, post-training, và tiến hoá liên tục.", ["7-2", "7-7", "8-7", "9-1", "9-3"]],
+          ["Cộng tác (Collaboration)", "Chương 10: khi nào nhiều Agent thực sự tốt hơn một, và chúng chia context, chia việc ra sao.", ["10-1", "10-2", "10-5"]]
+        ],
+        "note": "Bảo mật xuyên suốt cả cuốn sách, sắp theo ba lớp guardrail."
+      },
+      {
+        "h": "Năm mẫu thiết kế lặp lại khắp sách",
+        "items": [
+          ["Proposer-Reviewer", "Bên tạo và bên duyệt làm việc trong hai context tách biệt; bên duyệt đánh giá chính sản phẩm, không phải lập luận của bên tạo.", ["1-3", "10-4b"]],
+          ["Tiết lộ dần (Progressive Disclosure)", "Đừng đưa mọi thứ vào context một lần: đưa danh mục tra cứu được trước, tải chi tiết khi cần.", ["1-3", "2-5", "4-4"]],
+          ["Chỉ nối thêm (Append-only)", "Trạng thái tiến hoá bằng cách nối thêm, không sửa tại chỗ những gì đã viết: được cache, phát lại và kiểm toán.", ["1-3", "2-3"]],
+          ["Tập biên + tập giữ nguyên (Boundary Set + Retention Set)", "Kiểm chứng mỗi thay đổi trên hai tập: mẫu nó cần thay đổi và mẫu nó không được ảnh hưởng.", ["1-3", "7-10", "9-3"]],
+          ["Thay đổi nhỏ nhất, đảo ngược được (Minimal Diff, Reversible)", "Giữ mỗi thay đổi nhỏ nhất có thể, kèm nguồn gốc, và có thể hoàn tác độc lập thay vì viết lại toàn bộ.", ["1-3", "9-2a"]]
+        ]
+      }
+    ]
+  },
+  "en": {
+    "diag": "<b>Agent = LLM + Context + Tools</b> (the book's formula): a reasoning engine, a working set of information, and action interfaces, connected by a loop. At the implementation level: <b>Agent = Model + Harness</b>, where Harness = Context management + Tool interfaces + Constraints + Verification + Correction.",
+    "frames": [
+      {
+        "h": "The five Harness elements, and where the book covers them",
+        "items": [
+          ["Context management", "Supplies enough information for each decision: system prompts, knowledge bases, status bars, Sidecar queries. Chapter 2 (context engineering) and Chapter 3 (memory and knowledge bases).", ["2-1", "2-3", "2-6", "2-7", "3-1", "3-2"]],
+          ["Tool interfaces and constraints", "Tools define how the model acts, with intuitive names, parameter examples and stated limits. Constraints define what is allowed, with fail-safe defaults. Chapter 4.", ["4-1", "4-2", "4-4", "4-6"]],
+          ["Verification and correction", "Check results against task requirements and structured parameters for type, range, source and authorization; recover or roll back on failure. Chapter 5 (Coding Agents).", ["5-1a", "5-1b", "5-2a"]],
+          ["Observation and action spaces", "Chapter 6 expands the Agent's modality and timing: events, voice, GUI operation, robots.", ["6-1", "6-2", "6-3", "6-4"]],
+          ["Evaluation and improvement", "Chapters 7–9: trustworthy evaluation signals, post-training, and continual evolution.", ["7-2", "7-7", "8-7", "9-1", "9-3"]],
+          ["Collaboration", "Chapter 10: when multiple Agents are truly better than one, and how they share context and split work.", ["10-1", "10-2", "10-5"]]
+        ],
+        "note": "Security runs across the whole book, organized by the three guardrail layers."
+      },
+      {
+        "h": "Five design patterns that recur across the book",
+        "items": [
+          ["Proposer-Reviewer", "Creator and reviewer work in separate contexts; the reviewer judges the artifact itself, not the creator's reasoning.", ["1-3", "10-4b"]],
+          ["Progressive Disclosure", "Don't put everything into context at once: offer a searchable catalogue first and load the details on demand.", ["1-3", "2-5", "4-4"]],
+          ["Append-only", "State evolves by appending, and nothing already written is revised in place: cacheable, replayable, auditable.", ["1-3", "2-3"]],
+          ["Boundary Set + Retention Set", "Validate every change on two sets: the samples it is supposed to change and the samples it must not affect.", ["1-3", "7-10", "9-3"]],
+          ["Minimal Diff, Reversible", "Keep each change as small as possible, with its provenance attached, and independently revertible instead of rewritten wholesale.", ["1-3", "9-2a"]]
+        ]
+      }
+    ]
+  }
+}

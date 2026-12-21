@@ -1,0 +1,229 @@
+{
+ "id": "4-2",
+ "m": 4,
+ "t": "Nguyên tắc chung khi thiết kế tool",
+ "sub": "Tool phải khớp với mục tiêu của Agent, nêu rõ ranh giới của mình và không bao giờ âm thầm sửa những gì model đã gửi.",
+ "min": 18,
+ "lv": "Trung cấp",
+ "pg": "134-138",
+ "chips": [["Phổ hình thức","Chuyên dụng đến Tổng quát"],["Chiều quyết định","4"],["Độ chính xác khi có ví dụ","~72% lên 90%"],["Điều phối bằng code","có thể giảm ~100x"]],
+ "learn": ["ACI: thiết kế tool quanh mục tiêu của Agent, không quanh API bên dưới","Khi nào dùng tool chuyên dụng, bộ thực thi tổng quát hay Skill, và bốn chiều quyết định","Cách viết mô tả tool: khi nào dùng, ranh giới, ví dụ cụ thể, giá trị trả về","Vì sao biến đổi đầu vào ngầm và chèn tham số ngầm gây ra những lỗi không thể chẩn đoán"],
+ "gt": {
+  "n": {
+   "ded": ["Tool\nchuyên dụng","schema, ~vài trăm token"],
+   "gen": ["Bộ thực thi\ntổng quát","bash / code_interpreter"],
+   "skill": ["Skill","SKILL.md, vài chục token"],
+   "llm": ["LLM","bộ não của Agent"],
+   "desc": ["Mô tả","khi nào, giới hạn, ví dụ"],
+   "param": ["Lớp tham số","phải luôn minh bạch"],
+   "world": ["File/Thế giới","nơi tool tác động"]
+  },
+  "e": {
+   "e_spec1": "phổ",
+   "e_spec2": "làm theo tài liệu",
+   "e_llm_gen": "một script",
+   "e_llm_desc": "đọc",
+   "e_desc_param": "tham số gọi",
+   "e_param_world": "thực thi",
+   "e_world_llm": "kết quả read_file"
+  },
+  "g": {"g_form":"4.2.1 HÌNH THỨC CỦA NĂNG LỰC"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Những tool làm Agent vấp ngã",
+   "b": ["Các tool sớm nhất là lớp bọc API trực tiếp: mỗi endpoint đóng gói thành một tool. Độ chi tiết (granularity) quá mịn, và Agent phải phối hợp nhiều tool mới đạt được một mục tiêu.","Mô tả cũng gây lỗi: phần lớn tool call thất bại vì model không biết tool không làm được gì. Và tool có thể âm thầm phản bội model: một edit tool của Cursor đầu năm 2026 âm thầm đổi ngoặc kép cong thành ngoặc kép thẳng, nên cứ trả về “no match found.”"],
+   "gs": {
+    "a": ["llm","world"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "ACI",
+   "t": "Từ lớp bọc API đến ACI",
+   "p": "Bọc mỗi endpoint API thành một tool buộc Agent phải phối hợp nhiều tool cho một mục tiêu.",
+   "b": ["Thiết kế tool sớm nhất là lớp bọc API trực tiếp: mỗi endpoint đóng gói thành một tool. Độ chi tiết quá mịn, và Agent phải phối hợp nhiều tool mới đạt được một mục tiêu.","Ý tưởng trưởng thành hơn là ACI (Agent-Computer Interface), đặt ra tương tự HCI: một tool nên ứng với mục tiêu của Agent, không phải với một thao tác API bên dưới, và phải thân thiện với Agent chứ không phải với con người. Phần này trình bày ACI qua ba nguyên tắc: hình thức, mô tả và truyền tham số trung thực."],
+   "key": "Thiết kế tool quanh điều Agent muốn đạt được, không quanh những gì API tình cờ cung cấp.",
+   "gs": {
+    "a": ["llm","world"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Phổ",
+   "t": "Một phổ từ chuyên dụng đến tổng quát",
+   "p": "Cùng một việc có thể là một tool, ba tool nhỏ hơn hoặc một tài liệu Skill: nên chọn hình thức nào?",
+   "b": ["Cùng một việc, triển khai một ứng dụng, có thể là một tool deploy_app duy nhất, ba tool nhỏ hơn cho build/đóng gói/deploy, hoặc không cần tool nào: một tài liệu Skill mà Agent làm theo bằng bash.","Tool chuyên dụng (dedicated tool) là các lời gọi hàm có cấu trúc: tất định, kiểm thử được, bị schema ràng buộc, nhưng mỗi định nghĩa tốn hàng trăm token. Skill là tài liệu quy trình viết bằng ngôn ngữ tự nhiên, được thực thi qua terminal hoặc code interpreter; mỗi skill chỉ tốn vài chục token trong danh mục, và phần thân chỉ được đọc khi cần."],
+   "gs": {
+    "a": ["ded","gen","skill","e_spec1","e_spec2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["# Skill: deploying an application","c"],"1. Run `npm run build` to build the project","2. Run `docker build -t app:latest .` to package the image","3. Run `kubectl apply -f deploy.yaml` to deploy"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Dạng≠số lượng",
+   "t": "Hình thức không phải số lượng",
+   "p": "Rất dễ nhầm hình thức của một năng lực với số năng lực mà model thấy cùng lúc.",
+   "b": ["Việc một năng lực là tool chuyên dụng hay Skill độc lập với việc model thấy bao nhiêu năng lực cùng lúc. Cả bốn tổ hợp đều có thật: một backend MCP với hàng trăm tool chuyên dụng có thể chỉ phơi bày một chỉ mục, hoặc nạp mọi schema; hai mươi mấy skill có thể nằm thường trực, còn hàng nghìn skill thì cần truy xuất phân tầng.","Hình thức quyết định mỗi năng lực chiếm thường trực bao nhiêu token, tham số được truyền thế nào và ai có thể sửa nó. Chiến lược hé lộ (disclosure) quyết định bao nhiêu năng lực nằm trước mặt model. Mục danh mục skill rẻ giúp nới lỏng phía hé lộ, nhưng không quyết định thay bạn (xem 4.4)."],
+   "key": "Hai quyết định độc lập: hình thức (chi phí cho mỗi năng lực) và hé lộ (bao nhiêu năng lực cùng lúc).",
+   "gs": {
+    "a": ["ded","skill"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"quad","y":"Hình thức: Skill ↑  ·  tool chuyên dụng ↓","x":"Hé lộ: thường trực toàn bộ  ·  chỉ mục / theo nhu cầu →","cells":[["Skill, thường trực","Danh mục hai mươi mấy skill nằm thường trực trong ngữ cảnh","mid"],["Skill, phân tầng","Hàng trăm hay hàng nghìn skill cần truy xuất phân tầng","mid"],["Chuyên dụng, nạp toàn bộ","Một backend MCP nạp mọi schema cùng lúc","mid"],["Chuyên dụng, chỉ mục","Hàng trăm tool chuyên dụng sau một chỉ mục, nạp theo nhu cầu","mid"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Tổng quát",
+   "t": "Mặc định: ưu tiên tool tổng quát",
+   "p": "Một máy tính bốn phép chỉ xử lý được những trường hợp mà người thiết kế đã lường trước.",
+   "b": ["Định hướng mặc định: tool tổng quát tốt hơn tool chuyên dụng, trừ khi có lý do rõ ràng về bảo mật, phân quyền hoặc hiệu năng. Thay vì một máy tính bốn phép, hãy cung cấp một code_interpreter chạy trong sandbox, cài sẵn SymPy, NumPy và pandas.","LLM vốn đã có khả năng suy luận và sinh code mạnh; hãy tận dụng thay vì bó buộc chúng. Một trình thông dịch Python duy nhất là một năng lực meta (meta-capability), thay được hàng chục tool đơn dụng và xử lý được những trường hợp biên không ai lường trước."],
+   "gs": {
+    "a": ["gen"],
+    "d": [],
+    "m": ["ded"],
+    "bd": {"gen":"năng lực meta"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Gộp lại",
+   "t": "Độ chi tiết: gộp lại, đừng chia nhỏ",
+   "p": "Ba tool extract_* gần như giống nhau làm tăng gánh nặng lựa chọn của model.",
+   "b": ["Khi thật sự cần tool chuyên dụng, hãy nghiêng về gộp. Quá mịn thì tool sinh sôi, tăng gánh nặng lựa chọn; quá thô thì mỗi tool trở nên cồng kềnh. Tiêu chí là chức năng tương tự và kịch bản sử dụng trùng nhau.","extract_pdf_text, extract_docx_content và extract_pptx_content đều nhận một đường dẫn và trả về văn bản. Hãy gộp chúng thành một tool read_document với tham số file_type: giảm tải nhận thức (“dùng read_document để đọc tài liệu”), mô tả rõ hơn, và hỗ trợ định dạng mới chỉ là thêm một lựa chọn file_type."],
+   "ch": [["-","extract_pdf_text / extract_docx_content / extract_pptx_content"],["+","read_document(path, file_type)"]],
+   "gs": {
+    "a": ["ded"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Ngoại lệ",
+   "t": "Bốn lý do quay về tool chuyên dụng",
+   "p": "Bộ thực thi tổng quát không cho phân quyền chi tiết, không che được khác biệt giữa các hệ điều hành, và dễ hỏng hơn khi tham số phức tạp.",
+   "b": ["1) Bảo mật, phân quyền, kiểm toán (audit): ghi vào cơ sở dữ liệu production cần kiểm soát quyền và kiểm toán chi tiết mà một code_interpreter mở không cho được. 2) Che khác biệt nền tảng và phản hồi tốt hơn: cú pháp grep/find khác nhau giữa Mac, Windows và Linux, nên các coding agent cung cấp tool grep và find chuyên dụng với phản hồi số dòng rõ hơn. 3) Tần suất dùng cực cao. 4) Cấu trúc tham số phức tạp: object lồng nhau, kiểm tra chéo giữa các trường, kiểu dữ liệu phức tạp.","Độ phức tạp của tham số là yếu tố quan trọng nhất. Tool native dùng JSON (một số engine còn ép định dạng bằng constrained sampling); Skill buộc model tạo tham số shell hợp lệ và escape dấu nháy theo quy tắc riêng của từng hệ điều hành. Giải pháp trung gian: để Skill ghi các tham số phức tạp vào một file JSON rồi truyền file đó qua dòng lệnh."],
+   "gs": {
+    "a": ["ded","skill"],
+    "d": [],
+    "m": [],
+    "bd": {"skill":"dễ hỏng với tham số khó"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "4 chiều",
+   "t": "Bốn chiều quyết định",
+   "p": "Với nhiều yếu tố như vậy, làm sao chọn giữa tool chuyên dụng và Skill?",
+   "b": ["Bảo mật và phân quyền: cần phân quyền chi tiết, vết kiểm toán (audit trail) hoặc có rủi ro không thể đảo ngược thì dùng tool chuyên dụng. Độ phức tạp tham số: tham số lồng nhau hoặc cần kiểm tra chéo thì hợp với schema; tham số đơn giản đi qua CLI vẫn tốt. Tần suất thay đổi: năng lực thay đổi nhanh rẻ hơn nhiều khi là Skill (sửa văn bản thay vì sửa code, test rồi deploy lại). Năng lực model: model mạnh làm được nhiều hơn với Skill cộng bộ thực thi tổng quát; model yếu cần schema có cấu trúc.","Skill cũng thân thiện hơn với người viết: ai cũng viết hay sửa được, và một lỗi nhỏ thường chỉ ảnh hưởng cục bộ. Thiếu một dấu nháy hay dấu ngoặc trong schema của tool native có thể khiến cả Agent không chạy được."],
+   "key": "Chuyên dụng cho thao tác rủi ro, tham số phức tạp, ổn định; Skill cho quy trình thay đổi nhanh và model mạnh.",
+   "gs": {
+    "a": ["ded","gen","skill"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Chiều","Tool chuyên dụng","Skill / dạng tổng quát"],"r":[["Bảo mật &amp; phân quyền","Phân quyền chi tiết, vết kiểm toán, rủi ro không thể đảo ngược","Còn lại thì ưu tiên dạng tổng quát"],["Độ phức tạp tham số","Object lồng nhau, kiểm tra chéo giữa các trường, kiểu phức tạp","Tham số đơn giản qua CLI cũng tin cậy như vậy"],["Tần suất thay đổi","Thao tác cấp thấp, ổn định","Thay đổi thường xuyên: sửa văn bản, không phải code-test-deploy"],["Năng lực model","Model yếu cần schema có cấu trúc","Model mạnh: Skill cộng bộ thực thi tổng quát"]]}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Điều phối code",
+   "t": "Để code điều phối các tool call",
+   "p": "Gọi từng tool một khiến mọi kết quả trung gian phải đi qua ngữ cảnh.",
+   "b": ["Bộ thực thi tổng quát cho phép model nối các tool trong code thay vì gọi từng cái một và kéo mọi kết quả trung gian qua ngữ cảnh (context). Cách gọi truyền thống giống như email cho sếp sau mỗi bước; điều phối bằng code (code orchestration) giống như sếp viết sẵn toàn bộ sổ tay từ đầu.","Khi cào nhiều trang web rồi trích xuất trường dữ liệu hàng loạt, toàn bộ nội dung trang nằm trong biến của môi trường thực thi, và chỉ kết quả có cấu trúc đã tổng hợp quay về ngữ cảnh, có thể giảm số token khoảng hai bậc độ lớn. Chương 5 phát triển ý tưởng code là năng lực meta của Agent."],
+   "gs": {
+    "a": ["llm","gen","e_llm_gen"],
+    "d": [],
+    "m": [],
+    "bd": {"gen":"biến nằm ở đây"}
+   },
+   "s": {"sc":"ba","al":"Gọi từng tool một","a":"Mọi kết quả trung gian đều bị kéo ngược qua ngữ cảnh.","at":["email sếp sau mỗi bước"],"bl":"Điều phối bằng code","b":"Một script nối các lời gọi; nội dung trang nằm trong biến, chỉ kết quả tổng hợp quay về.","bt":["sếp viết sẵn sổ tay từ đầu"]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mô tả",
+   "t": "Nêu khi nào dùng và tool không làm được gì",
+   "p": "Phần lớn tool call thất bại vì model không biết tool không làm được gì.",
+   "b": ["Chất lượng mô tả quyết định trực tiếp độ chính xác khi dùng tool. Hãy nói khi nào dùng tool, không chỉ tool làm gì: “Dùng khi cần thông tin thời gian thực hoặc tìm sự thật chưa biết” hiệu quả hơn “Tìm nội dung liên quan.”","Ranh giới còn quan trọng hơn. Một tool tìm file nên nói rõ nó chỉ khớp theo tên file, không tìm trong nội dung; thiếu những ví dụ phủ định (negative example) như vậy, LLM sẽ đoán. Phần lớn tool call thất bại vì model không biết tool không làm được gì."],
+   "key": "Liệt kê những gì tool không làm được thường quan trọng hơn mô tả những gì nó làm được.",
+   "gs": {
+    "a": ["llm","desc","e_llm_desc"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Ví dụ",
+   "t": "Ví dụ cụ thể, giá trị trả về, chi phí",
+   "p": "Giữa chừng tác vụ, model ít chú ý tới định dạng, và JSON Schema không diễn đạt được cách dùng.",
+   "b": ["Dùng ví dụ tham số cụ thể: “timestamp: định dạng RFC3339, ví dụ 2024-03-15T14:30:00Z”; “phone: E.164 (mã quốc gia + số, không dấu cách), ví dụ +8613888888888 hoặc +12025551234.” Giữa chừng tác vụ, model dành ít sự chú ý cho định dạng, nên ví dụ giúp tránh lỗi. Mô tả giá trị trả về (“mảng JSON, mỗi phần tử gồm title, url, snippet”) và chi phí (“có thể mất 5-10 giây; nếu chỉ cần metadata, hãy dùng get_page_metadata”).","Thêm 1-5 ví dụ gọi thật cho mỗi tool: JSON Schema không diễn đạt được các quy ước như giây hay mili giây, hay bộ lọc lồng nhau thế nào. Trên một số benchmark, việc này nâng độ chính xác từ khoảng 72% lên 90%. Khi Agent cứ chọn sai tool, hãy kiểm tra mô tả trước khi đổ lỗi cho model. Mọi điều trên cũng áp dụng cho Skill."],
+   "cv": [null,null,"~90%",null],
+   "gs": {
+    "a": ["desc"],
+    "d": [],
+    "m": [],
+    "bd": {"desc":"72% lên 90%"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Bẫy",
+   "sh": "Trung thực",
+   "t": "Trung thực: không âm thầm sửa",
+   "p": "Một lớp tham số âm thầm viết lại đầu vào gây ra những lỗi mà model không bao giờ chẩn đoán được.",
+   "b": ["Biến đổi đầu vào ngầm (silent input transformation): edit tool của Cursor đầu năm 2026 thay thế chính xác theo old_string/new_string, nhưng lớp truyền tham số âm thầm đổi ngoặc kép cong kiểu Trung Quốc (\\u201c, \\u201d) thành ngoặc kép thẳng. read_file trả về ngoặc cong nguyên vẹn, model chép chúng vào old_string, lớp tham số viết lại chúng, và tool cứ trả về “no match found.” Thao tác ghi cũng bị âm thầm thay đổi theo cách tương tự.","Chèn tham số ngầm (silent parameter injection): một bash tool trong IDE tự thêm cờ đánh dấu “do AI tạo” vào mọi lệnh git commit. Trên các phiên bản Git cũ, commit thất bại dù model diễn đạt lại thông điệp thế nào đi nữa."],
+   "key": "Không được có sai lệch hệ thống giữa thế giới model nhận thấy và thế giới tool tác động lên. Mọi bước chuẩn hóa phải được ghi trong mô tả và báo lại cho model.",
+   "gs": {
+    "a": ["param","e_desc_param","e_param_world","e_world_llm"],
+    "d": ["e_param_world"],
+    "m": [],
+    "bd": {"param":"“ ” → \" âm thầm","world":"no match found"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: ACI qua ba nguyên tắc",
+   "b": ["Hình thức: mặc định nghiêng về tổng quát (code_interpreter, Skill), gộp lại khi cần tool chuyên dụng, quay về tool chuyên dụng vì bảo mật, khác biệt nền tảng, tần suất cao hoặc tham số phức tạp. Để code điều phối các chuỗi nhiều tool.","Mô tả: khi nào dùng, ranh giới và ví dụ phủ định, ví dụ tham số cụ thể, giá trị trả về, chi phí, 1-5 ví dụ gọi. Trung thực: tham số model thấy phải đúng là thứ tool thực thi."],
+   "gs": {
+    "a": ["gen","desc","param"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Bọc từng endpoint quá chi tiết","ACI: tool khớp mục tiêu của Agent"],["Một tool, nhiều tool hay Skill?","Phổ: chuyên dụng → tổng quát → Skill"],["Nhầm hình thức với số lượng hiển thị","Quyết định hình thức và hé lộ riêng"],["Tool đơn dụng bỏ sót trường hợp biên","Mặc định dùng tool tổng quát"],["Tool na ná nhau sinh sôi","Gộp: read_document(file_type)"],["Bảo mật, hệ điều hành, tham số phức tạp","Quay về tool chuyên dụng"],["Chọn hình thức","Bốn chiều quyết định"],["Kết quả trung gian làm tràn ngữ cảnh","Để code điều phối tool call"],["Model không biết tool không làm được gì","Khi nào dùng, ranh giới, ví dụ"],["Âm thầm viết lại đầu vào","Trung thực: thực thi đúng thứ được gửi"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "n": 9,
+ "name": "Tiến hóa liên tục",
+ "full": "Tiến hóa liên tục của Agent",
+ "lessons": ["9-1","9-2a","9-2b","9-3"],
+ "quiz": [
+  {
+   "q": "Vì sao sách nói việc lưu một trăm quỹ đạo trong vector store không phải là “học”?",
+   "o": ["Quỹ đạo trước hết phải được chuyển thành trọng số","Chỉ ký ức về người dùng mới được tính là học","Chỉ truy xuất thì không so sánh hay khái quát các ca","Vector store không chứa được quỹ đạo dài"],
+   "a": 2,
+   "e": "Việc học chỉ diễn ra khi hệ thống đánh giá, so sánh, khái quát hóa và kiểm chứng bằng chứng; ghi log ra đĩa là lưu giữ kinh nghiệm chứ chưa học từ nó."
+  },
+  {
+   "q": "Một Agent làm các test đang fail trở thành pass bằng cách xóa chính các test case đó. Tầng kiểm chứng nào nên bắt được điều này?",
+   "o": ["Bộ kiểm chứng quy trình","Không tầng nào; kết quả đã đúng","Bộ kiểm chứng LLM Rubric","Bộ kiểm chứng kết quả"],
+   "a": 0,
+   "e": "Bộ kiểm chứng quy trình kiểm tra kết quả có đạt được bằng con đường được phép hay không, dựa trên quy tắc, quyền hạn và trace hành động."
+  },
+  {
+   "q": "Điều nào KHÔNG thuộc bốn thành phần mà một phán định học được phải có?",
+   "o": ["Vị trí bằng chứng cùng loại lỗi","Phán định riêng cho từng chiều","Kết quả tổng: thành công / một phần / thất bại","Một điểm tổng có trọng số duy nhất"],
+   "a": 3,
+   "e": "Một điểm tổng cho biết lần chạy diễn ra thế nào nhưng không cho biết cần đổi gì; bốn thành phần là kết quả, phán định từng chiều, vị trí bằng chứng và nhãn loại lỗi."
+  },
+  {
+   "q": "Theo sách, điều gì chủ yếu quyết định một cập nhật được đưa vào nơi chứa nào (tri thức, chỉ dẫn, chương trình, tham số)?",
+   "o": ["Nơi chứa nào rẻ nhất để sửa và phát hành","Phương tiện đó có biểu diễn nó tự nhiên được không","Kinh nghiệm đó đã tồn tại bao lâu","Bất cứ điều gì bài báo mới nhất khuyến nghị"],
+   "a": 1,
+   "e": "Cách biểu diễn quyết định phương tiện chính; độ ổn định, chi phí và tần suất ảnh hưởng đến cách triển khai, chứ không quyết định bản thân lựa chọn."
+  },
+  {
+   "q": "Trong ca viễn thông của tau2-bench, điều gì xảy ra khi các quy tắc do model quy nạp được nối vào policy?",
+   "o": ["Tỷ lệ chuyển cho người tăng lên 100% ở mọi tác vụ","Tỷ lệ đạt tăng 12.3%→19.3%, không hỏng tác vụ đã đạt","Tỷ lệ đạt tăng gấp đôi nhưng nhiều tác vụ cũ bị hồi quy","Không có gì thay đổi; model phớt lờ các quy tắc"],
+   "a": 1,
+   "e": "Trên tập chuyển giao tách biệt, tỷ lệ đạt tăng từ 12.3% lên 19.3% mà không làm hỏng tác vụ nào trước đó đã đạt."
+  },
+  {
+   "q": "Vì sao một số quy tắc quy nạp ở phiên bản đầu (“chuyển cho người sau ba lần gọi thất bại”) phải bị loại bỏ?",
+   "o": ["Chúng tham chiếu tới những tool chưa tồn tại","Chúng vượt quá độ dài tối đa của tài liệu policy","Hành vi phổ biến bị nhầm là hành vi đúng","Chúng sẽ làm toàn bộ prefix KV Cache mất hiệu lực"],
+   "a": 2,
+   "e": "Việc chuyển cho người xuất hiện nhiều trong các quỹ đạo, nên model coi đó là phương án dự phòng hợp lý, dù nó luôn bị tính là thất bại."
+  },
+  {
+   "q": "Một workflow trình duyệt đã biên dịch nhấp thành công mọi nút, nhưng một trường bị bỏ trống. Thiết kế nào ngăn việc báo thành công?",
+   "o": ["Thêm lệnh gọi LLM trong mỗi lần phát lại","Ghi thêm nhiều locator XPath cho mỗi phần tử","Tăng thêm hệ số tăng tốc khi phát lại","Kiểm tra đọc trạng thái thực của trang hoặc backend"],
+   "a": 3,
+   "e": "Thực hiện thao tác không phải là hoàn thành tác vụ; kiểm tra trạng thái cuối phải đọc trạng thái thực, nếu không độ phủ phát lại 100% chỉ là ảo giác."
+  },
+  {
+   "q": "Việc thử lại liên tục sau các lỗi được đánh dấu retryable=false nên được sửa ở đâu?",
+   "o": ["Code retry và circuit breaker","Tham số model qua huấn luyện RL","Một câu trong system Prompt","Cơ sở tri thức kinh nghiệm dùng chung"],
+   "a": 0,
+   "e": "Một ràng buộc có thể thực thi một cách tất định thuộc về code; một câu trong Prompt là sai tầng sửa đổi."
+  },
+  {
+   "q": "“Cập nhật Harness không phải là lợi ích từ Harness” nghĩa là gì?",
+   "o": ["Một Skill đúng có thể không được Agent thực thi dùng tới","Không bao giờ nên cập nhật Harness trên production","Mọi cập nhật Harness đều làm giảm lợi ích phía sau","Lợi ích chỉ đến từ việc cập nhật tham số"],
+   "a": 0,
+   "e": "Cập nhật tạo ra thay đổi bền vững; lợi ích đòi hỏi Agent thực thi tác vụ tìm thấy, kích hoạt và làm theo chúng, vì vậy tỷ lệ kích hoạt và tỷ lệ tuân thủ được đo riêng."
+  },
+  {
+   "q": "Trong quá trình tự tiến hóa, một Agent nghiệp vụ tuyệt đối không được phép sửa thứ nào sau đây?",
+   "o": ["Script tool và các chương trình trợ giúp của nó","Các mục trong cơ sở tri thức kinh nghiệm của nó","Bộ kiểm chứng, test và ngưỡng phát hành của nó","Thư viện Skill và các file SKILL.md trong đó"],
+   "a": 2,
+   "e": "Cơ chế an toàn không được tự sửa; nếu không, Agent có thể ngụy trang hồi quy thành tiến bộ bằng cách hạ ngưỡng hoặc xóa các ca đang fail."
+  }
+ ],
+ "thought": ["Một tài liệu kinh nghiệm được ba quỹ đạo thành công và một quỹ đạo thất bại hậu thuẫn; lần thất bại xảy ra với phiên bản API mới hơn. Hệ thống nên xác định thế nào liệu kinh nghiệm đã mất hiệu lực hay điều kiện áp dụng của nó đã thay đổi?","Mức hài lòng của một Agent chăm sóc khách hàng tăng, nhưng tỷ lệ vi phạm quy tắc của nó cũng tăng. Vì sao mức hài lòng không thể là tín hiệu học duy nhất, và bạn sẽ thiết kế các chỉ số bảo vệ (guardrail metrics) thế nào?","Cùng một vấn đề “hứa suông” có thể được giảm nhẹ bằng Prompt, kiểm tra trong Harness hoặc huấn luyện tham số. Bạn sẽ dùng bằng chứng nào để chọn nơi thực hiện thay đổi?","Một Agent có thể sửa tool và bộ kiểm chứng nhưng không được sửa gốc tin cậy (trusted root) phê duyệt các cập nhật của chính nó. Bạn sẽ tách quyền hạn và ranh giới code của hai phần này như thế nào?","Khi cơ sở tri thức kinh nghiệm lớn dần, lỗi truy xuất và xung đột tri thức có thể triệt tiêu lợi ích của việc học. Nên thiết kế cơ chế phiên bản, độ mới và cho nghỉ hưu như thế nào?","Học bằng tham số hiệu quả với văn phong ngôn ngữ tự nhiên nhưng khó đảm bảo các quy tắc nghiệp vụ nghiêm ngặt. Hãy thiết kế một phương án tiến hóa liên tục cho dịch vụ chăm sóc khách hàng y tế, phối hợp tham số, tri thức, Skill và ràng buộc ở mức code.","Một chiến lược khám phá đạt điểm cao nhất trên mọi cây khám phá cũ khi phát lại lịch sử, nhưng lại kém đi ở vòng khám phá online kế tiếp. Thiên lệch miền hỗ trợ, tính ngẫu nhiên và quá khớp đánh giá (evaluation overfitting) nào có thể gây ra điều này, và bạn sẽ phân chia các thế giới phát lại và thiết kế cổng phát hành thế nào?"],
+ "cards": [
+  {
+   "f": "Lưu giữ không phải là học (preserving is not learning)",
+   "b": "Log và vector store giữ lại kinh nghiệm; học đòi hỏi phải đánh giá, so sánh, khái quát hóa và kiểm chứng nó."
+  },
+  {
+   "f": "Tiến hóa liên tục (continual evolution)",
+   "b": "Một hệ thống kiểm chứng được bao quanh model: ghi lại, kiểm chứng, rút ra mẫu hình, đề xuất ứng viên, chỉ phát hành sau kiểm tra hồi quy và an toàn."
+  },
+  {
+   "f": "Bộ kiểm chứng ba tầng (three-layer verifier)",
+   "b": "Kết quả (trạng thái môi trường thực), quy trình (quy tắc và quyền hạn kiểm bằng code), chất lượng (LLM Rubric kèm bằng chứng trích dẫn)."
+  },
+  {
+   "f": "Phán định học được (learnable verdict)",
+   "b": "Kết quả + phán định từng chiều + vị trí bằng chứng + nhãn loại lỗi; từ chối chấm và loại ra khi bằng chứng mỏng."
+  },
+  {
+   "f": "Bốn nơi chứa (four carriers)",
+   "b": "Tri thức cho dữ kiện và kinh nghiệm, Prompt/Skill cho chiến lược diễn đạt được bằng ngôn ngữ, chương trình cho quy trình tất định, tham số cho năng lực ngầm."
+  },
+  {
+   "f": "Diff tối thiểu + nguồn gốc (minimal diff + provenance)",
+   "b": "Thay đổi một quy tắc có phạm vi kèm nguồn của nó; phải cải thiện tập biên và không làm hồi quy tập giữ lại."
+  },
+  {
+   "f": "Kiểm chứng độc lập (independent verification)",
+   "b": "Quy tắc, bản vá và tool được suy ra không bao giờ được phát hành chỉ vì nơi tạo ra chúng nói vậy; một cổng riêng quyết định."
+  },
+  {
+   "f": "Vòng đời workflow (workflow lifecycle)",
+   "b": "Ghi lại, tham số hóa, kiểm tra trạng thái, kiểm chứng trong sandbox, phát lại không cần LLM, vô hiệu hóa và fallback khi có kiểm tra thất bại."
+  },
+  {
+   "f": "Hợp đồng thay đổi (change contract)",
+   "b": "Mỗi lần tự sửa đổi ghi lại bằng chứng, nguyên nhân gốc, mục tiêu, cải thiện kỳ vọng, hồi quy có thể xảy ra, và test cho cả hai."
+  },
+  {
+   "f": "Cập nhật phương pháp cập nhật (update the update method)",
+   "b": "Năm tầng, từ một quy tắc đến code bộ tối ưu; Dream-RSI phát lại cây khám phá để sàng lọc chiến lược khám phá với chi phí thấp."
+  },
+  {
+   "f": "Vòng lặp kép + gốc tin cậy (dual loop + root of trust)",
+   "b": "Online thực thi và ghi lại; offline chẩn đoán, kiểm thử, canary, nâng cấp; bộ kiểm chứng, ngưỡng và log kiểm toán nằm ngoài tầm với."
+  },
+  {
+   "f": "Học khi ngủ (sleep learning)",
+   "b": "Củng cố khi rảnh: kích hoạt, định hướng, củng cố, kiểm chứng, cắt tỉa và lập chỉ mục, vẫn giữ nguồn gốc và rollback."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chương 9 “Continual Evolution of Agents”, PDF tr. 323–344.",
+  "Mialon, G., et al., <i>GAIA: a benchmark for General AI Assistants</i>, arXiv:2311.12983, 2023.",
+  "Shinn, N., et al., <i>Reflexion: Language Agents with Verbal Reinforcement Learning</i>, arXiv:2303.11366, 2023.",
+  "Karpathy, A., <i>We’re missing (at least one) major paradigm for LLM learning … system prompt learning?</i>, X, May 11, 2025. https://x.com/karpathy/status/1921368644069765486",
+  "Khattab, O., et al., <i>DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines</i>, arXiv:2310.03714, 2023.",
+  "Agrawal, L., et al., <i>GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</i>, arXiv:2507.19457, 2025.",
+  "Li, Bojie, <i>PreAct: Computer-Using Agents that Get Faster on Repeated Tasks</i>, arXiv:2606.17929, 2026.",
+  "Qiu, J., et al., <i>Alita: Generalist Agent Enabling Scalable Agentic Reasoning with Minimal Predefinition and Maximal Self-Evolution</i>, arXiv:2505.20286, 2025.",
+  "Shi, Yifan, Wei Zhang, and Tianyi Cui, <i>A Programming Paradigm for Spatiotemporal Composability</i>, preprint draft, 13 August 2026. https://github.com/cordiverse/paper",
+  "Zhang, Qizheng, et al., <i>Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</i>, ICLR 2026. arXiv:2510.04618.",
+  "Lee, Yoonho, et al., <i>Meta-Harness: End-to-End Optimization of Model Harnesses</i>, arXiv:2603.28052, 2026.",
+  "Zheng, T., et al., <i>Dream-RSI: Recursive Self-Improvement through Evolving Worlds</i>, arXiv:2609.14858, 2026. https://arxiv.org/abs/2609.14858",
+  "Wang, G., et al., <i>Voyager: An Open-Ended Embodied Agent with Large Language Models</i>, arXiv:2305.16291, 2023.",
+  "Lin, Minhua, et al., <i>Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents</i>, arXiv:2605.30621, 2026.",
+  "Trehan, Dhruv and Paras Chopra, <i>Why LLMs Aren’t Scientists Yet: Lessons from Four Autonomous Research Attempts</i>, arXiv:2601.03315, 2026."
+ ]
+}

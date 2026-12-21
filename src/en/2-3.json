@@ -1,0 +1,224 @@
+{
+ "id": "2-3",
+ "m": 2,
+ "t": "KV Cache-Friendly Context Design",
+ "sub": "One timestamp line pushed TTFT from 0.5 s to 3-5 s. The fix: never rewrite the prefix.",
+ "min": 18,
+ "lv": "Advanced",
+ "pg": "60-70",
+ "chips": [["TTFT hit vs miss","0.5s / 3-5s"],["Cached read price","~1/10"],["Daily conversations","100K"],["3 binary flags → keys","8"]],
+ "learn": ["How Query, Key and Value vectors work and why K/V can be cached","Why any change to the prefix invalidates everything after the first differing token","The Chat Template and why manual message concatenation hurts","Five harmful context patterns and the three rules that fix them","Why caching (and preserved thinking) is an architectural constraint"],
+ "gt": {
+  "n": {
+   "sys": ["System\nPrompt","fixed"],
+   "tools": ["Tool defs","fixed order"],
+   "hist": ["History","append-only"],
+   "tail": ["New tokens","dynamic tail"],
+   "cache": ["KV Cache","reused K,V"],
+   "llm": ["Transformer","prefill + decode"],
+   "ts": ["Time: {{now}}",""],
+   "tmpl": ["Chat\nTemplate","<|im_start|> tokens"]
+  },
+  "e": {
+   "e_reuse": "prefix K,V",
+   "e_read": "read back",
+   "e_new": "compute new",
+   "e_ts": "injected",
+   "e_tmpl": "linear tokens"
+  },
+  "g": {"g_pre":"STATIC PREFIX","g_tr":"TRAJECTORY"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Incident: one harmless timestamp",
+   "b": ["A customer service Agent handled 100,000 conversations a day. An engineer added 'Current time: {{now}}' to the system prompt. Next day TTFT jumped from 0.5 s to 3-5 s for every conversation, and the monthly inference bill nearly doubled.","The code looked correct and the model had not changed. But the timestamp made the token sequence differ from that point on every request. Sitting near the start, it often forced recomputation of most input tokens that followed."],
+   "key": "A seemingly harmless line of code can slow the whole inference pipeline by an order of magnitude.",
+   "ch": [["+","Dynamic timestamp in system prompt"],["-","Prefix cache reuse"]],
+   "cv": ["3-5s",null,null,null],
+   "gs": {
+    "a": ["ts","e_ts"],
+    "d": ["cache","e_reuse"],
+    "m": [],
+    "bd": {"sys":"changes every request"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Intuition",
+   "t": "Intuition: reuse what you computed",
+   "p": "Why would one timestamp line slow every conversation from 0.5 s to 3-5 s time to first token?",
+   "b": ["Each new token must refer back to intermediate results of all preceding tokens. Recomputing them every round gets more expensive as context grows. The KV Cache stores those key-value states so later computation can reuse them.","The prerequisite: the token prefix you want to reuse must stay unchanged. If the sequence first differs at some position, the KV states from that token onward are recomputed; everything before it is unaffected. Across requests, providers usually call this Prompt Cache."],
+   "gs": {
+    "a": ["sys","tools","e_reuse","cache","e_read","llm","e_new","tail"],
+    "d": [],
+    "m": [],
+    "bd": {"cache":"HIT"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Q, K, V",
+   "t": "Attention: Query, Key, Value",
+   "p": "What exactly gets cached, and why can K and V be reused for later tokens?",
+   "b": ["Example 北京的天气怎么样 ('How's the weather in Beijing?'). The current word 怎么样 ('how is it') emits a Query: which earlier word matters to me? Each word has a Key (its label: Beijing ≈ place name, weather ≈ meteorology) and a Value (its content).","Query · Key dot products give scores, softmax turns them into weights, and a weighted sum of Values builds the representation. Weights: weather 0.55, Beijing 0.35, the particle 的 0.05, itself 0.05. All sum to 1."],
+   "key": "Every new token matches its Query against the Keys of all preceding tokens, so caching K and V avoids recomputing them.",
+   "gs": {
+    "a": ["llm","cache"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Query: \"how is it?\"  →  scores vs. each Key","  Beijing  0.35","  's       0.05","  weather  0.55   ← dominant","  itself   0.05   (sum = 1.00)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Heatmap",
+   "t": "What the heatmap reveals",
+   "p": "Where in the context should critical information go so the model actually attends to it?",
+   "b": ["The attention heatmap is triangular: each token sees only itself and earlier tokens. Experiment 2-2 shows an Attention Sink: the first token often absorbs an abnormally large share of attention (sometimes over 70%), because softmax forces weights to sum to 100% and leftover mass needs a stable home.","Chain of thought shows a reasoning triangle (attending to earlier reasoning and tool definitions), the answer an output triangle. Position bias ('Lost in the Middle'): recall is best at the beginning and end, so put critical information there."],
+   "gs": {
+    "a": ["llm","sys","tail"],
+    "d": [],
+    "m": [],
+    "bd": {"sys":"sink + strong recall","tail":"strong recall","hist":"middle: weaker"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Mechanics",
+   "t": "KV Cache mechanics, step by step",
+   "p": "Why does a change at one token invalidate everything after it, in every layer?",
+   "b": ["Context [A, B, C, D], generating E: D's Query is compared to the Keys of A-D, and their Values are summed. Without caching, every new token recomputes K,V for the whole prefix, so cumulative work grows with N². With caching, each token's K,V is computed once and read back afterward.","Decoding still scans all cached K,V linearly, so long contexts slow down and cache memory/bandwidth become the bottleneck. Because stacked layers feed each other, a change at token k alters representations from k onward in every layer: reuse stops at the first difference."],
+   "gs": {
+    "a": ["cache","e_read","llm","tail","e_new"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"only new K,V"}
+   },
+   "s": {"sc":"ba","al":"Without KV Cache","a":"Every new token recomputes K,V for the whole prefix: N tokens → N sets, cumulative work ∝ N².","bl":"With KV Cache","b":"Each token's K,V is computed once and read back; decoding still scans all cached K,V linearly."}
+  },
+  {
+   "k": "Technique",
+   "sh": "Two levels",
+   "t": "KV Cache vs. Prompt Cache",
+   "p": "Does reuse help only within one request, or across API calls and on the bill too?",
+   "b": ["KV Cache lives inside the model during one inference pass, speeding up token generation within a request. Prompt Cache is an inference-engine optimization that reuses computation for identical prefixes across API requests.","Reading from cache costs far less than computing fresh: roughly one-tenth the price with Anthropic, DeepSeek and GPT-5. Some providers enable it automatically, others need configuration."],
+   "cv": [null,"~1/10",null,null],
+   "gs": {
+    "a": ["cache","e_reuse","e_read"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Aspect","KV Cache","Prompt Cache"],"r":[["Lives in","Inside the model","Inference engine / API provider"],["Scope","One inference pass, within a request","Identical prefixes across API requests"],["Speeds up","Token generation","Prefix computation; cached reads ~1/10 the price"],["Needs","A stable prefix","A stable prefix"]]}
+  },
+  {
+   "k": "Technique",
+   "sh": "Template",
+   "t": "Chat Template: the envelope",
+   "p": "Why can one extra space in the system prompt break reuse when we send structured messages?",
+   "b": ["Structured API messages are converted into one linear token stream by the Chat Template, an envelope format. For Qwen: &lt;|im_start|&gt;system … &lt;|im_end|&gt; &lt;|im_start|&gt;user … &lt;|im_end|&gt; &lt;|im_start|&gt;assistant, where generation begins.","Families (Qwen, Llama, Gemma) use different envelopes; vLLM or Ollama apply them automatically. The template turns system message and tool definitions into a fixed token sequence near the start, which is exactly why one extra space there breaks reuse."],
+   "ch": [["+","Chat Template linearizes messages"]],
+   "gs": {
+    "a": ["tmpl","e_tmpl","sys"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["&lt;|im_start|&gt;system","You are an assistant&lt;|im_end|&gt;","&lt;|im_start|&gt;user","Hello&lt;|im_end|&gt;","&lt;|im_start|&gt;assistant","(the model starts generating here)"]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "CoT roles",
+   "t": "Why roles matter for reasoning",
+   "p": "Passing tool results as user messages can wipe the model's reasoning in the middle of a calculation.",
+   "b": ["Qwen3's template keeps prior &lt;think&gt; reasoning across multi-turn tool calls, like scratch paper. When it sees a new user query it assumes a topic change and clears the reasoning. Passing tool results as user messages triggers this reset mid-calculation.","Vendors differ and change fast: DeepSeek R1 said strip all historical reasoning; DeepSeek V4 reversed it, requiring reasoning_content passed back verbatim whenever tools is present (else a 400 error), as do Kimi K2 and GLM-5. Claude requires thinking blocks passed back with signatures bound to their prefix."],
+   "key": "Use the standard roles: mislabeling a tool result as a user message can wipe the model's scratch paper.",
+   "gs": {
+    "a": ["tmpl","hist"],
+    "d": [],
+    "m": [],
+    "bd": {"hist":"tool ≠ user"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Exp 2-3",
+   "t": "Experiment 2-3: five harmful patterns",
+   "p": "Which everyday context-building habits silently break caching or reasoning?",
+   "b": ["Dynamic system prompt (timestamps like 10:30:45.123456). Dynamic user configuration (remaining API calls, balance) embedded in context. Dynamic tool sorting by usage frequency; a fixed order barely affects selection accuracy but greatly improves performance.","Sliding window history: breaks prefix consistency and drops results; a file read in round 2 is gone by round 15, and Agents often fell into loops repeating tool calls. Text formatting ('USER: … ASSISTANT: …'): the main damage is leaving the trained format, causing repeated operations, ignored tool results and parsing errors."],
+   "ch": [["-","Timestamps in prefix"],["-","Reordered tools"],["-","Sliding window"],["-","Flattened text roles"]],
+   "gs": {
+    "a": ["sys","tools","hist"],
+    "d": ["e_reuse"],
+    "m": [],
+    "bd": {"tools":"don't reorder","hist":"don't slide"}
+   },
+   "s": {"sc":"table","h":["Harmful pattern","What goes wrong"],"r":[["✗ Dynamic system prompt","A timestamp changes the prefix on every request"],["✗ Dynamic user configuration","Remaining API calls or balance embedded in context break the cache"],["✗ Dynamic tool sorting","Reordering breaks reuse; a fixed order barely affects selection accuracy"],["✗ Sliding window history","Breaks the prefix and drops results; Agents often loop"],["✗ Text formatting","Leaves the trained format: repeated operations, ignored tool results"]]}
+  },
+  {
+   "k": "Solution",
+   "sh": "3 rules",
+   "t": "Three rules to remember",
+   "p": "How do we stop a harmless-looking edit from slowing the whole pipeline again?",
+   "b": ["1) Once the system prompt and tool definitions are finalized, do not change them; even one added space may break reuse from the first differing token, and the earlier the change, the bigger the typical hit. 2) Always append dynamic information (timestamps, user status) to the end as new messages. 3) Use the standard API format; do not manually concatenate messages.","Manual 'USER: … ASSISTANT: …' strings deviate from the training format and weaken multi-step reasoning. Caching depends only on bytes, though: a byte-stable concatenated prefix still caches."],
+   "key": "Stable prefix, dynamic tail, standard format.",
+   "ch": [["-","Timestamp removed from prefix"],["+","Time appended at the tail"]],
+   "cv": ["0.5s",null,null,null],
+   "gs": {
+    "a": ["sys","tools","e_reuse","cache","tail","e_new"],
+    "d": [],
+    "m": ["ts"],
+    "bd": {"tail":"time goes here"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Architecture",
+   "t": "Caching as an architectural constraint",
+   "p": "Conditions in the prefix multiply cache keys, and preserved thinking breaks if the prefix changes.",
+   "b": ["Claude Code splits its system prompt with a cache boundary marker: content before it is cached globally; user/session specifics go after. Each binary condition before the boundary doubles cache keys: N conditions → 2^N, so 3 flags (OS, mode, language) → 8. Sub-agents inheriting context must match the parent byte-for-byte; replacement strings for big tool outputs are frozen on first use.","Preserved thinking (from Claude Fable 5.1 and Opus 5.5) binds each thinking block's signature to its prefix; change the prefix and that thinking is invalidated (400 error, or silently dropped). Fix: append changes, add tools via a message block, never edit the tools array."],
+   "key": "Once reasoning is bound to the prefix, 'append only, never rewrite' becomes a correctness requirement, not just a performance tip.",
+   "cv": [null,null,null,"8"],
+   "gs": {
+    "a": ["sys","tools","hist","tail","cache"],
+    "d": [],
+    "m": [],
+    "bd": {"sys":"cache boundary","tail":"append only"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap (plus a research outlook)",
+   "b": ["Prefix stability drives latency and cost: freeze system prompt and tools, append dynamic data, use standard roles via the Chat Template, avoid the five harmful patterns, and design architecture around cache boundaries.","Research outlook (optional): models 'take notes' at prefill; a field's own KV often contributes under 1% to decisions. That suggests editable and composable caches (RoPE relocation, O(L²) → O(L) splicing, ~98.5% hit rate in a vLLM prototype). Still research; the three rules remain the default."],
+   "gs": {
+    "a": ["sys","tools","hist","tail","cache","llm","tmpl"],
+    "d": [],
+    "m": ["ts"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Timestamp in prefix: TTFT 0.5 s → 3-5 s","Reuse an unchanged prefix (KV Cache)"],["Why K,V can be reused","Query matches earlier Keys; cache K,V"],["Key facts lost in the middle","Put critical info at start and end"],["One changed token breaks the rest","Reuse stops at the first difference"],["Repeated prefixes across requests","Prompt Cache: ~1/10 the price"],["Why an extra space breaks reuse","Chat Template makes a fixed token stream"],["Tool result as user wipes reasoning","Use the standard roles"],["Five harmful context patterns","Stable prefix, dynamic tail, std format"],["Cache keys multiply; thinking bound","Cache boundary; append, never rewrite"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "id": "10-4a",
+ "m": 10,
+ "t": "Không dùng chung ngữ cảnh: dữ liệu &amp; điều khiển",
+ "sub": "Agent cô lập là các tiến trình: chúng cần một hệ thống file và một tầng điều khiển giống kernel.",
+ "min": 15,
+ "lv": "Nâng cao",
+ "pg": "350-355",
+ "chips": [["Loại vùng VFS","4"],["Năng lực điều khiển","4"],["Phép so sánh với OS","LLM = CPU"]],
+ "learn": ["Phép ánh xạ hệ đa Agent sang hệ điều hành và mô hình Actor","Bốn vùng của hệ thống file ảo cho Agent cùng quy tắc về phạm vi nhìn thấy, vòng đời và kiểm soát đồng thời","Phong bì thông điệp, truy vấn trạng thái, dừng êm và dừng cưỡng bức, và lập lịch tài nguyên","Vì sao file tiến độ tốt hơn polling và việc đọc toàn bộ quỹ đạo"],
+ "gt": {
+  "n": {
+   "aa": ["Agent A","quỹ đạo riêng"],
+   "ctl": ["Tầng\nđiều khiển",""],
+   "ab": ["Agent B","quỹ đạo riêng"],
+   "scr": ["/scratch/<id>","vùng nháp riêng"],
+   "sh": ["/workspace/\nshared","cần kiểm soát đồng thời"],
+   "mnt": ["/mnt/gdrive","bên ngoài, qua adapter"],
+   "skl": ["/skills","tích hợp sẵn, chỉ đọc"],
+   "usr": ["Người dùng","tải lên / tải xuống"],
+   "ext": ["Drive · Notion","nguồn bên ngoài"]
+  },
+  "e": {
+   "e_ac": "thông điệp",
+   "e_cb": "thông điệp",
+   "e_as": "đọc/ghi",
+   "e_ash": "đọc/ghi",
+   "e_bsh": "đọc/ghi",
+   "e_bm": "đọc",
+   "e_em": "mount",
+   "e_bk": "chỉ đọc"
+  },
+  "g": {"gv":"HỆ THỐNG FILE ẢO /  (read_file · write_file · list_dir)"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Các Agent cô lập không có điểm chung",
+   "b": ["Khi các Agent không còn dùng chung ngữ cảnh (context), không có gì truyền giữa chúng trừ khi được truyền tường minh. Trộn lẫn các vùng lưu trữ đáng lẽ phải cô lập sẽ gây xung đột đồng thời và rò rỉ thông tin. Polling sub-agent để xem trạng thái thì tốn token nếu poll dày, hoặc phản ứng chậm nếu poll thưa; đọc toàn bộ quỹ đạo của nó thì tốn hàng chục nghìn token.","Dừng và cấp ngân sách cũng khó không kém: dừng cưỡng bức có nguy cơ để lại tài nguyên treo, và nếu không có giới hạn, hàng chục Agent có thể vắt cạn quota API."],
+   "key": "Agent cô lập cần bộ lưu trữ dùng chung và cách để được nhắn tin, quan sát, dừng lại và cấp ngân sách.",
+   "gs": {
+    "a": ["aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"aa":"cô lập","ab":"cô lập"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Góc nhìn OS",
+   "t": "Agent như các tiến trình",
+   "p": "Các Agent có trạng thái riêng và nói chuyện qua thông điệp bất đồng bộ cần một mô hình thiết kế đã được kiểm chứng.",
+   "b": ["Khi không dùng chung ngữ cảnh, mỗi Agent có context, quỹ đạo (trajectory) và trạng thái riêng; việc cộng tác dựa hoàn toàn vào các lần truyền tường minh, có cấu trúc qua tham số tool, file dùng chung và bus thông điệp.","Phép so sánh với IPC mở rộng ra toàn hệ thống. Trạng thái riêng, thông điệp bất đồng bộ và khả năng tạo thành viên mới chính là mô hình Actor (Actor model) của thập niên 1970 — hệ đa Agent là một hệ Actor dựa trên LLM, nên hàng chục năm kiến thức về hệ điều hành và hệ phân tán đều áp dụng được."],
+   "gs": {
+    "a": ["aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"aa":"tiến trình","ab":"tiến trình"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Program (executable)  -&gt; static prefix (prompt + tools)","Process memory        -&gt; trajectory","CPU                   -&gt; LLM","Kernel                -&gt; Agent runtime","System call           -&gt; tool call","fork / kill / ps      -&gt; spawn_subagent / cancel_subagent / list_agents","exit code + wait()    -&gt; sub-agent's structured summary"]
+   }
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Hai tầng",
+   "t": "Lợi ích, cái giá, và hai tầng",
+   "p": "Cô lập mang lại tính độc lập, nhưng khiến việc giữ trạng thái tác vụ nhất quán, không mất hay trùng thông tin, và debug trở nên khó.",
+   "b": ["Cô lập kiểu tiến trình nghĩa là mỗi Agent có thể được phát triển và kiểm thử độc lập, năng lực mới có thể thêm vào mà không đụng code hiện có, và các Agent chạy đồng thời mà không tranh giành context. Cái giá: giữ cách hiểu nhất quán về trạng thái tác vụ, tránh mất hoặc trùng thông tin, và debug khó hơn vì phải đọc log của nhiều Agent — nên giao diện, định dạng và giao thức rất quan trọng.","Hai nền tảng không phụ thuộc cấu trúc cộng tác nâng đỡ mọi thứ: hệ thống file dùng chung (tầng dữ liệu — data plane, cho artifact) và giao tiếp &amp; điều khiển (tầng điều khiển — control plane: thông điệp, trạng thái, dừng, lập lịch)."],
+   "key": "Tầng dữ liệu = file chứa artifact. Tầng điều khiển = thông điệp điều khiển các Agent.",
+   "gs": {
+    "a": ["ctl","e_ac","e_cb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "VFS",
+   "t": "Hệ thống file ảo",
+   "p": "Artifact nằm trên đĩa tạm, object storage, cloud drive và gói chỉ đọc; mỗi nguồn một tool riêng thì không mở rộng được.",
+   "b": ["Hệ thống file mà Agent thấy không phải một hệ lưu trữ duy nhất mà là một hệ thống file ảo (virtual file system): các kho lưu trữ có nguồn gốc, vòng đời và quyền hạn khác nhau được mount vào cùng một cây thư mục, tất cả truy cập qua read_file / write_file / list_dir. Bên dưới có thể là đĩa tạm, object storage, API của cloud drive hoặc gói tài nguyên chỉ đọc.","Cây thư mục này là không gian địa chỉ của Agent; các vùng của nó là những phân đoạn bộ nhớ với quyền hạn khác nhau. Nhiều xung đột đồng thời và rò rỉ thông tin bắt nguồn từ việc trộn lẫn các vùng đáng lẽ phải cô lập. Nguyên tắc của hệ điều hành: mặc định cô lập, khai báo chia sẻ một cách tường minh."],
+   "gs": {
+    "a": ["aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"aa":"một giao diện"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Vùng nháp",
+   "t": "Vùng I: vùng nháp riêng",
+   "p": "File tạm của các sub-agent ghi đè lên nhau, và quá trình thử-sai của chúng làm phình context của Agent chính.",
+   "b": ["Mỗi instance Agent có một thư mục riêng cho artifact trung gian, file tạm, bản nháp và log debug. Nó sống và chết cùng instance, vô hình với các Agent khác và người dùng; không cần kiểm soát đồng thời.","Cô lập giúp file tạm không ghi đè lên nhau và giữ context của Agent chính gọn nhẹ: quá trình thử-sai của sub-agent ở lại trong không gian làm việc của nó, chỉ artifact cuối cùng được nộp vào không gian dùng chung — phiên bản ở tầng lưu trữ của nguyên tắc “sub-agent trả về bản tóm tắt có cấu trúc, không phải toàn bộ quỹ đạo”."],
+   "gs": {
+    "a": ["scr","e_as"],
+    "d": [],
+    "m": [],
+    "bd": {"scr":"riêng tư"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Dùng chung",
+   "t": "Vùng II: không gian làm việc dùng chung",
+   "p": "Các Agent cộng tác và người dùng cần một nơi lưu bền chung để trao đổi artifact.",
+   "b": ["/workspace/shared cho phép mọi Agent cộng tác đọc và ghi, và người dùng nhìn thấy được — họ tải file nguồn lên và tải sản phẩm bàn giao xuống tại đây. Nó tồn tại suốt tác vụ và là phương tiện chính để trao đổi artifact: Agent thuật ngữ ghi danh sách thuật ngữ, Agent dịch thuật đọc nó.","Vì nhiều bên ghi đồng thời, đây là điểm nóng xung đột — khóa lạc quan (optimistic locking) và cô lập bằng worktree đặt ở đây (xem Kiểu lỗi Một). Volume mount tại /workspace/shared ở Chương 4, nối Agent chính, máy tính ảo và điện thoại ảo, là một cách triển khai tiêu biểu."],
+   "gs": {
+    "a": ["sh","usr","e_ash","e_bsh","e_us"],
+    "d": [],
+    "m": [],
+    "bd": {"sh":"điểm nóng xung đột"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Mount",
+   "t": "Vùng III: tài nguyên bên ngoài được mount",
+   "p": "Nếu không, mỗi nguồn bên ngoài (Drive, Notion, một wiki) sẽ cần một tool riêng.",
+   "b": ["Các nguồn được người dùng cấp quyền — Google Drive, Notion, Dropbox, wiki doanh nghiệp — được adapter ánh xạ thành các điểm mount như /mnt/gdrive. Đọc một file sẽ kích hoạt lời gọi API bên dưới, nên Agent không cần một tool riêng cho mỗi nguồn.","Ba đặc điểm phải được xử lý tường minh: quyền truy cập đi theo quyền của người dùng ở hệ thống bên ngoài; độ trễ cao hơn và tính nhất quán yếu hơn (coi như nhất quán cuối cùng — eventually consistent); và truy cập chủ yếu theo nhu cầu và chỉ đọc, vì ghi sai có thể làm hỏng dữ liệu thật của người dùng. Giao diện thống nhất che đi những khác biệt này, nên trạng thái chỉ đọc, timeout và ranh giới credential phải được quản lý ở điểm mount."],
+   "gs": {
+    "a": ["mnt","ext","e_bm","e_em"],
+    "d": [],
+    "m": [],
+    "bd": {"mnt":"chậm · chủ yếu đọc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "/skills",
+   "t": "Vùng IV: tài nguyên hệ thống tích hợp sẵn",
+   "p": "Skills, tài liệu hướng dẫn và template mà mọi Agent đều cần không nên bị chép vào từng context.",
+   "b": ["Một gói chỉ đọc cài sẵn cho mọi Agent: Skills mount tại /skills (truy cập theo kiểu tiết lộ dần — progressive disclosure: xem mục lục trước, mở rộng khi cần), tài liệu tham khảo, thư viện template, định nghĩa tool dùng chung. Chia sẻ toàn cục, ổn định qua các phiên, đọc đồng thời được mà không cần kiểm soát.","Ý tưởng sâu hơn là đường dẫn file như một giao diện phổ quát: dù các Agent trao đổi artifact, Agent chính giao đầu vào cho sub-agent, hay các tổ chức cộng tác qua A2A, chúng đều truyền một chuỗi đường dẫn gọn nhẹ thay vì nạp nội dung file vào context."],
+   "gs": {
+    "a": ["skl","e_bk"],
+    "d": [],
+    "m": [],
+    "bd": {"skl":"chỉ đọc"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Thông điệp",
+   "t": "Điều khiển 1: truyền thông điệp",
+   "p": "Số kết nối điểm-điểm tăng theo bình phương khi số Agent tăng, và cả hai bên phải cùng online.",
+   "b": ["Điểm-điểm (send_message_to_agent_b(content)) phù hợp với cấu trúc nhỏ, cố định, như cặp điện thoại + máy tính trong Thí nghiệm 10-3. Khi số Agent tăng, số kết nối tăng theo bình phương và cả hai bên phải cùng online, nên hãy dùng bus thông điệp (message bus): publish lên bus, bus chuyển tiếp theo subscription; bên gửi không cần biết bên đăng ký.","Dù theo cách nào, hãy bọc thông điệp trong một phong bì (envelope) có cấu trúc để việc định tuyến và phân tích cú pháp đáng tin cậy, và chuỗi cộng tác có thể truy vết khi debug."],
+   "gs": {
+    "a": ["ctl","aa","ab","e_ac","e_cb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["{ \"sender\": \"manager\",","  \"target\": \"agent_3\",        // or \"broadcast\"","  \"type\": \"task_assigned\",    // status_update | result | terminate","  \"payload\": { ... } }"]
+   }
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Trạng thái",
+   "t": "Điều khiển 2: truy vấn trạng thái",
+   "p": "Polling trạng thái sub-agent thì tốn token hoặc phản ứng chậm; đọc toàn bộ quỹ đạo thì tốn hàng chục nghìn token.",
+   "b": ["Một API kéo (pull) kiểu get_subagent_status() kém hữu ích hơn ta tưởng: sub-agent chạy liên tục từ lúc được tạo đến lúc xong, không qua các trạng thái xếp hàng, và polling thì tốn token nếu dày hoặc phản ứng chậm nếu thưa. Thay vào đó hãy dùng hai mô hình giao tiếp. Thông điệp: hỏi “Tiến độ thế nào rồi?” một cách bất đồng bộ, hoặc để sub-agent publish status_update ở các mốc, dùng một bộ từ vựng thống nhất (đang thực thi, cần đầu vào, hoàn thành, thất bại).","File: lưu bền quỹ đạo (mỗi dòng một sự kiện JSONL) cho góc nhìn chi tiết nhất mà không cần sub-agent hợp tác, nhưng dài tới hàng chục nghìn token. Thường tốt hơn: thỏa thuận một file progress.md mà sub-agent cập nhật sau mỗi mục. Nếu thời điểm sửa đổi cuối của nó đứng yên quá N phút, kích hoạt phương án dự phòng khi timeout (phát hiện bị kẹt — stuck detection)."],
+   "key": "Hãy để lộ tiến độ đã chắt lọc, không phải toàn bộ bộ nhớ: file tiến độ là một vùng nhỏ đã thỏa thuận trong bộ nhớ dùng chung.",
+   "gs": {
+    "a": ["sh","aa","ctl"],
+    "d": [],
+    "m": [],
+    "bd": {"sh":"progress.md"}
+   },
+   "s": {"sc":"table","h":["Kênh","Cách làm","Đánh đổi"],"r":[["Polling get_subagent_status()","API kéo, mượn từ RPC","✗ Tốn token nếu poll dày, phản ứng chậm nếu thưa"],["Thông điệp","Hỏi “Tiến độ thế nào rồi?”, hoặc status_update ở các mốc","✓ Bất đồng bộ; từ vựng trạng thái thống nhất"],["File quỹ đạo (JSONL)","Mỗi dòng một sự kiện, đọc trực tiếp","⚠ Chi tiết nhất, nhưng hàng chục nghìn token"],["progress.md","Sub-agent cập nhật sau mỗi mục","✓ Gọn nhẹ; thời điểm sửa đứng yên → phát hiện bị kẹt"]],"bad":[0],"hi":3}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Dừng",
+   "t": "Điều khiển 3: dừng thực thi",
+   "p": "Khi một Agent tìm kiếm thành công, số còn lại phải dừng, nhưng giết đột ngột sẽ để lại tài nguyên treo.",
+   "b": ["Trong các tìm kiếm kiểu “một thành công, số còn lại hết ý nghĩa”, các Agent khác phải dừng. Giống SIGTERM và SIGKILL: dừng êm (graceful termination) trước — sub-agent dừng ở một điểm an toàn, đóng trình duyệt, ghi các file còn dở, nhả khóa, gửi ack rồi thoát; dừng cưỡng bức (forced termination) là phương án dự phòng, có nguy cơ để lại tài nguyên treo.","Sub-agent phải kiểm tra tín hiệu dừng trong vòng lặp của nó (cơ chế ngắt ở Chương 6), và các thành công đồng thời tạo ra điều kiện tranh chấp (race condition) cần khóa hoặc bước chốt kết quả lũy đẳng (idempotent). Mượn context của Go: hủy một Agent sẽ hủy mọi thứ nó đã tạo ra (ctx.Done()); một tác vụ chạy dài tách rời (như nohup) bắt đầu từ một cây mới (context.Background())."],
+   "gs": {
+    "a": ["ctl","ab","e_cb"],
+    "d": ["ab"],
+    "m": [],
+    "bd": {"ab":"terminate → ack"}
+   },
+   "s": {"sc":"cards","n":3,"items":[{"h":"Dừng êm (như SIGTERM)","li":["Gửi terminate","Dừng ở điểm an toàn","Đóng trình duyệt, ghi file dở, nhả khóa","Gửi ack rồi thoát"],"t":"good"},{"h":"Dừng cưỡng bức (như SIGKILL)","p":"Chỉ là phương án dự phòng; có nguy cơ để lại tài nguyên treo.","t":"bad"},{"h":"Lan truyền (context của Go)","p":"Hủy một Agent là hủy mọi thứ nó tạo ra (ctx.Done()); tác vụ tách rời chạy từ context.Background().","t":"bl"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Lập lịch",
+   "t": "Điều khiển 4: lập lịch tài nguyên",
+   "p": "Token, tiền và mức đồng thời đều khan hiếm; hàng chục Agent có thể vắt cạn quota API.",
+   "b": ["Trong thế giới Agent, tài nguyên khan hiếm là token, tiền và ngân sách đồng thời. Thường thì Manager hoặc runtime đặt ngân sách bước/token cho mỗi sub-agent và dừng nó khi vượt, giao tác vụ khó cho model mạnh và tác vụ máy móc cho model rẻ, giới hạn mức đồng thời để hàng chục Agent không vắt cạn quota API, và chiếm quyền (preempt) một sub-agent đang chạy khi có việc gấp hơn.","Khác với bộ lập lịch của hệ điều hành, một Agent Manager có thể suy luận: khởi chạy vài Agent khám phá, dồn thêm tài nguyên cho những Agent có triển vọng, dừng những Agent có vẻ đi lạc — một cuộc đua nội bộ. Mảng này vẫn còn non trẻ, nhưng nó quyết định chi phí tối đa của hệ thống, nên hãy thiết kế ngay từ đầu."],
+   "gs": {
+    "a": ["ctl","aa","ab"],
+    "d": [],
+    "m": [],
+    "bd": {"ctl":"ngân sách · chiếm quyền"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Ngân sách","p":"Ngân sách bước/token cho mỗi sub-agent; dừng khi vượt.","t":"bl"},{"h":"Định tuyến model","p":"Tác vụ khó cho model mạnh, tác vụ máy móc cho model rẻ.","t":"te"},{"h":"Giới hạn đồng thời","p":"Để hàng chục Agent không vắt cạn quota API.","t":"or"},{"h":"Chiếm quyền (preemption)","p":"Ngắt một sub-agent đang chạy khi có việc gấp hơn.","t":"pu"}]}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tóm tắt: kernel + hệ thống file",
+   "b": ["Agent cô lập = tiến trình. Tầng dữ liệu là một hệ thống file ảo với bốn vùng (riêng, dùng chung, mount, tích hợp sẵn). Tầng điều khiển cung cấp truyền thông điệp, truy vấn trạng thái, dừng thực thi và lập lịch.","Các cấu trúc ngang hàng, Manager và phi tập trung đều được xây trên hai nền tảng này."],
+   "key": "Mặc định cô lập, chia sẻ tường minh, truyền đường dẫn thay vì nội dung, và cho mỗi Agent một cách để được quan sát và dừng lại.",
+   "gs": {
+    "a": ["aa","ab","ctl","scr","sh","mnt","skl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Agent cô lập không ngầm chia sẻ gì","Coi Agent là tiến trình (mô hình Actor)"],["Nhất quán, mất thông tin, debug","Hai tầng: dữ liệu (file) + điều khiển (thông điệp)"],["Nhiều backend lưu trữ, nhiều tool","Một hệ thống file ảo, mặc định cô lập"],["File tạm đụng nhau, context phình","/scratch riêng cho mỗi Agent"],["Trao đổi artifact ở đâu?","/workspace/shared (điểm nóng xung đột)"],["Mỗi nguồn ngoài một tool riêng","Mount như /mnt/gdrive, chủ yếu đọc"],["Tài nguyên chung bị chép khắp nơi","/skills chỉ đọc; truyền đường dẫn, không truyền nội dung"],["Kết nối điểm-điểm tăng theo bình phương","Bus thông điệp + phong bì có cấu trúc"],["Polling và đọc toàn bộ quỹ đạo tốn kém","Thông điệp status_update + progress.md"],["Dừng Agent để lại rác","Dừng êm trước; hủy lan truyền; ngân sách"]]
+   }
+  }
+ ]
+}

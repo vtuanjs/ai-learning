@@ -1,0 +1,133 @@
+{
+ "n": 1,
+ "name": "Getting Started",
+ "full": "Getting Started with AI Agents",
+ "lessons": ["1-1","1-2","1-3"],
+ "quiz": [
+  {
+   "q": "In the formula Agent = LLM + Context + Tools, where does the vector database used for RAG belong?",
+   "o": ["In the context layer","In the Environment","Inside the LLM weights","In the tool layer"],
+   "a": 1,
+   "e": "The vector database, index and source documents are part of the external Environment, even when deployed locally. Retrieval logic is the tool layer, and injected results are the context layer."
+  },
+  {
+   "q": "With the model held fixed, which approach does the book highlight for making a previously unsolvable task solvable?",
+   "o": ["Redefining observation and action spaces","Raising sampling temperature for diversity","Stripping the system prompt to save tokens","Adding every available tool to the toolset"],
+   "a": 0,
+   "e": "Many problems that look like they need a smarter model are interface problems. Adjusting context and tools (observation and action spaces) can fix them, while adding redundant tools can make selection harder."
+  },
+  {
+   "q": "Which tool type is never called by the Agent itself?",
+   "o": ["Collaboration tools","Perception tools","Event Trigger tools","User Communication tools"],
+   "a": 2,
+   "e": "Event triggers such as an email, a schedule or a webhook arrive as external inputs that start the Agent. The Agent does not call them."
+  },
+  {
+   "q": "In Experiment 1-1, what happened when tool definitions were removed?",
+   "o": ["It returned an error saying no tools were available","It asked the user to enable its tools first","It stayed silent and gave an empty reply","It gave a confident answer from parametric memory"],
+   "a": 3,
+   "e": "Losing the ability to act doesn't mean going silent. The model fabricated a plausible answer laid out like real tool output, which shows that “produced an answer” is not “completed the task.”"
+  },
+  {
+   "q": "What does reinforcement learning internalize in “Model as Agent” models like Kimi K3?",
+   "o": ["The permission system that approves risky tool calls","The search engine and code sandbox implementations","The tool-calling decision policy (when, which, how)","The client-side orchestration loop and its code"],
+   "a": 2,
+   "e": "RL optimizes the decision policy. Tool implementations and execution stay outside the weights, and the orchestration loop moves to the server or stays with the client."
+  },
+  {
+   "q": "Agent context on every LLM call equals:",
+   "o": ["The latest user message plus the most recent tool results","Static prefix (system prompt + tools) + trajectory","Tool definitions plus the last assistant message","System prompt only, rebuilt fresh on each call"],
+   "a": 1,
+   "e": "The static prefix is prepended to the growing dynamic trajectory, and the ReAct loop keeps appending to that trajectory."
+  },
+  {
+   "q": "What drove LangChain's Coding Agent from 52.8% to 66.5% on Terminal Bench 2.0?",
+   "o": ["Switching to a larger and stronger base model","Upgrading to a model with a much longer context window","Fine-tuning the model on extra coding trajectories","Harness changes like self-checks and loop detection"],
+   "a": 3,
+   "e": "The model was unchanged. Only the Harness changed, which shows that competitive advantage is shifting to engineering outside the model."
+  },
+  {
+   "q": "Which is a key security advantage of the workflow pattern?",
+   "o": ["Injection can affect only the current node, not the path","It spends more tokens, so attacks become too costly","It adapts flexibly to any unexpected event during runtime","It removes the need for any LLM calls at any step"],
+   "a": 0,
+   "e": "Because the execution path is deterministic code, the attack surface is confined to a single node. Rules like “no booking before payment” are enforced by code."
+  },
+  {
+   "q": "Why are data-layer guardrails valuable even when context- and execution-layer guardrails exist?",
+   "o": ["They reduce false refusals in the context layer","They make the model smarter at spotting attacks","They are cheaper to train than model-based guards","They reject unauthorized ops even if upper layers fail"],
+   "a": 3,
+   "e": "Row-level security, constraints and trusted access contexts don't depend on the layers above being correct."
+  },
+  {
+   "q": "What is the premise behind the Proposer-Reviewer pattern?",
+   "o": ["A model can't reliably spot its own blind spots","Adding a review step reliably doubles accuracy","Reviewers should read the creator's full reasoning","Reviewers must always be larger models than creators"],
+   "a": 0,
+   "e": "The reviewer works in a separate context and assesses the artifact itself, not the creator's reasoning."
+  }
+ ],
+ "thought": ["If you could add only one capability to an Agent system (a stronger model, richer context, or more tools), which would you choose, and under what conditions would your choice change?","In a ReAct loop, cumulative cache reads grow roughly quadratically with the number of rounds. How can this growth be reduced?","Models are becoming more autonomous in tool-calling decisions, yet Harness engineering is becoming more important. How can these trends coexist, and where does the future core value of Agent frameworks lie?","Besides missing tool results, what could push a production Agent into a retry-until-budget-exhausted loop? What detection and termination mechanisms would you design?","Analyze an AI product you use daily along working context, action interfaces and strategy. Is its architecture appropriate, and what would you improve?","For a flight-booking customer service system, would you choose a workflow or an autonomous Agent? Can you mix both in the same system?","A tool is usually low-risk but becomes high-risk with certain parameters (e.g., delete_file on a normal file vs. a system file). How would you design dynamic risk assessment?","In what scenarios would a constrained action space (choosing from predefined options) beat an open-ended one?","Human-in-the-loop requires a graceful handoff, but the user may be offline, slow, or vague. What should the Agent do?","Give an example of an Agent engineering method that implements a lasting principle but may become obsolete as models improve, and explain why."],
+ "cards": [
+  {
+   "f": "Agent = LLM + Context + Tools",
+   "b": "Reasoning engine + working set of information + action interfaces; describes only what is inside the Agent boundary, not the Environment."
+  },
+  {
+   "f": "Agent = Model + Harness",
+   "b": "Harness = context management + tool interfaces + constraints + verification + correction; the runtime and governance layer inside the boundary, outside the model."
+  },
+  {
+   "f": "Observation / action spaces",
+   "b": "What the model can see and do. With a fixed model, reshaping them is a major lever, but target the bottleneck first."
+  },
+  {
+   "f": "Five tool types",
+   "b": "Perception, Execution, Collaboration, Event Trigger (not called by the Agent), User Communication."
+  },
+  {
+   "f": "Tool design rule",
+   "b": "General capabilities (sandboxed code interpreter) for composition; dedicated, audited tools for payments, deletion, email, deploys."
+  },
+  {
+   "f": "Context = static prefix + trajectory",
+   "b": "System prompt + tool definitions, then user, assistant (reasoning / content / tool_calls) and tool result messages."
+  },
+  {
+   "f": "Ablation lesson",
+   "b": "Components aren't equal; missing context usually yields a flawless-looking answer. “Produced an answer” ≠ “completed the task.”"
+  },
+  {
+   "f": "ReAct",
+   "b": "Reason → act → observe, repeated, appending to the trajectory until acceptance criteria are met or explicit exit conditions fire."
+  },
+  {
+   "f": "Model as Agent",
+   "b": "RL internalizes when and how to call tools; execution, permissions and the loop remain outside the weights (on the client or server)."
+  },
+  {
+   "f": "Three learning paths",
+   "b": "In-context (instant, temporary), external artifacts (persistent, auditable), post-training (permanent, slow); ordered from most to least reversible."
+  },
+  {
+   "f": "Simple → workflow → autonomous",
+   "b": "Escalate only when needed; “less structure, more intelligence”; hard-code only boundaries that must always hold."
+  },
+  {
+   "f": "Guardrail layers",
+   "b": "Context (what the model sees), execution (what it does, risk-rated, reviewed outside context), data (what changes are allowed); plus human-in-the-loop."
+  }
+ ],
+ "refs": [
+  "Bojie Li, <i>AI Agents in Depth: Design Principles and Engineering Practice</i>, v3.0 (2026), Chapter 1 “Getting Started with AI Agents”, PDF pp. 17–46.",
+  "Patrick Lewis et al., <i>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</i>, NeurIPS 2020. https://arxiv.org/abs/2005.11401",
+  "Vivek Trivedy, <i>The Anatomy of an Agent Harness</i>, LangChain blog, March 10, 2026. https://www.langchain.com/blog/the-anatomy-of-an-agent-harness",
+  "Anthropic, <i>Effective harnesses for long-running agents</i>, November 26, 2025. https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+  "Rich Sutton, <i>The Bitter Lesson</i>, 2019. http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+  "Anthropic, <i>Building effective agents</i>, December 2024. https://www.anthropic.com/engineering/building-effective-agents",
+  "Josh C. Simmons, <i>We Are Entering the Graph Engineering Phase</i>, July 4, 2026. https://www.drjoshcsimmons.com/writing/we-are-entering-the-graph-engineering-phase",
+  "Anthropic, <i>Next-generation Constitutional Classifiers: More efficient protection against universal jailbreaks</i>, 2026. https://www.anthropic.com/research/next-generation-constitutional-classifiers",
+  "Cunningham et al., <i>Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks</i>, arXiv:2601.04603.",
+  "OpenAI, <i>Codex as a platform: build on the open agent harness</i>, August 2026.",
+  "Manus, <i>Less structure, more intelligence</i>. https://manus.im/",
+  "OpenClaw, <i>official README</i>, GitHub. https://github.com/openclaw/openclaw"
+ ]
+}

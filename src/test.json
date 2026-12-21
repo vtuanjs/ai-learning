@@ -1,0 +1,1006 @@
+{
+ "vi": {
+  "TD": [
+   {
+    "k": "ctx",
+    "n": "Ngữ cảnh & bộ nhớ",
+    "s": "Ngữ cảnh",
+    "ls": [
+     "2-3",
+     "2-4",
+     "2-7",
+     "3-1",
+     "3-3"
+    ],
+    "d": "Ngữ cảnh (context) và bộ nhớ (memory): quyết định Agent thấy gì ở mỗi lần gọi LLM, giữ prefix ổn định cho KV cache, chưng cất (distill) thông tin thay vì nhồi thêm, và ghi nhớ hay cập nhật kiến thức một cách chọn lọc, có kiểm duyệt.",
+    "lv": [
+     "Bạn thường xử lý ngữ cảnh bằng cách nhồi thêm: prompt dài dần, dữ liệu động chèn lên đầu, lịch sử dài thì cắt bớt lượt cũ. Khi model đã cố định, ngữ cảnh là một đòn bẩy lớn, nên đây là chỗ đáng luyện trước.",
+     "Bạn đã giữ prefix ổn định và tách nội dung bên ngoài khỏi chỉ dẫn, nhưng ở phiên dài vẫn để model tự đếm, tự nhớ từ lịch sử thô, hoặc bộ nhớ và knowledge base vẫn được ghi thẳng mà không qua kiểm duyệt.",
+     "Bạn thiết kế ngữ cảnh như một kiến trúc: prefix cố định, phần động ở cuối, trạng thái được code chưng cất thành thanh trạng thái (status bar), việc khám phá được cách ly sang sub-agent, và mọi thay đổi kiến thức đi qua review, có thể rollback."
+    ],
+    "tips": [
+     "Lấy ba request liên tiếp mà Agent gửi tới LLM, so từng byte phần system prompt và danh sách tool; chuyển mọi thứ hay đổi (giờ, số dư, trạng thái người dùng) xuống cuối rồi xem tỉ lệ cache hit.",
+     "Chọn một tác vụ dài mà Agent hay đếm sai hoặc quên tiến độ; viết code tính các con số đó và chèn vào cuối ngữ cảnh dưới dạng thanh trạng thái (status bar).",
+     "Viết 20–30 câu hỏi có gán sẵn tài liệu đúng cho knowledge base của bạn và đo recall@k trước khi chỉnh chunking hay đổi embedding."
+    ]
+   },
+   {
+    "k": "act",
+    "n": "Tool, Harness & an toàn",
+    "s": "Harness",
+    "ls": [
+     "1-2",
+     "4-2",
+     "4-6",
+     "5-1b",
+     "5-1c"
+    ],
+    "d": "Tool, Harness và an toàn (safety): thiết kế tool theo góc nhìn của Agent, đặt ràng buộc vào code thay vì chỉ dặn trong prompt, xác minh kết quả sau mỗi hành động, và phòng thủ nhiều lớp (sandbox, phê duyệt, giới hạn) quanh những việc không đảo ngược được.",
+    "lv": [
+     "Agent của bạn chủ yếu được giữ đúng bằng lời dặn trong prompt: tool chỉ là lớp bọc API, lỗi thì retry, an toàn trông vào việc model “ngoan”. Đây chính là khoảng cách giữa một bản demo chạy được và một sản phẩm đáng tin.",
+     "Bạn đã viết mô tả tool cẩn thận và có kiểm tra đầu vào, nhưng vẫn còn chỗ dựa vào danh sách chặn (blacklist), retry mù, hoặc sandbox chưa tương xứng với mức rủi ro.",
+     "Bạn đặt ràng buộc vào code và Harness; mỗi loại lỗi đều có đường phát hiện, phục hồi, bàn giao và dừng; thao tác không đảo ngược được có bước duyệt độc lập; và Agent chạy trong sandbox tương xứng với rủi ro."
+    ],
+    "tips": [
+     "Chọn tool mà Agent hay gọi sai nhất và viết lại mô tả: khi nào dùng, tool không làm được gì, một hai ví dụ tham số, và giá trị trả về.",
+     "Liệt kê các quy tắc hiện chỉ nằm trong prompt; quy tắc nào kiểm được bằng code thì chuyển vào phần kiểm tra phía server của tool hoặc vào Harness.",
+     "Rà mọi vòng lặp của Agent (retry, số lượt, chi phí mỗi phiên, gọi lặp cùng tham số) và đặt cho mỗi vòng một giới hạn trên, kèm đường chuyển cho người."
+    ]
+   },
+   {
+    "k": "eval",
+    "n": "Đánh giá Agent",
+    "s": "Đánh giá",
+    "ls": [
+     "7-2",
+     "7-4",
+     "7-5",
+     "7-7",
+     "7-9"
+    ],
+    "d": "Đánh giá (evaluation) Agent: chọn thước đo hợp với mức chịu lỗi của nghiệp vụ, chấm bằng sự thật kiểm chứng được, truy tới lỗi đầu tiên trong quỹ đạo (trajectory), và chỉ hành động khi khác biệt vượt qua nhiễu.",
+    "lv": [
+     "Bạn thường đánh giá bằng cách thử tay vài câu hoặc nhìn một con số tổng. Khi chưa có bộ eval chạy lại được, khó biết một thay đổi prompt hay model là tốt lên thật hay chỉ là may.",
+     "Bạn đã có bộ eval và chạy lại khi đổi model, nhưng còn tin lời Agent tự báo, so hai tỉ lệ mà không xét nhiễu, hoặc chưa biến lỗi trên production thành ca hồi quy (regression).",
+     "Bạn chọn Pass^k hay Pass@k theo nghiệp vụ, verifier kiểm trạng thái thật, mỗi thất bại được quy về lỗi đầu tiên kèm bằng chứng, và chỉ quyết định khi khác biệt vượt nhiễu, đứng vững khi so theo cặp và lặp lại được."
+    ],
+    "tips": [
+     "Lấy 10 ca thất bại gần nhất; với mỗi ca, ghi bước sai đầu tiên, tool liên quan và bằng chứng theo một mẫu JSON cố định; đóng băng ba ca thành ca hồi quy.",
+     "Với một tác vụ có hậu quả thật, chạy cùng một ca 5 lần trong sandbox và báo cả Pass@5 lẫn Pass^5.",
+     "Lần tới khi so hai cấu hình, chạy trên cùng bộ ca với 3–5 seed, ghi theo từng ca bên nào thắng, và dùng McNemar hoặc paired bootstrap thay vì trừ hai tỉ lệ."
+    ]
+   },
+   {
+    "k": "evo",
+    "n": "Học & cải tiến",
+    "s": "Cải tiến",
+    "ls": [
+     "8-7",
+     "9-2a",
+     "9-3",
+     "10-2",
+     "10-4b"
+    ],
+    "d": "Học và cải tiến (learning & improvement): đặt mỗi thay đổi vào đúng chỗ (kiến thức, prompt, code hay trọng số), chỉ huấn luyện khi những cách rẻ hơn không đủ, kiểm mọi thay đổi trên tập biên (boundary set) và tập giữ lại (retention set), và chỉ thêm Agent khi nó mang lại thông tin mới.",
+    "lv": [
+     "Khi Agent sai, phản xạ của bạn thường là sửa lớn: viết lại cả prompt, tính chuyện fine-tune, hoặc thêm Agent. Thay đổi ít khi được thử lại trên những ca đang chạy tốt, nên khó biết cái gì thực sự giúp.",
+     "Bạn đã thử cách rẻ trước và kiểm thay đổi trên các ca lỗi, nhưng chưa luôn kèm tập giữ lại, thay đổi đôi khi lên production mà chưa qua canary, hoặc vẫn để Agent tự duyệt “xong” của chính nó.",
+     "Bạn chẩn đoán trước khi chữa (thiếu nền tảng, giao thức hay chính sách); mỗi thay đổi là một diff nhỏ có nguồn gốc, qua tập biên, tập giữ lại, review độc lập và canary; và chỉ dùng nhiều Agent khi chúng mang về bằng chứng mới."
+    ],
+    "tips": [
+     "Với lỗi lặp lại nhiều nhất của Agent, viết ra nên sửa nó ở đâu trong bốn chỗ (kiến thức, prompt/Skill, code/Harness, trọng số) và vì sao, trước khi bắt tay sửa.",
+     "Dựng một tập giữ lại (retention set) gồm 10–20 ca đang chạy tốt, và chạy nó cùng tập biên cho mọi thay đổi prompt trong tuần.",
+     "Với hệ nhiều Agent bạn đang có hoặc định làm, trả lời bằng một câu: Agent thứ hai biết được gì mà Agent thứ nhất không thể biết? Nếu không có gì, thử với một Agent và so chi phí token."
+    ]
+   }
+  ],
+  "LK": [
+   "Không giống tôi",
+   "Ít giống",
+   "Lưng chừng",
+   "Khá giống",
+   "Rất giống tôi"
+  ],
+  "SJL": [
+   "Dễ phản tác dụng",
+   "Chưa hiệu quả",
+   "Khá ổn",
+   "Tốt nhất"
+  ],
+  "T1": [
+   [
+    "ctx",
+    "Tôi giữ system prompt và định nghĩa tool cố định suốt phiên; thông tin thay đổi theo thời gian như giờ hiện tại hoặc trạng thái người dùng được thêm vào cuối dưới dạng message mới.",
+    0
+   ],
+   [
+    "act",
+    "Mô tả tool tôi viết nói rõ khi nào nên dùng và tool không làm được gì, kèm ví dụ tham số cụ thể.",
+    0
+   ],
+   [
+    "eval",
+    "Với tác vụ có hậu quả thật như hoàn tiền hay đổi quyền, tôi đo xem Agent có làm đúng ở mọi lần trong k lần chạy (Pass^k), không chỉ xem có lần nào thành công (Pass@k).",
+    0
+   ],
+   [
+    "evo",
+    "Trước khi nghĩ tới fine-tune, tôi thử hết những cách không đụng tới trọng số: prompt, tool, ràng buộc bằng code, quản lý ngữ cảnh, RAG.",
+    0
+   ],
+   [
+    "act",
+    "Tôi coi một virtualenv hay một thư mục làm việc riêng là đủ an toàn để Agent chạy code tuỳ ý.",
+    1
+   ],
+   [
+    "ctx",
+    "Tôi gom hướng dẫn cho mọi loại việc vào một system prompt lớn để Agent lúc nào cũng có đủ.",
+    1
+   ],
+   [
+    "evo",
+    "Để kiểm tra kết quả, tôi thường cho chính Agent đó đọc lại câu trả lời của mình, không cần bằng chứng bên ngoài như chạy test.",
+    1
+   ],
+   [
+    "eval",
+    "Nếu cấu hình mới đạt 73% so với 70% của cấu hình cũ trên 100 ca, tôi coi như đã đủ lý do để chuyển.",
+    1
+   ],
+   [
+    "eval",
+    "Bộ chấm (verifier) của tôi kiểm tra những sự thật mà máy xác minh được, như trạng thái database hay kết quả chạy test, chứ không dựa vào lời Agent tự báo là đã xong.",
+    0
+   ],
+   [
+    "ctx",
+    "Khi Agent cần biết những con số như đã gọi bao nhiêu lần hay còn bao nhiêu việc, tôi để code tính rồi đưa vào ngữ cảnh, thay vì để model tự đếm lại từ lịch sử.",
+    0
+   ],
+   [
+    "act",
+    "Quy tắc nào kiểm tra được bằng code (quyền, định dạng, điều kiện nghiệp vụ), tôi đặt vào tool hoặc Harness chứ không chỉ dặn trong prompt.",
+    0
+   ],
+   [
+    "evo",
+    "Tôi kiểm mỗi thay đổi trên cả tập biên (boundary set: những ca nó phải sửa được) lẫn tập giữ lại (retention set: những ca đang chạy tốt và không được hỏng).",
+    0
+   ],
+   [
+    "ctx",
+    "Tôi ghép nội dung trang web hay kết quả tool thẳng vào message của người dùng mà không đánh dấu nguồn.",
+    1
+   ],
+   [
+    "eval",
+    "Khi điểm eval tụt, việc đầu tiên tôi làm là sửa prompt hoặc đổi model, trước khi xem lại môi trường chạy và bộ chấm.",
+    1
+   ],
+   [
+    "act",
+    "Khi tool trả về quá dài, tôi cắt bớt cho vừa ngữ cảnh mà không báo cho model biết là đã bị cắt.",
+    1
+   ],
+   [
+    "evo",
+    "Tôi lưu toàn bộ quỹ đạo (trajectory) cũ vào vector store và coi như Agent đã học được từ kinh nghiệm.",
+    1
+   ],
+   [
+    "evo",
+    "Trước khi thêm một Agent nữa, tôi tự hỏi: Agent đó lấy được thông tin gì mà Agent hiện tại không thể có?",
+    0
+   ],
+   [
+    "act",
+    "Sau một hành động có tác dụng thật (click, gửi form, ghi file), Agent của tôi kiểm tra lại trạng thái thực tế trước khi coi bước đó là xong.",
+    0
+   ],
+   [
+    "ctx",
+    "Khi lưu bộ nhớ dài hạn cho người dùng, tôi chỉ giữ những điều có giá trị lâu dài, đã khái quát và có cấu trúc (ví dụ “thích ghế cạnh cửa sổ”), không lưu nguyên văn cả cuộc hội thoại.",
+    0
+   ],
+   [
+    "eval",
+    "Mỗi lần sửa system prompt, tôi chạy lại bộ eval như chạy CI cho code.",
+    0
+   ]
+  ],
+  "T2": [
+   {
+    "d": "ctx",
+    "q": "Sau một bản cập nhật, thời gian tới token đầu tiên (TTFT) của Agent tăng từ khoảng 0,5 giây lên 3–5 giây, dù model và tool không đổi. Diff chỉ có một thay đổi: thêm dòng ghi giờ hiện tại (tới micro giây) vào đầu system prompt. Bạn làm gì?",
+    "o": [
+     [
+      "Chuyển sang một model nhanh hơn để bù lại độ trễ.",
+      0
+     ],
+     [
+      "Bỏ dòng giờ khỏi system prompt và đưa thời gian vào cuối ngữ cảnh dưới dạng message mới; từ nay giữ system prompt và tool cố định.",
+      3
+     ],
+     [
+      "Làm tròn thời gian theo ngày để prefix ít thay đổi hơn.",
+      2
+     ],
+     [
+      "Bỏ hẳn thông tin thời gian, vì Agent hiếm khi cần tới.",
+      1
+     ]
+    ],
+    "e": "Mọi thay đổi trong prefix làm mất cache từ token khác biệt đầu tiên trở đi, và thay đổi càng sớm thì càng tốn. Làm tròn theo ngày giảm số lần mất cache nhưng ngày nào cũng vẫn phá prefix; bỏ hẳn thì Agent mất thông tin nó cần. Quy tắc là prefix ổn định, phần động ở cuối (bài 2.3)."
+   },
+   {
+    "d": "act",
+    "q": "Agent gọi tool chuyển khoản; sau 30 giây tool báo timeout và không ai biết tiền đã chuyển hay chưa. Framework của bạn mặc định tự retry khi timeout. Bạn xử lý thế nào?",
+    "o": [
+     [
+      "Để framework tự retry tối đa 3 lần như mặc định.",
+      0
+     ],
+     [
+      "Tăng timeout lên 120 giây rồi thử lại một lần.",
+      1
+     ],
+     [
+      "Dừng lại, không retry, và báo người phụ trách kiểm tra bằng tay.",
+      2
+     ],
+     [
+      "Không retry mù: truy vấn trạng thái giao dịch trước khi làm gì tiếp, trả lỗi về cho Agent lập lại kế hoạch, và từ nay gửi kèm khoá idempotency (idempotency key) để server loại các lệnh trùng.",
+      3
+     ]
+    ],
+    "e": "Một lần chuyển khoản bị timeout có thể đã xảy ra hoặc chưa, nên retry mù có thể chuyển hai lần; tăng timeout chỉ làm chuyện đó hiếm hơn. Gọi người là an toàn nhưng chưa sửa được gốc. Khoá idempotency, hoặc truy vấn trước khi thay đổi, giúp thử lại một cách an toàn (bài 4.6)."
+   },
+   {
+    "d": "eval",
+    "q": "Một model mới rẻ hơn khoảng 40% vừa ra mắt và vượt model hiện tại của bạn trên các benchmark công khai. Sếp hỏi: “Có nên đổi không?”",
+    "o": [
+     [
+      "Chạy cả hai trên bộ eval nội bộ với vài seed, so theo cặp trên từng ca và tách theo loại tác vụ; có thể chỉ chuyển những loại tác vụ mà model mới không kém hơn, rồi kiểm lại cả tổ hợp.",
+      3
+     ],
+     [
+      "Đổi luôn, vì benchmark đã cho thấy model mới vừa tốt hơn vừa rẻ hơn.",
+      0
+     ],
+     [
+      "Chạy cả hai một lần trên bộ eval nội bộ và chọn model có tỉ lệ thành công chung cao hơn.",
+      2
+     ],
+     [
+      "Đưa model mới lên production một tuần và xem số khiếu nại có tăng không.",
+      1
+     ]
+    ],
+    "e": "Điểm benchmark công khai hiếm khi chuyển được thành quyết định cho sản phẩm của bạn. Chạy một lần trên bộ nội bộ tốt hơn nhiều, nhưng một con số chung có thể che chỗ model mới kém hơn ở tác vụ phức tạp, và chênh lệch nhỏ có thể chỉ là nhiễu (bài 7.4, 7.6, 7.7)."
+   },
+   {
+    "d": "evo",
+    "q": "Agent hỗ trợ nội bộ hay trả lời sai về quy định của công ty, vốn được sửa gần như mỗi tháng. Một đồng nghiệp đề xuất fine-tune (SFT) model trên toàn bộ tài liệu quy định. Bạn đề xuất gì?",
+    "o": [
+     [
+      "Đồng ý SFT, và train lại mỗi khi quy định thay đổi.",
+      1
+     ],
+     [
+      "Dựng RL với phần thưởng là câu trả lời đúng quy định.",
+      0
+     ],
+     [
+      "Trước hết xem lỗi nằm ở đâu: với kiến thức hay đổi và cần trích dẫn, đưa tài liệu vào RAG có ghi nguồn, đo recall@k và kiểm trên một bộ câu hỏi có đáp án; chỉ tính tới huấn luyện nếu những cách không đụng trọng số vẫn không đủ.",
+      3
+     ],
+     [
+      "Dán toàn bộ quy định vào system prompt.",
+      2
+     ]
+    ],
+    "e": "Theo thứ tự quyết định của sách, trước hết loại trừ các cách không cần huấn luyện; những sự thật cần cập nhật thường xuyên, cần trích dẫn hay cần xoá được thì thuộc về RAG. Nhồi kiến thức vào SFT là một bẫy hay gặp, còn RL không bù được kiến thức đang thiếu (bài 8.7, 8.15)."
+   },
+   {
+    "d": "ctx",
+    "q": "Agent lập trình cần tìm hàm xử lý callback thanh toán trong một repo lớn. Sau vài chục lần đọc file, ngữ cảnh gần đầy và Agent bắt đầu đọc lại những file đã đọc. Bạn sửa Harness thế nào?",
+    "o": [
+     [
+      "Cắt các lượt cũ nhất theo cửa sổ trượt (sliding window) để lúc nào cũng còn chỗ.",
+      0
+     ],
+     [
+      "Chuyển sang model có cửa sổ ngữ cảnh lớn hơn.",
+      1
+     ],
+     [
+      "Giao việc tìm kiếm cho một sub-agent có ngữ cảnh riêng, với mô tả nhiệm vụ tự đủ thông tin, và chỉ nhận về kết luận (tên hàm, file, các chỗ gọi).",
+      3
+     ],
+     [
+      "Khi ngữ cảnh vượt ngưỡng, tóm tắt lịch sử nhưng giữ lại các quyết định, ràng buộc và những hướng đã thử mà thất bại.",
+      2
+     ]
+    ],
+    "e": "Cửa sổ trượt phá tính nhất quán của prefix và làm mất kết quả đã đọc, khiến Agent gọi lại tool; cửa sổ lớn hơn trên danh nghĩa không có nghĩa là model dùng hiệu quả được hết. Nén có hiểu ngữ cảnh là cách chữa hợp lý, nhưng cách ly giữ nhiễu ở ngoài ngay từ đầu (bài 2.3, 2.7)."
+   },
+   {
+    "d": "act",
+    "q": "Agent chạy lệnh shell trên máy dev, và bạn đã chặn mọi lệnh bắt đầu bằng <code>rm</code>. Log cho thấy Agent vẫn xoá file bằng <code>find . -name '*.log' -exec rm {} \\;</code>. Bạn làm gì?",
+    "o": [
+     [
+      "Phân tích lệnh theo ngữ nghĩa (lệnh nào, cờ nào thực sự xoá hay ghi file), chạy Agent trong sandbox chỉ cho ghi trong thư mục dự án và hạn chế mạng ra ngoài, và yêu cầu duyệt với thao tác phá huỷ.",
+      3
+     ],
+     [
+      "Thêm <code>find -exec</code> và <code>xargs rm</code> vào danh sách chặn.",
+      1
+     ],
+     [
+      "Thêm vào system prompt: “TUYỆT ĐỐI không xoá file.”",
+      0
+     ],
+     [
+      "Bắt người duyệt mọi lệnh shell trước khi chạy.",
+      2
+     ]
+    ],
+    "e": "Ghép lệnh (pipe, subshell, biến) luôn có cách lách danh sách chặn theo từ khoá, còn lời dặn trong prompt chỉ là khuyên chứ không phải ràng buộc. Duyệt mọi lệnh thì an toàn nhưng nặng nề. Sách khuyên hiểu lệnh thay vì so khớp chuỗi, với sandbox làm lưới an toàn cuối cùng (bài 4.6, 5.1c)."
+   },
+   {
+    "d": "eval",
+    "q": "Agent chăm sóc khách hàng của bạn được chấm bằng LLM-as-a-Judge dùng cùng họ model (model family) với Agent. Qua mấy phiên bản, điểm của judge tăng đều và câu trả lời ngày càng dài, nhưng khiếu nại của khách không giảm. Bạn làm gì?",
+    "o": [
+     [
+      "Giữ nguyên, vì điểm tăng nghĩa là chất lượng tăng.",
+      0
+     ],
+     [
+      "Sửa prompt của judge thành “hãy chấm khắt khe hơn”.",
+      1
+     ],
+     [
+      "Lấy mẫu một số câu trả lời cho người chấm lại và so với điểm của judge.",
+      2
+     ],
+     [
+      "Viết lại Rubric với tiêu chí tự đủ nghĩa, phạt dài dòng và có điều kiện phủ quyết (veto) khi bịa; thêm judge từ họ model khác; định kỳ kiểm tra tương quan giữa điểm và độ dài.",
+      3
+     ]
+    ],
+    "e": "Judge cùng họ với Agent có thể khiến Agent học theo sở thích và điểm mù của judge, nên điểm trông vẫn ổn; thiên lệch độ dài (length bias) làm câu dài được điểm cao mà không đúng hơn. Cho người chấm lại giúp lộ ra vấn đề nhưng chưa sửa được nó (bài 7.5)."
+   },
+   {
+    "d": "evo",
+    "q": "Quy trình tự tiến hóa (self-evolution) của bạn đọc 200 quỹ đạo thất bại và sinh ra một quy tắc mới cho system prompt: “Chuyển cho nhân viên sau ba lần gọi tool thất bại.” Bạn xử lý quy tắc này thế nào?",
+    "o": [
+     [
+      "Đưa thẳng vào system prompt trên production, vì nó rút ra từ lỗi thật.",
+      0
+     ],
+     [
+      "Coi nó là ứng viên: thêm vào dưới dạng diff nhỏ có ghi nguồn gốc, kiểm trên tập biên (các ca lỗi đã sinh ra nó) và tập giữ lại (các ca đang chạy tốt), cho một verifier độc lập với bộ sinh duyệt, rồi chạy canary có giám sát và rollback.",
+      3
+     ],
+     [
+      "Chạy lại 200 ca lỗi với quy tắc mới; nếu phần lớn qua thì triển khai.",
+      2
+     ],
+     [
+      "Nhờ một kỹ sư đọc câu chữ của quy tắc, thấy hợp lý thì triển khai.",
+      1
+     ]
+    ],
+    "e": "Quy tắc do model rút ra có thể sai theo cách khó thấy: trong sách, một quy tắc đúng kiểu này (“chuyển cho người sau ba lần gọi thất bại”) đã viết thất bại vào đặc tả, vì chuyển cho người luôn bị tính là thất bại. Chạy lại các ca lỗi mới là một nửa phép thử, thiếu tập giữ lại thì dễ nhầm overfitting là tiến bộ; đọc câu chữ không cho biết quy tắc làm hành vi thay đổi ra sao (bài 1.3, 9.2a, 9.3)."
+   },
+   {
+    "d": "ctx",
+    "q": "Bạn muốn Agent hỗ trợ nội bộ tự cập nhật knowledge base từ những điều mới học được qua các cuộc hội thoại. Bạn thiết kế đường ghi thế nào?",
+    "o": [
+     [
+      "Agent đề xuất thay đổi như một pull request: diff nhỏ nhất kèm tham chiếu bằng chứng; một Agent duyệt độc lập (tốt nhất là khác họ model) đối chiếu từng ý với bằng chứng gốc; chỉ dựng lại index sau khi merge, và luôn rollback được.",
+      3
+     ],
+     [
+      "Cho Agent ghi thẳng vào index sau mỗi cuộc hội thoại để kiến thức luôn mới.",
+      0
+     ],
+     [
+      "Lưu nguyên văn mọi cuộc hội thoại vào vector store để không mất gì.",
+      1
+     ],
+     [
+      "Cho Agent ghi thẳng, và mỗi tuần một người xem ngẫu nhiên vài thay đổi.",
+      2
+     ]
+    ],
+    "e": "Ghi thẳng vào index thì một lỗi có thể làm hỏng kiến thức mà không có review hay đường lùi; kiểm tra ngẫu nhiên thì phát hiện muộn. Lưu nguyên văn giữ được dữ liệu nhưng không chọn lọc, và lưu lại chưa phải là học. Sách coi knowledge base như codebase: index chỉ là thứ dẫn xuất, kiến thức đã được duyệt mới là nguồn sự thật (bài 3.1, 3.3)."
+   },
+   {
+    "d": "act",
+    "q": "Trong log, một phiên Agent gọi cùng một tool với cùng tham số và nhận cùng lỗi “invalid argument” 40 lần liên tiếp, cho tới khi hết ngân sách. Bạn sửa Harness thế nào?",
+    "o": [
+     [
+      "Thêm exponential backoff và jitter cho các lần retry.",
+      1
+     ],
+     [
+      "Kết thúc phiên ngay khi một tool báo lỗi.",
+      0
+     ],
+     [
+      "Phân loại lỗi trước: chỉ retry lỗi tạm thời (rate limit, quá tải); lỗi tham số được trả về cho model dưới dạng lỗi có cấu trúc kèm gợi ý; phát hiện gọi lặp bằng dấu vân tay tên tool + tham số; và đặt trần số lượt, ngân sách, kèm đường chuyển cho người.",
+      3
+     ],
+     [
+      "Thêm vào prompt: “Không gọi một tool quá 3 lần liên tiếp.”",
+      2
+     ]
+    ],
+    "e": "Hãy hỏi “retry có giúp được không?” thay vì “có nên retry không?”: backoff chỉ hợp với lỗi tạm thời, còn với lỗi tham số thì đầu vào hoặc chiến lược phải đổi. Lỗi ở tầng tool không nên kết thúc phiên mà nên thành đầu vào cho model. Lời dặn trong prompt có giúp, nhưng mọi đường đi đều cần một giới hạn trên do code đặt ra (bài 5.1b)."
+   },
+   {
+    "d": "eval",
+    "q": "Sau khi đổi Harness, tỉ lệ thành công trên bộ eval nội bộ tụt từ 85% xuống 72%. Nhiều ca thất bại trông ngẫu nhiên, có cả timeout. Bạn làm gì trước tiên?",
+    "o": [
+     [
+      "Revert thay đổi Harness ngay lập tức.",
+      1
+     ],
+     [
+      "Đọc trace đầy đủ của các ca thất bại, kiểm tra môi trường chạy (thiếu tài nguyên, process bị kill) và bộ chấm, gom lỗi theo cụm, rồi đổi từng biến một.",
+      3
+     ],
+     [
+      "Tăng giới hạn số bước và timeout để Agent có thêm thời gian.",
+      0
+     ],
+     [
+      "Chạy lại bộ eval vài lần với các seed khác nhau xem kết quả có lặp lại không.",
+      2
+     ]
+    ],
+    "e": "Khi điểm tụt, hãy kiểm hệ thống đánh giá trước khi kiểm Agent: runtime thiếu tài nguyên, verifier có bug hay ca thử lệch khỏi production đều trông giống hệt Agent kém đi, và chỉ trace mới phân biệt được. Chạy lại giúp loại nhiễu nhưng không chỉ ra nguyên nhân; tăng giới hạn bước có thể biến “không thấy” thành “cần kiên trì hơn” (bài 7.7, 7.9)."
+   },
+   {
+    "d": "evo",
+    "q": "Agent lập trình của bạn hay báo “đã xong” khi chưa chạy test. Đồng nghiệp đề xuất thêm một Agent thứ hai, cùng model, đọc lại transcript và xác nhận trước khi báo người dùng. Bạn chọn cách nào?",
+    "o": [
+     [
+      "Làm đúng như đề xuất: Agent thứ hai đọc transcript và xác nhận.",
+      1
+     ],
+     [
+      "Tăng số lượt tối đa để Agent có thêm thời gian làm cho xong.",
+      0
+     ],
+     [
+      "Thêm vào system prompt: “LUÔN chạy test trước khi báo xong.”",
+      2
+     ],
+     [
+      "Để Harness quyết định khi nào là xong: chỉ chấp nhận “xong” khi một verifier tự chạy test trong ngữ cảnh riêng và thấy qua; Agent không được sửa test hay bộ kiểm tra.",
+      3
+     ]
+    ],
+    "e": "Một Agent cùng model đọc lại cùng văn bản không đem thêm thông tin mới mà lại tốn thêm token; lời dặn trong prompt có giúp nhưng chỉ là khuyên. Model có thể đề xuất “xong”, nhưng không thể tự duyệt “xong” của chính mình: người duyệt phải xét bằng chứng độc lập và không được sửa test (bài 5.1b, 10.2, 10.4b)."
+   }
+  ],
+  "TL": [
+   "Cần luyện thêm",
+   "Đang phát triển",
+   "Vững",
+   "Rất vững"
+  ],
+  "TS": [
+   "Nhiều thói quen xây Agent mà khóa học mô tả còn mới với bạn. Đó là điểm xuất phát bình thường; hãy bắt đầu từ mảng thấp nhất bên dưới, mỗi tuần một việc nhỏ.",
+   "Bạn đã có nền ở vài mảng, nhưng khi gấp vẫn hay quay về cách sửa nhanh: thêm một dòng dặn vào prompt, retry, hoặc đổi model. Tập trung vào mảng thấp nhất sẽ thấy khác biệt nhanh nhất.",
+   "Bạn đã làm theo cách khóa học mô tả trong phần lớn tình huống. Bước tiếp theo là biến thói quen thành hạ tầng: bộ eval chạy trong CI, ràng buộc nằm trong code, và một đường đưa thay đổi lên production có kiểm chứng.",
+   "Bạn có thói quen vững ở hầu hết các mảng. Điểm tự đánh giá cao vẫn nên được kiểm chứng như mọi thứ khác trong khóa học: đối chiếu với trace, kết quả eval và nhận xét của đồng đội."
+  ],
+  "TDISC": "Đây là bài tự đánh giá để bạn nhìn lại cách mình xây và vận hành Agent, không phải bài test đã chuẩn hoá. Điểm không so với số đông, chỉ dùng để so với chính bạn qua các lần làm, không dùng để đánh giá hay xếp loại người khác. Bốn mảng bám theo nội dung khóa học (sách AI Agents in Depth); phần tình huống theo dạng câu hỏi phán đoán tình huống (situational judgment)."
+ },
+ "en": {
+  "TD": [
+   {
+    "k": "ctx",
+    "n": "Context & memory",
+    "s": "Context",
+    "ls": [
+     "2-3",
+     "2-4",
+     "2-7",
+     "3-1",
+     "3-3"
+    ],
+    "d": "Decide what the Agent sees on every LLM call: keep the prefix stable for the KV cache, distill information instead of stuffing more in, and remember or update knowledge selectively and with review.",
+    "lv": [
+     "You tend to handle context by adding more: the prompt keeps growing, dynamic data goes at the top, and long history gets its oldest turns cut. When the model is fixed, context is a major lever, so this is a good place to start practicing.",
+     "You keep the prefix stable and separate outside content from instructions, but in long sessions the model still recounts and recalls from raw history, or memory and the knowledge base are still written directly without review.",
+     "You design context as architecture: a frozen prefix, dynamic data at the tail, state distilled by code into a status bar, exploration isolated in sub-agents, and every knowledge change going through a reviewed, revertible path."
+    ],
+    "tips": [
+     "Take three consecutive requests your Agent sends to the LLM and compare the system prompt and tool list byte by byte; move everything that changes (time, balance, user status) to the end and check the cache hit rate.",
+     "Pick a long task where the Agent miscounts or loses track of progress; write code that computes those numbers and inject them at the end of the context as a status bar.",
+     "Write 20–30 questions with the correct documents labeled for your knowledge base, and measure recall@k before you touch chunking or switch embeddings."
+    ]
+   },
+   {
+    "k": "act",
+    "n": "Tools, Harness & safety",
+    "s": "Harness",
+    "ls": [
+     "1-2",
+     "4-2",
+     "4-6",
+     "5-1b",
+     "5-1c"
+    ],
+    "d": "Design tools from the Agent’s point of view, put constraints in code rather than only in the prompt, verify results after every action, and layer defenses (sandbox, approval, limits) around anything irreversible.",
+    "lv": [
+     "Your Agent is kept in line mostly by instructions in the prompt: tools are thin API wrappers, errors get retried, and safety relies on the model behaving. This is exactly the gap between a demo that works and a product you can trust.",
+     "You write careful tool descriptions and validate inputs, but some places still rely on blacklists, blind retries, or a sandbox that doesn’t match the level of risk.",
+     "You put constraints in code and the Harness; every class of failure has a detection, recovery, handover and termination path; irreversible actions get independent review; and the Agent runs in a sandbox that matches the risk."
+    ],
+    "tips": [
+     "Pick the tool your Agent misuses most and rewrite its description: when to use it, what it cannot do, one or two parameter examples, and what it returns.",
+     "List the rules that currently live only in the prompt; move every rule that code can check into the tool’s server-side validation or into the Harness.",
+     "Go through every loop in your Agent (retries, turns, cost per session, repeated calls with the same arguments) and give each one a ceiling, with a path to a human."
+    ]
+   },
+   {
+    "k": "eval",
+    "n": "Evaluating Agents",
+    "s": "Evaluation",
+    "ls": [
+     "7-2",
+     "7-4",
+     "7-5",
+     "7-7",
+     "7-9"
+    ],
+    "d": "Pick a metric that matches the business’s tolerance for failure, score against facts that can be checked, trace failures to the first error in the trajectory, and act only on differences that exceed the noise.",
+    "lv": [
+     "You mostly evaluate by trying a few prompts by hand or by looking at one headline number. Without an eval set you can rerun, it is hard to tell whether a prompt or model change really helped or you just got lucky.",
+     "You have an eval set and rerun it when models change, but you still trust the Agent’s self-report, compare two rates without considering noise, or don’t yet turn production failures into regression cases.",
+     "You choose Pass^k or Pass@k to fit the business, your verifier checks real state, every failure is traced to its first error with evidence, and you decide only when a difference exceeds the noise, survives pairing and reproduces."
+    ],
+    "tips": [
+     "Take your 10 most recent failures; for each, record the first wrong step, the tool involved and the evidence in a fixed JSON template; freeze three of them as regression cases.",
+     "For one task with real consequences, run the same case 5 times in a sandbox and report both Pass@5 and Pass^5.",
+     "Next time you compare two configurations, run them on the same cases with 3–5 seeds, record per case which one wins, and use McNemar or a paired bootstrap instead of subtracting two rates."
+    ]
+   },
+   {
+    "k": "evo",
+    "n": "Learning & improvement",
+    "s": "Improvement",
+    "ls": [
+     "8-7",
+     "9-2a",
+     "9-3",
+     "10-2",
+     "10-4b"
+    ],
+    "d": "Put each change where it belongs (knowledge, prompt, code or weights), train only when cheaper levers fall short, test every change on a boundary set and a retention set, and add Agents only when they bring new information.",
+    "lv": [
+     "When the Agent gets something wrong, your reflex is usually a big fix: rewrite the whole prompt, consider fine-tuning, or add another Agent. Changes are rarely retested on cases that already work, so it is hard to know what really helped.",
+     "You try cheap fixes first and test changes on the failing cases, but not always with a retention set; changes sometimes reach production without a canary, or the Agent still approves its own “done”.",
+     "You diagnose before you treat (a gap in foundation, protocol or policy); each change is a small diff with provenance that passes a boundary set, a retention set, independent review and a canary; and you use several Agents only when they bring back new evidence."
+    ],
+    "tips": [
+     "For your Agent’s most frequent repeated failure, write down where it should be fixed among the four carriers (knowledge, prompt/Skill, code/Harness, weights) and why, before you start fixing.",
+     "Build a retention set of 10–20 cases that already work, and run it alongside the boundary set for every prompt change this week.",
+     "For a multi-agent system you have or plan to build, answer in one sentence: what can the second Agent know that the first one cannot? If nothing, try a single Agent and compare the token cost."
+    ]
+   }
+  ],
+  "LK": [
+   "Not like me",
+   "A little like me",
+   "Somewhat",
+   "Quite like me",
+   "Very much like me"
+  ],
+  "SJL": [
+   "Likely to backfire",
+   "Not effective",
+   "Fairly good",
+   "Best"
+  ],
+  "T1": [
+   [
+    "ctx",
+    "I keep the system prompt and tool definitions fixed for the whole session; changing information such as the current time or user status is appended at the end as a new message.",
+    0
+   ],
+   [
+    "act",
+    "My tool descriptions say when to use the tool and what it cannot do, with concrete parameter examples.",
+    0
+   ],
+   [
+    "eval",
+    "For tasks with real consequences, such as refunds or permission changes, I measure whether the Agent succeeds on every one of k runs (Pass^k), not just whether any run succeeds (Pass@k).",
+    0
+   ],
+   [
+    "evo",
+    "Before I consider fine-tuning, I try every fix that leaves the weights alone: prompts, tools, code constraints, context management, RAG.",
+    0
+   ],
+   [
+    "act",
+    "I consider a virtualenv or a separate working folder safe enough for the Agent to run arbitrary code.",
+    1
+   ],
+   [
+    "ctx",
+    "I put the instructions for every kind of task into one big system prompt so the Agent always has everything.",
+    1
+   ],
+   [
+    "evo",
+    "To check a result, I usually have the same Agent reread its own answer, without outside evidence such as running tests.",
+    1
+   ],
+   [
+    "eval",
+    "If a new configuration scores 73% against the old one’s 70% on 100 cases, I take that as reason enough to switch.",
+    1
+   ],
+   [
+    "eval",
+    "My verifier checks facts a machine can confirm, such as database state or test results, rather than the Agent’s own report that it is done.",
+    0
+   ],
+   [
+    "ctx",
+    "When the Agent needs numbers such as how many calls it has made or how many tasks remain, I have code compute them and put them in the context, instead of letting the model recount from the history.",
+    0
+   ],
+   [
+    "act",
+    "Any rule that code can check (permissions, formats, business conditions) I put in the tool or the Harness, not only in the prompt.",
+    0
+   ],
+   [
+    "evo",
+    "I test each change on both a boundary set (cases it should fix) and a retention set (cases that already work and must not break).",
+    0
+   ],
+   [
+    "ctx",
+    "I paste web page content or tool results straight into the user message without marking where they came from.",
+    1
+   ],
+   [
+    "eval",
+    "When an eval score drops, the first thing I do is change the prompt or the model, before looking at the runtime and the verifier.",
+    1
+   ],
+   [
+    "act",
+    "When a tool returns too much, I cut it to fit the context without telling the model it was truncated.",
+    1
+   ],
+   [
+    "evo",
+    "I store all past trajectories in a vector store and consider that the Agent has learned from experience.",
+    1
+   ],
+   [
+    "evo",
+    "Before adding another Agent, I ask myself: what information can it get that the current Agent cannot?",
+    0
+   ],
+   [
+    "act",
+    "After an action with real effects (a click, a form submission, a file write), my Agent checks the actual state again before treating that step as done.",
+    0
+   ],
+   [
+    "ctx",
+    "When I store long-term memory for a user, I keep only lasting, generalized, structured facts (such as “prefers window seats”), not the whole conversation verbatim.",
+    0
+   ],
+   [
+    "eval",
+    "Every time I change the system prompt, I rerun the eval set, just like CI for code.",
+    0
+   ]
+  ],
+  "T2": [
+   {
+    "d": "ctx",
+    "q": "After an update, your Agent’s time to first token (TTFT) went from about 0.5 s to 3–5 s, with the same model and tools. The diff has one change: a line with the current time (down to the microsecond) added at the top of the system prompt. What do you do?",
+    "o": [
+     [
+      "Switch to a faster model to make up for the latency.",
+      0
+     ],
+     [
+      "Remove the time line from the system prompt and append the time at the end as a new message; from now on keep the system prompt and tools fixed.",
+      3
+     ],
+     [
+      "Round the time to the day so the prefix changes less often.",
+      2
+     ],
+     [
+      "Drop the time information entirely, since the Agent rarely needs it.",
+      1
+     ]
+    ],
+    "e": "Any change to the prefix invalidates the cache from the first differing token on, and the earlier the change, the bigger the hit. Rounding to the day breaks the cache less often but still breaks it every day; dropping the time loses information the Agent needs. The rule: stable prefix, dynamic tail (lesson 2.3)."
+   },
+   {
+    "d": "act",
+    "q": "Your Agent calls a money-transfer tool; after 30 seconds it times out, and nobody knows whether the transfer went through. Your framework retries on timeout by default. How do you handle it?",
+    "o": [
+     [
+      "Let the framework retry up to 3 times, as it does by default.",
+      0
+     ],
+     [
+      "Raise the timeout to 120 seconds and retry once.",
+      1
+     ],
+     [
+      "Stop, don’t retry, and ask the person in charge to check by hand.",
+      2
+     ],
+     [
+      "No blind retry: query the transaction status before doing anything else, return the error so the Agent can replan, and from now on send an idempotency key so the server can drop duplicates.",
+      3
+     ]
+    ],
+    "e": "A timed-out transfer may or may not have happened, so a blind retry could pay twice; a longer timeout only makes this rarer. Calling a human is safe but doesn’t fix the cause. An idempotency key, or querying before mutating, makes retries safe (lesson 4.6)."
+   },
+   {
+    "d": "eval",
+    "q": "A new model about 40% cheaper has just launched and beats your current model on public benchmarks. Your manager asks: “Should we switch?”",
+    "o": [
+     [
+      "Run both on your in-house eval set with several seeds, compare them pairwise per case and break results down by task type; you might move only the task types where the new model isn’t worse, then validate the mix.",
+      3
+     ],
+     [
+      "Switch now, since the benchmarks show the new model is both better and cheaper.",
+      0
+     ],
+     [
+      "Run both once on your in-house eval set and pick the one with the higher overall success rate.",
+      2
+     ],
+     [
+      "Put the new model in production for a week and see whether complaints go up.",
+      1
+     ]
+    ],
+    "e": "Public benchmark scores rarely translate into decisions about your product. One run on your own set is much better, but a single overall number can hide where the new model is worse on complex tasks, and a small gap may just be noise (lessons 7.4, 7.6, 7.7)."
+   },
+   {
+    "d": "evo",
+    "q": "Your internal support Agent often gets company policy questions wrong, and the policy changes almost every month. A colleague proposes fine-tuning (SFT) the model on all the policy documents. What do you suggest?",
+    "o": [
+     [
+      "Agree to SFT, and retrain whenever the policy changes.",
+      1
+     ],
+     [
+      "Set up RL with a reward for policy-compliant answers.",
+      0
+     ],
+     [
+      "First find where the failure lies: for knowledge that changes often and needs citations, put the documents into RAG with sources, measure recall@k and test on a set of questions with known answers; consider training only if fixes that leave the weights alone still fall short.",
+      3
+     ],
+     [
+      "Paste the whole policy into the system prompt.",
+      2
+     ]
+    ],
+    "e": "In the book’s decision order, rule out fixes that need no training first; facts that need frequent updates, citations or deletion belong in RAG. Stuffing knowledge into SFT is a common pitfall, and RL can’t supply missing knowledge (lessons 8.7, 8.15)."
+   },
+   {
+    "d": "ctx",
+    "q": "A coding Agent has to find the function that handles payment callbacks in a large repo. After a few dozen file reads the context is nearly full, and the Agent starts rereading files it has already read. How do you change the Harness?",
+    "o": [
+     [
+      "Drop the oldest turns with a sliding window so there is always room.",
+      0
+     ],
+     [
+      "Switch to a model with a bigger context window.",
+      1
+     ],
+     [
+      "Hand the search to a sub-agent with its own context and a self-contained task description, and take back only the conclusion (function, file, call sites).",
+      3
+     ],
+     [
+      "When the context crosses a threshold, summarize the history but keep the decisions, constraints and failed paths.",
+      2
+     ]
+    ],
+    "e": "A sliding window breaks prefix consistency and drops earlier results, so the Agent repeats tool calls; a bigger nominal window doesn’t mean the model can use all of it well. Context-aware compression is a reasonable remedy, but isolation keeps the noise out from the start (lessons 2.3, 2.7)."
+   },
+   {
+    "d": "act",
+    "q": "Your Agent runs shell commands on a dev machine, and you block every command that starts with <code>rm</code>. The logs show it still deleted files with <code>find . -name '*.log' -exec rm {} \\;</code>. What do you do?",
+    "o": [
+     [
+      "Parse commands semantically (which command and which flags actually delete or write files), run the Agent in a sandbox that only allows writes inside the project folder and limits outbound network access, and require approval for destructive operations.",
+      3
+     ],
+     [
+      "Add <code>find -exec</code> and <code>xargs rm</code> to the blocklist.",
+      1
+     ],
+     [
+      "Add to the system prompt: “NEVER delete files.”",
+      0
+     ],
+     [
+      "Require a human to approve every shell command before it runs.",
+      2
+     ]
+    ],
+    "e": "Shell composition (pipes, subshells, variables) always finds a way around keyword blocklists, and a prompt instruction is advice, not a constraint. Approving every command is safe but heavy. The book recommends understanding commands rather than matching strings, with a sandbox as the final safety net (lessons 4.6, 5.1c)."
+   },
+   {
+    "d": "eval",
+    "q": "Your customer-service Agent is scored by an LLM-as-a-Judge from the same model family as the Agent. Over several versions the judge’s score keeps rising and answers keep getting longer, but customer complaints don’t go down. What do you do?",
+    "o": [
+     [
+      "Keep going; a rising score means rising quality.",
+      0
+     ],
+     [
+      "Change the judge prompt to “grade more strictly”.",
+      1
+     ],
+     [
+      "Have people re-grade a sample of answers and compare with the judge’s scores.",
+      2
+     ],
+     [
+      "Rewrite the Rubric with self-contained criteria, a verbosity penalty and a veto for hallucination; add judges from other model families; regularly audit the correlation between score and length.",
+      3
+     ]
+    ],
+    "e": "A judge from the Agent’s own family can let the Agent learn the judge’s preferences and blind spots, so scores keep looking fine; length bias rewards longer answers that are no more correct. Human re-grading reveals the problem but doesn’t fix it (lesson 7.5)."
+   },
+   {
+    "d": "evo",
+    "q": "Your self-evolution pipeline reads 200 failed trajectories and generates a new system-prompt rule: “Escalate to a human after three failed tool calls.” How do you handle this rule?",
+    "o": [
+     [
+      "Put it straight into the production system prompt, since it comes from real failures.",
+      0
+     ],
+     [
+      "Treat it as a candidate: add it as a small diff with provenance, test it on the boundary set (the failures that produced it) and the retention set (cases that already work), have a verifier independent of the generator judge it, then canary it with monitoring and rollback.",
+      3
+     ],
+     [
+      "Rerun the 200 failed cases with the new rule; if most pass, deploy it.",
+      2
+     ],
+     [
+      "Ask an engineer to read the rule’s wording and deploy it if it looks sensible.",
+      1
+     ]
+    ],
+    "e": "Rules a model derives can be wrong in ways that are hard to see: in the book, a rule just like this one (“escalate after three failed calls”) wrote failure into the spec, since escalation always counts as failure. Rerunning the failures is only half a test; without a retention set it is easy to mistake overfitting for progress. Reading the wording doesn’t tell you how the rule changes behavior (lessons 1.3, 9.2a, 9.3)."
+   },
+   {
+    "d": "ctx",
+    "q": "You want your internal support Agent to update the knowledge base itself with what it learns from conversations. How do you design the write path?",
+    "o": [
+     [
+      "The Agent proposes changes as a pull request: the smallest diff with evidence references; an independent reviewer Agent (ideally from another model family) checks each claim against the raw evidence; the index is rebuilt only after merge, and every change can be rolled back.",
+      3
+     ],
+     [
+      "Let the Agent write straight into the index after every conversation so knowledge stays fresh.",
+      0
+     ],
+     [
+      "Store every conversation verbatim in the vector store so nothing is lost.",
+      1
+     ],
+     [
+      "Let the Agent write directly, and have someone spot-check a few changes each week.",
+      2
+     ]
+    ],
+    "e": "Writing straight into the index lets one mistake corrupt knowledge with no review and no way back; spot checks catch it late. Storing verbatim keeps the data but isn’t selective, and storing is not learning. The book treats the knowledge base like a codebase: the index is a derivative, and reviewed knowledge is the source of truth (lessons 3.1, 3.3)."
+   },
+   {
+    "d": "act",
+    "q": "In the logs, one Agent session called the same tool with the same arguments and got the same “invalid argument” error 40 times in a row, until the budget ran out. How do you fix the Harness?",
+    "o": [
+     [
+      "Add exponential backoff and jitter to the retries.",
+      1
+     ],
+     [
+      "End the session as soon as a tool returns an error.",
+      0
+     ],
+     [
+      "Classify errors first: retry only transient ones (rate limits, overload); return argument errors to the model as structured errors with hints about the contract; detect repeats by fingerprinting tool name + arguments; and cap turns and budget, with a path to a human.",
+      3
+     ],
+     [
+      "Add to the prompt: “Don’t call a tool more than 3 times in a row.”",
+      2
+     ]
+    ],
+    "e": "Ask “would retrying help?” rather than “should we retry?”: backoff suits transient errors, but for invalid arguments the input or strategy has to change. Tool-layer errors shouldn’t end the session; they become input for the model. A prompt instruction helps, but every path needs a ceiling set by code (lesson 5.1b)."
+   },
+   {
+    "d": "eval",
+    "q": "After a Harness change, the success rate on your in-house eval set drops from 85% to 72%. Many failures look random, and some are timeouts. What do you do first?",
+    "o": [
+     [
+      "Revert the Harness change immediately.",
+      1
+     ],
+     [
+      "Read the full traces of the failed cases, check the runtime (starved resources, killed processes) and the verifier, cluster the failures, then change one variable at a time.",
+      3
+     ],
+     [
+      "Raise the step limit and timeouts to give the Agent more time.",
+      0
+     ],
+     [
+      "Rerun the eval a few times with different seeds to see whether the result repeats.",
+      2
+     ]
+    ],
+    "e": "When a score drops, check the evaluation system before the Agent: a starved runtime, a buggy verifier or test cases drifting from production all look identical to a worse Agent, and only traces tell them apart. Rerunning rules out noise but doesn’t show the cause; raising the step limit can recast “can’t see it” as “needs more persistence” (lessons 7.7, 7.9)."
+   },
+   {
+    "d": "evo",
+    "q": "Your coding Agent often reports “done” without running the tests. A colleague proposes adding a second Agent, on the same model, that rereads the transcript and confirms before the user is told. Which do you choose?",
+    "o": [
+     [
+      "Do exactly that: a second Agent reads the transcript and confirms.",
+      1
+     ],
+     [
+      "Raise the maximum number of turns so the Agent has more time to finish.",
+      0
+     ],
+     [
+      "Add to the system prompt: “ALWAYS run the tests before saying done.”",
+      2
+     ],
+     [
+      "Let the Harness decide when work is done: accept “done” only when a verifier runs the tests itself, in a separate context, and they pass; the Agent may not edit the tests or the checker.",
+      3
+     ]
+    ],
+    "e": "A second Agent on the same model rereading the same text brings no new information and adds token cost; a prompt instruction helps but is only advice. The model may propose “done”, but it cannot approve its own “done”: the reviewer must examine independent evidence and must not be able to edit the tests (lessons 5.1b, 10.2, 10.4b)."
+   }
+  ],
+  "TL": [
+   "Needs practice",
+   "Developing",
+   "Solid",
+   "Very solid"
+  ],
+  "TS": [
+   "Many of the Agent-building habits this course describes are still new to you. That is a normal starting point; begin with the lowest area below, one small task a week.",
+   "You have a foundation in some areas, but under pressure you still fall back on quick fixes: one more line in the prompt, a retry, a model swap. Focusing on your lowest area will show the fastest difference.",
+   "You already work the way the course describes in most situations. The next step is to turn habits into infrastructure: an eval set that runs in CI, constraints that live in code, and a verified path for shipping changes to production.",
+   "You have solid habits in almost every area. A high self-rating still deserves verification, like everything else in this course: check it against traces, eval results and your teammates’ feedback."
+  ],
+  "TDISC": "This is a self-check to help you reflect on how you build and operate Agents, not a standardized test. Scores aren’t compared with other people, only with your own earlier attempts, and shouldn’t be used to assess or rank anyone else. The four areas follow the course content (the book AI Agents in Depth); the situations part uses the situational judgment format."
+ }
+}

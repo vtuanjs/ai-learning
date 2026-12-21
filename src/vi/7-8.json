@@ -1,0 +1,129 @@
+{
+ "id": "7-8",
+ "m": 7,
+ "t": "Khả năng quan sát của Agent",
+ "sub": "Bạn không thể mở hệ thống ra — nên hãy đọc trace của nó như bác sĩ đọc các chỉ số sinh tồn.",
+ "min": 9,
+ "lv": "Trung cấp",
+ "pg": "262-264",
+ "chips": [["Đơn vị","Span"],["Độ trễ P95","8.4s"],["Tool thành công","94.3%"]],
+ "learn": ["Khả năng quan sát (observability) là gì và vì sao Agent khiến nó khó hơn","Mô hình dữ liệu cây trace / span và các chuẩn (OpenTelemetry, OpenInference)","Các nền tảng như LangSmith bổ sung gì: dashboard, A/B test, phiên bản prompt","Cách biến trace từ production thành tài sản đánh giá"],
+ "gt": {
+  "n": {
+   "agent": ["Lần chạy Agent","một task"],
+   "llmspan": ["LLM Span","0.4s · 320 tok"],
+   "trace": ["Trace","3.2s · $0.008"],
+   "toolspan": ["Tool Span","get_weather 1.8s"],
+   "otel": ["OTel /\nOpenInference","giao thức chuẩn"],
+   "platform": ["LangSmith","Langfuse, Phoenix"],
+   "dash": ["Dashboard","chi phí, p95, chất lượng"],
+   "evalset": ["Bộ đánh giá","ca hồi quy mới"],
+   "anon": ["Ẩn danh hóa","bỏ dữ liệu cá nhân, key"]
+  },
+  "e": {"e_at":"phát ra","e_op":"mọi backend","e_pa":"ca thất bại"},
+  "g": {"g_tree":"CÂY SPAN"}
+ },
+ "steps": [
+  {
+   "k": "Vấn đề",
+   "sh": "Vấn đề",
+   "t": "Bạn không thể mở Agent ra để xem nó chạy",
+   "b": ["Khả năng quan sát (observability) đến từ hệ thống phân tán: bạn không thể mở hệ thống ra xem nó làm việc, nên phải suy luận từ log, metric và trace mà nó phát ra — giống như bác sĩ chẩn đoán từ nhiệt độ, huyết áp và hình ảnh chụp chiếu.","Agent làm việc này khó hơn: cùng một input có thể cho ra output khác nhau, suy luận nhiều vòng và tool call tạo ra các đường thực thi phức tạp, còn “suy nghĩ” của model thì mờ đục khi nhìn từ bên ngoài."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Giá trị",
+   "t": "Vì sao nó đáng đầu tư",
+   "p": "Không ghi lại các lần chạy, đội ngũ chỉ đoán mò nguyên nhân lỗi và không nhận ra những trường hợp tốn kém bất thường.",
+   "b": ["Chẩn đoán vấn đề: trace đầy đủ cho phép phát lại toàn bộ quá trình thay vì đoán. Tối ưu liên tục: thấy được task nào cần nhiều vòng lặp, tool nào có tỷ lệ thành công thấp nhất, truy vấn truy xuất nào luôn trả về rỗng.","Quản lý chi phí: chi phí vận hành có thể chênh nhau một đến hai bậc độ lớn giữa các task, và tracing làm lộ ra các trường hợp đắt bất thường. Trace tích lũy là nền tảng cho việc cải tiến hệ thống và model về sau."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"chênh chi phí 10-100×"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Chẩn đoán vấn đề","p":"Trace đầy đủ cho phép phát lại toàn bộ quá trình thay vì đoán","t":"bl"},{"h":"Tối ưu liên tục","p":"Task nào cần nhiều vòng, tool nào hay lỗi nhất, truy vấn nào trả về rỗng","t":"good"},{"h":"Quản lý chi phí","p":"Chi phí có thể chênh một đến hai bậc độ lớn giữa các task; tracing làm lộ ca bất thường","t":"or"},{"h":"Cải tiến về sau","p":"Trace tích lũy là nền tảng cho cải tiến hệ thống và model","t":"pu"}]}
+  },
+  {
+   "k": "Kỹ thuật",
+   "sh": "Cây span",
+   "t": "Trace và span",
+   "p": "Mô hình dữ liệu nào ghi lại được một lần chạy phân nhánh gồm các LLM call, tool call và truy xuất?",
+   "b": ["Một lần thực thi task = một trace; mỗi LLM call, tool call và lần truy xuất = một span, ghi lại input/output, thời điểm bắt đầu/kết thúc, lượng token dùng và lỗi. Các span cha–con tạo thành một cây thực thi, ví dụ một span “Agent Main Loop” với các span con LLM Call và Tool Call.","Ví dụ: “Xem thời tiết Bắc Kinh ngày mai cho người dùng” (3.2s, $0.008): LLM nhận diện ý định (0.4s, 320 token) → get_weather(Beijing) qua MCP (1.8s; HTTP 1.6s + parse) → LLM sinh câu trả lời (0.8s, 580 token) → send_message (0.2s)."],
+   "gs": {
+    "a": ["trace","llmspan","toolspan","e_at","e_tl","e_tt"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Chuẩn",
+   "t": "Giao thức chuẩn giúp tách rời",
+   "p": "Trace ở định dạng riêng của một nhà cung cấp sẽ khóa việc phân tích vào nhà cung cấp đó.",
+   "b": ["OpenTelemetry là chuẩn tracing phân tán đa dụng; OpenInference định nghĩa các quy ước ngữ nghĩa riêng cho LLM bên trên nó — cách ghi prompt, tham số model, lượng token dùng.","Chuẩn hóa giúp tách việc thu thập khỏi việc phân tích: cùng một dữ liệu trace có thể đưa vào nhiều backend khác nhau, tránh bị khóa chặt vào nhà cung cấp (vendor lock-in)."],
+   "gs": {
+    "a": ["otel","e_to"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Ví dụ",
+   "sh": "Nền tảng",
+   "t": "Nền tảng khép kín vòng lặp",
+   "p": "Chỉ có trace thì chưa khép được vòng từ phát hiện vấn đề tới A/B test và quản lý phiên bản bản sửa.",
+   "b": ["LangSmith (cũng như Langfuse, Arize Phoenix) ghi mỗi lần thực thi thành một trace session với các liên kết nhân quả, thu thập theo lô bất đồng bộ để tracing không làm tăng độ trễ. Nó hỗ trợ A/B testing với rollback hoặc mở rộng dần, quản lý phiên bản prompt gắn với dữ liệu runtime, và chia sẻ trace.","Một dashboard mẫu: hôm nay $12.30 (1,200 lần gọi), tháng này $340 (34K lần gọi); bất thường — task#892 lặp tìm kiếm 14 lần, tốn $2.1; P50/P95/P99 = 2.1s / 8.4s / 15.2s; tool thành công 94.3%; task thành công 87%; ảo giác 2.1%; 0 vi phạm bảo mật; mức hài lòng 4.3/5."],
+   "gs": {
+    "a": ["platform","dash","e_op","e_pd"],
+    "d": [],
+    "m": [],
+    "bd": {"dash":"task#892: lặp 14 lần"}
+   },
+   "s": {"sc":"meter","o":"Dashboard giám sát mẫu","krs":[{"n":"Tỷ lệ tool thành công","s":0.943,"v":"94.3%","c":"ae"},{"n":"Tỷ lệ task thành công","s":0.87,"v":"87%","c":"ae"},{"n":"Tỷ lệ kích hoạt ảo giác","s":0.021,"v":"2.1%","c":"rd"},{"n":"Mức hài lòng người dùng","s":0.86,"v":"4.3/5","c":"bl"}],"small":"Độ trễ P50 / P95 / P99: 2.1s / 8.4s / 15.2s","tag":"task#892 lặp tìm kiếm 14 lần, $2.1"}
+  },
+  {
+   "k": "Giải pháp",
+   "sh": "Tài sản eval",
+   "t": "Biến trace thành tài sản đánh giá",
+   "p": "Một bộ đánh giá tĩnh sẽ trôi dần khỏi những gì người dùng thật làm.",
+   "b": ["Cách dùng giá trị nhất: trích các ca thất bại và đáng ngờ từ production → ẩn danh hóa (bỏ dữ liệu người dùng và key) → chắt lọc thành test case mới và test hồi quy.","Bộ đánh giá thôi là thứ tĩnh và trở thành tài sản sống, bám theo phân phối người dùng thật: lỗi production hôm nay trở thành chốt chặn baseline ngày mai. Khả năng quan sát “nhìn thấy” thế giới thật; đánh giá cố định những gì nhìn thấy thành các tiêu chuẩn lặp lại được."],
+   "key": "Lỗi production hôm nay là test hồi quy ngày mai.",
+   "gs": {
+    "a": ["platform","anon","evalset","e_pa","e_ae"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Tóm tắt",
+   "sh": "Tóm tắt",
+   "t": "Tổng kết: nhìn thấy, rồi cố định lại",
+   "b": ["Trace dựng từ các span, được ghi theo chuẩn mở, phân tích trên các nền tảng với dashboard chi phí, độ trễ và chất lượng — rồi quay về thành các ca hồi quy đã ẩn danh.","Khi đã có khả năng quan sát và bộ đánh giá, bước tiếp theo là biến kết quả thành cải tiến hệ thống."],
+   "gs": {
+    "a": ["agent","trace","llmspan","toolspan","otel","platform","dash","anon","evalset"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Vấn đề","Kỹ thuật / giải pháp"],
+    "r": [["Lần chạy của Agent mờ đục","Suy luận từ log, metric và trace"],["Đoán mò lỗi và chi phí","Trace phát lại được cho thấy ở đâu, vì sao"],["Lần chạy phân nhánh khó ghi lại","Trace = cây các span"],["Bị khóa vào nhà cung cấp","OpenTelemetry + OpenInference"],["Trace chưa khép vòng lặp","Nền tảng: dashboard, A/B, prompt"],["Bộ eval trôi khỏi thực tế","Lỗi đã ẩn danh → test hồi quy"]]
+   }
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "id": "A",
+ "m": 11,
+ "t": "Afterword: Back to the Formula",
+ "sub": "Agent = LLM + Context + Tools. Two clouds remain, and models and Harnesses will keep evolving together.",
+ "min": 10,
+ "lv": "Beginner",
+ "pg": "381-383",
+ "chips": [["Formula terms","3"],["Open clouds","2"],["Harness-only gain","52.8→66.5%"]],
+ "learn": ["How the book's three arcs map back to Agent = LLM + Context + Tools","The two clouds: real-time streaming interaction and learning from experience","The Small World vs Big World hypotheses","Why models will eat the Harness layer by layer but never completely"],
+ "gt": {
+  "n": {
+   "llm": ["LLM","reasoning"],
+   "ctx": ["Context","what it sees"],
+   "tools": ["Tools","what it can do"],
+   "agent": ["Agent","verified doing right"],
+   "cloud1": ["Real-time\nstreaming","cloud 1"],
+   "cloud2": ["Learning from\nexperience","cloud 2"],
+   "users": ["Real business","real challenges"],
+   "harness": ["Harness","patches weak spots"],
+   "model2": ["Next model","internalizes patches"]
+  },
+  "e": {"e_uh":"challenges","e_hm":"training signal","e_mu":"serves"},
+  "g": {"g_f":"AGENT = LLM + CONTEXT + TOOLS"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "Two clouds still hang over Agents",
+   "b": ["Ten chapters built Agents from LLM + Context + Tools, then evaluated, evolved and organized them. Yet, like Kelvin's two clouds over physics in 1900, two problems remain. Most Agents are turn-by-turn request-response, but the world doesn't wait. And on the job, the pitfalls and tricks of each task are mostly discarded with the context.","A third question faces every builder: if each model generation absorbs more of what the Harness used to do, what work lasts?"],
+   "gs": {
+    "a": ["agent","cloud1","cloud2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Formula",
+   "t": "Ten chapters, one formula",
+   "p": "Ten chapters of techniques are hard to hold together as separate topics.",
+   "b": ["The book opened with Agent = LLM + Context + Tools, understood at the implementation, intuitive, and academic layers, plus the orchestration spectrum from workflows to autonomous Agents.","Building (Ch 2-6): context, memory and knowledge, tools, code generation as meta-capability, interaction beyond text. Evaluation and Evolution (Ch 7-9): trustworthy signals, post-training, continual evolution. Collaboration (Ch 10): multi-agent organization of context, tools, and responsibility."],
+   "gs": {
+    "a": ["llm","ctx","tools","agent","e_la","e_ca","e_ta"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Converge",
+   "t": "Chapter 9 as the convergence point",
+   "p": "Building, evaluation and collaboration look like separate shelves, but Chapter 9's long-term improvement depends on all the earlier foundations.",
+   "b": ["The three levels are not independent shelves. Without trajectories and knowledge systems, experience has nowhere to live; without code capability, an Agent cannot modify tools and Harnesses; without evaluation, it cannot tell progress from regression.","Chapter 9 is where the book shifts from 'how to build an Agent' to 'how to make an Agent improve over the long term'."],
+   "gs": {
+    "a": ["agent","ctx","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"improves over time"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Cloud 1",
+   "t": "Cloud 1: real-time interaction",
+   "p": "Turn-by-turn request-response Agents can't keep up with a world that doesn't wait.",
+   "b": ["Like Kelvin's two clouds over physics in 1900, two clouds hang over Agents. First: most Agents are turn-by-turn request-response, but the world doesn't wait. A truly living Agent should be able to listen and speak while thinking, and notice unprompted that an email needs handling.","Two paths: fast/slow architectural separation (a fast frontend keeps rhythm, a slow backend thinks deeply) and faster inference. Xiaomi MiMo pushed a 1T-parameter model past 1000 token/s on one 8-GPU node; the Taalas HC1 hardcodes an 8B model into a chip at about 17000 token/s with under 100 ms response."],
+   "gs": {
+    "a": ["cloud1","e_a1"],
+    "d": [],
+    "m": [],
+    "bd": {"cloud1":"17000 tok/s"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {"h":"Fast/slow separation","p":"A fast frontend model keeps the conversational rhythm; a slow backend model does the deep thinking.","t":"bl"},
+     {"h":"Faster inference","li":["Xiaomi MiMo: a 1T-parameter model past 1000 token/s on one 8-GPU node","Taalas HC1: an 8B model hardcoded into a chip, about 17000 token/s, under 100 ms"],"t":"or"}
+    ]
+   }
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Cloud 2",
+   "t": "Cloud 2: accumulating experience",
+   "p": "On the job, the pitfalls and tricks of each task are discarded along with the context.",
+   "b": ["Today's models are like a genius with superb memory who can't learn anything new: they memorize human knowledge in training, but on the job the pitfalls and tricks of each task are mostly discarded with the context.","Whether this matters depends on two opposing hypotheses."],
+   "gs": {
+    "a": ["cloud2","e_a2"],
+    "d": [],
+    "m": ["cloud1"],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Worlds",
+   "t": "Small World vs Big World",
+   "p": "Does discarding on-the-job experience matter? Two opposing hypotheses disagree.",
+   "b": ["Small World: a model with trillions of parameters already holds nearly all important general knowledge; learning once suffices. Programming is AI's strongest domain because it is humanity's most open field; labs now go industry by industry distilling expertise. The bottleneck is data.","Big World: a company's coding standards, presentation style, or a client's temperament are in no training corpus and change constantly, so models must keep learning after deployment, through Chapter 3 memory and Chapter 9 evolution. RSI and AI for Science push to frontiers with no ready answers."],
+   "key": "The model's strongest capability will ultimately be not memorization, but learning and adaptation.",
+   "gs": {
+    "a": ["cloud2"],
+    "d": [],
+    "m": [],
+    "bd": {"cloud2":"Big World"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     {"h":"Small World","p":"A model with trillions of parameters already holds nearly all important general knowledge. Learning once suffices; the bottleneck is data.","t":"bl"},
+     {"h":"Big World","p":"A company's standards and style, or a client's temperament, are in no training corpus and keep changing. Models must keep learning after deployment.","t":"pu"}
+    ]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Flywheel",
+   "t": "Co-evolution of models and Agents",
+   "p": "'Spaghetti' fallback code piles up in the Harness wherever the model is still shaky.",
+   "b": ["Models and Agents are not upstream and downstream; they move together. Every stretch of 'spaghetti' fallback code (multi-level compression, retries that trip after thousands of failures, permission checks defaulting to unsafe) marks where the model is still shaky.","Users pose real challenges; Harnesses patch what models can't do; those patches become training signals; the next model internalizes them and that code can be deleted. A self-reinforcing flywheel."],
+   "gs": {
+    "a": ["users","harness","model2","e_uh","e_hm","e_mu"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Eat?",
+   "t": "Will models eat the Harness?",
+   "p": "Each model generation internalizes more of what the Harness does. Will models eventually eat the Harness?",
+   "b": ["Yes, layer by layer, never completely. Chapter 6's interruption and interjection moved into the model. But training takes months and the business can't wait; models can't internalize every real constraint; and each generation opens a new frontier where it is least reliable. The Harness migrates with the frontier: general methods win in the end, but the road there is paved by the Harness.","The flywheel spins fastest for those holding both ends, as Anthropic does with Claude Code. In one experiment, changing only the harness, same model, lifted task accuracy from 52.8% to 66.5%: big leverage, precisely because the model isn't there yet."],
+   "gs": {
+    "a": ["harness","model2","e_hm"],
+    "d": [],
+    "m": [],
+    "bd": {"harness":"52.8% to 66.5%"}
+   },
+   "s": {
+    "sc": "cards",
+    "n": 3,
+    "items": [
+     {"h":"Training is slow","p":"Training takes months, and the business can't wait.","t":"or"},
+     {"h":"Not every constraint","p":"Models can't internalize every real constraint of the business.","t":"mid"},
+     {"h":"A new frontier","p":"Each generation opens a new frontier, where it is least reliable.","t":"pu"}
+    ]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: what lasts",
+   "b": ["Model builders: spin the flywheel so real feedback flows into training fast. Application builders: the Harness is a sharp short-term lever, but each model generation erases some Harness-only advantages; lasting moats usually lie outside technology: exclusive data, distribution, trust, network effects, and human-Agent physical scenarios. Use the Harness to buy time.","APIs and leaderboards turn over; three questions don't: what it sees, what it can do, and how to verify it's doing things right. The book's text, figures, and experiment code are open source. Now, go create something."],
+   "gs": {
+    "a": ["llm","ctx","tools","agent","users","harness","model2"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Ten chapters, many techniques","Agent = LLM + Context + Tools, three arcs"],["Levels look like separate shelves","Chapter 9 converges them into improvement"],["Cloud 1: the world doesn't wait","Fast/slow split, faster inference"],["Cloud 2: experience discarded","Keep learning after deployment"],["Small World or Big World?","Learning and adaptation as the key capability"],["Harness patches where models are shaky","Co-evolution flywheel: patches train models"],["Will models eat the Harness?","Layer by layer, never completely"],["What lasts?","Data, distribution, trust; 3 lasting questions"]]
+   }
+  }
+ ]
+}

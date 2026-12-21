@@ -1,0 +1,173 @@
+{
+ "id": "7-3",
+ "m": 7,
+ "t": "The Evaluation Environment",
+ "sub": "Same initial state, same Agent, comparable results — or it isn't an experiment.",
+ "min": 10,
+ "lv": "Intermediate",
+ "pg": "239-240",
+ "chips": [["Components","5"],["Verifiers env types","4"],["Property","Repeatable"]],
+ "learn": ["The five components every repeatable evaluation environment needs","Why tools must be atomic and state must be resettable","How tool-calling environments simplify the setup by dropping the user simulator","The four Verifiers environment types and when to use each"],
+ "gt": {
+  "n": {
+   "agent": ["Agent","under test"],
+   "dataset": ["Dataset","1 record = 1 case"],
+   "state": ["Env State","resettable"],
+   "tools": ["Tools","atomic, two sides"],
+   "rubric": ["Rubric","checks + reward_basis"],
+   "protocol": ["Protocol","order + termination"],
+   "usersim": ["User Sim","HCI tasks only"]
+  },
+  "e": {"e_d":"ticket","e_u":"dialogue","e_t":"calls","e_ts":"mutate","e_r":"final state","e_p":"###STOP###"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "A test you can't rerun proves nothing",
+   "b": ["Once the metric is settled, a score still means nothing unless the run can be repeated. If the database and the device do not start from the same point each time, or if the simulated user is improvised by ad-hoc prompting, two runs of the same Agent are not comparable, and a difference between two Agents is not evidence. And if one high-level tool quietly solves the whole task, the score no longer tests the Agent's planning at all.","The telecom task already contains everything a repeatable environment needs. What are those parts, and what breaks when one of them is missing?"],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {"agent":"same input, same result?"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Repeatable",
+   "t": "An apparatus you can run again",
+   "p": "What turns a one-off demo run into an experiment you can run again?",
+   "b": ["Once the metric is settled, the question is where to test. An evaluation environment is an apparatus that can be run repeatedly: given the same initial state, the same Agent should produce comparable results.","Using the telecom task as a reference, everything a repeatable environment needs is already present — five components."],
+   "gs": {
+    "a": ["agent"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Dataset",
+   "t": "Dataset: the task file itself",
+   "p": "If the simulated user is improvised by prompt instead of defined in the test record, runs don't face the same counterpart.",
+   "b": ["The initial state, the ticket for the Agent, the behavioral spec for the simulator, and the acceptance criteria are packaged into one record. One record is one test case.","In the telecom domain the simulator is fed the user_scenario from the same record — so the counterpart is defined by data, not ad-hoc prompting."],
+   "gs": {
+    "a": ["dataset","usersim","e_d","e_u"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "State",
+   "t": "Environment state must reset",
+   "p": "Leftover database and device changes make each run start from a different point.",
+   "b": ["Environment state is the mutable information during execution: customers, lines, plans and bills in the database, plus airplane mode, roaming, data saver and remaining data on the device.","It must be resettable — initialization_actions is the reset script. Realism requires state changes to follow business logic; controllability requires every run to start from the same point."],
+   "gs": {
+    "a": ["state","e_s"],
+    "d": [],
+    "m": [],
+    "bd": {"state":"reset each run"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Pitfall",
+   "sh": "Tools",
+   "t": "Tools: atomic, on both sides",
+   "p": "A tool that does too much absorbs the planning and reasoning you meant to test.",
+   "b": ["The Agent calls carrier-side operations (look up a customer, check usage, top up data, transfer to a human); the user operates switches on the device. Both tool sets are atomic — there is no “solve the user's connectivity problem.”","Too high a level of abstraction reduces the evaluation to a test of a single function call: the planning and reasoning get absorbed into the tool itself."],
+   "key": "If one tool can solve the task, you are evaluating the tool's author, not the Agent.",
+   "gs": {
+    "a": ["tools","e_t","e_ts"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Rubric",
+   "t": "Rubric and interaction protocol",
+   "p": "Without fixed checks and a termination rule, a run has no defined score or end.",
+   "b": ["The Rubric is the four layers of checks in evaluation_criteria plus the aggregation rule in reward_basis.","The interaction protocol specifies turn order and termination. Normally the simulated user emits ###STOP###; there is also a turn limit, and the user may end the conversation when its patience runs out — poor communication efficiency counts as failure in itself. Remove any one of the five and the evaluation no longer forms a repeatable loop."],
+   "gs": {
+    "a": ["rubric","protocol","e_r","e_p"],
+    "d": [],
+    "m": [],
+    "bd": {"protocol":"patience limit"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Tool-only",
+   "t": "Tool-only environments drop the user",
+   "p": "Coding, data analysis and math tasks have no conversational counterpart to simulate.",
+   "b": ["Code generation, data analysis and math have no conversational counterpart: the Agent interacts only with tools, and correctness is decided by execution verification — no human annotation or model judgment.","These environments dispense with the user simulator. The other four take simpler forms: state is a file system or database, the rubric is test code, and the protocol becomes “keep calling tools until an answer is produced or the turn budget runs out.”"],
+   "gs": {
+    "a": ["tools","rubric"],
+    "d": [],
+    "m": ["usersim","e_u"],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["run_python(\"def fib(n): ...\")","-&gt; {\"result\": [1,1,2,3,5,8]}","assert fib(10) == 55   # PASS","assert fib(0) == 0     # PASS","reward = 1.0"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Verifiers",
+   "t": "Verifiers: four environment types",
+   "p": "Environments differ in whether state persists across turns and whether isolation is needed.",
+   "b": ["The Verifiers framework stratifies environments by whether state persists across turns and whether isolation is needed. SingleTurnEnv: no state, no tools — single-turn Q&amp;A, math. ToolEnv: no state, multi-turn tools — search and synthesize. StatefulToolEnv: persistent state — modify a database record and verify the change. SandboxEnv: state + isolation — run code and check output files.","It supports parallel sampling and trajectory caching; every trajectory (observations, actions, rewards) is saved for analysis and replay. Because a tool's effect depends on state, failures should return a clear error message rather than a bare flag, so the Agent can adjust."],
+   "gs": {
+    "a": ["state","tools"],
+    "d": [],
+    "m": [],
+    "bd": {"state":"persist?","tools":"isolate?"}
+   },
+   "s": {"sc":"table","h":["Environment type","State","Tool calls","Typical use"],"r":[["SingleTurnEnv","None","None","Single-turn Q&amp;A, math problems"],["ToolEnv","None","Multi-turn","Search + information synthesis"],["StatefulToolEnv","Yes","Multi-turn","Modifying database records"],["SandboxEnv","Yes + isolated","Multi-turn","Code execution and testing"]]}
+  },
+  {
+   "k": "Example",
+   "sh": "Two types",
+   "t": "Verify action vs verify guidance",
+   "p": "Checking state alone misses whether the Agent told the user the right thing.",
+   "b": ["Tool-calling evaluation checks observable state changes — it verifies action. Human-computer interaction evaluation checks the soundness of the communication strategy — it verifies guidance.","In the τ-bench flight example, a user says “My flight has a problem,” the Agent calls lookup_booking(\"BK-98712\"), and double verification requires both DB booking.status == \"cancelled\" and a dialogue containing “refund $150” and “3-5 business days to arrive.”"],
+   "gs": {
+    "a": ["usersim","agent","rubric","e_u"],
+    "d": [],
+    "m": [],
+    "bd": {"rubric":"DB + dialogue"}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"Tool-calling (Verifiers)","li":["Checks observable state changes","Verifies action","No human or LLM judgment required"],"t":"bl"},{"h":"Human-computer interaction (τ-bench)","li":["Checks the soundness of the communication strategy","Verifies guidance","Double check: DB booking.status == \"cancelled\" + dialogue with “refund $150”"],"t":"pu"}]}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: five parts, one loop",
+   "b": ["Dataset, Environment State, Tools, Rubric and Interaction Protocol — plus a user simulator when a counterpart is needed — make an evaluation repeatable.","These five components are the reference frame for examining every other benchmark."],
+   "gs": {
+    "a": ["agent","dataset","state","tools","rubric","protocol","usersim"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["A run you can't repeat proves nothing","A repeatable apparatus"],["Improvised counterpart","Dataset: one record = one test case"],["Runs start from different points","Resettable state (initialization_actions)"],["One tool solves the task","Atomic tools on both sides"],["No defined score or end","Rubric + interaction protocol"],["No user to simulate","Tool-only environments"],["State and isolation needs differ","Verifiers' four environment types"],["State hides what was said","Verify action and guidance"]]
+   }
+  }
+ ]
+}

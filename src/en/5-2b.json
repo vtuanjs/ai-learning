@@ -1,0 +1,220 @@
+{
+ "id": "5-2b",
+ "m": 5,
+ "t": "Multimedia and System Adapters",
+ "sub": "Code turns slides, videos, 3D parts and messy logs into things an Agent can control precisely.",
+ "min": 15,
+ "lv": "Intermediate",
+ "pg": "180-186",
+ "chips": [["Slides","10-20"],["Video length","5-15m"],["Max rounds","e.g. 5"],["Cut error","≤3s"]],
+ "learn": ["Why code beats WYSIWYG GUIs for Agent-made documents (Slidev)","How the Proposer-Reviewer loop works and why splitting it saves context","Two-step coarse-to-fine video localisation with a vision sub-agent","When to generate a thing with code versus a 3D/image generative model","Code as universal glue: on-demand adapters, adaptive log parsing and automated diagnosis"],
+ "gt": {
+  "n": {
+   "paper": ["paper.pdf","sections · figures"],
+   "prop": ["Proposer","writes Slidev code"],
+   "render": ["Render","export --per-slide"],
+   "rev": ["Reviewer","Vision LLM"],
+   "logs": ["New Log\nFormat","unparseable"],
+   "gen": ["Agent writes\nparser","from sample data"],
+   "test": ["Virtual\nBrowser","test + Vision check"],
+   "deploy": ["Hot Update","deployed frontend"]
+  },
+  "e": {
+   "e_paper": "extract",
+   "e_render": "Slidev",
+   "e_rev": "PNGs",
+   "e_fb": "structured fixes",
+   "e_logs": "sample + error",
+   "e_test": "code",
+   "e_deploy": "pass",
+   "e_retry": "fail"
+  },
+  "g": {"g_media":"MULTIMEDIA: PROPOSER-REVIEWER","g_adapt":"SYSTEM ADAPTER: SELF-REPAIR LOOP"}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Problem",
+   "t": "GUIs and drifting formats resist Agents",
+   "b": ["Ask an Agent for a slide deck, a cut of a video or a 3D part, and it meets tools built for human eyes and hands. WYSIWYG editors need visual interpretation and precise pointer placement, and video GUIs are dense with timelines, layers and effects panels, so Computer Use would need exact coordinates.","Machine-to-machine interfaces are not much kinder: external services often lack SDKs, have missing docs, nonstandard responses and drifting fields, and Agent trajectory log formats keep evolving. How can an Agent control all of this precisely, and check its own visual output?"],
+   "gs": {
+    "a": ["paper","prop"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"no pointer, no eyes"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Docs=code",
+   "t": "Documents are code",
+   "p": "WYSIWYG editors need visual interpretation and pointer placement that Agents do badly.",
+   "b": ["Presentations, reports and apps are structured data: HTML for structure, CSS for style, JS for interactivity. WYSIWYG editors are a poor fit for Agents because they need visual interpretation and precise pointer placement. Through code, every element's position, style and content is explicit and programmatically editable.","Slidev defines slides in Markdown and HTML; the framework handles rendering, layout and animation. A slide takes a few lines of markup, which is ideal terrain for a coding Agent."],
+   "gs": {
+    "a": ["paper","e_paper","prop"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["---","c"],"layout: two-cols",["---","c"],["# Transformer Architecture","c"],"::left::","- Self-attention mechanism","- Multi-head attention","::right::","&lt;img src=\"fig3.png\" /&gt;"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Blind spot",
+   "t": "Blind spot: split Proposer and Reviewer",
+   "p": "After writing slide code the Agent cannot see crowding, text overflow or wrongly sized images.",
+   "b": ["After writing code the Agent has no idea how it renders: crowded content, text overflow and wrongly sized images are invisible until rendered. So two independent Agents split the job.","The Proposer generates Slidev code, organising the content's logical structure into slides. The Reviewer runs the code, renders each page as an image (slidev export --per-slide) and uses a Vision LLM to judge density, readability, layout and visual appeal."],
+   "gs": {
+    "a": ["prop","e_render","render","e_rev","rev"],
+    "d": [],
+    "m": [],
+    "bd": {"rev":"Slide 3 overflows"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Loop",
+   "t": "Structured feedback, explicit stops",
+   "p": "Vague feedback like 'doesn't look good' can't be acted on, and the loop could run forever.",
+   "b": ["Reviewer feedback is specific and actionable, not 'doesn't look good': 'Page 3: too much content, consider splitting'; 'Page 7: code font too small, increase to 14pt', with fields for page number, issue type and severity.","The loop ends when quality meets the standard or a maximum round count (e.g. five) is reached. These are the two explicit stop conditions Loop Engineering calls for: the reviewer judges the goal reached, or a budget cap prevents runaway loops. In practice 2-3 rounds are typical."],
+   "gs": {
+    "a": ["rev","e_fb","prop"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"round 2/5"}
+   },
+   "s": {"sc":"ba","al":"Vague","a":"Doesn't look good.","bl":"Structured","b":"Page 3: too much content, consider splitting. Page 7: code font too small, increase to 14pt.","bt":["page number","issue type","severity"],"ap":"not actionable","bp":"actionable"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Context",
+   "t": "Why two agents instead of one",
+   "p": "One agent reviewing its own renders piles up screenshots every round until context overflows.",
+   "b": ["The core advantage is context management. The Reviewer sees only the latest version's renders plus code, unaffected by history; the Proposer accumulates only structured text feedback. A single agent would pile up dozens of pages of screenshots per round and quickly exceed the context limit, with code and images dispersing attention.","Like Chapter 4's pre-approval, this is the Proposer-Reviewer ('maker' and 'verifier') pattern: shared goal constraints, different model families to reduce correlated errors, and feedback as special events in the Proposer's trajectory. Chapter 4 approves one irreversible action; here the loop improves content over many rounds."],
+   "key": "Separate maker and verifier so each keeps a small, focused context.",
+   "gs": {
+    "a": ["prop","rev","e_fb"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"cards","n":2,"items":[{"h":"One agent","li":["Piles up dozens of pages of screenshots per round","Quickly exceeds the context limit","Code and images disperse attention"],"t":"bad"},{"h":"Proposer + Reviewer","li":["Reviewer: only the latest renders plus code","Proposer: only structured text feedback","Each keeps a small, focused context"],"t":"good"}]}
+  },
+  {
+   "k": "Example",
+   "sh": "Video",
+   "t": "From paper to slides to video",
+   "p": "Can the loop take a paper all the way to narrated slides and a video?",
+   "b": ["Experiment 5-6: the Proposer reads a paper PDF, plans the structure and generates 10-20 Slidev pages covering the main contributions, with at least three original figures matching the text and no overflow. It also compares single-agent self-review vs. the Proposer-Reviewer split.","Experiment 5-7 adds conversational narration per slide (guiding, not reading the text), TTS for speech-01.mp3…, and FFmpeg to sync each slide's display time to its audio, producing a 5-15 minute output.mp4."],
+   "gs": {
+    "a": ["paper","prop","render","rev"],
+    "d": [],
+    "m": [],
+    "bd": {"render":"slide-01.png…"}
+   },
+   "s": {"sc":"tline","items":[["Read the paper","paper.pdf: structure, arguments, figures"],["Slidev pages","10-20 pages, ≥3 original figures"],["Review loop","Render + Vision LLM, no overflow"],["Narration + TTS","Guiding script → speech-01.mp3…"],["FFmpeg sync","output.mp4, 5-15 minutes"]],"hi":"all"}
+  },
+  {
+   "k": "Example",
+   "sh": "Editing",
+   "t": "Video editing via Blender API",
+   "p": "Video GUIs need exact coordinates, and frame screenshots would flood the main context.",
+   "b": ["Video GUIs are dense with timelines, layers and effects panels. Computer Use would need exact coordinates. Blender's Python API and FFmpeg expose import, trim, arrange, transitions and audio mixing as clear function calls. The Proposer writes Blender scripts; the Reviewer renders keyframes for Vision LLM checks.","Experiment 5-8 ('extract the surfing segment'): a video-analysis sub-agent does a coarse pass, sampling frames every 10 s ('surfing is between 40-110 s'), then a fine pass at 1 frame per second. Encapsulating it as a sub-agent keeps screenshots out of the main context. Start/end error must be within 3 seconds."],
+   "cv": [null,null,null,"≤3s"],
+   "gs": {
+    "a": ["prop","render","rev"],
+    "d": [],
+    "m": [],
+    "bd": {"render":"keyframes"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "3D route",
+   "t": "3D: code or generative model?",
+   "p": "Should a 3D object be written as code or generated by a text/image-to-3D model?",
+   "b": ["Code route: CadQuery, OpenSCAD, Blender API. Generative route: text/image-to-3D such as Hunyuan 3D. First ask whether the artifact has a compact, precise description: a flange is fully defined by 5-6 parameters, so code is lossless; a potted plant, a Taihu rock or a face has nearly unbounded complexity. Second ask about precision and verifiability: 5 mm ± 0.05 mm holes can be measured programmatically on code output, but not checked against spec on a generated mesh.","Representation: manufacturing needs B-rep parametric solids (STEP drives CNC); generators output faceted triangle meshes. 'Change holes from M5 to M6' means one number on the code route, but a full regeneration with drifting dimensions on the generative route. Mixing works: code for geometry, a generative model for surface texture."],
+   "gs": {
+    "a": ["prop"],
+    "d": [],
+    "m": [],
+    "bd": {"prop":"M5 → M6"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": [["# Exp 5-9 spec: flange, OD 80mm, thickness 10mm,","c"],["# 4 x M5 holes on a 60mm bolt circle","c"],["# Control: a potted plant → generative route wins","c"]]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Adapter",
+   "t": "Code as universal glue",
+   "p": "External services lack SDKs and docs, some systems have no API at all, and data formats keep drifting.",
+   "b": ["Machine-to-machine: external services often lack SDKs, have missing docs, nonstandard responses and drifting fields. The Agent reads the docs or a few real responses and generates the adapter on demand: HTTP client, auth headers, response parsing, mapping to the downstream data model.","For systems with no API at all, the Agent operates the GUI via Computer Use (Chapter 6), then turns the successful action sequence into a reusable RPA tool, so next time it just runs the code. RPA is the system adapter taken to its extreme. Data formats never stand still, so generating parsers from samples beats hand-maintaining them."],
+   "gs": {
+    "a": ["logs","e_logs","gen"],
+    "d": [],
+    "m": [],
+    "bd": {"logs":"new field"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Self-repair",
+   "t": "Adaptive log parsing loop",
+   "p": "Evolving tool output formats break the trajectory viewer, and hand-maintaining parsers can't keep up.",
+   "b": ["Agent trajectories can have hundreds of steps and hundreds of thousands of characters, with tool output formats that evolve. When the frontend meets an unparseable format, it does not show an error; it reports the raw sample and the error to the Agent.","The Agent generates frontend parsing code, which is tested automatically in a virtual browser while a Vision LLM assesses the visualisation. If both pass, it ships as a hot update. Experiment 5-10 automates the whole chain: detect → report → generate → test → deploy."],
+   "gs": {
+    "a": ["gen","e_test","test","e_deploy","deploy","e_retry"],
+    "d": [],
+    "m": [],
+    "bd": {"deploy":"hot update"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Example",
+   "sh": "Diagnosis",
+   "t": "Automated production log diagnosis",
+   "p": "Root causes hide in cross-module interactions, are costly to reproduce and recur without regression tests.",
+   "b": ["Root causes hide in cross-module interactions, are costly to reproduce, and recur without regression tests. The Agent reads trajectories plus architecture docs and PRDs, checks whether execution matched expectations and pinpoints modules.","Example: trajectory_001, the user cancels order #12345, the tool returns 'ERROR: no insurance', and the Agent never explains why. Report: P1, module cancellation_handler, suggest explaining the reason and offering insurance. It generates test_cancel_no_insurance (replays rounds 3-5, asserts 'insurance' in the reply and no raw 'ERROR'), then opens a GitHub issue via MCP. Diagnosis drops from hours to minutes."],
+   "gs": {
+    "a": ["gen","test"],
+    "d": [],
+    "m": [],
+    "bd": {"gen":"P1 report"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["def test_cancel_no_insurance():","    \"\"\"Trajectory #001, Round 3-5\"\"\"","    resp = agent.run(\"Cancel Order #12345\")","    assert \"insurance\" in resp.text","    assert \"ERROR\" not in resp.text"]
+   }
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: presentation and interfaces",
+   "b": ["Content presentation: code makes slides, videos and parts precisely controllable; a Proposer-Reviewer loop with a vision model closes the rendering blind spot. Choose code vs. generative models by intrinsic complexity and precision requirements.","System interfaces: code is glue generated wherever a gap appears. That covers APIs, evolving log formats and even GUI-only systems via RPA. Remember the thought question: when a format change is really a bug, adapting silently can hide it."],
+   "gs": {
+    "a": ["prop","rev","gen","test","deploy"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["GUIs need eyes and a pointer","Documents as code (Slidev, Blender API)"],["Agent can't see its rendered slides","Proposer writes, Reviewer renders + judges"],["Vague feedback, endless loops","Structured fixes + explicit stop rules"],["Screenshots overflow one context","Separate maker and verifier"],["Video frames flood the context","Coarse-to-fine vision sub-agent"],["Code or generative model for 3D?","Decide by complexity and precision"],["No SDKs, drifting formats","Generate adapters and parsers on demand"],["Logs too slow to diagnose by hand","Agent diagnoses, writes test, files issue"]]
+   }
+  }
+ ]
+}

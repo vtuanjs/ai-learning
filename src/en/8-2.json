@@ -1,0 +1,178 @@
+{
+ "id": "8-2",
+ "m": 8,
+ "t": "Classic RL Agents to Modern Agents",
+ "sub": "Q-learning needed 10,000 games to learn a treasure hunt; a pretrained LLM finished it on the first try.",
+ "min": 15,
+ "lv": "Intermediate",
+ "pg": "280-289",
+ "chips": [["Q-learning episodes","~10,000"],["LLM first try","18 steps"],["Optimal path","11 steps"]],
+ "learn": ["The agent-environment loop, trajectories, value functions and the five RL elements","MDPs, the Bellman equation and a worked Q-learning update","Why thinking tokens and pretrained priors change sample efficiency","Why the field’s priority order became prior &gt; environment &gt; algorithm"],
+ "gt": {
+  "n": {
+   "agent": ["RL Agent","policy π, ε-greedy"],
+   "env": ["Environment","maze: key/door/guard"],
+   "traj": ["Trajectory","S0,A0,R1,S1,A1…"],
+   "q": ["Q-table","145 states × 7 actions"],
+   "llm": ["LLM Agent","pretrained prior"],
+   "prior": ["Prior > Env",""]
+  },
+  "e": {"a":"action A(t)","s":"state + reward","td":"TD update","lt":"experience"},
+  "g": {}
+ },
+ "steps": [
+  {
+   "k": "Problem",
+   "sh": "Exp 8-1",
+   "t": "10,000 games to find a treasure",
+   "b": ["The treasure hunt has hidden mechanisms, multi-step dependencies (optimal solution: 11 steps) and sparse rewards. First 1,000 episodes: 0% wins, 124 states. First 5,000: still no stable wins, 133 states. Episodes 7,000–8,000: win rate climbs from 34% to 96%. At 10,000: 100% wins, 145 states, the 11-step optimum found.","It all runs in under 10 seconds — but in real agent scenarios every phone call costs money and every wrong action may be irreversible. Prior-free tabular Q-learning needs heavy interaction, does not transfer between environments, and must re-explore every new task."],
+   "cv": ["10,000",null,"11 steps"],
+   "gs": {
+    "a": ["agent","env","q","a","s"],
+    "d": [],
+    "m": [],
+    "bd": {"q":"145 states"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Loop",
+   "t": "The agent-environment loop",
+   "p": "What exactly is the agent learning from, game after game, in the treasure hunt?",
+   "b": ["Reinforcement learning is learning which actions to take in each situation to maximize cumulative reward. At every step the agent observes the state, chooses an action, and the environment returns a new state and a reward — like chess, where each move is an action and the game’s result is the reward.","The boundary rule is simple: anything the agent cannot arbitrarily change belongs to the environment. In the book’s maze world: R(Defeat Guard) = +50, R(Move) = 0, and the agent explores with ε-greedy (90% best action, 10% random)."],
+   "gs": {
+    "a": ["agent","env","a","s"],
+    "d": [],
+    "m": [],
+    "bd": {"env":"R=+50 guard"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Value",
+   "t": "Trajectories, value and delayed reward",
+   "p": "Most moves earn no immediate reward: how does an agent judge a move whose payoff arrives many steps later?",
+   "b": ["The interaction yields a trajectory: state → action → reward → new state…; a policy’s quality shows up in its trajectories. A value function answers “from this state, following my policy, how much total reward will I collect?” — the chess master’s intuitive read of a position.","Two features separate RL from supervised and unsupervised learning: trial-and-error search (no teacher provides the right answer) and delayed reward (a good move pays off only at the end). This creates the exploration-exploitation trade-off."],
+   "gs": {
+    "a": ["traj","t"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["G = R1 + γ·R2 + γ²·R3 + ...   (γ = 0.99)"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "Elements",
+   "t": "Five elements and many agents",
+   "p": "What components must every RL agent have, from a newborn gazelle to a code assistant?",
+   "b": ["Every RL system has an action space (discrete or continuous), a policy, a reward signal (immediate, though the goal is long-term), a value function (sixty years of RL research point to value estimation as central), and optionally an environment model (model-based vs model-free).","Compare five agents: a newborn gazelle (continuous muscle actions, balance +), a vacuum robot, a chess grandmaster (win +1, loss −1), a customer-service agent (think/speak/API call; solved +, handling time −) and a code assistant (think/search/edit/execute; tests pass +, bug introduced −). LLM agents compose tokens and tool calls into variable-length action sequences that are difficult to enumerate at once."],
+   "gs": {
+    "a": ["agent","env"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"table","h":["Agent","Action space","Reward signal"],"r":[["Newborn gazelle","Continuous, high-dimensional (muscle groups)","Balance +, falling −"],["Vacuum robot","Discrete (direction, vacuum, charge)","Cleaned area +, battery depleted −"],["Chess grandmaster","Discrete, finite (legal moves)","Win +1, loss −1"],["Customer-service agent","Variable-length: think, speak, API call","Solved +, handling time −"],["Code assistant","Variable-length: think, search, edit, execute","Tests pass +, bug introduced −"]],"hi":[3,4]}
+  },
+  {
+   "k": "Technique",
+   "sh": "MDP",
+   "t": "MDP and the Markov property",
+   "p": "What must a state contain for the agent's next decision to be well-defined?",
+   "b": ["An MDP is the quintuple (S, A, P, R, γ). Its core assumption is the Markov property: the future depends only on the current state, which must contain all decision-relevant history. In chess the state includes not just piece placement but side to move, castling and en passant rights, and fifty-move/repetition information.","Go has 361 finite move positions; Atari typically exposes a few to a dozen discrete actions; robots use continuous but bounded actions. Small discrete spaces allow tabular methods; continuous spaces need policy gradients and actor-critic."],
+   "gs": {
+    "a": ["env","traj"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Technique",
+   "sh": "Q-learning",
+   "t": "Q-learning and the Bellman equation",
+   "p": "How does tabular Q-learning turn one step of experience into a better value estimate?",
+   "b": ["Q-learning stores a value for every state-action pair. The Bellman equation says an action’s true value is the immediate reward plus the best value reachable from the next state. Each step nudges the old estimate toward the observed one-step result — temporal-difference (TD) learning.","Worked example: picking up the red key in the storage room. Q was 0.25, reward +5, best next value 0.63, α = 0.2, γ = 0.99. Q-learning is off-policy: it can learn the optimal policy from exploratory data, given enough coverage."],
+   "gs": {
+    "a": ["traj","q","td"],
+    "d": [],
+    "m": [],
+    "bd": {"q":"0.25 → 1.325"}
+   },
+   "s": {
+    "sc": "term",
+    "title": "",
+    "lines": ["Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') − Q(s,a)]","Q = 0.25 + 0.2 × [5 + 0.99×0.63 − 0.25]","  = 0.25 + 0.2 × 5.374 = 1.325"]
+   }
+  },
+  {
+   "k": "Technique",
+   "sh": "LLM policy",
+   "t": "LLM policies: thinking as an action",
+   "p": "Token and tool-call actions make the search space explode: learning from scratch is searching a desert blindfolded.",
+   "b": ["The practical change LLMs bring is that a pretrained language policy represents internal computation as variable-length token sequences, generated by the same policy as external actions. Thinking tokens don’t change the world, but they can improve the final action: the action now includes how long to think and what to think about.","Compositional actions make search spaces explode — learning from scratch is searching a desert blindfolded. But pre-training gives structured paths (“identify conditions → recall formulas → calculate”) a high prior probability. RL then reshapes path probabilities from that starting distribution."],
+   "gs": {
+    "a": ["llm"],
+    "d": [],
+    "m": [],
+    "bd": {"llm":"<think>…"}
+   },
+   "s": {"sc":"graph"}
+  },
+  {
+   "k": "Solution",
+   "sh": "Exp 8-2",
+   "t": "Experiment 8-2: semantics beat symbols",
+   "p": "Can a pretrained LLM solve the same treasure hunt without thousands of games of trial and error?",
+   "b": ["In the same treasure hunt, an LLM agent (Kimi K3, with a buffer of up to 50 experiences) finished in 18 steps on its first try: it picked up a rusty sword, deduced “door locked → need key”, anticipated the sword would be too weak and crafted a silver sword at step 8, defeated the guard at step 13, and reached the treasure at step 18.","To Q-learning, “door”, “key” and “sword” are meaningless symbols. Q-learning runs 10,000 games in 10 s; the LLM takes 1–2 minutes per game — but in the real world interaction cost dominates GPU time. When rules change, Q-learning retrains from scratch; the LLM adapts by reasoning."],
+   "cv": [null,"18 steps",null],
+   "gs": {
+    "a": ["llm","lt","traj"],
+    "d": [],
+    "m": ["q"],
+    "bd": {"llm":"1st try win"}
+   },
+   "s": {"sc":"table","h":["Aspect","Q-learning","LLM agent"],"r":[["State","Meaningless symbols: “door”, “key”, “sword”","Semantics: deduces “door locked → need key”"],["To win","10,000 games of trial and error","18 steps, on the first try"],["Compute","10,000 games in 10 s","1–2 minutes per game"],["Rules change","Retrain from scratch","Adapt by reasoning"]],"hi":1}
+  },
+  {
+   "k": "Technique",
+   "sh": "Priors",
+   "t": "Prior &gt; environment &gt; algorithm",
+   "p": "Better algorithms and richer environments still left web navigation unsolved: what was missing?",
+   "b": ["Shunyu Yao’s “The Second Half” traces OpenAI’s path. 2015–2016, algorithm-centric: DQN on Atari, but each new environment trained from scratch. 2016–2018, environment matters: Gym, Universe, Dota 2 — yet web navigation stayed unsolved. 2018–present, awakening of priors: GPT-2/3, WebGPT, ChatGPT.","The key discovery: priors can be acquired in ways unrelated to RL — language pre-training. For decades the order may have been backwards. Kimi K3 illustrates the LLM+RL paradigm; OpenVLA (imitation-trained on ~1M robot demos, i.e. SFT) showcases the LLM-era VLA architecture."],
+   "key": "Traditional RL still shines where simulation is cheap and repeatable; where interaction is costly, the LLM’s sample efficiency wins.",
+   "gs": {
+    "a": ["prior","pl","llm"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {"sc":"tline","items":[["2015–2016: algorithm-centric","DQN on Atari; every new environment trained from scratch"],["2016–2018: environment matters","Gym, Universe, Dota 2; web navigation still unsolved"],["2018–present: awakening of priors","GPT-2/3, WebGPT, ChatGPT: prior &gt; environment &gt; algorithm"]],"hi":2}
+  },
+  {
+   "k": "Summary",
+   "sh": "Recap",
+   "t": "Recap: from tables to priors",
+   "b": ["RL = agent, environment, reward, policy, value. Tabular Q-learning learns via Bellman/TD updates but needs thousands of episodes and doesn’t transfer. LLM agents bring semantic state, thinking-as-action and pretrained priors, so a single episode can succeed.","Post-training writes into parameters what external rules cannot fully express."],
+   "gs": {
+    "a": ["agent","env","traj","q","llm","prior","a","s","td","lt","pl"],
+    "d": [],
+    "m": [],
+    "bd": {}
+   },
+   "s": {
+    "sc": "table",
+    "h": ["Problem","Technique / solution"],
+    "r": [["Q-learning needs 10,000 games, no transfer","Pretrained priors: LLM wins on the first try"],["What is the agent learning from?","Agent-environment loop: state, action, reward"],["Most steps earn no immediate reward","Trajectories and value functions"],["What must every RL system have?","Actions, policy, reward, value, optional env model"],["When is a decision well-defined?","MDP and the Markov property"],["Turning one step into a better estimate","Bellman equation, TD update"],["Compositional actions explode the search","Thinking as action + pretrained path priors"],["Algorithms and environments weren't enough","Prior &gt; environment &gt; algorithm"]]
+   }
+  }
+ ]
+}

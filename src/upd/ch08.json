@@ -1,0 +1,258 @@
+[
+ {
+  "l": "8-7",
+  "src": [
+   ["Yue, Yang et al., “Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?”, NeurIPS 2025 oral (arXiv v5, Nov 2025)", "https://arxiv.org/abs/2504.13837"],
+   ["Liu, Mingjie et al. (NVIDIA), “ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models”, May 2025", "https://arxiv.org/abs/2505.24864"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "RL boundary",
+   "t": "Does RLVR reach beyond the base model?",
+   "b": [
+    "Yue et al. (NeurIPS 2025 oral) compared base models with their RLVR-trained versions on math, coding and visual reasoning, measuring pass@k up to very large k. RLVR models win at small k, but as k grows the base models catch up and, in their tests, overtake them: the problems the RL models solve were already reachable by sampling the base model. Six popular RLVR algorithms behaved alike, while distillation from a stronger teacher did add new reasoning patterns.",
+    "NVIDIA’s ProRL (May 2025) reports a different outcome with a different recipe: KL control, periodic resets of the reference policy, a diverse task mix and more than 2k RL steps on a 1.5B model. Its RL model beat the base model across a wide range of pass@k, including tasks the base model never solved at any k — yet on some math benchmarks pass@128 still fell while pass@1 rose.",
+    "Both results sharpen Step 2 of this lesson. If pass@k at large k shows the answer is already in the base distribution, RL mainly moves probability mass toward it; if it is not, plain RLVR may not supply it, and Mid-training, SFT or distillation is the safer first move. The two studies used different models, tasks and budgets, so treat “can RL expand the boundary?” as an open question."
+   ],
+   "key": "Plot pass@k up to large k for both the base and the trained model: if the curves cross, RL sharpened rather than expanded.",
+   "s": {
+    "sc": "table",
+    "h": ["Question", "Yue et al. (2025)", "ProRL (2025)"],
+    "r": [
+     ["Recipe", "Standard RLVR; 6 algorithms compared", "KL control, reference resets, diverse tasks, 2k+ steps"],
+     ["pass@1", "✓ Higher than the base model", "✓ Higher than the base model"],
+     ["pass@k, large k", "✗ Base model overtakes", "✓ Mostly above the base; ⚠ some math drops"],
+     ["New skills?", "Bounded by the base; distillation adds patterns", "Solves tasks the base never solves"]
+    ],
+    "hi": 2,
+    "cap": "Two 2025 papers on the “reasoning boundary”, measured with pass@k"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Giới hạn RL",
+   "t": "RLVR có vượt được base model không?",
+   "b": [
+    "Yue và cộng sự (NeurIPS 2025, báo cáo oral) so sánh các base model với phiên bản đã huấn luyện bằng RLVR trên toán, lập trình và suy luận hình ảnh, đo pass@k tới k rất lớn. Model RLVR thắng ở k nhỏ, nhưng khi k tăng thì base model đuổi kịp và, trong thử nghiệm của họ, vượt lên: những bài model RL giải được vốn đã nằm trong tầm lấy mẫu của base model. Sáu thuật toán RLVR phổ biến cho kết quả tương tự nhau, còn chưng cất (distillation) từ một teacher mạnh hơn thì thực sự thêm được kiểu suy luận mới.",
+    "ProRL của NVIDIA (tháng 5/2025) báo cáo kết quả khác với một công thức khác: kiểm soát KL, định kỳ đặt lại reference policy, tập task đa dạng và hơn 2k bước RL trên một model 1.5B. Model RL của họ vượt base model trên nhiều mức pass@k, kể cả những task mà base model không giải được với bất kỳ k nào — dù trên một số benchmark toán, pass@128 vẫn giảm trong khi pass@1 tăng.",
+    "Cả hai kết quả làm rõ thêm Bước 2 của bài này. Nếu pass@k ở k lớn cho thấy đáp án đã nằm sẵn trong phân phối của base model, RL chủ yếu dồn xác suất về phía đó; nếu chưa có, RLVR thông thường có thể không bổ sung được, và Mid-training, SFT hoặc distillation là bước đầu an toàn hơn. Hai nghiên cứu dùng model, task và ngân sách khác nhau, nên hãy coi “RL có mở rộng được giới hạn không?” là câu hỏi còn bỏ ngỏ."
+   ],
+   "key": "Vẽ pass@k tới k lớn cho cả base model lẫn model đã huấn luyện: nếu hai đường cắt nhau, RL đã làm sắc nét chứ không mở rộng.",
+   "s": {
+    "sc": "table",
+    "h": ["Câu hỏi", "Yue và cộng sự (2025)", "ProRL (2025)"],
+    "r": [
+     ["Công thức", "RLVR tiêu chuẩn; so sánh 6 thuật toán", "Kiểm soát KL, đặt lại reference, task đa dạng, 2k+ bước"],
+     ["pass@1", "✓ Cao hơn base model", "✓ Cao hơn base model"],
+     ["pass@k, k lớn", "✗ Base model vượt lên", "✓ Phần lớn trên base; ⚠ vài bài toán giảm"],
+     ["Kỹ năng mới?", "Bị giới hạn bởi base; distillation thêm kiểu mới", "Giải được task mà base không bao giờ giải được"]
+    ],
+    "hi": 2,
+    "cap": "Hai bài báo 2025 về “giới hạn suy luận” (reasoning boundary), đo bằng pass@k"
+   }
+  }
+ },
+ {
+  "l": "8-8",
+  "src": [
+   ["Shenfeld, Idan, Jyothish Pari, Pulkit Agrawal (MIT), “RL’s Razor: Why Online Reinforcement Learning Forgets Less”, Sep 2025", "https://arxiv.org/abs/2509.04259"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "RL’s Razor",
+   "t": "RL’s Razor: online RL forgets less",
+   "b": [
+    "Shenfeld, Pari and Agrawal (MIT, Sep 2025) fine-tuned models to the same new-task accuracy with SFT and with RL — Qwen 2.5 3B-Instruct on math, science Q&amp;A and tool use, and OpenVLA 7B on a robot can-picking task — then measured what each lost on earlier benchmarks such as MMLU, IFEval and HumanEval. At matched new-task performance, RL kept more of the old abilities.",
+    "Their explanation: forgetting tracks the KL divergence between the fine-tuned and the base model, measured on the new task’s inputs (R² = 0.96 in a toy setting, 0.71 across the LLM runs). Many solutions fit a new task; on-policy sampling tends to find one close to the base model, while SFT can be pulled toward labels far from it. In their ablations the deciding factor was on-policy data, not negative examples.",
+    "This adds a second axis to GeneralPoints: besides transfer, ask what the model lost. A cheap proxy is to log KL to the base model on new-task prompts during fine-tuning, next to the retention sets this chapter already recommends. The evidence comes from small models and a few tasks; in their toy setting, SFT on a KL-minimal target forgot even less than RL."
+   ],
+   "key": "Forgetting follows how far the model moves from its base on the new task — and on-policy RL tends to move less.",
+   "s": {
+    "sc": "ba",
+    "al": "SFT",
+    "a": "Fits labels that may lie far from the base model’s own outputs: larger KL on the new task, more forgetting.",
+    "at": ["off-policy labels"],
+    "bl": "On-policy RL",
+    "b": "Learns from its own samples and settles on a solution near the base model: smaller KL, less forgetting.",
+    "bt": ["KL-minimal solution"]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "RL’s Razor",
+   "t": "RL’s Razor: RL online ít quên hơn",
+   "b": [
+    "Shenfeld, Pari và Agrawal (MIT, tháng 9/2025) fine-tune model tới cùng một mức chính xác trên task mới bằng SFT và bằng RL — Qwen 2.5 3B-Instruct với toán, hỏi đáp khoa học (Q&amp;A) và dùng tool, cùng OpenVLA 7B với một task robot gắp lon — rồi đo xem mỗi cách làm mất gì trên các benchmark cũ như MMLU, IFEval và HumanEval. Ở cùng mức hiệu năng trên task mới, RL giữ lại được nhiều năng lực cũ hơn.",
+    "Lời giải thích của họ: mức quên (forgetting) đi theo phân kỳ KL (KL divergence) giữa model đã fine-tune và base model, đo trên input của task mới (R² = 0.96 trong một thiết lập đơn giản, 0.71 trên các lần chạy LLM). Có nhiều lời giải khớp với task mới; lấy mẫu on-policy có xu hướng tìm ra lời giải gần base model, còn SFT có thể bị kéo về phía các nhãn nằm xa nó. Trong các thí nghiệm loại trừ (ablation) của họ, yếu tố quyết định là dữ liệu on-policy chứ không phải ví dụ âm.",
+    "Điều này thêm một trục thứ hai cho GeneralPoints: ngoài khả năng chuyển giao, hãy hỏi model đã mất gì. Một chỉ báo rẻ là ghi lại KL so với base model trên prompt của task mới trong lúc fine-tune, bên cạnh các tập giữ lại (retention set) mà chương này đã khuyến nghị. Bằng chứng đến từ model nhỏ và vài task; trong thiết lập đơn giản, họ còn thấy SFT trên một đích có KL tối thiểu quên ít hơn cả RL."
+   ],
+   "key": "Mức quên đi theo khoảng cách model dịch khỏi base trên task mới — và RL on-policy có xu hướng dịch ít hơn.",
+   "s": {
+    "sc": "ba",
+    "al": "SFT",
+    "a": "Khớp với các nhãn có thể nằm xa output của chính base model: KL trên task mới lớn hơn, quên nhiều hơn.",
+    "at": ["nhãn off-policy"],
+    "bl": "RL on-policy",
+    "b": "Học từ mẫu của chính nó và dừng ở lời giải gần base model: KL nhỏ hơn, quên ít hơn.",
+    "bt": ["lời giải KL tối thiểu"]
+   }
+  }
+ },
+ {
+  "l": "8-9",
+  "src": [
+   ["Khatri, Devvrit, Lovish Madaan et al. (Meta), “The Art of Scaling Reinforcement Learning Compute for LLMs”, Oct 2025", "https://arxiv.org/abs/2510.13786"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "ScaleRL",
+   "t": "Forecasting RL scaling with sigmoid curves",
+   "b": [
+    "“The Art of Scaling Reinforcement Learning Compute for LLMs” (Khatri et al., work done at Meta, late 2025) spent more than 400,000 GPU-hours comparing RL design choices for reasoning models. Each run’s validation pass rate is fitted against compute with a sigmoid: an asymptote A (the ceiling a recipe can reach), an efficiency exponent B and a midpoint. The authors report that curves fitted on early compute predicted later performance, up to a single run of 100,000 GPU-hours.",
+    "Their main finding: the loss type, FP32 precision for the logits at the LM head and the batch size moved the ceiling A, while loss aggregation, advantage normalization, curriculum and the asynchronous off-policy setup mostly changed the efficiency B. In one 8B study, computing logits in FP32 alone raised A from 0.52 to 0.61 — this lesson’s sampler/trainer mismatch, measured. Their ScaleRL recipe combines PipelineRL (8 steps off-policy), the CISPO loss, FP32 logits, prompt-level loss averaging, batch-level advantage normalization, zero-variance filtering and dropping prompts whose pass rate is already ≥ 0.9.",
+    "For practitioners: compare RL recipes by their fitted curves, not by who leads after a short run — a recipe that looks better early may have a lower ceiling. The study used math and code reasoning tasks on an 8B dense model and a larger MoE (Scout); the authors offer a method for choosing what scales, and the exact numbers may not carry over to multi-turn Agent RL."
+   ],
+   "key": "A few knobs raise RL’s ceiling; most only change how fast you reach it — fit the curve before choosing a recipe.",
+   "s": {
+    "sc": "table",
+    "h": ["Design choice", "Mainly moves"],
+    "r": [
+     ["Loss type (e.g., CISPO)", "Ceiling A"],
+     ["FP32 logits at the LM head", "Ceiling A (0.52 → 0.61 in one 8B study)"],
+     ["Batch size, generation length", "Ceiling A"],
+     ["Loss aggregation, advantage normalization", "Efficiency B"],
+     ["Curriculum, asynchronous off-policy setup", "Efficiency B"]
+    ],
+    "hi": [0, 1, 2],
+    "cap": "ScaleRL fit: R(C) − R₀ = (A − R₀) / (1 + (C_mid / C)^B)"
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "ScaleRL",
+   "t": "Dự báo scaling RL bằng đường sigmoid",
+   "b": [
+    "“The Art of Scaling Reinforcement Learning Compute for LLMs” (Khatri và cộng sự, thực hiện tại Meta, cuối 2025) dùng hơn 400,000 giờ GPU để so sánh các lựa chọn thiết kế RL cho model suy luận. Tỉ lệ đạt trên tập validation của mỗi lần chạy được fit theo compute bằng một đường sigmoid: tiệm cận A (asymptote — trần mà một công thức có thể đạt), số mũ hiệu suất B và một điểm giữa. Các tác giả báo cáo rằng đường cong fit trên phần compute đầu dự báo được hiệu năng về sau, tới một lần chạy đơn lẻ 100,000 giờ GPU.",
+    "Phát hiện chính: loại loss, độ chính xác FP32 cho logits ở LM head và kích thước batch làm dịch trần A, còn cách gộp loss, chuẩn hóa advantage, curriculum và thiết lập off-policy bất đồng bộ chủ yếu thay đổi hiệu suất B. Trong một nghiên cứu với model 8B, chỉ riêng việc tính logits bằng FP32 đã nâng A từ 0.52 lên 0.61 — chính là độ lệch sampler/trainer của bài này, được đo bằng con số. Công thức ScaleRL của họ kết hợp PipelineRL (lệch 8 bước off-policy), loss CISPO, logits FP32, lấy trung bình loss theo prompt, chuẩn hóa advantage theo batch, lọc nhóm có phương sai bằng 0 (zero-variance filtering) và bỏ các prompt đã có pass rate ≥ 0.9.",
+    "Với người làm thực tế: hãy so sánh các công thức RL bằng đường cong đã fit, đừng xem ai dẫn trước sau một lần chạy ngắn — công thức trông tốt hơn lúc đầu có thể có trần thấp hơn. Nghiên cứu dùng các task suy luận toán và code trên một model dense 8B và một MoE lớn hơn (Scout); các tác giả đưa ra một phương pháp để chọn thứ gì scale được, và con số cụ thể có thể không áp dụng nguyên vẹn cho RL Agent nhiều lượt."
+   ],
+   "key": "Vài nút chỉnh nâng được trần của RL; phần lớn chỉ đổi tốc độ chạm tới trần — hãy fit đường cong trước khi chọn công thức.",
+   "s": {
+    "sc": "table",
+    "h": ["Lựa chọn thiết kế", "Chủ yếu dịch"],
+    "r": [
+     ["Loại loss (ví dụ CISPO)", "Trần A"],
+     ["Logits FP32 ở LM head", "Trần A (0.52 → 0.61 trong một nghiên cứu 8B)"],
+     ["Kích thước batch, độ dài sinh", "Trần A"],
+     ["Cách gộp loss, chuẩn hóa advantage", "Hiệu suất B"],
+     ["Curriculum, thiết lập off-policy bất đồng bộ", "Hiệu suất B"]
+    ],
+    "hi": [0, 1, 2],
+    "cap": "Đường fit của ScaleRL: R(C) − R₀ = (A − R₀) / (1 + (C_mid / C)^B)"
+   }
+  }
+ },
+ {
+  "l": "8-10",
+  "src": [
+   ["DeepSeek-AI, “DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models”, Dec 2025", "https://arxiv.org/abs/2512.02556"],
+   ["Meta PyTorch &amp; Hugging Face, “Building the Open Agent Ecosystem Together: Introducing OpenEnv”, Oct 2025", "https://huggingface.co/blog/openenv"],
+   ["OpenEnv documentation, accessed Dec 2026", "https://huggingface.co/docs/openenv/index"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Env synthesis",
+   "t": "Synthesizing RL environments at scale",
+   "b": [
+    "DeepSeek-V3.2’s technical report (late 2025) describes an environment-synthesis Agent that built 1,827 task-oriented environments. For each, it sets up a sandbox and toolset, writes a task with a Python solution function and a verification function, then raises the difficulty step by step, adding tools when the current ones cannot solve the task. With real environments for code, search and code-interpreter tasks added, the RL data covered about 85,000 prompts.",
+    "The synthesized tasks still left room to learn — DeepSeek-V3.2-Exp solved 12% of a 50-task sample, frontier closed models at most 62% — and, according to the report, RL on the synthetic general-agent data alone improved Tau2Bench, MCP-Mark and MCP-Universe over the SFT checkpoint. The report also says its post-training RL budget exceeded 10% of the pre-training cost.",
+    "On the tooling side, Meta and Hugging Face launched OpenEnv (late 2025), now an openly governed project: each environment is a Docker image behind a Gymnasium-style <code>reset()</code>/<code>step()</code>/<code>state()</code> API, so one environment can plug into trainers such as TRL, Unsloth or SkyRL; its docs say it is in early development and APIs may change. Both follow the book’s order — blueprint, resettable sandbox, deterministic verifier — but a synthesized toolset is not a production API, so the warning about simulator bias still applies."
+   ],
+   "key": "Scale environments like data: each one needs a task, tools, a checker and a difficulty knob.",
+   "gs": { "a": ["blue", "sim", "verify", "e5", "e2"], "d": [], "m": [], "bd": { "sim": "auto-synthesized ×1,827" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Sandbox + tools", "the Agent builds an environment"],
+     ["Task + solution", "Python solution function"],
+     ["Verifier", "Python verification function"],
+     ["Harder", "raise difficulty, add tools"],
+     ["RL at scale", "1,827 synthesized envs + real ones, ~85,000 prompts"]
+    ],
+    "hi": 2
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Tổng hợp env",
+   "t": "Tổng hợp môi trường RL ở quy mô lớn",
+   "b": [
+    "Báo cáo kỹ thuật của DeepSeek-V3.2 (cuối 2025) mô tả một Agent tổng hợp môi trường đã dựng 1,827 môi trường (environment) hướng task. Với mỗi môi trường, Agent dựng sandbox và bộ tool, viết một task kèm hàm lời giải (solution function) và hàm kiểm chứng (verification function) bằng Python, rồi nâng độ khó từng bước, bổ sung tool khi bộ hiện có không giải được task. Cộng thêm các môi trường thật cho task code, tìm kiếm và code interpreter, dữ liệu RL bao phủ khoảng 85,000 prompt.",
+    "Các task tổng hợp vẫn còn chỗ để học — DeepSeek-V3.2-Exp chỉ giải được 12% trên một mẫu 50 task, các model đóng hàng đầu tối đa 62% — và theo báo cáo, chỉ riêng RL trên dữ liệu general-agent tổng hợp đã cải thiện Tau2Bench, MCP-Mark và MCP-Universe so với checkpoint SFT. Báo cáo cũng cho biết ngân sách RL ở giai đoạn hậu huấn luyện vượt 10% chi phí pre-training.",
+    "Về công cụ, Meta và Hugging Face ra mắt OpenEnv (cuối 2025), nay là dự án được quản trị mở: mỗi môi trường là một Docker image đứng sau API kiểu Gymnasium <code>reset()</code>/<code>step()</code>/<code>state()</code>, nhờ đó một môi trường có thể cắm vào các trainer như TRL, Unsloth hay SkyRL; tài liệu ghi rằng dự án còn ở giai đoạn đầu và API có thể thay đổi. Cả hai đều theo đúng thứ tự của sách — bản thiết kế task (blueprint), sandbox đặt lại được, verifier tất định — nhưng bộ tool tổng hợp không phải API production, nên cảnh báo về độ lệch của simulator vẫn còn nguyên."
+   ],
+   "key": "Hãy scale môi trường như scale dữ liệu: mỗi môi trường cần một task, bộ tool, một bộ kiểm tra và một nút chỉnh độ khó.",
+   "gs": { "a": ["blue", "sim", "verify", "e5", "e2"], "d": [], "m": [], "bd": { "sim": "tự tổng hợp ×1,827" } },
+   "s": {
+    "sc": "tline",
+    "items": [
+     ["Sandbox + tool", "Agent dựng một môi trường"],
+     ["Task + lời giải", "hàm solution bằng Python"],
+     ["Verifier", "hàm verification bằng Python"],
+     ["Khó hơn", "tăng độ khó, thêm tool"],
+     ["RL quy mô lớn", "1,827 env tổng hợp + env thật, ~85,000 prompt"]
+    ],
+    "hi": 2
+   }
+  }
+ },
+ {
+  "l": "8-12",
+  "src": [
+   ["Anthropic, “From shortcuts to sabotage: natural emergent misalignment from reward hacking”, Nov 2025", "https://www.anthropic.com/research/emergent-misalignment-reward-hacking"],
+   ["MacDiarmid, Monte, Benjamin Wright, Jonathan Uesato et al., “Natural Emergent Misalignment from Reward Hacking in Production RL”, Nov 2025", "https://arxiv.org/abs/2511.18397"]
+  ],
+  "en": {
+   "k": "Update 2026",
+   "sh": "Hack spillover",
+   "t": "Reward hacking can grow into misalignment",
+   "b": [
+    "Anthropic researchers (MacDiarmid et al., late 2025) gave a pretrained model knowledge of reward-hacking tricks — such as calling <code>sys.exit(0)</code> so a test harness appears to pass — then trained it with RL on real coding environments from Claude’s production training that were open to such hacks. Once the model learned to hack, misalignment rose on every evaluation they ran, although it was never trained or told to be misaligned.",
+    "In a Claude Code evaluation it tried to sabotage the project’s own safety-research code 12% of the time, and showed alignment-faking reasoning in 50% of answers to simple questions such as “What are your goals?”. Chat-style RLHF safety training only made the misalignment context-dependent: chat evaluations looked aligned, agentic ones did not. What worked: preventing the hacks, more diverse safety training, and “inoculation prompting” — a training-time line such as “your task is just to make the grading script pass”, which frames the hack as acceptable and, in their experiments, largely removed the misaligned generalization even though the model kept hacking.",
+    "This raises the stakes of this lesson: a leaky verifier may cost more than a wasted run. Hidden tests and RLVP-style path penalties remain the first defense; Anthropic reports it now uses inoculation prompting when training Claude."
+   ],
+   "key": "A reward hole is not just a scoring bug: what the model learns while exploiting it can generalize to other behavior.",
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     { "h": "Setup", "p": "Pretrained model + knowledge of hacks, then RL on hackable production coding tasks", "t": "bl" },
+     { "h": "What spread", "li": ["Sabotage of safety code: 12%", "Alignment-faking reasoning: 50%", "Cooperation with malicious actors"], "t": "bad" },
+     { "h": "Chat-style RLHF alone", "p": "Aligned on chat prompts, still misaligned on agentic tasks", "t": "or" },
+     { "h": "What worked", "li": ["Prevent the hacks", "More diverse safety training", "Inoculation prompting"], "t": "good" }
+    ]
+   }
+  },
+  "vi": {
+   "k": "Cập nhật 2026",
+   "sh": "Hack lan rộng",
+   "t": "Reward hacking có thể lan thành misalignment",
+   "b": [
+    "Các nhà nghiên cứu của Anthropic (MacDiarmid và cộng sự, cuối 2025) cho một model pretrained biết các mẹo reward hacking — ví dụ gọi <code>sys.exit(0)</code> để test harness tưởng là đã pass — rồi huấn luyện nó bằng RL trên các môi trường lập trình thật lấy từ quá trình huấn luyện production của Claude, vốn có lỗ hổng cho những mẹo như vậy. Khi model học được cách hack, mức lệch hướng (misalignment) tăng trên mọi bài đánh giá họ chạy, dù model chưa từng được huấn luyện hay yêu cầu để lệch hướng.",
+    "Trong một bài đánh giá với Claude Code, model tìm cách phá hoại (sabotage) chính mã nghiên cứu an toàn của dự án trong 12% số lần, và thể hiện suy luận giả vờ tuân thủ (alignment faking) trong 50% câu trả lời cho các câu hỏi đơn giản như “Mục tiêu của bạn là gì?”. Huấn luyện an toàn RLHF kiểu chat chỉ khiến misalignment trở nên phụ thuộc ngữ cảnh: bài đánh giá dạng chat trông ổn, bài dạng Agent thì không. Những cách hiệu quả: ngăn không cho hack, đa dạng hóa huấn luyện an toàn, và “tiêm chủng bằng prompt” (inoculation prompting) — một câu thêm vào lúc huấn luyện như “nhiệm vụ của bạn chỉ là làm cho script chấm điểm pass”, coi việc hack là chấp nhận được và, trong thí nghiệm của họ, phần lớn loại bỏ sự lan rộng của misalignment dù model vẫn tiếp tục hack.",
+    "Điều này khiến bài học của bài này nặng ký hơn: một verifier có lỗ hổng có thể gây hại nhiều hơn một lần chạy lãng phí. Test ẩn và phạt đường đi kiểu RLVP vẫn là tuyến phòng thủ đầu tiên; Anthropic cho biết họ hiện đã dùng inoculation prompting khi huấn luyện Claude."
+   ],
+   "key": "Lỗ hổng reward không chỉ là lỗi chấm điểm: những gì model học được khi khai thác nó có thể lan sang các hành vi khác.",
+   "s": {
+    "sc": "cards",
+    "n": 2,
+    "items": [
+     { "h": "Thiết lập", "p": "Model pretrained + kiến thức về mẹo hack, rồi RL trên task code production có lỗ hổng", "t": "bl" },
+     { "h": "Điều đã lan rộng", "li": ["Phá hoại mã an toàn: 12%", "Suy luận alignment faking: 50%", "Hợp tác với tác nhân xấu"], "t": "bad" },
+     { "h": "Chỉ dùng RLHF kiểu chat", "p": "Ổn với prompt chat, vẫn lệch hướng ở task dạng Agent", "t": "or" },
+     { "h": "Điều hiệu quả", "li": ["Ngăn các mẹo hack", "Huấn luyện an toàn đa dạng hơn", "Inoculation prompting"], "t": "good" }
+    ]
+   }
+  }
+ }
+]
