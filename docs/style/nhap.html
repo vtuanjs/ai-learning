@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>style</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ba hình tĩnh cho phong cách của kênh. Chạy: node docs/style/ve.mjs
+import { THREE, studio, phong } from '/brand/sculpt.js';
+import { CON } from '/brand/mascots.js';
+import { MAU, dat, the, ban, tuongDoNghe, tu, banXoay, cucDat, daoNan } from '/brand/workshop.js';
+for (const [n, f] of [['AMC Sans', 'Inter.ttf'], ['AMC Mono', 'JetBrainsMono.ttf'], ['AMC Title', 'Baloo2.ttf']]) document.fonts.add(await new FontFace(n, `url(/brand/fonts/${f})`, { weight: '100 900' }).load());
+const W = studio(), { scene } = W; const nen = phong(MAU.tuong, { w: 60, z: -2.5, r: 1.2 }); nen.position.y = -.34; scene.add(nen);
+// Thẻ kê nghiêng về phía người xem cho dễ đọc, có một nêm đất phía sau
+const NGHIENG = .5, nam = (g, o, x, z, xoay = 0) => { const q = new THREE.Group(); dat(q, o, [0, Math.sin(NGHIENG) * .5 + .03, 0], [NGHIENG - Math.PI / 2, 0, 0]); for (const s of [-1, 1]) dat(q, cucDat(.17, MAU.nguCanh), [s * .42, 0, -.3]); return dat(g, q, [x, 0, z], [0, xoay, 0]); };
+const chup = (dung, may) => { const g = new THREE.Group(); scene.add(g); try { dung(g); return W.shoot(1920, 1080, { n: 72, span: 6.5, ...may }); } finally { scene.remove(g); } };
+const S = 'AMC Sans', M = 'AMC Mono', T = 'AMC Title';
+const chuPhang = (x, s, X, Y, f, col = MAU.muc, al = 'left') => { x.font = f; x.fillStyle = col; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(s, X, Y); }, o = (x, X, Y, w, h, r, col) => { x.fillStyle = col; x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); };
+const nhan = (x, s, col) => { x.font = `800 24px "${M}"`; const w = x.measureText(s).width; o(x, 54, 48, w + 44, 50, 14, col); chuPhang(x, s, 76, 74, x.font, '#fff'); };
+window.VE = {
+  '1-xuong.jpg'() {
+    const c = chup(g => {
+      dat(g, ban(), [0, 0, 2.1]); dat(g, CON.vet({ canh: 'xuoi' }), [0, 0, -.45], [0, 0, 0], .95);
+      nam(g, the('RULES', ['Think step by step,', 'use the tools']), -1.72, 1.75, .1); nam(g, the('QUESTION', ['Total in dollars?', 'Do not estimate.']), 0, 1.86); nam(g, the('TOOL RESULT', ['€2,100,000 =', '$2,282,608.70']), 1.72, 1.75, -.1);
+      dat(g, tuongDoNghe(), [3.2, 1.72, -2.1], [0, -.12, 0], 1); dat(g, tu(), [-3.25, 0, -.95], [0, .3, 0], .98);
+    }, { pos: [0, 4.9, 12.4], look: [0, 1.02, 0], fov: 23.5 });
+    nhan(c.getContext('2d'), 'DRAWING', MAU.boNho); return c;
+  },
+  '2-bang-phang.jpg'() {
+    const c = chup(g => { dat(g, ban(), [0, 0, 2.1]); dat(g, CON.vet({ canh: 'chi' }), [-3.05, 0, .3], [0, .22, 0], .92); }, { pos: [0, 3.0, 13], look: [0, 1.3, 0], fov: 21 }), x = c.getContext('2d');
+    nhan(x, 'REAL RUN · Kimi K3 · 25 Aug 2026', MAU.toolDam); x.save(); x.shadowColor = 'rgba(70,45,20,.28)'; x.shadowBlur = 44; x.shadowOffsetY = 16; o(x, 664, 150, 1190, 770, 34, MAU.giay); x.restore();
+    chuPhang(x, 'We took away one part at a time', 722, 216, `800 48px "${T}"`);
+    // Số lần gọi và vị trí các lần lặp lại lấy từ file bằng chứng của Thí nghiệm 1-1 (repo bojieli/ai-agent-book)
+    const R = [['Everything in place', 4, [], 'correct', 1], ['No past reasoning', 4, [], 'still correct', 1], ['No history', 15, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'out of rounds', 2], ['No tool results', 9, [3], 'out of rounds', 2], ['No tools', 0, [], 'said it could not', 0]];
+    R.forEach(([n, k, lap, kq, dung], i) => { const y = 312 + i * 104; chuPhang(x, n, 722, y, `700 34px "${S}"`); for (let j = 0; j < k; j++) o(x, 1080 + j * 31, y - 22, 23, 44, 7, lap.includes(j) ? '#E9B9AC' : MAU.tool); if (!k) chuPhang(x, '0 calls', 1080, y, `500 29px "${S}"`, '#6B6475'); chuPhang(x, kq, 1812, y, `700 30px "${S}"`, ['#5C5466', MAU.toolDam, MAU.hong][dung], 'right'); });
+    o(x, 722, 846, 23, 36, 7, MAU.tool); chuPhang(x, 'tool call', 758, 865, `600 27px "${S}"`, '#5C5466'); o(x, 910, 846, 23, 36, 7, '#E9B9AC'); chuPhang(x, 'same call again', 946, 865, `600 27px "${S}"`, '#5C5466'); return c;
+  },
+  '3-huan-luyen.jpg'() {
+    const c = chup(g => {
+      dat(g, ban(), [0, 0, 2.1]); dat(g, CON.vet({ canh: 'xuoi' }), [-2.35, 0, -.8], [0, .1, 0], .88); nam(g, the('RULES', ['Answer in', 'Korean']), -3.15, 1.95, .08); nam(g, the('EXAMPLE', ['안녕하세요']), -1.55, 2.0, -.05);
+      dat(g, banXoay(), [2.35, 0, .1]); dat(g, CON.vet({ canh: 'xuoi' }), [2.35, .28, .1], [0, -.12, 0], .8);
+      for (const [x, z, r, a] of [[3.95, 1.15, .24, .4], [4.3, .5, .17, 1.4], [.72, 1.35, .19, 2.2], [1.05, 1.85, .12, .9]]) dat(g, cucDat(r), [x, 0, z], [0, a, 0]);
+      dat(g, daoNan(), [3.25, .08, 1.95], [Math.PI / 2, 0, 1.2], .95);
+    }, { pos: [0, 4.2, 12.8], look: [0, 1.28, 0], fov: 23 }), x = c.getContext('2d');
+    nhan(x, 'DRAWING', MAU.boNho); for (const [s, X, col] of [['Context changes the desk', 500, '#2F62BF'], ['Training changes the clay', 1420, '#9A6209']]) { x.font = `800 46px "${T}"`; const w = x.measureText(s).width; o(x, X - w / 2 - 34, 130, w + 68, 80, 22, MAU.giay); chuPhang(x, s, X, 174, x.font, col, 'center'); } return c;
+  },
+};
+window.READY = true;
+</script></body></html>

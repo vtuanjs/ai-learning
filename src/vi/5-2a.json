@@ -6,7 +6,7 @@
  "min": 14,
  "lv": "Trung cấp",
  "pg": "175-179",
- "chips": [["Hướng áp dụng","6"],["Mục tiêu K&K",">90%"],["Quy tắc chính sách","5"],["Tầng bảo vệ","3"]],
+ "chips": [["Hướng áp dụng","6"],["K&K: trực tiếp vs code", "63 vs 33 trên 84"],["Quy tắc chính sách","5"],["Tầng bảo vệ","3"]],
  "learn": ["Năng lực meta là gì và sáu hướng, từ trong ra ngoài, mà việc sinh code được áp dụng","Vì sao LLM nên hình thức hóa bài toán cho trình thông dịch, engine ký hiệu và solver","Sức mạnh của model và độ dày của harness đánh đổi với nhau thế nào","Vì sao quy tắc bằng ngôn ngữ tự nhiên và quy tắc được mã hóa bổ sung cho nhau","Bảo vệ ba tầng: quy tắc trong prompt, tham số checklist, kiểm tra phía server trên dữ liệu gốc (ground truth)"],
  "gt": {
   "n": {
@@ -80,8 +80,8 @@
    "sh": "Thí nghiệm",
    "t": "Thí nghiệm: AIME và Knights &amp; Knaves",
    "p": "Giao cấu trúc hình thức cho solver có thực sự thắng chain-of-thought ở các bài khó không?",
-   "b": ["Thí nghiệm 5-3: một sandbox Python với sympy (ký hiệu: giải tích, phương trình), scipy (tối ưu hóa) và numpy (ma trận). Với các bài kiểu AIME, suy luận có code hỗ trợ được kỳ vọng thắng rõ rệt chain-of-thought thuần.","Thí nghiệm 5-4: thư viện python-constraint. Câu đố Knights and Knaves được chuyển thành các biến (danh tính của từng người trên đảo) cộng các ràng buộc (“hiệp sĩ luôn nói thật”); solver tìm ra một phép gán thỏa mãn. Trên bộ dữ liệu K&amp;K Puzzle, mục tiêu là độ chính xác trên 90%."],
-   "cv": [null,">90%",null,null],
+   "b": ["Thí nghiệm 5-3: một sandbox Python với sympy (ký hiệu: giải tích, phương trình), scipy (tối ưu hóa) và numpy (ma trận). Trên 30 bài của AIME 2024, cùng một model Doubao giải đúng 11 bài khi suy luận trực tiếp và 16 bài khi có code.","Thí nghiệm 5-4: thư viện python-constraint. Câu đố Knights and Knaves được chuyển thành các biến (danh tính của từng người trên đảo) cộng các ràng buộc (“hiệp sĩ luôn nói thật”); solver tìm ra một phép gán thỏa mãn. Trên 84 câu đố K&amp;K, kết quả đảo ngược: suy luận trực tiếp đúng 63, có code đúng 33. Ở một câu, model viết một mệnh đề tương đương mà Python không parse được, sửa xong ở lệnh gọi tool thứ tám, rồi vẫn nộp câu trả lời rỗng."],
+   "cv": [null,"63 vs 33",null,null],
    "gs": {
     "a": ["interp","e_interp_back","llm"],
     "d": [],
@@ -95,15 +95,15 @@
    "sh": "Đánh đổi",
    "t": "Model và harness đánh đổi lẫn nhau",
    "p": "Một model mạnh có thể chẳng được lợi gì từ code, vậy harness thêm vào có luôn đáng không?",
-   "b": ["Thí nghiệm 5-4 cố ý dùng một model yếu hơn. Không có code, nó thường xuyên sai, và code hỗ trợ nâng độ chính xác lên rõ rệt. Một model suy luận mạnh thường tự giải được mọi câu đố, nên lợi ích từ code tiến gần về không.","Harness nên dày tới đâu tùy vào việc ranh giới năng lực của model nằm ở đâu. Cùng một harness, đi với các model mạnh yếu khác nhau, có thể dẫn tới những kết luận trái ngược."],
-   "key": "Model mạnh → harness mỏng hơn. Model yếu → giao phần suy luận then chốt cho code và solver.",
+   "b": ["Cùng một model được lợi từ code ở AIME (từ 11 lên 16 trên 30) nhưng thiệt ở Knights and Knaves (từ 63 xuống 33 trên 84). Solver tính chính xác, nhưng model vẫn phải dịch đúng đề bài và nộp được kết quả. Một model mạnh vốn tự giải được tác vụ thì có thể chẳng được lợi gì.","Harness nên dày tới đâu tùy vào ranh giới năng lực của model với chính tác vụ đó. Cùng một harness, đi với model khác hoặc dạng bài khác, có thể dẫn tới kết luận trái ngược."],
+   "key": "Độ dày của harness tùy vào model và tác vụ. Hãy đo cả hai cách trước khi thêm code.",
    "gs": {
     "a": ["llm","interp"],
     "d": [],
     "m": [],
-    "bd": {"llm":"yếu vs mạnh"}
+    "bd": {"llm":"cùng model, hai cách"}
    },
-   "s": {"sc":"cards","n":2,"items":[{"h":"Model yếu hơn","li":["Không có code thì thường xuyên sai","Code nâng độ chính xác lên rõ rệt","Harness dày hơn: giao phần suy luận then chốt cho code và solver"],"t":"or"},{"h":"Model suy luận mạnh","li":["Thường tự giải được mọi câu đố","Lợi ích từ code tiến gần về không","Harness mỏng hơn"],"t":"good"}]}
+   "s": {"sc":"cards","n":2,"items":[{"h": "AIME 2024 (TN 5-3)", "li": ["Suy luận trực tiếp: 11 trên 30", "Có code: 16 trên 30", "Phần tính chính xác giao cho interpreter"], "t": "good"},{"h": "Knights and Knaves (TN 5-4)", "li": ["Suy luận trực tiếp: 63 trên 84", "Có code: 33 trên 84", "Một câu: sửa xong chương trình, không nộp đáp án"], "t": "or"}]}
   },
   {
    "k": "Bẫy",
@@ -193,7 +193,7 @@
    "s": {
     "sc": "table",
     "h": ["Vấn đề","Kỹ thuật / giải pháp"],
-    "r": [["Suy luận bằng lời tính sai","LLM viết code; interpreter tính toán"],["Engine ký hiệu hỏng khi đổi cách nói","LLM hình thức hóa; solver thực thi"],["Code có luôn đáng không?","Độ dày harness tùy vào model"],["Quy tắc bằng lời thì mơ hồ","Mã hóa quy tắc: chạy được hoặc ném lỗi"],["Sai lầm không thể đảo ngược","Code gác cổng ở các quyết định then chốt"],["Model bỏ qua bước kiểm tra chính sách","Tham số checklist trong tool"],["Dữ kiện do model điền có thể bị làm giả","Kiểm tra phía server trên dữ liệu gốc của DB"]]
+    "r": [["Suy luận bằng lời tính sai","LLM viết code; interpreter tính toán"],["Engine ký hiệu hỏng khi đổi cách nói","LLM hình thức hóa; solver thực thi"],["Code có luôn đáng không?","Độ dày harness tùy vào model và tác vụ"],["Quy tắc bằng lời thì mơ hồ","Mã hóa quy tắc: chạy được hoặc ném lỗi"],["Sai lầm không thể đảo ngược","Code gác cổng ở các quyết định then chốt"],["Model bỏ qua bước kiểm tra chính sách","Tham số checklist trong tool"],["Dữ kiện do model điền có thể bị làm giả","Kiểm tra phía server trên dữ liệu gốc của DB"]]
    }
   }
  ]

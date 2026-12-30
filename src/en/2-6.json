@@ -6,7 +6,7 @@
  "min": 14,
  "lv": "Intermediate",
  "pg": "82-88",
- "chips": [["Call limit per merchant","3"],["Iterations w/ TODO","15 vs 21"],["Error recovery","60→95%"],["Reasoning tokens saved","~10x"]],
+ "chips": [["Call limit per merchant","3"],["Timestamps on vs off", "5/5 vs 3/5"],["Cases per setting", "5"],["Reasoning tokens saved","~10x"]],
  "learn": ["Why in-context learning is retrieval-like and lacks a distillation layer","What goes into a status bar: TODO plan, side-channel info, environment summary","Where to inject it (a user-role message at the tail) and why","Replace vs. persistent append, and the break-even formula","Five practical techniques and the risks of status-bar poisoning"],
  "gt": {
   "n": {
@@ -90,15 +90,15 @@
    "sh": "Exp 2-8",
    "t": "Experiment 2-8: watch the attention",
    "p": "Does a bar really change where the model looks, and does a small model then obey the limit?",
-   "b": ["Xfinity was called 3 times with web searches in between; the user asks 'Can you call them again to follow up?'. Group A (no bar): attention is dispersed with clusters on the three call records; the reasoning tallies raw data. Group B (bar appended): attention concentrates on the bar and reasoning uses the distilled facts.","Qwen3-0.6B in group A often keeps calling; in group B it consistently obeys. Research shows a precomputed bar can bring small open models close to frontier accuracy and can cut reasoning tokens, latency and cost per iteration by roughly an order of magnitude; per-query reasoning becomes roughly constant instead of growing."],
+   "b": ["Xfinity was called 3 times with web searches in between; the user asks 'Can you call them again to follow up?'. Group A (no bar): attention is dispersed with clusters on the three call records; the reasoning tallies raw data. Group B (bar appended): attention concentrates on the bar and reasoning uses the distilled facts.","Qwen3-0.6B ran three times per group. Group A explicitly refused to call again twice, and the third output was classified as “other”; group B refused all three times. Neither group broke the rule. Research shows a precomputed bar can bring small open models close to frontier accuracy and can cut reasoning tokens, latency and cost per iteration by roughly an order of magnitude; per-query reasoning becomes roughly constant instead of growing."],
    "key": "With a status bar, reasoning cost per step stays roughly flat as context grows.",
    "gs": {
     "a": ["bar","e_bar","llm"],
     "d": [],
     "m": [],
-    "bd": {"llm":"obeys 3/3"}
+    "bd": {"llm":"refuses 3 of 3"}
    },
-   "s": {"sc":"ba","al":"Group A: no status bar","a":"Attention dispersed, clustered on the three call records; reasoning tallies raw data. Qwen3-0.6B often keeps calling.","bl":"Group B: bar appended","b":"Attention concentrates on the bar; reasoning uses the distilled facts. Qwen3-0.6B consistently obeys the limit."}
+   "s": {"sc":"ba","al":"Group A: no status bar","a":"Attention dispersed, clustered on the three call records; reasoning tallies raw data. Qwen3-0.6B refuses in 2 of 3 runs.","bl":"Group B: bar appended","b":"Attention concentrates on the bar; reasoning uses the distilled facts. Qwen3-0.6B refuses in 3 of 3 runs."}
   },
   {
    "k": "Technique",
@@ -157,15 +157,15 @@
    "sh": "Exp 2-9",
    "t": "Experiment 2-9: five techniques",
    "p": "Which status-bar techniques pay off in practice, and by how much?",
-   "b": ["Timestamp tracking ([2025-09-14 10:30:45] prefixes on user/tool messages, never in the system prompt). Tool call counter ('Tool call #3 for read_file': check path, then list directory, then stop and seek alternatives). TODO management (rewrite_todo_list, update_todo_status): 15 iterations on average vs 21 without, fewer missed subtasks.","Detailed error info (type, full args JSON, stack, fix suggestions): recovery rises from 60% to 95%. System state awareness (time, cwd updated after cd, OS for apt vs brew). Combined, they produce an emergent, state-aware assistant, with no fine-tuning and human-readable context."],
-   "cv": [null,"15 vs 21","60→95%",null],
+   "b": ["Timestamp tracking ([2025-09-14 10:30:45] prefixes on user/tool messages, never in the system prompt). Tool call counter ('Tool call #3 for read_file': check path, then list directory, then stop and seek alternatives). TODO management (rewrite_todo_list, update_todo_status) keeps finished and remaining work in one place.","Detailed error info (type, full args JSON, stack, fix suggestions). System state awareness (time, cwd updated after cd, OS for apt vs brew). In the current Kimi K3 run, with only five cases per setting, timestamps and all five combined did better; the counter and system state made no difference; TODO and detailed errors each did one case worse. The earlier figures (15 vs 21 iterations, recovery from 60% to 95%) did not reproduce and were removed."],
+   "cv": [null,"5/5 vs 3/5","5",null],
    "gs": {
     "a": ["counter","todo","envs","bar"],
     "d": [],
     "m": [],
-    "bd": {"todo":"15 vs 21 iters","envs":"cwd, OS, time"}
+    "bd": {"todo":"0/5 vs 1/5","envs":"cwd, OS, time"}
    },
-   "s": {"sc":"table","h":["Technique","What it adds","Effect"],"r":[["Timestamp tracking","[2025-09-14 10:30:45] prefix on user/tool messages","Temporal relationships; never in the system prompt"],["Tool call counter","'Tool call #3 for read_file'","Change strategy after repeated failures"],["TODO management","rewrite_todo_list, update_todo_status","15 iterations on average vs 21; fewer missed subtasks"],["Detailed error info","Type, full args JSON, stack, fix suggestions","Error recovery 60% → 95%"],["System state awareness","Time, cwd (updated after cd), OS","Platform-specific choices: apt vs brew"]],"hi":[2,3]}
+   "s": {"sc":"table","h":["Technique","What it adds","Passed: on vs off"],"r":[["Timestamp tracking","[2025-09-14 10:30:45] prefix on user/tool messages","5 of 5 vs 3 of 5"],["Tool call counter","'Tool call #3 for read_file'","5 of 5 vs 5 of 5"],["TODO management","rewrite_todo_list, update_todo_status","0 of 5 vs 1 of 5"],["Detailed error info","Type, full args JSON, stack, fix suggestions","4 of 5 vs 5 of 5"],["System state awareness","Time, cwd (updated after cd), OS","5 of 5 vs 5 of 5"]],"hi":0}
   },
   {
    "k": "Pitfall",
@@ -186,7 +186,7 @@
    "k": "Summary",
    "sh": "Recap",
    "t": "Recap: a phone status bar for the model",
-   "b": ["Attention retrieves but doesn't aggregate. The status bar supplies the missing distillation: counters, TODO plan, side-channel info and environment state, computed by code and appended as a tail user message.","Choose replace vs append by the break-even formula, combine techniques for emergent robustness, and guard against poisoning and over-deleting raw context."],
+   "b": ["Attention retrieves but doesn't aggregate. The status bar supplies the missing distillation: counters, TODO plan, side-channel info and environment state, computed by code and appended as a tail user message.","Choose replace vs append by the break-even formula, test each technique on your own tasks, and guard against poisoning and over-deleting raw context."],
    "gs": {
     "a": ["traj","counter","todo","envs","bar","llm","prefix"],
     "d": [],

@@ -24,9 +24,9 @@
   },
   {
    "q": "Một kỹ sư thêm 'Current time: {{now}}' vào system prompt. Điều gì xảy ra?",
-   "o": ["Chat Template từ chối request sai định dạng","Không gì thay đổi; model bỏ qua dòng đó","Prefix đổi ở mỗi lần gọi, nên prompt cache hỏng","Độ chính xác gọi tool giảm khoảng 45 phần trăm"],
+   "o": ["Chat Template từ chối request sai định dạng","Không gì thay đổi; model bỏ qua dòng đó","Prefix đổi ở mỗi lần gọi, nên prompt cache hỏng","Model bắt đầu gọi sai tool"],
    "a": 2,
-   "e": "Trong sự cố, TTFT tăng từ 0.5 s lên 3-5 s và hóa đơn gần như gấp đôi; dữ liệu động nên được nối vào cuối."
+   "e": "Đầu vào khác đi kể từ timestamp, nên mọi thứ phía sau phải tính lại; dữ liệu động nên được nối vào cuối."
   },
   {
    "q": "Trong thiết kế ranh giới cache của Claude Code, 3 điều kiện runtime nhị phân đặt trước ranh giới tạo ra bao nhiêu biến thể khóa cache?",
@@ -35,10 +35,10 @@
    "e": "N điều kiện nhị phân tạo ra 2^N biến thể: 2×2×2 = 8, nên các phần tử động phải nằm sau ranh giới."
   },
   {
-   "q": "Trong thí nghiệm ablation trên Tau-Bench, thay đổi nào gây hại nhiều nhất cho tỉ lệ thành công?",
-   "o": ["Thêm vài ví dụ few-shot vào prompt","Làm phẳng quy trình có thứ tự thành các quy tắc rời rạc","Chuyển sang giọng thân mật, dùng nhiều emoji","Bọc mọi phần của prompt trong thẻ XML"],
+   "q": "Trong lượt chạy hiện tại của sách, thí nghiệm ablation mười tác vụ trên τ-bench (Thí nghiệm 2-4) cho thấy gì?",
+   "o": ["Giọng thân mật làm hỏng gần hết các tác vụ", "Mọi nhóm đều đạt từ 6 đến 9 trên mười tác vụ", "Bỏ mô tả tool làm hỏng mọi tác vụ", "Quy tắc xáo trộn chỉ đạt 2 tác vụ"],
    "a": 1,
-   "e": "Quy tắc lộn xộn làm tỉ lệ thành công giảm hơn 30%; giọng điệu ảnh hưởng hạn chế; bỏ mô tả tool làm lỗi gọi tool tăng 45%."
+   "e": "Baseline 7, hai giọng điệu 6 và 9, quy tắc xáo trộn 8, bỏ mô tả tool 9, gộp nhiều thay đổi 8. Kết quả quá sát nhau, trên quá ít tác vụ, để xếp hạng các yếu tố. Các con số cũ >30% và +45% chạy lại không ra và đã bị bỏ."
   },
   {
    "q": "Agent Status Bar nên được chèn ở đâu và bằng cách nào?",
@@ -47,10 +47,10 @@
    "e": "Nối vào cuối giữ nguyên prefix đã cache và đặt trạng thái ở nơi nhận được nhiều attention nhất."
   },
   {
-   "q": "Trong Thí nghiệm 2-10, chiến lược nào dùng ít token nhất mà vẫn thành công?",
+   "q": "Trong Thí nghiệm 2-10, chiến lược nào hoàn thành với ít token của Agent chính nhất?",
    "o": ["Nén theo ngữ cảnh","Tóm tắt gộp","Cửa sổ thích ứng","Tóm tắt riêng lẻ"],
    "a": 0,
-   "e": "Nén theo ngữ cảnh dùng 40,157 token trong 7 vòng (tỉ lệ ~3.0%), ít hơn 76% token so với không nén."
+   "e": "Nén theo ngữ cảnh dùng 40,157 token cộng dồn trong 7 vòng (tỉ lệ ~3.0%). Chưa tính các lệnh gọi riêng để viết bản tóm tắt."
   },
   {
    "q": "“Suy thoái ngữ cảnh” (context rot) là gì?",
@@ -65,7 +65,7 @@
    "e": "Một danh mục nhỏ luôn hiển thị (~300 token) giúp Agent quyết định mức liên quan trước khi nạp bất kỳ phần thân nào."
   }
  ],
- "thought": ["Cửa sổ trượt gây ra các lệnh gọi tool lặp lại, nhưng giữ toàn bộ lịch sử thì ngữ cảnh tăng không giới hạn. Hãy thiết kế một chiến lược tránh mất thông tin, kiểm soát độ dài và giữ nguyên prefix của KV Cache.","Template của Qwen3 chỉ giữ phần suy luận nằm sau tin nhắn user thực sự cuối cùng. Bạn sẽ xử lý các vòng ReAct có hàng trăm lệnh gọi tool thế nào? So sánh DeepSeek R1 (bỏ toàn bộ suy luận) với V4 (gửi lại toàn bộ reasoning_content): ưu, nhược điểm, và sự đảo chiều này cho thấy điều gì?","Nén theo ngữ cảnh rút ~148K ký tự xuống ~2,000. Điều này có gây nguy cơ mất thông tin không thể khôi phục không, và bạn sẽ xử lý thế nào?","Nếu chính thanh trạng thái bị sai (ví dụ bộ đếm tool có bug), Agent có thể hành động gây hại dựa trên nó. Làm sao giảm thiểu vấn đề độ tin cậy của meta-thông tin này?","Prompt lộn xộn làm tỉ lệ thành công giảm hơn 30%, nhưng system prompt lại được nhiều người sửa qua thời gian. Những thực hành kỹ thuật nào giữ cho chúng không xuống cấp?","Nếu học trong ngữ cảnh về bản chất là truy xuất chứ không phải suy luận, các chiến lược chỉ đơn thuần thêm thông tin vào ngữ cảnh cần được đánh giá lại. Nên vượt qua giới hạn này thế nào?","Skills chỉ được nạp khi Agent đánh giá là cần, nhưng một model không biết mình không biết gì thì không thể kích hoạt chúng. Làm sao giải quyết vấn đề siêu nhận thức (metacognition) này?","Sau khi nạp chỉ dẫn từ SKILL.md, các thao tác tiếp theo có tuân theo chúng một cách đáng tin cậy không? Các model khác nhau thế nào về mức hỗ trợ mẫu Skills?","Với nhiều tool và một bộ tool thay đổi thường xuyên, bạn sẽ thiết kế bố cục ngữ cảnh thế nào để tối đa hóa tỉ lệ cache hit?"],
+ "thought": ["Cửa sổ trượt gây ra các lệnh gọi tool lặp lại, nhưng giữ toàn bộ lịch sử thì ngữ cảnh tăng không giới hạn. Hãy thiết kế một chiến lược tránh mất thông tin, kiểm soát độ dài và giữ nguyên prefix của KV Cache.","Template của Qwen3 chỉ giữ phần suy luận nằm sau tin nhắn user thực sự cuối cùng. Bạn sẽ xử lý các vòng ReAct có hàng trăm lệnh gọi tool thế nào? So sánh DeepSeek R1 (bỏ toàn bộ suy luận) với V4 (gửi lại toàn bộ reasoning_content): ưu, nhược điểm, và sự đảo chiều này cho thấy điều gì?","Nén theo ngữ cảnh rút ~148K ký tự xuống ~2,000. Điều này có gây nguy cơ mất thông tin không thể khôi phục không, và bạn sẽ xử lý thế nào?","Nếu chính thanh trạng thái bị sai (ví dụ bộ đếm tool có bug), Agent có thể hành động gây hại dựa trên nó. Làm sao giảm thiểu vấn đề độ tin cậy của meta-thông tin này?","System prompt được nhiều người sửa qua thời gian. Những thực hành kỹ thuật nào (quản lý phiên bản, kiểm tra xung đột, tác vụ hồi quy) giữ cho chúng không xuống cấp?","Nếu học trong ngữ cảnh về bản chất là truy xuất chứ không phải suy luận, các chiến lược chỉ đơn thuần thêm thông tin vào ngữ cảnh cần được đánh giá lại. Nên vượt qua giới hạn này thế nào?","Skills chỉ được nạp khi Agent đánh giá là cần, nhưng một model không biết mình không biết gì thì không thể kích hoạt chúng. Làm sao giải quyết vấn đề siêu nhận thức (metacognition) này?","Sau khi nạp chỉ dẫn từ SKILL.md, các thao tác tiếp theo có tuân theo chúng một cách đáng tin cậy không? Các model khác nhau thế nào về mức hỗ trợ mẫu Skills?","Với nhiều tool và một bộ tool thay đổi thường xuyên, bạn sẽ thiết kế bố cục ngữ cảnh thế nào để tối đa hóa tỉ lệ cache hit?"],
  "cards": [
   {
    "f": "Chất lượng ngữ cảnh (context quality) &gt; kích thước model",
@@ -97,7 +97,7 @@
   },
   {
    "f": "SOP thay vì chất đống quy tắc (SOP over rule stacking)",
-   "b": "Prompt có cấu trúc, theo quy trình (XML + Markdown) tránh được mức giảm thành công hơn 30% của quy tắc lộn xộn; quy tắc nghiệp vụ thực thi được tốt hơn quy tắc mơ hồ."
+   "b": "Prompt có cấu trúc, theo quy trình (XML + Markdown) đặt mỗi quy tắc vào đúng bước cần dùng nó; quy tắc nghiệp vụ thực thi được tốt hơn quy tắc mơ hồ."
   },
   {
    "f": "Phòng thủ injection (injection defense)",
@@ -113,7 +113,7 @@
   },
   {
    "f": "Nén thông minh, hoặc cô lập",
-   "b": "Nén theo lô, theo ngữ cảnh khi gần ngưỡng (ít hơn 76% token); giữ lại quyết định, ràng buộc, thất bại, nguồn; giao việc khám phá nhiều nhiễu cho sub-agent."
+   "b": "Nén theo lô, theo ngữ cảnh khi gần ngưỡng (còn ~3% số ký tự trong Thí nghiệm 2-10); giữ lại quyết định, ràng buộc, thất bại, nguồn; giao việc khám phá nhiều nhiễu cho sub-agent."
   }
  ],
  "refs": [

@@ -149,13 +149,13 @@
    "sh": "Exp 3-9",
    "t": "Agentic RAG over conversation history",
    "p": "Can an Agent searching the user's own conversation history handle multi-session questions?",
-   "b": ["Experiment 3-9 treats the user's own conversation history as a knowledge base. It chunks it in fixed windows of about 20 turns and gives the Agent a search_user_memory tool. Level 1 (“What is my checking account number?”) needs one search. On Level 2, multiple_vehicles: “vehicle service appointment” may return only the Honda. In that chat the Agent spots a mention of a Tesla, searches again, and asks: “the Honda Accord scheduled Friday, or the Tesla Model 3 not yet scheduled?”","Its limits: in contradictory_financial_instructions, the wife sets up a transfer, the husband changes the amount and date, and the wife changes it back. The isolated chunks may look like three contradictory instructions. Level 3, linking a new flight to a passport mentioned months ago, can't be done by retrieving fragments."],
+   "b": ["Experiment 3-9 treats the user's own conversation history as a knowledge base. In the current run each chunk holds eight turns, overlapping by two, and the Agent gets a search_user_memory tool. Level 1 (“What is my checking account number?”) can be answered by searching for one explicit field. On Level 2, multiple_vehicles, the Agent should notice the user's Tesla, search again, and ask which car is meant. In the logged run it searched only once and left the Tesla out. Over all 60 cases this setup passed 47: 19, 15 and 13 on Levels 1, 2 and 3.","Its limits: in contradictory_financial_instructions, the wife sets up a transfer, the husband changes the amount and date, and the wife changes it back. The isolated chunks may look like three contradictory instructions. Level 3, linking a new flight to a passport mentioned months ago, can't be done by retrieving fragments."],
    "key": "The root cause is chunking. Isolated chunks lose the who, when and why needed to rank conflicting facts.",
    "gs": {
     "a": ["agent","idx","e_search","e_topk"],
     "d": [],
     "m": [],
-    "bd": {"idx":"20-turn chunks","agent":"Honda? Tesla?"}
+    "bd": {"idx":"8-turn chunks","agent":"Honda? Tesla?"}
    },
    "s": {"sc":"graph"}
   },

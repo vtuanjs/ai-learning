@@ -149,13 +149,13 @@
    "sh": "Thí nghiệm 3-9",
    "t": "Agentic RAG trên lịch sử hội thoại",
    "p": "Một Agent tìm kiếm trong chính lịch sử hội thoại của người dùng có xử lý được câu hỏi đa phiên không?",
-   "b": ["Thí nghiệm 3-9 coi lịch sử hội thoại của chính người dùng là một cơ sở tri thức. Nó chia lịch sử thành chunk theo cửa sổ cố định khoảng 20 lượt và cho Agent một tool search_user_memory. Cấp 1 (“Số tài khoản thanh toán của tôi là gì?”) chỉ cần một lần tìm. Ở cấp 2, multiple_vehicles: “vehicle service appointment” có thể chỉ trả về chiếc Honda. Trong cuộc chat đó Agent phát hiện có nhắc tới một chiếc Tesla, tìm kiếm lại, và hỏi: “chiếc Honda Accord đã đặt lịch vào thứ Sáu, hay chiếc Tesla Model 3 chưa đặt lịch?”","Giới hạn của nó: trong contradictory_financial_instructions, người vợ thiết lập một lệnh chuyển tiền, người chồng đổi số tiền và ngày, rồi người vợ đổi lại. Các chunk tách rời có thể trông như ba chỉ thị mâu thuẫn nhau. Cấp 3, tức liên kết một chuyến bay mới với hộ chiếu được nhắc tới từ nhiều tháng trước, không thể làm được bằng cách truy xuất các mảnh rời."],
+   "b": ["Thí nghiệm 3-9 coi lịch sử hội thoại của chính người dùng là một cơ sở tri thức. Trong lượt chạy hiện tại, mỗi chunk gồm tám lượt, gối nhau hai lượt, và Agent có một tool search_user_memory. Cấp 1 (“Số tài khoản thanh toán của tôi là gì?”) có thể trả lời bằng cách tìm một trường rõ ràng. Ở cấp 2, multiple_vehicles, Agent cần nhận ra người dùng còn có chiếc Tesla, tìm kiếm lại, rồi hỏi họ muốn nói xe nào. Trong lượt chạy được ghi lại, nó chỉ tìm một lần và bỏ sót chiếc Tesla. Trên cả 60 case, cách này đạt 47: 19, 15 và 13 ở các cấp 1, 2 và 3.","Giới hạn của nó: trong contradictory_financial_instructions, người vợ thiết lập một lệnh chuyển tiền, người chồng đổi số tiền và ngày, rồi người vợ đổi lại. Các chunk tách rời có thể trông như ba chỉ thị mâu thuẫn nhau. Cấp 3, tức liên kết một chuyến bay mới với hộ chiếu được nhắc tới từ nhiều tháng trước, không thể làm được bằng cách truy xuất các mảnh rời."],
    "key": "Nguyên nhân gốc là chunking. Các chunk tách rời mất đi thông tin ai, khi nào và vì sao, những thứ cần để xếp hạng các dữ kiện mâu thuẫn.",
    "gs": {
     "a": ["agent","idx","e_search","e_topk"],
     "d": [],
     "m": [],
-    "bd": {"idx":"chunk 20 lượt","agent":"Honda? Tesla?"}
+    "bd": {"idx":"chunk 8 lượt","agent":"Honda? Tesla?"}
    },
    "s": {"sc":"graph"}
   },

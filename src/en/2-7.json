@@ -6,7 +6,7 @@
  "min": 16,
  "lv": "Advanced",
  "pg": "88-94",
- "chips": [["Tokens used","40,157"],["Token reduction","76%"],["Iterations","7"],["Adaptive trigger","80%"]],
+ "chips": [["Tokens used","40,157"],["Characters kept", "3.0%"],["Iterations","7"],["Adaptive trigger","80%"]],
  "learn": ["The three motivations for compression: length/cost, reasoning quality, context anxiety","Why aggregation needs distillation (pet store cats) and what context rot is","How compression coexists with the KV Cache and with prefix-bound thinking","Results of six strategies in Experiment 2-10 and a five-layer production design","Design principles, and why sub-agent isolation can beat compression"],
  "gt": {
   "n": {
@@ -34,9 +34,9 @@
   {
    "k": "Problem",
    "sh": "Problem",
-   "t": "Experiment 2-10: without compression, fail",
-   "b": ["Task: track the employment status of OpenAI co-founders. Model: Kimi K3 (native ~1M tokens), deliberately limited to a 128K window.","Strategy 1, no compression: 7 tool calls returned ~367,000 characters (~52,000 each). By iteration 5 the context passed the 128K limit (~165,000 tokens), overflow protection fired, and the task failed."],
-   "cv": ["166,043","0%","5 ✗",null],
+   "t": "Experiment 2-10: the uncompressed baseline",
+   "b": ["Task: track the employment status of OpenAI co-founders. Model: Kimi K3 (native ~1M tokens), with the application's context budget set to 128K tokens.","Strategy 1, no compression: 7 tool calls returned 367,246 characters. The safeguard stopped the run in round 5, at 166,043 cumulative tokens. Read that number with care: this version added up the input of every request, so history sent three times was counted three times. It does not show that a single request passed 128K, and the author later changed the check to the latest request's input."],
+   "cv": ["166,043","—","5 ✗",null],
    "gs": {
     "a": ["raw","main"],
     "d": ["main"],
@@ -111,7 +111,7 @@
    "p": "Do generic summaries, one per result or one combined, solve the overflow?",
    "b": ["Strategy 2, individual summaries: 2-3 paragraphs per result, 10.9% compression ratio (compressed/original), success in 12 iterations with 276,608 tokens. Problem: fragmentation, with pages repeating the same event.","Strategy 3, combined summary: everything merged, 4.3% ratio, 10 iterations, 93,449 tokens; very long input must be truncated, losing the tail. Both lack semantic understanding of relevance."],
    "ch": [["+","Generic compressor"]],
-   "cv": ["93,449","—","10",null],
+   "cv": ["93,449","4.3%","10",null],
    "gs": {
     "a": ["raw","e_raw","comp","e_cs","summ","e_sm","main"],
     "d": [],
@@ -125,24 +125,24 @@
    "sh": "Ctx-aware",
    "t": "Context-aware compression wins",
    "p": "Generic summaries don't know what the task needs, so they fragment or truncate.",
-   "b": ["Strategy 4 feeds 'Given the search query: {query}' and 'Current context: {context}' into the compression prompt so summaries are targeted. Result: 7 iterations, 40,157 tokens, ~3.0% ratio, 76% fewer tokens than no compression, tied for fewest iterations.","In one instance ~150K characters became ~2K while keeping what later steps needed: founder names and position changes."],
+   "b": ["Strategy 4 feeds 'Given the search query: {query}' and 'Current context: {context}' into the compression prompt so summaries are targeted. Result: 7 iterations, 40,157 cumulative tokens, ~3.0% ratio. That is the fewest tokens of all six, tied for fewest iterations among the runs that finished. The extra calls that write the summaries are not counted.","In one instance ~150K characters became ~2K while keeping what later steps needed: founder names and position changes."],
    "key": "Incorporate query intent and existing knowledge into every compression decision.",
    "ch": [["+","Query + current context steer compression"]],
-   "cv": ["40,157","76%","7",null],
+   "cv": ["40,157","3.0%","7",null],
    "gs": {
     "a": ["query","e_q","comp","e_cs","summ","e_sm","main"],
     "d": [],
     "m": [],
     "bd": {}
    },
-   "s": {"sc":"bars","items":[{"n":"1 No compression","v":166043,"t":"166,043 ✗","c":"rd"},{"n":"2 Individual summary","v":276608,"t":"276,608","c":"mu"},{"n":"3 Combined summary","v":93449,"t":"93,449","c":"mu"},{"n":"4 Context-aware","v":40157,"t":"40,157","c":"ae"},{"n":"5 + Citations","v":222992,"t":"222,992","c":"mu"},{"n":"6 Adaptive window","v":174601,"t":"174,601","c":"mu"}],"max":280000,"hi":3,"cap":"Total tokens used in Experiment 2-10; strategy 1 failed, all others succeeded"}
+   "s": {"sc":"bars","items":[{"n":"1 No compression","v":166043,"t":"166,043 ✗","c":"rd"},{"n":"2 Individual summary","v":276608,"t":"276,608","c":"mu"},{"n":"3 Combined summary","v":93449,"t":"93,449","c":"mu"},{"n":"4 Context-aware","v":40157,"t":"40,157","c":"ae"},{"n":"5 + Citations","v":222992,"t":"222,992","c":"mu"},{"n":"6 Adaptive window","v":174601,"t":"174,601","c":"mu"}],"max":280000,"hi":3,"cap":"Main Agent's cumulative tokens in Experiment 2-10; strategy 1 was stopped by the safeguard, summary calls not counted"}
   },
   {
    "k": "Example",
    "sh": "Variants",
    "t": "Citations and adaptive windowing",
    "p": "Summaries lose the way back to sources, and compressing every round throws away raw detail early.",
-   "b": ["Strategy 5 adds a source URL to each fact: lossy content, but a lossless index back to the original (222,992 tokens, 4.1%, 10 iterations).","Strategy 6, adaptive window: compress only when prompt tokens exceed 80% of the window (e.g., past 102,400 tokens, compress all 10 uncompressed tool messages at once), and mark them [COMPRESSED] to avoid reprocessing. 174,601 tokens, 7 iterations, with full raw information early on."],
+   "b": ["Strategy 5 adds a source URL to each fact: lossy content, but a lossless index back to the original (222,992 tokens, 4.1%, 10 iterations).","Strategy 6, adaptive window: compress only when prompt tokens exceed 80% of the window (e.g., past 102,400 tokens, compress all 10 uncompressed tool messages at once), and mark them [COMPRESSED] to avoid reprocessing. 174,601 tokens, 7 iterations, with full raw information early on. Finished is not the same as correct: for one person, strategy 5 named Pebblebed as the employer and strategy 6 named Stripe."],
    "cv": ["174,601","—","7","80%"],
    "gs": {
     "a": ["trig","e_trig","raw","summ"],
@@ -212,7 +212,7 @@
    "s": {
     "sc": "table",
     "h": ["Problem","Technique / solution"],
-    "r": [["Raw tool results overflow the window","Compress the context"],["Raw text hurts reasoning even if it fits","Distill: aggregation becomes retrieval"],["Context rot: fits but can't be found","Refined, structured knowledge"],["Compression vs KV Cache and thinking","Batch near threshold; whole-session summary"],["Generic summaries fragment/truncate","Context-aware compression (−76% tokens)"],["Lost sources; raw detail cut too early","Citations and adaptive windowing"],["Info useful for different durations","Five-layer production compression"],["Losing dates, decisions, failures","Four design principles + progress docs"],["Exploration floods main context","Isolate it in a sub-agent"]]
+    "r": [["Raw tool results overflow the window","Compress the context"],["Raw text hurts reasoning even if it fits","Distill: aggregation becomes retrieval"],["Context rot: fits but can't be found","Refined, structured knowledge"],["Compression vs KV Cache and thinking","Batch near threshold; whole-session summary"],["Generic summaries fragment/truncate","Context-aware compression (~3.0% ratio)"],["Lost sources; raw detail cut too early","Citations and adaptive windowing"],["Info useful for different durations","Five-layer production compression"],["Losing dates, decisions, failures","Four design principles + progress docs"],["Exploration floods main context","Isolate it in a sub-agent"]]
    }
   }
  ]

@@ -128,7 +128,7 @@
    "sh": "Số đo thực",
    "t": "Đo thực tế: tiết kiệm không cộng dồn",
    "p": "Các tối ưu chi phí như cache và nén có cộng dồn khi kết hợp không?",
-   "b": ["Một workflow hoàn tiền tám lượt trên gpt-4o-mini, bốn nhánh. Baseline: 20,700 token đầu vào, $0.003776 (đầu vào tăng từ 1,113 → 3,668 mỗi lượt; kết quả tool chiếm 9,544 token). Prefix ổn định: 13,568 token được cache, $0.002707, −28.3%. Nén: 16,177 token, $0.003115, −17.5%. Cả hai: $0.002643, −30.0% — không phải 45.8%, vì nén cũng làm ngắn phần prefix có thể cache.","Hãy đo các tối ưu kết hợp trên toàn bộ workflow; cho mỗi đòn bẩy (tái sử dụng KV cache, nén, định tuyến model theo tầng) một công tắc riêng. Ngoài ra: xử lý theo lô bất đồng bộ cho việc không cần thời gian thực, giám sát chi phí thời gian thực theo task/model/người dùng, và giới hạn chi phí mỗi task để dừng các Agent bị lặp vòng."],
+   "b": ["Một workflow hoàn tiền tám lượt trên gpt-4o-mini, bốn nhánh. Baseline: 20,700 token đầu vào, $0.003776 (đầu vào tăng từ 1,113 → 3,668 mỗi lượt; kết quả tool chiếm 9,544 token). Prefix ổn định: 13,568 token được cache, $0.002708, −28.3%. Nén: 16,177 token, $0.003115, −17.5%. Cả hai: $0.002643, −30.0% — không phải 45.8%, vì nén cũng làm ngắn phần prefix có thể cache.","Hãy đo các tối ưu kết hợp trên toàn bộ workflow; cho mỗi đòn bẩy (tái sử dụng KV cache, nén, định tuyến model theo tầng) một công tắc riêng. Ngoài ra: xử lý theo lô bất đồng bộ cho việc không cần thời gian thực, giám sát chi phí thời gian thực theo task/model/người dùng, và giới hạn chi phí mỗi task để dừng các Agent bị lặp vòng."],
    "cv": [null,"30%",null],
    "gs": {
     "a": ["cost"],
@@ -136,7 +136,7 @@
     "m": [],
     "bd": {"cost":"28.3 + 17.5 ≠ 30"}
    },
-   "s": {"sc":"table","h":["Cấu hình","Token đầu vào","Được cache","Tổng chi phí","Tiết kiệm"],"r":[["Không cache, không nén","20,700","0","$0.003776","—"],["Chỉ prefix ổn định","20,386","13,568","$0.002707","28.3%"],["Chỉ nén lịch sử","16,177","0","$0.003115","17.5%"],["Prefix ổn định + nén","16,035","6,144","$0.002643","30.0%"]],"hi":3,"cap":"Workflow hoàn tiền tám lượt, gpt-4o-mini (Bảng 7-4)"}
+   "s": {"sc":"table","h":["Cấu hình","Token đầu vào","Được cache","Tổng chi phí","Tiết kiệm"],"r":[["Không cache, không nén","20,700","0","$0.003776","—"],["Chỉ prefix ổn định","20,386","13,568","$0.002708","28.3%"],["Chỉ nén lịch sử","16,177","0","$0.003115","17.5%"],["Prefix ổn định + nén","16,035","6,144","$0.002643","30.0%"]],"hi":3,"cap":"Workflow hoàn tiền tám lượt, gpt-4o-mini (Bảng 7-4)"}
   },
   {
    "k": "Bẫy",

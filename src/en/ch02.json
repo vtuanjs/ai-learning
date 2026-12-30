@@ -24,9 +24,9 @@
   },
   {
    "q": "An engineer adds 'Current time: {{now}}' to the system prompt. What happens?",
-   "o": ["The Chat Template rejects the malformed request","Nothing changes; the model just ignores that line","Prefix changes each call, so prompt cache breaks","Tool-call accuracy drops by roughly 45 percent"],
+   "o": ["The Chat Template rejects the malformed request","Nothing changes; the model just ignores that line","Prefix changes each call, so prompt cache breaks","The model starts calling the wrong tools"],
    "a": 2,
-   "e": "In the incident, TTFT rose from 0.5 s to 3-5 s and the bill nearly doubled; dynamic data should be appended at the end."
+   "e": "The input differs from the timestamp onward, so everything after it is recomputed; dynamic data should be appended at the end."
   },
   {
    "q": "In Claude Code's cache-boundary design, how many cache-key variants do 3 binary runtime conditions placed before the boundary create?",
@@ -35,10 +35,10 @@
    "e": "N binary conditions produce 2^N variants: 2×2×2 = 8, so dynamic elements belong after the boundary."
   },
   {
-   "q": "In the Tau-Bench ablation, which change hurt task success the most?",
-   "o": ["Adding several few-shot examples to the prompt","Flattening the ordered process into loose rules","Switching to a casual, emoji-heavy tone of voice","Wrapping every prompt section in XML tags"],
+   "q": "What did the ten-task τ-bench ablation (Experiment 2-4) show in the book's current run?",
+   "o": ["Casual tone failed nearly all of the tasks", "Every group passed 6 to 9 of the ten tasks", "Removing tool descriptions failed every task", "Scrambled rules passed only 2 of the tasks"],
    "a": 1,
-   "e": "Disorganized rules dropped success by over 30%; tone had limited impact; removing tool descriptions raised tool errors 45%."
+   "e": "Baseline 7, tones 6 and 9, scrambled rules 8, no tool descriptions 9, stacked changes 8. That is too close, on too few tasks, to rank the factors. The earlier >30% and +45% figures did not reproduce and were removed."
   },
   {
    "q": "Where and how should the Agent Status Bar be injected?",
@@ -47,10 +47,10 @@
    "e": "Appending at the tail keeps the cached prefix intact and places the state where it gets the most attention."
   },
   {
-   "q": "In Experiment 2-10, which strategy used the fewest tokens while succeeding?",
+   "q": "In Experiment 2-10, which strategy finished with the fewest main-Agent tokens?",
    "o": ["Context-aware compression","Combined summarization","Adaptive windowing","Individual summarization"],
    "a": 0,
-   "e": "Context-aware compression used 40,157 tokens in 7 iterations (~3.0% ratio), 76% fewer tokens than no compression."
+   "e": "Context-aware compression used 40,157 cumulative tokens in 7 iterations (~3.0% ratio). The separate calls that write the summaries are not included."
   },
   {
    "q": "What is 'context rot'?",
@@ -65,7 +65,7 @@
    "e": "A small always-visible catalog (~300 tokens) lets the Agent decide relevance before loading any body."
   }
  ],
- "thought": ["A sliding window causes repeated tool calls, but full history grows without bound. Design a strategy that avoids information loss, controls length and keeps the KV Cache prefix intact.","Qwen3's template keeps reasoning only after the last real user message. How would you handle ReAct loops with hundreds of tool calls? Compare DeepSeek R1 (strip all reasoning) with V4 (pass back all reasoning_content): pros, cons, and what the reversal indicates.","Context-aware compression shrank ~148K characters to ~2,000. Does this risk irreversible information loss, and how would you address it?","If the status bar itself is wrong (e.g., a buggy tool counter), the Agent may act harmfully on it. How can this meta-information reliability problem be mitigated?","Disorganized prompts cut success by over 30%, yet system prompts are edited by many people over time. What engineering practices keep them from decaying?","If in-context learning is essentially retrieval rather than reasoning, strategies that just add more information to context need re-evaluation. How should this limitation be overcome?","Skills load only when the Agent judges they're needed, but a model that doesn't know what it doesn't know can't trigger them. How can this metacognition problem be solved?","After loading instructions from SKILL.md, can subsequent operations reliably follow them? How do models differ in support for the Skills pattern?","With many tools and a frequently changing tool set, how would you design the context layout to maximize cache hit rate?"],
+ "thought": ["A sliding window causes repeated tool calls, but full history grows without bound. Design a strategy that avoids information loss, controls length and keeps the KV Cache prefix intact.","Qwen3's template keeps reasoning only after the last real user message. How would you handle ReAct loops with hundreds of tool calls? Compare DeepSeek R1 (strip all reasoning) with V4 (pass back all reasoning_content): pros, cons, and what the reversal indicates.","Context-aware compression shrank ~148K characters to ~2,000. Does this risk irreversible information loss, and how would you address it?","If the status bar itself is wrong (e.g., a buggy tool counter), the Agent may act harmfully on it. How can this meta-information reliability problem be mitigated?","System prompts are edited by many people over time. What engineering practices (versions, conflict checks, regression tasks) keep them from decaying?","If in-context learning is essentially retrieval rather than reasoning, strategies that just add more information to context need re-evaluation. How should this limitation be overcome?","Skills load only when the Agent judges they're needed, but a model that doesn't know what it doesn't know can't trigger them. How can this metacognition problem be solved?","After loading instructions from SKILL.md, can subsequent operations reliably follow them? How do models differ in support for the Skills pattern?","With many tools and a frequently changing tool set, how would you design the context layout to maximize cache hit rate?"],
  "cards": [
   {
    "f": "Context quality &gt; model size",
@@ -97,7 +97,7 @@
   },
   {
    "f": "SOP over rule stacking",
-   "b": "Structured, process-driven prompts (XML + Markdown) avoid the 30%+ success drop of unordered rules; executable business rules beat vague ones."
+   "b": "Structured, process-driven prompts (XML + Markdown) put each rule at the step where it applies; executable business rules beat vague ones."
   },
   {
    "f": "Injection defense",
@@ -113,7 +113,7 @@
   },
   {
    "f": "Compress smart, or isolate",
-   "b": "Context-aware batch compression near the threshold (76% fewer tokens); preserve decisions, constraints, failures, sources; delegate noisy exploration to sub-agents."
+   "b": "Context-aware batch compression near the threshold (~3% of the characters in Experiment 2-10); preserve decisions, constraints, failures, sources; delegate noisy exploration to sub-agents."
   }
  ],
  "refs": [

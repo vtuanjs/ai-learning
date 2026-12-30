@@ -297,3 +297,33 @@ The course moved from `course/` (one diagram per lesson, English only) to the "s
 - upd/ch09: removed duplicate RL's Razor step under 9-2b (already covered under 8-8 in upd/ch08).
 - upd/ch11: removed METR time-horizon step under A (duplicate of upd/ch07 7-2).
 
+
+---
+
+## 2026-12-30: results the author withdrew or replaced
+
+The PDF (v3.0, built 2026-11-25) is older than the English text now in github.com/bojieli/ai-agent-book. Checked every number in
+`src/` against `book-en/` at commit `2531d2b` (2026-12-10) and the per-chapter experiment ledgers. EN and VI changed together.
+The older copy in `course/` was not changed and still shows the PDF numbers.
+
+| Step | PDF result, removed | Current result |
+|---|---|---|
+| 1-1 #6, ch01 quiz 4 | No tools: confident answer from memory. No reasoning: inconsistent decisions | No tools: said it had no converter. No past reasoning: same correct total. No results: 9 calls. No history: 15 calls. Both hit the 5-round limit |
+| 2-3 #1, #2, #9, #10, #12, ch02 quiz 4, upd/ch02, test T2 | Incident: TTFT 0.5 s to 3-5 s, bill nearly doubled, 100K conversations | Example without figures. Exp 2-3: baseline 768 of 7,567 tokens cached, reordered tools 256, sliding window 67.9% but unfinished |
+| 2-4 #1, #12, ch02 quiz 6, thought 5, card 8 | Success down over 30%, tool errors +45% | 6 to 9 of 10 tasks in every group, no ranking possible |
+| 2-6 #5, #9, #11 | TODO 15 vs 21 iterations, recovery 60% to 95%, 0.6B model often keeps calling | Five cases per setting: timestamps 5/5 vs 3/5, TODO 0/5 vs 1/5, errors 4/5 vs 5/5. Exp 2-8: refused 2/3 vs 3/3 |
+| 2-7 #1, #6, #7, #8, #12, ch02 quiz 8, card 12 | No compression overflowed 128K and failed; 76% saving | Old safeguard summed the input of all requests, so the 76% comparison is dropped |
+| 3-1 #7 | Advanced JSON Cards win on Levels 2 and 3 | 48, 52, 51, 49 of 60; Advanced Cards cost about 1.55M tokens vs 990K |
+| 3-1 #12 | Local model over 95% recall | About 50% regex, 69% model, 78% both |
+| 3-2 #11, ch03 quiz 7 | Reranker promotes relevant documents | MRR 1 to about 0.903, +43 ms, nothing new found (12 questions) |
+| 3-3 #8 | Windows of about 20 turns; Agent finds the Tesla | Eight turns, overlap two; logged run missed the Tesla; 47 of 60 |
+| 4-4 #10 | Large gains expected from discovery | Both groups passed all three tasks; 1,853 to 3,939 tokens added instead of 50,597 |
+| 5-2a #4, #5, #11 | Code lifts accuracy; K&K target over 90% | AIME 11 to 16 of 30; K&K 63 down to 33 of 84 |
+| 7-6 #8 | $0.002707 | $0.002708 |
+| 8-2 #8 | 18 steps, 1-2 minutes per game, 10 s for Q-learning | 17 steps, 6 min 56 s, 2.12 s |
+| 10-4c #8, #12 | About 15x faster (illustrative timeline) | 44.971 s vs 24.022 s, 1.87x |
+
+Left as they are, because the current text drops them without contradicting them: Mem0 benchmark scores (3-1), attention weights in 2-3,
+95% cache hit and layer scores (4-4), Claude Code call counts (5-1b), voice latencies and Qwen3-Omni / Step-Audio scores (6-3),
+tau2-bench counts (7-5), SWE-bench Verified 71% (7-4), sample dashboards (7-8), teacher recovery and clean-data figures (8-5), AWorld 14.6x (8-11),
+15x tokens and 80% variance (10-2), Kimi 200-300 calls (1-1).

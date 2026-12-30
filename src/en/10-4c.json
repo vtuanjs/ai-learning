@@ -6,7 +6,7 @@
  "min": 15,
  "lv": "Advanced",
  "pg": "359-366",
- "chips": [["Plan-and-Act (WebArena-Lite)","57.58%"],["Parallel speedup","~15×"],["Parallel workers","10"]],
+ "chips": [["Plan-and-Act (WebArena-Lite)","57.58%"],["Parallel speedup","~1.9×"],["Parallel workers","10"]],
  "learn": ["Why the manager pattern models sub-agents as tools, and why the Manager is the bottleneck","Sequential vs parallel coordination, message buses, and settling on the first verified success","How the book-translation, phone+computer and parallel-search experiments are built","Productized forms: Lingtai's roles and Manager-written workflow code"],
  "gt": {
   "n": {
@@ -140,9 +140,9 @@
    "k": "Example",
    "sh": "Exp 10-4",
    "t": "Exp 10-4: one finds, all stop",
-   "p": "Checking 10 directory sites one by one takes about 5 minutes.",
-   "b": ["Find faculty member “Zhang Wei” across 10 college directory sites. The Manager spawns 10 Computer Use Agents (own browser session each; params: URL, name, task ID). Each streams status updates over the bus. At t=12s Agent 2 reports not found; at t=18s Agent 3 sends target_found; at t=18.1s the Manager broadcasts terminate; by t=19s all ack and results are aggregated.","Serial: 10 sites × 30s ≈ 5 minutes. Parallel: 18s + 1s = 19s, ~15× faster. It must also handle races (lock the first report), per-Agent 2-minute timeouts treated as failures, isolated errors, and the “nobody found it” summary."],
-   "cv": [null,"~15×","10"],
+   "p": "Checking 10 sites one by one keeps everyone waiting, even after the answer could be found elsewhere.",
+   "b": ["Find faculty member “Zhang Wei” across 10 college directory sites. The Manager spawns 10 Computer Use Agents (own browser session each; params: URL, name, task ID). Each streams status updates over the bus. When Agent 3 sends target_found, the Manager checks the evidence, records the result once, and broadcasts terminate; the others stop at a safe point and acknowledge.","In the book's actual run (searching for Andrew Ng on 10 pages), the serial search took 45.0 s and the parallel one 24.0 s, about 1.9× faster. The match happened to sit on the last page, the worst case for the serial search. The system must also handle races (lock the first report), per-Agent 2-minute timeouts treated as failures, isolated errors, and the “nobody found it” summary."],
+   "cv": [null,"~1.9×","10"],
    "gs": {
     "a": ["sd","mbus","mgr","e_db","e_bm","e_md"],
     "d": [],
@@ -216,7 +216,7 @@
    "s": {
     "sc": "table",
     "h": ["Problem","Technique / solution"],
-    "r": [["One translator: overflow, drifting terms","Manager calls specialized Agents as tools"],["Dependent subtasks","Sequential coordination"],["One context holds glossary, chapters, traces","Context isolation; Manager keeps only paths"],["Weak plan dooms everything after","Strongest model + best prompt for Manager"],["Serial work is slow","Parallel coordination over a message bus"],["False or duplicate successes","Settle once on first verified success"],["Search 10 sites: ~5 minutes","Parallel + cascade terminate: 19s"],["Manager decides every dispatch","Manager writes the workflow as code"]]
+    "r": [["One translator: overflow, drifting terms","Manager calls specialized Agents as tools"],["Dependent subtasks","Sequential coordination"],["One context holds glossary, chapters, traces","Context isolation; Manager keeps only paths"],["Weak plan dooms everything after","Strongest model + best prompt for Manager"],["Serial work is slow","Parallel coordination over a message bus"],["False or duplicate successes","Settle once on first verified success"],["Search 10 pages one by one: 45 s","Parallel + cascade terminate: 24 s"],["Manager decides every dispatch","Manager writes the workflow as code"]]
    }
   }
  ]

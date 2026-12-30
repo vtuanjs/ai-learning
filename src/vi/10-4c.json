@@ -6,7 +6,7 @@
  "min": 15,
  "lv": "Nâng cao",
  "pg": "359-366",
- "chips": [["Plan-and-Act (WebArena-Lite)","57.58%"],["Tăng tốc nhờ song song","~15×"],["Worker song song","10"]],
+ "chips": [["Plan-and-Act (WebArena-Lite)","57.58%"],["Tăng tốc nhờ song song","~1.9×"],["Worker song song","10"]],
  "learn": ["Vì sao mô hình Manager (manager pattern) coi sub-agent là tool, và vì sao Manager là nút thắt","Điều phối tuần tự và song song, bus thông điệp, và chốt kết quả ở thành công đầu tiên đã được kiểm chứng","Cách xây các thí nghiệm dịch sách, điện thoại + máy tính và tìm kiếm song song","Các dạng sản phẩm hóa: vai trò trong Lingtai và workflow do Manager viết thành code"],
  "gt": {
   "n": {
@@ -140,9 +140,9 @@
    "k": "Ví dụ",
    "sh": "TN 10-4",
    "t": "TN 10-4: một Agent tìm thấy, tất cả dừng",
-   "p": "Kiểm tra lần lượt 10 site danh bạ mất khoảng 5 phút.",
-   "b": ["Tìm giảng viên “Zhang Wei” trên 10 site danh bạ của các khoa. Manager tạo 10 Computer Use Agent (mỗi Agent một phiên trình duyệt riêng; tham số: URL, tên, ID tác vụ). Mỗi Agent liên tục gửi cập nhật trạng thái qua bus. Tại t=12s, Agent 2 báo không tìm thấy; tại t=18s, Agent 3 gửi target_found; tại t=18.1s, Manager broadcast lệnh terminate; tới t=19s, tất cả đã ack và kết quả được tổng hợp.","Tuần tự: 10 site × 30s ≈ 5 phút. Song song: 18s + 1s = 19s, nhanh hơn ~15×. Hệ thống còn phải xử lý tranh chấp (khóa báo cáo đầu tiên), timeout 2 phút cho mỗi Agent được coi là thất bại, cô lập lỗi, và bản tóm tắt khi “không ai tìm thấy”."],
-   "cv": [null,"~15×","10"],
+   "p": "Kiểm tra lần lượt 10 site khiến mọi người phải chờ, dù đáp án có thể đã nằm ở nơi khác.",
+   "b": ["Tìm giảng viên “Zhang Wei” trên 10 site danh bạ của các khoa. Manager tạo 10 Computer Use Agent (mỗi Agent một phiên trình duyệt riêng; tham số: URL, tên, ID tác vụ). Mỗi Agent liên tục gửi cập nhật trạng thái qua bus. Khi Agent 3 gửi target_found, Manager kiểm tra bằng chứng, ghi kết quả đúng một lần rồi broadcast lệnh terminate; các Agent khác dừng ở điểm an toàn và gửi xác nhận.","Trong lượt chạy thật của sách (tìm Andrew Ng trên 10 trang), tìm tuần tự mất 45.0 s và song song mất 24.0 s, nhanh hơn khoảng 1.9×. Kết quả tình cờ nằm ở trang cuối cùng, tức trường hợp xấu nhất cho cách tuần tự. Hệ thống còn phải xử lý tranh chấp (khóa báo cáo đầu tiên), timeout 2 phút cho mỗi Agent được coi là thất bại, cô lập lỗi, và bản tóm tắt khi “không ai tìm thấy”."],
+   "cv": [null,"~1.9×","10"],
    "gs": {
     "a": ["sd","mbus","mgr","e_db","e_bm","e_md"],
     "d": [],
@@ -216,7 +216,7 @@
    "s": {
     "sc": "table",
     "h": ["Vấn đề","Kỹ thuật / giải pháp"],
-    "r": [["Một Agent dịch: tràn context, thuật ngữ trôi","Manager gọi các Agent chuyên biệt như tool"],["Tác vụ con phụ thuộc nhau","Điều phối tuần tự"],["Một context chứa thuật ngữ, chương, dấu vết","Cô lập context; Manager chỉ giữ đường dẫn"],["Kế hoạch yếu làm hỏng mọi thứ phía sau","Model mạnh nhất + prompt tốt nhất cho Manager"],["Làm nối tiếp thì chậm","Điều phối song song qua bus thông điệp"],["Thành công giả hoặc trùng lặp","Chốt một lần ở thành công đầu tiên đã kiểm chứng"],["Tìm trên 10 site: ~5 phút","Song song + dừng lan truyền: 19s"],["Manager quyết định mọi lần giao việc","Manager viết workflow thành code"]]
+    "r": [["Một Agent dịch: tràn context, thuật ngữ trôi","Manager gọi các Agent chuyên biệt như tool"],["Tác vụ con phụ thuộc nhau","Điều phối tuần tự"],["Một context chứa thuật ngữ, chương, dấu vết","Cô lập context; Manager chỉ giữ đường dẫn"],["Kế hoạch yếu làm hỏng mọi thứ phía sau","Model mạnh nhất + prompt tốt nhất cho Manager"],["Làm nối tiếp thì chậm","Điều phối song song qua bus thông điệp"],["Thành công giả hoặc trùng lặp","Chốt một lần ở thành công đầu tiên đã kiểm chứng"],["Tìm lần lượt 10 trang: 45 s","Song song + dừng lan truyền: 24 s"],["Manager quyết định mọi lần giao việc","Manager viết workflow thành code"]]
    }
   }
  ]

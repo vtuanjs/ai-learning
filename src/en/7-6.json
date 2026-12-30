@@ -128,7 +128,7 @@
    "sh": "Measured",
    "t": "Measured: savings don't add up",
    "p": "Do cost optimizations like caching and compression add up when combined?",
-   "b": ["An eight-turn refund workflow on gpt-4o-mini, four arms. Baseline: 20,700 input tokens, $0.003776 (input grew 1,113 → 3,668 per turn; tool results 9,544 tokens). Stable prefix: 13,568 cached, $0.002707, −28.3%. Compression: 16,177 tokens, $0.003115, −17.5%. Both: $0.002643, −30.0% — not 45.8%, because compression also shortens the cacheable prefix.","Measure combined optimizations on the full workflow; give each lever (KV cache reuse, compression, tiered routing) its own switch. Also: async batch processing for non-real-time work, real-time cost monitoring by task/model/user, and a per-task cost cap that terminates looping Agents."],
+   "b": ["An eight-turn refund workflow on gpt-4o-mini, four arms. Baseline: 20,700 input tokens, $0.003776 (input grew 1,113 → 3,668 per turn; tool results 9,544 tokens). Stable prefix: 13,568 cached, $0.002708, −28.3%. Compression: 16,177 tokens, $0.003115, −17.5%. Both: $0.002643, −30.0% — not 45.8%, because compression also shortens the cacheable prefix.","Measure combined optimizations on the full workflow; give each lever (KV cache reuse, compression, tiered routing) its own switch. Also: async batch processing for non-real-time work, real-time cost monitoring by task/model/user, and a per-task cost cap that terminates looping Agents."],
    "cv": [null,"30%",null],
    "gs": {
     "a": ["cost"],
@@ -136,7 +136,7 @@
     "m": [],
     "bd": {"cost":"28.3 + 17.5 ≠ 30"}
    },
-   "s": {"sc":"table","h":["Configuration","Input tokens","Cached","Total cost","Savings"],"r":[["No cache, no compression","20,700","0","$0.003776","—"],["Stable prefix only","20,386","13,568","$0.002707","28.3%"],["History compression only","16,177","0","$0.003115","17.5%"],["Stable prefix + compression","16,035","6,144","$0.002643","30.0%"]],"hi":3,"cap":"Eight-turn refund workflow, gpt-4o-mini (Table 7-4)"}
+   "s": {"sc":"table","h":["Configuration","Input tokens","Cached","Total cost","Savings"],"r":[["No cache, no compression","20,700","0","$0.003776","—"],["Stable prefix only","20,386","13,568","$0.002708","28.3%"],["History compression only","16,177","0","$0.003115","17.5%"],["Stable prefix + compression","16,035","6,144","$0.002643","30.0%"]],"hi":3,"cap":"Eight-turn refund workflow, gpt-4o-mini (Table 7-4)"}
   },
   {
    "k": "Pitfall",

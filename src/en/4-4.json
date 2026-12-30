@@ -169,15 +169,15 @@
    "k": "Example",
    "sh": "Exp 4-1",
    "t": "Experiment 4-1: discovery for a 4B model",
-   "p": "Given over 50K tokens of schemas, a 4B model picks the wrong tools or forgets them.",
-   "b": ["Qwen3-4B accesses 120+ tools on cross-domain tasks such as Apple stock price + news analysis, arXiv search + download, and GitHub contributor stats + visualization. Control: all schemas injected at once (over 50K tokens). The 4B model may pick Web Search instead of Yahoo Finance or forget tools.","Experiment: the system prompt keeps only web_search, code_interpreter and discover_tools; discover_tools returns 3-5 candidates by embedding similarity; schemas are appended as a user message and the status bar updated. Expected: big gains in accuracy and completion, keeping small models usable with hundreds of tools."],
+   "p": "Can a 4B model cope with over 50K tokens of schemas, and what does discovery change?",
+   "b": ["Qwen3-4B accesses 120+ tools on cross-domain tasks such as Apple stock price + news analysis, arXiv search + download, and GitHub contributor stats + visualization. Control: the schemas of all 127 tools injected at once (50,597 tokens).","Experiment: the system prompt keeps only web_search, code_interpreter and discover_tools; discover_tools returns 3-5 candidates by embedding similarity; schemas are appended as a user message and the status bar updated. In the August 25, 2026 run both groups picked the needed tools and passed all three tasks, so accuracy did not separate them. Size did: discovery added only 1,853 to 3,939 tokens of definitions per task."],
    "gs": {
     "a": ["agent","disc","e_need","l1","l2","e_inject"],
     "d": [],
     "m": [],
     "bd": {}
    },
-   "s": {"sc":"table","h":["Aspect","Control group","Experiment group"],"r":[["System prompt","All 120+ schemas at once (over 50K tokens)","Only web_search, code_interpreter, discover_tools"],["Getting a tool","Pick from the full list","discover_tools returns 3-5 candidates by embedding similarity"],["New schemas","None: everything is preloaded","Appended as a user message; status bar updated"],["Outcome","✗ May pick Web Search over Yahoo Finance, or forget tools","✓ Expected: big gains in accuracy and completion"]]}
+   "s": {"sc":"table","h":["Aspect","Control group","Experiment group"],"r":[["System prompt","Schemas of all 127 tools at once (50,597 tokens)","Only web_search, code_interpreter, discover_tools"],["Getting a tool","Pick from the full list","discover_tools returns 3-5 candidates by embedding similarity"],["New schemas","None: everything is preloaded","Appended as a user message: 1,853–3,939 tokens per task"],["Outcome","✓ Passed all three tasks","✓ Passed all three tasks, with far fewer definitions"]]}
   },
   {
    "k": "Solution",

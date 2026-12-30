@@ -2,11 +2,11 @@
  "id": "2-3",
  "m": 2,
  "t": "KV Cache-Friendly Context Design",
- "sub": "One timestamp line pushed TTFT from 0.5 s to 3-5 s. The fix: never rewrite the prefix.",
+ "sub": "One timestamp at the top makes everything after it uncacheable. The fix: never rewrite the prefix.",
  "min": 18,
  "lv": "Advanced",
  "pg": "60-70",
- "chips": [["TTFT hit vs miss","0.5s / 3-5s"],["Cached read price","~1/10"],["Daily conversations","100K"],["3 binary flags → keys","8"]],
+ "chips": [["Cached, Exp 2-3 base", "768 / 7,567"],["Cached read price","~1/10"],["Harmful patterns", "5"],["3 binary flags → keys","8"]],
  "learn": ["How Query, Key and Value vectors work and why K/V can be cached","Why any change to the prefix invalidates everything after the first differing token","The Chat Template and why manual message concatenation hurts","Five harmful context patterns and the three rules that fix them","Why caching (and preserved thinking) is an architectural constraint"],
  "gt": {
   "n": {
@@ -32,11 +32,11 @@
   {
    "k": "Problem",
    "sh": "Problem",
-   "t": "Incident: one harmless timestamp",
-   "b": ["A customer service Agent handled 100,000 conversations a day. An engineer added 'Current time: {{now}}' to the system prompt. Next day TTFT jumped from 0.5 s to 3-5 s for every conversation, and the monthly inference bill nearly doubled.","The code looked correct and the model had not changed. But the timestamp made the token sequence differ from that point on every request. Sitting near the start, it often forced recomputation of most input tokens that followed."],
-   "key": "A seemingly harmless line of code can slow the whole inference pipeline by an order of magnitude.",
+   "t": "Example: one harmless timestamp",
+   "b": ["Consider a customer service Agent. To tell the model the time, a developer adds 'Current time: {{now}}' at the start of the system prompt and updates it on every request. The business rules and tool definitions after it stay the same.","The actual input still changes from the timestamp onward. A service that reuses KV across identical prefixes must recompute the timestamp and everything after it, which increases input processing time and cost."],
+   "key": "A seemingly harmless line at the top of the prompt can undo the cache for everything after it.",
    "ch": [["+","Dynamic timestamp in system prompt"],["-","Prefix cache reuse"]],
-   "cv": ["3-5s",null,null,null],
+   "cv": [null,null,null,null],
    "gs": {
     "a": ["ts","e_ts"],
     "d": ["cache","e_reuse"],
@@ -49,7 +49,7 @@
    "k": "Technique",
    "sh": "Intuition",
    "t": "Intuition: reuse what you computed",
-   "p": "Why would one timestamp line slow every conversation from 0.5 s to 3-5 s time to first token?",
+   "p": "Why would one timestamp line force the service to recompute everything after it?",
    "b": ["Each new token must refer back to intermediate results of all preceding tokens. Recomputing them every round gets more expensive as context grows. The KV Cache stores those key-value states so later computation can reuse them.","The prerequisite: the token prefix you want to reuse must stay unchanged. If the sequence first differs at some position, the KV states from that token onward are recomputed; everything before it is unaffected. Across requests, providers usually call this Prompt Cache."],
    "gs": {
     "a": ["sys","tools","e_reuse","cache","e_read","llm","e_new","tail"],
@@ -160,7 +160,7 @@
    "sh": "Exp 2-3",
    "t": "Experiment 2-3: five harmful patterns",
    "p": "Which everyday context-building habits silently break caching or reasoning?",
-   "b": ["Dynamic system prompt (timestamps like 10:30:45.123456). Dynamic user configuration (remaining API calls, balance) embedded in context. Dynamic tool sorting by usage frequency; a fixed order barely affects selection accuracy but greatly improves performance.","Sliding window history: breaks prefix consistency and drops results; a file read in round 2 is gone by round 15, and Agents often fell into loops repeating tool calls. Text formatting ('USER: … ASSISTANT: …'): the main damage is leaving the trained format, causing repeated operations, ignored tool results and parsing errors."],
+   "b": ["Dynamic system prompt (a timestamp updated every round). Dynamic user configuration (remaining API calls, balance) embedded in context. Dynamic tool sorting: the same tools in a new order each round. In the book's Kimi K2.6 run the baseline reused 768 of 7,567 input tokens, and the reordering group only 256 of 7,568.","Sliding window history: a file read in round 2 may be gone by round 15. This group had the highest cache share (67.9%), yet it searched three times, read two files and never delivered the summary. Text formatting ('USER: … ASSISTANT: …') loses the message boundaries and tool structure, so the model must recover them from the text; in this run it still produced a final reply and got cache hits."],
    "ch": [["-","Timestamps in prefix"],["-","Reordered tools"],["-","Sliding window"],["-","Flattened text roles"]],
    "gs": {
     "a": ["sys","tools","hist"],
@@ -168,17 +168,17 @@
     "m": [],
     "bd": {"tools":"don't reorder","hist":"don't slide"}
    },
-   "s": {"sc":"table","h":["Harmful pattern","What goes wrong"],"r":[["✗ Dynamic system prompt","A timestamp changes the prefix on every request"],["✗ Dynamic user configuration","Remaining API calls or balance embedded in context break the cache"],["✗ Dynamic tool sorting","Reordering breaks reuse; a fixed order barely affects selection accuracy"],["✗ Sliding window history","Breaks the prefix and drops results; Agents often loop"],["✗ Text formatting","Leaves the trained format: repeated operations, ignored tool results"]]}
+   "s": {"sc":"table","h":["Harmful pattern","What goes wrong"],"r":[["✗ Dynamic system prompt","A timestamp changes the prefix on every request"],["✗ Dynamic user configuration","Remaining API calls or balance embedded in context break the cache"],["✗ Dynamic tool sorting","A new order is a new token sequence: 256 cached tokens instead of 768"],["✗ Sliding window history","Drops earlier results; 67.9% cached, but the task was not finished"],["✗ Text formatting","Loses roles, call IDs and tool fields; this run still finished"]]}
   },
   {
    "k": "Solution",
    "sh": "3 rules",
    "t": "Three rules to remember",
-   "p": "How do we stop a harmless-looking edit from slowing the whole pipeline again?",
+   "p": "How do we stop a harmless-looking edit from breaking the cache again?",
    "b": ["1) Once the system prompt and tool definitions are finalized, do not change them; even one added space may break reuse from the first differing token, and the earlier the change, the bigger the typical hit. 2) Always append dynamic information (timestamps, user status) to the end as new messages. 3) Use the standard API format; do not manually concatenate messages.","Manual 'USER: … ASSISTANT: …' strings deviate from the training format and weaken multi-step reasoning. Caching depends only on bytes, though: a byte-stable concatenated prefix still caches."],
    "key": "Stable prefix, dynamic tail, standard format.",
    "ch": [["-","Timestamp removed from prefix"],["+","Time appended at the tail"]],
-   "cv": ["0.5s",null,null,null],
+   "cv": [null,null,null,null],
    "gs": {
     "a": ["sys","tools","e_reuse","cache","tail","e_new"],
     "d": [],
@@ -217,7 +217,7 @@
    "s": {
     "sc": "table",
     "h": ["Problem","Technique / solution"],
-    "r": [["Timestamp in prefix: TTFT 0.5 s → 3-5 s","Reuse an unchanged prefix (KV Cache)"],["Why K,V can be reused","Query matches earlier Keys; cache K,V"],["Key facts lost in the middle","Put critical info at start and end"],["One changed token breaks the rest","Reuse stops at the first difference"],["Repeated prefixes across requests","Prompt Cache: ~1/10 the price"],["Why an extra space breaks reuse","Chat Template makes a fixed token stream"],["Tool result as user wipes reasoning","Use the standard roles"],["Five harmful context patterns","Stable prefix, dynamic tail, std format"],["Cache keys multiply; thinking bound","Cache boundary; append, never rewrite"]]
+    "r": [["Timestamp in prefix: recompute the rest","Reuse an unchanged prefix (KV Cache)"],["Why K,V can be reused","Query matches earlier Keys; cache K,V"],["Key facts lost in the middle","Put critical info at start and end"],["One changed token breaks the rest","Reuse stops at the first difference"],["Repeated prefixes across requests","Prompt Cache: ~1/10 the price"],["Why an extra space breaks reuse","Chat Template makes a fixed token stream"],["Tool result as user wipes reasoning","Use the standard roles"],["Five harmful context patterns","Stable prefix, dynamic tail, std format"],["Cache keys multiply; thinking bound","Cache boundary; append, never rewrite"]]
    }
   }
  ]

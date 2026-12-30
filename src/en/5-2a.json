@@ -6,7 +6,7 @@
  "min": 14,
  "lv": "Intermediate",
  "pg": "175-179",
- "chips": [["Directions","6"],["K&K target",">90%"],["Policy rules","5"],["Safeguard tiers","3"]],
+ "chips": [["Directions","6"],["K&K: direct vs code", "63 vs 33 of 84"],["Policy rules","5"],["Safeguard tiers","3"]],
  "learn": ["What a meta-capability is and the six inside-out directions code generation applies to","Why LLMs should formalise problems for interpreters, symbolic engines and solvers","How model strength and harness thickness trade off against each other","Why natural-language rules and codified rules are complementary","The three-tier safeguard: prompt rules, checklist parameters, server-side ground-truth validation"],
  "gt": {
   "n": {
@@ -80,8 +80,8 @@
    "sh": "Experiments",
    "t": "Experiments: AIME and Knights &amp; Knaves",
    "p": "Does handing formal structure to solvers actually beat chain-of-thought on hard problems?",
-   "b": ["Experiment 5-3: a Python sandbox with sympy (symbolic: calculus, equations), scipy (optimisation) and numpy (matrices). On AIME-style problems, code-assisted reasoning should beat pure chain-of-thought significantly.","Experiment 5-4: the python-constraint library. Knights and Knaves puzzles become variables (each islander's identity) plus constraints ('knights tell the truth'); the solver finds an assignment. On the K&amp;K Puzzle dataset the target is over 90% accuracy."],
-   "cv": [null,">90%",null,null],
+   "b": ["Experiment 5-3: a Python sandbox with sympy (symbolic: calculus, equations), scipy (optimisation) and numpy (matrices). On the 30 problems of AIME 2024, the same Doubao model solved 11 by direct reasoning and 16 with code.","Experiment 5-4: the python-constraint library. Knights and Knaves puzzles become variables (each islander's identity) plus constraints ('knights tell the truth'); the solver finds an assignment. On 84 K&amp;K problems the result reversed: 63 correct by direct reasoning, 33 with code. In one of them the model wrote a biconditional that Python could not parse, fixed it by the eighth tool call, and still submitted an empty answer."],
+   "cv": [null,"63 vs 33",null,null],
    "gs": {
     "a": ["interp","e_interp_back","llm"],
     "d": [],
@@ -95,15 +95,15 @@
    "sh": "Trade-off",
    "t": "Model and harness trade off",
    "p": "A strong model may gain nothing from code, so is the extra harness always worth it?",
-   "b": ["Experiment 5-4 deliberately uses a weaker model. Without code it makes frequent errors, and code assistance lifts accuracy dramatically. A strong reasoning model often solves every puzzle unaided, so the gain from code converges to near zero.","How thick the harness should be depends on where the model's capability boundary lies. The same harness paired with models of different strength can support opposite conclusions."],
-   "key": "Strong model → thinner harness. Weak model → offload key reasoning to code and solvers.",
+   "b": ["The same model gained from code on AIME (11 to 16 of 30) and lost on Knights and Knaves (63 to 33 of 84). A solver computes exactly, but the model still has to translate the problem correctly and submit the result. A strong model that already solves a task unaided may gain nothing.","How thick the harness should be depends on where the model's capability boundary lies for that task. The same harness, on another model or another kind of problem, can support the opposite conclusion."],
+   "key": "Harness thickness depends on the model and the task. Measure both paths before you add code.",
    "gs": {
     "a": ["llm","interp"],
     "d": [],
     "m": [],
-    "bd": {"llm":"weak vs strong"}
+    "bd": {"llm":"same model, both ways"}
    },
-   "s": {"sc":"cards","n":2,"items":[{"h":"Weaker model","li":["Frequent errors without code","Code lifts accuracy dramatically","Thicker harness: offload key reasoning to code and solvers"],"t":"or"},{"h":"Strong reasoning model","li":["Often solves every puzzle unaided","Gain from code converges to near zero","Thinner harness"],"t":"good"}]}
+   "s": {"sc":"cards","n":2,"items":[{"h": "AIME 2024 (Exp 5-3)", "li": ["Direct reasoning: 11 of 30", "With code: 16 of 30", "Exact calculation goes to the interpreter"], "t": "good"},{"h": "Knights and Knaves (Exp 5-4)", "li": ["Direct reasoning: 63 of 84", "With code: 33 of 84", "One case: program fixed, answer never submitted"], "t": "or"}]}
   },
   {
    "k": "Pitfall",
@@ -193,7 +193,7 @@
    "s": {
     "sc": "table",
     "h": ["Problem","Technique / solution"],
-    "r": [["Prose reasoning miscounts","LLM writes code; interpreter computes"],["Symbolic engines break on rewording","LLM formalises; solver executes"],["Is code always worth it?","Harness thickness depends on the model"],["Prose rules are ambiguous","Codify rules: run or throw"],["Irreversible mistakes","Code gatekeeper at key decisions"],["Model skips the policy check","Checklist parameters in the tool"],["Model-filled facts can be forged","Server validation on DB ground truth"]]
+    "r": [["Prose reasoning miscounts","LLM writes code; interpreter computes"],["Symbolic engines break on rewording","LLM formalises; solver executes"],["Is code always worth it?","Harness thickness depends on model and task"],["Prose rules are ambiguous","Codify rules: run or throw"],["Irreversible mistakes","Code gatekeeper at key decisions"],["Model skips the policy check","Checklist parameters in the tool"],["Model-filled facts can be forged","Server validation on DB ground truth"]]
    }
   }
  ]

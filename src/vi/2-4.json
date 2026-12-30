@@ -6,7 +6,7 @@
  "min": 15,
  "lv": "Trung cấp",
  "pg": "70-76",
- "chips": [["Giảm khi bỏ cấu trúc",">30%"],["Lỗi tool khi bỏ mô tả","+45%"],["Few-shot lý tưởng","2-3"],["Lớp phòng thủ injection","3"]],
+ "chips": [["Baseline đạt", "7 / 10"],["Bỏ mô tả tool, đạt", "9 / 10"],["Few-shot lý tưởng","2-3"],["Lớp phòng thủ injection","3"]],
  "learn": ["Giọng điệu, cấu trúc (XML + Markdown) và cách tổ chức kiểu SOP định hình hành vi ra sao","Cách biến chính sách kinh doanh mơ hồ thành quy tắc quyết định thực thi được","Khi nào dùng ví dụ few-shot và đặt chúng ở đâu mà không phá cache","Điều gì làm nên một định nghĩa tool tốt, và tool search nối schema vào như thế nào","Vì sao tấn công chèn lệnh (prompt injection) nguy hiểm hơn với Agent và phòng thủ ở cấp ngữ cảnh (context) hoạt động ra sao"],
  "gt": {
   "n": {
@@ -27,14 +27,14 @@
   {
    "k": "Vấn đề",
    "sh": "Vấn đề",
-   "t": "Thí nghiệm 2-4: điều gì làm hỏng Agent",
-   "b": ["Tau-Bench mô phỏng dịch vụ khách hàng của hãng hàng không và của ngành bán lẻ. Baseline: prompt có cấu trúc, mô tả tool đầy đủ, giọng điệu trung tính; mỗi lần chỉ thay đổi một yếu tố.","Giọng điệu (mặc định, “phong cách Trump”, thân mật kèm emoji): ảnh hưởng hạn chế đến tỉ lệ hoàn thành. Tổ chức thông tin (giữ nguyên quy tắc, bỏ cấu trúc phân cấp): tỉ lệ thành công giảm hơn 30%, ví dụ Agent đôi khi hoàn tiền mà không xác minh danh tính. Bỏ mô tả tool (giữ chữ ký hàm): lỗi gọi tool tăng 45%."],
-   "key": "Cách tổ chức thông tin và mô tả tool quan trọng hơn giọng điệu rất nhiều.",
+   "t": "Thí nghiệm 2-4: thay đổi nào trong prompt là đáng kể?",
+   "b": ["τ-bench mô phỏng dịch vụ khách hàng. Lượt chạy hiện tại của sách dùng Kimi K3 trên mười tác vụ hàng không. Baseline: quy tắc có cấu trúc, mô tả tool đầy đủ, giọng điệu trung tính. Các nhóm khác đổi giọng điệu, xáo trộn quy tắc, bỏ mô tả tool (giữ chữ ký hàm), hoặc gộp nhiều thay đổi.","Số tác vụ đạt: baseline 7, “phong cách Trump” 6, thân mật kèm emoji 9, quy tắc xáo trộn 8, bỏ mô tả tool 9, gộp nhiều thay đổi 8. Với mười tác vụ và một lượt chạy, chênh lệch nhỏ như vậy không đủ để xếp hạng các yếu tố. Bản sách cũ ghi thành công giảm hơn 30% và lỗi tool tăng 45%; các con số đó chạy lại không ra và tác giả đã bỏ."],
+   "key": "Đừng giả định thay đổi nào trong prompt là quan trọng. Hãy so các phiên bản trên tác vụ của chính bạn, với đủ số lượng.",
    "gs": {
     "a": ["tone","sop","tooldef"],
     "d": [],
     "m": ["struct","rules","shots"],
-    "bd": {"tone":"ảnh hưởng nhỏ","sop":"-30% nếu lộn xộn","tooldef":"+45% lỗi nếu bỏ mô tả"}
+    "bd": {"tone":"6 và 9 trên 10","sop":"xáo trộn: 8 trên 10","tooldef":"bỏ mô tả: 9 trên 10"}
    },
    "s": {"sc":"graph"}
   },
@@ -210,7 +210,7 @@
    "s": {
     "sc": "table",
     "h": ["Vấn đề","Kỹ thuật / giải pháp"],
-    "r": [["Quy tắc lộn xộn: thành công giảm hơn 30%","Cấu trúc prompt như sổ tay vận hành"],["Lan man tự biện minh","Giới hạn giọng điệu (ví dụ 1-2 câu)"],["Model phải suy ra cấu trúc từ văn xuôi","XML cho model, Markdown cho người"],["Quy tắc rời rạc xung đột nhau","SOP theo quy trình"],["Chính sách kinh doanh mơ hồ","Quy tắc quyết định chính xác, thực thi được"],["Phong cách khó đặc tả bằng quy tắc","2-3 ví dụ few-shot cố định, ổn định từng byte"],["Tool trơn: lỗi gọi tăng 45%","Định nghĩa tool viết như sổ tay"],["Chỉ dẫn ẩn trong dữ liệu bên ngoài","Nhãn nguồn, đúng vai trò, làm sạch đầu vào"]]
+    "r": [["Quy tắc không thứ tự thì khó làm theo","Cấu trúc prompt như sổ tay vận hành"],["Lan man tự biện minh","Giới hạn giọng điệu (ví dụ 1-2 câu)"],["Model phải suy ra cấu trúc từ văn xuôi","XML cho model, Markdown cho người"],["Quy tắc rời rạc xung đột nhau","SOP theo quy trình"],["Chính sách kinh doanh mơ hồ","Quy tắc quyết định chính xác, thực thi được"],["Phong cách khó đặc tả bằng quy tắc","2-3 ví dụ few-shot cố định, ổn định từng byte"],["Tool trơn khiến model phải đoán","Định nghĩa tool viết như sổ tay"],["Chỉ dẫn ẩn trong dữ liệu bên ngoài","Nhãn nguồn, đúng vai trò, làm sạch đầu vào"]]
    }
   }
  ]

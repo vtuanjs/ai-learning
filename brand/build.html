@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>brand</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Vẽ ảnh kênh. build.mjs mở trang này rồi gọi window.VE[tên](linh vật).
+import { THREE, clay, studio, phong, tenKenh } from './sculpt.js';
+import { CON, kinh, but, cole, the } from './mascots.js';
+await document.fonts.add(await new FontFace('AMC Sans', 'url(./fonts/Inter.ttf)', { weight: '100 900' }).load());
+const W = studio(), { scene } = W, nen = phong('#5F8FBD'); scene.add(nen);
+const kho = {}, con = id => kho[id] ||= CON[id](), nhom = () => { const g = new THREE.Group(); scene.add(g); return g; };
+const dat = (g, o, p, r = [0, 0, 0], s = 1) => { o = o.g || o; o.position.set(...p); o.rotation.set(...r); o.scale.setScalar(s); g.add(o); return o; };
+const xong = (c, type = 'image/png', q) => c.toDataURL(type, q).split(',')[1], tam = (g, f) => { try { return f(); } finally { scene.remove(g); } };
+// Khung quanh mặt của từng con: [nhìn vào x, y, chiều cao khung]
+const MAT = { cuc: [0, 1.12, 2.55], golem: [0, 1.3, 2.62], tuoc: [0, 1.34, 2.4], vet: [0, 1.66, 2.2] };
+function chanDung(id, px, n) { const g = nhom(); dat(g, con(id), [0, 0, 0], [0, -.1, 0]); const [x, y, h] = MAT[id]; return tam(g, () => W.shoot(px, px, { pos: [x, y + .5, 12], look: [x, y, .2], fov: 2 * Math.atan(h / 2 / 12) * 180 / Math.PI, n, span: 3 })); }
+window.VE = {
+  'avatar.png': id => xong(chanDung(id, 1024, 96)),
+  'logo.png': id => logo(id, ['#D97B12', '#3A2F45', '#D97B12']), 'logo-dark.png': id => logo(id),
+  'banner.jpg'(id, vung) {
+    const g = nhom(); dat(g, con(id), [-2.72, .02, 0], [0, .16, 0], { cuc: .8, golem: .76, tuoc: .53, vet: .67 }[id]); const { g: ten } = tenKenh(.8); dat(g, ten, [1.1, .5, .1]);
+    dat(g, kinh(), [5.15, .43, .5], [-.3, -.35, -.5], 1.3); dat(g, the(.9, 1.0, 3), [5.75, .5, -.7], [-.16, -.3, .05], 1); dat(g, the(.9, 1.0, 3, '#3FA66A'), [-5.35, .5, -.4], [-.16, .34, -.06], 1); dat(g, but(), [-4.62, .06, 1.0], [Math.PI / 2, 0, 1.1], 1.25); dat(g, cole(), [4.35, .06, 1.25], [-Math.PI / 2, 0, -1.1], 1.2);
+    for (const [x, z, r, c] of [[-5.9, .9, .2, '#F39A17'], [-5.55, 1.25, .12, '#F39A17'], [5.75, 1.15, .17, '#C9683C'], [6.05, .8, .1, '#C9683C']]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), clay(c)); m.castShadow = m.receiveShadow = true; dat(g, m, [x, r * .7, z]); m.scale.set(r, r * .74, r); }
+    const c = tam(g, () => W.shoot(2560, 1440, { pos: [0, 4.4, 30], look: [0, .86, 0], fov: 2 * Math.atan(3.6 / 30.2) * 180 / Math.PI, n: 96, span: 7.5 })), x = c.getContext('2d');
+    x.font = '700 45px "AMC Sans"'; x.fillStyle = '#FFFFFF'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('How AI really works, one idea at a time.', 1280 + 1.1 * 200, 872); if (vung) { x.strokeStyle = 'red'; x.lineWidth = 4; x.strokeRect(508, 509, 1544, 422); x.strokeRect(0, 509, 2560, 422); } return xong(c, 'image/jpeg', .93); },
+  'mascots.jpg'() { // bảng chọn: hình lớn, rồi ảnh đại diện ở cỡ thật trên YouTube
+    const o = document.createElement('canvas'), w = 760, h = 760; o.width = w * 4; o.height = h + 230; const x = o.getContext('2d'); x.fillStyle = '#FFFDF8'; x.fillRect(0, 0, o.width, o.height); x.imageSmoothingQuality = 'high';
+    Object.keys(CON).forEach((id, i) => { const g = nhom(); dat(g, con(id), [0, 0, 0]); x.drawImage(tam(g, () => W.shoot(w, h, { pos: [0, 2.3, 12], look: [0, 1.18, 0], fov: id === 'tuoc' ? 20.5 : 16, n: 64, span: 3.4 })), i * w, 0); const a = chanDung(id, 392, 32); let X = i * w + 30; for (const d of [150, 98, 48]) { x.save(); x.beginPath(); x.arc(X + d / 2, h + 115, d / 2, 0, 7); x.clip(); x.drawImage(a, X, h + 115 - d / 2, d, d); x.restore(); X += d + 24; } x.fillStyle = '#2A2433'; x.font = '800 50px "AMC Sans"'; x.textBaseline = 'middle'; x.fillText(['1 · Cục Đất', '2 · Golem', '3 · Bạch Tuộc', '4 · Vẹt'][i], X + 6, h + 115); });
+    return xong(o, 'image/jpeg', .92); },
+};
+function logo(id, mau) { nen.visible = false; try { const g = nhom(); dat(g, con(id), [-3.25, 0, 0], [0, .14, 0], .8); dat(g, tenKenh(.86, mau).g, [.95, .46, 0]); return xong(tam(g, () => W.shoot(1900, 460, { pos: [0, 1.6, 30], look: [-.36, 1.02, 0], fov: 2 * Math.atan(1.2 / 30) * 180 / Math.PI, n: 64, span: 6 }))); } finally { nen.visible = true; } }
+window.READY = true;
+</script></body></html>

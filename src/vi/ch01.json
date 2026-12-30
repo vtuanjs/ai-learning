@@ -24,9 +24,9 @@
   },
   {
    "q": "Trong Thí nghiệm 1-1, chuyện gì xảy ra khi bỏ định nghĩa tool?",
-   "o": ["Nó trả về lỗi báo không có tool nào","Nó yêu cầu người dùng bật tool trước","Nó im lặng và trả về câu trả lời rỗng","Nó trả lời tự tin bằng trí nhớ tham số"],
+   "o": ["Nó thử gọi tool mãi cho tới khi hết vòng","Nó đưa ra tổng gọn gàng từ tỷ giá tự bịa","Nó im lặng và trả về câu trả lời rỗng","Nó không gọi gì và báo là không có tool"],
    "a": 3,
-   "e": "Mất khả năng hành động không có nghĩa là im lặng. Model bịa ra một câu trả lời hợp lý, được trình bày như đầu ra tool thật, cho thấy “đã đưa ra câu trả lời” không phải là “đã hoàn thành tác vụ”."
+   "e": "Vì tác vụ cấm ước đoán, model báo là thiếu tool. Trong một lượt chạy thêm đã bỏ quy tắc đó, nó có trả lời, bằng tỷ giá tự đưa ra; vì vậy luôn kiểm tra các con số đến từ đâu."
   },
   {
    "q": "Học tăng cường (RL) nội hoá điều gì ở các model “Model as Agent” như Kimi K3?",

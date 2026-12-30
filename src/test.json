@@ -212,7 +212,7 @@
   "T2": [
    {
     "d": "ctx",
-    "q": "Sau một bản cập nhật, thời gian tới token đầu tiên (TTFT) của Agent tăng từ khoảng 0,5 giây lên 3–5 giây, dù model và tool không đổi. Diff chỉ có một thay đổi: thêm dòng ghi giờ hiện tại (tới micro giây) vào đầu system prompt. Bạn làm gì?",
+    "q": "Sau một bản cập nhật, thời gian tới token đầu tiên (TTFT) của Agent tăng rõ rệt, dù model và tool không đổi. Diff chỉ có một thay đổi: thêm dòng ghi giờ hiện tại (tới micro giây) vào đầu system prompt. Bạn làm gì?",
     "o": [
      [
       "Chuyển sang một model nhanh hơn để bù lại độ trễ.",
@@ -714,7 +714,7 @@
   "T2": [
    {
     "d": "ctx",
-    "q": "After an update, your Agent’s time to first token (TTFT) went from about 0.5 s to 3–5 s, with the same model and tools. The diff has one change: a line with the current time (down to the microsecond) added at the top of the system prompt. What do you do?",
+    "q": "After an update, your Agent’s time to first token (TTFT) went up clearly, with the same model and tools. The diff has one change: a line with the current time (down to the microsecond) added at the top of the system prompt. What do you do?",
     "o": [
      [
       "Switch to a faster model to make up for the latency.",

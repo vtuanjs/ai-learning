@@ -133,7 +133,7 @@
    "sh": "Phân biệt",
    "t": "Advanced JSON Cards: bác sĩ Zhang nào?",
    "p": "Lưu trữ key-value đơn giản không phân biệt được bác sĩ Zhang là nha sĩ của người dùng hay bác sĩ tim mạch của bố họ.",
-   "b": ["Cùng một thông tin có thể mang nghĩa khác nhau trong những ngữ cảnh khác nhau. “Bác sĩ Zhang” có thể là nha sĩ của chính người dùng, hoặc bác sĩ tim mạch của bố người dùng. Lưu trữ key-value đơn giản không thể phân biệt hai trường hợp này. Backstory ghi lại vì sao dữ kiện được lưu, còn person cùng relationship ghi lại dữ kiện đó dành cho ai. Khi đó yêu cầu “sắp xếp khám sức khỏe định kỳ cho gia đình tôi” có thể tìm ra mọi thành viên trong gia đình và tiền sử sức khỏe của họ.","Quy tắc kinh nghiệm: dùng Advanced JSON Cards cho dữ liệu quan trọng, khối lượng nhỏ (sở thích, các mối quan hệ chính) và Simple Notes cho khối lượng lớn dữ kiện không quan trọng. Trong Thí nghiệm 3-2, Simple Notes vượt qua phần lớn case cấp 1 với chi phí thấp nhất nhưng thường xuyên mất điểm ở cấp 2/3. Advanced Cards thắng ở khả năng phân biệt thực thể và liên kết giữa các phiên, nhưng mỗi lần gọi bảo trì sau phiên chậm hơn và tốn kém hơn nhiều."],
+   "b": ["Cùng một thông tin có thể mang nghĩa khác nhau trong những ngữ cảnh khác nhau. “Bác sĩ Zhang” có thể là nha sĩ của chính người dùng, hoặc bác sĩ tim mạch của bố người dùng. Lưu trữ key-value đơn giản không thể phân biệt hai trường hợp này. Backstory ghi lại vì sao dữ kiện được lưu, còn person cùng relationship ghi lại dữ kiện đó dành cho ai. Khi đó yêu cầu “sắp xếp khám sức khỏe định kỳ cho gia đình tôi” có thể tìm ra mọi thành viên trong gia đình và tiền sử sức khỏe của họ.","Quy tắc kinh nghiệm: dùng Advanced JSON Cards cho dữ liệu quan trọng, khối lượng nhỏ (sở thích, các mối quan hệ chính) và Simple Notes cho khối lượng lớn dữ kiện không quan trọng. Nhưng nhiều trường hơn không tự nó thắng. Trong lượt chạy hiện tại của Thí nghiệm 3-2 (60 case), Simple Notes đạt 48, Enhanced Notes 52, JSON Cards 51 và Advanced JSON Cards 49. Advanced Cards còn dùng khoảng 1.55 triệu token so với khoảng 990,000 của Enhanced Notes, và trong một case, các lần cập nhật đã làm mất hai trong ba gói đăng ký của người dùng."],
    "key": "Phần lớn hệ thống production là dạng lai. Các loại thông tin khác nhau trong cùng một Agent đi vào các định dạng khác nhau.",
    "gs": {
     "a": ["formats","ltm"],
@@ -218,13 +218,13 @@
    "sh": "Quyền riêng tư",
    "t": "Quyền riêng tư: làm sạch log bằng model local",
    "p": "Log có thể chứa dữ liệu cá nhân, nên gửi chúng lên cloud API để làm sạch là đi ngược mục đích.",
-   "b": ["Dữ liệu cá nhân phải phục vụ cá nhân hóa mà không lọt vào ngữ cảnh của LLM hay log hệ thống. Thí nghiệm 3-3 chạy Qwen3 0.6B local qua Ollama (có thể đổi sang qwen3:1.7b hoặc 4b) để phát hiện PII. Gửi log lên cloud API để làm sạch là đi ngược mục đích, vì bản thân log có thể chứa thông tin nhạy cảm.","Nó nhận ra dữ liệu có cấu trúc (số căn cước, số thẻ ngân hàng), dữ liệu bán cấu trúc (địa chỉ) và bí mật diễn đạt bằng ngôn ngữ tự nhiên (“Mật khẩu của tôi là abc123”). Nó trả về loại, vị trí và độ tin cậy dưới dạng output theo JSON Schema. So với regex, nó đạt recall trên 95% với ít dương tính giả (false positive) hơn nhiều. Khi cần thông lượng rất cao, regex lọc trước các mẫu rõ ràng và LLM phân tích phần còn lại."],
+   "b": ["Dữ liệu cá nhân phải phục vụ cá nhân hóa mà không lọt vào ngữ cảnh của LLM hay log hệ thống. Thí nghiệm 3-3 chạy Qwen3 0.6B local qua Ollama (có thể đổi sang qwen3:1.7b hoặc 4b) để phát hiện PII. Gửi log lên cloud API để làm sạch là đi ngược mục đích, vì bản thân log có thể chứa thông tin nhạy cảm.","Nó nhận ra dữ liệu có cấu trúc (số căn cước, số thẻ ngân hàng), dữ liệu bán cấu trúc (địa chỉ) và bí mật diễn đạt bằng ngôn ngữ tự nhiên (“Mật khẩu của tôi là abc123”). Nó trả về loại, vị trí và độ tin cậy dưới dạng output theo JSON Schema. Trên 12 mẫu của sách, recall trung bình khoảng 50% với regex, 69% với model và 78% khi dùng cả hai. Model mất gần 3 giây mỗi dòng còn regex khoảng 0.1 ms, nên khi cần thông lượng rất cao, regex lọc trước các mẫu rõ ràng và LLM phân tích phần còn lại."],
    "key": "Làm sạch trước khi bất cứ thứ gì rời khỏi ranh giới tin cậy (trust boundary) của bạn. Để regex xử lý các trường hợp rẻ, và để một LLM local nhỏ xử lý các trường hợp tinh vi.",
    "gs": {
     "a": ["traj","sanitize","ltm","e_logs","e_clean"],
     "d": [],
     "m": [],
-    "bd": {"sanitize":">95% recall"}
+    "bd": {"sanitize":"recall 69%, kết hợp 78%"}
    },
    "s": {"sc":"graph"}
   },

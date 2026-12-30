@@ -2,11 +2,11 @@
  "id": "2-3",
  "m": 2,
  "t": "Thiết kế ngữ cảnh thân thiện với KV Cache",
- "sub": "Một dòng timestamp đẩy TTFT từ 0.5 s lên 3-5 s. Cách sửa: không bao giờ viết lại prefix.",
+ "sub": "Một timestamp ở đầu khiến mọi thứ phía sau không dùng lại cache được. Cách sửa: không bao giờ viết lại prefix.",
  "min": 18,
  "lv": "Nâng cao",
  "pg": "60-70",
- "chips": [["TTFT khi hit / miss","0.5s / 3-5s"],["Giá đọc từ cache","~1/10"],["Hội thoại mỗi ngày","100K"],["3 cờ nhị phân → khóa","8"]],
+ "chips": [["Đọc từ cache, TN 2-3", "768 / 7,567"],["Giá đọc từ cache","~1/10"],["Mẫu có hại", "5"],["3 cờ nhị phân → khóa","8"]],
  "learn": ["Vector Query, Key và Value hoạt động thế nào và vì sao K/V có thể được cache","Vì sao mọi thay đổi trong prefix làm vô hiệu mọi thứ sau token khác biệt đầu tiên","Chat Template là gì và vì sao tự nối tin nhắn thủ công lại gây hại","Năm mẫu ngữ cảnh (context) có hại và ba quy tắc khắc phục chúng","Vì sao caching (và preserved thinking) là một ràng buộc kiến trúc"],
  "gt": {
   "n": {
@@ -32,11 +32,11 @@
   {
    "k": "Vấn đề",
    "sh": "Vấn đề",
-   "t": "Sự cố: một timestamp tưởng vô hại",
-   "b": ["Một Agent chăm sóc khách hàng xử lý 100,000 cuộc hội thoại mỗi ngày. Một kỹ sư thêm dòng 'Current time: {{now}}' vào system prompt. Hôm sau, TTFT của mọi cuộc hội thoại tăng từ 0.5 s lên 3-5 s, và hóa đơn suy luận hằng tháng gần như tăng gấp đôi.","Code trông vẫn đúng và model không hề thay đổi. Nhưng timestamp khiến chuỗi token khác đi kể từ vị trí đó ở mọi request. Vì nằm gần đầu, nó thường buộc phải tính lại phần lớn token đầu vào phía sau."],
-   "key": "Một dòng code tưởng vô hại có thể làm chậm cả pipeline suy luận đi một bậc độ lớn.",
+   "t": "Ví dụ: một timestamp tưởng vô hại",
+   "b": ["Xét một Agent chăm sóc khách hàng. Để model biết giờ hiện tại, lập trình viên thêm 'Current time: {{now}}' vào đầu system prompt và cập nhật nó ở mỗi request. Các quy tắc nghiệp vụ và định nghĩa tool phía sau vẫn giữ nguyên.","Nhưng đầu vào thực tế vẫn thay đổi kể từ timestamp. Dịch vụ tái sử dụng KV theo prefix giống nhau phải tính lại timestamp và mọi thứ phía sau, làm tăng thời gian và chi phí xử lý đầu vào."],
+   "key": "Một dòng tưởng vô hại ở đầu prompt có thể làm mất cache của mọi thứ phía sau nó.",
    "ch": [["+","Timestamp động trong system prompt"],["-","Tái sử dụng cache của prefix"]],
-   "cv": ["3-5s",null,null,null],
+   "cv": [null,null,null,null],
    "gs": {
     "a": ["ts","e_ts"],
     "d": ["cache","e_reuse"],
@@ -49,7 +49,7 @@
    "k": "Kỹ thuật",
    "sh": "Trực giác",
    "t": "Trực giác: tái sử dụng những gì đã tính",
-   "p": "Vì sao một dòng timestamp lại làm thời gian đến token đầu tiên của mọi cuộc hội thoại chậm từ 0.5 s lên 3-5 s?",
+   "p": "Vì sao một dòng timestamp lại buộc dịch vụ tính lại mọi thứ phía sau nó?",
    "b": ["Mỗi token mới phải tham chiếu lại kết quả trung gian của tất cả token trước đó. Tính lại chúng ở mỗi vòng sẽ ngày càng tốn kém khi ngữ cảnh dài ra. KV Cache lưu các trạng thái key-value đó để lần tính sau dùng lại.","Điều kiện tiên quyết: prefix token mà bạn muốn tái sử dụng phải giữ nguyên. Nếu chuỗi token khác đi lần đầu tại một vị trí nào đó, các trạng thái KV từ token đó trở đi phải tính lại; mọi thứ trước nó không bị ảnh hưởng. Khi tái sử dụng giữa các request, nhà cung cấp thường gọi đây là Prompt Cache."],
    "gs": {
     "a": ["sys","tools","e_reuse","cache","e_read","llm","e_new","tail"],
@@ -160,7 +160,7 @@
    "sh": "Thí nghiệm 2-3",
    "t": "Thí nghiệm 2-3: năm mẫu có hại",
    "p": "Những thói quen dựng ngữ cảnh hằng ngày nào âm thầm phá cache hoặc phá suy luận?",
-   "b": ["System prompt động (timestamp như 10:30:45.123456). Cấu hình người dùng động (số lần gọi API còn lại, số dư) nhúng trong ngữ cảnh. Sắp xếp tool động theo tần suất sử dụng; thứ tự cố định gần như không ảnh hưởng độ chính xác khi chọn tool nhưng cải thiện hiệu năng rất nhiều.","Lịch sử dạng cửa sổ trượt (sliding window): phá tính nhất quán của prefix và làm rơi kết quả; một file đọc ở vòng 2 đã biến mất khi tới vòng 15, và Agent thường rơi vào vòng lặp gọi lại cùng tool. Định dạng văn bản ('USER: … ASSISTANT: …'): thiệt hại chính là rời khỏi định dạng đã huấn luyện, gây thao tác lặp lại, bỏ qua kết quả tool và lỗi parse."],
+   "b": ["System prompt động (timestamp cập nhật ở mỗi vòng). Cấu hình người dùng động (số lần gọi API còn lại, số dư) nhúng trong ngữ cảnh. Sắp xếp tool động: cùng các tool nhưng mỗi vòng một thứ tự. Trong lượt chạy Kimi K2.6 của sách, baseline dùng lại 768 trên 7,567 token đầu vào, còn nhóm đổi thứ tự chỉ 256 trên 7,568.","Lịch sử dạng cửa sổ trượt (sliding window): một file đọc ở vòng 2 có thể đã biến mất khi tới vòng 15. Nhóm này có tỉ lệ cache cao nhất (67.9%), nhưng tìm ba lần, đọc hai file rồi không hề đưa ra bản tóm tắt. Định dạng văn bản ('USER: … ASSISTANT: …') làm mất ranh giới tin nhắn và cấu trúc tool, nên model phải tự dựng lại từ văn bản; trong lượt chạy này nó vẫn trả lời xong và vẫn hit cache."],
    "ch": [["-","Timestamp trong prefix"],["-","Tool bị sắp xếp lại"],["-","Cửa sổ trượt"],["-","Vai trò bị làm phẳng thành văn bản"]],
    "gs": {
     "a": ["sys","tools","hist"],
@@ -168,17 +168,17 @@
     "m": [],
     "bd": {"tools":"đừng đổi thứ tự","hist":"đừng trượt cửa sổ"}
    },
-   "s": {"sc":"table","h":["Mẫu có hại","Hậu quả"],"r":[["✗ System prompt động","Timestamp làm prefix thay đổi ở mọi request"],["✗ Cấu hình người dùng động","Số lần gọi API còn lại, số dư nhúng trong ngữ cảnh làm hỏng cache"],["✗ Sắp xếp tool động","Đổi thứ tự phá tái sử dụng; thứ tự cố định gần như không ảnh hưởng độ chính xác khi chọn tool"],["✗ Lịch sử cửa sổ trượt","Phá prefix và làm rơi kết quả; Agent thường rơi vào vòng lặp"],["✗ Định dạng văn bản","Rời định dạng đã huấn luyện: thao tác lặp lại, bỏ qua kết quả tool"]]}
+   "s": {"sc":"table","h":["Mẫu có hại","Hậu quả"],"r":[["✗ System prompt động","Timestamp làm prefix thay đổi ở mọi request"],["✗ Cấu hình người dùng động","Số lần gọi API còn lại, số dư nhúng trong ngữ cảnh làm hỏng cache"],["✗ Sắp xếp tool động","Thứ tự mới là chuỗi token mới: 256 token từ cache thay vì 768"],["✗ Lịch sử cửa sổ trượt","Làm rơi kết quả cũ; 67.9% từ cache, nhưng tác vụ không hoàn thành"],["✗ Định dạng văn bản","Mất vai trò, ID lệnh gọi và trường của tool; lượt chạy này vẫn xong"]]}
   },
   {
    "k": "Giải pháp",
    "sh": "3 quy tắc",
    "t": "Ba quy tắc cần nhớ",
-   "p": "Làm sao để một chỉnh sửa trông vô hại không làm chậm cả pipeline thêm lần nữa?",
+   "p": "Làm sao để một chỉnh sửa tưởng vô hại không phá cache lần nữa?",
    "b": ["1) Khi system prompt và định nghĩa tool đã chốt, đừng thay đổi chúng; chỉ thêm một dấu cách cũng có thể phá vỡ tái sử dụng kể từ token khác biệt đầu tiên, và thay đổi càng sớm thì thiệt hại thường càng lớn. 2) Luôn nối thông tin động (timestamp, trạng thái người dùng) vào cuối dưới dạng tin nhắn mới. 3) Dùng định dạng API chuẩn; đừng tự nối tin nhắn thủ công.","Chuỗi 'USER: … ASSISTANT: …' tự nối lệch khỏi định dạng huấn luyện và làm yếu khả năng suy luận nhiều bước. Tuy vậy, caching chỉ phụ thuộc vào byte: một prefix nối thủ công nhưng ổn định từng byte vẫn được cache."],
    "key": "Prefix ổn định, phần đuôi động, định dạng chuẩn.",
    "ch": [["-","Bỏ timestamp khỏi prefix"],["+","Thời gian được nối vào cuối"]],
-   "cv": ["0.5s",null,null,null],
+   "cv": [null,null,null,null],
    "gs": {
     "a": ["sys","tools","e_reuse","cache","tail","e_new"],
     "d": [],
@@ -217,7 +217,7 @@
    "s": {
     "sc": "table",
     "h": ["Vấn đề","Kỹ thuật / giải pháp"],
-    "r": [["Timestamp trong prefix: TTFT 0.5 s → 3-5 s","Tái sử dụng prefix không đổi (KV Cache)"],["Vì sao K,V dùng lại được","Query khớp Key phía trước; cache K,V"],["Thông tin then chốt lạc ở giữa","Đặt thông tin quan trọng ở đầu và cuối"],["Một token đổi phá phần còn lại","Tái sử dụng dừng ở điểm khác biệt đầu tiên"],["Prefix lặp lại giữa các request","Prompt Cache: giá ~1/10"],["Vì sao một dấu cách thừa phá tái sử dụng","Chat Template tạo chuỗi token cố định"],["Kết quả tool gửi dạng user xóa suy luận","Dùng các vai trò chuẩn"],["Năm mẫu ngữ cảnh có hại","Prefix ổn định, đuôi động, định dạng chuẩn"],["Khóa cache nhân lên; thinking bị ràng buộc","Ranh giới cache; nối thêm, không viết lại"]]
+    "r": [["Timestamp trong prefix: phải tính lại phần sau","Tái sử dụng prefix không đổi (KV Cache)"],["Vì sao K,V dùng lại được","Query khớp Key phía trước; cache K,V"],["Thông tin then chốt lạc ở giữa","Đặt thông tin quan trọng ở đầu và cuối"],["Một token đổi phá phần còn lại","Tái sử dụng dừng ở điểm khác biệt đầu tiên"],["Prefix lặp lại giữa các request","Prompt Cache: giá ~1/10"],["Vì sao một dấu cách thừa phá tái sử dụng","Chat Template tạo chuỗi token cố định"],["Kết quả tool gửi dạng user xóa suy luận","Dùng các vai trò chuẩn"],["Năm mẫu ngữ cảnh có hại","Prefix ổn định, đuôi động, định dạng chuẩn"],["Khóa cache nhân lên; thinking bị ràng buộc","Ranh giới cache; nối thêm, không viết lại"]]
    }
   }
  ]

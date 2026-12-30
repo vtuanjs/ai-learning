@@ -44,7 +44,7 @@
    "q": "Vì sao cross-encoder được dùng để rerank thay vì cho bước truy xuất đầu tiên?",
    "o": ["Nó không cần GPU, khác với bước truy xuất đầu","Nó nhanh hơn bi-encoder trên kho dữ liệu lớn","Nó thay thế bước hợp nhất, nên phải chạy sau cùng","Nó đọc truy vấn và tài liệu cùng lúc: chính xác nhưng chậm"],
    "a": 3,
-   "e": "Bi-encoder sàng lọc ở quy mô lớn. Cross-encoder chậm hơn nhưng chính xác hơn, dùng để tinh chỉnh tập ứng viên đã hợp nhất, và không thay thế bước hợp nhất."
+   "e": "Bi-encoder sàng lọc ở quy mô lớn. Cross-encoder chậm hơn nhưng thường chính xác hơn, dùng để tinh chỉnh tập ứng viên đã hợp nhất, và không thay thế bước hợp nhất."
   },
   {
    "q": "Trong ví dụ giảm giá Xfinity, trở ngại nào không thể sửa chỉ bằng cách tăng top-k?",

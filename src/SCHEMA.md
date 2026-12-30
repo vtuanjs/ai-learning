@@ -97,8 +97,10 @@ Colours `c`: ae (green) am (amber) rd (red) bl (blue) pu (purple) or (orange) te
    "vi": { "k": "Cập nhật 2026", "sh": "…", "t": "…", "b": ["…"], "key": "…", "s": { … } } }]
 ```
 
-Book steps stay faithful to the PDF (keep its hedges: may, often, usually). Anything from outside the
-book goes only into Update steps, with sources. An Update step may carry `gs` (ids from that lesson's
+Book steps stay faithful to the PDF (keep its hedges: may, often, usually). One exception: where the author
+later withdrew or replaced an experiment result, the step follows the current `book-en/` text at commit
+`2531d2b` of github.com/bojieli/ai-agent-book. Those steps are listed at the end of REVIEW-FIXES.md; do not
+put the PDF numbers back. Anything from outside the book goes only into Update steps, with sources. An Update step may carry `gs` (ids from that lesson's
 diagram) to get the "Show diagram" toggle; the diagram then shows what the book's last step revealed.
 
 ## Summary extras `src/sheet.json`

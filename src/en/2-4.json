@@ -6,7 +6,7 @@
  "min": 15,
  "lv": "Intermediate",
  "pg": "70-76",
- "chips": [["Drop w/o structure",">30%"],["Tool errors w/o desc","+45%"],["Ideal few-shot","2-3"],["Injection defenses","3"]],
+ "chips": [["Baseline passed", "7 / 10"],["No tool text passed", "9 / 10"],["Ideal few-shot","2-3"],["Injection defenses","3"]],
  "learn": ["How tone, structure (XML + Markdown) and SOP-style organization shape behavior","How to turn vague business policy into executable decision rules","When and where to use few-shot examples without breaking the cache","What makes a good tool definition, and how tool search appends schemas","Why prompt injection is worse for Agents and how context-level defenses work"],
  "gt": {
   "n": {
@@ -27,14 +27,14 @@
   {
    "k": "Problem",
    "sh": "Problem",
-   "t": "Experiment 2-4: what breaks an Agent",
-   "b": ["Tau-Bench simulates airline and retail customer service. Baseline: structured prompt, full tool descriptions, neutral tone; change one factor at a time.","Tone (default, 'Trump style', casual with emojis): limited effect on completion. Information organization (same rules, hierarchy removed): success dropped over 30%, e.g., the Agent sometimes refunded without identity verification. Tool descriptions removed (signatures kept): tool-call errors rose 45%."],
-   "key": "Organization and tool descriptions matter far more than tone.",
+   "t": "Experiment 2-4: which prompt changes matter?",
+   "b": ["τ-bench simulates customer service. The book's current run uses Kimi K3 on ten airline tasks. Baseline: structured rules, full tool descriptions, neutral tone. The other groups change the tone, scramble the rules, remove the tool descriptions (signatures kept), or stack several changes.","Tasks passed: baseline 7, “Trump style” 6, casual with emojis 9, scrambled rules 8, no tool descriptions 9, stacked changes 8. With ten tasks and one run, differences this small cannot rank the factors. The earlier edition reported a success drop of over 30% and 45% more tool errors; those figures did not reproduce and the author removed them."],
+   "key": "Don't assume which prompt change matters. Compare versions on your own tasks, and on enough of them.",
    "gs": {
     "a": ["tone","sop","tooldef"],
     "d": [],
     "m": ["struct","rules","shots"],
-    "bd": {"tone":"small effect","sop":"-30% if unordered","tooldef":"+45% errors if bare"}
+    "bd": {"tone":"6 and 9 of 10","sop":"scrambled: 8 of 10","tooldef":"removed: 9 of 10"}
    },
    "s": {"sc":"graph"}
   },
@@ -210,7 +210,7 @@
    "s": {
     "sc": "table",
     "h": ["Problem","Technique / solution"],
-    "r": [["Unordered rules: success drops 30%+","Structure the prompt as an operating manual"],["Rambling self-justification","Tone/style limits (e.g., 1-2 sentences)"],["Model infers structure from prose","XML for models, Markdown for humans"],["Scattered rules conflict","Process-driven SOP"],["Vague business policy","Executable, precise decision rules"],["Style hard to specify by rules","2-3 fixed, byte-stable few-shot examples"],["Bare tools: +45% call errors","Tool definitions written as manuals"],["Hidden instructions in external data","Source tags, proper roles, sanitizing"]]
+    "r": [["Rules in no order are hard to follow","Structure the prompt as an operating manual"],["Rambling self-justification","Tone/style limits (e.g., 1-2 sentences)"],["Model infers structure from prose","XML for models, Markdown for humans"],["Scattered rules conflict","Process-driven SOP"],["Vague business policy","Executable, precise decision rules"],["Style hard to specify by rules","2-3 fixed, byte-stable few-shot examples"],["Bare tools leave the model guessing","Tool definitions written as manuals"],["Hidden instructions in external data","Source tags, proper roles, sanitizing"]]
    }
   }
  ]

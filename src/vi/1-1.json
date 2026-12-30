@@ -115,8 +115,8 @@
    "sh": "Ablation",
    "t": "Thí nghiệm 1-1: loại bỏ từng phần ngữ cảnh",
    "p": "Chuyện gì xảy ra khi thiếu một phần của ngữ cảnh?",
-   "b": ["Một nghiên cứu loại bỏ (ablation study) bỏ đi từng thành phần một. Năm nhóm đã được chạy: một baseline đầy đủ, rồi mỗi nhóm thiếu một thứ: định nghĩa tool, kết quả tool, reasoning hoặc lịch sử. System prompt không được thử nghiệm.","Không có định nghĩa tool: Agent không gọi được tool, nhưng nó không im lặng. Nó trả về một câu trả lời gọn gàng, tự tin, với các con số lấy từ trí nhớ tham số, được trình bày như thể chúng đến từ tool. Không có kết quả tool: một vòng lặp mù, thử lại cho tới khi cạn ngân sách vòng lặp. Không có reasoning: quyết định thiếu nhất quán, dù gần như không tốn gì khi reasoning có thể dựng lại từ kết quả tool. Không có lịch sử: lặp lại thao tác và lặp lại sai lầm.","Các thành phần không ngang nhau. Điều quan trọng là thông tin có thể được dựng lại từ nơi khác hay không, và điều đó phải được đo trên từng model mới, chứ không được giả định."],
-   "key": "“Đã đưa ra câu trả lời” không phải là “đã hoàn thành tác vụ”. Khi thiếu một thành phần ngữ cảnh, kết quả thường là một câu trả lời trông hoàn hảo, chứ không phải một lỗi.",
+   "b": ["Một nghiên cứu loại bỏ (ablation study) bỏ đi từng thành phần một. Năm nhóm đã được chạy: một baseline đầy đủ, rồi mỗi nhóm thiếu một thứ: định nghĩa tool, kết quả tool, reasoning hoặc lịch sử. System prompt không được thử nghiệm.","Trong lượt chạy ngày 25 tháng 8, 2026 của sách với Kimi K3, baseline hoàn thành sau ba vòng và bốn lệnh gọi tool. Không có định nghĩa tool: không gọi gì; model báo rằng nó không có tool đổi tiền. Không có kết quả tool: chín lệnh gọi, hết năm vòng vẫn chưa xong. Không có reasoning cũ: vẫn ra tổng đúng với cùng số vòng, vì bản ghi tool đã có sẵn số tiền quy đổi. Không có lịch sử: mười lăm lệnh gọi, đổi lại đúng các khoản cũ cho tới khi hết vòng.","Các thành phần không ngang nhau. Điều quan trọng là thông tin có thể được dựng lại từ nơi khác hay không, và điều đó phải được đo trên từng model mới, chứ không được giả định. Prompt cũng có ảnh hưởng: tác vụ này cấm ước đoán tỷ giá. Trong một lượt chạy thêm đã bỏ câu cấm đó, model không có tool trả lời $9,587,333.33 bằng tỷ giá nó tự đưa ra, lệch 0.16% so với tổng tính bằng tool."],
+   "key": "“Đã đưa ra câu trả lời” không phải là “đã hoàn thành tác vụ”. Hãy kiểm tra từng con số đến từ đâu, chứ không chỉ xem có câu trả lời hay không.",
    "ch": [["-","Bỏ kết quả tool → vòng lặp mù"]],
    "gs": {
     "a": ["ctx"],
@@ -127,9 +127,9 @@
    "s": {
     "sc": "table",
     "h": ["Nhóm","Kết quả"],
-    "r": [["Baseline đầy đủ","✓ Hoạt động bình thường"],["Không có định nghĩa tool","✗ Không gọi được tool, nhưng vẫn trả lời tự tin bằng trí nhớ tham số"],["Không có kết quả tool","✗ Vòng lặp mù: thử lại cho tới khi cạn ngân sách vòng lặp"],["Không có reasoning","⚠ Quyết định thiếu nhất quán; gần như không tốn gì nếu dựng lại được từ kết quả tool"],["Không có lịch sử","⚠ Lặp lại thao tác và lặp lại sai lầm"]],
-    "bad": [1,2],
-    "cap": "Thí nghiệm 1-1: năm nhóm đối chứng; system prompt không được thử nghiệm."
+    "r": [["Baseline đầy đủ","✓ Tổng đúng sau 3 vòng, 4 lệnh gọi"],["Không có định nghĩa tool","✗ Không gọi gì; báo rằng không có tool đổi tiền"],["Không có kết quả tool","✗ 9 lệnh gọi, hết 5 vòng vẫn chưa xong"],["Không có reasoning","✓ Vẫn tổng đúng, cùng số vòng và số lệnh gọi"],["Không có lịch sử","✗ 15 lệnh gọi, đổi lại các khoản cũ tới khi hết vòng"]],
+    "bad": [1, 2, 4],
+    "cap": "Thí nghiệm 1-1, Kimi K3, mỗi nhóm một lượt chạy, tối đa 5 vòng; system prompt không được thử nghiệm."
    }
   },
   {

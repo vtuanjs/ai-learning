@@ -6,7 +6,7 @@
  "min": 15,
  "lv": "Intermediate",
  "pg": "280-289",
- "chips": [["Q-learning episodes","~10,000"],["LLM first try","18 steps"],["Optimal path","11 steps"]],
+ "chips": [["Q-learning episodes","~10,000"],["LLM first try","17 steps"],["Optimal path","11 steps"]],
  "learn": ["The agent-environment loop, trajectories, value functions and the five RL elements","MDPs, the Bellman equation and a worked Q-learning update","Why thinking tokens and pretrained priors change sample efficiency","Why the field’s priority order became prior &gt; environment &gt; algorithm"],
  "gt": {
   "n": {
@@ -132,15 +132,15 @@
    "sh": "Exp 8-2",
    "t": "Experiment 8-2: semantics beat symbols",
    "p": "Can a pretrained LLM solve the same treasure hunt without thousands of games of trial and error?",
-   "b": ["In the same treasure hunt, an LLM agent (Kimi K3, with a buffer of up to 50 experiences) finished in 18 steps on its first try: it picked up a rusty sword, deduced “door locked → need key”, anticipated the sword would be too weak and crafted a silver sword at step 8, defeated the guard at step 13, and reached the treasure at step 18.","To Q-learning, “door”, “key” and “sword” are meaningless symbols. Q-learning runs 10,000 games in 10 s; the LLM takes 1–2 minutes per game — but in the real world interaction cost dominates GPU time. When rules change, Q-learning retrains from scratch; the LLM adapts by reasoning."],
-   "cv": [null,"18 steps",null],
+   "b": ["In the same treasure hunt, an LLM agent (Kimi K3, with a buffer of up to 50 experiences) finished in 17 steps on its first try: it picked up a rusty sword, found the north door locked, fetched the red key and a magic crystal, crafted a silver sword at step 9, defeated the guard at step 14, and took the treasure at step 17.","To Q-learning, “door”, “key” and “sword” are meaningless symbols. Q-learning trained for 10,000 games in 2.12 s; the LLM needed 6 min 56 s for one game. So cheap simulation favors Q-learning, and costly real-world interaction favors prior knowledge. When rules change, Q-learning retrains from scratch; the LLM adapts by reasoning."],
+   "cv": [null,"17 steps",null],
    "gs": {
     "a": ["llm","lt","traj"],
     "d": [],
     "m": ["q"],
     "bd": {"llm":"1st try win"}
    },
-   "s": {"sc":"table","h":["Aspect","Q-learning","LLM agent"],"r":[["State","Meaningless symbols: “door”, “key”, “sword”","Semantics: deduces “door locked → need key”"],["To win","10,000 games of trial and error","18 steps, on the first try"],["Compute","10,000 games in 10 s","1–2 minutes per game"],["Rules change","Retrain from scratch","Adapt by reasoning"]],"hi":1}
+   "s": {"sc":"table","h":["Aspect","Q-learning","LLM agent"],"r":[["State","Meaningless symbols: “door”, “key”, “sword”","Semantics: deduces “door locked → need key”"],["To win","10,000 games of trial and error","17 steps, on the first try"],["Compute","10,000 games in 2.12 s","6 min 56 s for one game"],["Rules change","Retrain from scratch","Adapt by reasoning"]],"hi":1}
   },
   {
    "k": "Technique",

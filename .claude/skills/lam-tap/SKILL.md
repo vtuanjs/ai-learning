@@ -1,0 +1,90 @@
+---
+name: lam-tap
+description: Quy trình làm một tập video cho kênh YouTube AIMadeOfClay, từ lời, hình tĩnh, giọng ElevenLabs, chuyển động, render tới bộ đăng YouTube. Dùng khi người dùng gõ /lam-tap, nói "làm tập 002", "làm tiếp đi", "duyệt lời rồi", "duyệt hình", "tạo giọng", "dựng chuyển động", "render", "sửa cảnh 3", "làm thumbnail", "chuẩn bị đăng", hoặc nhắc tới một tập trong docs/video-plan.md, kể cả khi họ không nhắc tới skill.
+argument-hint: "[số tập, bỏ trống thì làm tiếp tập đang dở]"
+---
+
+# Làm một tập
+
+Tập cần làm: $ARGUMENTS
+
+Mỗi tập có thể kéo qua nhiều session, nên thứ gì cần nhớ phải nằm trong file. Quyết định chung ở `CLAUDE.md`, luật hình và số liệu ở `.claude/rules/`. File này chỉ nói cách làm.
+
+**Đã làm thật tới bước 1, và phần vẽ hình tĩnh của bước 2.** Bước 3 tới 6 chép từ hai kênh kia và chưa chạy ở đây. Lần đầu làm mà thấy khác thì sửa lại file này.
+
+## Đang ở bước nào
+
+Đọc bảng trạng thái trong `CLAUDE.md`, rồi nhìn file:
+
+| Thấy gì | Làm gì |
+|---|---|
+| Chưa có `docs/loi/<tập>.md` | Bước 1 |
+| Có lời, chưa được chốt | Sửa theo góp ý, chờ chốt |
+| Đã chốt lời, chưa đủ `episodes/<tập>/hinh/` | Bước 2 |
+| Đủ hình, chưa được duyệt | Sửa theo góp ý, chờ duyệt |
+| Đã duyệt hình, chưa có `voice/all.mp3` | Bước 3 |
+| Có giọng, chưa có `index.html` | Bước 4 |
+| Có `index.html`, chưa có `upload/video.mp4` | Bước 5 |
+| Có video | Bước 6 |
+
+Mở đầu bằng một câu cho người dùng biết đang ở bước nào. **Ba chỗ phải dừng chờ:** chốt lời, duyệt hình, chọn bản giọng. Đổi một câu sau khi đã có giọng là phải làm lại giọng, mốc giờ và render.
+
+## Bước 1 · Lời
+
+Gọi skill `viet-loi`. Dừng, chờ chốt.
+
+## Bước 2 · Hình tĩnh
+
+1. Mỗi cảnh trong lời có ít nhất một hình 1920x1080, đúng lúc hình nói rõ ý nhất. Lưu ở `episodes/<tập>/hinh/<số cảnh>.jpg`, trang vẽ là `episodes/<tập>/hinh.html`.
+2. Dùng `studio()` trong `brand/sculpt.js`, vẹt trong `mascots.js`, đồ đạc trong `workshop.js`. Mẫu cảnh và cách chụp: `docs/style/nhap.html` và `docs/style/ve.mjs`.
+3. Mở từng hình ra xem. Rồi ghép tất cả thành một tấm để xem cả tập có đi liền mạch không.
+4. Đưa người dùng: hình theo thứ tự cảnh, chỗ nào khác với phần tả trong lời, kèm **giá tạo giọng** (bước 3.2) để khỏi phải dừng thêm lần nữa.
+
+## Bước 3 · Giọng
+
+Qua MCP `elevencreative`. Chỉ làm khi lời đã chốt, hình đã duyệt và người dùng đã đồng ý số credit.
+
+- **Voice ID:** `mnUw1todjSVbYbPUcJkX`, model `eleven_v4`, giữ `voice_settings` mặc định. Người dùng chọn giọng này ngày 30/12/2026. Không tự đổi sang giọng khác, kể cả khi công cụ báo lỗi.
+
+1. **Bản gửi.** `node tools/loi.mjs <tập> gui` ghi `episodes/<tập>/voice/loi.txt`. Chép thành `loi-gui.txt` rồi gắn tag cảm xúc, mỗi cảnh một tag và thêm ở chỗ đổi giọng: `[calmly]`, `[curious]`, `[warmly]`, `[amused]`, `[slowly]`. Không tag nào mạnh hơn. `node tools/loi.mjs <tập> tag` phải báo khớp lời đã duyệt.
+2. **Báo giá.** `creative_generate_speech` với `estimate_only: true`, và xem credit còn lại bằng `account_get_usage`. Mốc từ hai kênh kia: 0,5–0,9 credit mỗi ký tự cho một bản, tag cũng tính tiền. Nói rõ mấy bản, bao nhiêu credit, rồi chờ đồng ý.
+3. **Tạo** đúng số bản đã đồng ý (`generations_count`, mặc định của công cụ là 2). Dùng lại `flow_id` của bước báo giá. **Không gọi lại khi chờ lâu,** vì mỗi lần gọi là trừ credit thêm.
+4. **Chờ** bằng `creative_get_flow_run_status`, đúng nhịp nó báo. Tải về ngay `voice/ban-1.mp3`, `ban-2.mp3`, vì link có hạn. Không ghi link vào file.
+5. **Dừng, để người dùng nghe và chọn.** Bản được chọn chép thành `voice/all.mp3`.
+6. Đọc sai một câu thì hỏi rồi chỉ tạo lại câu đó.
+
+**Chưa nối được MCP** (không thấy công cụ `elevencreative`): người dùng tự chạy hai lệnh trong một terminal riêng, tại thư mục dự án, rồi mở lại Claude Code:
+
+```bash
+claude mcp add --transport http elevencreative https://api.elevenlabs.io/v1/mcp-creative
+claude mcp login elevencreative
+```
+
+Đường dự phòng: người dùng dán `loi-gui.txt` lên web ElevenLabs với đúng giọng trên, rồi đưa file mp3. Không xin, không đọc, không ghi API key vào đâu cả.
+
+## Bước 4 · Chuyển động
+
+1. Dò giờ từng chữ của `all.mp3` bằng `faster-whisper` trong một venv riêng, đối chiếu với lời. Mẫu: `/Volumes/Data/self/delete-until-dead/studio/voice.py`.
+2. Dựng `episodes/<tập>/index.html` từ các cảnh ở bước 2. Hình phụ thuộc duy nhất vào thời gian `t`, không dùng `Math.random` hay đồng hồ thật. Vật hiện ra đúng lúc chữ được đọc.
+3. Dựng nháp cỡ nhỏ trước. Người dùng xem rồi **kể lại ý chính bằng ba câu**. Chỗ nào kể vấp thì sửa chỗ đó: lỗi là ở video, không phải ở người xem.
+
+## Bước 5 · Render
+
+- 1920x1080, 30 hình mỗi giây, H.264, tiếng AAC, độ to quanh -14 LUFS. Chạy nền.
+- Xem lại chính file video: tấm ghép hình của cả tập, vài đoạn đang chuyển động, độ dài, độ to.
+- Chạy `flash.py` của DeleteUntilDead để chắc không có đoạn chớp nguy hiểm.
+- Kiểm tra không có phụ đề nào in trong hình.
+
+## Bước 6 · Bộ đăng
+
+Trong `episodes/<tập>/upload/`:
+
+- `video.mp4`, `thumbnail.jpg`: 1280x720, hình thật trong tập, nhiều nhất bốn chữ, đọc được ở cỡ nhỏ.
+- `youtube.md`: tên dưới 60 ký tự và hai tên thay thế, mô tả có mục lục, nguồn, giấy phép của sách, câu nói giọng là tổng hợp, và một bình luận ghim có đáp án câu tự kiểm tra.
+- `captions/<ngôn ngữ>.srt`: Anh, Việt, Tây Ban Nha, Bồ Đào Nha, Đức, Pháp, Nhật, Hàn, Indonesia. Bản Anh đúng từng chữ với lời. Bản Việt lấy từ cột Bản Việt.
+
+**Tải lên, hẹn giờ và trả lời bình luận:** mỗi video, mỗi câu trả lời cần một lần đồng ý riêng. Tải lên ở chế độ riêng tư. Công khai ngay thì để người dùng tự bấm. Khoá YouTube của DeleteUntilDead thuộc kênh khác: không mở, không chép, không dùng.
+
+## Xong mỗi bước
+
+Cập nhật bảng trạng thái trong `CLAUDE.md`. Xong một tập thì chạy `node tools/loi.mjs phu <mùa>` xem mùa đó còn sót bước nào.

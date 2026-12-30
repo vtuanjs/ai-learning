@@ -6,7 +6,7 @@
  "min": 15,
  "lv": "Trung cấp",
  "pg": "280-289",
- "chips": [["Episode Q-learning","~10,000"],["LLM lần thử đầu","18 bước"],["Đường tối ưu","11 bước"]],
+ "chips": [["Episode Q-learning","~10,000"],["LLM lần thử đầu","17 bước"],["Đường tối ưu","11 bước"]],
  "learn": ["Vòng lặp agent–môi trường, quỹ đạo, hàm giá trị và năm thành phần của RL","MDP, phương trình Bellman và một ví dụ cập nhật Q-learning tính tay","Vì sao thinking token và prior từ pre-training thay đổi hiệu quả mẫu","Vì sao thứ tự ưu tiên của lĩnh vực trở thành prior &gt; môi trường &gt; thuật toán"],
  "gt": {
   "n": {
@@ -132,15 +132,15 @@
    "sh": "TN 8-2",
    "t": "Thí nghiệm 8-2: ngữ nghĩa thắng ký hiệu",
    "p": "Một LLM đã pre-train có giải được cùng trò truy tìm kho báu mà không cần hàng nghìn ván thử–sai không?",
-   "b": ["Trong cùng trò chơi, một agent LLM (Kimi K3, với bộ đệm tối đa 50 kinh nghiệm) hoàn thành trong 18 bước ngay lần thử đầu: nó nhặt một thanh kiếm gỉ, suy ra “cửa khoá → cần chìa”, đoán trước thanh kiếm sẽ quá yếu nên chế tạo kiếm bạc ở bước 8, hạ lính gác ở bước 13 và tới kho báu ở bước 18.","Với Q-learning, “cửa”, “chìa khoá” và “kiếm” chỉ là những ký hiệu vô nghĩa. Q-learning chạy 10,000 ván trong 10 giây; LLM mất 1–2 phút mỗi ván — nhưng ngoài đời thực, chi phí tương tác lấn át thời gian GPU. Khi luật chơi thay đổi, Q-learning phải huấn luyện lại từ đầu; LLM thích nghi bằng suy luận."],
-   "cv": [null,"18 bước",null],
+   "b": ["Trong cùng trò chơi, một agent LLM (Kimi K3, với bộ đệm tối đa 50 kinh nghiệm) hoàn thành trong 17 bước ngay lần thử đầu: nó nhặt một thanh kiếm gỉ, thấy cửa phía bắc bị khoá, đi lấy chìa khoá đỏ và một viên pha lê ma thuật, chế tạo kiếm bạc ở bước 9, hạ lính gác ở bước 14 và lấy kho báu ở bước 17.","Với Q-learning, “cửa”, “chìa khoá” và “kiếm” chỉ là những ký hiệu vô nghĩa. Q-learning huấn luyện 10,000 ván trong 2.12 giây; LLM cần 6 phút 56 giây cho một ván. Vì vậy mô phỏng rẻ thì Q-learning có lợi, còn tương tác ngoài đời tốn kém thì tri thức có sẵn có lợi. Khi luật chơi thay đổi, Q-learning phải huấn luyện lại từ đầu; LLM thích nghi bằng suy luận."],
+   "cv": [null,"17 bước",null],
    "gs": {
     "a": ["llm","lt","traj"],
     "d": [],
     "m": ["q"],
     "bd": {"llm":"thắng lần đầu"}
    },
-   "s": {"sc":"table","h":["Khía cạnh","Q-learning","Agent LLM"],"r":[["Trạng thái","Ký hiệu vô nghĩa: “cửa”, “chìa khoá”, “kiếm”","Ngữ nghĩa: suy ra “cửa khoá → cần chìa”"],["Để thắng","10,000 ván thử–sai","18 bước, ngay lần thử đầu"],["Tính toán","10,000 ván trong 10 giây","1–2 phút mỗi ván"],["Luật thay đổi","Huấn luyện lại từ đầu","Thích nghi bằng suy luận"]],"hi":1}
+   "s": {"sc":"table","h":["Khía cạnh","Q-learning","Agent LLM"],"r":[["Trạng thái","Ký hiệu vô nghĩa: “cửa”, “chìa khoá”, “kiếm”","Ngữ nghĩa: suy ra “cửa khoá → cần chìa”"],["Để thắng","10,000 ván thử–sai","17 bước, ngay lần thử đầu"],["Tính toán","10,000 ván trong 2.12 giây","6 phút 56 giây cho một ván"],["Luật thay đổi","Huấn luyện lại từ đầu","Thích nghi bằng suy luận"]],"hi":1}
   },
   {
    "k": "Kỹ thuật",

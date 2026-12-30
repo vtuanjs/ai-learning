@@ -133,7 +133,7 @@
    "sh": "Disambiguate",
    "t": "Advanced JSON Cards: which Dr. Zhang?",
    "p": "Simple key-value storage can't tell the user's dentist Dr. Zhang from the father's cardiologist.",
-   "b": ["The same information can mean different things in different contexts. “Dr. Zhang” might be the user's own dentist or the user's father's cardiologist. Simple key-value storage cannot tell them apart. Backstory records why the fact was stored, and person plus relationship record who it is for. Then “arrange annual checkups for my family” can find every family member and their health history.","Rule of thumb: use Advanced JSON Cards for critical, low-volume data (preferences, key relationships) and Simple Notes for large volumes of non-critical facts. In Experiment 3-2, Simple Notes passes most Level 1 cases at the lowest cost but frequently loses points on Level 2/3. Advanced Cards wins on disambiguation and cross-session association, but each post-session maintenance call is much slower and costlier."],
+   "b": ["The same information can mean different things in different contexts. “Dr. Zhang” might be the user's own dentist or the user's father's cardiologist. Simple key-value storage cannot tell them apart. Backstory records why the fact was stored, and person plus relationship record who it is for. Then “arrange annual checkups for my family” can find every family member and their health history.","Rule of thumb: use Advanced JSON Cards for critical, low-volume data (preferences, key relationships) and Simple Notes for large volumes of non-critical facts. But richer fields did not win by themselves. In the current run of Experiment 3-2 (60 cases), Simple Notes passed 48, Enhanced Notes 52, JSON Cards 51 and Advanced JSON Cards 49. Advanced Cards also used about 1.55 million tokens against about 990,000 for Enhanced Notes, and in one case its updates had dropped two of the user's three subscriptions."],
    "key": "Most production systems are hybrids. Different kinds of information in the same Agent go to different formats.",
    "gs": {
     "a": ["formats","ltm"],
@@ -218,13 +218,13 @@
    "sh": "Privacy",
    "t": "Privacy: sanitize logs with a local model",
    "p": "Logs may contain personal data, so sending them to a cloud API for sanitization would defeat the purpose.",
-   "b": ["Personal data must power personalization without leaking into the LLM context or system logs. Experiment 3-3 runs Qwen3 0.6B locally through Ollama (switchable to qwen3:1.7b or 4b) for PII detection. Sending logs to a cloud API for sanitization would defeat the purpose, because the logs themselves may contain sensitive information.","It catches structured data (ID and bank card numbers), semi-structured data (addresses) and natural-language secrets (“My password is abc123”). It returns type, location and confidence as JSON Schema output. Compared with regex, it reaches over 95% recall with far fewer false positives. For very high throughput, regex filters the obvious patterns first and the LLM analyzes the rest."],
+   "b": ["Personal data must power personalization without leaking into the LLM context or system logs. Experiment 3-3 runs Qwen3 0.6B locally through Ollama (switchable to qwen3:1.7b or 4b) for PII detection. Sending logs to a cloud API for sanitization would defeat the purpose, because the logs themselves may contain sensitive information.","It catches structured data (ID and bank card numbers), semi-structured data (addresses) and natural-language secrets (“My password is abc123”). It returns type, location and confidence as JSON Schema output. On the book's 12 samples, average recall was about 50% for regex, 69% for the model and 78% for both together. The model takes close to 3 seconds per line and regex about 0.1 ms, so for very high throughput, regex filters the obvious patterns first and the LLM analyzes the rest."],
    "key": "Sanitize before anything leaves your trust boundary. Let regex handle the cheap cases and a small local LLM handle the subtle ones.",
    "gs": {
     "a": ["traj","sanitize","ltm","e_logs","e_clean"],
     "d": [],
     "m": [],
-    "bd": {"sanitize":">95% recall"}
+    "bd": {"sanitize":"recall 69%, hybrid 78%"}
    },
    "s": {"sc":"graph"}
   },

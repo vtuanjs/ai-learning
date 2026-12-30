@@ -205,8 +205,8 @@
    "sh": "Rerank",
    "t": "Neural reranking: the cross-encoder",
    "p": "Bi-encoder retrieval is fast but shallow, so relevant documents can sit too low in the fused pool.",
-   "b": ["Retrieval uses a bi-encoder: query and document are embedded separately and compared with vector arithmetic. That is fast enough for screening huge collections but shallow. A cross-encoder concatenates the query and a candidate into one input and compares them word by word, so it is much slower and much more accurate. It scores the top N (say 50) of the fused pool. Example: BAAI/bge-reranker-v2-m3.","Analogy: the bi-encoder is a recruiter skimming resumes, and the cross-encoder is an interviewer talking with each candidate. Reranking does not replace fusion. Fusion builds the candidate pool, and reranking re-orders it. In Experiment 3-6, rank-change stats show the reranker promoting relevant documents that either single method had ranked too low."],
-   "key": "No single retrieval strategy is reliable everywhere. Dense + sparse + rerank is the production recipe.",
+   "b": ["Retrieval uses a bi-encoder: query and document are embedded separately and compared with vector arithmetic. That is fast enough for screening huge collections but shallow. A cross-encoder concatenates the query and a candidate into one input and compares them word by word, so it is much slower and usually more accurate. It scores the top N (say 50) of the fused pool. Example: BAAI/bge-reranker-v2-m3.","Analogy: the bi-encoder is a recruiter skimming resumes, and the cross-encoder is an interviewer talking with each candidate. Reranking does not replace fusion. Fusion builds the candidate pool, and reranking re-orders it. It is not a guaranteed win: in Experiment 3-6 (12 questions) it found no extra target documents, moved the right answer down on two questions (MRR from 1 to about 0.903) and added about 43 ms."],
+   "key": "No single retrieval strategy is reliable everywhere. Dense + sparse + rerank is the common production recipe, but measure each stage on your own data.",
    "gs": {
     "a": ["fusion","rerank","llm","e_fr","e_rl"],
     "d": [],

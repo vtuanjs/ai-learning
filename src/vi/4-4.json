@@ -169,15 +169,15 @@
    "k": "Ví dụ",
    "sh": "TN 4-1",
    "t": "Thí nghiệm 4-1: khám phá tool cho model 4B",
-   "p": "Với hơn 50K token schema, model 4B chọn sai tool hoặc quên tool.",
-   "b": ["Qwen3-4B truy cập 120+ tool trong các tác vụ liên lĩnh vực như giá cổ phiếu Apple + phân tích tin tức, tìm kiếm arXiv + tải bài báo, và thống kê contributor GitHub + trực quan hóa. Nhóm đối chứng: nạp mọi schema cùng lúc (hơn 50K token). Model 4B có thể chọn Web Search thay vì Yahoo Finance, hoặc quên tool.","Nhóm thí nghiệm: system prompt chỉ giữ web_search, code_interpreter và discover_tools; discover_tools trả về 3-5 ứng viên theo độ tương đồng embedding; schema được nối vào dưới dạng một tin nhắn user và status bar được cập nhật. Kỳ vọng: độ chính xác và tỷ lệ hoàn thành tăng mạnh, giữ cho model nhỏ dùng được với hàng trăm tool."],
+   "p": "Model 4B có xoay xở được với hơn 50K token schema không, và khám phá tool thay đổi điều gì?",
+   "b": ["Qwen3-4B truy cập 120+ tool trong các tác vụ liên lĩnh vực như giá cổ phiếu Apple + phân tích tin tức, tìm kiếm arXiv + tải bài báo, và thống kê contributor GitHub + trực quan hóa. Nhóm đối chứng: nạp schema của cả 127 tool cùng lúc (50,597 token).","Nhóm thí nghiệm: system prompt chỉ giữ web_search, code_interpreter và discover_tools; discover_tools trả về 3-5 ứng viên theo độ tương đồng embedding; schema được nối vào dưới dạng một tin nhắn user và status bar được cập nhật. Trong lượt chạy ngày 25 tháng 8, 2026, cả hai nhóm đều chọn đúng tool cần dùng và đạt cả ba tác vụ, nên độ chính xác không phân biệt được hai nhóm. Khác biệt nằm ở kích thước: khám phá tool chỉ thêm 1,853 đến 3,939 token định nghĩa cho mỗi tác vụ."],
    "gs": {
     "a": ["agent","disc","e_need","l1","l2","e_inject"],
     "d": [],
     "m": [],
     "bd": {}
    },
-   "s": {"sc":"table","h":["Khía cạnh","Nhóm đối chứng","Nhóm thí nghiệm"],"r":[["System prompt","Mọi schema của 120+ tool cùng lúc (hơn 50K token)","Chỉ web_search, code_interpreter, discover_tools"],["Lấy tool","Chọn từ toàn bộ danh sách","discover_tools trả về 3-5 ứng viên theo độ tương đồng embedding"],["Schema mới","Không có: mọi thứ đã nạp sẵn","Nối vào dưới dạng tin nhắn user; cập nhật status bar"],["Kết quả","✗ Có thể chọn Web Search thay Yahoo Finance, hoặc quên tool","✓ Kỳ vọng: độ chính xác và tỷ lệ hoàn thành tăng mạnh"]]}
+   "s": {"sc":"table","h":["Khía cạnh","Nhóm đối chứng","Nhóm thí nghiệm"],"r":[["System prompt","Schema của cả 127 tool cùng lúc (50,597 token)","Chỉ web_search, code_interpreter, discover_tools"],["Lấy tool","Chọn từ toàn bộ danh sách","discover_tools trả về 3-5 ứng viên theo độ tương đồng embedding"],["Schema mới","Không có: mọi thứ đã nạp sẵn","Nối vào dưới dạng tin nhắn user: 1,853–3,939 token mỗi tác vụ"],["Kết quả","✓ Đạt cả ba tác vụ","✓ Đạt cả ba tác vụ, với ít định nghĩa hơn nhiều"]]}
   },
   {
    "k": "Giải pháp",

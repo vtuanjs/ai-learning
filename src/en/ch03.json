@@ -44,7 +44,7 @@
    "q": "Why is a cross-encoder used for reranking instead of for first-stage retrieval?",
    "o": ["It needs no GPU, unlike first-stage retrieval","It is faster than a bi-encoder over large corpora","It replaces the fusion step, so it has to run last","It reads query and doc jointly: accurate but slow"],
    "a": 3,
-   "e": "Bi-encoders screen at scale. The slower, more accurate cross-encoder refines the fused candidate pool and does not replace fusion."
+   "e": "Bi-encoders screen at scale. The slower, usually more accurate cross-encoder refines the fused candidate pool and does not replace fusion."
   },
   {
    "q": "In the Xfinity discount case, which obstacle cannot be fixed by simply increasing top-k?",

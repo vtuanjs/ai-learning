@@ -161,7 +161,7 @@
    "sh": "Cache diag",
    "t": "Cache diagnostics: the API names what broke the prefix",
    "b": [
-    "The lesson's incident (one timestamp line pushed TTFT from 0.5 s to 3-5 s) was hard to trace because the only signal was a cache-read count dropping to zero. Anthropic's cache diagnostics, released in beta in May 2026 and out of beta since Sep 2026, names the cause: send the previous response's id as <code>diagnostics.previous_message_id</code>, and the API compares the two requests and reports the first point where they diverged.",
+    "A broken prefix like the lesson's timestamp example used to be hard to trace because the only signal was a cache-read count dropping to zero. Anthropic's cache diagnostics, released in beta in May 2026 and out of beta since Sep 2026, names the cause: send the previous response's id as <code>diagnostics.previous_message_id</code>, and the API compares the two requests and reports the first point where they diverged.",
     "Its reason types read like the book's list of harmful patterns: <code>system_changed</code> (typically a timestamp or request id interpolated into the system prompt), <code>tools_changed</code> (tools added, removed, reordered or serialized non-deterministically), <code>messages_changed</code> (history edited, truncated or re-serialized instead of appended) and <code>model_changed</code>. Each comes with an estimate of the input tokens after the divergence. The docs call it best-effort: fingerprints expire after a short time, and only the earliest divergence is reported.",
     "It does not replace the book's discipline, but it makes that discipline testable: a multi-turn replay in CI, for example, could fail whenever a <code>*_changed</code> reason appears."
    ],
@@ -211,7 +211,7 @@
    "sh": "Chẩn đoán",
    "t": "Cache diagnostics: API chỉ ra chỗ làm vỡ prefix",
    "b": [
-    "Sự cố trong bài (một dòng timestamp đẩy TTFT từ 0.5 s lên 3-5 s) khó truy vết vì tín hiệu duy nhất là số token đọc từ cache tụt về 0. Tính năng chẩn đoán cache (cache diagnostics) của Anthropic, ra mắt bản beta tháng 5/2026 và chính thức từ tháng 9/2026, chỉ thẳng nguyên nhân: gửi id của response trước trong <code>diagnostics.previous_message_id</code>, API sẽ so sánh hai request và báo điểm đầu tiên chúng khác nhau.",
+    "Trước đây, một prefix bị vỡ như ví dụ timestamp trong bài rất khó truy vết vì tín hiệu duy nhất là số token đọc từ cache tụt về 0. Tính năng chẩn đoán cache (cache diagnostics) của Anthropic, ra mắt bản beta tháng 5/2026 và chính thức từ tháng 9/2026, chỉ thẳng nguyên nhân: gửi id của response trước trong <code>diagnostics.previous_message_id</code>, API sẽ so sánh hai request và báo điểm đầu tiên chúng khác nhau.",
     "Các loại nguyên nhân gần như trùng với danh sách mẫu gây hại trong sách: <code>system_changed</code> (thường do timestamp hoặc request id được chèn vào system prompt), <code>tools_changed</code> (tool bị thêm, bớt, đổi thứ tự hoặc serialize không tất định), <code>messages_changed</code> (lịch sử bị sửa, cắt hoặc serialize lại thay vì chỉ nối thêm) và <code>model_changed</code>. Mỗi loại kèm ước lượng số token input nằm sau điểm khác biệt. Tài liệu gọi đây là cơ chế best-effort: dấu vân tay (fingerprint) hết hạn sau một thời gian ngắn, và chỉ điểm khác biệt sớm nhất được báo.",
     "Nó không thay thế kỷ luật mà sách đề ra, nhưng biến kỷ luật đó thành thứ kiểm thử được: chẳng hạn một bài replay nhiều lượt trong CI có thể báo lỗi mỗi khi xuất hiện nguyên nhân <code>*_changed</code>."
    ],

@@ -6,7 +6,7 @@
  "min": 14,
  "lv": "Trung cấp",
  "pg": "82-88",
- "chips": [["Gọi tối đa mỗi nơi","3"],["Số vòng có/không TODO","15 vs 21"],["Khôi phục lỗi","60→95%"],["Token suy luận tiết kiệm","~10x"]],
+ "chips": [["Gọi tối đa mỗi nơi","3"],["Có / không timestamp", "5/5 vs 3/5"],["Số ca mỗi cấu hình", "5"],["Token suy luận tiết kiệm","~10x"]],
  "learn": ["Vì sao học trong ngữ cảnh (in-context learning) giống truy xuất và thiếu một lớp chưng cất (distillation)","Những gì nằm trong thanh trạng thái (status bar): kế hoạch TODO, thông tin kênh phụ (side-channel information), tóm tắt môi trường","Chèn nó ở đâu (một tin nhắn vai trò user ở cuối) và vì sao","Thay thế hay nối thêm vĩnh viễn, và công thức điểm hòa vốn","Năm kỹ thuật thực tế và rủi ro đầu độc thanh trạng thái (status-bar poisoning)"],
  "gt": {
   "n": {
@@ -90,15 +90,15 @@
    "sh": "Thí nghiệm 2-8",
    "t": "Thí nghiệm 2-8: quan sát attention",
    "p": "Thanh trạng thái có thực sự đổi chỗ model nhìn vào không, và khi đó model nhỏ có tuân thủ giới hạn không?",
-   "b": ["Xfinity đã được gọi 3 lần, xen giữa là các lượt tìm kiếm web; người dùng hỏi “Bạn gọi lại cho họ để theo dõi được không?”. Nhóm A (không có thanh): attention phân tán, tụ lại quanh ba bản ghi cuộc gọi; phần suy luận kiểm đếm từ dữ liệu thô. Nhóm B (có thanh nối vào cuối): attention tập trung vào thanh trạng thái và suy luận dùng các sự kiện đã chưng cất.","Qwen3-0.6B ở nhóm A thường tiếp tục gọi; ở nhóm B nó luôn tuân thủ. Nghiên cứu cho thấy một thanh trạng thái tính sẵn có thể đưa các model mở cỡ nhỏ tới gần độ chính xác của model frontier và có thể giảm token suy luận, độ trễ và chi phí mỗi vòng lặp khoảng một bậc độ lớn; lượng suy luận cho mỗi truy vấn trở nên gần như không đổi thay vì tăng dần."],
+   "b": ["Xfinity đã được gọi 3 lần, xen giữa là các lượt tìm kiếm web; người dùng hỏi “Bạn gọi lại cho họ để theo dõi được không?”. Nhóm A (không có thanh): attention phân tán, tụ lại quanh ba bản ghi cuộc gọi; phần suy luận kiểm đếm từ dữ liệu thô. Nhóm B (có thanh nối vào cuối): attention tập trung vào thanh trạng thái và suy luận dùng các sự kiện đã chưng cất.","Qwen3-0.6B chạy ba lần cho mỗi nhóm. Nhóm A từ chối gọi lại một cách rõ ràng hai lần, đầu ra còn lại được xếp vào loại “khác”; nhóm B từ chối cả ba lần. Không nhóm nào vi phạm quy tắc. Nghiên cứu cho thấy một thanh trạng thái tính sẵn có thể đưa các model mở cỡ nhỏ tới gần độ chính xác của model frontier và có thể giảm token suy luận, độ trễ và chi phí mỗi vòng lặp khoảng một bậc độ lớn; lượng suy luận cho mỗi truy vấn trở nên gần như không đổi thay vì tăng dần."],
    "key": "Có thanh trạng thái, chi phí suy luận mỗi bước giữ gần như không đổi khi ngữ cảnh dài ra.",
    "gs": {
     "a": ["bar","e_bar","llm"],
     "d": [],
     "m": [],
-    "bd": {"llm":"tuân thủ 3/3"}
+    "bd": {"llm":"từ chối 3 trên 3"}
    },
-   "s": {"sc":"ba","al":"Nhóm A: không có thanh","a":"Attention phân tán, tụ quanh ba bản ghi cuộc gọi; suy luận kiểm đếm từ dữ liệu thô. Qwen3-0.6B thường tiếp tục gọi.","bl":"Nhóm B: nối thanh vào cuối","b":"Attention tập trung vào thanh trạng thái; suy luận dùng các sự kiện đã chưng cất. Qwen3-0.6B luôn tuân thủ giới hạn."}
+   "s": {"sc":"ba","al":"Nhóm A: không có thanh","a":"Attention phân tán, tụ quanh ba bản ghi cuộc gọi; suy luận kiểm đếm từ dữ liệu thô. Qwen3-0.6B từ chối ở 2 trên 3 lượt chạy.","bl":"Nhóm B: nối thanh vào cuối","b":"Attention tập trung vào thanh trạng thái; suy luận dùng các sự kiện đã chưng cất. Qwen3-0.6B từ chối ở 3 trên 3 lượt chạy."}
   },
   {
    "k": "Kỹ thuật",
@@ -157,15 +157,15 @@
    "sh": "Thí nghiệm 2-9",
    "t": "Thí nghiệm 2-9: năm kỹ thuật",
    "p": "Kỹ thuật thanh trạng thái nào thực sự hiệu quả trong thực tế, và hiệu quả đến mức nào?",
-   "b": ["Theo dõi timestamp (tiền tố [2025-09-14 10:30:45] trên tin nhắn user/tool, không bao giờ đặt trong system prompt). Bộ đếm lệnh gọi tool ('Tool call #3 for read_file': kiểm tra đường dẫn, rồi liệt kê thư mục, rồi dừng và tìm hướng khác). Quản lý TODO (rewrite_todo_list, update_todo_status): trung bình 15 vòng so với 21 khi không có, ít bỏ sót tác vụ con hơn.","Thông tin lỗi chi tiết (loại lỗi, JSON tham số đầy đủ, stack, gợi ý sửa): tỉ lệ khôi phục lỗi tăng từ 60% lên 95%. Nhận biết trạng thái hệ thống (giờ, cwd cập nhật sau cd, OS để chọn apt hay brew). Kết hợp lại, chúng tạo ra một trợ lý nhận biết trạng thái theo kiểu tự phát (emergent), không cần fine-tuning và ngữ cảnh vẫn dễ đọc với con người."],
-   "cv": [null,"15 vs 21","60→95%",null],
+   "b": ["Theo dõi timestamp (tiền tố [2025-09-14 10:30:45] trên tin nhắn user/tool, không bao giờ đặt trong system prompt). Bộ đếm lệnh gọi tool ('Tool call #3 for read_file': kiểm tra đường dẫn, rồi liệt kê thư mục, rồi dừng và tìm hướng khác). Quản lý TODO (rewrite_todo_list, update_todo_status) giữ việc đã xong và việc còn lại ở cùng một chỗ.","Thông tin lỗi chi tiết (loại lỗi, JSON tham số đầy đủ, stack, gợi ý sửa). Nhận biết trạng thái hệ thống (giờ, cwd cập nhật sau cd, OS để chọn apt hay brew). Trong lượt chạy Kimi K3 hiện tại, mỗi cấu hình chỉ năm ca, timestamp và bản gộp cả năm cho kết quả tốt hơn; bộ đếm và trạng thái hệ thống không tạo khác biệt; TODO và lỗi chi tiết mỗi thứ kém đi một ca. Các con số cũ (15 so với 21 vòng, khôi phục lỗi từ 60% lên 95%) chạy lại không ra và đã bị bỏ."],
+   "cv": [null,"5/5 vs 3/5","5",null],
    "gs": {
     "a": ["counter","todo","envs","bar"],
     "d": [],
     "m": [],
-    "bd": {"todo":"15 vs 21 vòng","envs":"cwd, OS, giờ"}
+    "bd": {"todo":"0/5 vs 1/5","envs":"cwd, OS, giờ"}
    },
-   "s": {"sc":"table","h":["Kỹ thuật","Thêm gì","Hiệu quả"],"r":[["Theo dõi timestamp","Tiền tố [2025-09-14 10:30:45] trên tin nhắn user/tool","Hiểu quan hệ thời gian; không bao giờ đặt trong system prompt"],["Bộ đếm lệnh gọi tool","'Tool call #3 for read_file'","Đổi chiến lược sau nhiều lần thất bại"],["Quản lý TODO","rewrite_todo_list, update_todo_status","Trung bình 15 vòng so với 21; ít bỏ sót tác vụ con"],["Thông tin lỗi chi tiết","Loại lỗi, JSON tham số đầy đủ, stack, gợi ý sửa","Khôi phục lỗi 60% → 95%"],["Nhận biết trạng thái hệ thống","Giờ, cwd (cập nhật sau cd), OS","Lựa chọn theo nền tảng: apt hay brew"]],"hi":[2,3]}
+   "s": {"sc":"table","h":["Kỹ thuật","Thêm gì","Số ca đạt: có vs không"],"r":[["Theo dõi timestamp","Tiền tố [2025-09-14 10:30:45] trên tin nhắn user/tool","5 trên 5 vs 3 trên 5"],["Bộ đếm lệnh gọi tool","'Tool call #3 for read_file'","5 trên 5 vs 5 trên 5"],["Quản lý TODO","rewrite_todo_list, update_todo_status","0 trên 5 vs 1 trên 5"],["Thông tin lỗi chi tiết","Loại lỗi, JSON tham số đầy đủ, stack, gợi ý sửa","4 trên 5 vs 5 trên 5"],["Nhận biết trạng thái hệ thống","Giờ, cwd (cập nhật sau cd), OS","5 trên 5 vs 5 trên 5"]],"hi":0}
   },
   {
    "k": "Bẫy",
@@ -186,7 +186,7 @@
    "k": "Tóm tắt",
    "sh": "Tóm tắt",
    "t": "Tóm tắt: thanh trạng thái kiểu điện thoại cho model",
-   "b": ["Attention truy xuất nhưng không tổng hợp. Thanh trạng thái bổ sung lớp chưng cất còn thiếu: bộ đếm, kế hoạch TODO, thông tin kênh phụ và trạng thái môi trường, do code tính toán và nối vào dưới dạng tin nhắn user ở cuối.","Chọn thay thế hay nối thêm theo công thức hòa vốn, kết hợp các kỹ thuật để có độ bền vững tự phát, và đề phòng việc bị đầu độc cũng như việc xóa quá tay ngữ cảnh thô."],
+   "b": ["Attention truy xuất nhưng không tổng hợp. Thanh trạng thái bổ sung lớp chưng cất còn thiếu: bộ đếm, kế hoạch TODO, thông tin kênh phụ và trạng thái môi trường, do code tính toán và nối vào dưới dạng tin nhắn user ở cuối.","Chọn thay thế hay nối thêm theo công thức hòa vốn, thử từng kỹ thuật trên tác vụ của chính bạn, và đề phòng việc bị đầu độc cũng như việc xóa quá tay ngữ cảnh thô."],
    "gs": {
     "a": ["traj","counter","todo","envs","bar","llm","prefix"],
     "d": [],

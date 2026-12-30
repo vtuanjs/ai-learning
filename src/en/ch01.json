@@ -24,9 +24,9 @@
   },
   {
    "q": "In Experiment 1-1, what happened when tool definitions were removed?",
-   "o": ["It returned an error saying no tools were available","It asked the user to enable its tools first","It stayed silent and gave an empty reply","It gave a confident answer from parametric memory"],
+   "o": ["It kept retrying tools until the round limit","It gave a neat total built on invented rates","It stayed silent and gave an empty reply","It made no calls and said it had no tool"],
    "a": 3,
-   "e": "Losing the ability to act doesn't mean going silent. The model fabricated a plausible answer laid out like real tool output, which shows that “produced an answer” is not “completed the task.”"
+   "e": "With estimating forbidden by the task, the model reported the missing tool. In an extra run without that rule it did answer, from rates it supplied itself, so always check where the numbers come from."
   },
   {
    "q": "What does reinforcement learning internalize in “Model as Agent” models like Kimi K3?",

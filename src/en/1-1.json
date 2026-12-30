@@ -115,8 +115,8 @@
    "sh": "Ablation",
    "t": "Experiment 1-1: context ablation",
    "p": "What happens when one part of the context is missing?",
-   "b": ["An ablation study removes one component at a time. Five groups were run: a full baseline, then one group each without tool definitions, tool results, reasoning, or history. The system prompt was not tested.","No tool definitions: the Agent cannot call tools, yet it doesn't go silent. It returns a neat, confident answer with numbers from parametric memory, formatted as if they came from tools. No tool results: a blind loop that retries until the iteration budget runs out. No reasoning: inconsistent decisions, though it costs almost nothing when the reasoning can be reconstructed from the tool results. No history: repeated operations and repeated mistakes.","The components are not equal. What matters is whether the information can be rebuilt from somewhere else, and that must be measured on each new model, not assumed."],
-   "key": "“Produced an answer” is not “completed the task.” A missing context component usually yields an answer that looks flawless, not an error.",
+   "b": ["An ablation study removes one component at a time. Five groups were run: a full baseline, then one group each without tool definitions, tool results, reasoning, or history. The system prompt was not tested.","In the book's August 25, 2026 run with Kimi K3, the baseline finished in three rounds and four tool calls. No tool definitions: no calls at all; the model reported that it had no conversion tool. No tool results: nine calls, still unfinished at the five-round limit. No past reasoning: the same correct total in the same number of rounds, because the tool records already held the converted amounts. No history: fifteen calls that repeated the same conversions until the rounds ran out.","The components are not equal. What matters is whether the information can be rebuilt from somewhere else, and that must be measured on each new model, not assumed. The prompt matters too: this task forbids estimating exchange rates. In one extra run without that sentence, the model with no tools answered $9,587,333.33 from rates it supplied itself, 0.16% away from the tool-based total."],
+   "key": "“Produced an answer” is not “completed the task.” Check where each number came from, not only whether an answer appeared.",
    "ch": [["-","Tool results removed → blind loop"]],
    "gs": {
     "a": ["ctx"],
@@ -127,9 +127,9 @@
    "s": {
     "sc": "table",
     "h": ["Group","Result"],
-    "r": [["Full baseline","✓ Works normally"],["No tool definitions","✗ Cannot call tools, yet answers confidently from parametric memory"],["No tool results","✗ Blind loop: retries until the iteration budget runs out"],["No reasoning","⚠ Inconsistent decisions; costs almost nothing if rebuilt from tool results"],["No history","⚠ Repeated operations and repeated mistakes"]],
-    "bad": [1,2],
-    "cap": "Experiment 1-1: five controlled groups; the system prompt was not tested."
+    "r": [["Full baseline","✓ Correct total in 3 rounds, 4 calls"],["No tool definitions","✗ No calls; reports that it has no conversion tool"],["No tool results","✗ 9 calls, unfinished at the 5-round limit"],["No reasoning","✓ Same correct total, same rounds and calls"],["No history","✗ 15 calls, repeating conversions until the limit"]],
+    "bad": [1, 2, 4],
+    "cap": "Experiment 1-1, Kimi K3, one run per group, at most 5 rounds; the system prompt was not tested."
    }
   },
   {
