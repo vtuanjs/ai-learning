@@ -8,13 +8,13 @@ argument-hint: "[số tập, bỏ trống thì làm tiếp tập đang dở]"
 
 Tập cần làm: $ARGUMENTS
 
-Mỗi tập có thể kéo qua nhiều session, nên thứ gì cần nhớ phải nằm trong file. Quyết định chung ở `CLAUDE.md`, luật hình và số liệu ở `.claude/rules/`. File này chỉ nói cách làm.
+Mỗi tập có thể kéo qua nhiều session, nên thứ gì cần nhớ phải nằm trong file. Quyết định chung ở `CLAUDE.md`, luật hình và số liệu ở `.claude/rules/`, tiến độ ở `PROGRESS.md`. File này chỉ nói cách làm.
 
-**Đã làm thật tới bước 1, và phần vẽ hình tĩnh của bước 2.** Bước 3 tới 6 chép từ hai kênh kia và chưa chạy ở đây. Lần đầu làm mà thấy khác thì sửa lại file này.
+**Không sửa file này khi đang làm một tập.** Trạng thái, giá thật và chỗ làm thấy khác với hướng dẫn thì ghi vào `PROGRESS.md`. Chỉ sửa skill khi người dùng bảo.
 
 ## Đang ở bước nào
 
-Đọc bảng trạng thái trong `CLAUDE.md`, rồi nhìn file:
+Đọc `PROGRESS.md`, rồi nhìn file:
 
 | Thấy gì | Làm gì |
 |---|---|
@@ -35,19 +35,21 @@ Gọi skill `viet-loi`. Dừng, chờ chốt.
 
 ## Bước 2 · Hình tĩnh
 
-1. Mỗi cảnh trong lời có ít nhất một hình 1920x1080, đúng lúc hình nói rõ ý nhất. Lưu ở `episodes/<tập>/hinh/<số cảnh>.jpg`, trang vẽ là `episodes/<tập>/hinh.html`.
-2. Dùng `studio()` trong `brand/sculpt.js`, vẹt trong `mascots.js`, đồ đạc trong `workshop.js`. Mẫu cảnh và cách chụp: `docs/style/nhap.html` và `docs/style/ve.mjs`.
-3. Mở từng hình ra xem. Rồi ghép tất cả thành một tấm để xem cả tập có đi liền mạch không.
-4. Đưa người dùng: hình theo thứ tự cảnh, chỗ nào khác với phần tả trong lời, kèm **giá tạo giọng** (bước 3.2) để khỏi phải dừng thêm lần nữa.
+1. Mỗi cảnh trong lời có ít nhất một hình 1920x1080, đúng lúc hình nói rõ ý nhất. Tên hình theo số cảnh: `1a`, `1b`, `5a1`. Cảnh dựng trong `episodes/<tập>/hinh.html`, mẫu là `episodes/001/hinh.html`.
+2. Vẹt ở `brand/mascots.js`, đồ đạc ở `brand/workshop.js`, chụp và vẽ chữ bằng `brand/canh.js` (`chup`, `nhan`, `bang`, `ten`, `chieu`). Số liệu lấy thẳng từ file kết quả của lượt chạy, không lấy từ trí nhớ.
+3. `node tools/ve.mjs <tập> --nhanh` để xem bố cục trước (ghi vào thư mục tạm), sửa xong mới bỏ `--nhanh`. Chia tên hình cho 3–4 tiến trình chạy song song cho nhanh.
+4. Mở từng hình ra xem. Lỗi hay gặp: nhãn tràn mép, thẻ che đồ nghề, đầu vẹt bị cắt, bong bóng đè lên tường, thẻ mờ chìm vào nền.
+5. Ghi `hinh.json`: mỗi hình bắt đầu ở câu nào. `node tools/duyet.mjs <tập>` báo lỗi nếu thiếu hình, sai câu hoặc sai thứ tự, rồi tạo trang duyệt. Bước 4 dùng lại file này để đặt mốc giờ.
+6. Đưa người dùng: trang duyệt, chỗ nào khác với phần tả trong lời, kèm **giá tạo giọng** (bước 3.2) để khỏi phải dừng thêm lần nữa.
 
 ## Bước 3 · Giọng
 
 Qua MCP `elevencreative`. Chỉ làm khi lời đã chốt, hình đã duyệt và người dùng đã đồng ý số credit.
 
-- **Voice ID:** `mnUw1todjSVbYbPUcJkX`, model `eleven_v4`, giữ `voice_settings` mặc định. Người dùng chọn giọng này ngày 30/12/2026. Không tự đổi sang giọng khác, kể cả khi công cụ báo lỗi.
+- **Voice ID:** `mnUw1todjSVbYbPUcJkX`, model `eleven_v4`, giữ `voice_settings` mặc định. Người dùng đã chọn giọng này. Không tự đổi sang giọng khác, kể cả khi công cụ báo lỗi.
 
 1. **Bản gửi.** `node tools/loi.mjs <tập> gui` ghi `episodes/<tập>/voice/loi.txt`. Chép thành `loi-gui.txt` rồi gắn tag cảm xúc, mỗi cảnh một tag và thêm ở chỗ đổi giọng: `[calmly]`, `[curious]`, `[warmly]`, `[amused]`, `[slowly]`. Không tag nào mạnh hơn. `node tools/loi.mjs <tập> tag` phải báo khớp lời đã duyệt.
-2. **Báo giá.** `creative_generate_speech` với `estimate_only: true`, và xem credit còn lại bằng `account_get_usage`. Mốc từ hai kênh kia: 0,5–0,9 credit mỗi ký tự cho một bản, tag cũng tính tiền. Nói rõ mấy bản, bao nhiêu credit, rồi chờ đồng ý.
+2. **Báo giá.** `creative_generate_speech` với `estimate_only: true`, và xem credit còn lại bằng `account_get_usage`. Tag cũng tính tiền. Giá các lần trước ở `PROGRESS.md`. Nói rõ mấy bản, bao nhiêu credit, rồi chờ đồng ý.
 3. **Tạo** đúng số bản đã đồng ý (`generations_count`, mặc định của công cụ là 2). Dùng lại `flow_id` của bước báo giá. **Không gọi lại khi chờ lâu,** vì mỗi lần gọi là trừ credit thêm.
 4. **Chờ** bằng `creative_get_flow_run_status`, đúng nhịp nó báo. Tải về ngay `voice/ban-1.mp3`, `ban-2.mp3`, vì link có hạn. Không ghi link vào file.
 5. **Dừng, để người dùng nghe và chọn.** Bản được chọn chép thành `voice/all.mp3`.
@@ -87,4 +89,4 @@ Trong `episodes/<tập>/upload/`:
 
 ## Xong mỗi bước
 
-Cập nhật bảng trạng thái trong `CLAUDE.md`. Xong một tập thì chạy `node tools/loi.mjs phu <mùa>` xem mùa đó còn sót bước nào.
+Cập nhật `PROGRESS.md`: bảng các tập, nhật ký của tập, credit đã tiêu và bài học nếu có. Xong một tập thì chạy `node tools/loi.mjs phu <mùa>` xem mùa đó còn sót bước nào.

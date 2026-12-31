@@ -21,6 +21,7 @@ Nguồn gốc là sách của Bojie Li, repo `bojieli/ai-agent-book`, giấy ph�
 | Việc | Quyết định |
 |---|---|
 | Kiểu kênh | Kiến thức, chậm và yên, dễ hiểu mà vẫn thú vị. Không cắt giật như DeleteUntilDead |
+| Mở đầu | Giới thiệu nội dung bài học trước, dưới 45 giây, rồi mới vào ví dụ. Không mở bằng câu hỏi |
 | Linh vật | Con vẹt đất sét. Vẹt luôn là model, không mang nghĩa khác |
 | Giọng | Nam, ElevenLabs, Voice ID `mnUw1todjSVbYbPUcJkX` |
 | Phụ đề | Chỉ qua CC của YouTube, không bao giờ in vào hình |
@@ -34,7 +35,12 @@ node tools/check.js                 # soát cấu trúc khoá học, số liệu
 node tools/build.js                 # src/ -> index.html
 node tools/loi.mjs 001              # soát lời một tập: độ dài, câu dài, nguồn
 node tools/loi.mjs phu [mùa]        # bước nào của khoá học chưa có tập nào nói tới
-node docs/style/ve.mjs [tên hình]   # vẽ lại hình phong cách
+node tools/ve.mjs 001 [tên hình…]   # vẽ hình tĩnh của một tập; `style` thay số tập để vẽ ba hình phong cách; --nhanh để xem thử
+node tools/duyet.mjs 001            # trang duyệt: hình đứng cạnh lời, episodes/001/duyet.html
+<python> -B tools/nghe.py episodes/001/voice/ban-1.mp3   # soát bản giọng với lời, ghi giờ từng chữ; cần faster-whisper
+node tools/chon-giong.mjs 001       # trang so các bản giọng theo từng cảnh, episodes/001/voice/chon.html
+<python> -B tools/nhip.py 001       # chèn khoảng lặng vào giọng đã chọn, ghi voice/nhip.wav và giờ từng chữ; cần numpy
+node tools/dung.mjs 001 --anh 12.5  # xem vài khung chuyển động; --nhap dựng bản nháp có tiếng, --that dựng bản 1080p
 node brand/build.mjs vet            # vẽ lại ảnh đại diện, logo, ảnh bìa
 ```
 
@@ -48,22 +54,18 @@ Vẽ 3D cần bộ dựng ở `~/.cache/doorlessai/explainer-video` (đổi ch�
 | `index.html` | Bản build. Không sửa tay |
 | `course/` | Bản khoá học cũ, còn các con số đã bị tác giả bỏ. Không sửa, không lấy số từ đây |
 | `REVIEW-FIXES.md` | Nhật ký mọi lần soát nội dung |
+| `PROGRESS.md` | Tiến độ từng tập, credit đã tiêu, bài học khi làm |
 | `docs/video-plan.md` | Kế hoạch, danh sách 78 tập, chi phí, rủi ro |
 | `docs/loi/<số tập>.md` | Lời từng tập, có bản Việt và nguồn từng câu. `001.md` là mẫu |
 | `docs/nguon-tap-nen.md` | Nguồn cho 6 tập nền |
 | `docs/style/` | Ba hình phong cách |
-| `brand/channel.md` | Chữ dán vào YouTube, màu, giọng |
-| `brand/sculpt.js`, `mascots.js`, `workshop.js` | Bộ nặn đất sét, con vẹt, đồ đạc trong xưởng. Dùng chung cho mọi tập |
-| `episodes/<số tập>/` | Giọng, hình tĩnh, chuyển động và video của từng tập. Chưa có tập nào |
+| `brand/channel.md` | Chữ trên kênh YouTube, trạng thái kênh, màu, giọng. Bản dịch mô tả ở `channel-i18n.md` |
+| `brand/sculpt.js`, `mascots.js`, `workshop.js`, `canh.js`, `dien.js` | Bộ nặn đất sét, con vẹt, đồ đạc trong xưởng, phòng chụp kèm nhãn và bảng phẳng, bộ chuyển động. Dùng chung cho mọi tập |
+| `episodes/<số tập>/` | `hinh.html` dựng cảnh, `hinh.json` ghi mỗi hình bắt đầu ở câu nào, `hinh/`, `voice/`, `nhip.json` ghi chỗ để yên lâu, `index.html` dựng chuyển động, `out/` là video. `001/` là mẫu |
 
-## Trạng thái các tập
+## Tiến độ
 
-Cập nhật bảng này mỗi khi một tập qua bước mới. Session sau chỉ biết những gì ghi ở đây.
-
-| Tập | Đang ở đâu |
-|---|---|
-| 001 | Lời nháp 1, người dùng **đã chốt** 30/12/2026. Đang làm hình tĩnh |
-| N1–N6 | Đã duyệt là sẽ làm. Danh sách nguồn chờ duyệt, chưa viết lời |
+Tập nào đang ở bước nào, đã duyệt gì, đã tiêu bao nhiêu credit: **`PROGRESS.md`**. Đọc trước khi làm, cập nhật mỗi khi một tập qua bước mới. Không ghi tiến độ vào file này, vào skill hay vào rule.
 
 ## Rule và skill
 

@@ -23,22 +23,22 @@ Mục tiêu: xem xong, người dùng kể lại được bằng ba câu. Ngư�
 Viết ra trước khi viết lời:
 
 - **Người xem hay nghĩ …, thật ra …**
-- **Chuyện thật để mở đầu.** Ưu tiên một lượt chạy thật có kết quả lạ.
+- **Ví dụ thật dùng cho cả bài.** Ưu tiên một lượt chạy thật có kết quả lạ.
 - **Hình dung trong xưởng,** và chỗ hình dung đó không còn đúng.
 
 Không viết được câu đầu tiên thì tập này mới chỉ là danh sách ý. Đọc thêm nguồn rồi thử lại.
 
 ## 3. Bảy bước của một tập
 
-1. **Câu hỏi.** Khoảng 30 giây, vào thẳng, không chào, không giới thiệu kênh.
-2. **Hình dung.** Đặt chuyện đó vào căn xưởng.
+1. **Giới thiệu bài học,** rồi vào ví dụ. Không mở bằng câu hỏi. Dưới 45 giây: bài này nói về gì, đi qua mấy chặng, xem xong làm được gì. Chưa dùng từ nào chưa giải thích, không chào dài, không mời đăng ký. Mẫu là phần 0 của tập 001.
+2. **Hình dung.** Đặt ví dụ đó vào căn xưởng.
 3. **Đoán trước.** Đưa ra cách nghĩ đầu tiên, cho người xem đoán, để yên vài giây.
 4. **Nó hoạt động thế nào.** Từng phần một, hết phần nào chốt một câu phần đó.
 5. **Xem chạy thật,** nếu có dữ liệu.
 6. **Giới hạn và cái giá.** Khi nào không nên dùng, năm 2026 có gì đổi.
 7. **Vẽ lại từ đầu,** rồi một câu hỏi tự kiểm tra và một câu dẫn sang tập sau.
 
-Đổi thứ tự được khi câu chuyện cần: tập 001 cho xem chạy thật trước rồi mới đoán. Hai tập liền nhau không mở cùng một kiểu.
+Đổi thứ tự được khi câu chuyện cần: tập 001 cho xem chạy thật trước rồi mới đoán. Lời giới thiệu luôn đứng đầu, còn ví dụ đi sau nó thì mỗi tập một kiểu.
 
 ## 4. Viết câu
 
@@ -71,4 +71,4 @@ Giữ đúng dạng này, vì `tools/loi.mjs` đọc nó:
 
 ## 7. Đưa người dùng
 
-Báo ngắn: tập dài bao nhiêu, câu chính là gì, tối đa ba chỗ cần quyết. Người dùng chê "khó hiểu" thì sửa hình dung hoặc thứ tự trước, đừng chỉ đổi chữ. Sửa xong tăng số nháp ở đầu file và cập nhật bảng trạng thái trong `CLAUDE.md`.
+Báo ngắn: tập dài bao nhiêu, câu chính là gì, tối đa ba chỗ cần quyết. Người dùng chê "khó hiểu" thì sửa hình dung hoặc thứ tự trước, đừng chỉ đổi chữ. Sửa xong tăng số nháp ở đầu file và cập nhật `PROGRESS.md`. Không sửa skill này khi đang viết một tập.

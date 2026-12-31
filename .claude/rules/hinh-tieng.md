@@ -13,7 +13,8 @@ Người dùng đã từ chối kiểu cắt giật cho kênh này. Khi lời kh
 
 Mỗi đồ vật mang đúng một nghĩa ở mọi tập. Bảng đầy đủ ở `docs/video-plan.md`, đồ đạc và màu ở `brand/workshop.js`.
 
-- Vẹt là model. Bàn và thẻ **xanh dương** là ngữ cảnh. Đồ nghề **xanh lá** là tool. Tủ **tím khói** là bộ nhớ.
+- Vẹt là model. **Tấm trải xanh** là mặt bàn, tức ngữ cảnh: thứ gì nằm trên đó thì model thấy.
+- Thẻ đầu **xanh dương** là thứ được đưa cho model (nội quy, câu hỏi, kết quả). Thẻ đầu **cam** là thứ model viết ra (yêu cầu, câu trả lời). Đồ nghề **xanh lá** là tool. Tủ **tím khói** là bộ nhớ.
 - **Đỏ gạch** chỉ dùng cho kết quả hỏng. Model từ chối một cách trung thực thì không phải hỏng.
 - Cần đồ mới thì nặn trong `brand/workshop.js` để tập sau dùng lại, không đặt trong file của tập. Thêm tham số thì giữ mặc định cũ.
 

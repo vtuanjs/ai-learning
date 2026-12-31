@@ -1,16 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8"><title>style</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
-// Ba hình tĩnh cho phong cách của kênh. Chạy: node docs/style/ve.mjs
-import { THREE, studio, phong } from '/brand/sculpt.js';
+// Ba hình tĩnh cho phong cách của kênh. Chạy: node tools/ve.mjs style
 import { CON } from '/brand/mascots.js';
-import { MAU, dat, the, ban, tuongDoNghe, tu, banXoay, cucDat, daoNan } from '/brand/workshop.js';
-for (const [n, f] of [['AMC Sans', 'Inter.ttf'], ['AMC Mono', 'JetBrainsMono.ttf'], ['AMC Title', 'Baloo2.ttf']]) document.fonts.add(await new FontFace(n, `url(/brand/fonts/${f})`, { weight: '100 900' }).load());
-const W = studio(), { scene } = W; const nen = phong(MAU.tuong, { w: 60, z: -2.5, r: 1.2 }); nen.position.y = -.34; scene.add(nen);
-// Thẻ kê nghiêng về phía người xem cho dễ đọc, có một nêm đất phía sau
-const NGHIENG = .5, nam = (g, o, x, z, xoay = 0) => { const q = new THREE.Group(); dat(q, o, [0, Math.sin(NGHIENG) * .5 + .03, 0], [NGHIENG - Math.PI / 2, 0, 0]); for (const s of [-1, 1]) dat(q, cucDat(.17, MAU.nguCanh), [s * .42, 0, -.3]); return dat(g, q, [x, 0, z], [0, xoay, 0]); };
-const chup = (dung, may) => { const g = new THREE.Group(); scene.add(g); try { dung(g); return W.shoot(1920, 1080, { n: 72, span: 6.5, ...may }); } finally { scene.remove(g); } };
-const S = 'AMC Sans', M = 'AMC Mono', T = 'AMC Title';
-const chuPhang = (x, s, X, Y, f, col = MAU.muc, al = 'left') => { x.font = f; x.fillStyle = col; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(s, X, Y); }, o = (x, X, Y, w, h, r, col) => { x.fillStyle = col; x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); };
-const nhan = (x, s, col) => { x.font = `800 24px "${M}"`; const w = x.measureText(s).width; o(x, 54, 48, w + 44, 50, 14, col); chuPhang(x, s, 76, 74, x.font, '#fff'); };
+import { MAU, dat, the, ban, tuongDoNghe, tu, banXoay, cucDat, daoNan, keNghieng } from '/brand/workshop.js';
+import { chup, chuPhang, o, nhan, S, T } from '/brand/canh.js';
+const nam = (g, o, x, z, xoay = 0) => dat(g, keNghieng(o), [x, 0, z], [0, xoay, 0]);
 window.VE = {
   '1-xuong.jpg'() {
     const c = chup(g => {

@@ -1,6 +1,6 @@
 # Kế hoạch chuỗi video YouTube về AI
 
-Bản 4, sửa ngày 30/12/2026. Trạng thái: **đang ở bước duyệt lời tập 001**. Chưa dựng video nào.
+Bản 4, sửa ngày 30/12/2026. Tiến độ từng tập ở `PROGRESS.md`.
 
 **Bạn đã chốt:** tên kênh AIMadeOfClay, linh vật là Vẹt, giọng nam ElevenLabs (Voice ID `mnUw1todjSVbYbPUcJkX`), phụ đề chỉ qua CC của YouTube, hình 3D làm bằng skill `explainer-video`, làm thêm 6 tập nền, sửa số cũ trong khoá học.
 
@@ -21,7 +21,7 @@ Bản 4, sửa ngày 30/12/2026. Trạng thái: **đang ở bước duyệt lờ
 | Cắt hình theo nhịp nhạc, tiếng trống khi có lỗi | Máy quay chậm, mỗi lúc chỉ một thứ thay đổi | Bạn không cần kiểu giật; hình thừa còn làm khó nhớ |
 | Lời khoảng 60% thời lượng | Khoảng 75%, phần còn lại là khoảng lặng để nghĩ | Cần đủ lời để giải thích |
 | 53 tập, có tập gộp ba bài | 72 tập, mỗi tập một bài | Tập gộp nhồi tới 20 ý. Giờ nhiều nhất 14 ý |
-| Mở bằng lỗi gây sốc | Mở bằng một câu hỏi thật sự đáng tò mò | Kênh kiến thức |
+| Mở bằng lỗi gây sốc | Mở bằng lời giới thiệu bài học, rồi một ví dụ thật | Kênh kiến thức |
 
 ## Phong cách: căn xưởng đất sét
 
@@ -34,7 +34,7 @@ Tôi lấy từ kênh dev ba thứ làm nó dễ hiểu: thế giới đất sé
 | Trong xưởng | Nghĩa |
 |---|---|
 | Con vẹt đất sét vàng | Model |
-| Mặt bàn và các thẻ xanh dương | Ngữ cảnh. Ngoài những gì đã học, Vẹt chỉ có thứ đang nằm trên bàn |
+| Mặt bàn trải tấm xanh, và các thẻ trên đó | Ngữ cảnh. Ngoài những gì đã học, Vẹt chỉ có thứ đang nằm trên bàn. Thẻ đầu xanh dương là thứ được đưa cho Vẹt, thẻ đầu cam là thứ Vẹt viết ra |
 | Đồ nghề xanh lá trên tường | Tool |
 | Tủ ngăn kéo | Bộ nhớ dài hạn |
 | Thư viện cạnh xưởng | Kho tri thức để tra cứu |
@@ -49,7 +49,7 @@ Tôi lấy từ kênh dev ba thứ làm nó dễ hiểu: thế giới đất sé
 
 ![Bảng phẳng](style/2-bang-phang.jpg)
 
-Vẽ lại ba hình: `node docs/style/ve.mjs`. Đồ đạc trong xưởng nằm ở `brand/workshop.js`, dùng chung cho mọi tập.
+Vẽ lại ba hình: `node tools/ve.mjs style`. Đồ đạc trong xưởng nằm ở `brand/workshop.js`, dùng chung cho mọi tập.
 
 **Luật hình và tiếng:**
 
@@ -65,7 +65,7 @@ Vẽ lại ba hình: `node docs/style/ve.mjs`. Đồ đạc trong xưởng nằm
 
 Sự tò mò giữ người xem, thay cho nhịp cắt. Mỗi tập đi theo bảy bước:
 
-1. **Câu hỏi.** Một chuyện thật và lạ, kể trong 30 giây.
+1. **Giới thiệu bài học.** Bài nói về gì, đi qua mấy chặng, xem xong làm được gì, dưới 45 giây. Rồi vào một ví dụ thật và lạ.
 2. **Hình dung.** Đặt chuyện đó vào căn xưởng.
 3. **Cách nghĩ đầu tiên, và chỗ nó sai.** Người xem được đoán trước khi thấy kết quả.
 4. **Cách nó hoạt động thật.** Từng phần một, hết phần nào chốt một câu phần đó.
@@ -249,7 +249,7 @@ Lời, cảnh và phụ đề của một tập mất tôi khoảng 5 phút đ�
 
 | Rủi ro | Cách xử lý |
 |---|---|
-| Video chậm nên người lạ bỏ đi sớm | Câu hỏi mở đầu phải tốt. Đọc biểu đồ giữ chân sau Mùa 1 rồi chỉnh |
+| Video chậm nên người lạ bỏ đi sớm | Lời giới thiệu ngắn, dưới 45 giây, và ví dụ ngay sau đó phải hay. Đọc biểu đồ giữ chân sau Mùa 1 rồi chỉnh |
 | Hình ví von làm hiểu sai | Mỗi tập nói rõ chỗ ví von không còn đúng. Số liệu luôn nằm trên bảng phẳng |
 | 72 tập cùng một căn xưởng nên nhàm | Mỗi mùa mở một khu mới, mỗi tập có một món đồ riêng |
 | YouTube không cho kiếm tiền với nội dung làm hàng loạt (làm rõ tháng 7/2026) | Dữ liệu thật, hình riêng từng tập, bạn duyệt từng tập |

@@ -63,10 +63,11 @@ export function studio({ preset = 'gallery-daylight', exposure = 1.0 } = {}) {
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
   const cong = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, k: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D t;uniform float k;varying vec2 u;void main(){gl_FragColor=min(texture2D(t,u),vec4(12.))*k;}', blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false, transparent: true });
   const ra = new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: cong.vertexShader, fragmentShader: 'uniform sampler2D t;varying vec2 u;void main(){gl_FragColor=texture2D(t,u);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', depthTest: false });
+  let kho = null; const khung = (w, h) => { if (kho?.w === w && kho.h === h) return kho; kho?.rt.dispose(); kho?.acc.dispose(); return kho = { w, h, rt: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), acc: new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType }) }; };
   function shoot(w, h, { pos, look, fov = 26, n = 64, dof = 0, span = 4, sunR = .16, sunDir = [-.55, .95, .75], shift = [0, 0] }) {
     R.setSize(w, h, false); camera.fov = fov; camera.aspect = w / h; camera.near = .1; camera.far = 200; const L = new THREE.Vector3(...look), P = new THREE.Vector3(...pos), rng = createRng(7);
     for (const l of [sun, vom]) { l.target.position.copy(L); Object.assign(l.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: 60 }); l.shadow.camera.updateProjectionMatrix(); const o = span * 2 / l.shadow.mapSize.x; l.shadow.normalBias = o * 2; l.shadow.bias = -o * .06; }
-    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), acc = new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType }), S = new THREE.Vector3(...sunDir).normalize();
+    const { rt, acc } = khung(w, h), S = new THREE.Vector3(...sunDir).normalize();
     R.setRenderTarget(acc); R.setClearColor(0, 0); R.clear(); const right = new THREE.Vector3(), up = new THREE.Vector3();
     for (let i = 0; i < n; i++) {
       sun.position.copy(L).addScaledVector(S.clone().add(new THREE.Vector3(rng() - .5, rng() - .5, rng() - .5).multiplyScalar(sunR * 2)).normalize(), 25);
@@ -75,7 +76,7 @@ export function studio({ preset = 'gallery-daylight', exposure = 1.0 } = {}) {
       camera.setViewOffset(w, h, rng() - .5 + shift[0] * w, rng() - .5 + shift[1] * h, w, h); camera.updateMatrixWorld();
       R.setRenderTarget(rt); R.autoClear = true; R.render(scene, camera); cong.uniforms.t.value = rt.texture; cong.uniforms.k.value = 1 / n; quad.material = cong; R.setRenderTarget(acc); R.autoClear = false; R.render(qs, qc);
     }
-    R.setRenderTarget(null); R.autoClear = true; ra.uniforms.t.value = acc.texture; quad.material = ra; R.render(qs, qc); const o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(R.domElement, 0, 0); rt.dispose(); acc.dispose(); return o;
+    R.setRenderTarget(null); R.autoClear = true; ra.uniforms.t.value = acc.texture; quad.material = ra; R.render(qs, qc); const o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(R.domElement, 0, 0); return o;
   }
   return { ...W, shoot };
 }

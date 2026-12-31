@@ -1,0 +1,14 @@
+{
+  "0a": "In this lesson, we find out", "0b": "First, we build one",
+  "1a": "Here is the problem we will use", "1b": "A language model may remember",
+  "2a": "This parrot is the model", "2b": "The desk is the context", "2c": "On the wall are the tools", "2d": "The parrot never runs", "2e": "A model, a context, and tools",
+  "3a": "Now let's watch a real one", "3b": "Round two", "3c": "Round three", "3d": "One thing to know", "3e": "Now look at the desk", "3f": "Read the desk",
+  "4a": "So which part really matters",
+  "5a1": "First, we clear the desk", "5a2": "Five rounds",
+  "5b1": "Next, it can see", "5b2": "It tries again", "5b3": "The rule said",
+  "5c1": "What if there are no tools", "5c2": "But in a separate run", "5c3": "But if you read only",
+  "5d": "And one loss changed nothing",
+  "6a": "Two warnings", "6b": "And there is no real desk",
+  "7a": "Let's build it once more", "7b": "A model, that reads", "7c": "Lose the history", "7d": "So, is it only a parrot",
+  "8a": "One question to take", "8b": "Next time"
+}
