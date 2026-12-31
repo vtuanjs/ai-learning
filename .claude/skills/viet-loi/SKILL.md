@@ -69,6 +69,13 @@ Giữ đúng dạng này, vì `tools/loi.mjs` đọc nó:
 4. Che cột Lời, chỉ đọc phần tả hình: có theo được câu chuyện không?
 5. Bỏ từng câu một: câu nào bỏ đi mà không ai thiếu gì thì cắt.
 
-## 7. Đưa người dùng
+## 7. Giao người soát
 
-Báo ngắn: tập dài bao nhiêu, câu chính là gì, tối đa ba chỗ cần quyết. Người dùng chê "khó hiểu" thì sửa hình dung hoặc thứ tự trước, đừng chỉ đổi chữ. Sửa xong tăng số nháp ở đầu file và cập nhật `PROGRESS.md`. Không sửa skill này khi đang viết một tập.
+**Viết xong hay sửa xong lời là làm ngay phần này, trong cùng lượt, không đợi ai nhắc.** Tự soát ở phần 6 không thay được, vì người viết không còn thấy chỗ khó hiểu của mình.
+
+1. Gọi agent `nguoi-soat`, mỗi vòng một agent mới. Chỉ nói: soát tập nào, và soát lời. Đừng kể mình nghĩ chỗ nào yếu.
+2. Ghi từng lỗi và cách xử lý vào `docs/soat/<số tập>.md`, ghi kết luận bằng `node tools/soat.mjs <số tập> dat` hoặc `chua`.
+3. CHƯA ĐẠT thì sửa hết lỗi PHẢI SỬA rồi quay lại bước 1. Không đồng ý với một lỗi thì ghi lý do, đừng lờ đi. Sau ba vòng vẫn chưa đạt thì hỏi người dùng.
+4. ĐẠT rồi mới sang bước hình. Không dừng chờ người dùng ở đây: họ chốt một lần trước khi thu âm.
+
+Người soát hoặc người dùng chê "khó hiểu" thì sửa hình dung hoặc thứ tự trước, đừng chỉ đổi chữ. Sửa xong tăng số nháp ở đầu file và cập nhật `PROGRESS.md`. Không sửa skill này khi đang viết một tập.

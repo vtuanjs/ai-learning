@@ -1,0 +1,599 @@
+1
+00:00:00,000 --> 00:00:04,220
+Di pelajaran ini, kita cari tahu
+apa sebenarnya agen AI itu.
+
+2
+00:00:04,270 --> 00:00:06,790
+Pertama, kita bentuk satu dari tanah liat.
+
+3
+00:00:06,840 --> 00:00:10,820
+Lalu kita lihat agen sungguhan
+memecahkan soal, langkah demi langkah.
+
+4
+00:00:10,870 --> 00:00:15,460
+Setelah itu, bagiannya kita lepas satu
+per satu, lalu kita lihat apa yang rusak.
+
+5
+00:00:15,510 --> 00:00:17,750
+Kamu tidak perlu bisa coding.
+
+6
+00:00:18,070 --> 00:00:19,960
+Ini soal yang akan kita pakai.
+
+7
+00:00:20,010 --> 00:00:23,030
+Sebuah perusahaan dibayar dalam
+mata uang berbeda tiap kuartal.
+
+8
+00:00:23,080 --> 00:00:26,330
+Dolar, lalu euro, lalu pound, lalu yen.
+
+9
+00:00:26,380 --> 00:00:29,840
+Kita mau total setahun,
+dalam dolar, tepat sampai ke sen.
+
+10
+00:00:29,890 --> 00:00:32,670
+Model bahasa mungkin
+ingat kurs secara kasar.
+
+11
+00:00:32,720 --> 00:00:35,110
+Tapi sendirian,
+dia cuma bisa menulis teks.
+
+12
+00:00:35,160 --> 00:00:36,740
+Dia tidak bisa cari data apa pun.
+
+13
+00:00:36,790 --> 00:00:38,580
+Jadi, bagaimana jawabannya bisa benar?
+
+14
+00:00:38,630 --> 00:00:40,920
+Ayo kita bentuk jawabannya
+dari tanah liat.
+
+15
+00:00:41,280 --> 00:00:42,980
+Burung beo ini adalah modelnya.
+
+16
+00:00:43,030 --> 00:00:45,860
+Ada yang bilang model
+bahasa cuma burung beo.
+
+17
+00:00:45,910 --> 00:00:48,590
+Dia merangkai kata tanpa tahu artinya.
+
+18
+00:00:48,640 --> 00:00:50,010
+Simpan dulu pikiran itu.
+
+19
+00:00:50,060 --> 00:00:53,510
+Tugasnya membaca, lalu memutuskan
+apa yang dilakukan berikutnya.
+
+20
+00:00:53,560 --> 00:00:55,260
+Meja ini adalah konteksnya.
+
+21
+00:00:55,310 --> 00:00:57,010
+Selain yang dipelajari saat dilatih,
+
+22
+00:00:57,060 --> 00:00:59,340
+si beo cuma punya apa
+yang ada di meja ini.
+
+23
+00:00:59,390 --> 00:01:02,960
+Beberapa instruksi.
+Daftar alat. Dan pertanyaanmu.
+
+24
+00:01:03,010 --> 00:01:06,170
+Alat-alatnya sendiri ada di dinding.
+Satu untuk konversi mata uang.
+
+25
+00:01:06,220 --> 00:01:07,860
+Satu lagi menjalankan sedikit kode.
+
+26
+00:01:07,910 --> 00:01:09,590
+Si beo tidak pernah menjalankan alat.
+
+27
+00:01:09,640 --> 00:01:11,520
+Dia cuma bisa menulis permintaan.
+
+28
+00:01:11,570 --> 00:01:13,930
+Bengkel di sekelilingnya
+adalah software biasa.
+
+29
+00:01:13,980 --> 00:01:16,830
+Bengkel itu menjalankan alat,
+lalu menaruh hasilnya di meja.
+
+30
+00:01:16,880 --> 00:01:19,360
+Sebuah model, konteks, dan alat.
+
+31
+00:01:19,410 --> 00:01:21,620
+Kalau digabung, itulah agen.
+
+32
+00:01:22,210 --> 00:01:23,750
+Nah, kita lihat yang sungguhan.
+
+33
+00:01:23,800 --> 00:01:26,380
+Percobaan ini dari buku
+yang mendasari seri ini:
+
+34
+00:01:26,430 --> 00:01:29,170
+AI Agents in Depth, karya Bojie Li.
+
+35
+00:01:29,220 --> 00:01:31,550
+Modelnya bernama Kimi K3.
+
+36
+00:01:31,600 --> 00:01:33,340
+Pertanyaannya disertai satu syarat.
+
+37
+00:01:33,390 --> 00:01:36,700
+Jangan memperkirakan kurs. Pakai alatnya.
+
+38
+00:01:36,750 --> 00:01:39,740
+Putaran satu. Dia minta
+tiga konversi sekaligus.
+
+39
+00:01:39,790 --> 00:01:41,750
+Tiga hasil muncul di meja.
+
+40
+00:01:41,800 --> 00:01:42,560
+Putaran dua.
+
+41
+00:01:42,610 --> 00:01:46,240
+Dia membacanya, lalu mencatat untuk
+dirinya sendiri: sekarang, jumlahkan.
+
+42
+00:01:46,290 --> 00:01:48,790
+Jadi dia menulis sedikit kode,
+lalu minta dijalankan.
+
+43
+00:01:48,840 --> 00:01:50,640
+Totalnya muncul di meja.
+
+44
+00:01:50,690 --> 00:01:52,860
+Putaran tiga. Tidak perlu
+minta apa-apa lagi.
+
+45
+00:01:52,910 --> 00:01:55,140
+Dia membaca totalnya,
+lalu menulis jawaban.
+
+46
+00:01:55,190 --> 00:01:58,790
+Sekitar 9,6 juta dolar,
+dihitung tepat sampai ke sen.
+
+47
+00:01:58,840 --> 00:01:59,770
+Perlu diketahui:
+
+48
+00:01:59,820 --> 00:02:03,590
+alat konversi ini memakai tabel kurs
+tetap, bukan kurs pasar hari ini.
+
+49
+00:02:03,640 --> 00:02:05,970
+Jawabannya benar menurut tabel itu.
+
+50
+00:02:06,020 --> 00:02:08,680
+Sekarang lihat mejanya.
+Semuanya masih ada.
+
+51
+00:02:08,730 --> 00:02:12,920
+Yang diberikan kepadanya, yang dia
+minta, catatannya, dan semua hasil.
+
+52
+00:02:12,970 --> 00:02:16,410
+Baca meja. Pikir.
+Minta alat. Terima hasil.
+
+53
+00:02:16,460 --> 00:02:17,640
+Lalu baca lagi.
+
+54
+00:02:17,690 --> 00:02:19,890
+Para peneliti menamai siklus ini ReAct:
+
+55
+00:02:19,940 --> 00:02:21,670
+bernalar, dan bertindak.
+
+56
+00:02:21,900 --> 00:02:23,840
+Jadi, mana yang benar-benar penting?
+
+57
+00:02:23,890 --> 00:02:28,020
+Penulis buku mengulang pertanyaan yang sama,
+dan tiap kali menghilangkan satu hal.
+
+58
+00:02:28,070 --> 00:02:31,660
+Riwayat: meja dibersihkan
+setelah setiap putaran.
+
+59
+00:02:31,710 --> 00:02:34,710
+Hasil: semuanya datang kosong.
+
+60
+00:02:34,760 --> 00:02:37,270
+Alat: dindingnya kosong.
+
+61
+00:02:37,320 --> 00:02:38,780
+Atau catatan lamanya:
+
+62
+00:02:38,830 --> 00:02:40,800
+yang lainnya tetap ada.
+
+63
+00:02:40,890 --> 00:02:42,870
+Dan dia punya paling banyak lima putaran.
+
+64
+00:02:42,920 --> 00:02:46,150
+Salah satu dari ini hilang tanpa
+mengubah apa pun. Yang mana?
+
+65
+00:02:46,200 --> 00:02:47,340
+Coba tebak.
+
+66
+00:02:49,850 --> 00:02:53,680
+Pertama, riwayat. Setelah setiap
+putaran, kita bersihkan meja.
+
+67
+00:02:53,730 --> 00:02:56,300
+Yang boleh tinggal hanya
+yang diberikan di awal.
+
+68
+00:02:56,350 --> 00:02:58,310
+Dia minta tiga konversi.
+
+69
+00:02:58,360 --> 00:03:01,240
+Tiga hasil datang. Kita bersihkan meja.
+
+70
+00:03:01,290 --> 00:03:04,390
+Dia minta tiga yang sama lagi.
+Kita bersihkan meja.
+
+71
+00:03:04,440 --> 00:03:06,970
+Lima putaran. Lima belas permintaan.
+
+72
+00:03:07,020 --> 00:03:10,590
+Tiga pertanyaan yang sama,
+lima kali. Tanpa jawaban.
+
+73
+00:03:10,640 --> 00:03:12,040
+Modelnya tidak memburuk.
+
+74
+00:03:12,090 --> 00:03:14,450
+Dia cuma tidak pernah tahu
+bahwa dia sudah mulai.
+
+75
+00:03:15,720 --> 00:03:18,970
+Berikutnya, hasil. Kali ini,
+tidak ada yang dibersihkan.
+
+76
+00:03:19,020 --> 00:03:20,890
+Dia bisa melihat semua yang dia minta.
+
+77
+00:03:20,940 --> 00:03:23,300
+Tapi setiap hasil datang kosong.
+
+78
+00:03:23,360 --> 00:03:27,670
+Dia coba lagi. Dia coba satu
+euro saja. Satu pound. Satu yen.
+
+79
+00:03:27,720 --> 00:03:28,920
+Tetap kosong.
+
+80
+00:03:28,970 --> 00:03:33,350
+Lalu, di putaran lima, dia menulis
+kode dengan kurs yang dia ingat.
+
+81
+00:03:33,400 --> 00:03:34,780
+Padahal itu sudah dilarang.
+
+82
+00:03:34,830 --> 00:03:36,550
+Di kodenya, dia bahkan menulis:
+
+83
+00:03:36,600 --> 00:03:38,850
+kurs ini bukan dari alat.
+
+84
+00:03:38,900 --> 00:03:40,560
+Tapi itu putaran terakhir.
+
+85
+00:03:40,610 --> 00:03:43,030
+Tidak ada putaran tersisa
+untuk menulis jawaban.
+
+86
+00:03:43,080 --> 00:03:45,500
+Penulis menjalankan uji ini tujuh kali.
+
+87
+00:03:45,550 --> 00:03:48,830
+Enam percobaan, termasuk yang
+ini, berakhir tanpa jawaban.
+
+88
+00:03:48,880 --> 00:03:51,450
+Sebagian besar cuma terus
+meminta ke alat konversi.
+
+89
+00:03:51,500 --> 00:03:55,430
+Satu percobaan lainnya memberi total
+akhir, dan bilang angkanya dari alat.
+
+90
+00:03:55,480 --> 00:03:58,120
+Padahal bukan. Semua hasilnya kosong.
+
+91
+00:03:58,420 --> 00:04:00,380
+Sekarang, tanpa alat sama sekali.
+
+92
+00:04:00,430 --> 00:04:02,120
+Dia langsung berhenti.
+
+93
+00:04:02,170 --> 00:04:03,310
+Intinya, dia bilang:
+
+94
+00:04:03,360 --> 00:04:06,520
+aku tidak punya alat konversi,
+dan kamu melarangku memperkirakan.
+
+95
+00:04:06,570 --> 00:04:08,340
+Jadi aku tidak bisa memberi total.
+
+96
+00:04:08,390 --> 00:04:10,440
+Itu jawaban yang jujur.
+
+97
+00:04:10,490 --> 00:04:15,210
+Tapi di percobaan terpisah, masih tanpa
+alat, penulis menghapus syarat itu.
+
+98
+00:04:15,260 --> 00:04:18,640
+Kali ini model memberi total,
+lengkap sampai ke sen.
+
+99
+00:04:18,690 --> 00:04:21,690
+Dengan alat, jawabannya 9,6 juta.
+
+100
+00:04:21,740 --> 00:04:24,720
+Yang ini meleset kurang dari 16 ribu.
+
+101
+00:04:24,770 --> 00:04:27,110
+Dia memang bilang bahwa kursnya asumsi.
+
+102
+00:04:27,160 --> 00:04:28,750
+Tapi kalau cuma baca angkanya,
+
+103
+00:04:28,800 --> 00:04:32,200
+kamu tidak bisa membedakan mana
+hasil pencarian, mana hasil ingatan.
+
+104
+00:04:32,250 --> 00:04:34,680
+Menyuruh model untuk tidak
+menebak bisa membantu.
+
+105
+00:04:34,730 --> 00:04:38,340
+Tapi seperti pada hasil yang
+kosong tadi, itu bukan jaminan.
+
+106
+00:04:38,710 --> 00:04:41,840
+Jadi, apa yang hilang tanpa
+mengubah apa pun? Catatannya.
+
+107
+00:04:41,890 --> 00:04:43,800
+Tanpa pemikiran dari putaran sebelumnya,
+
+108
+00:04:43,850 --> 00:04:47,570
+dia tetap memberi jawaban yang sama,
+dengan jumlah permintaan yang sama.
+
+109
+00:04:47,620 --> 00:04:49,730
+Dia tetap bisa berpikir di tiap putaran.
+
+110
+00:04:49,780 --> 00:04:51,990
+Dia cuma tidak bisa
+melihat catatan lamanya.
+
+111
+00:04:52,040 --> 00:04:55,480
+Di sini, hasil di meja sudah
+memuat semua yang dia butuhkan.
+
+112
+00:04:55,530 --> 00:04:58,970
+Dengan tugas lain, atau model
+lain, mungkin tidak begitu.
+
+113
+00:04:59,220 --> 00:05:02,990
+Dua peringatan. Ini satu model,
+dan cuma beberapa percobaan.
+
+114
+00:05:03,040 --> 00:05:06,030
+Ini menunjukkan apa yang bisa
+terjadi, bukan seberapa sering.
+
+115
+00:05:08,160 --> 00:05:09,870
+Dan tidak ada meja sungguhan.
+
+116
+00:05:09,920 --> 00:05:11,400
+Mejanya adalah teks.
+
+117
+00:05:11,450 --> 00:05:15,590
+Dalam siklus ini, semua teks itu
+dikirim lagi ke model di tiap putaran.
+
+118
+00:05:17,560 --> 00:05:20,720
+Ayo bangun agennya sekali lagi,
+dari ruangan kosong.
+
+119
+00:05:20,770 --> 00:05:23,060
+Model, yang membaca dan memutuskan.
+
+120
+00:05:23,110 --> 00:05:25,840
+Meja, berisi semua yang
+bisa dia lihat saat ini.
+
+121
+00:05:25,890 --> 00:05:28,640
+Alat, untuk mencari data
+atau mengerjakan sesuatu.
+
+122
+00:05:28,690 --> 00:05:30,870
+Dan siklus yang membuat
+ketiganya terus jalan:
+
+123
+00:05:30,920 --> 00:05:35,310
+baca, pikir, minta,
+terima hasil, lalu baca lagi.
+
+124
+00:05:35,360 --> 00:05:37,550
+Riwayat hilang, dia mulai dari awal lagi.
+
+125
+00:05:37,600 --> 00:05:39,890
+Hasil hilang, dia bekerja dalam gelap.
+
+126
+00:05:39,940 --> 00:05:42,570
+Alat hilang, dia cuma bisa bicara.
+
+127
+00:05:42,620 --> 00:05:44,900
+Jadi, apakah model itu cuma burung beo?
+
+128
+00:05:44,950 --> 00:05:46,400
+Itu tidak kujawab hari ini.
+
+129
+00:05:46,450 --> 00:05:49,720
+Tapi apa yang bisa dia capai
+bergantung pada seluruh bengkel.
+
+130
+00:05:50,100 --> 00:05:51,760
+Satu pertanyaan untuk kamu pikirkan.
+
+131
+00:05:51,810 --> 00:05:54,880
+Asistenmu bilang: selesai,
+emailnya sudah kukirim.
+
+132
+00:05:54,930 --> 00:05:58,420
+Apa yang akan kamu cek di meja
+untuk tahu itu benar atau tidak?
+
+133
+00:06:01,390 --> 00:06:03,570
+Di video berikutnya, kita cari batasnya.
+
+134
+00:06:03,620 --> 00:06:07,130
+Di mana agen berakhir,
+dan di mana dunia dimulai?

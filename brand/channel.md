@@ -3,7 +3,7 @@
 Trạng thái (30/12/2026, bản 5): **kênh đã tạo và đã điền xong phần làm được khi chưa có video.** https://www.youtube.com/@AIMadeOfClay, mã kênh `UCGiRVjM8kjCXhu-Wxe8hcbg`.
 
 - Đã có trên YouTube: ảnh đại diện, ảnh bìa, hình mờ (hiện suốt video), mô tả tiếng Anh và 9 bản dịch (`channel-i18n.md`), từ khoá, quốc gia Việt Nam, không dành cho trẻ em, 12 danh sách phát (công khai, còn trống, xếp cũ nhất trước). Ba nhóm tính năng đều đã bật.
-- Còn lại: thẻ Trang chủ (chờ tập 001).
+- Thẻ Trang chủ: tập 001 là video giới thiệu cho người chưa đăng ký (đặt ngày 31/12/2026). Chưa đặt video cho người đã đăng ký, chờ có tập 002.
 
 Phần tiếng Anh bên dưới là bản gốc của chữ trên kênh. Sửa ở đây thì sửa cả trên YouTube Studio.
 
@@ -11,7 +11,11 @@ Phần tiếng Anh bên dưới là bản gốc của chữ trên kênh. Sửa �
 
 **AIMadeOfClay**, địa chỉ `@AIMadeOfClay` (bạn chốt ngày 30/12/2026).
 
-Đã đăng ký được trên YouTube. Chưa kiểm tra nhãn hiệu, TikTok và Facebook.
+Đã đăng ký được trên YouTube. Chưa kiểm tra nhãn hiệu.
+
+Trang Facebook: **AI Made of Clay**, https://www.facebook.com/AIMadeOfClay, tạo ngày 31/12/2026. Facebook không nhận tên viết liền "AIMadeOfClay". Hạng mục Digital creator, ảnh bìa là `facebook-cover.jpg`, không để email hay số điện thoại.
+
+TikTok: **AI Made Of Clay**, https://www.tiktok.com/@aimadeofclay. Tiểu sử: "How does AI really work? We build it out of clay. Full lessons on YouTube." Tên hiển thị đổi lại được từ ngày 07/01/2027.
 
 ## Linh vật: Vẹt
 

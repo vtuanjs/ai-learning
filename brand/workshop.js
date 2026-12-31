@@ -19,7 +19,7 @@ const dam = c => { const q = new THREE.Color(c), h = q.getHSL({}); return '#' + 
 // Thẻ ngữ cảnh: đứng trong gốc riêng; đặt nằm trên bàn bằng cách xoay x -90 độ
 export function the(tieuDe, noiDung, { w = 1.36, h = 1.0, mau = MAU.nguCanh } = {}) {
   const g = new THREE.Group(); g.add(nhoLuoi(`the ${w} ${h} ${mau}`, () => khoi([box([0, 0, 0], [w / 2, h / 2, .03], .028, { col: MAU.giay }), box([0, h * .345, .02], [w / 2, h * .155, .026], .024, { col: dam(mau), k: .004 })], .013, { bump: .35 })));
-  dat(g, chu(tieuDe, w * .88, h * .2, { font: 'AMC Mono', mau: '#fff', co: .86 }), [0, h * .335, .052]); dat(g, chu(noiDung, w * .9, h * .56, { nang: 700, co: .66 }), [0, -h * .16, .036]); return g;
+  dat(g, chu(tieuDe, w * .88, h * .2, { font: 'AMC Mono', mau: '#fff', co: .86 }), [0, h * .335, .052]); if ([].concat(noiDung).some(d => d.trim())) dat(g, chu(noiDung, w * .9, h * .56, { nang: 700, co: .66 }), [0, -h * .16, .036]); return g;
 }
 export function ban(w = 13, d = 7.4) { return khoi([box([0, -.16, 0], [w / 2, .16, d / 2], .1, { col: MAU.go })], .05, { bump: .8 }); }
 // Từng món đồ nghề. Gốc ở giữa món đồ, mặt quay về +z
@@ -46,6 +46,14 @@ export function tuongDoNghe({ do: ds = ['search', 'convert', 'run code'], trong 
 export const tamTrai = (w = 6.4, d = 2.3) => khoi([box([0, .02, 0], [w / 2, .03, d / 2], .028, { col: '#9DBCEF' }), box([0, .035, 0], [w / 2 - .09, .025, d / 2 - .09], .02, { col: '#BFD4F6', k: .004 })], .03, { bump: .5 });
 // Thẻ kê nghiêng về phía người xem cho dễ đọc, có một nêm đất phía sau
 export const NGHIENG = .5; export const keNghieng = (o, { h = 1, nem = MAU.nguCanh, nghieng = NGHIENG } = {}) => { const q = new THREE.Group(); dat(q, o, [0, sin(nghieng) * h / 2 + .03, 0], [nghieng - PI / 2, 0, 0]); for (const s of [-1, 1]) dat(q, cucDat(.17, nem), [s * .42, 0, -.3 * h]); return q; };
+// Cuốn sách dựng đứng: nguồn của một lượt chạy. Gốc ở chân sách, bìa quay về +z
+export function sach(ten, tacGia, col = '#3E6E8E') { const g = new THREE.Group(); g.add(khoi([box([0, .92, 0], [.68, .9, .13], .05, { col }), box([.05, .92, 0], [.65, .84, .1], .02, { col: '#F6EBD3', k: .004 }), box([0, .92, .115], [.68, .9, .03], .03, { col, k: .004 })], .02, { bump: .5 })); dat(g, chu(ten, 1.14, .82, { font: 'AMC Title', mau: '#FFF6E0', co: .86 }), [0, 1.18, .15]); dat(g, chu(tacGia, 1.0, .2, { nang: 700, mau: '#FFE3A6', co: .8 }), [0, .42, .15]); return g; }
+// Thẻ câu hỏi có một dòng cuối là điều kiện, tô sáng hoặc gỡ ra được. userData.to(u): tô sáng tới đâu; userData.go(u): gỡ dòng đó ra tới đâu
+export function theDieuKien(tieuDe, dong, dieuKien, { w = 2.1, h = 1.42, mau = MAU.nguCanh } = {}) {
+  const n = dong.length + 1, g = the(tieuDe, [...dong, ' '], { w, h, mau }), s = h * .56 / n * .66, q = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(w * .8, s * 1.3), new THREE.MeshStandardMaterial({ color: '#FFD04A', roughness: .9, polygonOffset: true, polygonOffsetFactor: -1 })), y = -h * .16 - (n - 1) / 2 * s * 1.22;
+  dat(q, m, [0, 0, .001]); dat(q, chu(dieuKien, w * .8, s * 1.5, { nang: 800, co: .66 }), [0, 0, .004]); dat(g, q, [0, y, .036]); m.scale.x = .001; m.visible = false;
+  g.userData.to = u => { m.visible = u > .01; m.scale.x = Math.max(.001, u); }; g.userData.go = u => { q.visible = u < .99; q.position.set(1.5 * u * u, y + 1.1 * u, .036 + .5 * u); q.rotation.z = -.5 * u; q.scale.setScalar(1 - .5 * u); }; return g;
+}
 // Đồng tiền
 export function dongTien(ky, col = '#EFB73A') { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, .1, 72), clay(col)), v = new THREE.Mesh(new THREE.TorusGeometry(.33, .045, 18, 72), clay(col)); m.rotation.x = PI / 2; v.position.z = .05; for (const o of [m, v]) { o.castShadow = o.receiveShadow = true; g.add(o); } dat(g, chu(ky, .5, .5, { font: 'AMC Title', mau: '#5B3A0C', co: .95 }), [0, .02, .056]); return g; }
 // Bàn chải dọn bàn

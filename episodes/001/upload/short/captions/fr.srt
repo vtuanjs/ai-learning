@@ -1,0 +1,78 @@
+1
+00:00:00,190 --> 00:00:03,700
+Les trois mêmes questions,
+cinq fois. Aucune réponse.
+
+2
+00:00:03,820 --> 00:00:05,540
+Ce perroquet, c'est le modèle.
+
+3
+00:00:05,590 --> 00:00:07,290
+Le bureau, c'est le contexte.
+
+4
+00:00:07,340 --> 00:00:09,040
+En dehors de son entraînement,
+
+5
+00:00:09,090 --> 00:00:11,510
+le perroquet n'a que ce
+qui est sur ce bureau.
+
+6
+00:00:11,630 --> 00:00:14,870
+Chaque trimestre, une entreprise
+est payée dans une autre devise.
+
+7
+00:00:14,920 --> 00:00:18,290
+On veut le total de l'année,
+en dollars, au centime près.
+
+8
+00:00:18,340 --> 00:00:20,470
+Et il a droit à cinq tours au maximum.
+
+9
+00:00:21,090 --> 00:00:23,390
+Après chaque tour, on vide le bureau.
+
+10
+00:00:23,440 --> 00:00:25,930
+Seul ce qu'il avait au départ peut rester.
+
+11
+00:00:26,060 --> 00:00:28,020
+Il demande trois conversions.
+
+12
+00:00:28,070 --> 00:00:30,910
+Trois résultats reviennent.
+On vide le bureau.
+
+13
+00:00:31,000 --> 00:00:34,150
+Il redemande les trois mêmes.
+On vide le bureau.
+
+14
+00:00:35,170 --> 00:00:37,810
+Cinq tours. Quinze demandes.
+
+15
+00:00:38,230 --> 00:00:39,260
+Aucune réponse.
+
+16
+00:00:39,880 --> 00:00:41,550
+Le modèle n'a pas régressé.
+
+17
+00:00:43,615 --> 00:00:45,875
+Il n'a juste jamais su
+qu'il avait déjà commencé.
+
+18
+00:00:46,045 --> 00:00:48,435
+Sans l'historique, il repart de zéro.

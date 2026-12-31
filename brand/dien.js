@@ -41,17 +41,22 @@ class Vet extends Vat {
   constructor(canh, p, r, s) { super(new THREE.Group(), p, r, s); this.canh = [[-1, canh]]; this.quay = []; this.khoi = {}; this.them(canh); }
   them(k) { if (this.khoi[k]) return; const [c, n] = k.split(':'), o = muon('vet' + k, () => CON.vet({ canh: c, ...(n && { nang: +n }) })); this.khoi[k] = o; this.o.add(o); this.matCu ??= {}; this.matCu[k] = []; o.traverse(m => m.userData.mat && this.matCu[k].push(m)); }
   gio(t, len = true) { const b = ['chi:0.2', 'chi:0.5', 'chi:0.8']; [...(len ? b : [...b].reverse()), len ? 'chi' : 'xuoi'].forEach((k, i) => { this.them(k); this.canh.push([t + i * .1, k]); }); return this; }
+  // nhảy lên một cái, có nhún lúc chạm đất; mở to mắt từ t0 tới t1
+  nhay(t, h = .32, d = .42) { (this.nhun2 ??= []).push({ t, h, d }); return this; }
+  toMat(t0, t1, k = 1.28) { (this.to ??= []).push({ t0, t1, k }); return this; }
   nhin(t, { cui, xoay, nghieng }, d = .7) { this.quay.push({ t, d, v: [cui, xoay, nghieng] }); return this; }
   dat(t) { super.dat(t); let g = [0, 0, 0]; for (const q of this.quay) { const u = muot((t - q.t) / q.d); g = g.map((a, i) => q.v[i] === undefined ? a : a + (q.v[i] - a) * u); }
     this.o.rotation.x += g[0]; this.o.rotation.y += g[1]; this.o.rotation.z += g[2] + .008 * sin(t * 1.1); const tho = sin(t * 1.9); this.o.scale.y *= 1 + .007 * tho; this.o.scale.x *= 1 - .003 * tho;
+    for (const n of this.nhun2 || []) { const u = (t - n.t) / n.d, v = (t - n.t - n.d) / .24; if (u > 0 && u < 1) { this.o.position.y += n.h * 4 * u * (1 - u); this.o.scale.y *= 1 + .07 * sin(u * PI); this.o.scale.x *= 1 - .04 * sin(u * PI); } else if (v >= 0 && v < 1) { const q = sin(v * PI); this.o.scale.y *= 1 - .11 * q; this.o.scale.x *= 1 + .06 * q; } }
+    let mo = 1; for (const m of this.to || []) mo += (m.k - 1) * muot((t - m.t0) / .16) * (1 - muot((t - m.t1) / .25));
     const k = this.canh.filter(c => c[0] <= t).at(-1)[1]; for (const n in this.khoi) this.khoi[n].visible = n === k;
     // chớp mắt: cứ khoảng bốn giây một lần, lệch nhau nhưng cố định theo t
-    const c = floor(t / 4.1), luc = c * 4.1 + .8 + (c * 7919 % 23) / 23 * 2.2, u = (t - luc) / .2, nham = u > 0 && u < 1 ? sin(u * PI) : 0; for (const m of this.matCu[k]) m.scale.y = 1 - .9 * nham; }
+    const c = floor(t / 4.1), luc = c * 4.1 + .8 + (c * 7919 % 23) / 23 * 2.2, u = (t - luc) / .2, nham = u > 0 && u < 1 ? sin(u * PI) : 0; for (const m of this.matCu[k]) m.scale.set(mo, mo * (1 - .9 * nham), mo); }
 }
 
 // ---------- cảnh ----------
 const CANH = []; export const TIENG = [];
-// tu: mấy chữ đầu của câu mở cảnh. dung(S): đặt đồ. ve(x, t, S): vẽ chữ phẳng lên trên, hệ toạ độ 1920x1080. may: máy quay lúc cuối cảnh. troi: máy lùi thêm bao nhiêu lúc đầu
+// tu: mấy chữ đầu của câu mở cảnh. dung(S): đặt đồ. ve(x, t, S): vẽ chữ phẳng lên trên, hệ toạ độ 1920x1080 (khung dọc thì 1080x1920). may: máy quay lúc cuối cảnh. troi: máy lùi thêm bao nhiêu lúc đầu
 export const canh = (ten, tu, { may, dung, ve, troi = .03 }) => { const i = tim(tu, CANH.length ? CANH.at(-1).chu + 1 : 0); CANH.push({ ten, chu: i, may, dung, ve, troi }); };
 export function xepCanh() { CANH.forEach((c, k) => { const a = CHU[c.chu], b = CHU[c.chu - 1]; c.bd = k ? a.tu - min(.7, (a.tu - b.den) * .55) : 0; }); CANH.forEach((c, k) => { c.kt = CANH[k + 1]?.bd ?? DAI; }); return CANH.map(c => ({ ten: c.ten, bd: c.bd, kt: c.kt })); }
 function moCanh(c) {
@@ -60,15 +65,19 @@ function moCanh(c) {
     dat(o, p = [0, 0, 0], r = [0, 0, 0], s = 1) { const v = new Vat(o, p, r, s); K.g.add(o); S.vat.push(v); return v; },
     nam: (t, x, z, xoay = 0, s = 1, c) => S.dat(keNghieng(t, c), [x, 0, z], [0, xoay, 0], s),
     vet(canh = 'xuoi', p = [-2.6, 0, -.55], xoay = .16, s = .92, cui = 0) { const v = new Vet(canh, p, [cui, xoay, 0], s); K.g.add(v.o); S.vat.push(v); return v; },
-    tieng(t, ten, to = 1) { TIENG.push({ t, ten, to }); } };
+    tieng(t, ten, to = 1) { TIENG.push({ t, ten, to }); }, nhac(t, to) { TIENG.push({ t, ten: 'nhac', to }); } };
   c.dung(S); return S;
 }
+// Máy quay đi qua nhiều góc: [[giây bắt đầu đi, góc máy, đi trong mấy giây], …]. Thêm 'hoa' ở cuối thì không đi mà hoà mờ sang góc mới:
+// dùng khi đường đi lướt qua nhiều thẻ có sọc, vì lướt nhanh qua chúng là hình chớp quá ba lần một giây (đo bằng flash.py)
+export const quay = (t, ds) => ds.reduce((a, [t0, b, d = .9, kieu]) => { if (kieu === 'hoa') return t < t0 ? a : { ...b, hoa: t < t0 + d ? [t0, d] : null }; const u = a ? muot((t - t0) / d) : 1; return u <= 0 ? a : { pos: tron(a?.pos ?? b.pos, b.pos, u), look: tron(a?.look ?? b.look, b.look, u), fov: (a?.fov ?? b.fov) + (b.fov - (a?.fov ?? b.fov)) * u }; }, null);
 const MAY = new THREE.PerspectiveCamera(), mayLuc = (c, t) => { const m = typeof c.may === 'function' ? c.may(t, c.S) : c.may, u = kep((t - c.bd) / (c.kt - c.bd)), k = 1 + c.troi * (1 - muot(u)); return { ...m, pos: m.pos.map((v, i) => m.look[i] + (v - m.look[i]) * k) }; };
-function veCanh(c, t, w, h, n) {
-  const S = moCanh(c); for (const v of S.vat) v.dat(t); const m = mayLuc(c, t), o = S.K.chup(m, w, h, n), x = o.getContext('2d');
-  MAY.fov = m.fov; MAY.aspect = 16 / 9; MAY.position.set(...m.pos); MAY.lookAt(...m.look); MAY.updateProjectionMatrix(); MAY.updateMatrixWorld();
-  S.chieu = (...p) => { const v = new THREE.Vector3(...p).project(MAY); return [(v.x + 1) * 960, (1 - v.y) * 540]; };
-  x.save(); x.scale(w / 1920, h / 1080); c.ve?.(x, t, S); x.restore(); return o;
+function veCanh(c, t, w, h, n, tm = t) {
+  const S = moCanh(c), hoa = tm === t && mayLuc(c, t).hoa; if (hoa) { const a = veCanh(c, t, w, h, n, hoa[0] - .001), b = veCanh(c, t, w, h, n, t + 1e-9), x = a.getContext('2d'); x.globalAlpha = muot((t - hoa[0]) / hoa[1]); x.drawImage(b, 0, 0); x.globalAlpha = 1; return a; }
+  for (const v of S.vat) v.dat(t); const m = mayLuc(c, tm), o = S.K.chup(m, w, h, n), x = o.getContext('2d');
+  MAY.fov = m.fov; MAY.aspect = w / h; MAY.position.set(...m.pos); MAY.lookAt(...m.look); MAY.updateProjectionMatrix(); MAY.updateMatrixWorld();
+  const [W0, H0] = w > h ? [1920, 1080] : [1080, 1920]; S.chieu = (...p) => { const v = new THREE.Vector3(...p).project(MAY); return [(v.x + 1) * W0 / 2, (1 - v.y) * H0 / 2]; };
+  x.save(); x.scale(w / W0, h / H0); c.ve?.(x, t, S); x.restore(); return o;
 }
 const TAN = .55; // giây hoà hai cảnh vào nhau
 export function khung(t, w = 1920, h = 1080, n = 32) {

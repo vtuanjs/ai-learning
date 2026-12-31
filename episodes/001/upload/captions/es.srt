@@ -1,0 +1,598 @@
+1
+00:00:00,000 --> 00:00:04,220
+En esta lección, descubrimos qué
+es en realidad un agente de IA.
+
+2
+00:00:04,270 --> 00:00:06,790
+Primero, armamos uno de arcilla.
+
+3
+00:00:06,840 --> 00:00:10,820
+Luego vemos cómo uno real resuelve
+un problema, paso a paso.
+
+4
+00:00:10,870 --> 00:00:15,460
+Después le quitamos sus partes,
+una por una, y vemos qué falla.
+
+5
+00:00:15,510 --> 00:00:17,750
+No necesitas saber programar.
+
+6
+00:00:18,070 --> 00:00:19,960
+Este es el problema que usaremos.
+
+7
+00:00:20,010 --> 00:00:23,030
+Una empresa cobró en una moneda
+distinta cada trimestre.
+
+8
+00:00:23,080 --> 00:00:26,330
+Dólares, luego euros,
+luego libras, luego yenes.
+
+9
+00:00:26,380 --> 00:00:29,840
+Queremos el total del año,
+en dólares, hasta el centavo.
+
+10
+00:00:29,890 --> 00:00:32,670
+Un modelo de lenguaje quizá
+recuerde el cambio aproximado.
+
+11
+00:00:32,720 --> 00:00:35,110
+Pero por su cuenta,
+solo puede escribir texto.
+
+12
+00:00:35,160 --> 00:00:36,740
+No puede consultar nada.
+
+13
+00:00:36,790 --> 00:00:38,580
+Entonces, ¿cómo puede acertar?
+
+14
+00:00:38,630 --> 00:00:40,920
+Armemos la respuesta con arcilla.
+
+15
+00:00:41,280 --> 00:00:42,980
+Este loro es el modelo.
+
+16
+00:00:43,030 --> 00:00:45,860
+Hay quien dice que un modelo
+de lenguaje es solo un loro.
+
+17
+00:00:45,910 --> 00:00:48,590
+Junta palabras sin saber qué significan.
+
+18
+00:00:48,640 --> 00:00:50,010
+Quédate con esa idea.
+
+19
+00:00:50,060 --> 00:00:53,510
+Su trabajo es leer y
+decidir qué hacer después.
+
+20
+00:00:53,560 --> 00:00:55,260
+La mesa es el contexto.
+
+21
+00:00:55,310 --> 00:00:57,010
+Aparte de su entrenamiento,
+
+22
+00:00:57,060 --> 00:00:59,340
+el loro solo tiene lo
+que hay en esta mesa.
+
+23
+00:00:59,390 --> 00:01:02,960
+Unas instrucciones. Una lista
+de herramientas. Y tu pregunta.
+
+24
+00:01:03,010 --> 00:01:06,170
+En la pared están las herramientas
+en sí. Una convierte monedas.
+
+25
+00:01:06,220 --> 00:01:07,860
+Otra ejecuta un poco de código.
+
+26
+00:01:07,910 --> 00:01:09,590
+El loro nunca ejecuta herramientas.
+
+27
+00:01:09,640 --> 00:01:11,520
+Solo puede escribir una solicitud.
+
+28
+00:01:11,570 --> 00:01:13,930
+El taller que lo rodea es software común.
+
+29
+00:01:13,980 --> 00:01:16,830
+Ejecuta la herramienta y pone
+el resultado en la mesa.
+
+30
+00:01:16,880 --> 00:01:19,360
+Un modelo, un contexto y herramientas.
+
+31
+00:01:19,410 --> 00:01:21,620
+Todo eso junto es un agente.
+
+32
+00:01:22,210 --> 00:01:23,750
+Ahora veamos uno real.
+
+33
+00:01:23,800 --> 00:01:26,380
+Esta prueba viene del libro
+en que se basa la serie:
+
+34
+00:01:26,430 --> 00:01:29,170
+AI Agents in Depth, de Bojie Li.
+
+35
+00:01:29,220 --> 00:01:31,550
+El modelo se llama Kimi K3.
+
+36
+00:01:31,600 --> 00:01:33,340
+La pregunta trae una condición.
+
+37
+00:01:33,390 --> 00:01:36,700
+No estimes los tipos de cambio.
+Usa las herramientas.
+
+38
+00:01:36,750 --> 00:01:39,740
+Primera ronda. Pide tres
+conversiones a la vez.
+
+39
+00:01:39,790 --> 00:01:41,750
+Tres resultados llegan a la mesa.
+
+40
+00:01:41,800 --> 00:01:42,560
+Segunda ronda.
+
+41
+00:01:42,610 --> 00:01:46,240
+Los lee y se deja una nota:
+ahora hay que sumarlos.
+
+42
+00:01:46,290 --> 00:01:48,790
+Así que escribe algo de
+código y pide ejecutarlo.
+
+43
+00:01:48,840 --> 00:01:50,640
+El total llega a la mesa.
+
+44
+00:01:50,690 --> 00:01:52,860
+Tercera ronda. No queda nada que pedir.
+
+45
+00:01:52,910 --> 00:01:55,140
+Lee el total y escribe la respuesta.
+
+46
+00:01:55,190 --> 00:01:58,790
+Unos 9,6 millones de dólares,
+calculados hasta el centavo.
+
+47
+00:01:58,840 --> 00:01:59,770
+Un detalle:
+
+48
+00:01:59,820 --> 00:02:03,590
+este conversor usa una tabla fija de
+tipos de cambio, no el mercado de hoy.
+
+49
+00:02:03,640 --> 00:02:05,970
+La respuesta es correcta según esa tabla.
+
+50
+00:02:06,020 --> 00:02:08,680
+Ahora mira la mesa. Todo sigue ahí.
+
+51
+00:02:08,730 --> 00:02:12,920
+Lo que recibió, lo que pidió,
+sus notas y todos los resultados.
+
+52
+00:02:12,970 --> 00:02:16,410
+Lee la mesa. Piensa. Pide una
+herramienta. Recibe el resultado.
+
+53
+00:02:16,460 --> 00:02:17,640
+Y vuelve a leer.
+
+54
+00:02:17,690 --> 00:02:19,890
+Unos investigadores llamaron a este ciclo
+
+55
+00:02:19,940 --> 00:02:21,670
+ReAct: razonar y actuar.
+
+56
+00:02:21,900 --> 00:02:23,840
+¿Y qué parte importa de verdad?
+
+57
+00:02:23,890 --> 00:02:28,020
+El autor repitió la misma pregunta y,
+cada vez, quitó una sola cosa.
+
+58
+00:02:28,070 --> 00:02:31,660
+El historial: la mesa se
+despeja después de cada ronda.
+
+59
+00:02:31,710 --> 00:02:34,710
+Los resultados: todos llegan en blanco.
+
+60
+00:02:34,760 --> 00:02:37,270
+Las herramientas: la pared está vacía.
+
+61
+00:02:37,320 --> 00:02:38,780
+O sus notas anteriores:
+
+62
+00:02:38,830 --> 00:02:40,800
+todo lo demás se queda.
+
+63
+00:02:40,890 --> 00:02:42,870
+Y tiene cinco rondas como máximo.
+
+64
+00:02:42,920 --> 00:02:46,150
+Quitar una de estas cosas no
+cambió nada de nada. ¿Cuál?
+
+65
+00:02:46,200 --> 00:02:47,340
+Adivina.
+
+66
+00:02:49,850 --> 00:02:53,680
+Primero, el historial. Después de
+cada ronda, despejamos la mesa.
+
+67
+00:02:53,730 --> 00:02:56,300
+Solo puede quedarse lo
+que recibió al principio.
+
+68
+00:02:56,350 --> 00:02:58,310
+Pide tres conversiones.
+
+69
+00:02:58,360 --> 00:03:01,240
+Llegan tres resultados.
+Despejamos la mesa.
+
+70
+00:03:01,290 --> 00:03:04,390
+Pide las mismas tres. Despejamos la mesa.
+
+71
+00:03:04,440 --> 00:03:06,970
+Cinco rondas. Quince solicitudes.
+
+72
+00:03:07,020 --> 00:03:10,590
+Las mismas tres preguntas,
+cinco veces. Y ninguna respuesta.
+
+73
+00:03:10,640 --> 00:03:12,040
+El modelo no empeoró.
+
+74
+00:03:12,090 --> 00:03:14,450
+Solo que nunca supo que ya había empezado.
+
+75
+00:03:15,720 --> 00:03:18,970
+Ahora, los resultados.
+Esta vez no despejamos nada.
+
+76
+00:03:19,020 --> 00:03:20,890
+Puede ver todo lo que pidió.
+
+77
+00:03:20,940 --> 00:03:23,300
+Pero cada resultado llega en blanco.
+
+78
+00:03:23,360 --> 00:03:27,670
+Vuelve a intentarlo. Prueba con
+solo un euro. Una libra. Un yen.
+
+79
+00:03:27,720 --> 00:03:28,920
+Sigue en blanco.
+
+80
+00:03:28,970 --> 00:03:33,350
+Luego, en la quinta ronda, escribe
+código con tipos de cambio que recuerda.
+
+81
+00:03:33,400 --> 00:03:34,780
+Le habían dicho que no.
+
+82
+00:03:34,830 --> 00:03:36,550
+En el código incluso escribió:
+
+83
+00:03:36,600 --> 00:03:38,850
+estos valores no vienen de la herramienta.
+
+84
+00:03:38,900 --> 00:03:40,560
+Pero esa era la última ronda.
+
+85
+00:03:40,610 --> 00:03:43,030
+Ya no quedaban rondas
+para dar una respuesta.
+
+86
+00:03:43,080 --> 00:03:45,500
+El autor hizo esta prueba siete veces.
+
+87
+00:03:45,550 --> 00:03:48,830
+Seis pruebas, contando esta,
+terminaron sin respuesta.
+
+88
+00:03:48,880 --> 00:03:51,450
+La mayoría solo siguió
+consultando el conversor.
+
+89
+00:03:51,500 --> 00:03:55,430
+La otra dio un total final y dijo que
+las cifras venían de la herramienta.
+
+90
+00:03:55,480 --> 00:03:58,120
+No era así. Cada resultado
+estaba en blanco.
+
+91
+00:03:58,420 --> 00:04:00,380
+Ahora, sin ninguna herramienta.
+
+92
+00:04:00,430 --> 00:04:02,120
+Se detuvo de inmediato.
+
+93
+00:04:02,170 --> 00:04:03,310
+En resumen, dijo:
+
+94
+00:04:03,360 --> 00:04:06,520
+No tengo conversor,
+y me dijiste que no estimara.
+
+95
+00:04:06,570 --> 00:04:08,340
+Así que no puedo darte un total.
+
+96
+00:04:08,390 --> 00:04:10,440
+Es una respuesta honesta.
+
+97
+00:04:10,490 --> 00:04:15,210
+Pero en otra prueba, también sin herramientas,
+el autor quitó esa condición.
+
+98
+00:04:15,260 --> 00:04:18,640
+Esta vez el modelo dio un total,
+con centavos y todo.
+
+99
+00:04:18,690 --> 00:04:21,690
+La respuesta con herramientas
+fue de 9,6 millones.
+
+100
+00:04:21,740 --> 00:04:24,720
+Esta se desvió por menos
+de 16 mil dólares.
+
+101
+00:04:24,770 --> 00:04:27,110
+Sí dijo que los tipos de
+cambio eran supuestos.
+
+102
+00:04:27,160 --> 00:04:28,750
+Pero si leyeras solo el número,
+
+103
+00:04:28,800 --> 00:04:32,200
+no podrías distinguir una respuesta
+consultada de una recordada.
+
+104
+00:04:32,250 --> 00:04:34,680
+Decirle a un modelo que
+no adivine puede ayudar.
+
+105
+00:04:34,730 --> 00:04:38,340
+Pero, como vimos con los resultados
+en blanco, no es una garantía.
+
+106
+00:04:38,710 --> 00:04:41,840
+Entonces, ¿qué se quitó sin
+que cambiara nada? Sus notas.
+
+107
+00:04:41,890 --> 00:04:43,800
+Sin lo que pensó en rondas anteriores,
+
+108
+00:04:43,850 --> 00:04:47,570
+aun así dio la misma respuesta,
+con el mismo número de solicitudes.
+
+109
+00:04:47,620 --> 00:04:49,730
+Aún podía pensar en cada ronda.
+
+110
+00:04:49,780 --> 00:04:51,990
+Solo que no podía ver
+sus notas anteriores.
+
+111
+00:04:52,040 --> 00:04:55,480
+Aquí, los resultados en la mesa
+ya decían todo lo que necesitaba.
+
+112
+00:04:55,530 --> 00:04:58,970
+Con otra tarea, u otro modelo,
+puede que no sea así.
+
+113
+00:04:59,220 --> 00:05:02,990
+Dos advertencias. Es un solo modelo
+y apenas unas pocas pruebas.
+
+114
+00:05:03,040 --> 00:05:06,030
+Muestra lo que puede pasar,
+no con qué frecuencia.
+
+115
+00:05:08,160 --> 00:05:09,870
+Y no hay ninguna mesa real.
+
+116
+00:05:09,920 --> 00:05:11,400
+La mesa es texto.
+
+117
+00:05:11,450 --> 00:05:15,590
+En este ciclo, todo ese texto
+vuelve al modelo en cada ronda.
+
+118
+00:05:17,560 --> 00:05:20,720
+Armemos el agente una vez más,
+desde una habitación vacía.
+
+119
+00:05:20,770 --> 00:05:23,060
+Un modelo, que lee y decide.
+
+120
+00:05:23,110 --> 00:05:25,840
+Una mesa, con todo lo que
+puede ver ahora mismo.
+
+121
+00:05:25,890 --> 00:05:28,640
+Herramientas, para buscar
+datos o hacer tareas.
+
+122
+00:05:28,690 --> 00:05:30,870
+Y el ciclo que mueve las tres partes:
+
+123
+00:05:30,920 --> 00:05:35,310
+lee, piensa, pide, recibe el
+resultado y vuelve a leer.
+
+124
+00:05:35,360 --> 00:05:37,550
+Sin el historial, vuelve a empezar.
+
+125
+00:05:37,600 --> 00:05:39,890
+Sin los resultados, trabaja a ciegas.
+
+126
+00:05:39,940 --> 00:05:42,570
+Sin las herramientas, solo puede hablar.
+
+127
+00:05:42,620 --> 00:05:44,900
+Entonces, ¿el modelo es solo un loro?
+
+128
+00:05:44,950 --> 00:05:46,400
+Hoy no voy a resolverlo.
+
+129
+00:05:46,450 --> 00:05:49,720
+Pero lo que puede lograr
+depende de todo el taller.
+
+130
+00:05:50,100 --> 00:05:51,760
+Te dejo una pregunta.
+
+131
+00:05:51,810 --> 00:05:54,880
+Tu asistente dice: listo,
+ya envié el correo.
+
+132
+00:05:54,930 --> 00:05:58,420
+¿Qué revisarías en la mesa
+para saber si es verdad?
+
+133
+00:06:01,390 --> 00:06:03,570
+La próxima vez, buscaremos el límite.
+
+134
+00:06:03,620 --> 00:06:07,130
+¿Dónde termina el agente
+y dónde empieza el mundo?

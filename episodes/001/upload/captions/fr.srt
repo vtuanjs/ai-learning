@@ -1,0 +1,606 @@
+1
+00:00:00,000 --> 00:00:04,220
+Dans cette leçon, on découvre
+ce qu'est vraiment un agent IA.
+
+2
+00:00:04,270 --> 00:00:06,790
+D'abord, on en fabrique un en argile.
+
+3
+00:00:06,840 --> 00:00:10,820
+Puis on en regarde un vrai résoudre
+un problème, étape par étape.
+
+4
+00:00:10,870 --> 00:00:15,460
+Ensuite, on lui retire ses éléments,
+un par un, et on voit ce qui casse.
+
+5
+00:00:15,510 --> 00:00:17,750
+Pas besoin de savoir coder.
+
+6
+00:00:18,070 --> 00:00:19,960
+Voici le problème qu'on va utiliser.
+
+7
+00:00:20,010 --> 00:00:23,030
+Chaque trimestre, une entreprise
+est payée dans une autre devise.
+
+8
+00:00:23,080 --> 00:00:26,330
+Dollars, puis euros,
+puis livres, puis yens.
+
+9
+00:00:26,380 --> 00:00:29,840
+On veut le total de l'année,
+en dollars, au centime près.
+
+10
+00:00:29,890 --> 00:00:32,670
+Un modèle de langage a peut-être
+un vague taux de change en tête.
+
+11
+00:00:32,720 --> 00:00:35,110
+Mais tout seul, il ne
+peut qu'écrire du texte.
+
+12
+00:00:35,160 --> 00:00:36,740
+Il ne peut rien aller chercher.
+
+13
+00:00:36,790 --> 00:00:38,580
+Alors, comment peut-il répondre juste ?
+
+14
+00:00:38,630 --> 00:00:40,920
+Construisons la réponse en argile.
+
+15
+00:00:41,280 --> 00:00:42,980
+Ce perroquet, c'est le modèle.
+
+16
+00:00:43,030 --> 00:00:45,860
+Certains disent qu'un modèle de
+langage n'est qu'un perroquet.
+
+17
+00:00:45,910 --> 00:00:48,590
+Il assemble des mots sans
+savoir ce qu'ils veulent dire.
+
+18
+00:00:48,640 --> 00:00:50,010
+Garde cette idée en tête.
+
+19
+00:00:50,060 --> 00:00:53,510
+Son travail : lire,
+et décider quoi faire ensuite.
+
+20
+00:00:53,560 --> 00:00:55,260
+Le bureau, c'est le contexte.
+
+21
+00:00:55,310 --> 00:00:57,010
+En dehors de son entraînement,
+
+22
+00:00:57,060 --> 00:00:59,340
+le perroquet n'a que ce
+qui est sur ce bureau.
+
+23
+00:00:59,390 --> 00:01:02,960
+Des instructions. Une liste
+d'outils. Et ta question.
+
+24
+00:01:03,010 --> 00:01:06,170
+Au mur, les outils eux-mêmes.
+L'un convertit les devises.
+
+25
+00:01:06,220 --> 00:01:07,860
+Un autre exécute un peu de code.
+
+26
+00:01:07,910 --> 00:01:09,590
+Le perroquet ne lance jamais d'outil.
+
+27
+00:01:09,640 --> 00:01:11,520
+Il ne peut qu'écrire une demande.
+
+28
+00:01:11,570 --> 00:01:13,930
+L'atelier autour de lui
+est un logiciel ordinaire.
+
+29
+00:01:13,980 --> 00:01:16,830
+Le logiciel lance l'outil et
+pose le résultat sur le bureau.
+
+30
+00:01:16,880 --> 00:01:19,360
+Un modèle, un contexte, et des outils.
+
+31
+00:01:19,410 --> 00:01:21,620
+Ensemble, ça fait un agent.
+
+32
+00:01:22,210 --> 00:01:23,750
+Maintenant, regardons-en un vrai.
+
+33
+00:01:23,800 --> 00:01:26,380
+Cet essai vient du livre à
+l'origine de cette série :
+
+34
+00:01:26,430 --> 00:01:29,170
+AI Agents in Depth, de Bojie Li.
+
+35
+00:01:29,220 --> 00:01:31,550
+Le modèle s'appelle Kimi K3.
+
+36
+00:01:31,600 --> 00:01:33,340
+Avec la question, une condition :
+
+37
+00:01:33,390 --> 00:01:36,700
+N'estime pas les taux de change.
+Utilise les outils.
+
+38
+00:01:36,750 --> 00:01:39,740
+Premier tour. Il demande
+trois conversions d'un coup.
+
+39
+00:01:39,790 --> 00:01:41,750
+Trois résultats arrivent sur le bureau.
+
+40
+00:01:41,800 --> 00:01:42,560
+Deuxième tour.
+
+41
+00:01:42,610 --> 00:01:46,240
+Il les lit et se fait une note :
+maintenant, il faut additionner.
+
+42
+00:01:46,290 --> 00:01:48,790
+Il écrit donc un peu de code
+et demande qu'on le lance.
+
+43
+00:01:48,840 --> 00:01:50,640
+Le total arrive sur le bureau.
+
+44
+00:01:50,690 --> 00:01:52,860
+Troisième tour. Plus rien à demander.
+
+45
+00:01:52,910 --> 00:01:55,140
+Il lit le total, et écrit la réponse.
+
+46
+00:01:55,190 --> 00:01:58,790
+Environ 9,6 millions de dollars,
+calculés au centime près.
+
+47
+00:01:58,840 --> 00:01:59,770
+Une chose à savoir.
+
+48
+00:01:59,820 --> 00:02:03,590
+Ce convertisseur utilise une table de
+taux fixes, pas les cours du jour.
+
+49
+00:02:03,640 --> 00:02:05,970
+La réponse est correcte pour cette table.
+
+50
+00:02:06,020 --> 00:02:08,680
+Maintenant, regarde le bureau.
+Tout est encore là.
+
+51
+00:02:08,730 --> 00:02:12,920
+Ce qu'on lui a donné, ce qu'il a demandé,
+ses notes, et chaque résultat.
+
+52
+00:02:12,970 --> 00:02:16,410
+Lire le bureau. Réfléchir. Demander
+un outil. Recevoir le résultat.
+
+53
+00:02:16,460 --> 00:02:17,640
+Puis relire.
+
+54
+00:02:17,690 --> 00:02:19,890
+Des chercheurs ont appelé
+cette boucle ReAct :
+
+55
+00:02:19,940 --> 00:02:21,670
+raisonner, et agir.
+
+56
+00:02:21,900 --> 00:02:23,840
+Alors, quel élément compte vraiment ?
+
+57
+00:02:23,890 --> 00:02:28,020
+L'auteur a reposé la même question,
+en retirant une chose à chaque fois.
+
+58
+00:02:28,070 --> 00:02:31,660
+L'historique : on vide le
+bureau après chaque tour.
+
+59
+00:02:31,710 --> 00:02:34,710
+Les résultats : ils reviennent tous vides.
+
+60
+00:02:34,760 --> 00:02:37,270
+Les outils : le mur est vide.
+
+61
+00:02:37,320 --> 00:02:38,780
+Ou ses anciennes notes :
+
+62
+00:02:38,830 --> 00:02:40,800
+tout le reste est conservé.
+
+63
+00:02:40,890 --> 00:02:42,870
+Et il a droit à cinq tours au maximum.
+
+64
+00:02:42,920 --> 00:02:46,150
+L'un de ces retraits n'a rien
+changé du tout. Lequel ?
+
+65
+00:02:46,200 --> 00:02:47,340
+Essaie de deviner.
+
+66
+00:02:49,850 --> 00:02:53,680
+D'abord, l'historique. Après
+chaque tour, on vide le bureau.
+
+67
+00:02:53,730 --> 00:02:56,300
+Seul ce qu'il avait au départ peut rester.
+
+68
+00:02:56,350 --> 00:02:58,310
+Il demande trois conversions.
+
+69
+00:02:58,360 --> 00:03:01,240
+Trois résultats reviennent.
+On vide le bureau.
+
+70
+00:03:01,290 --> 00:03:04,390
+Il redemande les trois mêmes.
+On vide le bureau.
+
+71
+00:03:04,440 --> 00:03:06,970
+Cinq tours. Quinze demandes.
+
+72
+00:03:07,020 --> 00:03:10,590
+Les trois mêmes questions,
+cinq fois. Aucune réponse.
+
+73
+00:03:10,640 --> 00:03:12,040
+Le modèle n'a pas régressé.
+
+74
+00:03:12,090 --> 00:03:14,450
+Il n'a juste jamais su
+qu'il avait déjà commencé.
+
+75
+00:03:15,720 --> 00:03:18,970
+Ensuite, les résultats.
+Cette fois, on ne vide rien.
+
+76
+00:03:19,020 --> 00:03:20,890
+Il voit tout ce qu'il a demandé.
+
+77
+00:03:20,940 --> 00:03:23,300
+Mais chaque résultat revient vide.
+
+78
+00:03:23,360 --> 00:03:27,670
+Il réessaie. Il essaie avec un
+seul euro. Une livre. Un yen.
+
+79
+00:03:27,720 --> 00:03:28,920
+Toujours vide.
+
+80
+00:03:28,970 --> 00:03:33,350
+Puis, au cinquième tour, il écrit du
+code avec des taux dont il se souvient.
+
+81
+00:03:33,400 --> 00:03:34,780
+On le lui avait interdit.
+
+82
+00:03:34,830 --> 00:03:36,550
+Dans le code, il a même écrit :
+
+83
+00:03:36,600 --> 00:03:38,850
+ces taux ne viennent pas de l'outil.
+
+84
+00:03:38,900 --> 00:03:40,560
+Mais c'était le dernier tour.
+
+85
+00:03:40,610 --> 00:03:43,030
+Il ne restait aucun tour
+pour écrire une réponse.
+
+86
+00:03:43,080 --> 00:03:45,500
+L'auteur a fait ce test sept fois.
+
+87
+00:03:45,550 --> 00:03:48,830
+Six essais, dont celui-ci,
+ont fini sans réponse.
+
+88
+00:03:48,880 --> 00:03:51,450
+La plupart n'ont fait que
+relancer le convertisseur.
+
+89
+00:03:51,500 --> 00:03:55,430
+L'autre a donné un total final, en disant
+que les chiffres venaient de l'outil.
+
+90
+00:03:55,480 --> 00:03:58,120
+C'était faux. Tous les
+résultats étaient vides.
+
+91
+00:03:58,420 --> 00:04:00,380
+Maintenant, plus aucun outil.
+
+92
+00:04:00,430 --> 00:04:02,120
+Il s'est arrêté tout de suite.
+
+93
+00:04:02,170 --> 00:04:03,310
+En bref, il a dit :
+
+94
+00:04:03,360 --> 00:04:06,520
+je n'ai pas de convertisseur,
+et tu m'as dit de ne pas estimer.
+
+95
+00:04:06,570 --> 00:04:08,340
+Donc je ne peux pas donner de total.
+
+96
+00:04:08,390 --> 00:04:10,440
+C'est une réponse honnête.
+
+97
+00:04:10,490 --> 00:04:15,210
+Mais dans un essai à part, toujours sans
+outils, l'auteur a retiré cette condition.
+
+98
+00:04:15,260 --> 00:04:18,640
+Cette fois, le modèle a donné
+un total, centimes compris.
+
+99
+00:04:18,690 --> 00:04:21,690
+La réponse avec outils
+était de 9,6 millions.
+
+100
+00:04:21,740 --> 00:04:24,720
+Celle-ci s'en écartait de
+moins de 16 000 dollars.
+
+101
+00:04:24,770 --> 00:04:27,110
+Il a bien dit que les
+taux étaient supposés.
+
+102
+00:04:27,160 --> 00:04:28,750
+Mais avec le chiffre seul,
+
+103
+00:04:28,800 --> 00:04:32,200
+tu ne saurais pas s'il a été
+recherché ou donné de mémoire.
+
+104
+00:04:32,250 --> 00:04:34,680
+Dire à un modèle de ne
+pas deviner peut aider.
+
+105
+00:04:34,730 --> 00:04:38,340
+Mais on l'a vu avec les résultats
+vides : ce n'est pas une garantie.
+
+106
+00:04:38,710 --> 00:04:41,840
+Alors, quel retrait n'a rien
+changé ? Celui de ses notes.
+
+107
+00:04:41,890 --> 00:04:43,800
+Sans ses réflexions des tours précédents,
+
+108
+00:04:43,850 --> 00:04:47,570
+il a quand même donné la même réponse,
+avec autant de demandes.
+
+109
+00:04:47,620 --> 00:04:49,730
+Il pouvait encore réfléchir à chaque tour.
+
+110
+00:04:49,780 --> 00:04:51,990
+Il ne voyait juste plus
+ses anciennes notes.
+
+111
+00:04:52,040 --> 00:04:55,480
+Ici, les résultats sur le bureau
+disaient déjà tout ce qu'il fallait.
+
+112
+00:04:55,530 --> 00:04:58,970
+Avec une autre tâche ou un autre modèle,
+ce n'est peut-être pas vrai.
+
+113
+00:04:59,220 --> 00:05:02,990
+Deux réserves. C'est un seul modèle,
+et seulement quelques essais.
+
+114
+00:05:03,040 --> 00:05:06,030
+Ça montre ce qui peut arriver,
+pas à quelle fréquence.
+
+115
+00:05:08,160 --> 00:05:09,870
+Et il n'y a pas de vrai bureau.
+
+116
+00:05:09,920 --> 00:05:11,400
+Le bureau, c'est du texte.
+
+117
+00:05:11,450 --> 00:05:15,590
+Dans cette boucle, tout ce texte est
+renvoyé au modèle à chaque tour.
+
+118
+00:05:17,560 --> 00:05:20,720
+Reconstruisons l'agent encore une
+fois, à partir d'une pièce vide.
+
+119
+00:05:20,770 --> 00:05:23,060
+Un modèle, qui lit et qui décide.
+
+120
+00:05:23,110 --> 00:05:25,840
+Un bureau, avec tout ce qu'il
+peut voir à cet instant.
+
+121
+00:05:25,890 --> 00:05:28,640
+Des outils, pour chercher
+des infos ou pour agir.
+
+122
+00:05:28,690 --> 00:05:30,870
+Et la boucle qui fait tourner les trois :
+
+123
+00:05:30,920 --> 00:05:35,310
+lire, réfléchir, demander,
+recevoir le résultat, et relire.
+
+124
+00:05:35,360 --> 00:05:37,550
+Sans l'historique, il repart de zéro.
+
+125
+00:05:37,600 --> 00:05:39,890
+Sans les résultats,
+il travaille à l'aveugle.
+
+126
+00:05:39,940 --> 00:05:42,570
+Sans les outils, il ne peut que parler.
+
+127
+00:05:42,620 --> 00:05:44,900
+Alors, le modèle n'est-il
+qu'un perroquet ?
+
+128
+00:05:44,950 --> 00:05:46,400
+Je ne tranche pas aujourd'hui.
+
+129
+00:05:46,450 --> 00:05:49,720
+Mais ce qu'il arrive à faire
+dépend de tout l'atelier.
+
+130
+00:05:50,100 --> 00:05:51,760
+Une question, pour la route.
+
+131
+00:05:51,810 --> 00:05:54,880
+Ton assistant te dit : c'est
+fait, j'ai envoyé l'e-mail.
+
+132
+00:05:54,930 --> 00:05:58,420
+Que vérifierais-tu sur le bureau
+pour savoir si c'est vrai ?
+
+133
+00:06:01,390 --> 00:06:03,570
+La prochaine fois,
+on cherchera la frontière.
+
+134
+00:06:03,620 --> 00:06:07,130
+Où s'arrête l'agent,
+et où commence le monde ?

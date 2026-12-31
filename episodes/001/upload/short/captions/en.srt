@@ -1,0 +1,77 @@
+1
+00:00:00,190 --> 00:00:03,700
+The same three questions,
+five times. No answer.
+
+2
+00:00:03,820 --> 00:00:05,540
+This parrot is the model.
+
+3
+00:00:05,590 --> 00:00:07,290
+The desk is the context.
+
+4
+00:00:07,340 --> 00:00:09,040
+Apart from what it learned in training,
+
+5
+00:00:09,090 --> 00:00:11,510
+the parrot has only what is on this desk.
+
+6
+00:00:11,630 --> 00:00:14,870
+A company was paid in a different
+currency every quarter.
+
+7
+00:00:14,920 --> 00:00:18,290
+We want the total for the year,
+in dollars, to the cent.
+
+8
+00:00:18,340 --> 00:00:20,470
+And it gets five rounds at most.
+
+9
+00:00:21,090 --> 00:00:23,390
+After every round, we clear the desk.
+
+10
+00:00:23,440 --> 00:00:25,930
+Only what it was given
+at the start can stay.
+
+11
+00:00:26,060 --> 00:00:28,020
+It asks for three conversions.
+
+12
+00:00:28,070 --> 00:00:30,910
+Three results come back.
+We clear the desk.
+
+13
+00:00:31,000 --> 00:00:34,150
+It asks for the same three.
+We clear the desk.
+
+14
+00:00:35,170 --> 00:00:37,810
+Five rounds. Fifteen requests.
+
+15
+00:00:38,230 --> 00:00:39,260
+No answer.
+
+16
+00:00:39,880 --> 00:00:41,550
+The model didn't get worse.
+
+17
+00:00:43,615 --> 00:00:45,875
+It just never knew it had already started.
+
+18
+00:00:46,045 --> 00:00:48,435
+Lose the history, and it starts over.

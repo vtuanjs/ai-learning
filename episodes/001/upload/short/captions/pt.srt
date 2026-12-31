@@ -1,0 +1,78 @@
+1
+00:00:00,190 --> 00:00:03,700
+As mesmas três perguntas,
+cinco vezes. Nenhuma resposta.
+
+2
+00:00:03,820 --> 00:00:05,540
+Este papagaio é o modelo.
+
+3
+00:00:05,590 --> 00:00:07,290
+A mesa é o contexto.
+
+4
+00:00:07,340 --> 00:00:09,040
+Fora o que aprendeu no treinamento,
+
+5
+00:00:09,090 --> 00:00:11,510
+o papagaio só tem o que está nesta mesa.
+
+6
+00:00:11,630 --> 00:00:14,870
+Uma empresa recebeu em uma moeda
+diferente a cada trimestre.
+
+7
+00:00:14,920 --> 00:00:18,290
+A gente quer o total do ano,
+em dólares, exato até os centavos.
+
+8
+00:00:18,340 --> 00:00:20,470
+E ele tem no máximo cinco rodadas.
+
+9
+00:00:21,090 --> 00:00:23,390
+Depois de cada rodada,
+a gente limpa a mesa.
+
+10
+00:00:23,440 --> 00:00:25,930
+Só o que ele recebeu no início pode ficar.
+
+11
+00:00:26,060 --> 00:00:28,020
+Ele pede três conversões.
+
+12
+00:00:28,070 --> 00:00:30,910
+Voltam três resultados.
+A gente limpa a mesa.
+
+13
+00:00:31,000 --> 00:00:34,150
+Ele pede as mesmas três.
+A gente limpa a mesa.
+
+14
+00:00:35,170 --> 00:00:37,810
+Cinco rodadas. Quinze pedidos.
+
+15
+00:00:38,230 --> 00:00:39,260
+Nenhuma resposta.
+
+16
+00:00:39,880 --> 00:00:41,550
+O modelo não piorou.
+
+17
+00:00:43,615 --> 00:00:45,875
+Só que ele nunca soube
+que já tinha começado.
+
+18
+00:00:46,045 --> 00:00:48,435
+Sem o histórico, ele recomeça do zero.

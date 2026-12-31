@@ -1,0 +1,600 @@
+1
+00:00:00,000 --> 00:00:04,220
+In dieser Lektion finden wir heraus,
+was ein KI-Agent wirklich ist.
+
+2
+00:00:04,270 --> 00:00:06,790
+Zuerst bauen wir einen aus Knete.
+
+3
+00:00:06,840 --> 00:00:10,820
+Dann sehen wir einem echten zu, wie er
+Schritt für Schritt eine Aufgabe löst.
+
+4
+00:00:10,870 --> 00:00:15,460
+Danach nehmen wir ihm Teile weg, immer
+nur eins, und schauen, was kaputtgeht.
+
+5
+00:00:15,510 --> 00:00:17,750
+Programmieren musst du dafür nicht können.
+
+6
+00:00:18,070 --> 00:00:19,960
+Das ist die Aufgabe, um die es geht.
+
+7
+00:00:20,010 --> 00:00:23,030
+Eine Firma bekam jedes Quartal
+Geld in einer anderen Währung.
+
+8
+00:00:23,080 --> 00:00:26,330
+Erst Dollar, dann Euro,
+dann Pfund, dann Yen.
+
+9
+00:00:26,380 --> 00:00:29,840
+Wir wollen die Jahressumme in
+Dollar, auf den Cent genau.
+
+10
+00:00:29,890 --> 00:00:32,670
+Ein Sprachmodell kennt vielleicht
+grob einen Wechselkurs.
+
+11
+00:00:32,720 --> 00:00:35,110
+Aber allein kann es nur Text schreiben.
+
+12
+00:00:35,160 --> 00:00:36,740
+Es kann nichts nachschlagen.
+
+13
+00:00:36,790 --> 00:00:38,580
+Wie bekommt es das also richtig hin?
+
+14
+00:00:38,630 --> 00:00:40,920
+Bauen wir die Antwort aus Knete.
+
+15
+00:00:41,280 --> 00:00:42,980
+Dieser Papagei ist das Modell.
+
+16
+00:00:43,030 --> 00:00:45,860
+Manche sagen, ein Sprachmodell
+sei nur ein Papagei.
+
+17
+00:00:45,910 --> 00:00:48,590
+Es setzt Wörter zusammen,
+ohne ihre Bedeutung zu kennen.
+
+18
+00:00:48,640 --> 00:00:50,010
+Merk dir diesen Gedanken.
+
+19
+00:00:50,060 --> 00:00:53,510
+Sein Job: lesen und entscheiden,
+was als Nächstes zu tun ist.
+
+20
+00:00:53,560 --> 00:00:55,260
+Der Tisch ist der Kontext.
+
+21
+00:00:55,310 --> 00:00:57,010
+Neben dem Wissen aus dem Training
+
+22
+00:00:57,060 --> 00:00:59,340
+hat der Papagei nur,
+was auf dem Tisch liegt.
+
+23
+00:00:59,390 --> 00:01:02,960
+Ein paar Anweisungen. Eine Liste
+mit Tools. Und deine Frage.
+
+24
+00:01:03,010 --> 00:01:06,170
+An der Wand hängen die Tools
+selbst. Eins rechnet Geld um.
+
+25
+00:01:06,220 --> 00:01:07,860
+Eins führt etwas Code aus.
+
+26
+00:01:07,910 --> 00:01:09,590
+Der Papagei führt nie ein Tool aus.
+
+27
+00:01:09,640 --> 00:01:11,520
+Er kann nur eine Anfrage schreiben.
+
+28
+00:01:11,570 --> 00:01:13,930
+Die Werkstatt um ihn herum
+ist normale Software.
+
+29
+00:01:13,980 --> 00:01:16,830
+Sie führt das Tool aus und legt
+das Ergebnis auf den Tisch.
+
+30
+00:01:16,880 --> 00:01:19,360
+Ein Modell, ein Kontext und Tools.
+
+31
+00:01:19,410 --> 00:01:21,620
+Zusammen ist das ein Agent.
+
+32
+00:01:22,210 --> 00:01:23,750
+Jetzt sehen wir einem echten zu.
+
+33
+00:01:23,800 --> 00:01:26,380
+Dieser Lauf stammt aus dem
+Buch hinter dieser Reihe:
+
+34
+00:01:26,430 --> 00:01:29,170
+AI Agents in Depth von Bojie Li.
+
+35
+00:01:29,220 --> 00:01:31,550
+Das Modell heißt Kimi K3.
+
+36
+00:01:31,600 --> 00:01:33,340
+Zur Frage gehört eine Bedingung.
+
+37
+00:01:33,390 --> 00:01:36,700
+Schätze die Wechselkurse
+nicht. Nutze die Tools.
+
+38
+00:01:36,750 --> 00:01:39,740
+Runde eins. Es fordert drei
+Umrechnungen auf einmal an.
+
+39
+00:01:39,790 --> 00:01:41,750
+Drei Ergebnisse landen auf dem Tisch.
+
+40
+00:01:41,800 --> 00:01:42,560
+Runde zwei.
+
+41
+00:01:42,610 --> 00:01:46,240
+Es liest sie und notiert sich:
+Jetzt zusammenrechnen.
+
+42
+00:01:46,290 --> 00:01:48,790
+Es schreibt etwas Code und
+bittet, ihn zu starten.
+
+43
+00:01:48,840 --> 00:01:50,640
+Die Summe landet auf dem Tisch.
+
+44
+00:01:50,690 --> 00:01:52,860
+Runde drei. Keine Anfrage mehr nötig.
+
+45
+00:01:52,910 --> 00:01:55,140
+Es liest die Summe und
+schreibt die Antwort.
+
+46
+00:01:55,190 --> 00:01:58,790
+Rund 9,6 Millionen Dollar,
+auf den Cent ausgerechnet.
+
+47
+00:01:58,840 --> 00:01:59,770
+Gut zu wissen:
+
+48
+00:01:59,820 --> 00:02:03,590
+Dieser Umrechner nutzt eine feste Kurstabelle,
+nicht die heutigen Marktkurse.
+
+49
+00:02:03,640 --> 00:02:05,970
+Für diese Tabelle stimmt die Antwort.
+
+50
+00:02:06,020 --> 00:02:08,680
+Schau jetzt auf den Tisch.
+Es liegt noch alles da.
+
+51
+00:02:08,730 --> 00:02:12,920
+Was es bekommen hat, was es angefordert hat,
+seine Notizen und alle Ergebnisse.
+
+52
+00:02:12,970 --> 00:02:16,410
+Tisch lesen. Denken.
+Tool anfordern. Ergebnis bekommen.
+
+53
+00:02:16,460 --> 00:02:17,640
+Dann wieder lesen.
+
+54
+00:02:17,690 --> 00:02:19,890
+Forscher nannten diese Schleife ReAct:
+
+55
+00:02:19,940 --> 00:02:21,670
+Reason und Act, denken und handeln.
+
+56
+00:02:21,900 --> 00:02:23,840
+Welcher Teil zählt also wirklich?
+
+57
+00:02:23,890 --> 00:02:28,020
+Der Autor stellte dieselbe Frage noch
+mehrmals und nahm jedes Mal eine Sache weg.
+
+58
+00:02:28,070 --> 00:02:31,660
+Den Verlauf: Der Tisch wird
+nach jeder Runde abgeräumt.
+
+59
+00:02:31,710 --> 00:02:34,710
+Die Ergebnisse: Alle kommen leer zurück.
+
+60
+00:02:34,760 --> 00:02:37,270
+Die Tools: Die Wand ist leer.
+
+61
+00:02:37,320 --> 00:02:38,780
+Oder die alten Notizen:
+
+62
+00:02:38,830 --> 00:02:40,800
+Alles andere bleibt.
+
+63
+00:02:40,890 --> 00:02:42,870
+Und das Modell hat höchstens fünf Runden.
+
+64
+00:02:42,920 --> 00:02:46,150
+Eins davon wegzunehmen hat
+gar nichts geändert. Welches?
+
+65
+00:02:46,200 --> 00:02:47,340
+Rate mal.
+
+66
+00:02:49,850 --> 00:02:53,680
+Zuerst der Verlauf. Nach jeder
+Runde räumen wir den Tisch ab.
+
+67
+00:02:53,730 --> 00:02:56,300
+Nur was es am Anfang
+bekommen hat, darf bleiben.
+
+68
+00:02:56,350 --> 00:02:58,310
+Es fordert drei Umrechnungen an.
+
+69
+00:02:58,360 --> 00:03:01,240
+Drei Ergebnisse kommen zurück.
+Wir räumen den Tisch ab.
+
+70
+00:03:01,290 --> 00:03:04,390
+Es fordert dieselben drei an.
+Wir räumen den Tisch ab.
+
+71
+00:03:04,440 --> 00:03:06,970
+Fünf Runden. Fünfzehn Anfragen.
+
+72
+00:03:07,020 --> 00:03:10,590
+Dieselben drei Fragen,
+fünfmal. Keine Antwort.
+
+73
+00:03:10,640 --> 00:03:12,040
+Das Modell blieb gleich gut.
+
+74
+00:03:12,090 --> 00:03:14,450
+Es wusste nur nie, dass es
+schon angefangen hatte.
+
+75
+00:03:15,720 --> 00:03:18,970
+Nun die Ergebnisse.
+Diesmal wird nichts abgeräumt.
+
+76
+00:03:19,020 --> 00:03:20,890
+Es sieht alles, was es angefordert hat.
+
+77
+00:03:20,940 --> 00:03:23,300
+Aber jedes Ergebnis kommt leer zurück.
+
+78
+00:03:23,360 --> 00:03:27,670
+Es versucht es noch mal. Mit nur
+einem Euro. Einem Pfund. Einem Yen.
+
+79
+00:03:27,720 --> 00:03:28,920
+Immer noch leer.
+
+80
+00:03:28,970 --> 00:03:33,350
+In Runde fünf schreibt es dann Code
+mit Wechselkursen aus dem Gedächtnis.
+
+81
+00:03:33,400 --> 00:03:34,780
+Genau das sollte es nicht.
+
+82
+00:03:34,830 --> 00:03:36,550
+Im Code schrieb es sogar:
+
+83
+00:03:36,600 --> 00:03:38,850
+Diese Kurse stammen nicht vom Tool.
+
+84
+00:03:38,900 --> 00:03:40,560
+Aber das war die letzte Runde.
+
+85
+00:03:40,610 --> 00:03:43,030
+Für eine Antwort blieb keine Runde mehr.
+
+86
+00:03:43,080 --> 00:03:45,500
+Der Autor machte diesen Test siebenmal.
+
+87
+00:03:45,550 --> 00:03:48,830
+Sechs Läufe, auch dieser hier,
+endeten ohne Antwort.
+
+88
+00:03:48,880 --> 00:03:51,450
+Die meisten fragten nur
+immer wieder den Umrechner.
+
+89
+00:03:51,500 --> 00:03:55,430
+Der andere Lauf nannte eine Endsumme
+und sagte, die Zahlen kämen vom Tool.
+
+90
+00:03:55,480 --> 00:03:58,120
+Das stimmte nicht.
+Jedes Ergebnis war leer.
+
+91
+00:03:58,420 --> 00:04:00,380
+Jetzt ganz ohne Tools.
+
+92
+00:04:00,430 --> 00:04:02,120
+Es hörte sofort auf.
+
+93
+00:04:02,170 --> 00:04:03,310
+Sinngemäß sagte es:
+
+94
+00:04:03,360 --> 00:04:06,520
+Ich habe keinen Umrechner,
+und ich soll ja nicht schätzen.
+
+95
+00:04:06,570 --> 00:04:08,340
+Also kann ich dir keine Summe nennen.
+
+96
+00:04:08,390 --> 00:04:10,440
+Das ist eine ehrliche Antwort.
+
+97
+00:04:10,490 --> 00:04:15,210
+Aber in einem separaten Lauf, auch ohne
+Tools, strich der Autor diese Bedingung.
+
+98
+00:04:15,260 --> 00:04:18,640
+Diesmal nannte das Modell eine Summe,
+bis auf den letzten Cent.
+
+99
+00:04:18,690 --> 00:04:21,690
+Mit Tools lautete die
+Antwort 9,6 Millionen.
+
+100
+00:04:21,740 --> 00:04:24,720
+Die neue Summe lag um
+weniger als 16.000 daneben.
+
+101
+00:04:24,770 --> 00:04:27,110
+Es sagte zwar, die Kurse seien Annahmen.
+
+102
+00:04:27,160 --> 00:04:28,750
+Aber wer nur die Zahl liest,
+
+103
+00:04:28,800 --> 00:04:32,200
+erkennt nicht, ob sie nachgeschlagen
+oder aus dem Gedächtnis ist.
+
+104
+00:04:32,250 --> 00:04:34,680
+Einem Modell das Raten zu
+verbieten, kann helfen.
+
+105
+00:04:34,730 --> 00:04:38,340
+Aber wie die leeren Ergebnisse
+zeigten, ist das keine Garantie.
+
+106
+00:04:38,710 --> 00:04:41,840
+Was fehlte also, ohne dass sich
+etwas änderte? Die Notizen.
+
+107
+00:04:41,890 --> 00:04:43,800
+Ohne seine Gedanken aus früheren Runden
+
+108
+00:04:43,850 --> 00:04:47,570
+kam es trotzdem auf dieselbe Antwort,
+mit genauso vielen Anfragen.
+
+109
+00:04:47,620 --> 00:04:49,730
+Denken konnte es weiterhin in jeder Runde.
+
+110
+00:04:49,780 --> 00:04:51,990
+Es sah nur seine alten Notizen nicht mehr.
+
+111
+00:04:52,040 --> 00:04:55,480
+Hier sagten die Ergebnisse auf
+dem Tisch schon alles Nötige.
+
+112
+00:04:55,530 --> 00:04:58,970
+Bei anderen Aufgaben oder Modellen
+gilt das vielleicht nicht.
+
+113
+00:04:59,220 --> 00:05:02,990
+Zwei Warnungen. Das war ein einziges
+Modell, und nur ein paar Läufe.
+
+114
+00:05:03,040 --> 00:05:06,030
+Das zeigt, was passieren
+kann, nicht wie oft.
+
+115
+00:05:08,160 --> 00:05:09,870
+Und es gibt keinen echten Tisch.
+
+116
+00:05:09,920 --> 00:05:11,400
+Der Tisch ist Text.
+
+117
+00:05:11,450 --> 00:05:15,590
+In dieser Schleife geht all dieser
+Text in jeder Runde zurück ans Modell.
+
+118
+00:05:17,560 --> 00:05:20,720
+Bauen wir den Agenten noch einmal
+auf, in einem leeren Raum.
+
+119
+00:05:20,770 --> 00:05:23,060
+Ein Modell, das liest und entscheidet.
+
+120
+00:05:23,110 --> 00:05:25,840
+Ein Tisch mit allem,
+was es gerade sehen kann.
+
+121
+00:05:25,890 --> 00:05:28,640
+Tools, die etwas
+nachschlagen oder erledigen.
+
+122
+00:05:28,690 --> 00:05:30,870
+Und die Schleife, die alle drei antreibt:
+
+123
+00:05:30,920 --> 00:05:35,310
+lesen, denken, anfordern,
+Ergebnis bekommen und wieder lesen.
+
+124
+00:05:35,360 --> 00:05:37,550
+Ohne Verlauf fängt es von vorn an.
+
+125
+00:05:37,600 --> 00:05:39,890
+Ohne Ergebnisse arbeitet es blind.
+
+126
+00:05:39,940 --> 00:05:42,570
+Ohne Tools kann es nur reden.
+
+127
+00:05:42,620 --> 00:05:44,900
+Ist das Modell also nur ein Papagei?
+
+128
+00:05:44,950 --> 00:05:46,400
+Das kläre ich heute nicht.
+
+129
+00:05:46,450 --> 00:05:49,720
+Aber was es schafft, hängt
+von der ganzen Werkstatt ab.
+
+130
+00:05:50,100 --> 00:05:51,760
+Eine Frage zum Mitnehmen:
+
+131
+00:05:51,810 --> 00:05:54,880
+Dein Assistent sagt: Fertig,
+ich habe die E-Mail geschickt.
+
+132
+00:05:54,930 --> 00:05:58,420
+Was auf dem Tisch würdest du prüfen,
+um zu wissen, ob das stimmt?
+
+133
+00:06:01,390 --> 00:06:03,570
+Nächstes Mal suchen wir die Grenze.
+
+134
+00:06:03,620 --> 00:06:07,130
+Wo hört der Agent auf,
+und wo fängt die Welt an?

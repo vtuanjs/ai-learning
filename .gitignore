@@ -1,0 +1,7 @@
+# Dựng lại được bằng tools/nhip.py và tools/dung.mjs, và quá nặng để giữ trong git
+episodes/*/out/
+episodes/*/voice/nhip*.wav
+episodes/*/voice/ngan.wav
+episodes/*/upload/**/*.mp4
+.DS_Store
+episodes/*/voice/gia.json

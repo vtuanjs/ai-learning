@@ -1,0 +1,595 @@
+1
+00:00:00,000 --> 00:00:04,220
+In this lesson, we find out
+what an AI agent really is.
+
+2
+00:00:04,270 --> 00:00:06,790
+First, we build one out of clay.
+
+3
+00:00:06,840 --> 00:00:10,820
+Then we watch a real one solve
+a problem, step by step.
+
+4
+00:00:10,870 --> 00:00:15,460
+After that, we take its parts away,
+one at a time, and see what breaks.
+
+5
+00:00:15,510 --> 00:00:17,750
+You don't need to know how to code.
+
+6
+00:00:18,070 --> 00:00:19,960
+Here is the problem we will use.
+
+7
+00:00:20,010 --> 00:00:23,030
+A company was paid in a different
+currency every quarter.
+
+8
+00:00:23,080 --> 00:00:26,330
+Dollars, then euros,
+then pounds, then yen.
+
+9
+00:00:26,380 --> 00:00:29,840
+We want the total for the year,
+in dollars, to the cent.
+
+10
+00:00:29,890 --> 00:00:32,670
+A language model may remember
+a rough exchange rate.
+
+11
+00:00:32,720 --> 00:00:35,110
+But by itself, it can only write text.
+
+12
+00:00:35,160 --> 00:00:36,740
+It can't look anything up.
+
+13
+00:00:36,790 --> 00:00:38,580
+So how can it get this right?
+
+14
+00:00:38,630 --> 00:00:40,920
+Let's build the answer out of clay.
+
+15
+00:00:41,280 --> 00:00:42,980
+This parrot is the model.
+
+16
+00:00:43,030 --> 00:00:45,860
+Some people say a language
+model is only a parrot.
+
+17
+00:00:45,910 --> 00:00:48,590
+It puts words together,
+without knowing what they mean.
+
+18
+00:00:48,640 --> 00:00:50,010
+Hold on to that thought.
+
+19
+00:00:50,060 --> 00:00:53,510
+Its job is to read,
+and to decide what to do next.
+
+20
+00:00:53,560 --> 00:00:55,260
+The desk is the context.
+
+21
+00:00:55,310 --> 00:00:57,010
+Apart from what it learned in training,
+
+22
+00:00:57,060 --> 00:00:59,340
+the parrot has only what is on this desk.
+
+23
+00:00:59,390 --> 00:01:02,960
+Some instructions. A list of
+tools. And your question.
+
+24
+00:01:03,010 --> 00:01:06,170
+On the wall are the tools
+themselves. One converts money.
+
+25
+00:01:06,220 --> 00:01:07,860
+One runs a bit of code.
+
+26
+00:01:07,910 --> 00:01:09,590
+The parrot never runs a tool.
+
+27
+00:01:09,640 --> 00:01:11,520
+It can only write a request.
+
+28
+00:01:11,570 --> 00:01:13,930
+The workshop around it
+is ordinary software.
+
+29
+00:01:13,980 --> 00:01:16,830
+It runs the tool, and puts
+the result on the desk.
+
+30
+00:01:16,880 --> 00:01:19,360
+A model, a context, and tools.
+
+31
+00:01:19,410 --> 00:01:21,620
+Together, that is an agent.
+
+32
+00:01:22,210 --> 00:01:23,750
+Now let's watch a real one.
+
+33
+00:01:23,800 --> 00:01:26,380
+This run comes from the
+book behind this series:
+
+34
+00:01:26,430 --> 00:01:29,170
+AI Agents in Depth, by Bojie Li.
+
+35
+00:01:29,220 --> 00:01:31,550
+The model is called Kimi K3.
+
+36
+00:01:31,600 --> 00:01:33,340
+The question comes with a condition.
+
+37
+00:01:33,390 --> 00:01:36,700
+Don't estimate the exchange
+rates. Use the tools.
+
+38
+00:01:36,750 --> 00:01:39,740
+Round one. It asks for
+three conversions at once.
+
+39
+00:01:39,790 --> 00:01:41,750
+Three results land on the desk.
+
+40
+00:01:41,800 --> 00:01:42,560
+Round two.
+
+41
+00:01:42,610 --> 00:01:46,240
+It reads them, and makes a note
+to itself: now, add them up.
+
+42
+00:01:46,290 --> 00:01:48,790
+So it writes a little code,
+and asks to run it.
+
+43
+00:01:48,840 --> 00:01:50,640
+The total lands on the desk.
+
+44
+00:01:50,690 --> 00:01:52,860
+Round three. Nothing left to ask.
+
+45
+00:01:52,910 --> 00:01:55,140
+It reads the total, and writes the answer.
+
+46
+00:01:55,190 --> 00:01:58,790
+About nine point six million dollars,
+worked out to the cent.
+
+47
+00:01:58,840 --> 00:01:59,770
+One thing to know.
+
+48
+00:01:59,820 --> 00:02:03,590
+This converter uses a fixed table
+of rates, not today's market.
+
+49
+00:02:03,640 --> 00:02:05,970
+The answer is correct for that table.
+
+50
+00:02:06,020 --> 00:02:08,680
+Now look at the desk.
+Everything is still there.
+
+51
+00:02:08,730 --> 00:02:12,920
+What it was given, what it asked for,
+its notes, and every result.
+
+52
+00:02:12,970 --> 00:02:16,410
+Read the desk. Think.
+Ask for a tool. Get the result.
+
+53
+00:02:16,460 --> 00:02:17,640
+Then read again.
+
+54
+00:02:17,690 --> 00:02:19,890
+Researchers named this loop ReAct:
+
+55
+00:02:19,940 --> 00:02:21,670
+reasoning, and acting.
+
+56
+00:02:21,900 --> 00:02:23,840
+So which part really matters?
+
+57
+00:02:23,890 --> 00:02:28,020
+The author asked the same question again,
+and each time took one thing away.
+
+58
+00:02:28,070 --> 00:02:31,660
+The history: the desk is
+cleared after every round.
+
+59
+00:02:31,710 --> 00:02:34,710
+The results: they all come back blank.
+
+60
+00:02:34,760 --> 00:02:37,270
+The tools: the wall is empty.
+
+61
+00:02:37,320 --> 00:02:38,780
+Or its old notes:
+
+62
+00:02:38,830 --> 00:02:40,800
+everything else stays.
+
+63
+00:02:40,890 --> 00:02:42,870
+And it gets five rounds at most.
+
+64
+00:02:42,920 --> 00:02:46,150
+One of these losses changed
+nothing at all. Which one?
+
+65
+00:02:46,200 --> 00:02:47,340
+Take a guess.
+
+66
+00:02:49,850 --> 00:02:53,680
+First, the history. After every
+round, we clear the desk.
+
+67
+00:02:53,730 --> 00:02:56,300
+Only what it was given
+at the start can stay.
+
+68
+00:02:56,350 --> 00:02:58,310
+It asks for three conversions.
+
+69
+00:02:58,360 --> 00:03:01,240
+Three results come back.
+We clear the desk.
+
+70
+00:03:01,290 --> 00:03:04,390
+It asks for the same three.
+We clear the desk.
+
+71
+00:03:04,440 --> 00:03:06,970
+Five rounds. Fifteen requests.
+
+72
+00:03:07,020 --> 00:03:10,590
+The same three questions,
+five times. No answer.
+
+73
+00:03:10,640 --> 00:03:12,040
+The model didn't get worse.
+
+74
+00:03:12,090 --> 00:03:14,450
+It just never knew it had already started.
+
+75
+00:03:15,720 --> 00:03:18,970
+Next, the results. This time,
+nothing is cleared.
+
+76
+00:03:19,020 --> 00:03:20,890
+It can see everything it asked for.
+
+77
+00:03:20,940 --> 00:03:23,300
+But every result comes back blank.
+
+78
+00:03:23,360 --> 00:03:27,670
+It tries again. It tries just
+one euro. One pound. One yen.
+
+79
+00:03:27,720 --> 00:03:28,920
+Still blank.
+
+80
+00:03:28,970 --> 00:03:33,350
+Then, in round five, it writes code
+with exchange rates it remembers.
+
+81
+00:03:33,400 --> 00:03:34,780
+It was told not to.
+
+82
+00:03:34,830 --> 00:03:36,550
+Inside the code, it even wrote:
+
+83
+00:03:36,600 --> 00:03:38,850
+these rates are not from the tool.
+
+84
+00:03:38,900 --> 00:03:40,560
+But that was the last round.
+
+85
+00:03:40,610 --> 00:03:43,030
+There was no round left
+to write an answer.
+
+86
+00:03:43,080 --> 00:03:45,500
+The author ran this test seven times.
+
+87
+00:03:45,550 --> 00:03:48,830
+Six runs, this one included,
+ended with no answer.
+
+88
+00:03:48,880 --> 00:03:51,450
+Most of them only kept
+asking the converter.
+
+89
+00:03:51,500 --> 00:03:55,430
+The other run gave a final total,
+and said the numbers came from the tool.
+
+90
+00:03:55,480 --> 00:03:58,120
+They did not. Every result was blank.
+
+91
+00:03:58,420 --> 00:04:00,380
+Now, no tools at all.
+
+92
+00:04:00,430 --> 00:04:02,120
+It stopped right away.
+
+93
+00:04:02,170 --> 00:04:03,310
+In short, it said:
+
+94
+00:04:03,360 --> 00:04:06,520
+I have no converter,
+and you told me not to estimate.
+
+95
+00:04:06,570 --> 00:04:08,340
+So I can't give you a total.
+
+96
+00:04:08,390 --> 00:04:10,440
+That is an honest answer.
+
+97
+00:04:10,490 --> 00:04:15,210
+But in a separate run, still with no tools,
+the author removed that condition.
+
+98
+00:04:15,260 --> 00:04:18,640
+This time the model gave a
+total, down to the cent.
+
+99
+00:04:18,690 --> 00:04:21,690
+The answer with tools was
+nine point six million.
+
+100
+00:04:21,740 --> 00:04:24,720
+This one was off by less
+than sixteen thousand.
+
+101
+00:04:24,770 --> 00:04:27,110
+It did say that the rates were assumed.
+
+102
+00:04:27,160 --> 00:04:28,750
+But if you read only the number,
+
+103
+00:04:28,800 --> 00:04:32,200
+you could not tell a looked-up
+answer from a remembered one.
+
+104
+00:04:32,250 --> 00:04:34,680
+Telling a model not to guess can help.
+
+105
+00:04:34,730 --> 00:04:38,340
+But as we saw with the blank
+results, it is not a guarantee.
+
+106
+00:04:38,710 --> 00:04:41,840
+So which loss changed nothing? Its notes.
+
+107
+00:04:41,890 --> 00:04:43,800
+Without its thinking from earlier rounds,
+
+108
+00:04:43,850 --> 00:04:47,570
+it still gave the same answer,
+with the same number of requests.
+
+109
+00:04:47,620 --> 00:04:49,730
+It could still think in every round.
+
+110
+00:04:49,780 --> 00:04:51,990
+It just could not see its old notes.
+
+111
+00:04:52,040 --> 00:04:55,480
+Here, the results on the desk
+already said everything it needed.
+
+112
+00:04:55,530 --> 00:04:58,970
+With another task, or another
+model, that may not be true.
+
+113
+00:04:59,220 --> 00:05:02,990
+Two warnings. This is one model,
+and only a few runs.
+
+114
+00:05:03,040 --> 00:05:06,030
+It shows what can happen, not how often.
+
+115
+00:05:08,160 --> 00:05:09,870
+And there is no real desk.
+
+116
+00:05:09,920 --> 00:05:11,400
+The desk is text.
+
+117
+00:05:11,450 --> 00:05:15,590
+In this loop, all of that text goes
+back to the model every round.
+
+118
+00:05:17,560 --> 00:05:20,720
+Let's build the agent once
+more, from an empty room.
+
+119
+00:05:20,770 --> 00:05:23,060
+A model, that reads and decides.
+
+120
+00:05:23,110 --> 00:05:25,840
+A desk, with everything
+it can see right now.
+
+121
+00:05:25,890 --> 00:05:28,640
+Tools, that look things
+up or get things done.
+
+122
+00:05:28,690 --> 00:05:30,870
+And the loop that keeps
+the three parts going:
+
+123
+00:05:30,920 --> 00:05:35,310
+read, think, ask, get the
+result, and read again.
+
+124
+00:05:35,360 --> 00:05:37,550
+Lose the history, and it starts over.
+
+125
+00:05:37,600 --> 00:05:39,890
+Lose the results, and it works blind.
+
+126
+00:05:39,940 --> 00:05:42,570
+Lose the tools, and it can only talk.
+
+127
+00:05:42,620 --> 00:05:44,900
+So, is the model only a parrot?
+
+128
+00:05:44,950 --> 00:05:46,400
+I won't settle that today.
+
+129
+00:05:46,450 --> 00:05:49,720
+But what it can get done
+depends on the whole workshop.
+
+130
+00:05:50,100 --> 00:05:51,760
+One question to take with you.
+
+131
+00:05:51,810 --> 00:05:54,880
+Your assistant says:
+done, I sent the email.
+
+132
+00:05:54,930 --> 00:05:58,420
+What on the desk would you check,
+to know if that is true?
+
+133
+00:06:01,390 --> 00:06:03,570
+Next time, we look for the edge.
+
+134
+00:06:03,620 --> 00:06:07,130
+Where does the agent end,
+and where does the world begin?

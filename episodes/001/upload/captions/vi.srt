@@ -1,0 +1,588 @@
+1
+00:00:00,000 --> 00:00:04,220
+Trong bài này, ta tìm hiểu xem
+một AI Agent thật ra là gì.
+
+2
+00:00:04,270 --> 00:00:06,790
+Đầu tiên, ta nặn một Agent bằng đất sét.
+
+3
+00:00:06,840 --> 00:00:10,820
+Rồi ta xem một Agent thật giải
+một bài toán, từng bước một.
+
+4
+00:00:10,870 --> 00:00:15,460
+Sau đó, ta lấy đi từng phần của nó,
+mỗi lần một phần, xem cái gì hỏng.
+
+5
+00:00:15,510 --> 00:00:17,750
+Bạn không cần biết code.
+
+6
+00:00:18,070 --> 00:00:19,960
+Đây là bài toán ta sẽ dùng trong cả bài.
+
+7
+00:00:20,010 --> 00:00:23,030
+Mỗi quý, một công ty thu tiền
+bằng một loại tiền khác.
+
+8
+00:00:23,080 --> 00:00:26,330
+Đô la, rồi euro, rồi bảng Anh, rồi yên.
+
+9
+00:00:26,380 --> 00:00:29,840
+Ta muốn biết tổng cả năm là bao
+nhiêu đô la, chính xác tới từng xu.
+
+10
+00:00:29,890 --> 00:00:32,670
+Model ngôn ngữ có thể nhớ
+mang máng một tỷ giá.
+
+11
+00:00:32,720 --> 00:00:35,110
+Nhưng một mình nó chỉ viết ra chữ.
+
+12
+00:00:35,160 --> 00:00:36,740
+Nó không tra cứu được gì.
+
+13
+00:00:36,790 --> 00:00:38,580
+Vậy làm sao nó tính đúng được?
+
+14
+00:00:38,630 --> 00:00:40,920
+Ta nặn câu trả lời bằng đất sét nhé.
+
+15
+00:00:41,280 --> 00:00:42,980
+Con vẹt này là model.
+
+16
+00:00:43,030 --> 00:00:45,860
+Có người nói model ngôn
+ngữ chỉ là con vẹt.
+
+17
+00:00:45,910 --> 00:00:48,590
+Nó ghép chữ lại với nhau mà
+không biết chúng nghĩa là gì.
+
+18
+00:00:48,640 --> 00:00:50,010
+Bạn cứ giữ ý đó trong đầu.
+
+19
+00:00:50,060 --> 00:00:53,510
+Việc của nó là đọc,
+rồi quyết định làm gì tiếp theo.
+
+20
+00:00:53,560 --> 00:00:55,260
+Mặt bàn là ngữ cảnh.
+
+21
+00:00:55,310 --> 00:00:57,010
+Ngoài những gì học được lúc huấn luyện,
+
+22
+00:00:57,060 --> 00:00:59,340
+con vẹt chỉ có những thứ nằm trên bàn này.
+
+23
+00:00:59,390 --> 00:01:02,960
+Vài dòng hướng dẫn. Một danh
+sách tool. Và câu hỏi của bạn.
+
+24
+00:01:03,010 --> 00:01:06,170
+Trên tường là chính các
+tool. Một cái đổi tiền.
+
+25
+00:01:06,220 --> 00:01:07,860
+Một cái chạy một đoạn code.
+
+26
+00:01:07,910 --> 00:01:09,590
+Con vẹt không bao giờ tự chạy tool.
+
+27
+00:01:09,640 --> 00:01:11,520
+Nó chỉ viết được một yêu cầu.
+
+28
+00:01:11,570 --> 00:01:13,930
+Căn xưởng quanh nó là
+phần mềm bình thường.
+
+29
+00:01:13,980 --> 00:01:16,830
+Phần mềm chạy tool,
+rồi đặt kết quả lên bàn.
+
+30
+00:01:16,880 --> 00:01:19,360
+Một model, một ngữ cảnh, và các tool.
+
+31
+00:01:19,410 --> 00:01:21,620
+Gộp lại, đó là một Agent.
+
+32
+00:01:22,210 --> 00:01:23,750
+Giờ ta xem một lượt chạy thật.
+
+33
+00:01:23,800 --> 00:01:26,380
+Lượt này lấy từ cuốn sách
+làm nền cho loạt bài:
+
+34
+00:01:26,430 --> 00:01:29,170
+AI Agents in Depth, của Bojie Li.
+
+35
+00:01:29,220 --> 00:01:31,550
+Model tên là Kimi K3.
+
+36
+00:01:31,600 --> 00:01:33,340
+Câu hỏi có kèm một điều kiện:
+
+37
+00:01:33,390 --> 00:01:36,700
+không được ước đoán tỷ
+giá, phải dùng tool.
+
+38
+00:01:36,750 --> 00:01:39,740
+Vòng một. Nó xin đổi ba khoản cùng lúc.
+
+39
+00:01:39,790 --> 00:01:41,750
+Ba kết quả được đặt lên bàn.
+
+40
+00:01:41,800 --> 00:01:42,560
+Vòng hai.
+
+41
+00:01:42,610 --> 00:01:46,240
+Nó đọc ba kết quả, rồi tự
+ghi chú: giờ thì cộng lại.
+
+42
+00:01:46,290 --> 00:01:48,790
+Nên nó viết một đoạn code nhỏ,
+và xin chạy đoạn đó.
+
+43
+00:01:48,840 --> 00:01:50,640
+Tổng số được đặt lên bàn.
+
+44
+00:01:50,690 --> 00:01:52,860
+Vòng ba. Không còn gì phải hỏi.
+
+45
+00:01:52,910 --> 00:01:55,140
+Nó đọc con số tổng, rồi viết câu trả lời.
+
+46
+00:01:55,190 --> 00:01:58,790
+Khoảng chín phẩy sáu triệu
+đô la, tính tới từng xu.
+
+47
+00:01:58,840 --> 00:01:59,770
+Có một điều cần biết.
+
+48
+00:01:59,820 --> 00:02:03,590
+Tool đổi tiền này dùng một bảng tỷ giá cố
+định, không phải giá thị trường hôm nay.
+
+49
+00:02:03,640 --> 00:02:05,970
+Đáp án đúng theo bảng đó.
+
+50
+00:02:06,020 --> 00:02:08,680
+Giờ nhìn lại mặt bàn. Mọi thứ vẫn còn đó:
+
+51
+00:02:08,730 --> 00:02:12,920
+thứ nó được đưa, thứ nó đã xin,
+ghi chú của nó, và mọi kết quả.
+
+52
+00:02:12,970 --> 00:02:16,410
+Đọc mặt bàn. Suy nghĩ.
+Xin một tool. Nhận kết quả.
+
+53
+00:02:16,460 --> 00:02:17,640
+Rồi đọc lại.
+
+54
+00:02:17,690 --> 00:02:19,890
+Giới nghiên cứu đặt tên
+cho vòng lặp này là ReAct:
+
+55
+00:02:19,940 --> 00:02:21,670
+suy luận và hành động.
+
+56
+00:02:21,900 --> 00:02:23,840
+Vậy phần nào thật sự quan trọng?
+
+57
+00:02:23,890 --> 00:02:28,020
+Tác giả hỏi lại đúng câu đó,
+và mỗi lần lấy đi một thứ.
+
+58
+00:02:28,070 --> 00:02:31,660
+Lịch sử: bàn bị dọn sau mỗi vòng.
+
+59
+00:02:31,710 --> 00:02:34,710
+Kết quả: tất cả trở về trắng trơn.
+
+60
+00:02:34,760 --> 00:02:37,270
+Các tool: tường trống không.
+
+61
+00:02:37,320 --> 00:02:38,780
+Hoặc các ghi chú cũ của nó:
+
+62
+00:02:38,830 --> 00:02:40,800
+mọi thứ khác vẫn còn.
+
+63
+00:02:40,890 --> 00:02:42,870
+Và nó có nhiều nhất năm vòng.
+
+64
+00:02:42,920 --> 00:02:46,150
+Một trong bốn thứ này mất đi
+mà không đổi gì cả. Thứ nào?
+
+65
+00:02:46,200 --> 00:02:47,340
+Bạn đoán thử nhé.
+
+66
+00:02:49,850 --> 00:02:53,680
+Đầu tiên là lịch sử.
+Sau mỗi vòng, ta dọn bàn.
+
+67
+00:02:53,730 --> 00:02:56,300
+Chỉ những thứ được đưa từ đầu mới ở lại.
+
+68
+00:02:56,350 --> 00:02:58,310
+Nó xin đổi ba khoản.
+
+69
+00:02:58,360 --> 00:03:01,240
+Ba kết quả trở về. Ta dọn bàn.
+
+70
+00:03:01,290 --> 00:03:04,390
+Nó lại xin đúng ba khoản đó.
+Ta lại dọn bàn.
+
+71
+00:03:04,440 --> 00:03:06,970
+Năm vòng. Mười lăm yêu cầu.
+
+72
+00:03:07,020 --> 00:03:10,590
+Vẫn ba câu hỏi ấy,
+năm lần. Không ra đáp án.
+
+73
+00:03:10,640 --> 00:03:12,040
+Model không kém đi.
+
+74
+00:03:12,090 --> 00:03:14,450
+Chỉ là nó không bao giờ
+biết mình đã bắt đầu rồi.
+
+75
+00:03:15,720 --> 00:03:18,970
+Tiếp theo là kết quả.
+Lần này không dọn gì cả.
+
+76
+00:03:19,020 --> 00:03:20,890
+Nó thấy mọi thứ mình đã hỏi.
+
+77
+00:03:20,940 --> 00:03:23,300
+Nhưng kết quả nào trả về cũng trắng trơn.
+
+78
+00:03:23,360 --> 00:03:27,670
+Nó thử lại. Nó thử chỉ một
+euro. Một bảng. Một yên.
+
+79
+00:03:27,720 --> 00:03:28,920
+Vẫn trắng.
+
+80
+00:03:28,970 --> 00:03:33,350
+Rồi ở vòng năm, nó viết code
+bằng những tỷ giá nó tự nhớ.
+
+81
+00:03:33,400 --> 00:03:34,780
+Nó đã được dặn đừng làm thế.
+
+82
+00:03:34,830 --> 00:03:36,550
+Ngay trong code, nó còn viết:
+
+83
+00:03:36,600 --> 00:03:38,850
+các tỷ giá này không phải từ tool.
+
+84
+00:03:38,900 --> 00:03:40,560
+Nhưng đó là vòng cuối.
+
+85
+00:03:40,610 --> 00:03:43,030
+Không còn vòng nào để viết câu trả lời.
+
+86
+00:03:43,080 --> 00:03:45,500
+Tác giả chạy thử nghiệm này bảy lần.
+
+87
+00:03:45,550 --> 00:03:48,830
+Sáu lượt, kể cả lượt này,
+kết thúc mà không ra đáp án.
+
+88
+00:03:48,880 --> 00:03:51,450
+Phần lớn chỉ hỏi đi hỏi lại tool đổi tiền.
+
+89
+00:03:51,500 --> 00:03:55,430
+Lượt còn lại thì đưa ra tổng cuối cùng,
+và nói các con số lấy từ tool.
+
+90
+00:03:55,480 --> 00:03:58,120
+Không phải vậy. Kết quả nào cũng trắng.
+
+91
+00:03:58,420 --> 00:04:00,380
+Giờ thì không có tool nào cả.
+
+92
+00:04:00,430 --> 00:04:02,120
+Nó dừng ngay.
+
+93
+00:04:02,170 --> 00:04:03,310
+Nó nói, tóm lại là:
+
+94
+00:04:03,360 --> 00:04:06,520
+tôi không có tool đổi tiền,
+và bạn dặn không được ước đoán.
+
+95
+00:04:06,570 --> 00:04:08,340
+Nên tôi không thể đưa ra tổng.
+
+96
+00:04:08,390 --> 00:04:10,440
+Đó là một câu trả lời trung thực.
+
+97
+00:04:10,490 --> 00:04:15,210
+Nhưng ở một lượt chạy riêng, vẫn không
+có tool, tác giả bỏ điều kiện đó đi.
+
+98
+00:04:15,260 --> 00:04:18,640
+Lần này model đưa ra một con
+số tổng, chi tiết tới từng xu.
+
+99
+00:04:18,690 --> 00:04:21,690
+Câu trả lời khi có tool
+là chín phẩy sáu triệu.
+
+100
+00:04:21,740 --> 00:04:24,720
+Câu này lệch chưa tới mười sáu nghìn.
+
+101
+00:04:24,770 --> 00:04:27,110
+Nó có nói rằng tỷ giá là giả định.
+
+102
+00:04:27,160 --> 00:04:28,750
+Nhưng nếu chỉ đọc con số,
+
+103
+00:04:28,800 --> 00:04:32,200
+bạn không phân biệt được đâu
+là tra cứu, đâu là nhớ ra.
+
+104
+00:04:32,250 --> 00:04:34,680
+Dặn model đừng đoán thì có thể giúp.
+
+105
+00:04:34,730 --> 00:04:38,340
+Nhưng như ta đã thấy lúc kết quả trống
+trơn, lời dặn không bảo đảm được.
+
+106
+00:04:38,710 --> 00:04:41,840
+Vậy mất thứ nào mà không
+đổi gì? Ghi chú của nó.
+
+107
+00:04:41,890 --> 00:04:43,800
+Không còn phần suy nghĩ
+của các vòng trước,
+
+108
+00:04:43,850 --> 00:04:47,570
+nó vẫn ra đúng đáp án đó,
+với đúng số yêu cầu đó.
+
+109
+00:04:47,620 --> 00:04:49,730
+Ở vòng nào nó cũng vẫn suy nghĩ được.
+
+110
+00:04:49,780 --> 00:04:51,990
+Chỉ là nó không thấy các ghi chú cũ.
+
+111
+00:04:52,040 --> 00:04:55,480
+Ở đây, các kết quả trên
+bàn đã nói đủ điều nó cần.
+
+112
+00:04:55,530 --> 00:04:58,970
+Với việc khác, hoặc model
+khác, thì chưa chắc.
+
+113
+00:04:59,220 --> 00:05:02,990
+Hai điều cần nhớ. Đây là một
+model, và chỉ vài lượt chạy.
+
+114
+00:05:03,040 --> 00:05:06,030
+Nó cho thấy chuyện gì có thể xảy ra,
+không cho biết xảy ra bao nhiêu lần.
+
+115
+00:05:08,160 --> 00:05:09,870
+Và không có mặt bàn nào thật cả.
+
+116
+00:05:09,920 --> 00:05:11,400
+Mặt bàn là chữ.
+
+117
+00:05:11,450 --> 00:05:15,590
+Trong vòng lặp này, toàn bộ phần chữ
+đó được gửi lại cho model ở mỗi vòng.
+
+118
+00:05:17,560 --> 00:05:20,720
+Ta dựng lại Agent một lần
+nữa, từ căn phòng trống.
+
+119
+00:05:20,770 --> 00:05:23,060
+Một model, đọc và quyết định.
+
+120
+00:05:23,110 --> 00:05:25,840
+Một mặt bàn, có mọi thứ
+nó thấy được lúc này.
+
+121
+00:05:25,890 --> 00:05:28,640
+Các tool, để tra cứu hoặc làm việc.
+
+122
+00:05:28,690 --> 00:05:30,870
+Và vòng lặp giữ cho cả ba phần chạy tiếp:
+
+123
+00:05:30,920 --> 00:05:35,310
+đọc, nghĩ, xin, nhận kết quả, rồi đọc lại.
+
+124
+00:05:35,360 --> 00:05:37,550
+Mất lịch sử, nó làm lại từ đầu.
+
+125
+00:05:37,600 --> 00:05:39,890
+Mất kết quả, nó làm việc trong bóng tối.
+
+126
+00:05:39,940 --> 00:05:42,570
+Mất đồ nghề, nó chỉ còn biết nói.
+
+127
+00:05:42,620 --> 00:05:44,900
+Vậy model có phải chỉ là con vẹt?
+
+128
+00:05:44,950 --> 00:05:46,400
+Hôm nay tôi chưa kết luận.
+
+129
+00:05:46,450 --> 00:05:49,720
+Nhưng nó làm được gì là
+tuỳ vào cả căn xưởng.
+
+130
+00:05:50,100 --> 00:05:51,760
+Một câu hỏi để bạn mang theo.
+
+131
+00:05:51,810 --> 00:05:54,880
+Trợ lý của bạn báo:
+xong rồi, tôi đã gửi email.
+
+132
+00:05:54,930 --> 00:05:58,420
+Bạn sẽ xem thứ gì trên bàn để
+biết điều đó có thật không?
+
+133
+00:06:01,390 --> 00:06:03,570
+Lần tới, ta đi tìm đường biên.
+
+134
+00:06:03,620 --> 00:06:07,130
+Agent kết thúc ở đâu,
+và thế giới bắt đầu từ đâu?

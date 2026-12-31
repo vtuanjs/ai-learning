@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><title>001 · bản ngắn</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Bản ngắn dọc 1080x1920 của tập 001: mất lịch sử thì model hỏi lại đúng ba câu. Giọng cắt từ bản dài (ngan.json, tools/cat.py).
+// Render: node tools/dung.mjs 001 --that --doc --trang ngan.html --giong ngan --ra ngan.mp4
+// Số liệu: nhóm no_history trong evidence.json của Thí nghiệm 1-1 (25/8/2026), repo bojieli/ai-agent-book, commit 2531d2b: 5 vòng, 15 yêu cầu, không có câu trả lời.
+// Chữ quan trọng nằm trong y 180–1450: phía trên và phía dưới bị nút của TikTok, Reels, Shorts che.
+import { MAU, the, banChai, dongTien } from '/brand/workshop.js';
+import { chuPhang, o, ten, bong, M, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, moHet, dai, hien, muot, quay, banGo, trai, tuongGo, TIENG } from '/brand/dien.js';
+napGiong(await (await fetch('voice/ngan.json')).json());
+
+const PI = Math.PI, sin = Math.sin, THAT = 'REAL RUN · Kimi K3 · 25 Aug 2026 · run by Bojie Li', LA = MAU.toolDam, YT = new URLSearchParams(location.search).get('kenh') === 'yt', CAM = '#B4690B', DAUCAM = '#E8730A', XANH = '#1F56BD', model = { mau: DAUCAM }, NG = .72;
+const DO = ['read PDF', 'convert', 'calculate', 'run code'], TIEN = ['$2,282,608.70', '$2,278,481.01', '$2,541,806.02'], KH = '€£¥', X3 = [-1.42, 0, 1.42];
+const HD = () => the('INSTRUCTIONS', ['Use tools', 'as needed.']), DS = () => the('TOOL LIST', ['convert,', 'run code …']), HOI = () => the('THE JOB', ['Total for the year,', 'in dollars'], { w: 2.1, h: 1.05 }), XIN = ['€2.1M → $', '£1.8M → $', '¥380M → $'];
+const dung = (S, q, x, z, r = 0, s = 1, c = {}) => S.nam(q, x, z, r, s, { nghieng: NG, ...c }), CHO = [1.1, 1.7, -1.5], VX = -1.3;
+const roi = (S, c, t, to = 1) => { c.hien(t, 'no', { d: .36 }); S.tieng(t + .1, 'giay', to); return c; };
+// Bàn có mép thật: thẻ bị quét thì rơi hẳn xuống dưới, ngoài bàn
+const mat = (S, sau = 5.6) => S.dat(banGo(6.1, sau), [0, 0, sau / 2 - 1.99]), phong = S => { mat(S); return S.dat(trai(5.0, 3.4), [0, 0, 1.75]); }, DONG = ng => [(ng() - .5) * 1.9, -.3, 4.4 + (ng() - .5) * .36];
+const tuong = S => S.dat(tuongGo({ do: DO }), [1.42, 1.62, -1.9], [0, -.06, 0], .66);
+const dua = S => [dung(S, HD(), -1.68, .4, .06, .84), dung(S, DS(), -.46, .4, .03, .84), dung(S, HOI(), 1.12, .4, -.03, .88)];
+// ---------- góc máy ----------
+const G = { rong: { pos: [0, 10.2, 17.0], look: [0, 1.05, 1.0], fov: 33 }, ban: { pos: [0, 9.6, 15.6], look: [0, 1.35, 1.0], fov: 33 }, vet: { pos: [0, 4.4, 12.6], look: [0, 1.75, 0], fov: 32 } };
+// ---------- chữ phẳng ----------
+const nhanD = (x, s) => { const col = s.startsWith('REAL') ? MAU.toolDam : MAU.boNho; x.font = `800 27px "${M}"`; const w = x.measureText(s).width; o(x, 540 - w / 2 - 24, 178, w + 48, 56, 16, col); chuPhang(x, s, 540, 207, x.font, '#fff', 'center'); };
+const tua = (x, t, t0, dong, { co = 86, t1 = 1e9, d = .3 } = {}) => hien(x, t, t0, () => dong.forEach(([s, col = MAU.muc], i) => chuPhang(x, s, 540, 312 + i * co * 1.12, `800 ${co}px "${T}"`, col, 'center')), { t1, d });
+const nhanDo = (x, t, S, s, p, [dx, dy], col, t0, t1 = 1e9, co = 46) => hien(x, t, t0, () => { const [X, Y] = S.chieu(...p); ten(x, s, X + dx, Y + dy, col, { co }); }, { t1, d: .3 });
+const LS = [[0, -.2, 4.4], [0, -112], CAM];
+const dem = (x, vong, xin) => { const v = (s, X, w, nen, col) => { bong(x, () => o(x, X, 482, w, 92, 30, nen), .5); chuPhang(x, s, X + w / 2, 532, `800 46px "${T}"`, col, 'center'); }; v(`Round ${vong} · limit 5`, 66, 420, MAU.muc, '#fff'); v(`${xin} requests so far`, 504, 510, MAU.giay, CAM); };
+
+// ================= a · Kết quả trước =================
+canh('a', 'The same three questions', { troi: 0, may: t => quay(t, [[0, { pos: [0, 10.6, 14.6], look: [0, 1.0, 1.4], fov: 36 }], [.05, { pos: [0, 10.4, 14.0], look: [0, 1.02, 1.4], fov: 36 }, 3.4]]),
+  dung(S) { const L = S.luc, k = L('No answer'); S.nhac(0, 1); mat(S, 6.1); const v = S.vet('xuoi', [0, 0, -1.15], 0, .9); v.nhin(.1, { cui: .16 }, .3).toMat(1.2, 2.2).nhin(k - .1, { cui: 0, xoay: -.35 }, .22).nhin(k + .3, { xoay: .35 }, .3).nhin(k + .7, { xoay: 0 }, .3);
+    for (let r = 0; r < 5; r++) for (let j = 0; j < 3; j++) { const c = dung(S, the('REQUEST', ['convert ' + KH[j]], { ...model, w: 1.3, h: .82 }), X3[j], .22 + r * .84, .05 * (1 - j), .9, { h: .82, nghieng: .5 }), t = -.3 + r * .46 + j * .07; c.hien(t, 'no', { d: .3 }); if (t > 0) S.tieng(t + .1, 'giay', .8); } },
+  ve(x, t, S) { const k = S.luc('No answer'); nhanD(x, THAT); tua(x, t + 1, 0, [['This AI asked the same'], ['3 questions, 5 times', DAUCAM]]); hien(x, t, k - .5, () => ten(x, 'and never finished the job', 540, 528, '#fff', { co: 56, nen: MAU.hong }), { d: .22 }); } });
+
+// ================= b · Vẹt và mặt bàn =================
+canh('b', 'This parrot is the model', { troi: 0, may: (t, S) => quay(t, [[0, G.vet], [S.luc('The desk is') - .15, G.ban, 1.1], [S.luc('A company') - .1, { pos: [0, 9.0, 15.0], look: [0, 1.35, 1.0], fov: 33 }, 1.4], [S.luc('We want the total') - .1, G.ban, 1.2], [S.luc('And it gets') - .1, G.rong, 1.6]]),
+  dung(S) { const L = S.luc, d = L('The desk is'), a = L('Apart from'), o1 = L('the parrot has'), o2 = L('only what'), c = L('A company'), w = L('We want the total'); const m = S.dat(trai(5.0, 3.4), [0, 0, 1.75]); m.hien(d - .1, 'no', { d: .5 }); S.tieng(d, 'dat'); const v = S.vet('xuoi', [0, 0, -1.0], 0, 1.05); const nv = L('And it gets'); mat(S); v.di(nv - .1, .9, { p: [VX, 0, -1.0], r: [0, .12, 0] }); tuong(S).hien(nv + 1.2, 'no', { d: .5 }); S.tieng(nv + 1.4, 'goc'); v.nhay(L('parrot is') - .05, .34).nhin(d, { cui: .16 }, .3).nhin(a, { cui: .02, nghieng: .1 }, .3).nhin(o1, { cui: .18, nghieng: 0 }, .25); S.tieng(L('parrot is') + .3, 'dat');
+    const [h, s, q] = dua(S); roi(S, h, o1 - .05); roi(S, s, o2); [['$', '#EFB73A'], ['€', '#D9DCE2'], ['£', '#E0955A'], ['¥', '#EFD79A']].forEach(([k, mau], i) => { const t = c + .25 + i * .42, z = S.dat(dongTien(k, mau), [-1.53 + i * 1.02, .46, 2.6], [-.35, [.1, .03, -.03, -.1][i], [.05, -.05, .04, -.06][i]], 1.14).hien(t, 'roi', { d: .5 }); z.di(w + .1 + i * .06, .5, { p: [1.24, .7, .9], s: .3 }).bien(w + .5 + i * .06, .12); S.tieng(t + .3, 'cham'); v.nhin(t, { xoay: -.24 + i * .16, cui: .16 }, .25); });
+    roi(S, q, w + .62); S.tieng(w + .7, 'dat'); v.nhin(w + .6, { xoay: .16 }, .3).nhay(L('to the cent'), .26); },
+  ve(x, t, S) { const L = S.luc, d = L('The desk is'), c = L('A company'); nhanD(x, t < c - .1 ? 'DRAWING' : THAT); tua(x, t, S.bd + .25, [['The parrot is'], ['the AI model', DAUCAM]], { t1: d - .15 }); tua(x, t, d + .2, [['The desk is all'], ['it can see', XANH]], { t1: c - .15 }); const w = L('We want the total'), nv = L('And it gets'); tua(x, t, c + .2, [['The job: one total,'], ['in dollars', XANH]], { t1: nv - .15 }); tua(x, t, nv + .15, [['It gets'], ['5 rounds at most', DAUCAM]]); hien(x, t, nv + .2, () => ten(x, '1 round = 1 reply from the model', 540, 528, MAU.muc, { co: 46 }), { d: .25 }); nhanDo(x, t, S, 'its desk = context', [0, .05, 2.2], [0, 0], XANH, d + .45, c - .15, 50); ['$2.5M', '€2.1M', '£1.8M', '¥380M'].forEach((s, i) => nhanDo(x, t, S, s, [-1.53 + i * 1.02, .46, 2.6], [0, 122], MAU.muc, c + .5 + i * .42, w + .05, 46)); } });
+
+// ================= c · Dọn bàn sau mỗi vòng =================
+canh('c', 'After every round', { troi: 0, may: (t, S) => quay(t, [[0, G.rong], [S.luc('Only what it was given') - .1, { pos: [0, 9.9, 16.6], look: [0, .95, 1.2], fov: 33 }, 2.4], [S.luc('It asks for the same') - .1, { pos: [0, 10.3, 16.8], look: [0, .9, 1.25], fov: 33 }, 3]]),
+  dung(S) { const L = S.luc, nam = L('Five rounds'), muoi = L('Fifteen requests'), dau = L('After every round'); phong(S); const w = tuong(S), v = S.vet('xuoi', [VX, 0, -1.0], .12, 1.05); w.go = []; const mon = w.o.children[4]; w.rieng(t => { let s = 1; for (const g of w.go) { const u = (t - g) / .5; if (u > 0 && u < 1) s = 1 + .55 * sin(u * PI); } mon.scale.setScalar(s); });
+    dua(S).forEach((q, i) => { const t = L('Only what it was given') + .15 + i * .3; q.nhun(t, t + 1.0); S.tieng(t + .1, 'pop', .6); });
+    // mỗi vòng: [lúc xin, cách nhau, lúc có kết quả, lúc quét]
+    const VONG = S.vong = [[L('three conversions') - .2, .2, L('Three results come') - .05, L('We clear the desk', 0, 'Three results come') + .1], [L('the same three') - .2, .16, L('the same three') + .45, L('We clear the desk', 0, 'the same three') + .15], [nam - 1.05, .08, nam - .75, nam - .35], [nam + .1, .08, nam + .4, nam + .72], [muoi - .05, .08, muoi + .25, muoi + 1.35]];
+    let seed = 11; const ng = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    VONG.forEach(([t0, cach, tk, quet], r) => { const nhanh = r > 1 ? .5 : .95; v.nhin(t0 - .1, { cui: .04, xoay: 0 }, .2).nhin(tk, { cui: .18 }, .2); for (let i = 0; i < 6; i++) { const yc = i < 3, j = i % 3, x = X3[j], z = yc ? 1.84 : 3.04, s = .92, vao = yc ? t0 + j * cach : tk + j * cach, di = quet + .08 + j * (r > 1 ? .08 : .2), dg = DONG(ng), dich = [dg[0], dg[1] + (r * 6 + i) * .022, dg[2]], rz = (ng() - .5) * 1.5, nx = (ng() - .5) * .16;
+        const c = S.dat(the(yc ? 'REQUEST' : 'RESULT', [yc ? XIN[j] : TIEN[j]], { w: 1.4, h: .95, ...(yc && model) }), [x, .27 * s, z], [NG - PI / 2, 0, .03 * (1 - j)], s).hien(yc || r ? vao : vao - .12, yc || r ? 'no' : 'bay', { d: yc || r ? .26 : .55, tu: CHO }); if (!yc && !j) w.go.push(vao - .3); if (j < 2 || r < 2) S.tieng(vao + .06, 'giay', r > 1 ? .6 : .9);
+        c.rieng((t, g) => { const u = (t - di) / nhanh; if (u <= 0) return; const k = Math.min(1, u), e = 1 - (1 - k) ** 2; g.position.set(x + (dich[0] - x) * e, .27 * s + (dich[1] - .27 * s) * e + (.35 + .06 * j) * sin(k * PI), z + (dich[2] - z) * e); g.rotation.set(NG - PI / 2 + (nx - NG) * e, 0, rz * e + .3 * sin(k * PI)); }); }
+      S.tieng(quet + .02, 'quet', r > 1 ? .8 : 1); });
+    // chổi nằm chờ ở mép phải bàn, tới lượt thì quét từ phía Vẹt ra khỏi mép trước rồi về chỗ
+    const NAM = [2.62, .02, 2.1], DAU = [.5, .05, 1.35], CUOI = [.5, .05, 3.4], di = (a, b, k, h) => a.map((v, i) => v + (b[i] - v) * k + (i === 1 ? h * sin(k * PI) : 0));
+    S.dat(banChai(), NAM, [0, 1.35, 0], 1.2).hien(dau + .1, 'roi', { d: .5, cao: 2.4 }).rieng((t, g) => { VONG.slice(0, 4).forEach(([, , , quet], r) => { const D = r > 1 ? .95 : 1.7, u = (t - quet + .3) / D; if (u <= 0 || u >= 1) return; const k1 = muot(u / .24), k2 = muot((u - .2) / .42), k3 = muot((u - .66) / .34); const p = k3 > 0 ? di(CUOI, NAM, k3, 1) : k2 > 0 ? di(DAU, CUOI, k2, 0) : di(NAM, DAU, k1, .9), xoay = k3 > 0 ? -.25 + 1.6 * k3 : 1.35 - 1.6 * k1; g.position.set(...p); g.rotation.set(0, xoay, .1 * sin(k2 * PI)); }); }); S.tieng(dau + .4, 'dat'); },
+  ve(x, t, S) { nhanD(x, THAT); const L = S.luc, g = L('Only what it was given'), xg = L('It asks for three'); tua(x, t, S.bd + .2, [['Test: we clear its desk'], ['after every round', DAUCAM]]); nhanDo(x, t, S, 'its tools', [1.42, .9, -1.9], [0, 40], LA, S.bd + .5, 1e9, 40); nhanDo(x, t, S, 'only these stay', [0, .05, 1.35], [0, 40], XANH, g + .1, xg - .1, 56); nhanDo(x, t, S, 'its history', ...LS, S.vong[0][3] + 1.2, 1e9, 50); const V = S.vong, r = V.filter(q => t >= q[0]).length; hien(x, t, V[0][0] - .1, () => dem(x, Math.max(1, r), 3 * r)); } });
+
+// ================= d · Hết năm vòng =================
+const dongThe = S => { let seed = 11; const ng = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let r = 0; r < 5; r++) for (let i = 0; i < 6; i++) { const yc = i < 3, j = i % 3, dg = DONG(ng), p = [dg[0], dg[1] + (r * 6 + i) * .022, dg[2]], rz = (ng() - .5) * 1.5, nx = (ng() - .5) * .16; S.dat(the(yc ? 'REQUEST' : 'RESULT', [yc ? XIN[j] : TIEN[j]], { w: 1.4, h: .95, ...(yc && model) }), p, [nx - PI / 2, 0, rz], .92); } };
+const XA = { pos: [0, 10.3, 16.8], look: [0, .9, 1.25], fov: 33 }, GAN = { pos: [0, 9.8, 16.2], look: [0, .9, 1.25], fov: 33 };
+canh('d', 'No answer. The model', { troi: 0, may: (t, S) => quay(t, [[0, XA], [S.bd + .3, GAN, 2.4]]),
+  dung(S) { phong(S); tuong(S); dua(S); dongThe(S); S.vet('xuoi', [VX, 0, -1.0], .12, 1.05).nhin(S.bd + .3, { cui: .18 }, .3).nhin(S.bd + 1.1, { cui: 0, xoay: -.25 }, .3); },
+  ve(x, t, S) { nhanD(x, THAT); tua(x, t, S.bd + .15, [['5 rounds used up,'], ['no final answer', MAU.hong]]); nhanDo(x, t, S, 'its history', ...LS, S.bd - 1, 1e9, 50); } });
+
+// ================= e · Lượt khác, bàn được giữ (nhóm full: 3 vòng, 4 lần xin, 9,602,895.73) =================
+canh('e', "The model didn't get worse", { troi: 0, may: (t, S) => quay(t, [[0, { pos: [0, 10.2, 16.2], look: [0, .9, 1.25], fov: 33 }], [S.bd + .1, { pos: [0, 9.9, 15.6], look: [0, .9, 1.25], fov: 33 }, 3]]),
+  dung(S) { const k = S.luc("The model didn't"); mat(S, 6.1); S.dat(trai(5.0, 3.95), [0, 0, 2.02]); tuong(S); [HD(), DS(), HOI()].forEach((q, i) => dung(S, q, [-1.68, -.46, 1.12][i], .35, .03, .84)); const v = S.vet('xuoi', [VX, 0, -1.0], .12, 1.05); v.nhin(S.bd, { cui: .16 }, .1).nhin(k + .4, { cui: 0 }, .3).nhay(k + .5, .1);
+    [...XIN, 'add them up'].forEach((s, i) => { const X = -1.72 + i * 1.15; dung(S, the('REQUEST', [s], { ...model, w: 1.4, h: .95 }), X, 1.42, 0, .8, { h: .95 }); dung(S, the('RESULT', [[...TIEN, '$9,602,895.73'][i]], { w: 1.4, h: .95 }), X, 2.42, 0, .8, { h: .95 }); });
+    roi(S, dung(S, the('ANSWER', ['$9,602,895.73'], { ...model, w: 2.5, h: .95 }), 0, 3.64, 0, .9, { h: .95 }), k + .15); S.tieng(k + .3, 'dat'); },
+  ve(x, t, S) { nhanD(x, THAT); tua(x, t, S.bd + .15, [['Same model, desk kept:'], ['solved in 3 rounds', LA]]); hien(x, t, S.bd + .25, () => ten(x, 'another run', 540, 528, '#fff', { co: 48, nen: LA }), { d: .25 }); } });
+
+// ================= f · Vì sao =================
+canh('f', 'It just never', { troi: 0, may: (t, S) => quay(t, [[0, GAN], [S.bd, { pos: [-.1, 9.4, 15.8], look: [-.1, .9, 1.25], fov: 32.5 }, 2.2], [S.luc('Lose the history') - .2, XA, 1.5], [S.het('it starts over') + .2, GAN, 2.4]]),
+  dung(S) { const L = S.luc, n = L('It just never'), m = L('Lose the history'), s2 = L('it starts over'), h = S.het('it starts over'); phong(S); tuong(S); dua(S); dongThe(S); const v = S.vet('xuoi', [VX, 0, -1.0], .12, 1.05); v.nhin(n, { nghieng: .16 }, .35).toMat(n + .2, m - .3).nhin(m, { nghieng: 0, cui: .2 }, .3).nhin(s2, { cui: 0 }, .2).nhay(s2, .36); S.tieng(s2 + .35, 'dat');
+    for (let j = 0; j < 3; j++) roi(S, S.dat(the('REQUEST', [XIN[j]], { ...model, w: 1.4, h: .95 }), [X3[j], .25, 1.84], [NG - PI / 2, 0, .03 * (1 - j)], .92), s2 + .3 + j * .22); S.nhac(h + 2.2, 0); },
+  ve(x, t, S) { const L = S.luc, m = L('Lose the history'), h = S.het('it starts over'); if (t < h + .3) nhanD(x, THAT); nhanDo(x, t, S, 'its history', ...LS, S.bd - 1, 1e9, 50); hien(x, t, S.bd + .2, () => ten(x, 'desk cleared', 540, 528, '#fff', { co: 48, nen: MAU.muc }), { t1: m - .15, d: .25 }); hien(x, t, m + .5, () => ten(x, 'one run: what can happen, not how often', 540, 528, MAU.muc, { co: 42 }), { t1: h + .15, d: .25 }); tua(x, t, S.bd + .15, [['It never knew it'], ['had already started', DAUCAM]], { t1: m - .15 }); tua(x, t, m + .15, [['No history?'], ['It starts over', DAUCAM]], { t1: h + .15 });
+    hien(x, t, h + .45, () => { chuPhang(x, YT ? 'Full lesson on my channel' : 'Full lesson on YouTube', 540, 316, `800 78px "${T}"`, MAU.muc, 'center'); ten(x, 'AIMadeOfClay', 540, 432, '#fff', { co: 72, nen: DAUCAM }); }, { d: .3 }); } });
+
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .9) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => { moHet(); return TIENG; } }; window.READY = true;
+</script></body></html>

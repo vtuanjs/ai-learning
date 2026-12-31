@@ -1,0 +1,66 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    [
+      "The same three questions, five times",
+      "No answer.",
+      0.45
+    ],
+    [
+      "This parrot is the model.",
+      "This parrot is the model.",
+      0.35
+    ],
+    [
+      "The desk is the context.",
+      "only what is on this desk.",
+      0.45
+    ],
+    [
+      "A company was paid",
+      "different currency every quarter.",
+      0.35
+    ],
+    [
+      "We want the total for the year,",
+      "to the cent.",
+      0.35
+    ],
+    [
+      "And it gets five rounds at most.",
+      "five rounds at most.",
+      0.95
+    ],
+    [
+      "After every round, we clear the desk.",
+      "the same three. We clear the desk.",
+      1.35
+    ],
+    [
+      "Five rounds. Fifteen requests.",
+      "Fifteen requests.",
+      0.75
+    ],
+    [
+      "No answer.",
+      "No answer.",
+      0.95
+    ],
+    [
+      "The model didn't get worse.",
+      "get worse.",
+      2.4
+    ],
+    [
+      "It just never knew",
+      "had already started.",
+      0.5
+    ],
+    [
+      "Lose the history,",
+      "it starts over.",
+      2.7
+    ]
+  ]
+}

@@ -1,0 +1,79 @@
+1
+00:00:00,190 --> 00:00:03,700
+Dieselben drei Fragen,
+fünfmal. Keine Antwort.
+
+2
+00:00:03,820 --> 00:00:05,540
+Dieser Papagei ist das Modell.
+
+3
+00:00:05,590 --> 00:00:07,290
+Der Tisch ist der Kontext.
+
+4
+00:00:07,340 --> 00:00:09,040
+Neben dem Wissen aus dem Training
+
+5
+00:00:09,090 --> 00:00:11,510
+hat der Papagei nur,
+was auf dem Tisch liegt.
+
+6
+00:00:11,630 --> 00:00:14,870
+Eine Firma bekam jedes Quartal
+Geld in einer anderen Währung.
+
+7
+00:00:14,920 --> 00:00:18,290
+Wir wollen die Jahressumme in
+Dollar, auf den Cent genau.
+
+8
+00:00:18,340 --> 00:00:20,470
+Und das Modell hat höchstens fünf Runden.
+
+9
+00:00:21,090 --> 00:00:23,390
+Nach jeder Runde räumen wir den Tisch ab.
+
+10
+00:00:23,440 --> 00:00:25,930
+Nur was es am Anfang
+bekommen hat, darf bleiben.
+
+11
+00:00:26,060 --> 00:00:28,020
+Es fordert drei Umrechnungen an.
+
+12
+00:00:28,070 --> 00:00:30,910
+Drei Ergebnisse kommen zurück.
+Wir räumen den Tisch ab.
+
+13
+00:00:31,000 --> 00:00:34,150
+Es fordert dieselben drei an.
+Wir räumen den Tisch ab.
+
+14
+00:00:35,170 --> 00:00:37,810
+Fünf Runden. Fünfzehn Anfragen.
+
+15
+00:00:38,230 --> 00:00:39,260
+Keine Antwort.
+
+16
+00:00:39,880 --> 00:00:41,550
+Das Modell blieb gleich gut.
+
+17
+00:00:43,615 --> 00:00:45,875
+Es wusste nur nie, dass es
+schon angefangen hatte.
+
+18
+00:00:46,045 --> 00:00:48,435
+Ohne Verlauf fängt es von vorn an.

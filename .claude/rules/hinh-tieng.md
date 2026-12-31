@@ -7,7 +7,7 @@ paths:
 
 # Hình và tiếng
 
-Người dùng đã từ chối kiểu cắt giật cho kênh này. Khi lời khuyên chung về "giữ chân người xem" cãi lại file này thì theo file này.
+Người dùng đã từ chối kiểu cắt giật, và cũng đã chê bản nháp đầu là buồn ngủ vì nói chậm và hình không sống động. Khi lời khuyên chung về "giữ chân người xem" cãi lại file này thì theo file này.
 
 ## Căn xưởng
 
@@ -20,7 +20,9 @@ Mỗi đồ vật mang đúng một nghĩa ở mọi tập. Bảng đầy đủ 
 
 ## Hình
 
-- Mỗi lúc chỉ một thứ thay đổi. Người xem đang đọc thì hình đứng yên. Không rung, không chớp, không meme.
+- Mỗi lúc chỉ một thứ thay đổi. Không rung, không chớp, không meme.
+- **Trên hình luôn có việc xảy ra.** Ngoài lúc người xem đang đọc hoặc đang nghĩ, không để hình đứng yên quá 3 giây: máy quay đổi góc, Vẹt phản ứng, thẻ bay tới. Cho xem việc xảy ra thay vì hiện một bảng chữ.
+- Hình không được chớp quá 3 lần một giây (`flash.py` đo). Máy quay lướt nhanh qua các hàng thẻ có sọc là dễ bị nhất: khi trên bàn có nhiều thẻ thì đi chậm từ 1,8 giây trở lên, hoặc hoà mờ sang góc mới (`quay(...)` thêm `'hoa'`). Đừng đổi góc máy đúng lúc thẻ đang bay hay chổi đang quét.
 - **3D để hiểu, bảng phẳng để chính xác.** Số, code và bảng so sánh nằm trên bảng phẳng đứng yên.
 - Vật hiện ra đúng lúc lời nhắc tới nó. Hình không cần nói lại điều lời vừa nói bằng chữ.
 - Chữ phải đọc thì ít nhất 28 px ở khung 1080p. Phông Baloo 2, Inter, JetBrains Mono.
@@ -31,7 +33,7 @@ Mỗi đồ vật mang đúng một nghĩa ở mọi tập. Bảng đầy đủ 
 
 - Giọng đi trước. Nhạc thấp hơn giọng ít nhất 10 dB, và **tắt hẳn khi giải thích chỗ khó.**
 - Tiếng động chỉ đến từ việc xảy ra trong xưởng: giấy đặt xuống, ngăn kéo mở, chuông cửa.
-- Khoảng một phần tư thời lượng là khoảng lặng. Sau câu đố để yên 4–5 giây.
+- Đọc nhanh hơn bản thu khoảng 10%, giữ nguyên cao độ. Giữa hai cảnh nghỉ khoảng 0,35 giây. Sau câu đố để 2,5–3 giây cho người xem đoán. Chỉ nghỉ quá 1 giây ở chỗ cần nghĩ.
 
 ## Trước khi nói là xong
 

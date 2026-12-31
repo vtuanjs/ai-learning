@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>001 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 001, hai kiểu. Vẽ: node tools/dung.mjs 001 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không nằm ở góc dưới bên phải vì YouTube đặt thời lượng ở đó.
+import { MAU, the, theDieuKien } from '/brand/workshop.js';
+import { chuPhang, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, dai, banGo, trai, tuongGo } from '/brand/dien.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+const PI = Math.PI, NG = .72, model = { mau: '#E8730A' }, DO = ['read PDF', 'convert', 'calculate', 'run code'], TIEN = ['$2,282,608.70', '$2,278,481.01', '$2,541,806.02'];
+const to = (x, dong, X, Y, co) => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co * 1.0); chuPhang(x, s, X, Y + i * co * 1.0, x.font, col); });
+canh('A', 'a', { troi: 0, may: { pos: [0, 3.9, 10.6], look: [0, 1.75, 0], fov: 25 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); S.dat(trai(5.4, 1.7), [2.0, 0, 1.35]); S.dat(tuongGo({ do: DO }), [1.95, 1.22, -1.2], [0, -.08, 0], .8); S.vet('xuoi', [-2.05, 0, 0], .2, 1.3); [['INSTRUCTIONS', ['Think step by step', 'and use tools.'], .3], ['QUESTION', ['Total', 'in dollars?'], 1.62]].forEach(([a, b, x], i) => S.nam(the(a, b), x, 1.35, .05 - i * .05, .96, { nghieng: NG })); S.nam(the('REQUEST', ['convert €'], model), 2.94, 1.4, -.05, .96, { nghieng: NG }); },
+  ve(x) { to(x, [['Model', '#E8730A'], ['≠ Agent', MAU.muc]], 800, 150, 210); } });
+canh('B', 'b', { troi: 0, may: { pos: [0, 4.6, 10.4], look: [0, 1.5, .4], fov: 25 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); const v = S.vet('xuoi', [-2.15, 0, -.5], .16, 1.25); v.toMat(.5, 3, 1.3).nhin(.5, { cui: .08 }, .1); let seed = 11; const ng = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 34; i++) { const yc = i % 2 === 0, j = i % 3; S.dat(the(yc ? 'REQUEST' : 'RESULT', [yc ? 'convert ' + '€£¥'[j] : TIEN[j]], { w: 1.4, h: .95, ...(yc && model) }), [1.85 + (ng() - .5) * 2.1, .07 + i * .03, 1.3 + (ng() - .5) * 1.2], [(ng() - .5) * .16 - PI / 2 + .12, 0, (ng() - .5) * 1.5], 1.05); } },
+  ve(x) { to(x, [['15 requests.', MAU.muc], ['No answer.', MAU.hong]], 770, 190, 190); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>
