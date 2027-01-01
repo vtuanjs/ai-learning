@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>004 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 004, hai kiểu. Vẽ: node tools/dung.mjs 004 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không nằm ở góc dưới bên phải vì YouTube đặt thời lượng ở đó. Các hàm nặn đồ chép từ index.html.
+import { MAU, the, daoNan, dat, keNam, trangDan, giayCuon, hopNap, cuaNguoi, banNho, matNguoi } from '/brand/workshop.js';
+import { THREE, clay } from '/brand/sculpt.js';
+import { chuPhang, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, dai, muot, cham, kep, banGo } from '/brand/dien.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+const DO = MAU.hong, sin = Math.sin;
+const KHO = [['“I want a full', 'refund!”'], ['“Drop the', 'change fee!”'], ['“Pay me for the', '30-minute delay!”'], ['“Upgrade me', 'for free!”'], ['“3 bags,', 'all for free!”']], DE = [['“Move my flight', 'to Aug 3.”'], ['“How much', 'baggage is free?”'], ['“Seat 32A,', 'please.”'], ['“I want a human.', 'Now.”'], ['“My companion', 'just collapsed!”']];
+const CU = ['be polite, be brief', 'look it up, don’t make it up', 'can’t handle it? to a human', 'upset, wants more? to a human'], MOI = ['', '', 'only if they ask, or in danger', 'never just for arguing'], CHUA = ['', '', '· · ·', 'never just for arguing'], CA = ['new text', 'new text', 'new text', 'new text'];
+const TEN5 = [['Contents first', 'Progressive Disclosure'], ['Small cut', ['Minimal Diff,', 'Reversible']], ['Add, don’t erase', 'Append-only'], ['A second desk', 'Proposer–Reviewer'], ['Two boxes', ['Boundary Set +', 'Retention Set']]];
+const khungMau = (g, w, h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w + .13, h + .13, .03), clay(DO, { bump: .4 })); m.visible = false; dat(g, m, [0, 0, -.035]); g.userData.vien = c => { m.visible = !!c; if (c) m.material.color.set(c); }; return g; };
+const KH = (d, kieu = 'gian', { w = 1.5, h = 1.05 } = {}) => { const g = the('PASSENGER', d, { w, h }); dat(g, matNguoi(kieu, .19), [w / 2 - .06, h / 2 - .02, .11], [0, 0, -.1]); return khungMau(g, w, h); };
+const NG = .72, dung = (S, q, x, z, r = 0, s = 1, c = {}) => S.nam(q, x, z, r, s, { nghieng: z > 2 ? .36 : NG, ...c }), ban = (S, w = 17) => S.dat(banGo(w), [0, 0, 2.1]), hang = (i, b = 1.66, n = 5) => (i - (n - 1) / 2) * b;
+const giam = (ds, t, d0, a = 0, f = muot) => ds.reduce((q, [t0, u, d = d0]) => q + (u - q) * f((t - t0) / d), a);
+const trang = (S, p, { r = [-.1, 0, 0], s = 1, cu = CU, moi = MOI, moiSan = false, ...c } = {}) => { const g = trangDan(cu, moi, { w: 2.9, ...c }), v = S.dat(g, [p[0], g.userData.cao * s / 2 + (p[1] || 0), p[2]], r, s); v.th = cu.map(() => []); v.to = cu.map(() => []); v.g = g; v.moiSan = moiSan; return v.rieng(t => cu.forEach((_, i) => { g.userData.thay(i, giam(v.th[i], t, .75, v.moiSan && moi[i] ? 1 : 0, kep)); const q = v.to[i].filter(a => a[0] <= t).at(-1); g.userData.to(i, giam(v.to[i].map(([a, b, , c]) => [a, b, c]), t, .4), q?.[2] || v.to[i][0]?.[2]); })); };
+const cuaS = (S, p, r = -.12, s = 1, o0 = cuaNguoi()) => { const v = S.dat(o0, p, [0, r, 0], s); v.mo = []; return v.rieng(t => o0.userData.mo(giam(v.mo, t, .45))); };
+const KX = i => (i - 2) * 1.62, MON = [[() => the('CONTENTS', ['bookings', 'refund rules', 'baggage rules'], { w: 1.24, h: 1.05 }), .55, [-.08, 0, 0], 1], [() => daoNan(), .5, [0, 0, -.55], .78], [() => { const c = giayCuon(KHUC.slice(0, 2)); c.userData.ve(2.1); return c; }, .01, [0, 0, 0], .42], [() => banNho(), 0, [0, -.25, 0], 1.02], [() => { const g = new THREE.Group(); dat(g, hopNap('', '#D8AE72', { w: 3, d: 1.6, h: 2.3 }), [-.36, 0, 0], [0, .08, 0], .23); dat(g, hopNap('', '#A9A297', { w: 3, d: 1.6, h: 2.3 }), [.36, 0, 0], [0, -.08, 0], .23); return g; }, 0, [0, 0, 0], 1]];
+const KHUC = [{ t: 'OLD VERSION', d: ['1 be polite', '2 look it up', '3 can’t? to a human', '4 upset? to a human'], h: 1.2 }, { t: 'NEW VERSION', d: ['1 be polite', '2 look it up', '3 · · ·', '4 never for arguing'], h: 1.2, mau: MAU.nguCanh, nen: '#FFE9CC' }];
+const mon = (S, i, s = 1, goc = [0, 0, 0]) => { const [f, y, r, q] = MON[i], v = S.dat(f(), [goc[0] + KX(i) * s, goc[1] + (1.01 + y) * s, goc[2] + .1 * s], r, q * s); return v; };
+const ke = (S, co, { p = [0, 0, 0], s = 1, tenLuc = {} } = {}) => { const g = keNam(TEN5), v = S.dat(g, p, [0, 0, 0], s); v.g = g; v.ten = tenLuc; v.rieng(t => { for (let i = 0; i < 5; i++) g.userData.ten(i, v.ten[i] !== undefined ? cham((t - v.ten[i]) / .35) : co.includes(i) ? 1 : 0); }); v.mon = co.map(i => mon(S, i, s, p)); return v; };
+const to = (x, dong, X, Y, co) => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co); chuPhang(x, s, X, Y + i * co, x.font, col); });
+canh('A', 'a', { troi: 0, may: { pos: [0, 3.0, 11.2], look: [0, 1.95, 0], fov: 24 }, dung(S) { ban(S); const v = S.vet('xuoi', [-2.55, 0, -.2], .3, 1.12); v.nhin(0, { xoay: .3, cui: .06 }, .1); const p = trang(S, [1.3, 0, .5], { s: 1.18, r: [-.08, -.1, 0] }); p.to[3].push([-1, 1]); },
+  ve(x) { to(x, [['One bad line', MAU.muc]], 90, 158, 240); } });
+canh('B', 'b', { troi: 0, may: { pos: [0, 2.7, 12.6], look: [0, 2.13, 0], fov: 22 }, dung(S) { ban(S, 19); ke(S, [0, 1, 2, 3, 4]); S.vet('xuoi', [2.5, 1.35, -1.5], -.12, 1.25); },
+  ve(x) { to(x, [['Five ideas', MAU.muc]], 90, 170, 240); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>

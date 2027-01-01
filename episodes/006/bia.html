@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>006 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 006, hai kiểu. Vẽ: node tools/dung.mjs 006 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không để gì ở góc dưới bên phải vì YouTube đặt thời lượng ở đó.
+import { MAU, theNam, xepChong, dongHo, dongChu, bongNoi, dat } from '/brand/workshop.js';
+import { chuPhang, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, dai, banGo, trai } from '/brand/dien.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+const XANH = '#1F56BD', VANG = '#FFC21F';
+const to = (x, dong, X, Y, co) => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co); chuPhang(x, s, X, Y + i * co, x.font, col); });
+// Kiểu A: chồng thẻ dày, chỉ lát mỏng trên cùng là của người dùng (bề dày gần đúng tỉ lệ số ký tự của lần gọi 1)
+let tren; canh('A', 'a', { troi: 0, may: { pos: [.1, 3.3, 11.4], look: [.1, 1.86, 0], fov: 24 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); S.dat(trai(6, 2.4), [-1.35, 0, .7]); const n = (s, h) => theNam(s, [], { w: 4.8, h, d: 1.5, bTen: 4.8, coTen: Math.min(.36, h * .8) });
+    tren = xepChong(S, [n('SYSTEM PROMPT', .42), n('TOOL DEFINITIONS', 1.5), theNam('', [], { w: 4.8, h: .2, d: 1.5, bTen: 4.8, mau: VANG })], { x: -1.35, z: .7, khe: .015, lui: .03 })[2]; S.vet('xuoi', [2.75, 0, -.1], -.3, 1.12).nhin(0, { xoay: -.35, cui: .02 }, .1); },
+  ve(x, t, S) { to(x, [['You wrote this', MAU.muc]], 110, 135, 210); const p = tren.o.position, [X, Y] = S.chieu(p.x, p.y + .2, p.z - .2); x.strokeStyle = x.fillStyle = MAU.hong; x.lineWidth = 34; x.lineCap = 'round'; x.beginPath(); x.moveTo(X, 292); x.lineTo(X, Y - 70); x.stroke(); x.beginPath(); x.moveTo(X, Y - 8); x.lineTo(X - 58, Y - 82); x.lineTo(X + 58, Y - 82); x.fill(); } });
+// Kiểu B: Vẹt nói 14:09, đồng hồ thật chỉ 11:09
+canh('B', 'b', { troi: 0, may: { pos: [0, 3.0, 11.2], look: [0, 1.95, 0], fov: 24 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); S.vet('xuoi', [-3.0, 0, -.1], .28, 1.18).nhin(0, { xoay: .15, cui: -.04 }, .1);
+    const b = bongNoi([' '], { w: 2.5, h: 1.25, duoi: -1 }); dat(b, dongChu('14:09', .72, { font: 'AMC Title', nang: 800, giua: true }), [0, 0, .1]); S.dat(b, [-.72, 2.95, .3]); S.dat(dongHo({ gio: 11.16, r: 1.12, vien: '#A97B4E' }), [.95, 1.12, .3], [0, -.05, 0]); },
+  ve(x) { to(x, [['3 hours', MAU.muc], ['wrong', MAU.hong]], 1175, 170, 195); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>

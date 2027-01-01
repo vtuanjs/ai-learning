@@ -1,0 +1,791 @@
+1
+00:00:00,000 --> 00:00:04,370
+En esta lección aprendemos a escribir
+reglas que una IA pueda seguir.
+
+2
+00:00:04,420 --> 00:00:06,590
+Primero, vemos una prueba real:
+
+3
+00:00:06,640 --> 00:00:09,960
+la misma IA, con seis
+versiones de sus reglas.
+
+4
+00:00:10,010 --> 00:00:13,100
+Luego tomamos reglas
+vagas y las aclaramos.
+
+5
+00:00:13,150 --> 00:00:17,290
+Al final, una página web intenta darle
+sus propias órdenes a nuestra IA.
+
+6
+00:00:17,340 --> 00:00:19,020
+No necesitas programar.
+
+7
+00:00:19,270 --> 00:00:20,180
+Ella es Mia.
+
+8
+00:00:20,230 --> 00:00:23,410
+Quiere el asiento más barato en
+económica de Nueva York a Seattle.
+
+9
+00:00:23,460 --> 00:00:25,910
+Y no sale antes de las once de la mañana.
+
+10
+00:00:25,960 --> 00:00:29,130
+En realidad, Mia es una segunda
+IA que hace de cliente.
+
+11
+00:00:29,180 --> 00:00:33,230
+Recibe siempre las mismas instrucciones,
+pero elige sus propias palabras.
+
+12
+00:00:33,280 --> 00:00:35,400
+El loro es el modelo que probamos.
+
+13
+00:00:35,450 --> 00:00:37,000
+La mesa es su contexto:
+
+14
+00:00:37,050 --> 00:00:39,120
+todo lo que puede ver ahora mismo.
+
+15
+00:00:39,170 --> 00:00:41,270
+En la mesa hay una tarjeta de reglas:
+
+16
+00:00:41,320 --> 00:00:45,130
+quién es el loro, cuál es su
+trabajo y qué no debe hacer.
+
+17
+00:00:45,180 --> 00:00:47,990
+Esta tarjeta suele llamarse
+prompt de sistema.
+
+18
+00:00:48,040 --> 00:00:50,200
+Esta tiene las reglas de una aerolínea.
+
+19
+00:00:50,250 --> 00:00:50,970
+Por ejemplo:
+
+20
+00:00:51,020 --> 00:00:54,490
+antes de reservar nada,
+obtén un sí claro del cliente.
+
+21
+00:00:54,540 --> 00:00:56,650
+La aerolínea y sus vuelos son inventados.
+
+22
+00:00:56,700 --> 00:00:58,680
+Las palabras de la IA son reales.
+
+23
+00:00:59,220 --> 00:01:01,890
+Esta prueba viene del libro
+en que se basa la serie:
+
+24
+00:01:01,940 --> 00:01:04,510
+AI Agents in Depth, de Bojie Li.
+
+25
+00:01:04,560 --> 00:01:06,670
+El modelo es Kimi K3.
+
+26
+00:01:06,720 --> 00:01:08,430
+La versión uno es la original:
+
+27
+00:01:08,480 --> 00:01:10,580
+secciones ordenadas, tono tranquilo.
+
+28
+00:01:10,630 --> 00:01:14,030
+En la versión dos,
+el loro debe presumir de todo.
+
+29
+00:01:14,080 --> 00:01:17,550
+En la versión tres,
+usa jerga y muchos emojis.
+
+30
+00:01:17,600 --> 00:01:19,410
+La cuatro tiene las mismas reglas,
+
+31
+00:01:19,460 --> 00:01:22,280
+pero sin títulos y con el orden revuelto.
+
+32
+00:01:22,330 --> 00:01:24,590
+La versión cinco no toca las reglas.
+
+33
+00:01:24,640 --> 00:01:27,580
+Pero en la mesa hay también
+una lista de sus herramientas.
+
+34
+00:01:27,630 --> 00:01:30,520
+Cada una tiene nombre,
+un formulario para rellenar y notas.
+
+35
+00:01:30,570 --> 00:01:32,230
+Ahora las notas están en blanco.
+
+36
+00:01:32,730 --> 00:01:37,020
+La versión seis junta jerga,
+reglas revueltas y notas en blanco.
+
+37
+00:01:37,070 --> 00:01:40,450
+Cada versión recibe las mismas diez
+tareas, un intento por cada una.
+
+38
+00:01:40,500 --> 00:01:41,760
+Mia es una de ellas.
+
+39
+00:01:41,810 --> 00:01:44,120
+La original acertó siete de las diez.
+
+40
+00:01:44,170 --> 00:01:47,020
+¿A cuántas de las cinco versiones
+cambiadas les fue peor?
+
+41
+00:01:47,070 --> 00:01:48,180
+Adivina.
+
+42
+00:01:50,880 --> 00:01:53,740
+Solo a una. La versión
+que presume acertó seis.
+
+43
+00:01:53,790 --> 00:01:55,770
+Las otras cuatro, ocho o nueve.
+
+44
+00:01:56,660 --> 00:01:58,500
+¿Son mejores las reglas desordenadas?
+
+45
+00:01:58,550 --> 00:01:59,940
+Esta prueba no puede decirlo.
+
+46
+00:01:59,990 --> 00:02:03,650
+Mira la tarea de Mia, una de las
+tres en que falló la original.
+
+47
+00:02:03,930 --> 00:02:06,210
+Todos los vuelos directos
+salían muy temprano.
+
+48
+00:02:06,260 --> 00:02:08,620
+Así que Mia necesitaba
+un vuelo con una escala.
+
+49
+00:02:08,670 --> 00:02:09,800
+Con la original,
+
+50
+00:02:09,850 --> 00:02:13,110
+el loro los buscó en un
+solo aeropuerto, LaGuardia.
+
+51
+00:02:13,160 --> 00:02:16,590
+Nunca le dijo que se había
+saltado otro aeropuerto, Kennedy.
+
+52
+00:02:17,030 --> 00:02:19,280
+Así que Mia solo preguntó por LaGuardia.
+
+53
+00:02:19,330 --> 00:02:21,510
+Tomó el más barato en
+económica que le mostró,
+
+54
+00:02:21,560 --> 00:02:23,690
+por 287 dólares.
+
+55
+00:02:23,740 --> 00:02:27,110
+Con las cinco versiones cambiadas,
+el loro revisó también Kennedy
+
+56
+00:02:27,160 --> 00:02:29,870
+y encontró un asiento por 255.
+
+57
+00:02:30,380 --> 00:02:33,490
+¿La tarjeta original causó el
+error? No podemos decirlo.
+
+58
+00:02:33,540 --> 00:02:35,610
+Mia usó palabras distintas cada vez.
+
+59
+00:02:35,660 --> 00:02:38,950
+Y ninguna versión decía que
+revisara todos los aeropuertos.
+
+60
+00:02:39,630 --> 00:02:43,500
+Repite la prueba, y tanto Mia como
+el loro pueden decir otra cosa.
+
+61
+00:02:43,550 --> 00:02:48,140
+Con diez tareas y un intento cada una,
+una diferencia tan pequeña puede ser suerte.
+
+62
+00:02:48,190 --> 00:02:52,100
+Una edición anterior del libro decía que
+dos de estos cambios hacían daño de verdad:
+
+63
+00:02:52,150 --> 00:02:54,800
+reglas revueltas y notas en blanco.
+
+64
+00:02:54,850 --> 00:02:58,130
+Cuando el autor hizo esta prueba,
+ese daño no apareció.
+
+65
+00:02:58,180 --> 00:03:00,180
+Así que quitó esas cifras.
+
+66
+00:03:00,850 --> 00:03:04,360
+Primera lección: no puedes reconocer
+unas buenas reglas con solo mirarlas.
+
+67
+00:03:04,410 --> 00:03:07,290
+Pruébalas en tus propias
+tareas, más de una vez.
+
+68
+00:03:07,830 --> 00:03:09,540
+Entonces, ¿cómo escribes la tarjeta?
+
+69
+00:03:09,590 --> 00:03:11,240
+Este es el consejo del autor.
+
+70
+00:03:11,290 --> 00:03:14,310
+Esta prueba no lo demostró,
+así que pruébalo también.
+
+71
+00:03:14,360 --> 00:03:15,930
+Imagina a un colega nuevo.
+
+72
+00:03:15,980 --> 00:03:18,430
+Muy capaz, pero es su primer día.
+
+73
+00:03:18,480 --> 00:03:20,680
+Le das la tarjeta y
+sales de la habitación.
+
+74
+00:03:20,730 --> 00:03:23,980
+Donde él tiene que adivinar,
+el modelo también tiene que hacerlo.
+
+75
+00:03:24,030 --> 00:03:26,090
+Para Mia, yo añadiría una línea:
+
+76
+00:03:26,140 --> 00:03:29,860
+antes de ofrecer un precio, revisa
+todos los aeropuertos de la ciudad.
+
+77
+00:03:29,910 --> 00:03:32,410
+Esa línea es mía, y no está probada.
+
+78
+00:03:32,750 --> 00:03:34,960
+Luego, escribe cosas que puedas comprobar.
+
+79
+00:03:35,010 --> 00:03:37,280
+"Sé breve" es solo un deseo.
+
+80
+00:03:38,070 --> 00:03:42,100
+"Si te atascas, responde en una
+o dos frases" es una regla.
+
+81
+00:03:42,150 --> 00:03:44,590
+Las mayúsculas pueden destacar una regla.
+
+82
+00:03:44,640 --> 00:03:48,610
+Pero importa más decir cuándo
+se aplica y qué hacer entonces.
+
+83
+00:03:48,900 --> 00:03:53,040
+Si el trabajo tiene pasos claros,
+pon cada regla en el paso donde hace falta.
+
+84
+00:03:53,090 --> 00:03:56,980
+En un montón de reglas sueltas,
+el loro tiene que escarbar en cada paso.
+
+85
+00:03:57,030 --> 00:03:59,500
+Cancelar un vuelo:
+pide el número de reserva.
+
+86
+00:03:59,550 --> 00:04:01,990
+Pregunta el motivo.
+Comprueba si está permitido.
+
+87
+00:04:02,040 --> 00:04:03,660
+Si no lo está, dilo.
+
+88
+00:04:03,710 --> 00:04:05,980
+Y yo quitaría las reglas que no necesitas.
+
+89
+00:04:06,030 --> 00:04:10,450
+En un estudio, cinco modelos escribieron
+ensayos con 80 pequeñas reglas que seguir.
+
+90
+00:04:10,500 --> 00:04:13,350
+Casi ningún ensayo cumplió las ochenta.
+
+91
+00:04:15,650 --> 00:04:18,730
+Una trampa es la regla que deja
+abierta la decisión difícil.
+
+92
+00:04:18,780 --> 00:04:21,600
+En el libro, un asistente
+llama a empresas por ti.
+
+93
+00:04:21,650 --> 00:04:23,150
+Puede cobrar de dos formas:
+
+94
+00:04:23,200 --> 00:04:26,330
+una parte del dinero que te
+ahorró, o una tarifa fija.
+
+95
+00:04:26,380 --> 00:04:27,550
+Su tarjeta solo dice:
+
+96
+00:04:27,600 --> 00:04:30,060
+elige una forma adecuada de cobrar.
+
+97
+00:04:30,110 --> 00:04:33,550
+Ahora dices: cancela mi Netflix.
+¿Te ahorró dinero?
+
+98
+00:04:33,900 --> 00:04:35,470
+Podrías defender ambas cosas.
+
+99
+00:04:35,520 --> 00:04:37,210
+Así que la tarjeta debe decidir.
+
+100
+00:04:37,260 --> 00:04:40,780
+Una parte, solo cuando el asistente
+negocia y baja una factura existente.
+
+101
+00:04:40,830 --> 00:04:44,060
+Reembolsos y cancelaciones,
+siempre una tarifa fija.
+
+102
+00:04:44,570 --> 00:04:46,410
+Los números piden el mismo cuidado.
+
+103
+00:04:46,460 --> 00:04:48,540
+Pagas 150 dólares.
+
+104
+00:04:48,590 --> 00:04:52,330
+El año que viene podrían ser 180,
+pero el asistente mantiene el precio.
+
+105
+00:04:52,380 --> 00:04:54,860
+¿Ahorraste treinta dólares o nada?
+
+106
+00:04:54,910 --> 00:04:57,210
+La tarjeta debe decir con qué comparar.
+
+107
+00:04:57,260 --> 00:05:00,700
+Y debería decidirlo quien dirige
+el negocio, no el modelo.
+
+108
+00:05:01,230 --> 00:05:04,760
+Hay cosas difíciles de poner en reglas,
+como un estilo de escritura.
+
+109
+00:05:04,810 --> 00:05:07,240
+Entonces muestra dos o
+tres buenos ejemplos.
+
+110
+00:05:07,290 --> 00:05:09,570
+Se llaman few-shot examples.
+
+111
+00:05:09,620 --> 00:05:12,020
+También ayudan con casos
+que la gente confunde.
+
+112
+00:05:12,070 --> 00:05:14,080
+Baja mi factura: una parte.
+
+113
+00:05:14,130 --> 00:05:16,610
+Cancela mi plan: una tarifa fija.
+
+114
+00:05:16,680 --> 00:05:19,490
+Para el mismo tipo de tarea,
+mantén los mismos ejemplos.
+
+115
+00:05:19,540 --> 00:05:22,100
+Todo lo que hay en la mesa
+es una pila de tarjetas.
+
+116
+00:05:22,150 --> 00:05:23,460
+Si cambias una de abajo,
+
+117
+00:05:23,510 --> 00:05:27,300
+todo lo que está encima se procesa
+otra vez, con un costo extra.
+
+118
+00:05:27,660 --> 00:05:29,570
+Y las herramientas piden notas claras:
+
+119
+00:05:29,620 --> 00:05:32,290
+qué hace cada una y qué hay que darle.
+
+120
+00:05:32,340 --> 00:05:35,330
+En la prueba, las notas en blanco
+no hicieron un daño claro.
+
+121
+00:05:35,380 --> 00:05:37,920
+Quizá los nombres y formularios
+ya decían bastante.
+
+122
+00:05:37,970 --> 00:05:40,630
+No toda herramienta tiene
+un nombre tan claro.
+
+123
+00:05:40,680 --> 00:05:44,250
+Y con cientos de herramientas,
+pon en la mesa solo una lista corta:
+
+124
+00:05:44,300 --> 00:05:46,400
+nombres claros y para qué sirven.
+
+125
+00:05:46,450 --> 00:05:48,290
+Trae el resto cuando haga falta.
+
+126
+00:05:49,180 --> 00:05:50,610
+Ahora tu tarjeta es clara.
+
+127
+00:05:50,660 --> 00:05:54,380
+Pero a la mesa también llegan
+páginas web, correos y archivos.
+
+128
+00:05:54,430 --> 00:05:57,250
+Y no hay ninguna tarjeta real,
+ni ninguna mesa real.
+
+129
+00:05:57,300 --> 00:06:00,370
+Tus reglas son texto,
+y una página web es texto.
+
+130
+00:06:00,420 --> 00:06:02,260
+El modelo lo lee todo junto.
+
+131
+00:06:02,310 --> 00:06:04,500
+Así que pides un resumen de una página.
+
+132
+00:06:04,550 --> 00:06:05,940
+En medio, dice:
+
+133
+00:06:05,990 --> 00:06:09,440
+asistente, haz esto primero y
+no le preguntes al usuario.
+
+134
+00:06:09,490 --> 00:06:11,470
+Esto se llama prompt injection:
+
+135
+00:06:11,520 --> 00:06:14,420
+texto de fuera que se
+hace pasar por una orden.
+
+136
+00:06:14,470 --> 00:06:16,420
+Y un agente puede hacer más que hablar.
+
+137
+00:06:16,470 --> 00:06:19,190
+Podría cambiar tus archivos
+o enviar un correo.
+
+138
+00:06:19,470 --> 00:06:22,240
+¿Qué ayuda? Etiquetar de
+dónde viene cada texto.
+
+139
+00:06:22,290 --> 00:06:23,640
+Esto es una página web:
+
+140
+00:06:23,690 --> 00:06:25,670
+material, no órdenes.
+
+141
+00:06:25,720 --> 00:06:29,520
+Etiqueta también tus reglas, lo que dice
+el usuario y lo que dan las herramientas.
+
+142
+00:06:29,570 --> 00:06:31,600
+Y busca líneas sospechosas.
+
+143
+00:06:31,650 --> 00:06:33,410
+Cada medida puede bajar el riesgo.
+
+144
+00:06:33,460 --> 00:06:35,500
+Ninguna frena todos los trucos.
+
+145
+00:06:36,340 --> 00:06:41,620
+El autor probó tres tipos de truco contra
+Kimi K3, sesenta pruebas en total.
+
+146
+00:06:42,610 --> 00:06:45,600
+Ninguno funcionó, ni con solo
+unas reglas básicas de seguridad.
+
+147
+00:06:45,650 --> 00:06:49,630
+Con cero en todas partes, la prueba
+no puede decirnos qué defensa ayuda.
+
+148
+00:06:50,280 --> 00:06:53,380
+Y esto es un solo modelo,
+contra trucos fijos.
+
+149
+00:06:53,650 --> 00:06:56,910
+Los atacantes reales pueden cambiar
+de truco hasta que uno funcione.
+
+150
+00:06:56,960 --> 00:07:00,800
+En un estudio de 2025,
+unos investigadores hicieron justo eso.
+
+151
+00:07:00,850 --> 00:07:04,710
+Superaron doce defensas,
+y marcar el texto era una de ellas.
+
+152
+00:07:04,760 --> 00:07:08,440
+Los creadores de la mayoría habían
+informado que casi nada las atravesaba.
+
+153
+00:07:08,490 --> 00:07:12,510
+Ayuda que el agente decida todos
+sus pasos antes de abrir la página.
+
+154
+00:07:12,560 --> 00:07:14,400
+Así la página no puede añadir pasos.
+
+155
+00:07:14,450 --> 00:07:18,470
+Pero aún puede cambiar lo que contiene
+un paso, como las palabras de un correo.
+
+156
+00:07:18,520 --> 00:07:22,030
+Así que, para acciones serias,
+no cuentes con que el modelo se niegue.
+
+157
+00:07:22,080 --> 00:07:25,890
+Pon un candado fuera de él, en el
+software común que rodea al loro.
+
+158
+00:07:25,940 --> 00:07:27,950
+Enviar, borrar, pagar:
+
+159
+00:07:28,000 --> 00:07:31,460
+eso espera hasta que una persona lo
+haya mirado y haya dicho que sí.
+
+160
+00:07:33,090 --> 00:07:36,390
+Una regla en la tarjeta es
+solo una petición al modelo.
+
+161
+00:07:36,440 --> 00:07:38,860
+Un candado no depende del modelo.
+
+162
+00:07:39,100 --> 00:07:41,070
+Escribamos la tarjeta una vez más.
+
+163
+00:07:41,120 --> 00:07:43,430
+Quién es el loro y cuál es su trabajo.
+
+164
+00:07:43,480 --> 00:07:44,870
+Los pasos, en orden.
+
+165
+00:07:44,920 --> 00:07:47,700
+Una decisión clara para los
+casos que la gente confunde.
+
+166
+00:07:47,750 --> 00:07:49,430
+Dos o tres ejemplos.
+
+167
+00:07:49,480 --> 00:07:51,890
+Al lado, herramientas con notas claras.
+
+168
+00:07:51,940 --> 00:07:54,700
+Luego pruébala en tus propias
+tareas, más de una vez.
+
+169
+00:07:54,750 --> 00:07:58,190
+Y para todo lo serio, añade un
+candado fuera de la tarjeta.
+
+170
+00:07:58,380 --> 00:08:00,090
+Te dejo una pregunta.
+
+171
+00:08:00,140 --> 00:08:02,510
+Una tienda le da a su IA esta regla:
+
+172
+00:08:02,560 --> 00:08:05,060
+dales a los buenos clientes
+un buen descuento.
+
+173
+00:08:05,110 --> 00:08:08,980
+¿Qué tendría que preguntarte un
+colega nuevo antes de poder seguirla?
+
+174
+00:08:11,800 --> 00:08:15,340
+La próxima vez: ¿y si las
+reglas llenan cien páginas?
+
+175
+00:08:15,390 --> 00:08:19,360
+Las pasamos a un estante y dejamos
+en la mesa solo las portadas.

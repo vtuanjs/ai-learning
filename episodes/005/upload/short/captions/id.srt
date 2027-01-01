@@ -1,0 +1,81 @@
+1
+00:00:00,190 --> 00:00:03,470
+Dalam uji ini, halaman yang
+tepat mengalahkan semua halaman.
+
+2
+00:00:03,590 --> 00:00:08,140
+Pada Maret 2026, para peneliti
+menerbitkan uji dengan bank rekaan.
+
+3
+00:00:08,190 --> 00:00:12,490
+Ada 97 tugas, dirancang supaya dokumen
+milik bank itu memang dibutuhkan.
+
+4
+00:00:12,540 --> 00:00:14,570
+Bank itu punya sekitar tujuh ratus.
+
+5
+00:00:14,620 --> 00:00:17,310
+Modelnya GPT 5.2.
+
+6
+00:00:17,360 --> 00:00:19,350
+Pertama, dia tidak diberi dokumen.
+
+7
+00:00:19,400 --> 00:00:21,920
+Dia menyelesaikan sekitar
+satu persen tugas.
+
+8
+00:00:21,970 --> 00:00:24,800
+Lalu, ketujuh ratus dokumen
+ditaruh di meja sekaligus.
+
+9
+00:00:24,850 --> 00:00:26,140
+Sekitar dua belas persen.
+
+10
+00:00:26,190 --> 00:00:30,300
+Halaman yang tepat juga ada di tumpukan itu,
+terkubur di bawah ratusan lainnya.
+
+11
+00:00:30,350 --> 00:00:34,360
+Kemudian, hanya halaman yang dibutuhkan
+tiap tugas, dipilihkan para peneliti.
+
+12
+00:00:34,410 --> 00:00:35,990
+Sekitar 33 persen.
+
+13
+00:00:36,110 --> 00:00:40,400
+Dengan halaman itu pun, GPT 5.2
+gagal di sebagian besar tugas.
+
+14
+00:00:40,470 --> 00:00:42,390
+Model sama. Tugas sama.
+
+15
+00:00:42,440 --> 00:00:44,100
+Cuma mejanya yang berubah.
+
+16
+00:00:44,150 --> 00:00:45,535
+Modelnya juga penting.
+
+17
+00:00:45,585 --> 00:00:48,405
+Tapi model yang lebih baru
+pun tidak kenal perusahaanmu.
+
+18
+00:00:48,455 --> 00:00:52,235
+Jadi, sebelum minta model yang
+lebih pintar, lihat dulu mejanya.

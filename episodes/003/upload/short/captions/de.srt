@@ -1,0 +1,63 @@
+1
+00:00:00,125 --> 00:00:04,785
+Ein echtes Team verbessert sein Ergebnis in einer
+schweren Prüfung, ohne das Modell zu wechseln.
+
+2
+00:00:05,055 --> 00:00:06,845
+Dieser Papagei ist das Modell.
+
+3
+00:00:07,015 --> 00:00:09,615
+Ihr Agent arbeitet selbstständig
+an einem Computer.
+
+4
+00:00:09,665 --> 00:00:14,595
+Sie gaben ihm eine öffentliche Prüfung mit 89
+Aufgaben, von Programmreparatur bis Biologie.
+
+5
+00:00:14,815 --> 00:00:17,905
+Das erste Ergebnis: 52,8 Prozent.
+
+6
+00:00:18,155 --> 00:00:22,585
+Manchmal las er seine eigene Arbeit,
+fand sie in Ordnung und hörte auf.
+
+7
+00:00:22,855 --> 00:00:25,695
+Aber die eigene Arbeit
+lesen ist kein Test.
+
+8
+00:00:26,115 --> 00:00:28,305
+Die Werkstatt ist normale Software.
+
+9
+00:00:28,475 --> 00:00:33,335
+Sagt der Papagei, er sei fertig, hält die
+Werkstatt ihn auf und erinnert ihn ans Testen.
+
+10
+00:00:34,005 --> 00:00:38,645
+Nach mehreren Runden Verbesserungen machte
+derselbe Papagei dieselbe Prüfung noch einmal.
+
+11
+00:00:38,695 --> 00:00:40,805
+66,5 Prozent.
+
+12
+00:00:41,270 --> 00:00:46,500
+LangChain ist eine einzelne Firma, die ihren eigenen
+Agenten testet und an einer Prüfung verbessert.
+
+13
+00:00:46,920 --> 00:00:48,460
+Keiner änderte den Papagei.
+
+14
+00:00:48,510 --> 00:00:50,830
+Sie änderten den Ort, an dem er arbeitet.

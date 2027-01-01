@@ -1,0 +1,81 @@
+1
+00:00:00,190 --> 00:00:03,470
+In this test, the right
+pages beat all the pages.
+
+2
+00:00:03,590 --> 00:00:08,140
+In March twenty twenty six, researchers
+published a test with a pretend bank.
+
+3
+00:00:08,190 --> 00:00:12,490
+There are ninety seven tasks, built so
+that you need the bank's own documents.
+
+4
+00:00:12,540 --> 00:00:14,570
+The bank has about seven hundred.
+
+5
+00:00:14,620 --> 00:00:17,310
+The model is GPT 5.2.
+
+6
+00:00:17,360 --> 00:00:19,350
+First, it gets no documents.
+
+7
+00:00:19,400 --> 00:00:21,920
+It completes about one
+percent of the tasks.
+
+8
+00:00:21,970 --> 00:00:24,800
+Next, all seven hundred
+go on the desk at once.
+
+9
+00:00:24,850 --> 00:00:26,140
+About twelve percent.
+
+10
+00:00:26,190 --> 00:00:30,300
+The right pages were in that pile too,
+buried under hundreds of others.
+
+11
+00:00:30,350 --> 00:00:34,360
+Then, only the pages each task needs,
+picked by the researchers.
+
+12
+00:00:34,410 --> 00:00:35,990
+About thirty three percent.
+
+13
+00:00:36,110 --> 00:00:40,400
+Even with them, GPT 5.2
+failed most of the tasks.
+
+14
+00:00:40,470 --> 00:00:42,390
+Same model. Same tasks.
+
+15
+00:00:42,440 --> 00:00:44,100
+Only the desk changed.
+
+16
+00:00:44,150 --> 00:00:45,535
+The model matters too.
+
+17
+00:00:45,585 --> 00:00:48,405
+But even a newer model
+doesn't know your company.
+
+18
+00:00:48,455 --> 00:00:52,235
+So before you ask for a smarter
+model, look at the desk.

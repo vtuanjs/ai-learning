@@ -1,0 +1,81 @@
+1
+00:00:00,190 --> 00:00:03,470
+Dans ce test, donner les bonnes
+pages a fait mieux que tout donner.
+
+2
+00:00:03,590 --> 00:00:08,140
+En mars 2026, des chercheurs ont publié
+un test avec une banque fictive.
+
+3
+00:00:08,190 --> 00:00:12,490
+Il y a 97 tâches, conçues pour exiger
+les documents propres à la banque.
+
+4
+00:00:12,540 --> 00:00:14,570
+La banque en a environ sept cents.
+
+5
+00:00:14,620 --> 00:00:17,310
+Le modèle, c'est GPT 5.2.
+
+6
+00:00:17,360 --> 00:00:19,350
+D'abord, il ne reçoit aucun document.
+
+7
+00:00:19,400 --> 00:00:21,920
+Il réussit environ un
+pour cent des tâches.
+
+8
+00:00:21,970 --> 00:00:24,800
+Ensuite, les sept cents vont
+sur le bureau d'un coup.
+
+9
+00:00:24,850 --> 00:00:26,140
+Environ douze pour cent.
+
+10
+00:00:26,190 --> 00:00:30,300
+Les bonnes pages étaient dans cette pile aussi,
+enfouies sous des centaines d'autres.
+
+11
+00:00:30,350 --> 00:00:34,360
+Puis, seulement les pages utiles à chaque
+tâche, choisies par les chercheurs.
+
+12
+00:00:34,410 --> 00:00:35,990
+Environ 33 pour cent.
+
+13
+00:00:36,110 --> 00:00:40,400
+Même avec elles, GPT 5.2 a
+raté la plupart des tâches.
+
+14
+00:00:40,470 --> 00:00:42,390
+Même modèle. Mêmes tâches.
+
+15
+00:00:42,440 --> 00:00:44,100
+Seul le bureau a changé.
+
+16
+00:00:44,150 --> 00:00:45,535
+Le modèle compte aussi.
+
+17
+00:00:45,585 --> 00:00:48,405
+Mais même un modèle plus récent
+ne connaît pas ton entreprise.
+
+18
+00:00:48,455 --> 00:00:52,235
+Alors, avant de demander un modèle
+plus malin, regarde le bureau.

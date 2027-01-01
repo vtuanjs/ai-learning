@@ -1,0 +1,86 @@
+1
+00:00:00,190 --> 00:00:04,190
+Change une carte, et toutes les plaquettes à
+partir de là, vers le haut, sont refaites.
+
+2
+00:00:04,240 --> 00:00:05,800
+Au-dessus, un client demande :
+
+3
+00:00:05,850 --> 00:00:07,650
+je peux parler à quelqu'un maintenant ?
+
+4
+00:00:07,700 --> 00:00:10,120
+Pour répondre, le perroquet
+a besoin de l'heure.
+
+5
+00:00:10,170 --> 00:00:13,440
+Alors un développeur glisse une
+carte de plus sous la pile.
+
+6
+00:00:13,490 --> 00:00:15,320
+Le perroquet lit de bas en haut.
+
+7
+00:00:15,370 --> 00:00:19,250
+Chaque carte reçoit une plaquette, faite
+en regardant tout ce qui est en dessous.
+
+8
+00:00:19,300 --> 00:00:22,340
+Ensuite, les règles. Ouvert de 9 h à 17 h.
+
+9
+00:00:22,390 --> 00:00:25,580
+Le perroquet regarde l'horloge,
+plus bas, et relie les deux.
+
+10
+00:00:25,630 --> 00:00:28,060
+Cette plaquette dit : ouvert en ce moment.
+
+11
+00:00:28,110 --> 00:00:29,970
+Les plaquettes demandent du travail.
+
+12
+00:00:30,020 --> 00:00:33,010
+Une minute plus tard,
+toute la pile est renvoyée.
+
+13
+00:00:33,060 --> 00:00:36,950
+Mais si les cartes sont identiques,
+leurs anciennes plaquettes peuvent revenir.
+
+14
+00:00:37,000 --> 00:00:41,130
+L'horloge dit maintenant 14 h 06,
+donc son ancienne plaquette part.
+
+15
+00:00:41,180 --> 00:00:44,000
+Mais celle des règles a été faite
+en regardant l'ancienne heure.
+
+16
+00:00:44,050 --> 00:00:45,630
+Donc elle part aussi.
+
+17
+00:00:46,300 --> 00:00:49,180
+Voilà pourquoi une seule
+ligne peut coûter si cher.
+
+18
+00:00:49,230 --> 00:00:51,840
+Tu paies tout ce qui est empilé dessus.
+
+19
+00:00:51,910 --> 00:00:55,340
+Alors ne touche pas au bas,
+et mets l'horloge au-dessus.

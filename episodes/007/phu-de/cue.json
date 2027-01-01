@@ -1,0 +1,1058 @@
+[
+ {
+  "so": 1,
+  "tu": 0,
+  "den": 2.92,
+  "en": "In this lesson, we look at one small line of text"
+ },
+ {
+  "so": 2,
+  "tu": 2.97,
+  "den": 6.62,
+  "en": "that can make an AI agent slower and more expensive."
+ },
+ {
+  "so": 3,
+  "tu": 6.76,
+  "den": 9.88,
+  "en": "All it does is tell the agent what time it is."
+ },
+ {
+  "so": 4,
+  "tu": 9.93,
+  "den": 14.66,
+  "en": "First, we see how a model reads, and which part of that work can be saved."
+ },
+ {
+  "so": 5,
+  "tu": 14.71,
+  "den": 18.94,
+  "en": "Then we change that one line, and watch how much is lost."
+ },
+ {
+  "so": 6,
+  "tu": 18.99,
+  "den": 20.97,
+  "en": "After that, a real test."
+ },
+ {
+  "so": 7,
+  "tu": 21.02,
+  "den": 23.02,
+  "en": "You get to guess the result."
+ },
+ {
+  "so": 8,
+  "tu": 23.54,
+  "den": 26.62,
+  "en": "A shop has an AI agent that answers its customers."
+ },
+ {
+  "so": 9,
+  "tu": 26.67,
+  "den": 28.14,
+  "en": "The parrot is the model."
+ },
+ {
+  "so": 10,
+  "tu": 28.19,
+  "den": 31.77,
+  "en": "Apart from its training, the cards on the desk are all it has."
+ },
+ {
+  "so": 11,
+  "tu": 31.82,
+  "den": 33.74,
+  "en": "At the bottom, the shop's rules."
+ },
+ {
+  "so": 12,
+  "tu": 33.79,
+  "den": 35.91,
+  "en": "Support is open from nine to five."
+ },
+ {
+  "so": 13,
+  "tu": 35.96,
+  "den": 37.64,
+  "en": "Then a list of tools."
+ },
+ {
+  "so": 14,
+  "tu": 37.69,
+  "den": 39.25,
+  "en": "On top, a customer asks:"
+ },
+ {
+  "so": 15,
+  "tu": 39.3,
+  "den": 41.33,
+  "en": "can I talk to someone now?"
+ },
+ {
+  "so": 16,
+  "tu": 41.39,
+  "den": 43.81,
+  "en": "To answer that, the parrot needs the time."
+ },
+ {
+  "so": 17,
+  "tu": 43.86,
+  "den": 47.09,
+  "en": "So a developer slides one more card under the stack."
+ },
+ {
+  "so": 18,
+  "tu": 47.14,
+  "den": 49.47,
+  "en": "Current time: five past two."
+ },
+ {
+  "so": 19,
+  "tu": 49.58,
+  "den": 53.09,
+  "en": "Every time the agent needs the model, the whole stack goes in again."
+ },
+ {
+  "so": 20,
+  "tu": 53.14,
+  "den": 54.67,
+  "en": "That is one call."
+ },
+ {
+  "so": 21,
+  "tu": 54.72,
+  "den": 57.34,
+  "en": "And in every call, the clock card is new."
+ },
+ {
+  "so": 22,
+  "tu": 57.39,
+  "den": 60.6,
+  "en": "One card changes. The three above it stay the same."
+ },
+ {
+  "so": 23,
+  "tu": 60.65,
+  "den": 62.99,
+  "en": "So how much work has to be done again?"
+ },
+ {
+  "so": 24,
+  "tu": 64.25,
+  "den": 66.27,
+  "en": "The parrot reads from the bottom up."
+ },
+ {
+  "so": 25,
+  "tu": 66.32,
+  "den": 69.27,
+  "en": "For every card, it makes a small clay tag."
+ },
+ {
+  "so": 26,
+  "tu": 69.4,
+  "den": 70.63,
+  "en": "First, the clock."
+ },
+ {
+  "so": 27,
+  "tu": 70.68,
+  "den": 73.33,
+  "en": "The tag says: it is five past two."
+ },
+ {
+  "so": 28,
+  "tu": 73.39,
+  "den": 76.56,
+  "en": "Next, the rules. Open from nine to five."
+ },
+ {
+  "so": 29,
+  "tu": 76.61,
+  "den": 79.89,
+  "en": "The parrot looks back down at the clock, and puts the two together."
+ },
+ {
+  "so": 30,
+  "tu": 79.94,
+  "den": 82.55,
+  "en": "This tag says: open right now."
+ },
+ {
+  "so": 31,
+  "tu": 82.62,
+  "den": 83.94,
+  "en": "Look at that tag again."
+ },
+ {
+  "so": 32,
+  "tu": 83.99,
+  "den": 87.95,
+  "en": "It belongs to the rules, but the time is already baked into it."
+ },
+ {
+  "so": 33,
+  "tu": 88.64,
+  "den": 92.35,
+  "en": "Then the question. The parrot looks back at every tag below."
+ },
+ {
+  "so": 34,
+  "tu": 92.4,
+  "den": 95.88,
+  "en": "It takes a lot from the rules, and only a little from the others."
+ },
+ {
+  "so": 35,
+  "tu": 95.94,
+  "den": 98.55,
+  "en": "This looking back is called attention."
+ },
+ {
+  "so": 36,
+  "tu": 98.75,
+  "den": 100.6,
+  "en": "Each tag has two halves."
+ },
+ {
+  "so": 37,
+  "tu": 100.65,
+  "den": 103.62,
+  "en": "The key says what the tag is about, so it can be found."
+ },
+ {
+  "so": 38,
+  "tu": 103.67,
+  "den": 106.2,
+  "en": "The value is what there is to take from it."
+ },
+ {
+  "so": 39,
+  "tu": 106.25,
+  "den": 109.91,
+  "en": "So every tag is made by looking down. Never up."
+ },
+ {
+  "so": 40,
+  "tu": 110.55,
+  "den": 112.22,
+  "en": "Making tags takes work."
+ },
+ {
+  "so": 41,
+  "tu": 112.27,
+  "den": 115.46,
+  "en": "So the service that runs the model keeps them, in a tray."
+ },
+ {
+  "so": 42,
+  "tu": 115.54,
+  "den": 118.31,
+  "en": "First, the tray helps inside one answer."
+ },
+ {
+  "so": 43,
+  "tu": 118.36,
+  "den": 121.78,
+  "en": "The parrot reads and writes in small pieces, called tokens."
+ },
+ {
+  "so": 44,
+  "tu": 121.83,
+  "den": 125.48,
+  "en": "For each new piece it writes, it looks back at all the tags."
+ },
+ {
+  "so": 45,
+  "tu": 125.53,
+  "den": 129.24,
+  "en": "Without the tray, it would make every tag again, for every piece."
+ },
+ {
+  "so": 46,
+  "tu": 129.29,
+  "den": 132.59,
+  "en": "With the tray, it makes only one new tag each time."
+ },
+ {
+  "so": 47,
+  "tu": 132.64,
+  "den": 134.78,
+  "en": "Keys and values, saved in a tray."
+ },
+ {
+  "so": 48,
+  "tu": 134.83,
+  "den": 136.81,
+  "en": "That is the KV cache."
+ },
+ {
+  "so": 49,
+  "tu": 140,
+  "den": 142.24,
+  "en": "The tray can also help in the next call."
+ },
+ {
+  "so": 50,
+  "tu": 142.29,
+  "den": 144.02,
+  "en": "The whole stack arrives again."
+ },
+ {
+  "so": 51,
+  "tu": 144.07,
+  "den": 147.97,
+  "en": "But if the cards are exactly the same, their old tags can go back on."
+ },
+ {
+  "so": 52,
+  "tu": 148.02,
+  "den": 150.8,
+  "en": "Only the new cards on top need new tags."
+ },
+ {
+  "so": 53,
+  "tu": 150.85,
+  "den": 153.35,
+  "en": "This is usually called prompt caching."
+ },
+ {
+  "so": 54,
+  "tu": 153.4,
+  "den": 155.07,
+  "en": "The tray is not a memory."
+ },
+ {
+  "so": 55,
+  "tu": 155.12,
+  "den": 157.2,
+  "en": "The parrot still gets every card."
+ },
+ {
+  "so": 56,
+  "tu": 157.25,
+  "den": 159.92,
+  "en": "It just skips work that was already done."
+ },
+ {
+  "so": 57,
+  "tu": 160.24,
+  "den": 161.4,
+  "en": "Back to our shop."
+ },
+ {
+  "so": 58,
+  "tu": 161.45,
+  "den": 164.43,
+  "en": "One minute later, the whole stack goes in again."
+ },
+ {
+  "so": 59,
+  "tu": 164.48,
+  "den": 168.79,
+  "en": "The clock now says six past two, so its old tag goes."
+ },
+ {
+  "so": 60,
+  "tu": 168.87,
+  "den": 171.69,
+  "en": "But the rules tag was made by looking at the old clock."
+ },
+ {
+  "so": 61,
+  "tu": 171.74,
+  "den": 173.41,
+  "en": "So it goes too."
+ },
+ {
+  "so": 62,
+  "tu": 173.46,
+  "den": 175.36,
+  "en": "The tools. The question."
+ },
+ {
+  "so": 63,
+  "tu": 175.41,
+  "den": 178.92,
+  "en": "Every tag above the clock was made with the old time below it."
+ },
+ {
+  "so": 64,
+  "tu": 178.97,
+  "den": 180.26,
+  "en": "They all go."
+ },
+ {
+  "so": 65,
+  "tu": 180.31,
+  "den": 181.25,
+  "en": "But wait."
+ },
+ {
+  "so": 66,
+  "tu": 181.55,
+  "den": 183.95,
+  "en": "At six past two, the shop is still open."
+ },
+ {
+  "so": 67,
+  "tu": 184,
+  "den": 185.75,
+  "en": "That tag was still right."
+ },
+ {
+  "so": 68,
+  "tu": 185.8,
+  "den": 187.61,
+  "en": "True. But nothing checks that."
+ },
+ {
+  "so": 69,
+  "tu": 187.66,
+  "den": 191.11,
+  "en": "And at one minute past five, the same tag would be wrong."
+ },
+ {
+  "so": 70,
+  "tu": 191.96,
+  "den": 194.04,
+  "en": "So the rule is strict."
+ },
+ {
+  "so": 71,
+  "tu": 194.82,
+  "den": 197.33,
+  "en": "Below the first difference, tags can stay."
+ },
+ {
+  "so": 72,
+  "tu": 197.38,
+  "den": 199.91,
+  "en": "From there up, they are all made again."
+ },
+ {
+  "so": 73,
+  "tu": 200.81,
+  "den": 203.73,
+  "en": "And the answer can't start until that is done."
+ },
+ {
+  "so": 74,
+  "tu": 203.78,
+  "den": 206.49,
+  "en": "That is why one line can cost so much."
+ },
+ {
+  "so": 75,
+  "tu": 206.54,
+  "den": 207.89,
+  "en": "You don't pay for the line."
+ },
+ {
+  "so": 76,
+  "tu": 207.94,
+  "den": 210.65,
+  "en": "You pay for everything stacked on top of it."
+ },
+ {
+  "so": 77,
+  "tu": 211.4,
+  "den": 213.24,
+  "en": "And a difference can be tiny."
+ },
+ {
+  "so": 78,
+  "tu": 213.29,
+  "den": 217.72,
+  "en": "The cards are joined into one long strip of text, always in the same format."
+ },
+ {
+  "so": 79,
+  "tu": 217.77,
+  "den": 220.22,
+  "en": "One extra space may be enough."
+ },
+ {
+  "so": 80,
+  "tu": 222.12,
+  "den": 225.4,
+  "en": "Now a real test, from the book behind this series:"
+ },
+ {
+  "so": 81,
+  "tu": 225.45,
+  "den": 228.28,
+  "en": "AI Agents in Depth, by Bojie Li."
+ },
+ {
+  "so": 82,
+  "tu": 228.33,
+  "den": 232.16,
+  "en": "The model is Kimi K2.6. The job is small."
+ },
+ {
+  "so": 83,
+  "tu": 232.21,
+  "den": 234.81,
+  "en": "Find the code files in a folder, read two of them,"
+ },
+ {
+  "so": 84,
+  "tu": 234.86,
+  "den": 237.2,
+  "en": "and sum them up in three sentences."
+ },
+ {
+  "so": 85,
+  "tu": 237.33,
+  "den": 240.44,
+  "en": "In version one, nothing at the bottom ever changes."
+ },
+ {
+  "so": 86,
+  "tu": 240.49,
+  "den": 242.83,
+  "en": "It took three calls. The service reported"
+ },
+ {
+  "so": 87,
+  "tu": 242.88,
+  "den": 246.88,
+  "en": "that saved tags were reused for seven hundred sixty-eight tokens."
+ },
+ {
+  "so": 88,
+  "tu": 246.93,
+  "den": 249.35,
+  "en": "The rest of the text was mostly the two files."
+ },
+ {
+  "so": 89,
+  "tu": 249.4,
+  "den": 251.61,
+  "en": "They only arrived for the last call."
+ },
+ {
+  "so": 90,
+  "tu": 251.84,
+  "den": 254.24,
+  "en": "Version two has the same three tools."
+ },
+ {
+  "so": 91,
+  "tu": 254.29,
+  "den": 256.05,
+  "en": "Same names, same words."
+ },
+ {
+  "so": 92,
+  "tu": 256.1,
+  "den": 259.14,
+  "en": "But before every call, their order is shuffled."
+ },
+ {
+  "so": 93,
+  "tu": 259.19,
+  "den": 262.76,
+  "en": "In this model's format, the tool list sits at the very bottom."
+ },
+ {
+  "so": 94,
+  "tu": 262.81,
+  "den": 265.16,
+  "en": "So what happens to seven hundred sixty-eight?"
+ },
+ {
+  "so": 95,
+  "tu": 265.21,
+  "den": 268.17,
+  "en": "Does it drop a little, or a lot? Take a guess."
+ },
+ {
+  "so": 96,
+  "tu": 270.77,
+  "den": 272.99,
+  "en": "Two hundred fifty-six."
+ },
+ {
+  "so": 97,
+  "tu": 273.46,
+  "den": 275.11,
+  "en": "Only a third is left."
+ },
+ {
+  "so": 98,
+  "tu": 275.16,
+  "den": 277.21,
+  "en": "To you, it is the same toolbox."
+ },
+ {
+  "so": 99,
+  "tu": 277.26,
+  "den": 279.52,
+  "en": "To the tray, it is a different stack."
+ },
+ {
+  "so": 100,
+  "tu": 279.57,
+  "den": 282.2,
+  "en": "Why not zero? The results file doesn't say."
+ },
+ {
+  "so": 101,
+  "tu": 282.25,
+  "den": 285.87,
+  "en": "But with only three tools, an old order may have come up again."
+ },
+ {
+  "so": 102,
+  "tu": 285.92,
+  "den": 289.14,
+  "en": "Another version had a clock, above the tools and the rules."
+ },
+ {
+  "so": 103,
+  "tu": 289.19,
+  "den": 291.62,
+  "en": "Its total came out the same as version one."
+ },
+ {
+  "so": 104,
+  "tu": 291.67,
+  "den": 294.33,
+  "en": "But that number can't tell us if a clock is harmless."
+ },
+ {
+  "so": 105,
+  "tu": 294.38,
+  "den": 296.91,
+  "en": "The clock version ran right after version one."
+ },
+ {
+  "so": 106,
+  "tu": 296.96,
+  "den": 298.72,
+  "en": "So it may have had extra help:"
+ },
+ {
+  "so": 107,
+  "tu": 298.77,
+  "den": 301.44,
+  "en": "tags that version one left in the tray."
+ },
+ {
+  "so": 108,
+  "tu": 301.49,
+  "den": 303.63,
+  "en": "Version two's drop has a catch too."
+ },
+ {
+  "so": 109,
+  "tu": 303.68,
+  "den": 306.45,
+  "en": "In version one, the card with the job stayed low."
+ },
+ {
+  "so": 110,
+  "tu": 306.5,
+  "den": 309.72,
+  "en": "In the other two, it went back on top before every call."
+ },
+ {
+  "so": 111,
+  "tu": 309.77,
+  "den": 312.57,
+  "en": "So the drop may not come from the shuffle alone."
+ },
+ {
+  "so": 112,
+  "tu": 312.62,
+  "den": 314.76,
+  "en": "And each version ran only once."
+ },
+ {
+  "so": 113,
+  "tu": 314.81,
+  "den": 317.57,
+  "en": "These numbers are examples, not a law."
+ },
+ {
+  "so": 114,
+  "tu": 318.09,
+  "den": 320.08,
+  "en": "Now imagine a long job."
+ },
+ {
+  "so": 115,
+  "tu": 320.13,
+  "den": 324.43,
+  "en": "Fifty calls, result after result, all stacked above a clock."
+ },
+ {
+  "so": 116,
+  "tu": 324.48,
+  "den": 327.46,
+  "en": "Every call, all their tags are made again."
+ },
+ {
+  "so": 117,
+  "tu": 327.51,
+  "den": 329.39,
+  "en": "So don't only ask what changes."
+ },
+ {
+  "so": 118,
+  "tu": 329.44,
+  "den": 331.63,
+  "en": "Ask how much sits above it."
+ },
+ {
+  "so": 119,
+  "tu": 332.45,
+  "den": 335.86,
+  "en": "Now the bill for reading, as of December twenty twenty-six."
+ },
+ {
+  "so": 120,
+  "tu": 335.91,
+  "den": 338.4,
+  "en": "Writing the answer is charged separately."
+ },
+ {
+  "so": 121,
+  "tu": 338.45,
+  "den": 343.76,
+  "en": "On many Claude models, reusing saved tags costs one tenth of the normal price."
+ },
+ {
+  "so": 122,
+  "tu": 343.81,
+  "den": 347.03,
+  "en": "But saving them, the first time, costs a quarter more."
+ },
+ {
+  "so": 123,
+  "tu": 347.08,
+  "den": 349.89,
+  "en": "Say you send the same stack ten times in a row."
+ },
+ {
+  "so": 124,
+  "tu": 349.94,
+  "den": 354.25,
+  "en": "If the bottom never changes, you pay for about two stacks, not ten."
+ },
+ {
+  "so": 125,
+  "tu": 354.89,
+  "den": 356.5,
+  "en": "With a clock at the very bottom,"
+ },
+ {
+  "so": 126,
+  "tu": 356.55,
+  "den": 360.1,
+  "en": "you save new tags every time, and never get to use them."
+ },
+ {
+  "so": 127,
+  "tu": 360.15,
+  "den": 362.75,
+  "en": "That comes to twelve and a half stacks."
+ },
+ {
+  "so": 128,
+  "tu": 363.72,
+  "den": 366.65,
+  "en": "More than if nothing had been saved between calls."
+ },
+ {
+  "so": 129,
+  "tu": 366.7,
+  "den": 369.42,
+  "en": "OpenAI's newer models charge similarly."
+ },
+ {
+  "so": 130,
+  "tu": 369.72,
+  "den": 370.68,
+  "en": "Three habits."
+ },
+ {
+  "so": 131,
+  "tu": 370.73,
+  "den": 372.43,
+  "en": "One: freeze the bottom."
+ },
+ {
+  "so": 132,
+  "tu": 372.48,
+  "den": 375.95,
+  "en": "Rules and tools keep the same words, in the same order."
+ },
+ {
+  "so": 133,
+  "tu": 376,
+  "den": 378.68,
+  "en": "Two: whatever changes goes on top."
+ },
+ {
+  "so": 134,
+  "tu": 378.73,
+  "den": 380.79,
+  "en": "The time, a balance, a count:"
+ },
+ {
+  "so": 135,
+  "tu": 380.84,
+  "den": 382.98,
+  "en": "each update is a new card."
+ },
+ {
+  "so": 136,
+  "tu": 383.03,
+  "den": 385.26,
+  "en": "And the old clock card? Leave it alone."
+ },
+ {
+  "so": 137,
+  "tu": 385.31,
+  "den": 389.73,
+  "en": "The new card says when it was true, so the parrot can tell which one to use."
+ },
+ {
+  "so": 138,
+  "tu": 389.78,
+  "den": 390.49,
+  "en": "Three:"
+ },
+ {
+  "so": 139,
+  "tu": 390.54,
+  "den": 394.18,
+  "en": "keep the standard format, and label every card correctly."
+ },
+ {
+  "so": 140,
+  "tu": 394.23,
+  "den": 396.36,
+  "en": "Labels matter for more than the tray."
+ },
+ {
+  "so": 141,
+  "tu": 396.41,
+  "den": 400.49,
+  "en": "The model's own notes, its thinking, can be cards on the desk too."
+ },
+ {
+  "so": 142,
+  "tu": 400.54,
+  "den": 403.89,
+  "en": "In some models, a new question clears older notes away."
+ },
+ {
+  "so": 143,
+  "tu": 403.94,
+  "den": 407.12,
+  "en": "So if a tool result is wrongly labeled as a user message,"
+ },
+ {
+  "so": 144,
+  "tu": 407.17,
+  "den": 410.29,
+  "en": "the parrot may lose those notes halfway through the job."
+ },
+ {
+  "so": 145,
+  "tu": 410.34,
+  "den": 414.19,
+  "en": "On some newer Claude models, the notes are tied to everything below them."
+ },
+ {
+  "so": 146,
+  "tu": 414.24,
+  "den": 417.48,
+  "en": "Change the bottom, and the next call can fail with an error."
+ },
+ {
+  "so": 147,
+  "tu": 417.73,
+  "den": 421.39,
+  "en": "In a large system, many chats can share the same bottom cards."
+ },
+ {
+  "so": 148,
+  "tu": 421.44,
+  "den": 425.23,
+  "en": "But put three settings there, like the language, with two choices each."
+ },
+ {
+  "so": 149,
+  "tu": 425.28,
+  "den": 427.85,
+  "en": "You can end up with eight different stacks."
+ },
+ {
+  "so": 150,
+  "tu": 428.54,
+  "den": 430.67,
+  "en": "So move those settings up too."
+ },
+ {
+  "so": 151,
+  "tu": 430.72,
+  "den": 432.61,
+  "en": "And if something still breaks the stack?"
+ },
+ {
+  "so": 152,
+  "tu": 432.66,
+  "den": 437.38,
+  "en": "One service can now compare two calls, and name the first thing that changed."
+ },
+ {
+  "so": 153,
+  "tu": 438.27,
+  "den": 440.35,
+  "en": "Now, what the clay hides."
+ },
+ {
+  "so": 154,
+  "tu": 440.4,
+  "den": 442.52,
+  "en": "Real tags have no words on them."
+ },
+ {
+  "so": 155,
+  "tu": 442.57,
+  "den": 447.18,
+  "en": "They are long lists of numbers, made for every token, not for every card."
+ },
+ {
+  "so": 156,
+  "tu": 447.23,
+  "den": 449.76,
+  "en": "A tray doesn't make a long stack free."
+ },
+ {
+  "so": 157,
+  "tu": 449.81,
+  "den": 453.09,
+  "en": "Every new token still looks back at all the tags."
+ },
+ {
+  "so": 158,
+  "tu": 453.14,
+  "den": 457.89,
+  "en": "Tags are only kept for a while, and a very short stack may not be saved at all."
+ },
+ {
+  "so": 159,
+  "tu": 457.94,
+  "den": 459.89,
+  "en": "And cheap is not the goal."
+ },
+ {
+  "so": 160,
+  "tu": 459.94,
+  "den": 462.85,
+  "en": "Throw old cards away, and the stack gets short."
+ },
+ {
+  "so": 161,
+  "tu": 462.9,
+  "den": 465.86,
+  "en": "But the parrot may lose a fact it still needs."
+ },
+ {
+  "so": 162,
+  "tu": 466.2,
+  "den": 468.2,
+  "en": "Once more, from an empty desk."
+ },
+ {
+  "so": 163,
+  "tu": 468.25,
+  "den": 470.08,
+  "en": "The parrot reads from the bottom up."
+ },
+ {
+  "so": 164,
+  "tu": 470.13,
+  "den": 474.19,
+  "en": "Every card gets a tag, made by looking at everything below."
+ },
+ {
+  "so": 165,
+  "tu": 474.28,
+  "den": 475.81,
+  "en": "The tags are saved."
+ },
+ {
+  "so": 166,
+  "tu": 475.86,
+  "den": 478.73,
+  "en": "Next call, same cards, same tags."
+ },
+ {
+  "so": 167,
+  "tu": 478.78,
+  "den": 480.51,
+  "en": "Only the top is new."
+ },
+ {
+  "so": 168,
+  "tu": 480.56,
+  "den": 484.63,
+  "en": "Change one card, and every tag from there up is made again."
+ },
+ {
+  "so": 169,
+  "tu": 484.68,
+  "den": 488.21,
+  "en": "So keep the bottom still, and put the clock on top."
+ },
+ {
+  "so": 170,
+  "tu": 489.19,
+  "den": 491.1,
+  "en": "One question to take with you."
+ },
+ {
+  "so": 171,
+  "tu": 491.15,
+  "den": 493.86,
+  "en": "The agent also needs the customer's store credit,"
+ },
+ {
+  "so": 172,
+  "tu": 493.91,
+  "den": 496.38,
+  "en": "a number that changes during the chat."
+ },
+ {
+  "so": 173,
+  "tu": 496.43,
+  "den": 498.06,
+  "en": "Where do you put that card?"
+ },
+ {
+  "so": 174,
+  "tu": 498.11,
+  "den": 501.36,
+  "en": "When the number changes, what happens to the old one?"
+ },
+ {
+  "so": 175,
+  "tu": 504.25,
+  "den": 507.25,
+  "en": "Next time, we pick up the card we just froze."
+ },
+ {
+  "so": 176,
+  "tu": 507.3,
+  "den": 510.76,
+  "en": "How do you write rules that an AI can really follow?"
+ }
+]

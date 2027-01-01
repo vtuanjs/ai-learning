@@ -1,0 +1,85 @@
+1
+00:00:00,190 --> 00:00:04,190
+Change one card, and every tag
+from there up is made again.
+
+2
+00:00:04,240 --> 00:00:05,800
+On top, a customer asks:
+
+3
+00:00:05,850 --> 00:00:07,650
+can I talk to someone now?
+
+4
+00:00:07,700 --> 00:00:10,120
+To answer that, the parrot needs the time.
+
+5
+00:00:10,170 --> 00:00:13,440
+So a developer slides one
+more card under the stack.
+
+6
+00:00:13,490 --> 00:00:15,320
+The parrot reads from the bottom up.
+
+7
+00:00:15,370 --> 00:00:19,250
+Every card gets a tag, made by
+looking at everything below.
+
+8
+00:00:19,300 --> 00:00:22,340
+Next, the rules. Open from nine to five.
+
+9
+00:00:22,390 --> 00:00:25,580
+The parrot looks back down at the
+clock, and puts the two together.
+
+10
+00:00:25,630 --> 00:00:28,060
+This tag says: open right now.
+
+11
+00:00:28,110 --> 00:00:29,970
+Making tags takes work.
+
+12
+00:00:30,020 --> 00:00:33,010
+One minute later,
+the whole stack goes in again.
+
+13
+00:00:33,060 --> 00:00:36,950
+But if the cards are exactly the same,
+their old tags can go back on.
+
+14
+00:00:37,000 --> 00:00:41,130
+The clock now says six past
+two, so its old tag goes.
+
+15
+00:00:41,180 --> 00:00:44,000
+But the rules tag was made
+by looking at the old clock.
+
+16
+00:00:44,050 --> 00:00:45,630
+So it goes too.
+
+17
+00:00:46,300 --> 00:00:49,180
+That is why one line can cost so much.
+
+18
+00:00:49,230 --> 00:00:51,840
+You pay for everything
+stacked on top of it.
+
+19
+00:00:51,910 --> 00:00:55,340
+So keep the bottom still,
+and put the clock on top.

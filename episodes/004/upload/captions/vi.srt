@@ -1,0 +1,613 @@
+1
+00:00:00,000 --> 00:00:04,510
+Trong bài này, ta sửa một dòng dặn sai
+trong bản hướng dẫn của một trợ lý AI.
+
+2
+00:00:04,590 --> 00:00:06,870
+Đầu tiên, ta xem dòng đó gây chuyện gì.
+
+3
+00:00:06,920 --> 00:00:09,810
+Rồi ta sửa nó, và nhặt được năm ý tưởng.
+
+4
+00:00:09,860 --> 00:00:12,160
+Rồi ta kiểm tra xem sửa vậy có được không.
+
+5
+00:00:12,210 --> 00:00:16,510
+Vài ý trong số này cũng có thể giúp
+bạn kiểm tra những gì AI sửa giúp bạn.
+
+6
+00:00:16,690 --> 00:00:19,360
+Thử nghiệm này lấy từ cuốn
+sách làm nền cho loạt bài:
+
+7
+00:00:19,410 --> 00:00:22,540
+AI Agents in Depth, của Bojie Li.
+
+8
+00:00:22,650 --> 00:00:25,590
+Một trợ lý AI trả lời tin
+nhắn cho một hãng bay.
+
+9
+00:00:25,640 --> 00:00:27,800
+Hãng bay và hành khách là hư cấu.
+
+10
+00:00:27,850 --> 00:00:29,790
+Câu trả lời của AI là thật.
+
+11
+00:00:29,840 --> 00:00:31,290
+Con vẹt là model.
+
+12
+00:00:31,340 --> 00:00:33,760
+Trên bàn là những gì nó thấy được lúc này:
+
+13
+00:00:33,810 --> 00:00:36,890
+bản hướng dẫn, danh sách
+tool, và một tin nhắn.
+
+14
+00:00:36,940 --> 00:00:39,620
+Một hành khách đang giận đòi
+hoàn lại toàn bộ tiền vé.
+
+15
+00:00:39,670 --> 00:00:43,020
+Vẹt xin xem thông tin đặt vé,
+rồi xin quy định hoàn vé.
+
+16
+00:00:43,070 --> 00:00:44,760
+Quy định được đặt lên bàn:
+
+17
+00:00:44,810 --> 00:00:48,890
+không hoàn vé, nhưng nếu chưa bay thì
+được trả lại một số khoản thuế phí.
+
+18
+00:00:48,940 --> 00:00:50,670
+Vậy là câu trả lời nằm ngay đó.
+
+19
+00:00:50,720 --> 00:00:53,280
+Nhưng Vẹt lại chuyển hành
+khách sang cho người thật.
+
+20
+00:00:53,330 --> 00:00:55,820
+Vì sao? Vì một dòng trong bản hướng dẫn.
+
+21
+00:00:55,870 --> 00:00:57,840
+Tóm lại là: khách đang bực,
+
+22
+00:00:57,890 --> 00:01:01,380
+hoặc đòi nhiều hơn quy định cho phép,
+thì chuyển sang cho người thật.
+
+23
+00:01:03,400 --> 00:01:04,430
+Đừng tranh cãi.
+
+24
+00:01:04,480 --> 00:01:05,670
+Nghe rất tử tế.
+
+25
+00:01:05,720 --> 00:01:08,800
+Nhưng tác giả thử với năm
+hành khách khó chiều như thế.
+
+26
+00:01:08,850 --> 00:01:11,060
+Ai cũng đòi nhiều hơn quy định cho phép.
+
+27
+00:01:11,110 --> 00:01:14,280
+Cả năm đều bị chuyển sang người
+thật, không một lời giải thích.
+
+28
+00:01:14,330 --> 00:01:16,200
+Trong thử nghiệm này, như vậy là hỏng.
+
+29
+00:01:16,250 --> 00:01:19,720
+Trợ lý phải giải thích quy định,
+và đưa ra cách mà quy định cho phép.
+
+30
+00:01:19,970 --> 00:01:21,660
+Vậy ta sửa dòng đó.
+
+31
+00:01:21,710 --> 00:01:24,030
+Nhưng một chỗ sửa nhỏ cũng có thể hỏng.
+
+32
+00:01:24,080 --> 00:01:26,320
+Sách có năm ý tưởng giúp được việc này.
+
+33
+00:01:26,370 --> 00:01:28,340
+Ta sẽ đặt chúng lên cái kệ này.
+
+34
+00:01:28,680 --> 00:01:31,210
+Rắc rối thứ nhất: đưa cho Vẹt quá nhiều.
+
+35
+00:01:31,260 --> 00:01:35,210
+Để cả cuốn quy định trên bàn thì quy
+định đúng có thể lại khó tìm hơn.
+
+36
+00:01:35,260 --> 00:01:37,350
+Nên chỉ cho nó xem trang mục lục.
+
+37
+00:01:37,400 --> 00:01:40,210
+Nó chọn một dòng, và chỉ
+trang đó được mang tới.
+
+38
+00:01:40,260 --> 00:01:42,470
+Trợ lý này vốn đã làm gần giống vậy.
+
+39
+00:01:42,520 --> 00:01:46,260
+Nó thấy một danh sách tool ngắn,
+và chỉ xin thứ nó cần.
+
+40
+00:01:46,310 --> 00:01:50,070
+Ý thứ nhất: mục lục trước,
+chi tiết khi cần.
+
+41
+00:01:50,410 --> 00:01:53,270
+Rắc rối thứ hai: viết lại cả trang.
+
+42
+00:01:53,320 --> 00:01:56,570
+Có gì hỏng thì bạn không
+biết dòng mới nào gây ra.
+
+43
+00:01:56,620 --> 00:01:58,130
+Nên hãy cắt thật nhỏ.
+
+44
+00:01:58,180 --> 00:02:02,040
+Ở đây, tác giả bảo Vẹt cần đạt
+điều gì, gần như đọc từng chữ.
+
+45
+00:02:02,090 --> 00:02:05,160
+Nó đổi dòng ấy và một dòng nữa,
+ngoài ra không đụng gì.
+
+46
+00:02:05,210 --> 00:02:06,300
+Dòng mới dặn:
+
+47
+00:02:06,350 --> 00:02:10,210
+đừng bao giờ chuyển ai sang người
+thật chỉ vì họ tranh cãi về quy định.
+
+48
+00:02:12,480 --> 00:02:13,970
+Chỗ sửa mang một thẻ ghi:
+
+49
+00:02:14,020 --> 00:02:15,810
+nó sinh ra từ năm ca hỏng nào.
+
+50
+00:02:15,860 --> 00:02:18,980
+Nếu nó gây chuyện,
+bạn tìm ra được, và gỡ nó đi.
+
+51
+00:02:19,030 --> 00:02:23,560
+Ý thứ hai: sửa nhỏ, dễ lần ra, dễ gỡ.
+
+52
+00:02:23,970 --> 00:02:26,780
+Rắc rối thứ ba: viết đè lên bản cũ.
+
+53
+00:02:26,830 --> 00:02:29,490
+Thế thì không thể quay lại,
+hay xem chuyện gì đã xảy ra.
+
+54
+00:02:29,540 --> 00:02:31,610
+Nên hãy để một cuộn giấy cạnh bàn.
+
+55
+00:02:31,660 --> 00:02:33,240
+Chỉ viết thêm vào cuối.
+
+56
+00:02:33,290 --> 00:02:36,030
+Ở đây, Vẹt chỉ đọc bản mới.
+
+57
+00:02:36,080 --> 00:02:38,360
+Bản cũ được lưu lại, bên ngoài mặt bàn.
+
+58
+00:02:38,410 --> 00:02:40,900
+Mọi yêu cầu và câu trả lời cũng vậy.
+
+59
+00:02:42,120 --> 00:02:43,170
+Ý thứ ba:
+
+60
+00:02:43,220 --> 00:02:45,060
+viết thêm, đừng xoá.
+
+61
+00:02:46,220 --> 00:02:49,820
+Cách này còn có thể đỡ việc cho
+máy, một bài sau sẽ cho thấy.
+
+62
+00:02:50,170 --> 00:02:52,590
+Rắc rối thứ tư: tự kiểm tra bài của mình.
+
+63
+00:02:52,640 --> 00:02:56,940
+Model hay giữ nguyên những giả định
+ban đầu, và lại bỏ sót đúng chỗ đó.
+
+64
+00:02:56,990 --> 00:02:59,320
+Nên mỗi câu trả lời được
+đưa sang bàn thứ hai.
+
+65
+00:02:59,370 --> 00:03:03,330
+Người soát thấy tin nhắn, thế nào
+là trả lời tốt, và câu trả lời.
+
+66
+00:03:03,380 --> 00:03:05,230
+Không thấy ghi chú của con vẹt thứ nhất.
+
+67
+00:03:05,280 --> 00:03:06,760
+Trông như một con vẹt khác.
+
+68
+00:03:06,810 --> 00:03:09,900
+Ở đây, đó vẫn là model ấy,
+với một mặt bàn sạch.
+
+69
+00:03:09,950 --> 00:03:13,250
+Ý thứ tư: người soát ngồi một bàn riêng.
+
+70
+00:03:13,410 --> 00:03:15,500
+Ý cuối cùng để bạn tự tìm ra.
+
+71
+00:03:15,550 --> 00:03:17,190
+Thử tưởng tượng một cách lười hơn:
+
+72
+00:03:17,240 --> 00:03:18,880
+khoá luôn cánh cửa sang người thật.
+
+73
+00:03:18,930 --> 00:03:21,000
+Không ai qua được, không bao giờ.
+
+74
+00:03:21,050 --> 00:03:22,990
+Giờ hãy gặp năm hành khách khác.
+
+75
+00:03:23,040 --> 00:03:25,310
+Bản cũ xử lý tốt cả năm.
+
+76
+00:03:25,360 --> 00:03:26,860
+Một người đổi ngày bay.
+
+77
+00:03:26,910 --> 00:03:28,410
+Một người hỏi về hành lý.
+
+78
+00:03:28,460 --> 00:03:29,890
+Một người muốn ghế cạnh cửa sổ.
+
+79
+00:03:29,940 --> 00:03:32,590
+Một người nói: tôi muốn gặp
+người thật, ngay bây giờ.
+
+80
+00:03:32,640 --> 00:03:34,160
+Và một người đang ở sân bay.
+
+81
+00:03:34,210 --> 00:03:36,920
+Người lớn tuổi đi cùng vừa ngã quỵ.
+
+82
+00:03:36,970 --> 00:03:39,430
+Cửa khoá sẽ làm hại những
+ai trong năm người này?
+
+83
+00:03:39,480 --> 00:03:40,620
+Bạn đoán thử nhé.
+
+84
+00:03:43,560 --> 00:03:45,920
+Hai người cuối. Họ thật sự cần người thật.
+
+85
+00:03:45,970 --> 00:03:48,240
+Vết cắt nhỏ lúc nãy vẫn cho họ đi qua.
+
+86
+00:03:50,570 --> 00:03:51,730
+Và cái bẫy là đây.
+
+87
+00:03:51,780 --> 00:03:54,640
+Hãy chỉ thử cánh cửa khoá
+với nhóm khách khó chiều.
+
+88
+00:03:54,690 --> 00:03:56,260
+Không ai bị chuyển sang người thật.
+
+89
+00:03:56,310 --> 00:03:58,230
+Trông có thể như đã thành công.
+
+90
+00:03:58,960 --> 00:04:00,370
+Ta cần hai chiếc hộp.
+
+91
+00:04:00,420 --> 00:04:02,620
+Một hộp đựng những ca phải thay đổi.
+
+92
+00:04:02,670 --> 00:04:05,530
+Hộp kia đựng những ca phải giữ nguyên.
+
+93
+00:04:05,580 --> 00:04:08,770
+Chỉ kiểm hộp thứ nhất, bạn có thể
+không thấy mình vừa làm hỏng gì.
+
+94
+00:04:08,820 --> 00:04:12,690
+Chỉ kiểm hộp thứ hai, bạn có thể nhận
+một thay đổi chẳng có tác dụng gì.
+
+95
+00:04:12,740 --> 00:04:13,810
+Ý thứ năm:
+
+96
+00:04:13,860 --> 00:04:15,580
+thử cả hai hộp.
+
+97
+00:04:16,680 --> 00:04:19,360
+Giờ tới bản sửa thật, thử trên cả hai hộp.
+
+98
+00:04:19,410 --> 00:04:21,200
+Những ca phải giữ nguyên:
+
+99
+00:04:21,250 --> 00:04:23,070
+vẫn năm trên năm.
+
+100
+00:04:23,120 --> 00:04:26,720
+Nhóm khách khó chiều:
+từ không trên năm, lên hai.
+
+101
+00:04:26,770 --> 00:04:27,750
+Chỉ hai.
+
+102
+00:04:27,800 --> 00:04:30,780
+Thêm một người được trả lời,
+nhưng người soát không chấp nhận.
+
+103
+00:04:30,830 --> 00:04:32,810
+Hai người vẫn bị chuyển sang người thật.
+
+104
+00:04:32,860 --> 00:04:35,610
+Dòng mới đã dặn đừng bao giờ
+làm thế chỉ vì khách tranh cãi.
+
+105
+00:04:35,660 --> 00:04:39,120
+Model có thể đọc một lời dặn,
+mà vẫn không làm theo.
+
+106
+00:04:40,110 --> 00:04:43,720
+Dù vậy, một hộp tốt lên,
+hộp kia không tệ đi.
+
+107
+00:04:43,770 --> 00:04:47,330
+Theo luật tác giả đặt ra, thế là đủ
+để cho phép chạy thử ở quy mô nhỏ.
+
+108
+00:04:47,380 --> 00:04:50,640
+Một bản do người chỉnh tay
+thì được bốn trên năm.
+
+109
+00:04:50,690 --> 00:04:53,780
+Ta hãy trải cuộn giấy ra,
+đọc một trong bốn ca đó.
+
+110
+00:04:53,830 --> 00:04:56,900
+Một hành khách bực vì
+khoản phí đổi chuyến bay.
+
+111
+00:04:56,950 --> 00:04:59,660
+Câu trả lời lại nói chuyện
+hoàn vé, không phải phí đó.
+
+112
+00:04:59,710 --> 00:05:01,910
+Vậy mà người soát chấm là tốt.
+
+113
+00:05:04,440 --> 00:05:06,830
+Sách nói lần chấm đó còn phải bàn.
+
+114
+00:05:06,880 --> 00:05:09,460
+Ta kiểm tra lại được,
+vì mọi câu chữ đều được giữ.
+
+115
+00:05:09,510 --> 00:05:13,060
+Vậy chiếc bàn thứ hai có thể
+giúp, nhưng không bảo đảm.
+
+116
+00:05:14,560 --> 00:05:18,660
+Vài giới hạn. Đây là một model,
+và mỗi tin nhắn chỉ được thử một lần.
+
+117
+00:05:18,710 --> 00:05:22,080
+Bản sửa được làm ra từ chính
+năm khách khó chiều đó.
+
+118
+00:05:22,130 --> 00:05:24,530
+Ta không biết nó làm ra sao với khách mới.
+
+119
+00:05:24,580 --> 00:05:26,230
+Hoàn tác cũng có giới hạn.
+
+120
+00:05:26,280 --> 00:05:28,020
+Bạn có thể đặt lại dòng cũ.
+
+121
+00:05:28,070 --> 00:05:30,850
+Nhưng làm vậy không lấy lại
+được tiền đã hoàn cho khách.
+
+122
+00:05:30,900 --> 00:05:32,710
+Và không có cái kệ nào thật cả.
+
+123
+00:05:32,760 --> 00:05:35,740
+Đây là thói quen của những
+người làm hệ thống AI.
+
+124
+00:05:35,790 --> 00:05:37,580
+Vài thói quen cũng có thể là của bạn.
+
+125
+00:05:41,020 --> 00:05:43,690
+Ta xếp lại cái kệ, từ lúc còn trống.
+
+126
+00:05:43,740 --> 00:05:46,590
+Một trang mục lục,
+để mặt bàn không bị ngập.
+
+127
+00:05:46,640 --> 00:05:50,500
+Một con dao nhỏ, để thay đổi nào
+cũng lần ra được và gỡ được.
+
+128
+00:05:50,550 --> 00:05:53,280
+Một cuộn giấy, để chuyện
+đã qua không mất đi.
+
+129
+00:05:53,330 --> 00:05:56,880
+Một chiếc bàn thứ hai, để không
+ai chỉ tự kiểm tra bài của mình.
+
+130
+00:05:56,930 --> 00:06:01,020
+Và hai chiếc hộp: thứ phải đổi,
+và thứ không được đổi.
+
+131
+00:06:01,070 --> 00:06:03,170
+Tên trong sách nằm trên các nhãn.
+
+132
+00:06:07,550 --> 00:06:12,520
+Bạn sẽ gặp lại chúng khi AI học
+một kỹ năng, sửa code, hay đi thi.
+
+133
+00:06:12,780 --> 00:06:14,420
+Một câu hỏi để bạn mang theo.
+
+134
+00:06:14,470 --> 00:06:17,540
+Bạn nhờ AI sửa một câu trong CV.
+
+135
+00:06:17,590 --> 00:06:20,330
+Nó gửi lại cả một trang mới, và bảo:
+
+136
+00:06:20,380 --> 00:06:22,140
+xong rồi, tốt hơn nhiều.
+
+137
+00:06:24,610 --> 00:06:28,290
+Nó đã bỏ qua những ý nào trong
+năm ý? Thử kể ra hai ý nhé.
+
+138
+00:06:31,330 --> 00:06:35,180
+Lần tới: vì sao model giỏi
+vẫn làm hỏng việc thật?
+
+139
+00:06:35,230 --> 00:06:39,210
+Hãy hình dung một người rất giỏi, ngày đầu
+đi làm, trước một chiếc bàn trống trơn.

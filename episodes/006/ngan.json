@@ -1,0 +1,16 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    ["The time was wrong by", "by three hours.", 0.95],
+    ["Here is the question.", "and weather in Vancouver?", 0.9],
+    ["To get the weather, it asked", "asked for New York.", 1.0],
+    ["The clock did its job.", "after two, in New York.", 0.6],
+    ["Why New York?", "first example is New York.", 0.8],
+    ["About a minute and a half", "to the bottom card.", 0.45],
+    ["In short: for the time", "not another city.", 1.6],
+    ["This time, the request", "so does the answer.", 0.5],
+    ["And with one run each,", "not how often.", 0.8],
+    ["The model learned nothing", "received a different stack.", 3.2]
+  ]
+}

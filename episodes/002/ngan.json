@@ -1,0 +1,20 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    ["About half of the prices", "were guesses.", 0.65],
+    ["And the report? In short, it said:", "found by searching.", 0.6],
+    ["The user wants a report", "over the past month,", 0.45],
+    ["This agent has two tools.", "a box that runs code.", 0.4],
+    ["Next, it writes code to get", "run it in the box. No reply.", 0.45],
+    ["It tries another site.", "No reply.", 0.45],
+    ["It tries the first site again,", "No reply.", 0.75],
+    ["The box had no way out.", "no way out.", 0.6],
+    ["So the agent went back to searching.", "half of the days.", 0.55],
+    ["It filled in the other days itself.", "other days itself.", 0.95],
+    ["It never mentioned the gaps.", "mentioned the gaps.", 0.9],
+    ["The box caused the gaps.", "wrote the report.", 0.7],
+    ["This was one run,", "not how often.", 0.6],
+    ["Where did each number", "come from?", 2.7]
+  ]
+}

@@ -1,0 +1,87 @@
+1
+00:00:00,190 --> 00:00:04,190
+Ubah satu kartu, dan semua keping
+dari situ ke atas dibuat ulang.
+
+2
+00:00:04,240 --> 00:00:05,800
+Di atas, pelanggan bertanya:
+
+3
+00:00:05,850 --> 00:00:07,650
+bisa bicara dengan petugas sekarang?
+
+4
+00:00:07,700 --> 00:00:10,120
+Untuk menjawabnya, si beo perlu tahu jam.
+
+5
+00:00:10,170 --> 00:00:13,440
+Jadi pengembang menyelipkan satu
+kartu lagi di bawah tumpukan.
+
+6
+00:00:13,490 --> 00:00:15,320
+Si beo membaca dari bawah ke atas.
+
+7
+00:00:15,370 --> 00:00:19,250
+Tiap kartu mendapat satu keping, dibuat
+dengan melihat semua yang ada di bawahnya.
+
+8
+00:00:19,300 --> 00:00:22,340
+Berikutnya, aturan.
+Buka pukul sembilan sampai lima.
+
+9
+00:00:22,390 --> 00:00:25,580
+Si beo melihat lagi ke jam di bawah,
+lalu menggabungkan keduanya.
+
+10
+00:00:25,630 --> 00:00:28,060
+Keping ini berbunyi: sedang buka.
+
+11
+00:00:28,110 --> 00:00:29,970
+Membuat keping butuh kerja.
+
+12
+00:00:30,020 --> 00:00:33,010
+Satu menit kemudian, seluruh
+tumpukan dimasukkan lagi.
+
+13
+00:00:33,060 --> 00:00:36,950
+Tapi kalau kartunya persis sama,
+keping lamanya bisa dipasang kembali.
+
+14
+00:00:37,000 --> 00:00:41,130
+Sekarang jam menunjukkan pukul dua lewat
+enam, jadi keping lamanya dibuang.
+
+15
+00:00:41,180 --> 00:00:44,000
+Tapi keping aturan dibuat
+sambil melihat jam yang lama.
+
+16
+00:00:44,050 --> 00:00:45,630
+Jadi ikut dibuang.
+
+17
+00:00:46,300 --> 00:00:49,180
+Itulah sebabnya satu
+baris bisa semahal itu.
+
+18
+00:00:49,230 --> 00:00:51,840
+Kamu membayar semua yang
+bertumpuk di atasnya.
+
+19
+00:00:51,910 --> 00:00:55,340
+Jadi, biarkan bagian bawah tetap,
+dan taruh jam di atas.

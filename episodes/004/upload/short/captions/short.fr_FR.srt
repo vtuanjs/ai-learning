@@ -1,0 +1,94 @@
+1
+00:00:00,190 --> 00:00:03,360
+Tous les cinq ont été envoyés
+vers un humain, sans explication.
+
+2
+00:00:03,410 --> 00:00:05,530
+Dans ce test, c'est un échec.
+
+3
+00:00:05,800 --> 00:00:08,470
+Un passager en colère veut
+un remboursement complet.
+
+4
+00:00:08,590 --> 00:00:10,280
+La règle arrive sur le bureau :
+
+5
+00:00:10,330 --> 00:00:14,460
+aucun remboursement, mais avant le vol,
+on peut récupérer certaines taxes.
+
+6
+00:00:14,580 --> 00:00:16,310
+La réponse est donc juste là.
+
+7
+00:00:16,360 --> 00:00:18,870
+Mais le perroquet envoie le
+passager vers un humain.
+
+8
+00:00:19,290 --> 00:00:21,780
+Pourquoi ? Une ligne de ses instructions.
+
+9
+00:00:21,830 --> 00:00:23,800
+En bref : si un passager est mécontent,
+
+10
+00:00:23,850 --> 00:00:27,210
+ou veut plus que ce que les règles
+permettent, envoie-le vers un humain.
+
+11
+00:00:27,260 --> 00:00:28,290
+Ne discute pas.
+
+12
+00:00:28,340 --> 00:00:29,700
+Ça semble gentil.
+
+13
+00:00:30,620 --> 00:00:32,520
+Corrigeons donc cette ligne.
+
+14
+00:00:32,590 --> 00:00:36,450
+Ici, l'auteur a dit au perroquet
+quoi viser, presque mot pour mot.
+
+15
+00:00:36,500 --> 00:00:39,650
+Il a changé cette ligne et
+une autre, rien de plus.
+
+16
+00:00:39,820 --> 00:00:40,910
+La nouvelle ligne dit :
+
+17
+00:00:40,960 --> 00:00:44,720
+n'envoie jamais quelqu'un vers un humain
+juste parce qu'il conteste les règles.
+
+18
+00:00:45,140 --> 00:00:48,950
+Les passagers difficiles :
+de zéro à deux sur cinq.
+
+19
+00:00:49,420 --> 00:00:51,490
+Deux sont encore partis vers un humain.
+
+20
+00:00:52,960 --> 00:00:56,110
+C'est un seul modèle,
+avec un essai par message.
+
+21
+00:00:56,530 --> 00:00:59,890
+Un modèle peut lire une instruction,
+et ne pas la suivre pour autant.

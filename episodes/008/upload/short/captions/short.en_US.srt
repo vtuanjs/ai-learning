@@ -1,0 +1,90 @@
+1
+00:00:00,050 --> 00:00:04,580
+A real test: the same AI,
+with six versions of its rules.
+
+2
+00:00:04,850 --> 00:00:05,760
+Meet Mia.
+
+3
+00:00:05,810 --> 00:00:09,100
+She wants the cheapest economy
+seat from New York to Seattle.
+
+4
+00:00:09,150 --> 00:00:12,290
+Mia is really a second AI,
+playing a customer.
+
+5
+00:00:12,340 --> 00:00:14,620
+The direct flights all left too early.
+
+6
+00:00:14,670 --> 00:00:16,990
+So Mia needed a flight with one stop.
+
+7
+00:00:17,760 --> 00:00:18,890
+With the original card,
+
+8
+00:00:18,940 --> 00:00:22,200
+the parrot looked for those at
+only one airport, LaGuardia.
+
+9
+00:00:22,250 --> 00:00:25,450
+It never told her that it had
+skipped another airport, Kennedy.
+
+10
+00:00:25,500 --> 00:00:27,980
+So Mia asked only about LaGuardia.
+
+11
+00:00:28,100 --> 00:00:30,280
+She took the cheapest
+economy seat it showed her,
+
+12
+00:00:30,330 --> 00:00:32,510
+for two hundred eighty-seven dollars.
+
+13
+00:00:32,560 --> 00:00:35,930
+With all five changed versions,
+the parrot checked Kennedy too,
+
+14
+00:00:35,980 --> 00:00:38,590
+and found a seat for
+two hundred fifty-five.
+
+15
+00:00:38,660 --> 00:00:41,770
+Did the original card cause
+the mistake? We can't say.
+
+16
+00:00:41,820 --> 00:00:44,180
+Mia used different words each time.
+
+17
+00:00:44,635 --> 00:00:47,825
+And no version of the card
+said to check every airport.
+
+18
+00:00:48,795 --> 00:00:50,855
+For Mia, I would add one line:
+
+19
+00:00:50,905 --> 00:00:54,625
+before you offer a price,
+check every airport in the city.
+
+20
+00:00:54,675 --> 00:00:57,075
+That line is mine, and not tested.

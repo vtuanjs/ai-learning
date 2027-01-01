@@ -1,0 +1,63 @@
+1
+00:00:00,125 --> 00:00:04,785
+A real team raises its score on a hard
+exam, without changing the model.
+
+2
+00:00:05,055 --> 00:00:06,845
+This parrot is the model.
+
+3
+00:00:07,015 --> 00:00:09,615
+Their agent works on a computer by itself.
+
+4
+00:00:09,665 --> 00:00:14,595
+They gave it a public exam of eighty-nine
+jobs, from fixing programs to biology.
+
+5
+00:00:14,815 --> 00:00:17,905
+The first score was fifty-two
+point eight percent.
+
+6
+00:00:18,155 --> 00:00:22,585
+Sometimes, it read its own work,
+decided it looked fine, and stopped.
+
+7
+00:00:22,855 --> 00:00:25,695
+But reading your own
+work is not testing it.
+
+8
+00:00:26,115 --> 00:00:28,305
+The workshop is ordinary software.
+
+9
+00:00:28,475 --> 00:00:33,335
+When the parrot says it is done,
+the workshop stops it, and reminds it to test.
+
+10
+00:00:34,005 --> 00:00:38,645
+After several rounds of fixes,
+the same parrot took the same exam again.
+
+11
+00:00:38,695 --> 00:00:40,805
+Sixty-six point five percent.
+
+12
+00:00:41,270 --> 00:00:46,500
+LangChain is one company, testing its
+own agent, and improving it on one exam.
+
+13
+00:00:46,920 --> 00:00:48,460
+Nobody changed the parrot.
+
+14
+00:00:48,510 --> 00:00:50,830
+They changed the place where it works.

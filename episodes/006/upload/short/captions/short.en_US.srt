@@ -1,0 +1,88 @@
+1
+00:00:00,190 --> 00:00:02,580
+The time was wrong by three hours.
+
+2
+00:00:03,200 --> 00:00:04,350
+Here is the question.
+
+3
+00:00:04,400 --> 00:00:07,140
+What are the current time
+and weather in Vancouver?
+
+4
+00:00:07,710 --> 00:00:10,030
+To get the weather,
+it asked for Vancouver.
+
+5
+00:00:10,080 --> 00:00:12,500
+To get the time, it asked for New York.
+
+6
+00:00:13,170 --> 00:00:14,480
+The clock did its job.
+
+7
+00:00:14,530 --> 00:00:17,440
+It really was just after two, in New York.
+
+8
+00:00:17,710 --> 00:00:19,760
+Why New York? We can't be sure.
+
+9
+00:00:19,810 --> 00:00:21,250
+But look at the tool card.
+
+10
+00:00:21,300 --> 00:00:24,170
+The time tool's first example is New York.
+
+11
+00:00:24,640 --> 00:00:27,700
+About a minute and a half later,
+the author ran it again.
+
+12
+00:00:27,750 --> 00:00:30,570
+Same model, same question, same tools.
+
+13
+00:00:30,620 --> 00:00:33,200
+One sentence was added to the bottom card.
+
+14
+00:00:33,320 --> 00:00:33,950
+In short:
+
+15
+00:00:34,000 --> 00:00:38,100
+for the time in Vancouver,
+fill in Vancouver, not another city.
+
+16
+00:00:39,370 --> 00:00:41,780
+This time, the request says Vancouver.
+
+17
+00:00:41,830 --> 00:00:44,110
+The clock says eleven minutes past eleven.
+
+18
+00:00:44,160 --> 00:00:45,650
+And so does the answer.
+
+19
+00:00:45,820 --> 00:00:49,740
+And with one run each, this shows
+what can happen, not how often.
+
+20
+00:00:50,210 --> 00:00:52,070
+The model learned nothing in between.
+
+21
+00:00:52,120 --> 00:00:54,260
+It just received a different stack.

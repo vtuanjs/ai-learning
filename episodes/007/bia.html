@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>007 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 007, hai kiểu. Vẽ: node tools/dung.mjs 007 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không để gì cần đọc ở góc dưới bên phải vì YouTube đặt thời lượng ở đó.
+import { MAU, theNam, vetSang } from '/brand/workshop.js';
+import { chuPhang, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, dai, banGo, trai } from '/brand/dien.js';
+import * as D from './do.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+const LA = '#1F7A4D', to = (x, dong, X, Y, co, giua) => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = giua ? 'center' : 'left'; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co); chuPhang(x, s, X, Y + i * co, x.font, col, giua ? 'center' : 'left'); });
+// Kiểu A: đổi giờ ở thẻ dưới đáy, mẩu ghi của cả chồng rơi hết
+canh('A', 'a', { troi: 0, may: { pos: [.1, 3.3, 11.4], look: [.1, 1.86, 0], fov: 24 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); S.dat(trai(4.5, 2.2), [-1.52, 0, .7]); const h = .54, c = { w: 3.9, h, d: 1.2, bTen: 1.75, co: .36, coTen: .26 };
+    [['CLOCK', '2:06 PM'], ['RULES', ''], ['TOOLS', ''], ['QUESTION', '']].forEach(([a, b], i) => { const o = theNam(a, b ? [b] : [], c); S.dat(o, [-1.52 + [.04, -.03, .03, 0][i], .06 + i * (h + .02), .7]); if (b) vetSang(o, 0, b)(1); });
+    [[1.1, .8, 1.5, -.35, -.5], [1.2, 1.42, 1.3, -.3, .42], [1.06, 2.02, 1.2, -.2, -.28], [1.25, .16, 1.75, -1.0, .2]].forEach(([x, y, z, rx, rz]) => S.dat(D.mauGhi('', ''), [x, y, z], [rx, 0, rz], .7)); S.dat(D.buc(.55), [3.35, 0, -.5]); S.vet('xuoi', [3.35, .55, -.5], -.3, 1.02).toMat(.0, 1, 1.25).nhin(0, { xoay: -.4, cui: .12 }, .1); },
+  ve(x) { to(x, [['One line.', MAU.muc], ['All redone.', MAU.hong]], 100, 125, 190); } });
+// Kiểu B: mười lần gọi, đáy đứng yên thì trả 2,15 chồng; có đồng hồ dưới đáy thì 12,5 chồng. Bề dày đồng tiền đúng theo giá
+canh('B', 'b', { troi: 0, may: { pos: [0, 3.3, 11.4], look: [0, 1.5, 0], fov: 24 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); const DV = .17, H = .6, cot = (X, gia) => { let y = H; gia.forEach((g, i) => { S.dat(D.dong(g, .92, DV), [X + [.02, -.025, .015, -.01][i % 4], y, 0]); y += g * DV; }); };
+    [[-.45, 'RULES', '9 to 5'], [2.45, 'CLOCK', '2:06 PM']].forEach(([X, a, b], i) => { const o = theNam(a, [b], { w: 2.6, h: H - .02, d: 1.9, bTen: 1.12, co: .31, coTen: .23 }); S.dat(o, [X, .01, 0]); if (i) vetSang(o, 0, b)(1); });
+    cot(-.45, [1.25, ...Array(9).fill(.1)]); cot(2.45, Array(10).fill(1.25)); S.vet('xuoi', [-3.15, 0, 0], .3, 1.08).toMat(.9, 1.5, 1.25).nhin(.9, { xoay: .42, cui: -.08 }, .1); },
+  ve(x, t, S) { const [a, b] = S.chieu(-.45, 1.0, 0), [c, d] = S.chieu(2.45, 2.72, 0); to(x, [['2.15', LA]], a, b - 150, 220, true); to(x, [['12.5', MAU.hong]], c, d - 130, 250, true); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>

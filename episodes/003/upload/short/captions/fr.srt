@@ -1,0 +1,63 @@
+1
+00:00:00,125 --> 00:00:04,785
+Une vraie équipe améliore son score à un
+examen difficile, sans changer de modèle.
+
+2
+00:00:05,055 --> 00:00:06,845
+Ce perroquet, c'est le modèle.
+
+3
+00:00:07,015 --> 00:00:09,615
+Leur agent travaille
+seul sur un ordinateur.
+
+4
+00:00:09,665 --> 00:00:14,595
+Ils lui ont donné un examen public de 89 tâches,
+de la réparation de programmes à la biologie.
+
+5
+00:00:14,815 --> 00:00:17,905
+Le premier score était de 52,8 %.
+
+6
+00:00:18,155 --> 00:00:22,585
+Parfois, il relisait son propre travail,
+le trouvait correct, et s'arrêtait.
+
+7
+00:00:22,855 --> 00:00:25,695
+Mais relire son propre travail,
+ce n'est pas le tester.
+
+8
+00:00:26,115 --> 00:00:28,305
+L'atelier est un logiciel ordinaire.
+
+9
+00:00:28,475 --> 00:00:33,335
+Quand le perroquet dit qu'il a fini,
+l'atelier l'arrête et lui rappelle de tester.
+
+10
+00:00:34,005 --> 00:00:38,645
+Après plusieurs séries de corrections,
+le même perroquet a repassé le même examen.
+
+11
+00:00:38,695 --> 00:00:40,805
+66,5 %.
+
+12
+00:00:41,270 --> 00:00:46,500
+LangChain est une seule entreprise, qui teste son
+propre agent et l'améliore sur un seul examen.
+
+13
+00:00:46,920 --> 00:00:48,460
+Personne n'a changé le perroquet.
+
+14
+00:00:48,510 --> 00:00:50,830
+Ils ont changé l'endroit où il travaille.

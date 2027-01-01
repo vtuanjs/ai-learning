@@ -1,0 +1,62 @@
+1
+00:00:00,125 --> 00:00:04,785
+Sebuah tim sungguhan menaikkan skornya
+di ujian sulit, tanpa mengganti model.
+
+2
+00:00:05,055 --> 00:00:06,845
+Burung beo ini adalah modelnya.
+
+3
+00:00:07,015 --> 00:00:09,615
+Agen mereka bekerja sendiri di komputer.
+
+4
+00:00:09,665 --> 00:00:14,595
+Mereka memberinya ujian publik berisi 89 tugas,
+dari memperbaiki program sampai biologi.
+
+5
+00:00:14,815 --> 00:00:17,905
+Skor pertamanya 52,8 persen.
+
+6
+00:00:18,155 --> 00:00:22,585
+Kadang, dia membaca hasil kerjanya sendiri,
+merasa sudah beres, lalu berhenti.
+
+7
+00:00:22,855 --> 00:00:25,695
+Tapi membaca hasil kerja
+sendiri bukan mengujinya.
+
+8
+00:00:26,115 --> 00:00:28,305
+Bengkel itu software biasa.
+
+9
+00:00:28,475 --> 00:00:33,335
+Saat si beo bilang sudah selesai, bengkel
+menahannya dan mengingatkannya untuk menguji.
+
+10
+00:00:34,005 --> 00:00:38,645
+Setelah beberapa putaran perbaikan,
+beo yang sama mengikuti ujian yang sama lagi.
+
+11
+00:00:38,695 --> 00:00:40,805
+66,5 persen.
+
+12
+00:00:41,270 --> 00:00:46,500
+LangChain hanya satu perusahaan, menguji agennya
+sendiri, dan memperbaikinya pada satu ujian.
+
+13
+00:00:46,920 --> 00:00:48,460
+Tidak ada yang mengubah si beo.
+
+14
+00:00:48,510 --> 00:00:50,830
+Mereka mengubah tempatnya bekerja.

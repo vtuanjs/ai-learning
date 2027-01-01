@@ -1,0 +1,567 @@
+1
+00:00:00,000 --> 00:00:03,390
+Dans cette leçon, on cherche
+la frontière d'un agent IA :
+
+2
+00:00:03,440 --> 00:00:06,590
+où s'arrête l'agent,
+et où commence le monde.
+
+3
+00:00:06,760 --> 00:00:11,380
+D'abord, on construit une porte, et on trie
+ce qui est dedans et ce qui est dehors.
+
+4
+00:00:11,510 --> 00:00:14,420
+Puis on regarde un vrai
+agent se retrouver bloqué.
+
+5
+00:00:14,500 --> 00:00:17,220
+Ensuite, on voit qui devrait
+contrôler ce qui sort,
+
+6
+00:00:17,270 --> 00:00:20,140
+et où un agent peut
+garder ce qu'il apprend.
+
+7
+00:00:20,190 --> 00:00:24,380
+À la fin, tu sauras où regarder en
+premier quand un agent est bloqué.
+
+8
+00:00:24,870 --> 00:00:26,860
+Imagine un agent comme un atelier.
+
+9
+00:00:26,910 --> 00:00:27,990
+Le perroquet,
+
+10
+00:00:28,040 --> 00:00:30,900
+c'est le modèle : il lit,
+et décide quoi faire ensuite.
+
+11
+00:00:30,950 --> 00:00:33,150
+Le bureau, c'est ce
+qu'il voit en ce moment.
+
+12
+00:00:33,200 --> 00:00:35,650
+Au mur, les outils qu'il peut demander.
+
+13
+00:00:35,700 --> 00:00:37,900
+La pièce, elle, est un logiciel ordinaire.
+
+14
+00:00:37,950 --> 00:00:40,730
+C'est elle qui lance les outils
+et rapporte les résultats.
+
+15
+00:00:40,870 --> 00:00:42,340
+Maintenant, on ajoute une porte.
+
+16
+00:00:42,390 --> 00:00:44,620
+Tout ce qui est de ce côté, c'est l'agent.
+
+17
+00:00:44,670 --> 00:00:46,490
+De l'autre côté, c'est le monde.
+
+18
+00:00:46,540 --> 00:00:49,830
+Les ingénieurs l'appellent
+l'environnement. Sites web. Fichiers.
+
+19
+00:00:49,880 --> 00:00:51,480
+D'autres agents. Et toi.
+
+20
+00:00:51,530 --> 00:00:54,020
+Oui, même les fichiers du même ordinateur.
+
+21
+00:00:54,070 --> 00:00:56,820
+Le perroquet n'en reçoit
+qu'une copie, sur le bureau.
+
+22
+00:00:57,220 --> 00:01:00,280
+Maintenant, un vrai essai, tiré du
+livre à l'origine de la série :
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth, de Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+L'utilisateur veut un rapport sur le
+Bitcoin au cours du dernier mois,
+
+25
+00:01:06,410 --> 00:01:08,040
+avec des conseils de trading.
+
+26
+00:01:08,810 --> 00:01:10,510
+Cet agent a deux outils.
+
+27
+00:01:10,560 --> 00:01:11,830
+L'un cherche sur le web.
+
+28
+00:01:11,880 --> 00:01:14,200
+L'autre est une boîte qui exécute du code.
+
+29
+00:01:14,250 --> 00:01:16,630
+Sa consigne : demander
+si ce n'est pas clair.
+
+30
+00:01:16,680 --> 00:01:18,070
+Il demande à l'utilisateur :
+
+31
+00:01:18,120 --> 00:01:19,900
+les prix de quel site ?
+
+32
+00:01:19,950 --> 00:01:21,890
+La réponse entre par la porte.
+
+33
+00:01:21,940 --> 00:01:24,910
+Puis il cherche des actualités.
+Des pages web entrent.
+
+34
+00:01:24,960 --> 00:01:28,130
+Ensuite, il écrit du code pour
+récupérer les prix quotidiens du site,
+
+35
+00:01:28,180 --> 00:01:31,250
+et demande qu'on le lance dans
+la boîte. Pas de réponse.
+
+36
+00:01:31,300 --> 00:01:33,490
+Il essaie un autre site. Pas de réponse.
+
+37
+00:01:33,540 --> 00:01:37,090
+Il réessaie le premier site,
+autrement. Pas de réponse.
+
+38
+00:01:37,910 --> 00:01:41,490
+Trois tentatives, et rien n'est revenu.
+Alors, où est le problème ?
+
+39
+00:01:41,540 --> 00:01:45,220
+Le perroquet ? Le code qu'il a écrit ?
+Ou la boîte ? Essaie de deviner.
+
+40
+00:01:47,860 --> 00:01:51,070
+C'était la boîte. L'outil de recherche,
+lui, avait accès au web.
+
+41
+00:01:51,120 --> 00:01:53,050
+La boîte n'avait aucune sortie.
+
+42
+00:01:53,100 --> 00:01:55,610
+Un perroquet plus malin se
+heurterait au même mur.
+
+43
+00:01:55,660 --> 00:01:57,650
+Alors l'agent a repris ses recherches.
+
+44
+00:01:57,700 --> 00:02:01,510
+D'après ses propres notes, il a trouvé
+les prix d'environ la moitié des jours.
+
+45
+00:02:01,940 --> 00:02:03,910
+Les autres jours,
+il les a remplis lui-même.
+
+46
+00:02:03,960 --> 00:02:05,770
+Puis la boîte a fait le calcul.
+
+47
+00:02:05,820 --> 00:02:09,410
+Le calcul était réel. Environ la
+moitié des prix étaient devinés.
+
+48
+00:02:10,740 --> 00:02:11,630
+Et le rapport ?
+
+49
+00:02:11,680 --> 00:02:12,770
+En bref, il disait :
+
+50
+00:02:12,820 --> 00:02:15,850
+voici de vrais prix quotidiens,
+trouvés par recherche.
+
+51
+00:02:15,900 --> 00:02:17,820
+Il n'a jamais mentionné les trous.
+
+52
+00:02:18,750 --> 00:02:20,290
+La boîte a causé les trous.
+
+53
+00:02:20,340 --> 00:02:22,240
+Mais le perroquet a écrit le rapport.
+
+54
+00:02:22,290 --> 00:02:24,350
+Les vrais prix étaient toujours dehors.
+
+55
+00:02:24,400 --> 00:02:27,650
+Le bureau n'avait qu'une copie,
+avec les trous remplis.
+
+56
+00:02:28,390 --> 00:02:31,280
+Donc, à perroquet égal,
+deux choses fixent les limites :
+
+57
+00:02:31,330 --> 00:02:34,680
+ce qui peut entrer, et ce que
+les outils peuvent faire dehors.
+
+58
+00:02:35,370 --> 00:02:36,860
+Prenons deux autres agents.
+
+59
+00:02:36,910 --> 00:02:38,510
+Cursor aide les programmeurs.
+
+60
+00:02:38,560 --> 00:02:40,750
+Du code et des messages d'erreur entrent.
+
+61
+00:02:40,800 --> 00:02:43,580
+Il peut modifier des fichiers
+et lancer des tests.
+
+62
+00:02:43,630 --> 00:02:45,720
+Pine AI s'occupe de tes démarches.
+
+63
+00:02:45,770 --> 00:02:47,890
+Tes factures entrent, si tu l'autorises.
+
+64
+00:02:47,940 --> 00:02:51,070
+Il peut appeler l'entreprise
+et demander un prix plus bas.
+
+65
+00:02:51,120 --> 00:02:55,200
+Les outils peuvent regarder, agir,
+appeler d'autres agents, ou te parler.
+
+66
+00:02:55,250 --> 00:02:57,930
+Et un type marche en sens inverse,
+comme une sonnette :
+
+67
+00:02:57,980 --> 00:03:00,810
+un e-mail arrive, et réveille l'agent.
+
+68
+00:03:00,860 --> 00:03:04,770
+Donc, quand un agent est bloqué,
+vérifie d'abord la porte et les outils.
+
+69
+00:03:04,820 --> 00:03:08,840
+La bonne information, ou le bon outil,
+peut souvent rendre la tâche possible.
+
+70
+00:03:08,890 --> 00:03:11,340
+Si les deux vont bien,
+essaie un meilleur modèle.
+
+71
+00:03:11,390 --> 00:03:15,860
+Ici, un outil qui fait entrer les prix pourrait
+aider, et la boîte pourrait rester fermée.
+
+72
+00:03:15,910 --> 00:03:19,670
+Si le code fait des dégâts, une boîte
+fermée aide à les garder à l'intérieur.
+
+73
+00:03:20,080 --> 00:03:23,390
+Le rapport Bitcoin donnait les
+conseils de trading demandés.
+
+74
+00:03:23,440 --> 00:03:25,890
+Mais l'agent n'avait
+aucun outil pour trader.
+
+75
+00:03:25,940 --> 00:03:27,610
+Imagine qu'on lui en donne un.
+
+76
+00:03:27,660 --> 00:03:29,900
+Un faux pas coûte de l'argent bien réel.
+
+77
+00:03:29,950 --> 00:03:32,880
+L'atelier doit donc d'abord
+contrôler chaque demande.
+
+78
+00:03:32,930 --> 00:03:34,750
+Est-ce permis ? Sous la limite ?
+
+79
+00:03:34,800 --> 00:03:36,680
+Faut-il l'accord d'une personne ?
+
+80
+00:03:37,630 --> 00:03:39,510
+Ces contrôles peuvent être du simple code.
+
+81
+00:03:39,560 --> 00:03:42,480
+Ils ne dépendent alors pas
+de la prudence du perroquet.
+
+82
+00:03:44,150 --> 00:03:45,700
+Un rapport aussi doit être vérifié.
+
+83
+00:03:45,750 --> 00:03:47,620
+D'où vient chaque chiffre ?
+
+84
+00:03:47,670 --> 00:03:51,390
+Les tâches risquées, comme payer ou supprimer,
+devraient avoir leurs propres outils,
+
+85
+00:03:51,440 --> 00:03:54,650
+avec des limites strictes et une
+trace de chaque utilisation.
+
+86
+00:03:55,520 --> 00:03:57,830
+Tout ce qui est à l'intérieur,
+sauf le perroquet,
+
+87
+00:03:57,880 --> 00:04:01,430
+s'appelle le harness, comme le
+harnais d'un cheval puissant.
+
+88
+00:04:02,410 --> 00:04:04,550
+Un meilleur modèle exige
+encore ces contrôles.
+
+89
+00:04:04,600 --> 00:04:08,210
+Plus un modèle agit seul,
+plus une erreur peut aller loin.
+
+90
+00:04:08,500 --> 00:04:10,180
+Notre agent a bien appris une chose :
+
+91
+00:04:10,230 --> 00:04:12,170
+la boîte n'a pas accès au web.
+
+92
+00:04:12,220 --> 00:04:14,840
+Il y a trois endroits où
+garder une telle leçon.
+
+93
+00:04:14,890 --> 00:04:16,270
+Un : le bureau.
+
+94
+00:04:16,320 --> 00:04:20,560
+Trois échecs y traînaient, alors l'agent
+a cessé de demander des prix à la boîte.
+
+95
+00:04:20,610 --> 00:04:23,110
+On vide le bureau, et la leçon disparaît.
+
+96
+00:04:23,850 --> 00:04:27,180
+Deux : un fichier, ou un changement
+dans l'atelier lui-même.
+
+97
+00:04:27,230 --> 00:04:30,220
+Ça reste, et les gens peuvent
+le lire et le corriger.
+
+98
+00:04:30,270 --> 00:04:33,400
+Trois : le perroquet lui-même,
+quand on l'entraîne à nouveau.
+
+99
+00:04:33,450 --> 00:04:35,390
+C'est plus lent, et plus cher.
+
+100
+00:04:35,440 --> 00:04:38,080
+Ça convient aux savoir-faire
+difficiles à écrire.
+
+101
+00:04:38,360 --> 00:04:41,860
+Alors, l'entraînement pourrait-il faire
+du perroquet l'agent tout entier ?
+
+102
+00:04:41,910 --> 00:04:44,620
+Il peut apprendre au perroquet
+quand demander un outil.
+
+103
+00:04:44,670 --> 00:04:47,180
+Mais autre chose doit lancer cet outil.
+
+104
+00:04:47,230 --> 00:04:50,120
+De l'extérieur, on peut croire
+que le perroquet fait tout.
+
+105
+00:04:50,170 --> 00:04:54,480
+Dans notre essai, la recherche et la boîte
+tournaient sur les machines du créateur du modèle.
+
+106
+00:04:54,530 --> 00:04:58,930
+Cet atelier n'était pas sur l'ordinateur
+de l'utilisateur, mais il existait.
+
+107
+00:04:59,160 --> 00:05:01,280
+C'était un seul essai,
+avec un seul modèle.
+
+108
+00:05:01,330 --> 00:05:04,060
+Ça montre ce qui peut arriver,
+pas à quelle fréquence.
+
+109
+00:05:05,930 --> 00:05:07,450
+Il n'y a pas de vraie porte.
+
+110
+00:05:07,500 --> 00:05:09,700
+Les ingénieurs décident
+où tracer la ligne.
+
+111
+00:05:09,750 --> 00:05:12,950
+Certains mettent la boîte à
+code dedans, d'autres dehors.
+
+112
+00:05:13,940 --> 00:05:15,360
+Redessinons tout ça.
+
+113
+00:05:15,410 --> 00:05:19,800
+Dedans : un perroquet qui décide,
+un bureau, des outils,
+
+114
+00:05:19,850 --> 00:05:23,810
+et un atelier qui les lance,
+et devrait contrôler ce qui sort.
+
+115
+00:05:23,860 --> 00:05:25,910
+Dehors : le monde.
+
+116
+00:05:25,960 --> 00:05:28,890
+Ce qui ne peut pas entrer,
+l'agent ne peut pas le voir.
+
+117
+00:05:28,940 --> 00:05:32,300
+Ce qu'aucun outil ne peut faire,
+il ne peut qu'en parler.
+
+118
+00:05:32,660 --> 00:05:34,440
+Une question, pour la route.
+
+119
+00:05:34,490 --> 00:05:36,450
+Un agent appelle ton
+opérateur téléphonique.
+
+120
+00:05:36,500 --> 00:05:39,900
+La personne au bout du fil dit :
+c'est fait, ta facture va baisser.
+
+121
+00:05:39,950 --> 00:05:41,830
+Qu'est-ce qui doit encore entrer
+
+122
+00:05:41,880 --> 00:05:44,780
+par la porte pour que l'agent
+sache que c'est vraiment fait ?
+
+123
+00:05:47,780 --> 00:05:50,910
+La prochaine fois : le même perroquet,
+dans un meilleur atelier.
+
+124
+00:05:50,960 --> 00:05:52,550
+Ça peut changer à quel point ?

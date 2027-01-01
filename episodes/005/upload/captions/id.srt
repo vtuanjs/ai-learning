@@ -1,0 +1,650 @@
+1
+00:00:00,000 --> 00:00:04,570
+Di pelajaran ini, kita cari tahu kenapa
+model pintar bisa gagal di pekerjaan nyata.
+
+2
+00:00:04,620 --> 00:00:09,270
+Pertama, kita beri dia tugas kecil, dan melihat
+perbaikan yang bagus lenyap dalam semalam.
+
+3
+00:00:09,320 --> 00:00:11,810
+Lalu kita temukan halaman yang kurang.
+
+4
+00:00:11,860 --> 00:00:13,760
+Setelah itu, uji sungguhan:
+
+5
+00:00:13,810 --> 00:00:16,500
+satu model, dan tiga tumpukan kertas.
+
+6
+00:00:16,550 --> 00:00:18,700
+Kamu tidak perlu bisa coding.
+
+7
+00:00:19,090 --> 00:00:22,750
+Bayangkan insinyur yang sangat hebat
+di hari pertama kerja barunya.
+
+8
+00:00:22,800 --> 00:00:25,490
+Bertahun-tahun pengalaman,
+dan meja kosong.
+
+9
+00:00:25,540 --> 00:00:27,180
+Dia bisa menulis software.
+
+10
+00:00:27,230 --> 00:00:28,880
+Dia belum kenal perusahaan ini:
+
+11
+00:00:28,930 --> 00:00:32,140
+di mana letak semuanya,
+apa aturannya, dan kenapa.
+
+12
+00:00:32,240 --> 00:00:33,870
+Burung beo ini adalah modelnya.
+
+13
+00:00:33,920 --> 00:00:36,710
+Di tes standar,
+nilainya bisa sangat bagus.
+
+14
+00:00:36,760 --> 00:00:40,140
+Tapi kerja nyata bergantung pada hal
+yang cuma diketahui perusahaanmu.
+
+15
+00:00:40,190 --> 00:00:43,110
+Jadi, model kuat pun sering
+mengecewakan di sana.
+
+16
+00:00:43,190 --> 00:00:44,920
+Meja adalah konteksnya:
+
+17
+00:00:44,970 --> 00:00:46,850
+semua yang bisa dia lihat saat ini.
+
+18
+00:00:46,900 --> 00:00:49,890
+Dua kartu: daftar alat, dan satu tugas.
+
+19
+00:00:49,940 --> 00:00:51,670
+Tidak ada apa pun soal perusahaan.
+
+20
+00:00:52,050 --> 00:00:53,800
+Ini cerita rekaan.
+
+21
+00:00:53,850 --> 00:00:56,350
+Idenya dari buku yang mendasari seri ini:
+
+22
+00:00:56,400 --> 00:00:59,250
+AI Agents in Depth, karya Bojie Li.
+
+23
+00:00:59,300 --> 00:01:01,580
+Tugasnya: perbaiki bug ini.
+
+24
+00:01:01,630 --> 00:01:03,750
+Bug adalah kesalahan dalam software.
+
+25
+00:01:03,800 --> 00:01:06,980
+Di sini, sebuah toko online
+menagih ongkir delapan dolar.
+
+26
+00:01:07,030 --> 00:01:08,540
+Seharusnya lima.
+
+27
+00:01:08,590 --> 00:01:10,790
+File perusahaan ada di luar pintu.
+
+28
+00:01:10,840 --> 00:01:12,280
+Si beo tak bisa membukanya.
+
+29
+00:01:12,330 --> 00:01:16,890
+Dia cuma bisa menulis permintaan,
+lalu alat menaruh isi file di meja.
+
+30
+00:01:16,940 --> 00:01:18,920
+Si beo menemukan file pengaturan.
+
+31
+00:01:18,970 --> 00:01:20,300
+Ongkir: delapan.
+
+32
+00:01:20,350 --> 00:01:22,990
+Dia minta angka delapan diganti lima.
+
+33
+00:01:23,790 --> 00:01:28,100
+Tes singkat. Toko itu kini menulis
+lima dolar. Perbaikan yang bagus.
+
+34
+00:01:29,170 --> 00:01:32,080
+Esok paginya, toko itu
+menagih delapan dolar lagi.
+
+35
+00:01:32,130 --> 00:01:34,380
+Dan tak ada orang yang menyentuh file itu.
+
+36
+00:01:34,590 --> 00:01:36,600
+Jadi, apa yang terjadi? Satu petunjuk.
+
+37
+00:01:36,650 --> 00:01:40,570
+File itu terakhir disimpan pukul
+dua pagi, saat semua orang tidur.
+
+38
+00:01:40,620 --> 00:01:41,750
+Coba tebak.
+
+39
+00:01:44,440 --> 00:01:45,700
+Pelakunya sebuah program.
+
+40
+00:01:45,750 --> 00:01:48,110
+Setiap malam, program itu
+menulis ulang file ini,
+
+41
+00:01:48,160 --> 00:01:50,760
+dari file induk yang
+disimpan di tempat lain.
+
+42
+00:01:50,810 --> 00:01:52,320
+Si beo memperbaiki salinannya.
+
+43
+00:01:52,370 --> 00:01:54,410
+Induknya masih tertulis delapan.
+
+44
+00:01:54,460 --> 00:01:56,220
+Modelnya mampu mengerjakannya.
+
+45
+00:01:56,270 --> 00:01:58,190
+Satu catatan tak ada di mejanya:
+
+46
+00:01:58,240 --> 00:02:01,180
+jangan edit file ini, ubah induknya.
+
+47
+00:02:01,230 --> 00:02:03,540
+Semenit lalu, kamu juga
+belum punya catatan itu.
+
+48
+00:02:03,590 --> 00:02:05,420
+Itu tidak membuatmu kurang pintar.
+
+49
+00:02:05,470 --> 00:02:09,570
+Dengan catatan itu di meja, model yang
+sama bisa menemukan tempat yang benar.
+
+50
+00:02:11,020 --> 00:02:14,340
+Model dengan meja dan alat disebut agen.
+
+51
+00:02:14,390 --> 00:02:18,340
+Untuk tugas seperti ini, biasanya
+dia butuh tiga jenis halaman.
+
+52
+00:02:18,610 --> 00:02:20,720
+Satu: bagaimana proyek dibangun.
+
+53
+00:02:20,770 --> 00:02:25,170
+Di mana letak semuanya, file mana induknya,
+dan bagaimana tim ini menulis kode.
+
+54
+00:02:25,220 --> 00:02:29,080
+Tanpa itu, kodenya bisa saja benar,
+tapi tetap tidak cocok dengan proyeknya.
+
+55
+00:02:29,400 --> 00:02:31,360
+Dua: bagaimana tim bekerja.
+
+56
+00:02:31,410 --> 00:02:34,450
+Siapa pemeriksa tiap perubahan,
+dan apa yang harus dites dulu.
+
+57
+00:02:34,500 --> 00:02:35,230
+Tanpa itu,
+
+58
+00:02:35,280 --> 00:02:40,110
+agen bisa memasukkan perubahan yang belum
+dites langsung ke versi milik bersama.
+
+59
+00:02:40,850 --> 00:02:43,270
+Tiga: di mana proyek berjalan.
+
+60
+00:02:43,320 --> 00:02:46,560
+Cara masuk ke sistem uji,
+salinan latihan dari sistem asli,
+
+61
+00:02:46,610 --> 00:02:48,940
+dan cara menangani kata sandinya.
+
+62
+00:02:48,990 --> 00:02:51,470
+Tanpa itu, perbaikan bisa
+jalan di satu komputer,
+
+63
+00:02:51,520 --> 00:02:55,210
+dan gagal di komputer berikutnya,
+karena pengaturannya berbeda.
+
+64
+00:02:55,260 --> 00:02:57,250
+Yang ditaruh di meja cuma deskripsinya.
+
+65
+00:02:57,300 --> 00:02:59,990
+Sistemnya sendiri tetap di luar pintu.
+
+66
+00:03:00,040 --> 00:03:02,310
+Memilih apa yang ditaruh
+di meja, menatanya,
+
+67
+00:03:02,360 --> 00:03:04,690
+dan menjaganya tetap mutakhir ada namanya:
+
+68
+00:03:04,740 --> 00:03:06,400
+context engineering.
+
+69
+00:03:07,430 --> 00:03:09,290
+Seberapa penting meja itu?
+
+70
+00:03:09,340 --> 00:03:13,940
+Pada Maret 2026, para peneliti
+menerbitkan uji dengan bank rekaan.
+
+71
+00:03:13,990 --> 00:03:16,000
+Modelnya bekerja di layanan pelanggan.
+
+72
+00:03:16,050 --> 00:03:19,610
+Misalnya, seorang pelanggan
+kehilangan dompet penuh kartu bank.
+
+73
+00:03:19,660 --> 00:03:23,960
+Ada 97 tugas, dirancang supaya dokumen
+milik bank itu memang dibutuhkan.
+
+74
+00:03:24,010 --> 00:03:26,050
+Bank itu punya sekitar tujuh ratus.
+
+75
+00:03:26,100 --> 00:03:28,790
+Modelnya GPT 5.2.
+
+76
+00:03:28,840 --> 00:03:30,830
+Pertama, dia tidak diberi dokumen.
+
+77
+00:03:30,880 --> 00:03:33,580
+Dia menyelesaikan sekitar
+satu persen tugas.
+
+78
+00:03:33,650 --> 00:03:36,480
+Lalu, ketujuh ratus dokumen
+ditaruh di meja sekaligus.
+
+79
+00:03:36,530 --> 00:03:37,950
+Sekitar dua belas persen.
+
+80
+00:03:38,070 --> 00:03:42,290
+Halaman yang tepat juga ada di tumpukan itu,
+terkubur di bawah ratusan lainnya.
+
+81
+00:03:42,340 --> 00:03:46,350
+Kemudian, hanya halaman yang dibutuhkan
+tiap tugas, dipilihkan para peneliti.
+
+82
+00:03:46,400 --> 00:03:48,080
+Sekitar 33 persen.
+
+83
+00:03:48,940 --> 00:03:50,860
+Model sama. Tugas sama.
+
+84
+00:03:50,910 --> 00:03:52,370
+Cuma mejanya yang berubah.
+
+85
+00:03:52,420 --> 00:03:55,800
+Dalam uji ini, halaman yang
+tepat mengalahkan semua halaman.
+
+86
+00:03:56,730 --> 00:03:57,950
+Ada uji keempat.
+
+87
+00:03:58,000 --> 00:04:00,410
+Modelnya harus mencari
+halaman itu sendiri.
+
+88
+00:04:00,460 --> 00:04:01,750
+Sekitar seperempat.
+
+89
+00:04:02,830 --> 00:04:05,570
+Mereka mencoba tujuh model, lama dan baru.
+
+90
+00:04:05,620 --> 00:04:09,420
+Semuanya lebih baik saat diberi halaman
+yang tepat daripada saat mencari sendiri.
+
+91
+00:04:09,470 --> 00:04:12,310
+Tapi dua yang tertua tetap
+rendah, dengan cara apa pun.
+
+92
+00:04:12,360 --> 00:04:14,160
+Untuk kerja begini, kata buku itu,
+
+93
+00:04:14,210 --> 00:04:18,720
+model yang cukup bagus dengan halaman yang tepat
+bisa mengalahkan model lebih kuat tanpanya.
+
+94
+00:04:18,960 --> 00:04:20,960
+Tapi dari mana halaman yang tepat itu?
+
+95
+00:04:21,010 --> 00:04:23,200
+Di banyak tim, tak ada yang menulisnya.
+
+96
+00:04:23,250 --> 00:04:26,070
+Alasan suatu pilihan ada
+di ingatan satu orang.
+
+97
+00:04:26,120 --> 00:04:29,170
+Aturan baru disebut sekali,
+di chat pribadi.
+
+98
+00:04:29,220 --> 00:04:32,070
+Kode menunjukkan apa yang tim
+lakukan, tapi bukan alasannya.
+
+99
+00:04:32,120 --> 00:04:35,140
+Rekan baru membentur tembok
+itu. Begitu juga agen.
+
+100
+00:04:35,200 --> 00:04:36,480
+Linux berbeda.
+
+101
+00:04:36,530 --> 00:04:40,740
+Software ini berjalan di segala macam mesin,
+dari gawai kecil sampai superkomputer.
+
+102
+00:04:40,790 --> 00:04:44,410
+Para pengembangnya membahas
+perubahan secara terbuka, di milis.
+
+103
+00:04:44,460 --> 00:04:45,820
+Kalau perubahan tampak aneh,
+
+104
+00:04:45,870 --> 00:04:48,650
+orang baru bisa melacaknya sampai
+ke perdebatan di baliknya.
+
+105
+00:04:48,700 --> 00:04:51,090
+Agen bisa memakai catatan yang sama.
+
+106
+00:04:51,700 --> 00:04:54,520
+Manusia dan model sama-sama
+bergantung pada konteks.
+
+107
+00:04:54,570 --> 00:04:57,050
+Manusia bisa kembali bertanya ke rekannya.
+
+108
+00:04:57,100 --> 00:04:59,910
+Yang bisa dibaca model bergantung
+pada apa yang ditulis tim,
+
+109
+00:04:59,960 --> 00:05:02,090
+dan apa yang sampai ke mejanya.
+
+110
+00:05:02,140 --> 00:05:06,380
+Jadi, hasil kerja agen yang baik
+dimulai dari orang yang mau mencatat.
+
+111
+00:05:06,630 --> 00:05:09,230
+Meja juga makin penuh selama bekerja.
+
+112
+00:05:09,280 --> 00:05:10,470
+Kartu biru masuk:
+
+113
+00:05:10,520 --> 00:05:13,350
+pesanmu, dan setiap hasil dari alat.
+
+114
+00:05:13,400 --> 00:05:15,340
+Kartu oranye adalah tulisan model:
+
+115
+00:05:15,390 --> 00:05:17,210
+permintaan dan jawaban.
+
+116
+00:05:17,260 --> 00:05:21,240
+Langkah berikutnya bergantung pada seluruh
+deretan, bukan cuma kartu terakhir.
+
+117
+00:05:21,290 --> 00:05:24,620
+Di antara dua langkah, modelnya
+sendiri tidak menyimpan apa-apa.
+
+118
+00:05:24,670 --> 00:05:28,940
+Setiap kali, software biasa di
+sekelilingnya harus menata ulang meja itu.
+
+119
+00:05:28,990 --> 00:05:31,400
+Software itu bisa memendekkan kartu lama.
+
+120
+00:05:31,450 --> 00:05:35,280
+Tapi jangan sampai diam-diam membuang
+kartu yang dibutuhkan langkah berikutnya.
+
+121
+00:05:36,000 --> 00:05:39,740
+Dua peringatan. Pertama,
+halaman yang tepat bukan sihir.
+
+122
+00:05:39,790 --> 00:05:44,180
+Dengan halaman itu pun, GPT 5.2
+gagal di sebagian besar tugas.
+
+123
+00:05:44,980 --> 00:05:46,430
+Modelnya juga penting.
+
+124
+00:05:46,480 --> 00:05:50,820
+Pada Agustus, model-model baru terbaik
+jauh lebih baik daripada GPT 5.2,
+
+125
+00:05:50,870 --> 00:05:52,890
+saat semuanya harus mencari sendiri.
+
+126
+00:05:54,880 --> 00:05:56,330
+Jadi, keduanya penting.
+
+127
+00:05:57,390 --> 00:06:00,310
+Tapi model yang lebih baru
+pun tidak kenal perusahaanmu.
+
+128
+00:06:00,360 --> 00:06:03,370
+Kedua, insinyur baru
+itu cuma perbandingan.
+
+129
+00:06:03,420 --> 00:06:04,910
+Tidak ada orang di dalamnya.
+
+130
+00:06:04,960 --> 00:06:07,630
+Manusia mengenal perusahaan
+minggu demi minggu.
+
+131
+00:06:07,680 --> 00:06:10,190
+Model tidak berubah karena
+mengerjakan tugasmu.
+
+132
+00:06:10,240 --> 00:06:14,000
+Kalau besok halamannya hilang,
+perusahaanmu jadi asing lagi baginya.
+
+133
+00:06:14,240 --> 00:06:15,630
+Kembali ke meja pertama.
+
+134
+00:06:15,680 --> 00:06:19,280
+Model pintar, satu tugas singkat,
+dan tak ada apa pun soal perusahaan.
+
+135
+00:06:19,330 --> 00:06:22,190
+Dia memperbaiki salinannya,
+dan kesalahannya kembali.
+
+136
+00:06:22,240 --> 00:06:26,810
+Sekarang tambahkan bagaimana proyek dibangun,
+bagaimana tim bekerja, dan di mana ia berjalan.
+
+137
+00:06:26,860 --> 00:06:29,360
+Halaman yang tepat, bukan semua halaman.
+
+138
+00:06:29,410 --> 00:06:30,240
+Beo yang sama.
+
+139
+00:06:30,290 --> 00:06:33,910
+Kali ini dia bisa menemukan induknya,
+dan perbaikannya bertahan.
+
+140
+00:06:33,990 --> 00:06:37,870
+Jadi, sebelum minta model yang
+lebih pintar, lihat dulu mejanya.
+
+141
+00:06:38,100 --> 00:06:39,700
+Satu pertanyaan untukmu.
+
+142
+00:06:39,750 --> 00:06:41,460
+Asistenmu menulis email yang sopan,
+
+143
+00:06:41,510 --> 00:06:44,780
+dan menawarkan diskon yang sudah
+dihentikan perusahaanmu bulan lalu.
+
+144
+00:06:44,830 --> 00:06:47,100
+Masalahnya di model, atau di meja?
+
+145
+00:06:47,150 --> 00:06:48,800
+Bagaimana kamu mencari tahu?
+
+146
+00:06:51,690 --> 00:06:56,530
+Di video berikutnya, kita lihat apa yang sebenarnya
+diterima model setiap kali kita bertanya.

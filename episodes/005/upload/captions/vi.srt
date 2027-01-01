@@ -1,0 +1,652 @@
+1
+00:00:00,000 --> 00:00:04,570
+Trong bài này, ta tìm hiểu vì sao một model
+thông minh vẫn có thể thất bại ở việc thật.
+
+2
+00:00:04,620 --> 00:00:09,270
+Đầu tiên, ta giao cho nó một việc nhỏ,
+và xem một chỗ sửa tốt biến mất sau một đêm.
+
+3
+00:00:09,320 --> 00:00:11,810
+Rồi ta đi tìm những
+trang giấy mà nó thiếu.
+
+4
+00:00:11,860 --> 00:00:13,760
+Sau đó là một thử nghiệm thật:
+
+5
+00:00:13,810 --> 00:00:16,500
+một model, và ba chồng giấy khác nhau.
+
+6
+00:00:16,550 --> 00:00:18,700
+Bạn không cần biết code.
+
+7
+00:00:19,090 --> 00:00:22,750
+Hình dung một kỹ sư rất
+giỏi trong ngày đầu đi làm.
+
+8
+00:00:22,800 --> 00:00:25,490
+Nhiều năm kinh nghiệm,
+và một mặt bàn trống.
+
+9
+00:00:25,540 --> 00:00:27,180
+Họ biết viết phần mềm.
+
+10
+00:00:27,230 --> 00:00:28,880
+Họ chưa biết công ty này:
+
+11
+00:00:28,930 --> 00:00:32,140
+cái gì nằm ở đâu, luật lệ
+ra sao, và vì sao lại thế.
+
+12
+00:00:32,240 --> 00:00:33,870
+Con vẹt này là model.
+
+13
+00:00:33,920 --> 00:00:36,710
+Trong các bài thi chuẩn,
+nó có thể đạt điểm rất cao.
+
+14
+00:00:36,760 --> 00:00:40,140
+Nhưng việc thật phụ thuộc vào những
+điều chỉ công ty bạn mới biết.
+
+15
+00:00:40,190 --> 00:00:43,110
+Nên ngay cả model mạnh cũng
+thường gây thất vọng ở đó.
+
+16
+00:00:43,190 --> 00:00:44,920
+Mặt bàn là ngữ cảnh của nó:
+
+17
+00:00:44,970 --> 00:00:46,850
+mọi thứ nó thấy được lúc này.
+
+18
+00:00:46,900 --> 00:00:49,890
+Có hai thẻ: một danh sách tool,
+và một việc phải làm.
+
+19
+00:00:49,940 --> 00:00:51,670
+Không có gì về công ty.
+
+20
+00:00:52,050 --> 00:00:53,800
+Đây là một câu chuyện tưởng tượng.
+
+21
+00:00:53,850 --> 00:00:56,350
+Ý tưởng lấy từ cuốn sách
+làm nền cho loạt bài:
+
+22
+00:00:56,400 --> 00:00:59,250
+AI Agents in Depth, của Bojie Li.
+
+23
+00:00:59,300 --> 00:01:01,580
+Thẻ việc ghi: sửa lỗi này.
+
+24
+00:01:01,630 --> 00:01:03,750
+Bug là một lỗi trong phần mềm.
+
+25
+00:01:03,800 --> 00:01:06,980
+Ở đây, một cửa hàng trên mạng
+tính tám đô la tiền giao hàng.
+
+26
+00:01:07,030 --> 00:01:08,540
+Đúng ra là năm.
+
+27
+00:01:08,590 --> 00:01:10,790
+Hồ sơ của công ty nằm ngoài cửa.
+
+28
+00:01:10,840 --> 00:01:12,280
+Con vẹt không tự mở được.
+
+29
+00:01:12,330 --> 00:01:16,890
+Nó chỉ viết được yêu cầu, và một tool
+sẽ đặt nội dung của một file lên bàn.
+
+30
+00:01:16,940 --> 00:01:18,920
+Con vẹt tìm thấy một file cài đặt.
+
+31
+00:01:18,970 --> 00:01:20,300
+Giao hàng: tám.
+
+32
+00:01:20,350 --> 00:01:22,990
+Nó xin đổi số tám thành số năm.
+
+33
+00:01:23,790 --> 00:01:28,100
+Thử nhanh một lần. Cửa hàng
+giờ ghi năm đô la. Sửa tốt.
+
+34
+00:01:29,170 --> 00:01:32,080
+Sáng hôm sau, cửa hàng lại tính tám đô la.
+
+35
+00:01:32,130 --> 00:01:34,380
+Và không ai động vào file đó cả.
+
+36
+00:01:34,590 --> 00:01:36,600
+Vậy chuyện gì đã xảy ra? Một manh mối.
+
+37
+00:01:36,650 --> 00:01:40,570
+File đó được lưu lần cuối lúc hai
+giờ sáng, khi mọi người đều ngủ.
+
+38
+00:01:40,620 --> 00:01:41,750
+Bạn đoán thử nhé.
+
+39
+00:01:44,440 --> 00:01:45,700
+Một chương trình đã làm.
+
+40
+00:01:45,750 --> 00:01:48,110
+Mỗi đêm, chương trình
+đó viết lại file này,
+
+41
+00:01:48,160 --> 00:01:50,760
+dựa theo một file gốc để ở chỗ khác.
+
+42
+00:01:50,810 --> 00:01:52,320
+Con vẹt sửa bản sao.
+
+43
+00:01:52,370 --> 00:01:54,410
+Bản gốc vẫn ghi tám.
+
+44
+00:01:54,460 --> 00:01:56,220
+Model làm được việc này.
+
+45
+00:01:56,270 --> 00:01:58,190
+Trên bàn nó chỉ thiếu một tờ ghi chú:
+
+46
+00:01:58,240 --> 00:02:01,180
+đừng sửa file này, hãy sửa bản gốc.
+
+47
+00:02:01,230 --> 00:02:03,540
+Một phút trước, bạn cũng
+chưa có tờ ghi chú đó.
+
+48
+00:02:03,590 --> 00:02:05,420
+Điều đó đâu làm bạn kém thông minh đi.
+
+49
+00:02:05,470 --> 00:02:09,570
+Có tờ ghi chú đó trên bàn, cùng model
+ấy có thể tìm ra đúng chỗ cần sửa.
+
+50
+00:02:11,020 --> 00:02:14,340
+Một model có mặt bàn và
+có tool thì gọi là Agent.
+
+51
+00:02:14,390 --> 00:02:18,340
+Với một việc như của ta,
+nó thường cần ba loại trang giấy.
+
+52
+00:02:18,610 --> 00:02:20,720
+Một: dự án được dựng thế nào.
+
+53
+00:02:20,770 --> 00:02:25,170
+Mọi thứ nằm ở đâu, file nào là bản gốc,
+và nhóm này viết code ra sao.
+
+54
+00:02:25,220 --> 00:02:29,080
+Thiếu nó, code có thể đúng
+mà vẫn không khớp với dự án.
+
+55
+00:02:29,400 --> 00:02:31,360
+Hai: nhóm làm việc thế nào.
+
+56
+00:02:31,410 --> 00:02:34,450
+Ai kiểm tra từng thay đổi,
+và cái gì phải được chạy thử trước.
+
+57
+00:02:34,500 --> 00:02:35,230
+Thiếu nó,
+
+58
+00:02:35,280 --> 00:02:40,110
+Agent có thể đưa một thay đổi chưa chạy
+thử thẳng vào bản mà mọi người dùng chung.
+
+59
+00:02:40,850 --> 00:02:43,270
+Ba: dự án chạy ở đâu.
+
+60
+00:02:43,320 --> 00:02:46,560
+Cách vào hệ thống thử nghiệm,
+bản tập dượt của hệ thống thật,
+
+61
+00:02:46,610 --> 00:02:48,940
+và cách giữ mật khẩu của nó.
+
+62
+00:02:48,990 --> 00:02:51,470
+Thiếu nó, một chỗ sửa có
+thể chạy tốt trên máy này,
+
+63
+00:02:51,520 --> 00:02:55,210
+rồi hỏng ở máy kế tiếp,
+vì hai máy được cài đặt khác nhau.
+
+64
+00:02:55,260 --> 00:02:57,250
+Chỉ có phần mô tả được đặt lên bàn.
+
+65
+00:02:57,300 --> 00:02:59,990
+Bản thân hệ thống vẫn ở ngoài cửa.
+
+66
+00:03:00,040 --> 00:03:02,310
+Chọn cái gì được đặt lên bàn, sắp xếp nó,
+
+67
+00:03:02,360 --> 00:03:04,690
+và giữ cho nó luôn mới,
+việc đó có một cái tên:
+
+68
+00:03:04,740 --> 00:03:06,400
+context engineering.
+
+69
+00:03:07,430 --> 00:03:09,290
+Mặt bàn quan trọng tới mức nào?
+
+70
+00:03:09,340 --> 00:03:13,940
+Tháng ba năm 2026, một nhóm nghiên cứu công
+bố một bài thử với một ngân hàng giả định.
+
+71
+00:03:13,990 --> 00:03:16,000
+Model làm hỗ trợ khách hàng.
+
+72
+00:03:16,050 --> 00:03:19,610
+Ví dụ, một người khách bị mất ví,
+trong ví toàn thẻ ngân hàng.
+
+73
+00:03:19,660 --> 00:03:23,960
+Có chín mươi bảy việc, được soạn sao cho phải
+có tài liệu riêng của ngân hàng mới làm được.
+
+74
+00:03:24,010 --> 00:03:26,050
+Ngân hàng có khoảng bảy trăm tài liệu.
+
+75
+00:03:26,100 --> 00:03:28,790
+Model là GPT 5.2.
+
+76
+00:03:28,840 --> 00:03:30,830
+Đầu tiên, nó không được tài liệu nào.
+
+77
+00:03:30,880 --> 00:03:33,580
+Nó làm xong khoảng một phần trăm số việc.
+
+78
+00:03:33,650 --> 00:03:36,480
+Tiếp theo, cả bảy trăm tài liệu
+được đặt lên bàn cùng lúc.
+
+79
+00:03:36,530 --> 00:03:37,950
+Khoảng mười hai phần trăm.
+
+80
+00:03:38,070 --> 00:03:42,290
+Trong chồng đó cũng có đúng những trang cần,
+nhưng bị vùi dưới hàng trăm trang khác.
+
+81
+00:03:42,340 --> 00:03:46,350
+Rồi tới lượt chỉ những trang mà từng
+việc cần, do nhóm nghiên cứu chọn sẵn.
+
+82
+00:03:46,400 --> 00:03:48,080
+Khoảng ba mươi ba phần trăm.
+
+83
+00:03:48,940 --> 00:03:50,860
+Cùng model. Cùng những việc đó.
+
+84
+00:03:50,910 --> 00:03:52,370
+Chỉ có mặt bàn thay đổi.
+
+85
+00:03:52,420 --> 00:03:55,800
+Trong bài thử này,
+đúng trang thắng mọi trang.
+
+86
+00:03:56,730 --> 00:03:57,950
+Còn một bài thử thứ tư.
+
+87
+00:03:58,000 --> 00:04:00,410
+Model phải tự đi tìm trang.
+
+88
+00:04:00,460 --> 00:04:01,750
+Khoảng một phần tư.
+
+89
+00:04:02,830 --> 00:04:05,570
+Họ thử bảy model, cả cũ lẫn mới.
+
+90
+00:04:05,620 --> 00:04:09,420
+Model nào cũng làm tốt hơn khi được đưa
+sẵn đúng trang, so với khi tự đi tìm.
+
+91
+00:04:09,470 --> 00:04:12,310
+Nhưng hai model cũ nhất
+thì đằng nào cũng thấp.
+
+92
+00:04:12,360 --> 00:04:14,160
+Với loại việc như thế này, sách nói,
+
+93
+00:04:14,210 --> 00:04:18,720
+một model đủ tốt mà có đúng trang giấy có
+thể thắng một model mạnh hơn mà không có.
+
+94
+00:04:18,960 --> 00:04:20,960
+Nhưng đúng trang thì lấy ở đâu ra?
+
+95
+00:04:21,010 --> 00:04:23,200
+Ở nhiều nhóm, chưa ai viết chúng ra cả.
+
+96
+00:04:23,250 --> 00:04:26,070
+Lý do của một lựa chọn nằm
+trong trí nhớ của một người.
+
+97
+00:04:26,120 --> 00:04:29,170
+Một luật mới được nhắc đúng một lần,
+trong một cuộc chat riêng.
+
+98
+00:04:29,220 --> 00:04:32,070
+Code cho thấy nhóm đã làm gì,
+nhưng không cho thấy vì sao.
+
+99
+00:04:32,120 --> 00:04:35,140
+Đồng nghiệp mới đụng phải bức
+tường đó. Agent cũng vậy.
+
+100
+00:04:35,200 --> 00:04:36,480
+Linux thì khác.
+
+101
+00:04:36,530 --> 00:04:40,740
+Phần mềm này chạy trên đủ loại máy,
+từ thiết bị nhỏ tới siêu máy tính.
+
+102
+00:04:40,790 --> 00:04:44,410
+Những người viết nó bàn các thay đổi
+công khai, qua các danh sách thư.
+
+103
+00:04:44,460 --> 00:04:45,820
+Nếu một thay đổi trông lạ,
+
+104
+00:04:45,870 --> 00:04:48,650
+người mới có thể lần ngược về
+cuộc tranh luận phía sau nó.
+
+105
+00:04:48,700 --> 00:04:51,090
+Agent cũng dùng được đúng hồ sơ đó.
+
+106
+00:04:51,700 --> 00:04:54,520
+Cả người lẫn model đều
+phụ thuộc vào ngữ cảnh.
+
+107
+00:04:54,570 --> 00:04:57,050
+Con người có thể quay
+lại hỏi một đồng nghiệp.
+
+108
+00:04:57,100 --> 00:04:59,910
+Còn model đọc được gì thì tuỳ
+vào những gì nhóm đã viết ra,
+
+109
+00:04:59,960 --> 00:05:02,090
+và vào những gì được
+đưa tới mặt bàn của nó.
+
+110
+00:05:02,140 --> 00:05:06,380
+Nên muốn Agent làm việc tốt thì bắt đầu
+từ chuyện con người viết mọi thứ ra.
+
+111
+00:05:06,630 --> 00:05:09,230
+Mặt bàn còn đầy thêm trong lúc làm việc.
+
+112
+00:05:09,280 --> 00:05:10,470
+Thẻ xanh là thứ đi vào:
+
+113
+00:05:10,520 --> 00:05:13,350
+tin nhắn của bạn,
+và từng kết quả của tool.
+
+114
+00:05:13,400 --> 00:05:15,340
+Thẻ cam là thứ model viết ra:
+
+115
+00:05:15,390 --> 00:05:17,210
+các yêu cầu, và các câu trả lời.
+
+116
+00:05:17,260 --> 00:05:21,240
+Bước tiếp theo phụ thuộc vào cả
+hàng thẻ, không chỉ thẻ cuối cùng.
+
+117
+00:05:21,290 --> 00:05:24,620
+Giữa hai bước, bản thân
+model không giữ lại gì.
+
+118
+00:05:24,670 --> 00:05:28,940
+Lần nào phần mềm bình thường quanh
+nó cũng phải bày lại mặt bàn.
+
+119
+00:05:28,990 --> 00:05:31,400
+Phần mềm đó có thể rút ngắn các thẻ cũ.
+
+120
+00:05:31,450 --> 00:05:35,280
+Nhưng nó không được âm thầm bỏ
+đi thẻ mà bước sau cần tới.
+
+121
+00:05:36,000 --> 00:05:39,740
+Hai điều cần nhớ. Thứ nhất,
+đúng trang giấy không phải phép màu.
+
+122
+00:05:39,790 --> 00:05:44,180
+Có đủ trang rồi, GPT 5.2
+vẫn hỏng phần lớn số việc.
+
+123
+00:05:44,980 --> 00:05:46,430
+Model cũng quan trọng.
+
+124
+00:05:46,480 --> 00:05:50,820
+Tới tháng tám, các model mới tốt
+nhất làm tốt hơn hẳn GPT 5.2,
+
+125
+00:05:50,870 --> 00:05:52,890
+khi tất cả đều phải tự đi tìm trang.
+
+126
+00:05:54,880 --> 00:05:56,330
+Vậy cả hai đều đáng kể.
+
+127
+00:05:57,390 --> 00:06:00,310
+Nhưng model mới tới đâu cũng
+chưa biết gì về công ty của bạn.
+
+128
+00:06:00,360 --> 00:06:03,370
+Thứ hai, người kỹ sư mới
+chỉ là một phép so sánh.
+
+129
+00:06:03,420 --> 00:06:04,910
+Không có người nào ở trong đó.
+
+130
+00:06:04,960 --> 00:06:07,630
+Con người thì quen dần với
+công ty qua từng tuần.
+
+131
+00:06:07,680 --> 00:06:10,190
+Model không đổi khác đi
+nhờ làm việc cho bạn.
+
+132
+00:06:10,240 --> 00:06:14,000
+Ngày mai các trang đó không còn,
+công ty của bạn lại hoàn toàn mới với nó.
+
+133
+00:06:14,240 --> 00:06:15,630
+Quay lại mặt bàn đầu tiên.
+
+134
+00:06:15,680 --> 00:06:19,280
+Một model thông minh, một việc ngắn
+gọn, và không có gì về công ty.
+
+135
+00:06:19,330 --> 00:06:22,190
+Nó sửa bản sao, và lỗi quay trở lại.
+
+136
+00:06:22,240 --> 00:06:26,810
+Giờ thêm vào: dự án được dựng thế nào,
+nhóm làm việc thế nào, nó chạy ở đâu.
+
+137
+00:06:26,860 --> 00:06:29,360
+Đúng trang, không phải mọi trang.
+
+138
+00:06:29,410 --> 00:06:30,240
+Vẫn con vẹt đó.
+
+139
+00:06:30,290 --> 00:06:33,910
+Lần này nó có thể tìm ra
+bản gốc, và chỗ sửa ở lại.
+
+140
+00:06:33,990 --> 00:06:37,870
+Vậy trước khi đòi một model thông
+minh hơn, hãy nhìn lên mặt bàn đã.
+
+141
+00:06:38,100 --> 00:06:39,700
+Một câu hỏi để bạn mang theo.
+
+142
+00:06:39,750 --> 00:06:41,460
+Trợ lý của bạn viết một email lịch sự,
+
+143
+00:06:41,510 --> 00:06:44,780
+và mời một mức giảm giá mà công
+ty bạn đã bỏ từ tháng trước.
+
+144
+00:06:44,830 --> 00:06:47,100
+Lỗi nằm ở model, hay ở mặt bàn?
+
+145
+00:06:47,150 --> 00:06:48,800
+Bạn sẽ tìm ra bằng cách nào?
+
+146
+00:06:51,690 --> 00:06:56,530
+Lần tới, ta xem model thật sự nhận
+được những gì, mỗi lần ta hỏi nó.

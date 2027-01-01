@@ -1,0 +1,647 @@
+1
+00:00:00,000 --> 00:00:04,570
+In this lesson, we find out why a
+smart model can fail at real work.
+
+2
+00:00:04,620 --> 00:00:09,270
+First, we give it a small job,
+and watch a good repair vanish overnight.
+
+3
+00:00:09,320 --> 00:00:11,810
+Then we find the pages it was missing.
+
+4
+00:00:11,860 --> 00:00:13,760
+After that, a real test:
+
+5
+00:00:13,810 --> 00:00:16,500
+one model, and three piles of paper.
+
+6
+00:00:16,550 --> 00:00:18,700
+You don't need to know how to code.
+
+7
+00:00:19,090 --> 00:00:22,750
+Imagine a very good engineer
+on the first day of a new job.
+
+8
+00:00:22,800 --> 00:00:25,490
+Years of experience, and an empty desk.
+
+9
+00:00:25,540 --> 00:00:27,180
+They know how to write software.
+
+10
+00:00:27,230 --> 00:00:28,880
+They don't know this company:
+
+11
+00:00:28,930 --> 00:00:32,140
+where things are,
+what the rules are, and why.
+
+12
+00:00:32,240 --> 00:00:33,870
+This parrot is the model.
+
+13
+00:00:33,920 --> 00:00:36,710
+On standard tests, it can score very well.
+
+14
+00:00:36,760 --> 00:00:40,140
+But real work depends on things
+only your company knows.
+
+15
+00:00:40,190 --> 00:00:43,110
+So even strong models
+often disappoint there.
+
+16
+00:00:43,190 --> 00:00:44,920
+The desk is its context:
+
+17
+00:00:44,970 --> 00:00:46,850
+everything it can see right now.
+
+18
+00:00:46,900 --> 00:00:49,890
+Two cards: a list of tools, and one job.
+
+19
+00:00:49,940 --> 00:00:51,670
+Nothing about the company.
+
+20
+00:00:52,050 --> 00:00:53,800
+Here is an invented story.
+
+21
+00:00:53,850 --> 00:00:56,350
+The idea comes from the
+book behind this series:
+
+22
+00:00:56,400 --> 00:00:59,250
+AI Agents in Depth, by Bojie Li.
+
+23
+00:00:59,300 --> 00:01:01,580
+The job says: fix this bug.
+
+24
+00:01:01,630 --> 00:01:03,750
+A bug is a mistake in software.
+
+25
+00:01:03,800 --> 00:01:06,980
+Here, an online shop charges
+eight dollars for delivery.
+
+26
+00:01:07,030 --> 00:01:08,540
+It should be five.
+
+27
+00:01:08,590 --> 00:01:10,790
+The company's files are outside the door.
+
+28
+00:01:10,840 --> 00:01:12,280
+The parrot can't open them.
+
+29
+00:01:12,330 --> 00:01:16,890
+It can only write a request, and a tool
+puts the text of a file on the desk.
+
+30
+00:01:16,940 --> 00:01:18,920
+The parrot finds a settings file.
+
+31
+00:01:18,970 --> 00:01:20,300
+Delivery: eight.
+
+32
+00:01:20,350 --> 00:01:22,990
+It asks to change the eight to a five.
+
+33
+00:01:23,790 --> 00:01:28,100
+A quick test. The shop now says
+five dollars. A good repair.
+
+34
+00:01:29,170 --> 00:01:32,080
+The next morning, the shop
+charges eight dollars again.
+
+35
+00:01:32,130 --> 00:01:34,380
+And no person touched the file.
+
+36
+00:01:34,590 --> 00:01:36,600
+So what happened? One clue.
+
+37
+00:01:36,650 --> 00:01:40,570
+The file was last saved at two in the
+morning, when everyone was asleep.
+
+38
+00:01:40,620 --> 00:01:41,750
+Take a guess.
+
+39
+00:01:44,440 --> 00:01:45,700
+A program did it.
+
+40
+00:01:45,750 --> 00:01:48,110
+Every night, the program
+writes this file again,
+
+41
+00:01:48,160 --> 00:01:50,760
+from a master file kept somewhere else.
+
+42
+00:01:50,810 --> 00:01:52,320
+The parrot fixed the copy.
+
+43
+00:01:52,370 --> 00:01:54,410
+The master still said eight.
+
+44
+00:01:54,460 --> 00:01:56,220
+The model could do the work.
+
+45
+00:01:56,270 --> 00:01:58,190
+One note was missing from its desk:
+
+46
+00:01:58,240 --> 00:02:01,180
+don't edit this file, change the master.
+
+47
+00:02:01,230 --> 00:02:03,540
+A minute ago, you didn't
+have that note either.
+
+48
+00:02:03,590 --> 00:02:05,420
+That didn't make you less smart.
+
+49
+00:02:05,470 --> 00:02:09,570
+With that note on the desk,
+the same model can find the right place.
+
+50
+00:02:11,020 --> 00:02:14,340
+A model with a desk and
+tools is called an agent.
+
+51
+00:02:14,390 --> 00:02:18,340
+For a job like ours, it typically
+needs three kinds of pages.
+
+52
+00:02:18,610 --> 00:02:20,720
+One: how the project is built.
+
+53
+00:02:20,770 --> 00:02:25,170
+Where things are, which file is the master,
+and how this team writes code.
+
+54
+00:02:25,220 --> 00:02:29,080
+Without it, the code may be correct,
+and still not fit the project.
+
+55
+00:02:29,400 --> 00:02:31,360
+Two: how the team works.
+
+56
+00:02:31,410 --> 00:02:34,450
+Who checks each change,
+and what must be tested first.
+
+57
+00:02:34,500 --> 00:02:35,230
+Without it,
+
+58
+00:02:35,280 --> 00:02:40,110
+the agent may put an untested change
+straight into the version everybody shares.
+
+59
+00:02:40,850 --> 00:02:43,270
+Three: where the project runs.
+
+60
+00:02:43,320 --> 00:02:46,560
+How to reach the test system,
+a practice copy of the real one,
+
+61
+00:02:46,610 --> 00:02:48,940
+and how to handle its passwords.
+
+62
+00:02:48,990 --> 00:02:51,470
+Without it, a repair can
+work on one computer,
+
+63
+00:02:51,520 --> 00:02:55,210
+and fail on the next, because
+the two are set up differently.
+
+64
+00:02:55,260 --> 00:02:57,250
+Only a description goes on the desk.
+
+65
+00:02:57,300 --> 00:02:59,990
+The system itself stays outside the door.
+
+66
+00:03:00,040 --> 00:03:02,310
+Choosing what goes on
+the desk, arranging it,
+
+67
+00:03:02,360 --> 00:03:04,690
+and keeping it up to date has a name:
+
+68
+00:03:04,740 --> 00:03:06,400
+context engineering.
+
+69
+00:03:07,430 --> 00:03:09,290
+How much does the desk matter?
+
+70
+00:03:09,340 --> 00:03:13,940
+In March twenty twenty six, researchers
+published a test with a pretend bank.
+
+71
+00:03:13,990 --> 00:03:16,000
+The model works in customer support.
+
+72
+00:03:16,050 --> 00:03:19,610
+For example, a customer has lost
+a wallet full of bank cards.
+
+73
+00:03:19,660 --> 00:03:23,960
+There are ninety seven tasks, built so
+that you need the bank's own documents.
+
+74
+00:03:24,010 --> 00:03:26,050
+The bank has about seven hundred.
+
+75
+00:03:26,100 --> 00:03:28,790
+The model is GPT 5.2.
+
+76
+00:03:28,840 --> 00:03:30,830
+First, it gets no documents.
+
+77
+00:03:30,880 --> 00:03:33,580
+It completes about one
+percent of the tasks.
+
+78
+00:03:33,650 --> 00:03:36,480
+Next, all seven hundred
+go on the desk at once.
+
+79
+00:03:36,530 --> 00:03:37,950
+About twelve percent.
+
+80
+00:03:38,070 --> 00:03:42,290
+The right pages were in that pile too,
+buried under hundreds of others.
+
+81
+00:03:42,340 --> 00:03:46,350
+Then, only the pages each task needs,
+picked by the researchers.
+
+82
+00:03:46,400 --> 00:03:48,080
+About thirty three percent.
+
+83
+00:03:48,940 --> 00:03:50,860
+Same model. Same tasks.
+
+84
+00:03:50,910 --> 00:03:52,370
+Only the desk changed.
+
+85
+00:03:52,420 --> 00:03:55,800
+In this test, the right
+pages beat all the pages.
+
+86
+00:03:56,730 --> 00:03:57,950
+There was a fourth test.
+
+87
+00:03:58,000 --> 00:04:00,410
+The model had to search
+for the pages on its own.
+
+88
+00:04:00,460 --> 00:04:01,750
+About a quarter.
+
+89
+00:04:02,830 --> 00:04:05,570
+They tried seven models, old and new.
+
+90
+00:04:05,620 --> 00:04:09,420
+Every one did better when handed the
+right pages than when it searched.
+
+91
+00:04:09,470 --> 00:04:12,310
+But the two oldest stayed low either way.
+
+92
+00:04:12,360 --> 00:04:14,160
+On work like this, says the book,
+
+93
+00:04:14,210 --> 00:04:18,720
+a good enough model with the right pages
+can beat a stronger one without them.
+
+94
+00:04:18,960 --> 00:04:20,960
+But where do the right pages come from?
+
+95
+00:04:21,010 --> 00:04:23,200
+In many teams, nobody wrote them.
+
+96
+00:04:23,250 --> 00:04:26,070
+The reason for a choice is
+in one person's memory.
+
+97
+00:04:26,120 --> 00:04:29,170
+A new rule was mentioned
+once, in a private chat.
+
+98
+00:04:29,220 --> 00:04:32,070
+The code shows what the
+team did, but not why.
+
+99
+00:04:32,120 --> 00:04:35,140
+New colleagues hit that
+wall. So do agents.
+
+100
+00:04:35,200 --> 00:04:36,480
+Linux is different.
+
+101
+00:04:36,530 --> 00:04:40,740
+This software runs on everything from
+small gadgets to supercomputers.
+
+102
+00:04:40,790 --> 00:04:44,410
+Its developers discuss changes
+in public, on mailing lists.
+
+103
+00:04:44,460 --> 00:04:45,820
+If a change looks strange,
+
+104
+00:04:45,870 --> 00:04:48,650
+a newcomer can follow it back
+to the debate behind it.
+
+105
+00:04:48,700 --> 00:04:51,090
+An agent can use the same record.
+
+106
+00:04:51,700 --> 00:04:54,520
+People and models both depend on context.
+
+107
+00:04:54,570 --> 00:04:57,050
+A person can go back to
+a colleague and ask.
+
+108
+00:04:57,100 --> 00:04:59,910
+What a model can read depends
+on what the team wrote down,
+
+109
+00:04:59,960 --> 00:05:02,090
+and on what reaches its desk.
+
+110
+00:05:02,140 --> 00:05:06,380
+So good work from agents starts
+with people writing things down.
+
+111
+00:05:06,630 --> 00:05:09,230
+The desk also fills up during the work.
+
+112
+00:05:09,280 --> 00:05:10,470
+Blue cards come in:
+
+113
+00:05:10,520 --> 00:05:13,350
+your message, and each result from a tool.
+
+114
+00:05:13,400 --> 00:05:15,340
+Orange cards are what the model wrote:
+
+115
+00:05:15,390 --> 00:05:17,210
+requests and replies.
+
+116
+00:05:17,260 --> 00:05:21,240
+The next step depends on the whole
+row, not only the last card.
+
+117
+00:05:21,290 --> 00:05:24,620
+Between two steps,
+the model itself keeps nothing.
+
+118
+00:05:24,670 --> 00:05:28,940
+Each time, the ordinary software
+around it must lay out the desk again.
+
+119
+00:05:28,990 --> 00:05:31,400
+That software may shorten old cards.
+
+120
+00:05:31,450 --> 00:05:35,280
+But it must not quietly drop
+one that the next step needs.
+
+121
+00:05:36,000 --> 00:05:39,740
+Two warnings. First,
+the right pages are not magic.
+
+122
+00:05:39,790 --> 00:05:44,180
+Even with them, GPT 5.2
+failed most of the tasks.
+
+123
+00:05:44,980 --> 00:05:46,430
+The model matters too.
+
+124
+00:05:46,480 --> 00:05:50,820
+By August, the best newer models
+did much better than GPT 5.2,
+
+125
+00:05:50,870 --> 00:05:52,890
+when they all had to search.
+
+126
+00:05:54,880 --> 00:05:56,330
+So both count.
+
+127
+00:05:57,390 --> 00:06:00,310
+But even a newer model
+doesn't know your company.
+
+128
+00:06:00,360 --> 00:06:03,370
+Second, the new engineer
+is only a comparison.
+
+129
+00:06:03,420 --> 00:06:04,910
+There is no person in there.
+
+130
+00:06:04,960 --> 00:06:07,630
+A person learns a company week by week.
+
+131
+00:06:07,680 --> 00:06:10,190
+The model does not change
+by doing your job.
+
+132
+00:06:10,240 --> 00:06:14,000
+If the pages are gone tomorrow,
+your company is new to it again.
+
+133
+00:06:14,240 --> 00:06:15,630
+Back to the first desk.
+
+134
+00:06:15,680 --> 00:06:19,280
+A smart model, one short job,
+and nothing about the company.
+
+135
+00:06:19,330 --> 00:06:22,190
+It fixes the copy,
+and the mistake comes back.
+
+136
+00:06:22,240 --> 00:06:26,810
+Now add how the project is built,
+how the team works, and where it runs.
+
+137
+00:06:26,860 --> 00:06:29,360
+The right pages, not every page.
+
+138
+00:06:29,410 --> 00:06:30,240
+Same parrot.
+
+139
+00:06:30,290 --> 00:06:33,910
+This time, it can find the master,
+and the repair stays.
+
+140
+00:06:33,990 --> 00:06:37,870
+So before you ask for a smarter
+model, look at the desk.
+
+141
+00:06:38,100 --> 00:06:39,700
+One question to take with you.
+
+142
+00:06:39,750 --> 00:06:41,460
+Your assistant writes a polite email,
+
+143
+00:06:41,510 --> 00:06:44,780
+and offers a discount your
+company ended last month.
+
+144
+00:06:44,830 --> 00:06:47,100
+Is the problem the model, or the desk?
+
+145
+00:06:47,150 --> 00:06:48,800
+How would you find out?
+
+146
+00:06:51,690 --> 00:06:56,530
+Next time, we look at what the model
+actually receives, every time we ask.

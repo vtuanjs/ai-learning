@@ -1,0 +1,90 @@
+1
+00:00:00,050 --> 00:00:04,580
+Un vrai test : la même IA,
+avec six versions de ses règles.
+
+2
+00:00:04,850 --> 00:00:05,760
+Voici Mia.
+
+3
+00:00:05,810 --> 00:00:09,100
+Elle veut la place éco la moins
+chère de New York à Seattle.
+
+4
+00:00:09,150 --> 00:00:12,290
+Mia est en fait une deuxième IA,
+qui joue une cliente.
+
+5
+00:00:12,340 --> 00:00:14,620
+Les vols directs partaient tous trop tôt.
+
+6
+00:00:14,670 --> 00:00:16,990
+Il fallait donc à Mia
+un vol avec une escale.
+
+7
+00:00:17,760 --> 00:00:18,890
+Avec la carte originale,
+
+8
+00:00:18,940 --> 00:00:22,200
+le perroquet n'en a cherché que
+dans un aéroport, LaGuardia.
+
+9
+00:00:22,250 --> 00:00:25,450
+Il ne lui a jamais dit qu'il avait
+sauté un autre aéroport, Kennedy.
+
+10
+00:00:25,500 --> 00:00:27,980
+Mia n'a donc demandé que LaGuardia.
+
+11
+00:00:28,100 --> 00:00:30,280
+Elle a pris la moins
+chère proposée en éco,
+
+12
+00:00:30,330 --> 00:00:32,510
+à 287 dollars.
+
+13
+00:00:32,560 --> 00:00:35,930
+Avec les cinq versions modifiées,
+il a aussi regardé Kennedy
+
+14
+00:00:35,980 --> 00:00:38,590
+et trouvé une place à 255.
+
+15
+00:00:38,660 --> 00:00:41,770
+La carte originale a-t-elle causé
+l'erreur ? Impossible à dire.
+
+16
+00:00:41,820 --> 00:00:44,180
+Mia a utilisé d'autres mots à chaque fois.
+
+17
+00:00:44,635 --> 00:00:47,825
+Et aucune version ne disait de
+vérifier tous les aéroports.
+
+18
+00:00:48,795 --> 00:00:50,855
+Pour Mia, j'ajouterais une ligne :
+
+19
+00:00:50,905 --> 00:00:54,625
+avant de proposer un prix, vérifie
+tous les aéroports de la ville.
+
+20
+00:00:54,675 --> 00:00:57,075
+Cette ligne est de moi, et pas testée.

@@ -1,0 +1,678 @@
+1
+00:00:00,000 --> 00:00:04,770
+Nesta aula, a gente vê o que um modelo
+recebe de verdade antes de responder.
+
+2
+00:00:04,930 --> 00:00:08,850
+Começamos com um erro real,
+cometido por um modelo muito pequeno.
+
+3
+00:00:08,900 --> 00:00:11,260
+Depois, abrimos tudo o
+que foi enviado a ele,
+
+4
+00:00:11,310 --> 00:00:14,380
+peça por peça, e damos um nome a cada uma.
+
+5
+00:00:14,430 --> 00:00:18,640
+No fim, uma frase é acrescentada,
+e o mesmo modelo tenta de novo.
+
+6
+00:00:18,690 --> 00:00:20,910
+Você não precisa saber programar.
+
+7
+00:00:21,210 --> 00:00:22,360
+A pergunta é esta.
+
+8
+00:00:22,410 --> 00:00:25,090
+Que horas são e como está o
+clima agora em Vancouver?
+
+9
+00:00:25,140 --> 00:00:27,650
+É uma cidade na costa oeste do Canadá.
+
+10
+00:00:27,700 --> 00:00:31,830
+É um teste real, dos arquivos de teste
+por trás do livro que esta série segue:
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth, de Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+O modelo é tão pequeno que rodou
+no computador do próprio autor.
+
+13
+00:00:38,560 --> 00:00:39,840
+A resposta parecia boa.
+
+14
+00:00:39,890 --> 00:00:44,280
+Quase sem nuvens, cerca de dezoito graus,
+e pouco depois das duas da tarde.
+
+15
+00:00:45,050 --> 00:00:48,250
+Mas, em Vancouver, passava
+pouco das onze da manhã.
+
+16
+00:00:48,300 --> 00:00:50,790
+A hora estava errada em três horas.
+
+17
+00:00:51,550 --> 00:00:54,210
+Para saber por quê,
+não vamos começar pelo modelo.
+
+18
+00:00:54,260 --> 00:00:56,340
+Vamos começar pelo que ele recebeu.
+
+19
+00:00:57,100 --> 00:00:58,660
+Este papagaio é o modelo.
+
+20
+00:00:58,710 --> 00:01:00,330
+A mesa é o contexto dele:
+
+21
+00:01:00,380 --> 00:01:02,290
+tudo o que ele consegue ver agora.
+
+22
+00:01:02,340 --> 00:01:04,970
+A oficina em volta dele
+é um software comum.
+
+23
+00:01:05,090 --> 00:01:08,960
+Cada vez que a oficina pergunta algo
+ao papagaio, isso é uma chamada.
+
+24
+00:01:09,010 --> 00:01:11,390
+E toda chamada começa com a mesa vazia.
+
+25
+00:01:11,440 --> 00:01:14,300
+Então a oficina tem que
+colocar uma pilha de cartões.
+
+26
+00:01:14,350 --> 00:01:16,820
+Embaixo de tudo:
+instruções do desenvolvedor.
+
+27
+00:01:16,870 --> 00:01:18,440
+Você é um assistente prestativo.
+
+28
+00:01:18,490 --> 00:01:20,410
+Use ferramentas para fatos atuais.
+
+29
+00:01:20,460 --> 00:01:22,780
+Este cartão se chama prompt de sistema.
+
+30
+00:01:22,830 --> 00:01:25,540
+Em cima: as duas ferramentas
+que ele pode pedir.
+
+31
+00:01:25,590 --> 00:01:28,160
+O que cada uma faz e o que preencher.
+
+32
+00:01:29,150 --> 00:01:31,120
+São as definições de ferramentas.
+
+33
+00:01:31,260 --> 00:01:32,770
+Depois vem a sua pergunta.
+
+34
+00:01:32,820 --> 00:01:34,360
+Omiti a última linha dela:
+
+35
+00:01:34,410 --> 00:01:35,870
+use as duas ferramentas.
+
+36
+00:01:35,920 --> 00:01:37,790
+Esta é a mensagem do usuário.
+
+37
+00:01:37,840 --> 00:01:40,040
+A chamada mais simples
+tem só dois cartões:
+
+38
+00:01:40,090 --> 00:01:41,800
+instruções e uma mensagem.
+
+39
+00:01:41,850 --> 00:01:44,560
+Esta precisa de ferramentas,
+então tem três.
+
+40
+00:01:44,610 --> 00:01:45,970
+Agora olhe o tamanho.
+
+41
+00:01:46,020 --> 00:01:50,050
+Nesta chamada, a sua pergunta é
+menos de cinco por cento do texto.
+
+42
+00:01:50,870 --> 00:01:52,780
+O resto foi a oficina que pôs.
+
+43
+00:01:53,030 --> 00:01:55,750
+O papagaio lê a pilha de
+cartões de baixo para cima.
+
+44
+00:01:56,190 --> 00:01:58,190
+Depois, escreve um cartão próprio.
+
+45
+00:01:58,240 --> 00:01:59,430
+Ainda não é uma resposta.
+
+46
+00:01:59,480 --> 00:02:03,040
+Dois pedidos: um para a hora
+e outro para a temperatura.
+
+47
+00:02:03,940 --> 00:02:06,470
+O que o modelo escreve,
+pedido ou resposta,
+
+48
+00:02:06,520 --> 00:02:08,650
+se chama mensagem do assistente.
+
+49
+00:02:08,700 --> 00:02:10,320
+O papagaio só pode pedir.
+
+50
+00:02:10,370 --> 00:02:12,270
+Quem roda as ferramentas é a oficina.
+
+51
+00:02:12,320 --> 00:02:16,150
+Nenhum pedido precisa esperar o outro,
+então os dois rodam ao mesmo tempo.
+
+52
+00:02:16,200 --> 00:02:18,250
+O relógio responde quase na hora.
+
+53
+00:02:18,300 --> 00:02:20,460
+O clima leva cerca de três segundos.
+
+54
+00:02:20,510 --> 00:02:24,080
+Cada resposta volta como um cartão
+novo: um resultado de ferramenta.
+
+55
+00:02:24,130 --> 00:02:27,760
+Muitos sistemas põem a mesma etiqueta
+em cada pedido e no resultado dele.
+
+56
+00:02:27,810 --> 00:02:31,800
+Troque duas etiquetas, e diriam ao
+modelo que a hora é uma temperatura.
+
+57
+00:02:32,440 --> 00:02:37,000
+Então, cinco tipos de cartões. Prompt
+de sistema. Definições de ferramentas.
+
+58
+00:02:37,050 --> 00:02:40,600
+Mensagem do usuário. Mensagem do
+assistente. Resultado de ferramenta.
+
+59
+00:02:40,940 --> 00:02:42,710
+A primeira chamada acabou.
+
+60
+00:02:42,760 --> 00:02:44,610
+O papagaio não guarda nada dela.
+
+61
+00:02:44,660 --> 00:02:46,310
+A mesa está vazia de novo.
+
+62
+00:02:46,360 --> 00:02:49,840
+Talvez você espere que a oficina
+envie só os dois resultados novos.
+
+63
+00:02:49,890 --> 00:02:53,970
+Mas aí o papagaio veria uma hora e
+uma temperatura, e nenhuma pergunta.
+
+64
+00:02:55,130 --> 00:02:58,000
+Então a oficina coloca a
+pilha inteira de novo.
+
+65
+00:02:58,050 --> 00:03:01,470
+Prompt de sistema. Definições
+de ferramentas. A sua mensagem.
+
+66
+00:03:01,520 --> 00:03:03,090
+Os pedidos do próprio papagaio.
+
+67
+00:03:03,140 --> 00:03:05,390
+E, em cima, os dois resultados.
+
+68
+00:03:05,440 --> 00:03:08,480
+Na aula um, os cartões
+pareciam ficar na mesa.
+
+69
+00:03:08,530 --> 00:03:10,560
+Na verdade, acontecia isto aqui.
+
+70
+00:03:10,610 --> 00:03:14,110
+Neste teste, a segunda chamada
+começa com a primeira inteira,
+
+71
+00:03:14,160 --> 00:03:15,510
+letra por letra.
+
+72
+00:03:16,400 --> 00:03:18,000
+Só o topo é novo.
+
+73
+00:03:18,050 --> 00:03:20,470
+O papagaio lê tudo e escreve a resposta:
+
+74
+00:03:20,520 --> 00:03:22,760
+pouco depois das duas da tarde.
+
+75
+00:03:23,290 --> 00:03:26,790
+Aqui estão todos os cartões de novo.
+As instruções. As ferramentas.
+
+76
+00:03:26,840 --> 00:03:29,620
+A pergunta. Os pedidos. Os resultados.
+
+77
+00:03:29,670 --> 00:03:33,470
+O erro começou em um deles.
+Qual? Dê uma olhada.
+
+78
+00:03:38,310 --> 00:03:40,020
+É o cartão que o modelo escreveu.
+
+79
+00:03:40,070 --> 00:03:42,390
+Para o clima, ele perguntou por Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+Para a hora, perguntou por Nova York.
+
+81
+00:03:46,050 --> 00:03:47,360
+O relógio fez a parte dele.
+
+82
+00:03:47,410 --> 00:03:50,290
+Passava mesmo pouco das
+duas, em Nova York.
+
+83
+00:03:50,340 --> 00:03:52,390
+Por que Nova York?
+Não dá para ter certeza.
+
+84
+00:03:52,440 --> 00:03:53,880
+Mas olhe as ferramentas.
+
+85
+00:03:53,930 --> 00:03:56,900
+O primeiro exemplo da
+ferramenta de hora é Nova York.
+
+86
+00:03:57,930 --> 00:03:59,640
+E houve uma segunda chance.
+
+87
+00:03:59,690 --> 00:04:01,770
+O resultado também dizia Nova York.
+
+88
+00:04:01,820 --> 00:04:05,150
+O modelo leu e, mesmo assim,
+disse ao usuário: Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+Ter tudo na mesa, então, não quer
+dizer que o modelo vá ler direito.
+
+90
+00:04:10,160 --> 00:04:12,610
+As checagens automáticas
+do autor passaram todas.
+
+91
+00:04:12,660 --> 00:04:14,890
+Nenhuma olhou qual cidade ele pediu.
+
+92
+00:04:14,940 --> 00:04:17,130
+Foi o autor que notou, conferindo à mão.
+
+93
+00:04:17,760 --> 00:04:20,820
+Cerca de um minuto e meio depois,
+o autor rodou de novo.
+
+94
+00:04:20,870 --> 00:04:23,690
+Mesmo modelo, mesma pergunta,
+mesmas ferramentas.
+
+95
+00:04:23,740 --> 00:04:26,420
+Uma frase foi acrescentada
+ao cartão de baixo.
+
+96
+00:04:28,450 --> 00:04:29,080
+Em resumo:
+
+97
+00:04:29,130 --> 00:04:33,330
+para a hora em Vancouver,
+preencha Vancouver, não outra cidade.
+
+98
+00:04:34,010 --> 00:04:36,420
+Desta vez, o pedido diz Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+O relógio diz onze e onze.
+
+100
+00:04:38,800 --> 00:04:40,390
+E a resposta também.
+
+101
+00:04:41,690 --> 00:04:43,550
+Nesse meio-tempo, ele não aprendeu nada.
+
+102
+00:04:43,600 --> 00:04:45,840
+Ele só recebeu outra pilha de cartões.
+
+103
+00:04:46,480 --> 00:04:49,540
+E este modelo é um arquivo só,
+com cerca de meio gigabyte.
+
+104
+00:04:49,590 --> 00:04:54,300
+Sabendo exatamente o que preencher,
+até um modelo tão pequeno fez a tarefa toda.
+
+105
+00:04:54,350 --> 00:04:57,580
+Dois avisos. Essa frase
+só cobre Vancouver.
+
+106
+00:04:57,630 --> 00:05:01,650
+E, com um teste de cada, isso mostra o que
+pode acontecer, não com que frequência.
+
+107
+00:05:02,510 --> 00:05:06,200
+Então este é o ciclo que mantém um
+agente trabalhando, visto da mesa.
+
+108
+00:05:06,250 --> 00:05:07,850
+Coloque a pilha inteira.
+
+109
+00:05:07,900 --> 00:05:09,730
+O modelo escreve um cartão.
+
+110
+00:05:09,780 --> 00:05:11,460
+Se for um pedido, rode.
+
+111
+00:05:11,510 --> 00:05:15,450
+Ponha o pedido e os resultados em cima,
+e coloque a pilha inteira de novo.
+
+112
+00:05:15,500 --> 00:05:18,560
+Se for uma resposta, sem pedido, pare.
+
+113
+00:05:19,950 --> 00:05:23,330
+Um modelo pode travar e pedir
+a mesma coisa para sempre.
+
+114
+00:05:23,380 --> 00:05:25,310
+Por isso, a oficina põe um limite.
+
+115
+00:05:25,360 --> 00:05:27,880
+No exemplo do livro, oito chamadas.
+
+116
+00:05:28,700 --> 00:05:32,350
+Agora você digita:
+e em Tóquio? Três palavras.
+
+117
+00:05:32,400 --> 00:05:35,460
+Elas só fazem sentido porque a
+oficina guardou os cartões antigos
+
+118
+00:05:35,510 --> 00:05:37,900
+e coloca todos de novo embaixo.
+
+119
+00:05:38,100 --> 00:05:39,710
+Olhe o formato da pilha de cartões.
+
+120
+00:05:39,760 --> 00:05:42,880
+Dentro de um chat, a parte de
+baixo costuma ficar igual:
+
+121
+00:05:42,930 --> 00:05:45,190
+prompt de sistema e
+definições de ferramentas.
+
+122
+00:05:45,240 --> 00:05:47,930
+O resto cresce, cartão por cartão.
+
+123
+00:05:47,980 --> 00:05:51,540
+Quando fica alta demais, a oficina
+pode encurtar os cartões mais antigos.
+
+124
+00:05:51,590 --> 00:05:53,600
+Isso merece uma aula própria.
+
+125
+00:05:53,890 --> 00:05:56,090
+Claro, não existem cartões de verdade.
+
+126
+00:05:56,140 --> 00:06:00,150
+É um texto longo só, com pequenas
+marcas onde cada parte começa.
+
+127
+00:06:01,930 --> 00:06:04,360
+E a oficina escolhe o que entra.
+
+128
+00:06:04,410 --> 00:06:07,850
+Antes de cada cartão, este modelo
+também escreveu um raciocínio.
+
+129
+00:06:07,900 --> 00:06:11,380
+Neste teste, esse raciocínio
+ficou fora da segunda chamada.
+
+130
+00:06:12,040 --> 00:06:14,500
+Alguns serviços já podem
+guardar a conversa antiga,
+
+131
+00:06:14,550 --> 00:06:17,100
+e a oficina não precisa enviá-la de novo.
+
+132
+00:06:17,150 --> 00:06:19,910
+Mas o modelo ainda trabalha com
+a pilha inteira de cartões.
+
+133
+00:06:19,960 --> 00:06:23,250
+E quem desenvolve com o serviço
+da OpenAI ainda paga por
+
+134
+00:06:23,300 --> 00:06:27,210
+essa parte antiga em cada chamada,
+embora muitas vezes por um preço menor.
+
+135
+00:06:28,010 --> 00:06:31,410
+Vamos montar a pilha de cartões mais
+uma vez, a partir de uma mesa vazia.
+
+136
+00:06:31,480 --> 00:06:34,340
+O prompt de sistema:
+o que o desenvolvedor quer.
+
+137
+00:06:34,390 --> 00:06:37,120
+As definições de ferramentas:
+o que ele pode pedir.
+
+138
+00:06:37,170 --> 00:06:39,560
+A mensagem do usuário: o que você quer.
+
+139
+00:06:39,610 --> 00:06:42,290
+As mensagens do assistente:
+o que o modelo escreveu.
+
+140
+00:06:42,340 --> 00:06:44,880
+Os resultados de ferramentas:
+o que voltou.
+
+141
+00:06:45,010 --> 00:06:47,370
+Em cada chamada, a pilha inteira de novo.
+
+142
+00:06:47,420 --> 00:06:50,710
+Fora o treinamento, isso é
+tudo o que o modelo tem.
+
+143
+00:06:50,760 --> 00:06:53,630
+Então, quando um agente fizer
+algo estranho, pergunte primeiro:
+
+144
+00:06:53,680 --> 00:06:55,300
+o que havia na pilha de cartões?
+
+145
+00:06:56,390 --> 00:06:58,120
+Uma pergunta para você levar.
+
+146
+00:06:58,170 --> 00:07:01,350
+No começo de um chat longo,
+você dá uma regra ao seu assistente.
+
+147
+00:07:01,400 --> 00:07:03,820
+Uma hora depois, ele quebra essa regra.
+
+148
+00:07:03,870 --> 00:07:05,770
+O que você conferiria primeiro?
+
+149
+00:07:08,840 --> 00:07:11,640
+Na próxima aula, a gente fica
+no fundo da pilha de cartões.
+
+150
+00:07:11,690 --> 00:07:16,060
+Imagine que uma linha ali mostra a hora
+atual, então ela muda a cada chamada.
+
+151
+00:07:16,110 --> 00:07:19,600
+Por que isso pode deixar cada
+chamada mais lenta e mais cara?

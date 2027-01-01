@@ -1,0 +1,94 @@
+1
+00:00:00,190 --> 00:00:02,350
+Cerca de metade dos preços era chute.
+
+2
+00:00:02,670 --> 00:00:03,560
+E o relatório?
+
+3
+00:00:03,610 --> 00:00:04,700
+Em resumo, dizia:
+
+4
+00:00:04,750 --> 00:00:08,000
+estes são preços diários reais,
+encontrados em buscas.
+
+5
+00:00:08,270 --> 00:00:12,030
+O usuário quer um relatório de
+como o Bitcoin foi no último mês.
+
+6
+00:00:12,150 --> 00:00:13,850
+Este agente tem duas ferramentas.
+
+7
+00:00:13,900 --> 00:00:15,170
+Uma pesquisa na web.
+
+8
+00:00:15,220 --> 00:00:17,610
+A outra é uma caixa que roda código.
+
+9
+00:00:17,680 --> 00:00:20,850
+Em seguida, escreve código para
+pegar os preços diários desse site
+
+10
+00:00:20,900 --> 00:00:23,890
+e pede para rodá-lo na
+caixa. Sem resposta.
+
+11
+00:00:24,010 --> 00:00:26,250
+Tenta outro site. Sem resposta.
+
+12
+00:00:26,370 --> 00:00:29,820
+Tenta o primeiro site de novo,
+de outro jeito. Sem resposta.
+
+13
+00:00:30,220 --> 00:00:32,240
+A caixa não tinha saída.
+
+14
+00:00:32,510 --> 00:00:34,500
+Então o agente voltou para as buscas.
+
+15
+00:00:34,550 --> 00:00:38,260
+Pelas próprias anotações, ele achou
+preços para cerca de metade dos dias.
+
+16
+00:00:38,480 --> 00:00:40,610
+Os outros dias, ele mesmo preencheu.
+
+17
+00:00:41,230 --> 00:00:43,050
+Nunca mencionou as lacunas.
+
+18
+00:00:43,620 --> 00:00:45,160
+A caixa causou as lacunas.
+
+19
+00:00:45,210 --> 00:00:47,080
+Mas quem fez o relatório foi o papagaio.
+
+20
+00:00:47,450 --> 00:00:49,570
+Foi uma execução só, com um modelo só.
+
+21
+00:00:49,620 --> 00:00:52,250
+Mostra o que pode acontecer,
+não com que frequência.
+
+22
+00:00:52,520 --> 00:00:54,410
+De onde veio cada número?

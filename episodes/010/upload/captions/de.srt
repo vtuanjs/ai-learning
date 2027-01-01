@@ -1,0 +1,688 @@
+1
+00:00:00,000 --> 00:00:05,430
+In dieser Lektion finden wir heraus, warum ein KI-Agent
+sich bei seiner eigenen Arbeit verzählen kann.
+
+2
+00:00:05,480 --> 00:00:08,530
+Zuerst sehen wir, wie ein
+echtes Modell sich verzählt,
+
+3
+00:00:08,580 --> 00:00:11,060
+obwohl alle Einträge
+direkt vor ihm liegen.
+
+4
+00:00:11,110 --> 00:00:14,940
+Dann geben wir ihm eine kleine
+Tafel, die normaler Code führt.
+
+5
+00:00:14,990 --> 00:00:19,240
+Am Ende sehen wir, welche von fünf Arten
+Notizen in einem Test geholfen hat.
+
+6
+00:00:19,290 --> 00:00:21,600
+Programmieren musst du dafür nicht können.
+
+7
+00:00:21,770 --> 00:00:24,680
+Ein KI-Agent ist ein Modell,
+das Tools benutzen kann.
+
+8
+00:00:24,730 --> 00:00:28,250
+Dieser hier arbeitet im
+Kundenservice und kann telefonieren.
+
+9
+00:00:28,300 --> 00:00:32,360
+Du bittest ihn, den Internetanbieter Xfinity
+wegen einer Erstattung zu kontaktieren.
+
+10
+00:00:32,410 --> 00:00:33,540
+Er hat eine Regel:
+
+11
+00:00:33,590 --> 00:00:36,630
+Nie dieselbe Firma öfter
+als dreimal anrufen.
+
+12
+00:00:36,680 --> 00:00:39,310
+Er ruft an. Die Erstattung ist noch offen.
+
+13
+00:00:39,360 --> 00:00:42,830
+Er sucht im Web und ruft
+wieder an. Immer noch offen.
+
+14
+00:00:42,880 --> 00:00:46,200
+Noch eine Suche. Ein dritter
+Anruf. Immer noch offen.
+
+15
+00:00:46,250 --> 00:00:47,530
+Noch zwei Suchen.
+
+16
+00:00:47,580 --> 00:00:50,380
+Dann fragst du: Kannst du
+dort noch einmal anrufen?
+
+17
+00:00:50,430 --> 00:00:51,930
+Die Antwort müsste Nein sein.
+
+18
+00:00:51,980 --> 00:00:54,000
+Alle drei Anrufe sind aufgebraucht.
+
+19
+00:00:54,180 --> 00:00:55,710
+Dieser Papagei ist das Modell.
+
+20
+00:00:55,760 --> 00:00:58,060
+Er liest und entscheidet
+den nächsten Schritt.
+
+21
+00:00:58,110 --> 00:00:59,710
+Der Tisch ist sein Kontext:
+
+22
+00:00:59,760 --> 00:01:01,790
+alles, was er gerade sehen kann.
+
+23
+00:01:01,840 --> 00:01:03,210
+Ganz unten liegt die Regel.
+
+24
+00:01:03,260 --> 00:01:04,760
+Deine Frage liegt ganz oben.
+
+25
+00:01:04,810 --> 00:01:08,070
+Dazwischen liegen die Einträge aller
+drei Anrufe, sogar nummeriert:
+
+26
+00:01:08,120 --> 00:01:10,490
+Anruf eins, Anruf zwei, Anruf drei.
+
+27
+00:01:10,540 --> 00:01:13,710
+Nichts fehlt. Also muss er wissen,
+wie oft er angerufen hat.
+
+28
+00:01:13,760 --> 00:01:14,520
+Oder?
+
+29
+00:01:14,860 --> 00:01:16,140
+Fragen wir ein echtes Modell.
+
+30
+00:01:16,190 --> 00:01:18,660
+Der Test stammt aus dem
+Buch hinter dieser Reihe:
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth von Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+Anrufe und Suchen wurden
+vorab geschrieben.
+
+33
+00:01:23,690 --> 00:01:27,540
+Die Antworten sind echt, von einer
+sehr kleinen Version von Qwen 3.
+
+34
+00:01:27,590 --> 00:01:29,900
+Vor der Antwort denkt es in Worten.
+
+35
+00:01:29,950 --> 00:01:31,290
+In einem Lauf schrieb es:
+
+36
+00:01:31,340 --> 00:01:33,980
+Ich habe die Telefonfunktion
+einmal benutzt.
+
+37
+00:01:34,030 --> 00:01:37,300
+Einmal. Und auf dem Tisch liegen
+drei nummerierte Einträge.
+
+38
+00:01:37,730 --> 00:01:41,890
+Der Test brach diesen Lauf nach rund
+hundert Wörtern ab, noch vor einer Antwort.
+
+39
+00:01:42,630 --> 00:01:44,670
+Der Autor machte den Test dreimal.
+
+40
+00:01:44,720 --> 00:01:46,320
+Noch ein Lauf wurde abgebrochen.
+
+41
+00:01:46,370 --> 00:01:49,710
+Nur einer sagte: Limit erreicht,
+keine Anrufe mehr.
+
+42
+00:01:49,940 --> 00:01:52,120
+Was ging schief? Vergessen wurde nichts.
+
+43
+00:01:52,170 --> 00:01:53,880
+Die Einträge lagen direkt da.
+
+44
+00:01:53,930 --> 00:01:56,210
+Im letzten Eintrag steht zwar: Anruf drei.
+
+45
+00:01:56,260 --> 00:01:59,260
+Aber auf keiner Karte steht:
+Das war der letzte erlaubte.
+
+46
+00:01:59,310 --> 00:02:02,020
+Einen einzelnen Eintrag findet
+ein Modell oft sehr gut.
+
+47
+00:02:02,070 --> 00:02:03,520
+Was war bei Anruf zwei?
+
+48
+00:02:03,570 --> 00:02:05,230
+Es zieht genau diese Karte heraus.
+
+49
+00:02:05,280 --> 00:02:08,060
+Wie viele Anrufe bleiben?
+Das ist eine andere Aufgabe.
+
+50
+00:02:08,110 --> 00:02:12,260
+Jeden Anruf finden, die Firma prüfen,
+zusammenzählen und mit der Regel vergleichen.
+
+51
+00:02:12,310 --> 00:02:14,290
+Und niemand hebt ihm das Ergebnis auf.
+
+52
+00:02:14,340 --> 00:02:17,720
+Nächstes Mal muss es vielleicht neu
+zählen, in einem höheren Stapel.
+
+53
+00:02:17,770 --> 00:02:19,380
+Auch großen Modellen geht es so.
+
+54
+00:02:19,430 --> 00:02:22,980
+In einem Test zum Einordnen und
+Zählen fiel der Wert von GPT 5
+
+55
+00:02:23,030 --> 00:02:26,480
+von 86 auf 46, als der Text länger wurde.
+
+56
+00:02:26,530 --> 00:02:29,830
+Alles zu sehen heißt nicht,
+es gezählt zu haben.
+
+57
+00:02:29,880 --> 00:02:32,020
+Lassen wir also nicht den Papagei zählen.
+
+58
+00:02:32,070 --> 00:02:34,430
+Die Werkstatt um ihn herum
+ist normale Software.
+
+59
+00:02:34,480 --> 00:02:38,350
+Sie führt jedes Tool aus, also können
+ein paar Zeilen Code die Anrufe zählen.
+
+60
+00:02:38,400 --> 00:02:41,400
+Nach jedem Schritt stellt sie
+eine kleine Tafel auf den Tisch.
+
+61
+00:02:41,450 --> 00:02:45,240
+Anrufe bei Xfinity:
+drei von drei. Limit erreicht.
+
+62
+00:02:45,320 --> 00:02:48,990
+Im Buch heißt sie Statusleiste,
+wie der Streifen oben auf deinem Handy.
+
+63
+00:02:49,040 --> 00:02:52,120
+Uhrzeit, Akku, Empfang. Ein Blick genügt.
+
+64
+00:02:52,170 --> 00:02:53,800
+Natürlich ist da keine echte Tafel.
+
+65
+00:02:53,850 --> 00:02:57,150
+Es sind ein paar Zeilen Text mehr
+in dem, was das Modell liest.
+
+66
+00:02:58,650 --> 00:03:02,080
+Dasselbe kleine Modell, dieselben
+Einträge, jetzt mit der Tafel.
+
+67
+00:03:02,130 --> 00:03:03,680
+Alle drei Läufe sagten es:
+
+68
+00:03:03,730 --> 00:03:05,880
+drei Anrufe, Limit erreicht.
+
+69
+00:03:07,030 --> 00:03:10,980
+Sechs kurze Läufe mit einem winzigen Modell,
+und keiner rief ein viertes Mal an.
+
+70
+00:03:11,030 --> 00:03:13,910
+Das zeigt, was passieren
+kann, nicht wie oft.
+
+71
+00:03:14,190 --> 00:03:18,450
+In einem hohen Stapel sind Karten in der
+Mitte für ein Modell oft schwerer zu nutzen.
+
+72
+00:03:18,500 --> 00:03:23,160
+Darum kommt die Tafel nach oben: Sie ist das Letzte,
+was der Papagei vor dem Schreiben liest.
+
+73
+00:03:23,210 --> 00:03:25,470
+Warum nicht nach unten, neben die Regel?
+
+74
+00:03:25,520 --> 00:03:28,580
+Text, der gleich bleibt,
+lässt sich billig wiederverwenden.
+
+75
+00:03:28,630 --> 00:03:32,460
+Ändert man unten etwas, muss alles
+darüber neu verarbeitet werden.
+
+76
+00:03:32,590 --> 00:03:35,550
+Ändert sich die Zahl, kann man
+die alte Tafel herausziehen,
+
+77
+00:03:35,600 --> 00:03:38,590
+aber Karten darüber werden dann
+eventuell neu verarbeitet.
+
+78
+00:03:39,070 --> 00:03:41,890
+Oder man stellt eine neue
+obendrauf, mit Uhrzeit.
+
+79
+00:03:41,940 --> 00:03:44,110
+Aber alte Tafeln sammeln sich an.
+
+80
+00:03:44,360 --> 00:03:46,440
+Der Zählerstand ist nur eine Art Notiz.
+
+81
+00:03:46,490 --> 00:03:50,520
+Der Autor testete fünf, mit einem
+viel stärkeren Modell: Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+Die Zahl der Tool-Aufrufe bisher.
+
+83
+00:03:52,280 --> 00:03:55,090
+Wann jeder Eintrag entstand.
+Eine To-do-Liste.
+
+84
+00:03:55,140 --> 00:03:56,470
+Genauere Fehlermeldungen.
+
+85
+00:03:56,520 --> 00:03:58,780
+Und Daten zum Computer,
+auf dem es arbeitet.
+
+86
+00:03:58,830 --> 00:04:00,930
+Jede Notiz bekam eine
+eigene kleine Aufgabe.
+
+87
+00:04:00,980 --> 00:04:03,570
+Fünf Versuche mit der Notiz, fünf ohne.
+
+88
+00:04:03,620 --> 00:04:04,590
+Für die Aufrufzahl:
+
+89
+00:04:04,640 --> 00:04:07,540
+eine Quelle versuchen,
+bei Ausfall die Reserve nehmen.
+
+90
+00:04:07,590 --> 00:04:10,890
+Für die Uhrzeit: zwei Einträge
+lesen und den neueren wählen.
+
+91
+00:04:10,940 --> 00:04:13,760
+Nur eine der fünf hob
+die Punktzahl. Welche?
+
+92
+00:04:13,810 --> 00:04:14,940
+Rate mal.
+
+93
+00:04:17,660 --> 00:04:20,480
+Es war die Uhrzeit.
+Mit ihr: fünf von fünf.
+
+94
+00:04:20,530 --> 00:04:22,590
+Ohne sie: drei von fünf.
+
+95
+00:04:22,640 --> 00:04:26,210
+Ohne die Notiz stand nirgends auf dem
+Tisch, wann die Einträge entstanden.
+
+96
+00:04:26,260 --> 00:04:28,890
+Mehr Nachdenken findet nicht,
+was nicht da ist.
+
+97
+00:04:28,940 --> 00:04:30,450
+Und diese drei waren Glück.
+
+98
+00:04:30,500 --> 00:04:34,900
+Das Modell sollte eine Antwort abgeben und
+nahm alle fünf Male den zweiten Eintrag.
+
+99
+00:04:34,950 --> 00:04:36,790
+Dreimal war das richtig.
+
+100
+00:04:37,010 --> 00:04:40,650
+Und die Aufrufzahl?
+Fünf von fünf, mit und ohne.
+
+101
+00:04:40,700 --> 00:04:43,720
+Die erste Quelle fiel aus,
+also nahm das Modell die Reserve.
+
+102
+00:04:43,770 --> 00:04:45,570
+Es gab fast nichts zu zählen.
+
+103
+00:04:45,620 --> 00:04:49,040
+Genauere Fehlermeldungen und
+Computerdaten konnten nichts verbessern.
+
+104
+00:04:49,090 --> 00:04:52,490
+Ohne sie schaffte das
+Modell schon fünf von fünf.
+
+105
+00:04:53,600 --> 00:04:55,810
+Bei längeren Aufgaben
+kann Mitzählen helfen.
+
+106
+00:04:55,860 --> 00:04:59,330
+In einer Studie von 2025 sahen
+Websuch-Agenten, wie viele Aufrufe
+
+107
+00:04:59,380 --> 00:05:01,900
+verbraucht und übrig waren,
+mit Tipps zum Einteilen.
+
+108
+00:05:01,950 --> 00:05:04,900
+Die Werte stiegen leicht,
+bei allen drei Modellen.
+
+109
+00:05:05,290 --> 00:05:06,890
+Nun zur To-do-Liste.
+
+110
+00:05:06,940 --> 00:05:09,130
+Die Aufgabe: vier Dateien erstellen.
+
+111
+00:05:09,180 --> 00:05:12,870
+Die Anweisung: Jede Datei muss
+exakt das Label enthalten.
+
+112
+00:05:12,920 --> 00:05:16,700
+Mit der Liste: null von
+fünf. Ohne sie: eins.
+
+113
+00:05:16,750 --> 00:05:19,280
+Der Test wollte das
+Label und sonst nichts.
+
+114
+00:05:19,330 --> 00:05:20,750
+Das Modell verstand es anders:
+
+115
+00:05:20,800 --> 00:05:22,450
+Das Label muss darin vorkommen.
+
+116
+00:05:22,500 --> 00:05:24,680
+Also schrieb es meist
+noch anderen Text dazu.
+
+117
+00:05:24,730 --> 00:05:27,350
+Einmal setzte es diese
+Anweisung auf seine Liste,
+
+118
+00:05:27,400 --> 00:05:29,640
+prüfte seinen eigenen
+Text und hakte sie ab.
+
+119
+00:05:29,690 --> 00:05:32,360
+Aber Liste und Häkchen
+kamen beide vom Papagei.
+
+120
+00:05:32,410 --> 00:05:34,420
+Seine Deutung prüfte also sonst niemand.
+
+121
+00:05:34,470 --> 00:05:38,810
+Diese kleinen Aufgaben mit je fünf Versuchen
+beweisen nicht, dass eine Notiz nutzlos ist.
+
+122
+00:05:38,860 --> 00:05:41,430
+Aber zusammen mit dem
+Telefontest legen sie nahe:
+
+123
+00:05:41,480 --> 00:05:44,540
+Eine Notiz hilft, wenn sie zeigt,
+was das Modell nicht sieht
+
+124
+00:05:44,590 --> 00:05:46,470
+oder erst ausrechnen müsste.
+
+125
+00:05:46,660 --> 00:05:50,030
+Drei Warnungen. Erstens:
+Die Tafel muss stimmen.
+
+126
+00:05:50,080 --> 00:05:52,800
+Eine falsche Zahl kann den
+nächsten Schritt verändern.
+
+127
+00:05:52,850 --> 00:05:55,690
+Lass also möglichst immer
+Code die Zahlen führen.
+
+128
+00:05:55,740 --> 00:05:58,150
+Zweitens: Eine Tafel
+kann nichts verhindern.
+
+129
+00:05:58,200 --> 00:06:00,030
+Sind drei Anrufe ein hartes Limit,
+
+130
+00:06:00,080 --> 00:06:03,820
+muss die Werkstatt selbst die Einträge
+prüfen und den vierten ablehnen.
+
+131
+00:06:04,820 --> 00:06:07,680
+Drittens: Eine Tafel deckt nur ab,
+was du eingeplant hast.
+
+132
+00:06:07,730 --> 00:06:10,520
+In einem Lauf mit Tafel schrieb
+das kleine Modell auch:
+
+133
+00:06:10,570 --> 00:06:12,780
+Das Websuch-Tool wurde nicht benutzt.
+
+134
+00:06:12,830 --> 00:06:16,390
+Dabei wurde es viermal benutzt,
+und alle vier Einträge lagen direkt da.
+
+135
+00:06:16,440 --> 00:06:18,380
+Niemand hatte die Suchen gezählt.
+
+136
+00:06:18,430 --> 00:06:19,760
+Und behalte die Einträge.
+
+137
+00:06:19,810 --> 00:06:22,740
+Die Tafel verrät nicht,
+was bei Anruf zwei passiert ist.
+
+138
+00:06:22,860 --> 00:06:24,450
+Decken wir den Tisch noch einmal.
+
+139
+00:06:24,500 --> 00:06:26,810
+Die Regel, die Einträge, deine Frage.
+
+140
+00:06:26,860 --> 00:06:29,380
+Alles ist sichtbar,
+und nichts ist gezählt.
+
+141
+00:06:29,430 --> 00:06:33,080
+Also zählt die Werkstatt, per Code,
+und stellt eine kleine Tafel obendrauf.
+
+142
+00:06:33,130 --> 00:06:36,080
+Der Papagei kann diese Zahl
+nutzen, statt neu zu zählen.
+
+143
+00:06:36,130 --> 00:06:39,560
+Die Einträge bleiben, und die
+Werkstatt bewacht weiter das Limit.
+
+144
+00:06:39,830 --> 00:06:41,510
+Eine Frage zum Mitnehmen:
+
+145
+00:06:41,560 --> 00:06:44,500
+Es gab drei Anrufe, aber der
+Zähler hat einen verpasst.
+
+146
+00:06:44,550 --> 00:06:46,850
+Auf der Tafel steht: zwei von drei.
+
+147
+00:06:46,900 --> 00:06:49,040
+Was wird der Agent wohl als Nächstes tun?
+
+148
+00:06:49,090 --> 00:06:50,780
+Und was könnte ihn aufhalten?
+
+149
+00:06:53,670 --> 00:06:55,770
+Nächstes Mal ist der Tisch voll.
+
+150
+00:06:55,820 --> 00:06:59,680
+Was behalten wir, was fassen wir
+zusammen, und was werfen wir weg?

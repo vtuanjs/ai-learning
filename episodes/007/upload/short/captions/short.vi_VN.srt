@@ -1,0 +1,86 @@
+1
+00:00:00,190 --> 00:00:04,190
+Đổi một thẻ, thì mọi mẩu ghi
+từ đó trở lên phải làm lại.
+
+2
+00:00:04,240 --> 00:00:05,800
+Trên cùng, một khách hỏi:
+
+3
+00:00:05,850 --> 00:00:07,650
+giờ tôi nói chuyện với ai được không?
+
+4
+00:00:07,700 --> 00:00:10,120
+Muốn trả lời thì con
+vẹt phải biết mấy giờ.
+
+5
+00:00:10,170 --> 00:00:13,440
+Nên lập trình viên luồn thêm
+một thẻ xuống dưới chồng.
+
+6
+00:00:13,490 --> 00:00:15,320
+Con vẹt đọc từ dưới lên.
+
+7
+00:00:15,370 --> 00:00:19,250
+Thẻ nào cũng có một mẩu ghi,
+làm ra trong lúc nhìn mọi thứ bên dưới.
+
+8
+00:00:19,300 --> 00:00:22,340
+Tiếp theo là nội quy:
+mở từ chín giờ tới năm giờ.
+
+9
+00:00:22,390 --> 00:00:25,580
+Con vẹt nhìn xuống đồng hồ,
+rồi ghép hai điều lại.
+
+10
+00:00:25,630 --> 00:00:28,060
+Mẩu ghi này viết: đang mở cửa.
+
+11
+00:00:28,110 --> 00:00:29,970
+Làm mẩu ghi thì tốn công.
+
+12
+00:00:30,020 --> 00:00:33,010
+Một phút sau, cả chồng
+thẻ lại được đưa vào.
+
+13
+00:00:33,060 --> 00:00:36,950
+Nhưng nếu các thẻ giống hệt lần trước,
+mẩu ghi cũ có thể được cài lại.
+
+14
+00:00:37,000 --> 00:00:41,130
+Đồng hồ giờ ghi hai giờ sáu phút,
+nên mẩu ghi cũ của nó phải bỏ.
+
+15
+00:00:41,180 --> 00:00:44,000
+Nhưng mẩu ghi của nội quy được
+làm ra khi nhìn đồng hồ cũ.
+
+16
+00:00:44,050 --> 00:00:45,630
+Nên nó cũng phải bỏ.
+
+17
+00:00:46,300 --> 00:00:49,180
+Vì vậy một dòng có thể tốn đến thế.
+
+18
+00:00:49,230 --> 00:00:51,840
+Bạn trả tiền cho mọi thứ xếp trên nó.
+
+19
+00:00:51,910 --> 00:00:55,340
+Vậy hãy giữ yên phần dưới,
+và đặt đồng hồ lên trên cùng.

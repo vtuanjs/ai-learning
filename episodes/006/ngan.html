@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><title>006 · bản ngắn</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Bản ngắn dọc 1080x1920 của tập 006: hỏi giờ Vancouver, model lại xin giờ New York nên sai ba tiếng; thêm một câu dặn thì lượt sau đúng. Giọng cắt từ bản dài (ngan.json, tools/cat.py).
+// Render: node tools/dung.mjs 006 --that --doc --trang ngan.html --giong ngan --ra ngan.mp4   (bản YouTube: --trang "ngan.html?kenh=yt")
+// Số liệu và câu trích: hai file evidence.json của Thí nghiệm 2-1 (29/7/2026, lượt v1 và v2), repo bojieli/ai-agent-book, commit 2531d2b. Giờ ghi kiểu 2:09 PM là kênh đổi từ 14:09.
+// Chữ cần đọc nằm trong y 180–1450. Mỗi cảnh chỉ có chừng ba chữ cho mỗi giây, vì người tắt tiếng phải đọc kịp.
+import { MAU, dat, dongChu, theNam as theNam0, vetSang, dongHo, chinhGio, nhietKe, keTuong } from '/brand/workshop.js';
+import { THREE, cap, box, field, mesh, clay } from '/brand/sculpt.js';
+import { chuPhang, o, ten, M, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, moHet, dai, hien, muot, quay, TIENG } from '/brand/dien.js';
+napGiong(await (await fetch('voice/ngan.json')).json());
+
+const PI = Math.PI, sin = Math.sin, NHAN = "REAL RUN · Qwen3 0.6B · 29 Jul 2026 · run by the book's author", LA = MAU.toolDam, HONG = MAU.hong, YT = new URLSearchParams(location.search).get('kenh') === 'yt', CAM = '#B4690B', DAUCAM = '#E8730A', XANH = '#1F56BD', VIENGO = '#A97B4E';
+const may = (pos, look, fov = 33) => ({ pos, look, fov }), xem = (t, ds) => ({ ...quay(t, ds), span: 8 });
+// ---------- đồ nặn ----------
+const KHO = new Map(), nan = (khoa, list, cell = .02, b = {}) => { if (!KHO.has(khoa)) { const m = new THREE.Mesh(mesh(field(list()), cell), clay('#fff', { vertexColors: true, ...b })); m.castShadow = m.receiveShadow = true; KHO.set(khoa, m); } return KHO.get(khoa).clone(); };
+const san = S => { const m = new THREE.Mesh(new THREE.BoxGeometry(60, .3, 18), clay(MAU.go, { bump: .8 })); m.receiveShadow = true; return S.dat(m, [0, -.15, 6.6]); };
+const gachCheo = () => nan('cheo', () => [cap([-.5, .5, 0], [.5, -.5, 0], .1, .1, { col: HONG }), cap([-.5, -.5, 0], [.5, .5, 0], .1, .1, { col: HONG })], .02, { bump: .5 });
+const dam = c => { const q = new THREE.Color(c), h = q.getHSL({}); return '#' + new THREE.Color().setHSL(h.h, 1, h.l * .8).multiplyScalar(.9).getHexString(); };
+// Thẻ đứng, tên ở trên, các dòng chữ ở dưới. Gốc ở giữa cạnh dưới. Tô sáng được từng cụm như theNam
+const theDoc = (tenThe, dong, { w = 5.5, h = 2, mau = MAU.nguCanh, co = .28, bang = .48, coTen = .27, cach = 1.42, giua = false } = {}) => { const g = new THREE.Group(), nen = dam(mau); g.add(nan(`doc ${w} ${h} ${mau} ${bang}`, () => [box([0, h / 2, 0], [w / 2, h / 2, .05], .045, { col: MAU.giay }), box([0, h - bang / 2, .012], [w / 2 + .012, bang / 2, .055], .045, { col: nen, k: .004 })], .022, { bump: .35, sheen: 0, clearcoat: 0 }));
+  dat(g, dongChu(tenThe, coTen, { font: 'AMC Mono', nang: 800, mau: '#fff', giua: true, sang: .3 }), [0, h - bang / 2, .084]); const lh = co * cach, y = (h - bang) / 2; g.userData.dong = dong.map((s, i) => dat(g, dongChu(s.trim(), co, { giua }), [giua ? 0 : -w / 2 + .22 + s.match(/^ */)[0].length * .09, y + ((dong.length - 1) / 2 - i) * lh, .066])); return g; };
+// ---------- việc của vật ----------
+const them = (v, g) => { const f = v.f; v.f = (t, q) => { f?.(t, q); g(t, q); }; return v; };
+const to = (v, i, cum, t0, { mau, d = .45 } = {}) => { const f = vetSang(v.o, i, cum, mau); return them(v, t => f(muot((t - t0) / d))); };
+const nhayLen = (v, t, h = .22, d = .5) => them(v, (T0, q) => { const u = (T0 - t) / d; if (u > 0 && u < 1) q.position.y += h * sin(u * PI); });
+const keoRa = (v, t, { z = .4, d = .7 } = {}) => them(v, (T0, q) => { const u = (T0 - t) / d; if (u > 0 && u < 1) q.position.z += z * sin(u * PI); });
+const datKim = (q, h, u = 1) => { chinhGio(q, h); for (const n of ['kimGio', 'kimPhut']) { const k = q.getObjectByName(n); k.visible = u > .01; k.scale.setScalar(Math.max(.01, u)); } };
+const quayKim = (t, t0, tu, den, d = .9) => tu + (den - tu) * muot((t - t0) / d), THE = -.1; // thẻ đứng ngả ra sau một chút
+// ---------- xưởng: kệ hai tool ở trên, Vẹt ở giữa, thẻ ở trước ----------
+const KE = [0, 3.2, -1.5], DH = [1.25, 3.79, -1.42], NK = [-1.25, 3.79, -1.42], VT = [0, .56, -.55], PX = 1.13, TRUOC = 1.15, LX = .22;
+const G0 = may([LX, 4.4, 17.9], [LX, 1.9, 0]), G1 = may([LX, 4.2, 17.1], [LX, 1.9, 0]), GC = may([LX, 4.5, 16.6], [LX, 1.92, 0]), GT = may([LX, 4.1, 16.7], [LX, 1.88, 0]);
+// gio: t => [giờ, kim dài tới đâu]
+const ke = (S, gio = () => [12, 0]) => { S.dat(keTuong(4.7), KE); const c = S.dat(dongHo({ gio: 12, r: .56 }), DH), n = S.dat(nhietKe({ muc: .6 }), NK, [0, 0, 0], 1.24); them(c, (t, q) => datKim(q, ...gio(t))); return { c, n }; };
+const vet = (S, p = VT, xoay = 0, s = 1) => { S.dat(nan('buc', () => [box([0, VT[1] / 2, 0], [.95, VT[1] / 2, .62], .06, { col: VIENGO })], .03, { bump: .6 }), [p[0], 0, p[2]]); return S.vet('xuoi', p, xoay, s); };
+const XIN = (k, v, w = 2.2) => theDoc(k, [v], { w, h: 1.1, mau: DAUCAM, co: .228, giua: true });
+const X1 = [-1.245, 0, TRUOC], X2 = [.81, 0, TRUOC], NHO = 1.76; // thẻ 'location' hẹp, thẻ 'timezone' rộng, cả hai dừng trước cột nút bên phải
+// ---------- chồng thẻ: thẻ dưới đáy là lời dặn, câu mới nằm ngay dưới tên của nó ----------
+const NAM = ['INSTRUCTIONS', 'TOOL CARDS', 'QUESTION'];
+const chong = (S, { x = 0, z = .95, w = 4.4, h = .48, co = .25, cau, them1 } = {}) => { const C = { w, d: 1.1, h, bTen: w, coTen: co }, V = NAM.map((s, i) => S.dat(theNam0(s, [], C), [x + [0, .03, -.02][i], i * (h + .02), z - i * .06], [0, [0, -.006, .007][i], 0]));
+  if (cau) { const hc = h * .9, g = new THREE.Group(); g.add(nan(`cau ${w} ${hc}`, () => [box([0, hc / 2, 0], [w / 2, hc / 2, .55], .05, { col: MAU.giay })], .026, { bump: .35, sheen: 0, clearcoat: 0 })); dat(g, dongChu(cau, co * 1.02, { nang: 800, mau: XANH, giua: true }), [0, hc / 2, .562]); const q = S.dat(g, [x, 0, z + .03]); V.cau = q; if (them1 !== undefined) { q.hien(them1 + .2, 'bay', { tu: [x + 3.4, .1, z + 1.6], d: .6 }); } for (const v of V) them(v, (t, k) => { k.position.y += (hc - .01) * (them1 === undefined ? 1 : muot((t - them1) / .5)); }); } return V; };
+// ---------- chữ phẳng ----------
+const nhanD = x => { x.font = `800 26px "${M}"`; const w = x.measureText(NHAN).width; o(x, 540 - w / 2 - 22, 178, w + 44, 56, 16, MAU.toolDam); chuPhang(x, NHAN, 540, 207, x.font, '#fff', 'center'); };
+const tua = (x, t, t0, dong, { co = 88, t1 = 1e9, d = .3 } = {}) => dong.forEach(([s, col = MAU.muc, ti = t0], i) => hien(x, t, ti, () => chuPhang(x, s, 540, 312 + i * co * 1.12, `800 ${co}px "${T}"`, col, 'center'), { t1: t1 - .14, d }));
+const dongNho = (x, t, t0, s, { t1 = 1e9, co = 46, col = MAU.muc } = {}) => hien(x, t, t0, () => ten(x, s, 540, 522, col, { co }), { t1, d: .25 });
+const nhanDo = (x, t, S, s, p, [dx, dy], col, t0, t1 = 1e9, co = 46) => hien(x, t, t0, () => { const [X, Y] = S.chieu(...p); x.font = `800 ${co}px "${T}"`; const w = x.measureText(s).width / 2 + co * .65 + 22; ten(x, s, Math.min(1080 - w, Math.max(w, X + dx)), Y + dy, col, { co }); }, { t1, d: .3 });
+const nhanKe = (x, t, S, t0 = -9, t1 = 1e9) => { nhanDo(x, t, S, 'weather', [NK[0], KE[1], -1.1], [0, 54], LA, t0, t1, 44); nhanDo(x, t, S, 'clock', [DH[0], KE[1], -1.1], [0, 54], LA, t0, t1, 44); };
+
+// ================= a · Kết quả trước: sai ba tiếng =================
+const HD = [[-1.2, 3.17, 0], [1.12, 3.17, 0]], GA = may([LX, 3.9, 18], [LX, 2.02, 0]), GA2 = may([LX, 3.8, 17.2], [LX, 2.05, 0]), nhanDH = (x, t, S, i, s, col, t0) => nhanDo(x, t, S, s, [HD[i][0], HD[i][1] + 1.04, 0], [i ? 6 : -12, -46], col, t0, 1e9, 42);
+canh('a', 'The time was wrong', { troi: 0, may: t => xem(t, [[0, GA], [.05, GA2, 3]]),
+  dung(S) { const L = S.luc, k = L('by three hours'); S.nhac(0, 1); san(S); const v = S.vet('xuoi', [0, 0, 1.0], 0, .78); nhayLen(S.dat(dongHo({ gio: 14.16, r: 1, vien: DAUCAM }), HD[0]), k, .12, .35); S.dat(dongHo({ gio: 11.16, r: 1, vien: VIENGO }), HD[1]).hien(.25, 'no', { d: .45 }); S.tieng(.35, 'dat'); S.dat(gachCheo(), [HD[0][0] + .68, HD[0][1] - .72, .5], [0, 0, 0], .8).hien(k - .05, 'no', { d: .3 }); S.tieng(k, 'goc', 1.3);
+    v.nhin(0, { xoay: -.4, cui: -.1 }, .01).nhin(.5, { xoay: .4 }, .35).toMat(.8, 2.4, 1.25).nhin(k - .1, { xoay: -.35 }, .3).nhay(k + .05, .26).nhin(k + 1.0, { xoay: .3 }, .35); },
+  ve(x, t, S) { nhanD(x); tua(x, t + 1, 0, [['AI got the time'], ['wrong by 3 hours', HONG]], { t1: S.kt + 1.1 }); nhanDH(x, t + 1, S, 0, 'AI: 2:09 PM', CAM, 0); nhanDH(x, t, S, 1, 'Vancouver: 11:09 AM', MAU.muc, .35); } });
+
+// ================= b · Câu hỏi =================
+canh('b', 'Here is the question', { troi: 0, may: (t, S) => xem(t, [[0, G0], [S.bd + .3, G1, 3.6]]),
+  dung(S) { const L = S.luc, b = S.bd, q = L('What are the current'), tg = L('time and weather'), w = L('weather in Vancouver'); S.nhac(b + .2, .5); san(S); const { c, n } = ke(S), v = vet(S); const k = S.dat(theDoc('THE QUESTION', ['What are the current time', 'and weather in Vancouver?', 'Call both tools.'], { w: 4.5, h: 1.94, co: .305 }), [0, 0, TRUOC], [THE, 0, 0]).hien(b + .3, 'bay', { tu: [3.6, .4, 3.2], d: .7 }); S.tieng(b + .3, 'quet', .6); S.tieng(b + .9, 'giay'); v.nhin(b + .3, { cui: .1, xoay: .1 }, .4).nhin(q + .6, { xoay: -.12 }, .5); to(k, 0, 'time', tg); to(k, 1, 'weather', w); to(k, 1, 'Vancouver', w + .5); c.nhun(tg); n.nhun(w); S.tieng(tg + .05, 'cham', .7); S.tieng(w + .05, 'cham', .7); v.nhay(w + .7, .16); },
+  ve(x, t, S) { const b = S.bd; nhanD(x); tua(x, t, b + .1, [['A book author asked:', XANH]], { t1: S.kt - .2 }); nhanDo(x, t, S, 'the AI', [VT[0], 2.1, .1], [-236, -20], CAM, b + .5, S.kt - .1, 46); } });
+
+// ================= c · Hai yêu cầu: thời tiết thì Vancouver, giờ thì New York =================
+canh('c', 'To get the weather', { troi: 0, may: (t, S) => xem(t, [[0, G1], [S.luc('To get the time') - .2, GC, 2.2]]),
+  dung(S) { const L = S.luc, a = S.bd, b = L('To get the time'), vc = L('asked for Vancouver', 2), ny = L('New York'); san(S); const { c, n } = ke(S), v = vet(S);
+    const A = S.dat(XIN('location', 'Vancouver', NHO), X1, [THE, .03, 0]).hien(a + .45, 'bay', { tu: [0, 1.6, 1.15], d: .65 }), B = S.dat(XIN('timezone', 'America/New_York'), X2, [THE, -.03, 0]).hien(b - .05, 'bay', { tu: [0, 1.6, 1.15], d: .65 }); to(A, 0, 'Vancouver', vc); to(B, 0, 'New_York', ny); S.tieng(a + .45, 'viet'); S.tieng(a + 1.05, 'dat', .8); S.tieng(b - .05, 'viet'); S.tieng(b + .55, 'dat', .8); nhayLen(A, vc + .1); nhayLen(B, ny + .1, .3); n.nhun(vc + .3); c.nhun(ny + .35); S.tieng(ny + .1, 'goc');
+    v.nhin(a + .2, { xoay: -.4, cui: .14 }, .4).nhay(a + .5, .14).nhin(b - .2, { xoay: .4 }, .4).nhay(b, .14).toMat(ny, ny + .9, 1.22); },
+  ve(x, t, S) { const L = S.luc, b = L('To get the time'); nhanD(x); tua(x, t, S.bd + .1, [['The AI asked 2 tools:']], { t1: b - .2 }); tua(x, t, b, [['But for the time, it'], ['asked for New York', HONG]], { t1: S.kt - .2 }); nhanKe(x, t, S); } });
+
+// ================= d · Đồng hồ đúng, nhưng là giờ New York =================
+canh('d', 'The clock did its job', { troi: 0, may: (t, S) => xem(t, [[0, GA], [S.luc('It really was') - .1, GA2, 2.4]]),
+  dung(S) { const L = S.luc, a = S.bd, j = L('its job'), r = L('It really was'), ny = L('in New York'); san(S); const c = S.dat(dongHo({ gio: 12, r: 1 }), HD[0]); them(c, (t, q) => datKim(q, quayKim(t, a + .5, 9, 14.16, .9), muot((t - a - .35) / .25))); c.nhun(j + .1); S.tieng(a + .55, 'cham', .8); S.tieng(j + .1, 'dat'); S.dat(dongHo({ gio: 11.16, r: 1, vien: VIENGO }), HD[1]).hien(a + .2, 'no', { d: .45 });
+    const B = S.dat(XIN('timezone', 'America/New_York'), [-1.0, 0, TRUOC], [THE, .03, 0]); to(B, 0, 'New_York', -9); nhayLen(B, ny, .22); S.tieng(ny + .05, 'goc', .8); const v = S.vet('xuoi', [1.25, 0, .7], -.2, .86); v.nhin(a, { xoay: -.45, cui: -.06 }, .01).nhay(j, .18).nhin(r + .15, { xoay: .2, cui: -.12 }, .35).nhin(ny - .1, { xoay: -.5, cui: .1 }, .35).nhay(ny + .15, .2); },
+  ve(x, t, S) { const L = S.luc; nhanD(x); tua(x, t, S.bd + .1, [['The clock was right', LA], ['for New York', MAU.muc, S.bd + .5]], { t1: S.kt - .2 }); nhanDH(x, t, S, 0, 'New York: 2:09 PM', LA, L('its job') - .1); nhanDH(x, t, S, 1, 'Vancouver: 11:09 AM', MAU.muc, S.bd + .35); } });
+
+// ================= e · Vì sao New York? Không chắc được, nhưng nhìn thẻ tool =================
+canh('e', 'Why New York', { troi: 0, may: (t, S) => xem(t, [[0, G0], [S.luc('But look at') - .1, GT, 2.4]]),
+  dung(S) { const L = S.luc, a = S.bd, s = L("We can't be"), b = L('But look at'), f = L("The time tool's"), ny = L('example is New', 2); san(S); const { c } = ke(S), v = vet(S); v.nhin(a + .2, { nghieng: .14, cui: -.06 }, .4).nhin(s, { nghieng: -.12 }, .5).nhay(s + .1, .14);
+    const k = S.dat(theDoc('TOOL CARD: CLOCK', ["timezone (e.g., 'America/New_York',", "'Europe/London', 'Asia/Tokyo')"], { w: 4.5, h: 1.42, co: .245 }), [0, 0, TRUOC], [THE, 0, 0]).hien(b, 'bay', { tu: [3.6, .4, 3.2], d: .7 }); S.tieng(b + .05, 'quet', .6); S.tieng(b + .6, 'giay'); v.nhin(b + .2, { nghieng: 0, cui: .22 }, .4).nhin(f + .4, { xoay: .15 }, .5); c.nhun(f + .1); S.tieng(f + .1, 'cham', .7); to(k, 0, "'America/New_York'", ny - .5); nhayLen(k, ny, .14); S.tieng(ny - .1, 'goc'); v.nhay(ny + .1, .2).toMat(ny, ny + 1, 1.22); },
+  ve(x, t, S) { const L = S.luc, b = L('But look at'); nhanD(x); tua(x, t, S.bd + .1, [['Why New York?'], ['We can’t be sure', CAM, L('Why New York') + .35]], { t1: b - .06 }); tua(x, t, b + .06, [['But the clock’s card'], ['lists New York first', XANH, b + .4]], { t1: S.kt - .2 }); nhanDo(x, t, S, 'the AI reads this', [-2.25, 1.42, TRUOC], [190, -50], MAU.muc, b + .7, S.kt, 42); nhanDo(x, t, S, 'shortened', [1.9, 1.42, TRUOC], [-110, -46], MAU.muc, b + .7, S.kt, 40); } });
+
+// ================= f · Chạy lại, thêm một câu =================
+const GF = may([LX, 4.3, 16.6], [LX, 1.88, 0]);
+canh('f', 'About a minute and', { troi: 0, may: (t, S) => xem(t, [[0, G0], [S.bd + .3, G1, 2.6], [S.luc('One sentence was') - .1, GF, 2.2]]),
+  dung(S) { const L = S.luc, a = S.bd, r = L('ran it again'), m = L('Same model'), q = L('same question'), tl = L('same tools'), n = L('One sentence was'), bt = L('the bottom card'); san(S); const { c, n: nk } = ke(S), v = vet(S), cs = chong(S, { cau: '+ 1 new sentence', them1: n + .5 }); cs.forEach((k, i) => { k.hien(a + .4 + i * .55, 'roi', { cao: 1.2, d: .5 }); S.tieng(a + .72 + i * .55, 'dat', .7); }); v.nhin(a + .4, { cui: .14 }, .4).nhay(r, .16).nhin(m - .1, { cui: 0 }, .3).nhay(m + .1, .26); S.tieng(m + .1, 'pop', .8);
+    keoRa(cs[2], q, { z: .45 }); S.tieng(q + .05, 'giay'); keoRa(cs[1], tl, { z: .45 }); S.tieng(tl + .05, 'giay'); c.nhun(tl + .1); nk.nhun(tl + .25); v.nhin(q - .1, { cui: .2, xoay: .1 }, .35).nhin(n, { cui: .1, xoay: 0 }, .4); S.tieng(n + .7, 'quet', .6); S.tieng(n + 1.25, 'dat'); for (const k of [cs[0], cs.cau]) keoRa(k, bt - .1, { z: .4, d: .8 }); S.tieng(bt, 'giay', .8); v.nhay(bt + .1, .14); },
+  ve(x, t, S) { const L = S.luc, m = L('Same model'), n = L('One sentence was'); nhanD(x); tua(x, t, S.bd + .1, [['1.5 minutes later,'], ['the author asks again', MAU.muc, L('the author ran') - .1]], { t1: m - .2 }); tua(x, t, m, [['Same AI, question,'], ['and tools', MAU.muc, L('same question')]], { t1: n - .2 }); tua(x, t, n, [['One sentence added'], ['to its instructions', XANH, L('to the bottom') - .2]], { t1: S.kt + .5 }); } });
+
+// ================= g · Câu đó, nguyên văn có cắt bớt =================
+canh('g', 'In short for', { troi: 0, may: (t, S) => xem(t, [[0, G1], [S.bd + .2, GT, 3]]),
+  dung(S) { const L = S.luc, a = S.bd, tv = L('for the time'), fi = L('fill in Vancouver'), no = L('not another city'); san(S); ke(S); const v = vet(S); const k = S.dat(theDoc('THE NEW SENTENCE', ['When asking for Vancouver time,', 'pass … America/Vancouver;', 'do not substitute another', 'city’s timezone.'], { w: 4.5, h: 2.16, co: .27, cach: 1.38 }), [0, 0, TRUOC], [THE, 0, 0]).hien(a + .05, 'no', { d: .45 }); S.tieng(a + .2, 'giay'); to(k, 0, 'Vancouver time', tv + .1); to(k, 1, 'America/Vancouver', fi + .1); to(k, 2, 'do not substitute another', no - .05, { mau: '#F6B9A8' }); to(k, 3, 'city’s timezone', no + .4, { mau: '#F6B9A8' }); [tv, fi, no].forEach(t => S.tieng(t + .1, 'cham', .7)); nhayLen(k, fi + .1, .1); v.nhin(a, { cui: .08, xoay: -.1 }, .4).nhin(fi, { xoay: .1 }, .4).nhin(no, { xoay: -.25 }, .2).nhin(no + .25, { xoay: .25 }, .25).nhin(no + .55, { xoay: 0 }, .25).nhay(no + .85, .2); },
+  ve(x, t, S) { nhanD(x); tua(x, t + 9, S.bd, [['One sentence added'], ['to its instructions', XANH]], { t1: S.kt + 8.8 }); nhanDo(x, t, S, 'shortened', [1.9, 2.16, TRUOC], [-110, -46], MAU.muc, S.bd + .5, S.kt, 40); } });
+
+// ================= h · Lần này đúng, và mỗi bên chỉ một lượt =================
+canh('h', 'This time the request', { troi: 0, may: (t, S) => xem(t, [[0, G1], [S.luc('The clock says') - .3, GC, 1.8], [S.luc('And so does') - .2, G1, 1.8], [S.luc('And with one run') - .1, GT, 3.2]]),
+  dung(S) { const L = S.luc, a = S.bd, vc = L('says Vancouver', 1), cl = L('The clock says'), so = L('And so does'), an = L('the answer'), m = L('And with one run'), nt = L('not how often'); san(S); const { c, n } = ke(S, t => [quayKim(t, cl + .1, 6, 11.19, 1.1), muot((t - cl) / .25)]), v = vet(S);
+    const W = S.dat(XIN('location', 'Vancouver', NHO), X1, [THE, .03, 0]).hien(a + .3, 'bay', { tu: [0, 1.6, 1.15], d: .6 }).bien(so - .2, .35), B = S.dat(XIN('timezone', 'America/Vancouver'), X2, [THE, -.03, 0]).hien(a + .5, 'bay', { tu: [0, 1.6, 1.15], d: .6 }).bien(so - .2, .35); to(B, 0, 'America/Vancouver', vc); S.tieng(a + .3, 'viet'); S.tieng(a + 1.05, 'dat', .8); nhayLen(B, vc + .1, .26); S.tieng(vc + .1, 'goc', .8); S.tieng(cl + .15, 'cham', .8); c.nhun(cl + 1.15); S.tieng(cl + 1.2, 'dat');
+    const A = S.dat(theDoc('ANSWER', ['The current time in', 'Vancouver is 11:11 …'], { w: 4.5, h: 1.6, mau: DAUCAM, co: .34 }), [0, 0, TRUOC], [THE, 0, 0]).hien(so + .05, 'bay', { tu: [0, 1.6, 1.15], d: .6 }); S.tieng(so + .05, 'viet'); S.tieng(so + .6, 'dat', .8); to(A, 1, '11:11', an); v.nhin(a + .2, { xoay: .4, cui: .14 }, .4).nhin(cl, { xoay: .3, cui: -.16 }, .4).nhin(so - .2, { xoay: 0, cui: .16 }, .4).nhay(an + .1, .3).nhin(m, { cui: 0, xoay: -.15 }, .4).nhin(m + 1.5, { xoay: .15 }, .5).nhin(nt - .1, { xoay: -.22 }, .22).nhin(nt + .18, { xoay: .22 }, .25).nhin(nt + .5, { xoay: 0 }, .25); nhayLen(A, L('what can happen'), .12); },
+  ve(x, t, S) { const L = S.luc, cl = L('The clock says'), so = L('And so does'), m = L('And with one run'); nhanD(x); tua(x, t, S.bd + .1, [['This time it asked'], ['for Vancouver', CAM, L('the request says') + .05]], { t1: cl - .25 }); tua(x, t, cl, [['Clock: 11:11 AM', LA, cl + .4], ['Answer: 11:11. Right!', CAM, so + .1]], { t1: m - .2 }); tua(x, t, m, [['Only 1 try each way,'], ['so how often? Unknown', MAU.muc, m + .5]], { t1: S.kt - .2 }); nhanDo(x, t, S, '11:11 AM', [DH[0], KE[1], -1.1], [0, 54], LA, cl + 1.0, 1e9, 46); } });
+
+// ================= i · Model không đổi, chồng thẻ đổi. Câu kết =================
+canh('i', 'The model learned nothing', { troi: 0, may: (t, S) => xem(t, [[0, G1], [S.bd + .2, GT, 3.2], [S.het('a different stack') + 1.0, G0, 2.2]]),
+  dung(S) { const L = S.luc, a = S.bd, n = L('learned nothing'), g = L('It just received'), d = L('a different stack', 1), h = S.h = S.het('a different stack') + .95; san(S); const v = vet(S, [0, .56, -.75], 0, 1.16), C = { w: 2.2, h: .5, co: .21, z: .95 }, P = chong(S, { ...C, x: -PX }), Q = chong(S, { ...C, x: PX, cau: '+ 1 sentence', them1: g + .1 }); [P, Q].forEach((cs, j) => { cs.forEach(k => k.hien(a + .1 + j * .4, 'no', { d: .5 })); S.tieng(a + .25 + j * .4, 'dat', .7); }); S.tieng(g + .3, 'quet', .6); S.tieng(g + .85, 'dat');
+    S.nhac(a + .2, .5); S.nhac(h, 1); S.nhac(h + 1.9, 0); v.nhin(n - .1, { xoay: -.3 }, .25).nhin(n + .2, { xoay: .3 }, .28).nhin(n + .52, { xoay: 0 }, .28).nhin(g, { xoay: .35, cui: .2 }, .4).nhay(d + .4, .2).nhin(h - .1, { xoay: 0, cui: 0 }, .35).nhay(h + .3, .34).nhin(h + .9, { xoay: .35, cui: .16 }, .4).nhin(h + 1.6, { xoay: 0, cui: 0 }, .35); keoRa(Q.cau, d + .25, { z: .4, d: .8 }); S.tieng(d + .3, 'goc', .9); S.tieng(h + .75, 'dat'); keoRa(Q.cau, h + 1.0, { z: .45, d: .8 }); },
+  ve(x, t, S) { const L = S.luc, g = L('It just received'), h = S.h; if (t < h) nhanD(x); tua(x, t, S.bd + .1, [['The AI did not change'], ['Its stack did', XANH, g]], { t1: h - .1 }); dongNho(x, t, g + .4, 'stack: everything the AI is sent', { t1: h - .1 }); nhanDo(x, t, S, 'run 1: wrong', [-PX, 1.56, .95], [0, -44], HONG, S.bd + .4, 1e9, 44); nhanDo(x, t, S, 'run 2: right', [PX, 2.0, .95], [36, -44], LA, g + .9, 1e9, 44);
+    hien(x, t, h + .15, () => { chuPhang(x, YT ? 'Full lesson on my channel' : 'Full lesson on YouTube', 540, 316, `800 78px "${T}"`, MAU.muc, 'center'); ten(x, 'AIMadeOfClay', 540, 432, '#fff', { co: 72, nen: DAUCAM }); }, { d: .3 }); } });
+
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .9) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => { moHet(); return TIENG; } }; window.READY = true;
+</script></body></html>

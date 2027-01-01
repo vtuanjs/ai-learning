@@ -1,0 +1,908 @@
+[
+ {
+  "so": 1,
+  "tu": 0,
+  "den": 4.77,
+  "en": "In this lesson, we look at what a model actually receives before it answers."
+ },
+ {
+  "so": 2,
+  "tu": 4.93,
+  "den": 8.85,
+  "en": "We start with a real mistake, made by a very small model."
+ },
+ {
+  "so": 3,
+  "tu": 8.9,
+  "den": 11.26,
+  "en": "Then we open up everything it was sent,"
+ },
+ {
+  "so": 4,
+  "tu": 11.31,
+  "den": 14.38,
+  "en": "piece by piece, and give each piece its name."
+ },
+ {
+  "so": 5,
+  "tu": 14.43,
+  "den": 18.64,
+  "en": "At the end, one sentence is added, and the same model tries again."
+ },
+ {
+  "so": 6,
+  "tu": 18.69,
+  "den": 20.91,
+  "en": "You don't need to know how to code."
+ },
+ {
+  "so": 7,
+  "tu": 21.21,
+  "den": 22.36,
+  "en": "Here is the question."
+ },
+ {
+  "so": 8,
+  "tu": 22.41,
+  "den": 25.09,
+  "en": "What are the current time and weather in Vancouver?"
+ },
+ {
+  "so": 9,
+  "tu": 25.14,
+  "den": 27.65,
+  "en": "That's a city on the west coast of Canada."
+ },
+ {
+  "so": 10,
+  "tu": 27.7,
+  "den": 31.83,
+  "en": "This is a real run, from the test files behind the book this series follows:"
+ },
+ {
+  "so": 11,
+  "tu": 31.88,
+  "den": 34.71,
+  "en": "AI Agents in Depth, by Bojie Li."
+ },
+ {
+  "so": 12,
+  "tu": 34.76,
+  "den": 38.51,
+  "en": "The model is so small that it ran on the author's own computer."
+ },
+ {
+  "so": 13,
+  "tu": 38.56,
+  "den": 39.84,
+  "en": "The answer looked fine."
+ },
+ {
+  "so": 14,
+  "tu": 39.89,
+  "den": 44.28,
+  "en": "Mostly clear, about eighteen degrees, and just after two in the afternoon."
+ },
+ {
+  "so": 15,
+  "tu": 45.05,
+  "den": 48.25,
+  "en": "But in Vancouver, it was just after eleven in the morning."
+ },
+ {
+  "so": 16,
+  "tu": 48.3,
+  "den": 50.79,
+  "en": "The time was wrong by three hours."
+ },
+ {
+  "so": 17,
+  "tu": 51.55,
+  "den": 54.21,
+  "en": "To find out why, let's not start with the model."
+ },
+ {
+  "so": 18,
+  "tu": 54.26,
+  "den": 56.34,
+  "en": "Let's start with what it received."
+ },
+ {
+  "so": 19,
+  "tu": 57.1,
+  "den": 58.66,
+  "en": "This parrot is the model."
+ },
+ {
+  "so": 20,
+  "tu": 58.71,
+  "den": 60.33,
+  "en": "The desk is its context:"
+ },
+ {
+  "so": 21,
+  "tu": 60.38,
+  "den": 62.29,
+  "en": "everything it can see right now."
+ },
+ {
+  "so": 22,
+  "tu": 62.34,
+  "den": 64.97,
+  "en": "The workshop around it is ordinary software."
+ },
+ {
+  "so": 23,
+  "tu": 65.09,
+  "den": 68.96,
+  "en": "Each time the workshop asks the parrot something, that is one call."
+ },
+ {
+  "so": 24,
+  "tu": 69.01,
+  "den": 71.39,
+  "en": "And every call starts with an empty desk."
+ },
+ {
+  "so": 25,
+  "tu": 71.44,
+  "den": 74.3,
+  "en": "So the workshop has to lay out a stack of cards."
+ },
+ {
+  "so": 26,
+  "tu": 74.35,
+  "den": 76.82,
+  "en": "At the bottom: instructions from the developer."
+ },
+ {
+  "so": 27,
+  "tu": 76.87,
+  "den": 78.44,
+  "en": "You are a helpful assistant."
+ },
+ {
+  "so": 28,
+  "tu": 78.49,
+  "den": 80.41,
+  "en": "Use tools for current facts."
+ },
+ {
+  "so": 29,
+  "tu": 80.46,
+  "den": 82.78,
+  "en": "This card is called the system prompt."
+ },
+ {
+  "so": 30,
+  "tu": 82.83,
+  "den": 85.54,
+  "en": "On top of that: the two tools it may ask for."
+ },
+ {
+  "so": 31,
+  "tu": 85.59,
+  "den": 88.16,
+  "en": "What each one does, and what to fill in."
+ },
+ {
+  "so": 32,
+  "tu": 89.15,
+  "den": 91.12,
+  "en": "These are the tool definitions."
+ },
+ {
+  "so": 33,
+  "tu": 91.26,
+  "den": 92.77,
+  "en": "Then comes your question."
+ },
+ {
+  "so": 34,
+  "tu": 92.82,
+  "den": 94.36,
+  "en": "I left out its last line:"
+ },
+ {
+  "so": 35,
+  "tu": 94.41,
+  "den": 95.87,
+  "en": "call both tools."
+ },
+ {
+  "so": 36,
+  "tu": 95.92,
+  "den": 97.79,
+  "en": "This is the user message."
+ },
+ {
+  "so": 37,
+  "tu": 97.84,
+  "den": 100.04,
+  "en": "The simplest call has just two cards:"
+ },
+ {
+  "so": 38,
+  "tu": 100.09,
+  "den": 101.8,
+  "en": "instructions, and a message."
+ },
+ {
+  "so": 39,
+  "tu": 101.85,
+  "den": 104.56,
+  "en": "This one needs tools, so it has three."
+ },
+ {
+  "so": 40,
+  "tu": 104.61,
+  "den": 105.97,
+  "en": "Now look at the size."
+ },
+ {
+  "so": 41,
+  "tu": 106.02,
+  "den": 110.05,
+  "en": "In this call, your question is less than five percent of the text."
+ },
+ {
+  "so": 42,
+  "tu": 110.87,
+  "den": 112.78,
+  "en": "The workshop put in the rest."
+ },
+ {
+  "so": 43,
+  "tu": 113.03,
+  "den": 115.75,
+  "en": "The parrot reads the stack from the bottom up."
+ },
+ {
+  "so": 44,
+  "tu": 116.19,
+  "den": 118.19,
+  "en": "Then it writes a card of its own."
+ },
+ {
+  "so": 45,
+  "tu": 118.24,
+  "den": 119.43,
+  "en": "Not an answer yet."
+ },
+ {
+  "so": 46,
+  "tu": 119.48,
+  "den": 123.04,
+  "en": "Two requests: one for the time, and one for the temperature."
+ },
+ {
+  "so": 47,
+  "tu": 123.94,
+  "den": 126.47,
+  "en": "Whatever the model writes, a request or an answer,"
+ },
+ {
+  "so": 48,
+  "tu": 126.52,
+  "den": 128.65,
+  "en": "is called an assistant message."
+ },
+ {
+  "so": 49,
+  "tu": 128.7,
+  "den": 130.32,
+  "en": "The parrot can only ask."
+ },
+ {
+  "so": 50,
+  "tu": 130.37,
+  "den": 132.27,
+  "en": "The workshop runs the tools."
+ },
+ {
+  "so": 51,
+  "tu": 132.32,
+  "den": 136.15,
+  "en": "Neither request has to wait for the other, so both run at the same time."
+ },
+ {
+  "so": 52,
+  "tu": 136.2,
+  "den": 138.25,
+  "en": "The clock answers almost instantly."
+ },
+ {
+  "so": 53,
+  "tu": 138.3,
+  "den": 140.46,
+  "en": "The weather takes about three seconds."
+ },
+ {
+  "so": 54,
+  "tu": 140.51,
+  "den": 144.08,
+  "en": "Each reply comes back as a new card: a tool result."
+ },
+ {
+  "so": 55,
+  "tu": 144.13,
+  "den": 147.76,
+  "en": "Many systems put a matching tag on each request and its result."
+ },
+ {
+  "so": 56,
+  "tu": 147.81,
+  "den": 151.8,
+  "en": "Swap two tags, and the model would be told that the time is a temperature."
+ },
+ {
+  "so": 57,
+  "tu": 152.44,
+  "den": 157,
+  "en": "So, five kinds of cards. System prompt. Tool definitions."
+ },
+ {
+  "so": 58,
+  "tu": 157.05,
+  "den": 160.6,
+  "en": "User message. Assistant message. Tool result."
+ },
+ {
+  "so": 59,
+  "tu": 160.94,
+  "den": 162.71,
+  "en": "Now the first call is over."
+ },
+ {
+  "so": 60,
+  "tu": 162.76,
+  "den": 164.61,
+  "en": "The parrot keeps nothing from it."
+ },
+ {
+  "so": 61,
+  "tu": 164.66,
+  "den": 166.31,
+  "en": "The desk is empty again."
+ },
+ {
+  "so": 62,
+  "tu": 166.36,
+  "den": 169.84,
+  "en": "You might expect the workshop to send just the two new results."
+ },
+ {
+  "so": 63,
+  "tu": 169.89,
+  "den": 173.97,
+  "en": "But then the parrot would see a time and a temperature, and no question."
+ },
+ {
+  "so": 64,
+  "tu": 175.13,
+  "den": 178,
+  "en": "So the workshop lays out the whole stack again."
+ },
+ {
+  "so": 65,
+  "tu": 178.05,
+  "den": 181.47,
+  "en": "System prompt. Tool definitions. Your message."
+ },
+ {
+  "so": 66,
+  "tu": 181.52,
+  "den": 183.09,
+  "en": "The parrot's own requests."
+ },
+ {
+  "so": 67,
+  "tu": 183.14,
+  "den": 185.39,
+  "en": "And on top, the two results."
+ },
+ {
+  "so": 68,
+  "tu": 185.44,
+  "den": 188.48,
+  "en": "In lesson one, the cards seemed to stay on the desk."
+ },
+ {
+  "so": 69,
+  "tu": 188.53,
+  "den": 190.56,
+  "en": "This is what was really happening."
+ },
+ {
+  "so": 70,
+  "tu": 190.61,
+  "den": 194.11,
+  "en": "In this run, the second call begins with the whole first call,"
+ },
+ {
+  "so": 71,
+  "tu": 194.16,
+  "den": 195.51,
+  "en": "letter for letter."
+ },
+ {
+  "so": 72,
+  "tu": 196.4,
+  "den": 198,
+  "en": "Only the top is new."
+ },
+ {
+  "so": 73,
+  "tu": 198.05,
+  "den": 200.47,
+  "en": "The parrot reads it all, and writes its answer:"
+ },
+ {
+  "so": 74,
+  "tu": 200.52,
+  "den": 202.76,
+  "en": "just after two in the afternoon."
+ },
+ {
+  "so": 75,
+  "tu": 203.29,
+  "den": 206.79,
+  "en": "Here are all the cards again. The instructions. The tools."
+ },
+ {
+  "so": 76,
+  "tu": 206.84,
+  "den": 209.62,
+  "en": "The question. The requests. The results."
+ },
+ {
+  "so": 77,
+  "tu": 209.67,
+  "den": 213.47,
+  "en": "The mistake began on one of them. Which one? Take a look."
+ },
+ {
+  "so": 78,
+  "tu": 218.31,
+  "den": 220.02,
+  "en": "It's the card the model wrote."
+ },
+ {
+  "so": 79,
+  "tu": 220.07,
+  "den": 222.39,
+  "en": "To get the weather, it asked for Vancouver."
+ },
+ {
+  "so": 80,
+  "tu": 222.44,
+  "den": 224.96,
+  "en": "To get the time, it asked for New York."
+ },
+ {
+  "so": 81,
+  "tu": 226.05,
+  "den": 227.36,
+  "en": "The clock did its job."
+ },
+ {
+  "so": 82,
+  "tu": 227.41,
+  "den": 230.29,
+  "en": "It really was just after two, in New York."
+ },
+ {
+  "so": 83,
+  "tu": 230.34,
+  "den": 232.39,
+  "en": "Why New York? We can't be sure."
+ },
+ {
+  "so": 84,
+  "tu": 232.44,
+  "den": 233.88,
+  "en": "But look at the tool card."
+ },
+ {
+  "so": 85,
+  "tu": 233.93,
+  "den": 236.9,
+  "en": "The time tool's first example is New York."
+ },
+ {
+  "so": 86,
+  "tu": 237.93,
+  "den": 239.64,
+  "en": "And there was a second chance."
+ },
+ {
+  "so": 87,
+  "tu": 239.69,
+  "den": 241.77,
+  "en": "The result card said New York too."
+ },
+ {
+  "so": 88,
+  "tu": 241.82,
+  "den": 245.15,
+  "en": "The model read it, and still told the user: Vancouver."
+ },
+ {
+  "so": 89,
+  "tu": 246.44,
+  "den": 250.11,
+  "en": "So having it all on the desk doesn't mean the model will read it well."
+ },
+ {
+  "so": 90,
+  "tu": 250.16,
+  "den": 252.61,
+  "en": "The author's automatic checks all passed."
+ },
+ {
+  "so": 91,
+  "tu": 252.66,
+  "den": 254.89,
+  "en": "None of them looked at which city it asked for."
+ },
+ {
+  "so": 92,
+  "tu": 254.94,
+  "den": 257.13,
+  "en": "The author caught that by hand."
+ },
+ {
+  "so": 93,
+  "tu": 257.76,
+  "den": 260.82,
+  "en": "About a minute and a half later, the author ran it again."
+ },
+ {
+  "so": 94,
+  "tu": 260.87,
+  "den": 263.69,
+  "en": "Same model, same question, same tools."
+ },
+ {
+  "so": 95,
+  "tu": 263.74,
+  "den": 266.42,
+  "en": "One sentence was added to the bottom card."
+ },
+ {
+  "so": 96,
+  "tu": 268.45,
+  "den": 269.08,
+  "en": "In short:"
+ },
+ {
+  "so": 97,
+  "tu": 269.13,
+  "den": 273.33,
+  "en": "for the time in Vancouver, fill in Vancouver, not another city."
+ },
+ {
+  "so": 98,
+  "tu": 274.01,
+  "den": 276.42,
+  "en": "This time, the request says Vancouver."
+ },
+ {
+  "so": 99,
+  "tu": 276.47,
+  "den": 278.75,
+  "en": "The clock says eleven minutes past eleven."
+ },
+ {
+  "so": 100,
+  "tu": 278.8,
+  "den": 280.39,
+  "en": "And so does the answer."
+ },
+ {
+  "so": 101,
+  "tu": 281.69,
+  "den": 283.55,
+  "en": "The model learned nothing in between."
+ },
+ {
+  "so": 102,
+  "tu": 283.6,
+  "den": 285.84,
+  "en": "It just received a different stack."
+ },
+ {
+  "so": 103,
+  "tu": 286.48,
+  "den": 289.54,
+  "en": "And this model is one file, about half a gigabyte."
+ },
+ {
+  "so": 104,
+  "tu": 289.59,
+  "den": 294.3,
+  "en": "Told exactly what to fill in, even a model that small did the whole task."
+ },
+ {
+  "so": 105,
+  "tu": 294.35,
+  "den": 297.58,
+  "en": "Two warnings. That sentence only covers Vancouver."
+ },
+ {
+  "so": 106,
+  "tu": 297.63,
+  "den": 301.65,
+  "en": "And with one run each, this shows what can happen, not how often."
+ },
+ {
+  "so": 107,
+  "tu": 302.51,
+  "den": 306.2,
+  "en": "So here is the loop that keeps an agent working, seen from the desk."
+ },
+ {
+  "so": 108,
+  "tu": 306.25,
+  "den": 307.85,
+  "en": "Lay out the whole stack."
+ },
+ {
+  "so": 109,
+  "tu": 307.9,
+  "den": 309.73,
+  "en": "The model writes one card."
+ },
+ {
+  "so": 110,
+  "tu": 309.78,
+  "den": 311.46,
+  "en": "If it's a request, run it."
+ },
+ {
+  "so": 111,
+  "tu": 311.51,
+  "den": 315.45,
+  "en": "Put the request and the results on top, and lay out the whole stack again."
+ },
+ {
+  "so": 112,
+  "tu": 315.5,
+  "den": 318.56,
+  "en": "If it's an answer, with no request, stop."
+ },
+ {
+  "so": 113,
+  "tu": 319.95,
+  "den": 323.33,
+  "en": "A model may get stuck, and ask for the same thing forever."
+ },
+ {
+  "so": 114,
+  "tu": 323.38,
+  "den": 325.31,
+  "en": "So the workshop sets a limit."
+ },
+ {
+  "so": 115,
+  "tu": 325.36,
+  "den": 327.88,
+  "en": "In the book's example, eight calls."
+ },
+ {
+  "so": 116,
+  "tu": 328.7,
+  "den": 332.35,
+  "en": "Now you type: what about Tokyo? Three words."
+ },
+ {
+  "so": 117,
+  "tu": 332.4,
+  "den": 335.46,
+  "en": "They only make sense because the workshop kept the old cards,"
+ },
+ {
+  "so": 118,
+  "tu": 335.51,
+  "den": 337.9,
+  "en": "and lays them all out again underneath."
+ },
+ {
+  "so": 119,
+  "tu": 338.1,
+  "den": 339.71,
+  "en": "Look at the shape of the stack."
+ },
+ {
+  "so": 120,
+  "tu": 339.76,
+  "den": 342.88,
+  "en": "Within one chat, the bottom usually stays the same:"
+ },
+ {
+  "so": 121,
+  "tu": 342.93,
+  "den": 345.19,
+  "en": "system prompt and tool definitions."
+ },
+ {
+  "so": 122,
+  "tu": 345.24,
+  "den": 347.93,
+  "en": "The rest grows, card by card."
+ },
+ {
+  "so": 123,
+  "tu": 347.98,
+  "den": 351.54,
+  "en": "When it gets too tall, the workshop may shorten the older cards."
+ },
+ {
+  "so": 124,
+  "tu": 351.59,
+  "den": 353.6,
+  "en": "That is a lesson of its own."
+ },
+ {
+  "so": 125,
+  "tu": 353.89,
+  "den": 356.09,
+  "en": "Of course, there are no real cards."
+ },
+ {
+  "so": 126,
+  "tu": 356.14,
+  "den": 360.15,
+  "en": "It is one long text, with small marks where each part begins."
+ },
+ {
+  "so": 127,
+  "tu": 361.93,
+  "den": 364.36,
+  "en": "And the workshop chooses what goes in."
+ },
+ {
+  "so": 128,
+  "tu": 364.41,
+  "den": 367.85,
+  "en": "Before each card, this model also wrote out some thinking."
+ },
+ {
+  "so": 129,
+  "tu": 367.9,
+  "den": 371.38,
+  "en": "In this run, that thinking was left out of the second call."
+ },
+ {
+  "so": 130,
+  "tu": 372.04,
+  "den": 374.5,
+  "en": "Some services can now keep the old conversation,"
+ },
+ {
+  "so": 131,
+  "tu": 374.55,
+  "den": 377.1,
+  "en": "so the workshop doesn't have to send it again."
+ },
+ {
+  "so": 132,
+  "tu": 377.15,
+  "den": 379.91,
+  "en": "But the model still works from the whole stack."
+ },
+ {
+  "so": 133,
+  "tu": 379.96,
+  "den": 383.25,
+  "en": "And developers who build on OpenAI's service still pay for"
+ },
+ {
+  "so": 134,
+  "tu": 383.3,
+  "den": 387.21,
+  "en": "that old part on every call, though often at a lower price."
+ },
+ {
+  "so": 135,
+  "tu": 388.01,
+  "den": 391.41,
+  "en": "Let's lay out the stack once more, from an empty desk."
+ },
+ {
+  "so": 136,
+  "tu": 391.48,
+  "den": 394.34,
+  "en": "The system prompt: what the developer wants."
+ },
+ {
+  "so": 137,
+  "tu": 394.39,
+  "den": 397.12,
+  "en": "The tool definitions: what it may ask for."
+ },
+ {
+  "so": 138,
+  "tu": 397.17,
+  "den": 399.56,
+  "en": "The user message: what you want."
+ },
+ {
+  "so": 139,
+  "tu": 399.61,
+  "den": 402.29,
+  "en": "The assistant messages: what the model wrote."
+ },
+ {
+  "so": 140,
+  "tu": 402.34,
+  "den": 404.88,
+  "en": "The tool results: what came back."
+ },
+ {
+  "so": 141,
+  "tu": 405.01,
+  "den": 407.37,
+  "en": "Every call, the whole stack again."
+ },
+ {
+  "so": 142,
+  "tu": 407.42,
+  "den": 410.71,
+  "en": "Apart from its training, that is all the model has."
+ },
+ {
+  "so": 143,
+  "tu": 410.76,
+  "den": 413.63,
+  "en": "So when an agent does something strange, first ask:"
+ },
+ {
+  "so": 144,
+  "tu": 413.68,
+  "den": 415.3,
+  "en": "what was in the stack?"
+ },
+ {
+  "so": 145,
+  "tu": 416.39,
+  "den": 418.12,
+  "en": "One question to take with you."
+ },
+ {
+  "so": 146,
+  "tu": 418.17,
+  "den": 421.35,
+  "en": "Early in a long chat, you give your assistant a rule."
+ },
+ {
+  "so": 147,
+  "tu": 421.4,
+  "den": 423.82,
+  "en": "An hour later, it breaks that rule."
+ },
+ {
+  "so": 148,
+  "tu": 423.87,
+  "den": 425.77,
+  "en": "What would you check first?"
+ },
+ {
+  "so": 149,
+  "tu": 428.84,
+  "den": 431.64,
+  "en": "Next time, we stay at the bottom of the stack."
+ },
+ {
+  "so": 150,
+  "tu": 431.69,
+  "den": 436.06,
+  "en": "Suppose a line there shows the current time, so it changes on every call."
+ },
+ {
+  "so": 151,
+  "tu": 436.11,
+  "den": 439.6,
+  "en": "Why can that make every call slower and more expensive?"
+ }
+]

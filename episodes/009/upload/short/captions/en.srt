@@ -1,0 +1,72 @@
+1
+00:00:00,190 --> 00:00:02,620
+From far away, everything looks fine.
+
+2
+00:00:03,590 --> 00:00:04,380
+Today's job:
+
+3
+00:00:04,430 --> 00:00:07,730
+read a research paper,
+and turn it into a slide deck.
+
+4
+00:00:08,000 --> 00:00:10,080
+Thirteen slides come out.
+
+5
+00:00:10,250 --> 00:00:12,170
+The notebook and the card both say:
+
+6
+00:00:12,220 --> 00:00:16,450
+take a picture of the whole set,
+look at it, and fix what's wrong.
+
+7
+00:00:17,620 --> 00:00:21,280
+Then the parrot decides,
+on its own, to look closer.
+
+8
+00:00:21,800 --> 00:00:24,850
+Two different labels now
+look exactly the same.
+
+9
+00:00:24,900 --> 00:00:27,700
+The tiny letters that
+told them apart are gone.
+
+10
+00:00:28,370 --> 00:00:31,440
+This mistake caused no
+crash, and no warning.
+
+11
+00:00:31,610 --> 00:00:35,110
+Neither the notebook nor the
+card mentioned tiny letters.
+
+12
+00:00:35,430 --> 00:00:38,520
+The parrot fixed the slides,
+and built the deck again.
+
+13
+00:00:39,690 --> 00:00:43,010
+To be fair, this is one
+run, and an easy one.
+
+14
+00:00:43,680 --> 00:00:45,980
+No notebook can list every mistake.
+
+15
+00:00:46,450 --> 00:00:48,370
+A good one says how to check.
+
+16
+00:00:50,240 --> 00:00:52,300
+And you still check the work.

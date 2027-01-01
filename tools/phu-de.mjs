@@ -1,6 +1,7 @@
 // Phụ đề CC của một tập, giờ lấy từ voice/nhip.json nên khớp từng chữ với giọng.
 //   node tools/phu-de.mjs 001         tách lời thành câu: ghi phu-de/cue.json (để dịch), vi.json lấy từ cột Bản Việt, và upload/captions/en.srt
 //   node tools/phu-de.mjs 001 ghep    ghép mọi bản dịch phu-de/<ngôn ngữ>.json (mảng chuỗi, cùng số câu với cue.json) thành upload/captions/<ngôn ngữ>.srt
+//   node tools/phu-de.mjs 001 gio     nhip.json đổi sau khi đã dịch: lấy lại giờ cho cue.json, giữ nguyên câu và bản dịch, rồi ghép luôn
 // Có voice/ngan.json (bản ngắn, do tools/cat.py ghi) thì ghep làm luôn phụ đề cho nó: upload/short/captions/<ngôn ngữ>.srt
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), [tap, viec] = process.argv.slice(2); if (!tap) { console.error('Cách dùng ở đầu file.'); process.exit(2); }
@@ -9,17 +10,26 @@ const giay = t => { const ms = Math.round(t * 1000), p = (v, n = 2) => String(v)
 // Ngắt thành hai dòng gần bằng nhau; tiếng Nhật và Hàn không có hoặc ít khoảng trắng nên đếm theo chữ
 const dong = (s, l) => { const max = l === 'ja' ? 22 : l === 'ko' ? 26 : 42; if (s.length <= max) return s; const cho = [...s].map((c, i) => i).filter(i => l === 'ja' ? /[、。？！」はがをにでと]/.test(s[i]) && !/[、。？！」]/.test(s[i + 1] ?? '') : s[i] === ' '), g = cho.reduce((a, i) => Math.abs(i - s.length / 2) - (/[,.:;?!、。]/.test(s[l === 'ja' ? i : i - 1]) ? 5 : 0) < Math.abs(a - s.length / 2) - (/[,.:;?!、。]/.test(s[l === 'ja' ? a : a - 1]) ? 5 : 0) ? i : a, cho[0]); return g === undefined ? s : l === 'ja' ? s.slice(0, g + 1) + '\n' + s.slice(g + 1) : s.slice(0, g) + '\n' + s.slice(g + 1); };
 const ghi = (thu, l, cue, chu) => { const f = path.join(D, 'upload', thu, `${l}.srt`); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, cue.map((c, i) => `${i + 1}\n${giay(c.tu)} --> ${giay(c.den)}\n${dong(chu[i], l)}\n`).join('\n')); const nhanh = cue.map((c, i) => [chu[i].length / (c.den - c.tu), i + 1]).filter(x => x[0] > (l === 'ja' ? 11 : l === 'ko' ? 14 : 23)); console.log(`${path.relative(REPO, f)}: ${cue.length} câu${nhanh.length ? `, đọc hơi nhanh ở câu ${nhanh.map(x => x[1]).join(', ')}` : ''}`); };
-const l2 = l => l === 'ja' ? '' : ' ', cau = (s, dich) => s.match(dich ? /[^.?!:。？！：]+(?:[.?!:。？！：]+["”»」]?|$)/g : /[^.?!:]+(?:[.?!:]+["”]?|$)/g).map(x => x.trim()).filter(Boolean);
-if (viec === 'ghep') {
+const l2 = l => l === 'ja' ? '' : ' ', cau = (s, dich) => s.replace(/(\d)([.:])(?=\d)/g, (_, a, b) => a + (b === '.' ? '\u0001' : '\u0002')).match(dich ? /[^.?!:。？！：]+(?:[.?!:。？！：]+["”»」]?|$)/g : /[^.?!:]+(?:[.?!:]+["”]?|$)/g).map(x => x.replace(/\u0001/g, '.').replace(/\u0002/g, ':').trim()).filter(Boolean);
+if (viec === 'gio') {
+  const W = doc(path.join(D, 'voice/nhip.json')).chu, cue = doc(CUE); let k = 0;
+  for (const c of cue) { const g = c.en.split(/\s+/).map(goc).filter(Boolean); if (!g.every((x, n) => goc(W[k + n]?.chu ?? '') === x)) throw new Error(`Câu ${c.so} không khớp giọng: "${c.en}". Lời đã đổi thì phải tách và dịch lại.`); c.tu = Math.max(0, W[k].tu - .05); c.den = W[k + g.length - 1].den + .5; k += g.length; }
+  if (k !== W.length) throw new Error(`Phụ đề hết ở chữ ${k}, giọng có ${W.length} chữ`);
+  cue.forEach((c, i) => { if (cue[i + 1]) c.den = Math.min(c.den, cue[i + 1].tu - .05); c.tu = +c.tu.toFixed(3); c.den = +c.den.toFixed(3); }); fs.writeFileSync(CUE, JSON.stringify(cue, null, 1));
+}
+if (viec === 'ghep' || viec === 'gio') {
   const cue = doc(CUE), ngan = path.join(D, 'voice/ngan.json'), doan = fs.existsSync(ngan) ? doc(ngan).doan : null;
   for (const f of ['en', ...fs.readdirSync(PD).filter(f => f !== 'cue.json' && f.endsWith('.json')).map(f => f.slice(0, -5))]) { const d = f === 'en' ? cue.map(c => c.en) : doc(path.join(PD, f + '.json')); if (d.length !== cue.length || d.some(s => typeof s !== 'string' || !s.trim())) { console.error(`${f}: có ${d.length} câu, cần ${cue.length}, hoặc còn câu trống`); process.exitCode = 1; continue; }
     ghi('captions', f, cue, d.map(s => s.trim()));
     // bản ngắn: tách từng câu trong phụ đề, câu nào có trong đoạn được cắt thì giữ, giờ lấy theo chữ của bản ngắn
-    if (doan) { const c2 = [], d2 = [], C = doc(ngan).chu; doan.forEach((q, k) => { const W = C.filter(w => w.tu >= q.o - .01 && w.tu < (doan[k + 1]?.o ?? 1e9) - .01); let vt = 0;
+    if (doan) { const c2 = [], d2 = [], C = doc(ngan).chu, co = new Set(); doan.forEach((q, k) => { const W = C.filter(w => w.tu >= q.o - .01 && w.tu < (doan[k + 1]?.o ?? 1e9) - .01); let vt = 0;
       cue.forEach((c, i) => { if (c.den < q.tu || c.tu > q.den) return; const e = cau(c.en), v = cau(d[i], true), khop = s => { const g = s.split(/\s+/).map(goc).filter(Boolean); for (let a = vt; a <= W.length - g.length; a++) if (g.every((x, n) => goc(W[a + n].chu) === x)) return [a, a + g.length - 1]; }; const ca = khop(c.en); let giu = null;
         if (ca) giu = [ca, d[i]]; else if (e.length === v.length) { const n = e.map(khop).map((m, a) => m && [m, v[a]]).filter(Boolean); if (n.length) giu = [[n[0][0][0], n.at(-1)[0][1]], n.map(x => x[1]).join(l2(f))]; } else console.error(`${f}: câu ${i + 1} vắt qua chỗ cắt mà không chia được, phải sửa tay`);
-        if (giu) { c2.push({ tu: Math.max(0, W[giu[0][0]].tu - .05), den: W[giu[0][1]].den + .4 }); d2.push(giu[1].trim()); vt = giu[0][1] + 1; } }); });
-      c2.forEach((c, i) => { if (c2[i + 1]) c.den = Math.min(c.den, c2[i + 1].tu - .05); }); ghi('short/captions', f, c2, d2); } }
+        if (giu) { W.slice(giu[0][0], giu[0][1] + 1).forEach(w => co.add(w)); c2.push({ tu: Math.max(0, W[giu[0][0]].tu - .05), den: W[giu[0][1]].den + .4 }); d2.push(giu[1].trim()); vt = giu[0][1] + 1; } }); });
+      c2.forEach((c, i) => { if (c2[i + 1]) c.den = Math.min(c.den, c2[i + 1].tu - .05); });
+      // đoạn cắt bắt đầu hoặc kết thúc giữa câu thì không khớp được câu nào: báo ra, đừng bỏ qua
+      const sot = []; C.forEach((w, i) => { if (co.has(w)) return; if (i && !co.has(C[i - 1]) && sot.length) sot.at(-1).push(w); else sot.push([w]); }); if (sot.length) { console.error(`${f}: bản ngắn còn thiếu phụ đề, phải thêm tay: ${sot.map(x => `${x[0].tu.toFixed(2)}–${x.at(-1).den.toFixed(2)} giây "${x.map(w => w.chu).join(' ')}"`).join('; ')}`); process.exitCode = 1; }
+      ghi('short/captions', f, c2, d2); } }
   process.exit();
 }
 const CHU = doc(path.join(D, 'voice/nhip.json')).chu;

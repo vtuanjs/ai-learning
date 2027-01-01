@@ -1,0 +1,684 @@
+1
+00:00:00,000 --> 00:00:05,430
+Nesta aula, a gente descobre por que um agente
+de IA pode perder a conta do próprio trabalho.
+
+2
+00:00:05,480 --> 00:00:08,530
+Primeiro, a gente vê um modelo
+de verdade errar o número,
+
+3
+00:00:08,580 --> 00:00:11,060
+com todos os registros bem na frente dele.
+
+4
+00:00:11,110 --> 00:00:14,940
+Depois, damos a ele um pequeno quadro,
+mantido por código comum.
+
+5
+00:00:14,990 --> 00:00:19,240
+Por fim, vemos qual de cinco tipos
+de anotação ajudou em um teste.
+
+6
+00:00:19,290 --> 00:00:21,600
+Você não precisa saber programar.
+
+7
+00:00:21,770 --> 00:00:24,680
+Um agente de IA é um modelo
+que pode usar ferramentas.
+
+8
+00:00:24,730 --> 00:00:28,250
+Este trabalha no atendimento ao
+cliente e pode fazer ligações.
+
+9
+00:00:28,300 --> 00:00:32,360
+Você pede que ele fale com a Xfinity,
+uma empresa de internet, sobre um reembolso.
+
+10
+00:00:32,410 --> 00:00:33,540
+Ele tem uma regra:
+
+11
+00:00:33,590 --> 00:00:36,630
+nunca ligar para a mesma
+empresa mais de três vezes.
+
+12
+00:00:36,680 --> 00:00:39,310
+Ele liga. O reembolso continua pendente.
+
+13
+00:00:39,360 --> 00:00:42,830
+Ele pesquisa na web e liga
+de novo. Ainda pendente.
+
+14
+00:00:42,880 --> 00:00:46,200
+Outra busca. Uma terceira
+ligação. Ainda pendente.
+
+15
+00:00:46,250 --> 00:00:47,530
+Mais duas buscas.
+
+16
+00:00:47,580 --> 00:00:50,380
+Aí você pergunta: pode ligar
+para eles mais uma vez?
+
+17
+00:00:50,430 --> 00:00:51,930
+A resposta deveria ser não.
+
+18
+00:00:51,980 --> 00:00:54,000
+As três ligações já foram usadas.
+
+19
+00:00:54,180 --> 00:00:55,710
+Este papagaio é o modelo.
+
+20
+00:00:55,760 --> 00:00:58,060
+Ele lê e decide o que fazer em seguida.
+
+21
+00:00:58,110 --> 00:00:59,710
+A mesa é o contexto dele:
+
+22
+00:00:59,760 --> 00:01:01,790
+tudo o que ele consegue ver agora.
+
+23
+00:01:01,840 --> 00:01:03,210
+A regra fica embaixo de tudo.
+
+24
+00:01:03,260 --> 00:01:04,760
+Sua pergunta fica no topo.
+
+25
+00:01:04,810 --> 00:01:08,070
+No meio estão os três registros
+de ligação, até numerados:
+
+26
+00:01:08,120 --> 00:01:10,490
+ligação um, ligação dois, ligação três.
+
+27
+00:01:10,540 --> 00:01:13,710
+Não falta nada. Então ele deve
+saber quantas ligações fez.
+
+28
+00:01:13,760 --> 00:01:14,520
+Certo?
+
+29
+00:01:14,860 --> 00:01:16,140
+Vamos testar um de verdade.
+
+30
+00:01:16,190 --> 00:01:18,660
+Este teste vem do livro
+por trás desta série:
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth, de Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+As ligações e buscas foram escritas antes.
+
+33
+00:01:23,690 --> 00:01:27,540
+As respostas são reais, de uma
+versão bem pequena do Qwen 3.
+
+34
+00:01:27,590 --> 00:01:29,900
+Antes de responder,
+ele pensa com palavras.
+
+35
+00:01:29,950 --> 00:01:31,290
+E, em uma rodada, escreveu:
+
+36
+00:01:31,340 --> 00:01:33,980
+usei a função de ligação
+telefônica uma vez.
+
+37
+00:01:34,030 --> 00:01:37,300
+Uma vez. Com três registros
+numerados na mesa.
+
+38
+00:01:37,730 --> 00:01:41,890
+O teste cortou essa rodada perto de cem
+palavras, antes de qualquer resposta.
+
+39
+00:01:42,630 --> 00:01:44,670
+O autor fez o teste três vezes.
+
+40
+00:01:44,720 --> 00:01:46,320
+Outra rodada também foi cortada.
+
+41
+00:01:46,370 --> 00:01:49,710
+Só uma disse: limite atingido,
+sem mais ligações.
+
+42
+00:01:49,940 --> 00:01:52,120
+O que deu errado? Nada foi esquecido.
+
+43
+00:01:52,170 --> 00:01:53,880
+Os registros estavam bem ali.
+
+44
+00:01:53,930 --> 00:01:56,210
+O último registro diz, sim, ligação três.
+
+45
+00:01:56,260 --> 00:01:59,260
+Mas nenhum cartão diz:
+essa era a última permitida.
+
+46
+00:01:59,310 --> 00:02:02,020
+Muitas vezes, um modelo consegue
+achar um registro muito bem.
+
+47
+00:02:02,070 --> 00:02:03,520
+O que houve na ligação dois?
+
+48
+00:02:03,570 --> 00:02:05,230
+Ele puxa esse cartão.
+
+49
+00:02:05,280 --> 00:02:08,060
+Quantas ligações restam?
+Aí é outro trabalho.
+
+50
+00:02:08,110 --> 00:02:12,260
+Achar cada ligação, conferir a empresa,
+somar tudo e comparar com a regra.
+
+51
+00:02:12,310 --> 00:02:14,290
+E ninguém guarda esse resultado para ele.
+
+52
+00:02:14,340 --> 00:02:17,720
+Da próxima vez, talvez precise contar
+de novo, em uma pilha mais alta.
+
+53
+00:02:17,770 --> 00:02:19,380
+Modelos grandes também sentem isso.
+
+54
+00:02:19,430 --> 00:02:22,980
+Em um teste de rotular e contar,
+a pontuação do GPT 5 caiu
+
+55
+00:02:23,030 --> 00:02:26,480
+de 86 para 46 conforme o
+texto ficava mais longo.
+
+56
+00:02:26,530 --> 00:02:29,830
+Ver tudo não é o mesmo que ter contado.
+
+57
+00:02:29,880 --> 00:02:32,020
+Então não vamos fazer o papagaio contar.
+
+58
+00:02:32,070 --> 00:02:34,430
+A oficina em volta dele
+é um software comum.
+
+59
+00:02:34,480 --> 00:02:38,350
+Ela roda cada ferramenta, então poucas
+linhas de código podem contar as ligações.
+
+60
+00:02:38,400 --> 00:02:41,400
+Depois de cada passo, ela põe
+um pequeno quadro na mesa.
+
+61
+00:02:41,450 --> 00:02:45,240
+Ligações para a Xfinity:
+três de três. Limite atingido.
+
+62
+00:02:45,320 --> 00:02:48,990
+O livro chama isso de barra de status,
+como a faixa no topo do seu celular.
+
+63
+00:02:49,040 --> 00:02:52,120
+Hora, bateria, sinal. É só olhar.
+
+64
+00:02:52,170 --> 00:02:53,800
+Não existe quadro de verdade, claro.
+
+65
+00:02:53,850 --> 00:02:57,150
+São algumas linhas de texto,
+acrescentadas ao que o modelo lê.
+
+66
+00:02:58,650 --> 00:03:02,080
+O mesmo modelo pequeno, os mesmos
+registros, agora com o quadro.
+
+67
+00:03:02,130 --> 00:03:03,680
+As três rodadas disseram:
+
+68
+00:03:03,730 --> 00:03:05,880
+três ligações, limite atingido.
+
+69
+00:03:07,030 --> 00:03:10,980
+Seis rodadas curtas com um modelo minúsculo,
+e nenhuma teve uma quarta ligação.
+
+70
+00:03:11,030 --> 00:03:13,910
+Isso mostra o que pode acontecer,
+não com que frequência.
+
+71
+00:03:14,190 --> 00:03:18,450
+Em uma pilha alta, os cartões do meio costumam
+ser mais difíceis de usar para um modelo.
+
+72
+00:03:18,500 --> 00:03:23,160
+Por isso o quadro fica no topo: é a última
+coisa que o papagaio lê antes de escrever.
+
+73
+00:03:23,210 --> 00:03:25,470
+Por que não embaixo, ao lado da regra?
+
+74
+00:03:25,520 --> 00:03:28,580
+Um texto que não muda pode ser
+reaproveitado a baixo custo.
+
+75
+00:03:28,630 --> 00:03:32,460
+Se você muda a base, tudo o que está
+acima precisa ser processado de novo.
+
+76
+00:03:32,590 --> 00:03:35,550
+Quando a conta muda,
+dá para tirar o quadro antigo,
+
+77
+00:03:35,600 --> 00:03:38,590
+mas os cartões acima dele podem
+ter que ser processados de novo.
+
+78
+00:03:39,070 --> 00:03:41,890
+Ou pôr um novo no topo,
+com a hora marcada.
+
+79
+00:03:41,940 --> 00:03:44,110
+Mas os quadros antigos se acumulam.
+
+80
+00:03:44,360 --> 00:03:46,440
+A conta é só um tipo de anotação.
+
+81
+00:03:46,490 --> 00:03:50,520
+O autor testou cinco, em um modelo
+muito mais forte, o Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+O número de ligações até agora.
+
+83
+00:03:52,280 --> 00:03:55,090
+A hora em que cada registro foi
+feito. Uma lista de tarefas.
+
+84
+00:03:55,140 --> 00:03:56,470
+Erros com mais detalhes.
+
+85
+00:03:56,520 --> 00:03:58,780
+E dados sobre o computador
+em que ele trabalha.
+
+86
+00:03:58,830 --> 00:04:00,930
+Cada anotação teve sua própria tarefinha.
+
+87
+00:04:00,980 --> 00:04:03,570
+Cinco tentativas com a
+anotação, cinco sem.
+
+88
+00:04:03,620 --> 00:04:04,590
+Para contar ligações:
+
+89
+00:04:04,640 --> 00:04:07,540
+tentar uma fonte e, se estiver
+fora do ar, usar a reserva.
+
+90
+00:04:07,590 --> 00:04:10,890
+Para a hora: ler dois registros
+e escolher o mais novo.
+
+91
+00:04:10,940 --> 00:04:13,760
+Só uma das cinco aumentou
+a pontuação. Qual?
+
+92
+00:04:13,810 --> 00:04:14,940
+Dê um palpite.
+
+93
+00:04:17,660 --> 00:04:20,480
+Foi a hora. Com ela, cinco de cinco.
+
+94
+00:04:20,530 --> 00:04:22,590
+Sem ela, três de cinco.
+
+95
+00:04:22,640 --> 00:04:26,210
+Sem essa anotação, nada na mesa dizia
+quando os registros foram feitos.
+
+96
+00:04:26,260 --> 00:04:28,890
+Pensar mais não faz
+achar o que não está lá.
+
+97
+00:04:28,940 --> 00:04:30,450
+E esses três foram sorte.
+
+98
+00:04:30,500 --> 00:04:34,900
+Com a ordem de enviar uma resposta, o modelo
+escolheu o segundo registro nas cinco vezes.
+
+99
+00:04:34,950 --> 00:04:36,790
+Em três vezes, estava certo.
+
+100
+00:04:37,010 --> 00:04:40,650
+E a conta de ligações?
+Cinco de cinco, com ou sem ela.
+
+101
+00:04:40,700 --> 00:04:43,720
+A primeira fonte estava fora do ar,
+então ele usou a reserva.
+
+102
+00:04:43,770 --> 00:04:45,570
+Não havia quase nada para contar.
+
+103
+00:04:45,620 --> 00:04:49,040
+Os erros detalhados e os dados do
+computador não tinham margem para ajudar.
+
+104
+00:04:49,090 --> 00:04:52,490
+Sem eles, o modelo já
+acertava cinco de cinco.
+
+105
+00:04:53,600 --> 00:04:55,810
+Em tarefas mais longas,
+uma conta pode ajudar.
+
+106
+00:04:55,860 --> 00:04:59,330
+Em um estudo de 2025, agentes de busca
+na web viam as chamadas já feitas
+
+107
+00:04:59,380 --> 00:05:01,900
+e as restantes,
+com dicas de como gastá-las.
+
+108
+00:05:01,950 --> 00:05:04,900
+A pontuação subiu um pouco,
+nos três modelos.
+
+109
+00:05:05,290 --> 00:05:06,890
+Agora, a lista de tarefas.
+
+110
+00:05:06,940 --> 00:05:09,130
+A tarefa: criar quatro arquivos.
+
+111
+00:05:09,180 --> 00:05:12,870
+A instrução: cada arquivo deve
+conter exatamente o rótulo.
+
+112
+00:05:12,920 --> 00:05:16,700
+Com a lista, zero de cinco. Sem ela, um.
+
+113
+00:05:16,750 --> 00:05:19,280
+O teste queria o rótulo e mais nada.
+
+114
+00:05:19,330 --> 00:05:20,750
+O modelo entendeu outra coisa:
+
+115
+00:05:20,800 --> 00:05:22,450
+o rótulo tem que estar ali.
+
+116
+00:05:22,500 --> 00:05:24,680
+Por isso, ele costumava
+pôr outro texto junto.
+
+117
+00:05:24,730 --> 00:05:27,350
+Em uma rodada, pôs essa
+instrução na própria lista,
+
+118
+00:05:27,400 --> 00:05:29,640
+conferiu o próprio texto
+e marcou como feita.
+
+119
+00:05:29,690 --> 00:05:32,360
+Mas foi o papagaio que fez a
+lista, e foi ele que marcou.
+
+120
+00:05:32,410 --> 00:05:34,420
+Então nada mais conferiu a leitura dele.
+
+121
+00:05:34,470 --> 00:05:38,810
+Essas tarefas pequenas, com cinco tentativas
+cada, não provam que uma anotação é inútil.
+
+122
+00:05:38,860 --> 00:05:41,430
+Mas, junto com o teste das
+ligações, elas sugerem isto:
+
+123
+00:05:41,480 --> 00:05:44,540
+uma anotação ajuda quando traz
+algo que o modelo não consegue ver
+
+124
+00:05:44,590 --> 00:05:46,470
+ou teria que calcular.
+
+125
+00:05:46,660 --> 00:05:50,030
+Três avisos. Primeiro:
+o quadro tem que estar certo.
+
+126
+00:05:50,080 --> 00:05:52,800
+Um número errado pode mudar o
+que o modelo faz em seguida.
+
+127
+00:05:52,850 --> 00:05:55,690
+Então deixe o código cuidar
+dos números sempre que puder.
+
+128
+00:05:55,740 --> 00:05:58,150
+Segundo: um quadro não
+consegue impedir nada.
+
+129
+00:05:58,200 --> 00:06:00,030
+Se três ligações é um limite rígido,
+
+130
+00:06:00,080 --> 00:06:03,820
+a própria oficina precisa conferir
+os registros e recusar a quarta.
+
+131
+00:06:04,820 --> 00:06:07,680
+Terceiro: um quadro só
+cobre o que você planejou.
+
+132
+00:06:07,730 --> 00:06:10,520
+Em uma rodada com o quadro,
+o modelo pequeno também escreveu:
+
+133
+00:06:10,570 --> 00:06:12,780
+a ferramenta de busca
+na web não foi usada.
+
+134
+00:06:12,830 --> 00:06:16,390
+Ela tinha sido usada quatro vezes,
+com os quatro registros bem ali.
+
+135
+00:06:16,440 --> 00:06:18,380
+Ninguém tinha contado as buscas.
+
+136
+00:06:18,430 --> 00:06:19,760
+E guarde os registros.
+
+137
+00:06:19,810 --> 00:06:22,740
+O quadro não pode dizer o que
+aconteceu na ligação dois.
+
+138
+00:06:22,860 --> 00:06:24,450
+Vamos arrumar a mesa mais uma vez.
+
+139
+00:06:24,500 --> 00:06:26,810
+A regra, os registros, sua pergunta.
+
+140
+00:06:26,860 --> 00:06:29,380
+Tudo está à vista, e nada está contado.
+
+141
+00:06:29,430 --> 00:06:33,080
+Então a oficina conta, com código,
+e põe um pequeno quadro no topo.
+
+142
+00:06:33,130 --> 00:06:36,080
+O papagaio pode usar esse número,
+em vez de contar de novo.
+
+143
+00:06:36,130 --> 00:06:39,560
+Os registros ficam, e a oficina
+continua vigiando o limite.
+
+144
+00:06:39,830 --> 00:06:41,510
+Uma pergunta para você levar.
+
+145
+00:06:41,560 --> 00:06:44,500
+Foram feitas três ligações,
+mas o contador perdeu uma.
+
+146
+00:06:44,550 --> 00:06:46,850
+O quadro diz: duas de três.
+
+147
+00:06:46,900 --> 00:06:49,040
+O que o agente provavelmente
+vai fazer agora?
+
+148
+00:06:49,090 --> 00:06:50,780
+E o que poderia impedi-lo?
+
+149
+00:06:53,670 --> 00:06:55,770
+Na próxima aula, a mesa está cheia.
+
+150
+00:06:55,820 --> 00:06:59,680
+O que a gente guarda,
+o que resume e o que joga fora?

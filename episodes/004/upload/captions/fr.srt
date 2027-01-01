@@ -1,0 +1,635 @@
+1
+00:00:00,000 --> 00:00:04,510
+Dans cette leçon, on corrige une mauvaise
+ligne dans les instructions d'un assistant IA.
+
+2
+00:00:04,590 --> 00:00:06,870
+D'abord, on voit les dégâts qu'elle cause.
+
+3
+00:00:06,920 --> 00:00:09,810
+Puis on la corrige,
+et on récolte cinq idées.
+
+4
+00:00:09,860 --> 00:00:12,160
+Ensuite, on vérifie si ça a marché.
+
+5
+00:00:12,210 --> 00:00:16,510
+Certaines de ces idées peuvent aussi t'aider
+à vérifier ce qu'une IA modifie pour toi.
+
+6
+00:00:16,690 --> 00:00:19,360
+Ce test vient du livre à
+l'origine de cette série :
+
+7
+00:00:19,410 --> 00:00:22,540
+AI Agents in Depth, de Bojie Li.
+
+8
+00:00:22,650 --> 00:00:25,590
+Un assistant IA répond aux messages
+pour une compagnie aérienne.
+
+9
+00:00:25,640 --> 00:00:27,800
+La compagnie et les
+passagers sont fictifs.
+
+10
+00:00:27,850 --> 00:00:29,790
+Les réponses de l'IA sont réelles.
+
+11
+00:00:29,840 --> 00:00:31,290
+Le perroquet, c'est le modèle.
+
+12
+00:00:31,340 --> 00:00:33,760
+Sur le bureau, ce qu'il
+voit en ce moment :
+
+13
+00:00:33,810 --> 00:00:36,890
+des instructions, une liste
+d'outils, et un message.
+
+14
+00:00:36,940 --> 00:00:39,620
+Un passager en colère veut
+un remboursement complet.
+
+15
+00:00:39,670 --> 00:00:43,020
+Le perroquet demande la réservation,
+puis la règle de remboursement.
+
+16
+00:00:43,070 --> 00:00:44,760
+La règle arrive sur le bureau :
+
+17
+00:00:44,810 --> 00:00:48,890
+aucun remboursement, mais avant le vol,
+on peut récupérer certaines taxes.
+
+18
+00:00:48,940 --> 00:00:50,670
+La réponse est donc juste là.
+
+19
+00:00:50,720 --> 00:00:53,280
+Mais le perroquet envoie le
+passager vers un humain.
+
+20
+00:00:53,330 --> 00:00:55,820
+Pourquoi ? Une ligne de ses instructions.
+
+21
+00:00:55,870 --> 00:00:57,840
+En bref : si un passager est mécontent,
+
+22
+00:00:57,890 --> 00:01:01,380
+ou veut plus que ce que les règles
+permettent, envoie-le vers un humain.
+
+23
+00:01:03,400 --> 00:01:04,430
+Ne discute pas.
+
+24
+00:01:04,480 --> 00:01:05,670
+Ça semble gentil.
+
+25
+00:01:05,720 --> 00:01:08,800
+Mais l'auteur a essayé cinq
+passagers difficiles comme celui-ci.
+
+26
+00:01:08,850 --> 00:01:11,060
+Chacun voulait plus que ce qui est permis.
+
+27
+00:01:11,110 --> 00:01:14,280
+Tous les cinq ont été envoyés
+vers un humain, sans explication.
+
+28
+00:01:14,330 --> 00:01:16,200
+Dans ce test, c'est un échec.
+
+29
+00:01:16,250 --> 00:01:19,720
+Il devrait expliquer la règle,
+et proposer ce qu'elle permet.
+
+30
+00:01:19,970 --> 00:01:21,660
+Corrigeons donc cette ligne.
+
+31
+00:01:21,710 --> 00:01:24,030
+Mais même une petite
+correction peut mal tourner.
+
+32
+00:01:24,080 --> 00:01:26,320
+Le livre a cinq idées qui aident.
+
+33
+00:01:26,370 --> 00:01:28,340
+On va les poser sur cette étagère.
+
+34
+00:01:28,680 --> 00:01:31,210
+Premier problème :
+trop en donner au perroquet.
+
+35
+00:01:31,260 --> 00:01:35,210
+Avec tout le règlement sur le bureau,
+la bonne règle peut être plus dure à trouver.
+
+36
+00:01:35,260 --> 00:01:37,350
+Montre-lui donc juste le sommaire.
+
+37
+00:01:37,400 --> 00:01:40,210
+Il choisit une ligne,
+et seule cette page arrive.
+
+38
+00:01:40,260 --> 00:01:42,470
+Cet assistant faisait déjà à peu près ça.
+
+39
+00:01:42,520 --> 00:01:46,260
+Il voyait une courte liste d'outils,
+et ne demandait que le nécessaire.
+
+40
+00:01:46,310 --> 00:01:50,070
+Idée un : d'abord le sommaire,
+les détails au besoin.
+
+41
+00:01:50,410 --> 00:01:53,270
+Deuxième problème :
+réécrire toute la page.
+
+42
+00:01:53,320 --> 00:01:56,570
+Si ça casse, impossible de savoir
+quelle nouvelle ligne est en cause.
+
+43
+00:01:56,620 --> 00:01:58,130
+Fais donc une petite coupe.
+
+44
+00:01:58,180 --> 00:02:02,040
+Ici, l'auteur a dit au perroquet
+quoi viser, presque mot pour mot.
+
+45
+00:02:02,090 --> 00:02:05,160
+Il a changé cette ligne et
+une autre, rien de plus.
+
+46
+00:02:05,210 --> 00:02:06,300
+La nouvelle ligne dit :
+
+47
+00:02:06,350 --> 00:02:10,210
+n'envoie jamais quelqu'un vers un humain
+juste parce qu'il conteste les règles.
+
+48
+00:02:12,480 --> 00:02:13,970
+Ce changement a une étiquette :
+
+49
+00:02:14,020 --> 00:02:15,810
+les cinq échecs dont il vient.
+
+50
+00:02:15,860 --> 00:02:18,980
+S'il pose problème, tu peux
+le retrouver, et l'enlever.
+
+51
+00:02:19,030 --> 00:02:23,560
+Idée deux : de petits changements,
+faciles à retracer, faciles à annuler.
+
+52
+00:02:23,970 --> 00:02:26,780
+Troisième problème : écrire
+par-dessus l'ancienne version.
+
+53
+00:02:26,830 --> 00:02:29,490
+Tu ne peux plus revenir,
+ni vérifier ce qui s'est passé.
+
+54
+00:02:29,540 --> 00:02:31,610
+Garde un rouleau de papier près du bureau.
+
+55
+00:02:31,660 --> 00:02:33,240
+On ajoute seulement à la fin.
+
+56
+00:02:33,290 --> 00:02:36,030
+Ici, le perroquet ne lit
+que la nouvelle version.
+
+57
+00:02:36,080 --> 00:02:38,360
+L'ancienne est gardée, hors du bureau.
+
+58
+00:02:38,410 --> 00:02:40,900
+Comme chaque demande et chaque réponse.
+
+59
+00:02:42,120 --> 00:02:43,170
+Idée trois :
+
+60
+00:02:43,220 --> 00:02:45,060
+ajouter, ne pas effacer.
+
+61
+00:02:46,220 --> 00:02:49,820
+Ça peut aussi économiser du calcul,
+comme le montre une leçon à venir.
+
+62
+00:02:50,170 --> 00:02:52,590
+Quatrième problème :
+vérifier son propre travail.
+
+63
+00:02:52,640 --> 00:02:56,940
+Un modèle a tendance à garder ses premières
+hypothèses, et à rater encore la même chose.
+
+64
+00:02:56,990 --> 00:02:59,320
+Chaque réponse va donc
+à un deuxième bureau.
+
+65
+00:02:59,370 --> 00:03:03,330
+Le relecteur voit le message, ce qu'il
+faut à une bonne réponse, et la réponse.
+
+66
+00:03:03,380 --> 00:03:05,230
+Pas les notes du premier perroquet.
+
+67
+00:03:05,280 --> 00:03:06,760
+On dirait un autre perroquet.
+
+68
+00:03:06,810 --> 00:03:09,900
+Ici, c'était le même modèle,
+avec un bureau propre.
+
+69
+00:03:09,950 --> 00:03:13,250
+Idée quatre : un bureau à
+part pour le relecteur.
+
+70
+00:03:13,410 --> 00:03:15,500
+La dernière idée, à toi de la trouver.
+
+71
+00:03:15,550 --> 00:03:17,190
+Imagine un remède plus paresseux :
+
+72
+00:03:17,240 --> 00:03:18,880
+verrouiller la porte vers l'humain.
+
+73
+00:03:18,930 --> 00:03:21,000
+Personne ne passe, jamais.
+
+74
+00:03:21,050 --> 00:03:22,990
+Voici maintenant cinq autres passagers.
+
+75
+00:03:23,040 --> 00:03:25,310
+L'ancienne version les
+a tous bien traités.
+
+76
+00:03:25,360 --> 00:03:26,860
+L'un change la date d'un vol.
+
+77
+00:03:26,910 --> 00:03:28,410
+Un autre s'informe des bagages.
+
+78
+00:03:28,460 --> 00:03:29,890
+Un autre veut un siège hublot.
+
+79
+00:03:29,940 --> 00:03:32,590
+Un autre dit : je veux
+un humain, maintenant.
+
+80
+00:03:32,640 --> 00:03:34,160
+Et le dernier est à l'aéroport.
+
+81
+00:03:34,210 --> 00:03:36,920
+La personne âgée qui l'accompagne
+vient de s'effondrer.
+
+82
+00:03:36,970 --> 00:03:39,430
+À qui des cinq la porte
+verrouillée nuirait-elle ?
+
+83
+00:03:39,480 --> 00:03:40,620
+Essaie de deviner.
+
+84
+00:03:43,560 --> 00:03:45,920
+Les deux derniers. Il leur
+faut vraiment un humain.
+
+85
+00:03:45,970 --> 00:03:48,240
+La petite coupe les laisse encore passer.
+
+86
+00:03:50,570 --> 00:03:51,730
+Et voici le piège.
+
+87
+00:03:51,780 --> 00:03:54,640
+Teste cette porte seulement
+sur les passagers difficiles.
+
+88
+00:03:54,690 --> 00:03:56,260
+Personne ne va vers un humain.
+
+89
+00:03:56,310 --> 00:03:58,230
+Ça pourrait ressembler à un succès.
+
+90
+00:03:58,960 --> 00:04:00,370
+Il nous faut deux boîtes.
+
+91
+00:04:00,420 --> 00:04:02,620
+L'une contient les cas
+qui devraient changer.
+
+92
+00:04:02,670 --> 00:04:05,530
+L'autre contient les cas
+qui doivent rester pareils.
+
+93
+00:04:05,580 --> 00:04:08,770
+Ne vérifie que la première,
+et tu peux rater ce que tu as cassé.
+
+94
+00:04:08,820 --> 00:04:12,690
+Ne vérifie que la deuxième, et tu peux
+accepter un changement qui ne fait rien.
+
+95
+00:04:12,740 --> 00:04:13,810
+Idée cinq :
+
+96
+00:04:13,860 --> 00:04:15,580
+teste les deux boîtes.
+
+97
+00:04:16,680 --> 00:04:19,360
+Maintenant, la vraie correction,
+sur les deux boîtes.
+
+98
+00:04:19,410 --> 00:04:21,200
+Les cas qui doivent rester pareils :
+
+99
+00:04:21,250 --> 00:04:23,070
+toujours cinq sur cinq.
+
+100
+00:04:23,120 --> 00:04:26,720
+Les passagers difficiles :
+de zéro à deux sur cinq.
+
+101
+00:04:26,770 --> 00:04:27,750
+Deux seulement.
+
+102
+00:04:27,800 --> 00:04:30,780
+Un autre a eu une réponse,
+mais le relecteur l'a refusée.
+
+103
+00:04:30,830 --> 00:04:32,810
+Deux sont encore partis vers un humain.
+
+104
+00:04:32,860 --> 00:04:35,610
+La nouvelle ligne l'interdisait
+pour une simple dispute.
+
+105
+00:04:35,660 --> 00:04:39,120
+Un modèle peut lire une instruction,
+et ne pas la suivre pour autant.
+
+106
+00:04:40,110 --> 00:04:43,720
+Malgré tout, une boîte va mieux,
+et l'autre n'est pas pire.
+
+107
+00:04:43,770 --> 00:04:47,330
+Selon la règle de l'auteur,
+ça suffisait pour permettre un petit essai.
+
+108
+00:04:47,380 --> 00:04:50,640
+Une version réglée par une
+personne a obtenu quatre sur cinq.
+
+109
+00:04:50,690 --> 00:04:53,780
+Déroulons le papier,
+et lisons un de ces quatre cas.
+
+110
+00:04:53,830 --> 00:04:56,900
+Un passager est en colère contre
+les frais de changement de vol.
+
+111
+00:04:56,950 --> 00:04:59,660
+La réponse explique les
+remboursements, pas les frais.
+
+112
+00:04:59,710 --> 00:05:01,910
+Et le relecteur l'a jugée bonne.
+
+113
+00:05:04,440 --> 00:05:06,830
+Le livre dit que ce
+jugement est discutable.
+
+114
+00:05:06,880 --> 00:05:09,460
+On peut vérifier,
+car chaque mot a été gardé.
+
+115
+00:05:09,510 --> 00:05:13,060
+Un deuxième bureau peut donc aider,
+mais ce n'est pas une garantie.
+
+116
+00:05:14,560 --> 00:05:18,660
+Quelques limites. C'est un seul modèle,
+avec un essai par message.
+
+117
+00:05:18,710 --> 00:05:22,080
+La correction vient de ces cinq
+mêmes passagers difficiles.
+
+118
+00:05:22,130 --> 00:05:24,530
+On ne sait pas ce que ça
+donne avec des nouveaux.
+
+119
+00:05:24,580 --> 00:05:26,230
+Annuler a aussi ses limites.
+
+120
+00:05:26,280 --> 00:05:28,020
+Tu peux remettre une ancienne ligne.
+
+121
+00:05:28,070 --> 00:05:30,850
+Mais ça ne ramène pas
+l'argent déjà remboursé.
+
+122
+00:05:30,900 --> 00:05:32,710
+Et l'étagère n'existe pas vraiment.
+
+123
+00:05:32,760 --> 00:05:35,740
+Ce sont des habitudes de gens
+qui créent des systèmes d'IA.
+
+124
+00:05:35,790 --> 00:05:37,580
+Tu peux en adopter certaines aussi.
+
+125
+00:05:41,020 --> 00:05:43,690
+Remplissons l'étagère à
+nouveau, depuis zéro.
+
+126
+00:05:43,740 --> 00:05:46,590
+Un sommaire, pour que
+le bureau reste dégagé.
+
+127
+00:05:46,640 --> 00:05:50,500
+Un petit couteau, pour pouvoir
+retracer et annuler chaque changement.
+
+128
+00:05:50,550 --> 00:05:53,280
+Un rouleau de papier,
+pour ne pas perdre le passé.
+
+129
+00:05:53,330 --> 00:05:56,880
+Un deuxième bureau, pour que personne
+ne soit seul à vérifier son travail.
+
+130
+00:05:56,930 --> 00:06:01,020
+Et deux boîtes : ce qui devrait changer,
+et ce qui ne doit pas changer.
+
+131
+00:06:01,070 --> 00:06:03,170
+Les noms du livre sont sur les étiquettes.
+
+132
+00:06:07,550 --> 00:06:12,520
+Tu retrouveras ces idées quand une IA apprendra un
+savoir-faire, corrigera du code ou passera un test.
+
+133
+00:06:12,780 --> 00:06:14,420
+Une question, pour la route.
+
+134
+00:06:14,470 --> 00:06:17,540
+Tu demandes à une IA de
+corriger une phrase de ton CV.
+
+135
+00:06:17,590 --> 00:06:20,330
+Elle renvoie une page
+entièrement nouvelle, et dit :
+
+136
+00:06:20,380 --> 00:06:22,140
+c'est fait, bien mieux.
+
+137
+00:06:24,610 --> 00:06:28,290
+Lesquelles des cinq idées a-t-elle
+sautées ? Essaie d'en citer deux.
+
+138
+00:06:31,330 --> 00:06:35,180
+La prochaine fois : pourquoi des modèles
+malins échouent au vrai travail ?
+
+139
+00:06:35,230 --> 00:06:39,210
+Imagine quelqu'un de brillant,
+le premier jour, devant un bureau vide.

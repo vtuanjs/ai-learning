@@ -1,0 +1,669 @@
+1
+00:00:00,000 --> 00:00:04,770
+Di pelajaran ini, kita lihat apa yang
+sebenarnya diterima model sebelum menjawab.
+
+2
+00:00:04,930 --> 00:00:08,850
+Kita mulai dari kesalahan nyata,
+buatan model yang sangat kecil.
+
+3
+00:00:08,900 --> 00:00:11,260
+Lalu kita buka semua
+yang dikirim kepadanya,
+
+4
+00:00:11,310 --> 00:00:14,380
+satu per satu, dan beri
+nama tiap bagiannya.
+
+5
+00:00:14,430 --> 00:00:18,640
+Di akhir, satu kalimat ditambahkan,
+dan model yang sama mencoba lagi.
+
+6
+00:00:18,690 --> 00:00:20,910
+Kamu tidak perlu bisa coding.
+
+7
+00:00:21,210 --> 00:00:22,360
+Ini pertanyaannya.
+
+8
+00:00:22,410 --> 00:00:25,090
+Jam berapa dan bagaimana
+cuaca di Vancouver sekarang?
+
+9
+00:00:25,140 --> 00:00:27,650
+Itu kota di pesisir barat Kanada.
+
+10
+00:00:27,700 --> 00:00:31,830
+Ini percobaan nyata, dari file uji
+di balik buku yang diikuti seri ini:
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth, karya Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+Modelnya begitu kecil sampai bisa
+jalan di komputer penulisnya sendiri.
+
+13
+00:00:38,560 --> 00:00:39,840
+Jawabannya tampak bagus.
+
+14
+00:00:39,890 --> 00:00:44,280
+Cenderung cerah, sekitar delapan belas
+derajat, dan baru lewat pukul dua siang.
+
+15
+00:00:45,050 --> 00:00:48,250
+Tapi di Vancouver, saat itu
+baru lewat pukul sebelas pagi.
+
+16
+00:00:48,300 --> 00:00:50,790
+Jamnya meleset tiga jam.
+
+17
+00:00:51,550 --> 00:00:54,210
+Untuk tahu sebabnya,
+jangan mulai dari modelnya.
+
+18
+00:00:54,260 --> 00:00:56,340
+Mulai dari apa yang dia terima.
+
+19
+00:00:57,100 --> 00:00:58,660
+Burung beo ini adalah modelnya.
+
+20
+00:00:58,710 --> 00:01:00,330
+Meja adalah konteksnya:
+
+21
+00:01:00,380 --> 00:01:02,290
+semua yang bisa dia lihat saat ini.
+
+22
+00:01:02,340 --> 00:01:04,970
+Bengkel di sekelilingnya
+adalah software biasa.
+
+23
+00:01:05,090 --> 00:01:08,960
+Setiap kali bengkel menanyakan sesuatu
+ke si beo, itu satu panggilan.
+
+24
+00:01:09,010 --> 00:01:11,390
+Dan setiap panggilan
+mulai dengan meja kosong.
+
+25
+00:01:11,440 --> 00:01:14,300
+Jadi bengkel harus menata setumpuk kartu.
+
+26
+00:01:14,350 --> 00:01:16,820
+Paling bawah: instruksi dari pengembang.
+
+27
+00:01:16,870 --> 00:01:18,440
+Kamu asisten yang membantu.
+
+28
+00:01:18,490 --> 00:01:20,410
+Pakai alat untuk fakta terkini.
+
+29
+00:01:20,460 --> 00:01:22,780
+Kartu ini disebut system prompt.
+
+30
+00:01:22,830 --> 00:01:25,540
+Di atasnya: dua alat yang boleh dia minta.
+
+31
+00:01:25,590 --> 00:01:28,160
+Apa fungsi tiap alat,
+dan apa yang harus diisi.
+
+32
+00:01:29,150 --> 00:01:31,120
+Ini adalah definisi alat.
+
+33
+00:01:31,260 --> 00:01:32,770
+Lalu datang pertanyaanmu.
+
+34
+00:01:32,820 --> 00:01:34,360
+Baris terakhirnya tadi kulewati:
+
+35
+00:01:34,410 --> 00:01:35,870
+panggil kedua alat.
+
+36
+00:01:35,920 --> 00:01:37,790
+Ini adalah pesan pengguna.
+
+37
+00:01:37,840 --> 00:01:40,040
+Panggilan paling sederhana cuma dua kartu:
+
+38
+00:01:40,090 --> 00:01:41,800
+instruksi, dan sebuah pesan.
+
+39
+00:01:41,850 --> 00:01:44,560
+Yang ini butuh alat, jadi ada tiga.
+
+40
+00:01:44,610 --> 00:01:45,970
+Sekarang lihat ukurannya.
+
+41
+00:01:46,020 --> 00:01:50,050
+Di panggilan ini, pertanyaanmu kurang
+dari lima persen dari teksnya.
+
+42
+00:01:50,870 --> 00:01:52,780
+Sisanya dimasukkan oleh bengkel.
+
+43
+00:01:53,030 --> 00:01:55,750
+Si beo membaca tumpukan
+dari bawah ke atas.
+
+44
+00:01:56,190 --> 00:01:58,190
+Lalu dia menulis kartunya sendiri.
+
+45
+00:01:58,240 --> 00:01:59,430
+Belum berupa jawaban.
+
+46
+00:01:59,480 --> 00:02:03,040
+Dua permintaan: satu untuk
+jam, satu untuk suhu.
+
+47
+00:02:03,940 --> 00:02:06,470
+Apa pun tulisan model,
+permintaan atau jawaban,
+
+48
+00:02:06,520 --> 00:02:08,650
+disebut pesan asisten.
+
+49
+00:02:08,700 --> 00:02:10,320
+Si beo cuma bisa meminta.
+
+50
+00:02:10,370 --> 00:02:12,270
+Yang menjalankan alat adalah bengkel.
+
+51
+00:02:12,320 --> 00:02:16,150
+Kedua permintaan tak perlu saling
+menunggu, jadi dijalankan bersamaan.
+
+52
+00:02:16,200 --> 00:02:18,250
+Jam menjawab hampir seketika.
+
+53
+00:02:18,300 --> 00:02:20,460
+Cuaca butuh sekitar tiga detik.
+
+54
+00:02:20,510 --> 00:02:24,080
+Tiap balasan kembali sebagai
+kartu baru: hasil alat.
+
+55
+00:02:24,130 --> 00:02:27,760
+Banyak sistem memasang label yang
+sama pada permintaan dan hasilnya.
+
+56
+00:02:27,810 --> 00:02:31,800
+Kalau dua label tertukar, model akan
+diberi tahu bahwa jam adalah suhu.
+
+57
+00:02:32,440 --> 00:02:37,000
+Jadi, ada lima jenis kartu.
+System prompt. Definisi alat.
+
+58
+00:02:37,050 --> 00:02:40,600
+Pesan pengguna. Pesan asisten. Hasil alat.
+
+59
+00:02:40,940 --> 00:02:42,710
+Panggilan pertama selesai.
+
+60
+00:02:42,760 --> 00:02:44,610
+Si beo tak menyimpan apa pun darinya.
+
+61
+00:02:44,660 --> 00:02:46,310
+Mejanya kosong lagi.
+
+62
+00:02:46,360 --> 00:02:49,840
+Mungkin kamu kira bengkel cukup
+mengirim dua hasil baru itu.
+
+63
+00:02:49,890 --> 00:02:53,970
+Tapi dengan begitu si beo hanya melihat
+jam dan suhu, tanpa pertanyaan.
+
+64
+00:02:55,130 --> 00:02:58,000
+Jadi bengkel menata lagi seluruh tumpukan.
+
+65
+00:02:58,050 --> 00:03:01,470
+System prompt. Definisi alat. Pesanmu.
+
+66
+00:03:01,520 --> 00:03:03,090
+Permintaan si beo sendiri.
+
+67
+00:03:03,140 --> 00:03:05,390
+Dan di atasnya, kedua hasil.
+
+68
+00:03:05,440 --> 00:03:08,480
+Di pelajaran satu, kartu-kartu
+itu tampak tetap di meja.
+
+69
+00:03:08,530 --> 00:03:10,560
+Inilah yang sebenarnya terjadi.
+
+70
+00:03:10,610 --> 00:03:14,110
+Di percobaan ini, panggilan kedua
+diawali seluruh panggilan pertama,
+
+71
+00:03:14,160 --> 00:03:15,510
+huruf demi huruf.
+
+72
+00:03:16,400 --> 00:03:18,000
+Cuma bagian atas yang baru.
+
+73
+00:03:18,050 --> 00:03:20,470
+Si beo membaca semuanya,
+lalu menulis jawaban:
+
+74
+00:03:20,520 --> 00:03:22,760
+baru lewat pukul dua siang.
+
+75
+00:03:23,290 --> 00:03:26,790
+Ini semua kartunya lagi. Instruksi. Alat.
+
+76
+00:03:26,840 --> 00:03:29,620
+Pertanyaan. Permintaan. Hasil.
+
+77
+00:03:29,670 --> 00:03:33,470
+Kesalahannya bermula di salah
+satunya. Yang mana? Coba lihat.
+
+78
+00:03:38,310 --> 00:03:40,020
+Di kartu yang ditulis model.
+
+79
+00:03:40,070 --> 00:03:42,390
+Untuk cuaca, dia meminta Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+Untuk jam, dia meminta New York.
+
+81
+00:03:46,050 --> 00:03:47,360
+Jamnya bekerja benar.
+
+82
+00:03:47,410 --> 00:03:50,290
+Memang saat itu baru lewat
+pukul dua, di New York.
+
+83
+00:03:50,340 --> 00:03:52,390
+Kenapa New York? Kita tak bisa yakin.
+
+84
+00:03:52,440 --> 00:03:53,880
+Tapi lihat kartu alatnya.
+
+85
+00:03:53,930 --> 00:03:56,900
+Contoh pertama untuk alat
+jam adalah New York.
+
+86
+00:03:57,930 --> 00:03:59,640
+Dan ada kesempatan kedua.
+
+87
+00:03:59,690 --> 00:04:01,770
+Kartu hasilnya juga bilang New York.
+
+88
+00:04:01,820 --> 00:04:05,150
+Model membacanya, tapi tetap
+bilang ke pengguna: Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+Jadi, semua ada di meja bukan berarti
+model akan membacanya dengan baik.
+
+90
+00:04:10,160 --> 00:04:12,610
+Semua pemeriksaan otomatis penulis lolos.
+
+91
+00:04:12,660 --> 00:04:14,890
+Tak satu pun melihat
+kota mana yang diminta.
+
+92
+00:04:14,940 --> 00:04:17,130
+Penulis menemukannya secara manual.
+
+93
+00:04:17,760 --> 00:04:20,820
+Sekitar satu setengah menit kemudian,
+penulis mengulanginya.
+
+94
+00:04:20,870 --> 00:04:23,690
+Model sama, pertanyaan sama, alat sama.
+
+95
+00:04:23,740 --> 00:04:26,420
+Satu kalimat ditambahkan
+ke kartu paling bawah.
+
+96
+00:04:28,450 --> 00:04:29,080
+Intinya:
+
+97
+00:04:29,130 --> 00:04:33,330
+untuk jam di Vancouver,
+isi Vancouver, bukan kota lain.
+
+98
+00:04:34,010 --> 00:04:36,420
+Kali ini, permintaannya bilang Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+Jam menunjukkan pukul
+sebelas lewat sebelas.
+
+100
+00:04:38,800 --> 00:04:40,390
+Begitu juga jawabannya.
+
+101
+00:04:41,690 --> 00:04:43,550
+Model tak belajar apa pun di antaranya.
+
+102
+00:04:43,600 --> 00:04:45,840
+Dia cuma menerima tumpukan yang berbeda.
+
+103
+00:04:46,480 --> 00:04:49,540
+Dan model ini cuma satu file,
+sekitar setengah gigabita.
+
+104
+00:04:49,590 --> 00:04:54,300
+Setelah diberi tahu persis apa yang harus diisi,
+model sekecil itu pun menuntaskan tugasnya.
+
+105
+00:04:54,350 --> 00:04:57,580
+Dua peringatan. Kalimat itu
+cuma berlaku untuk Vancouver.
+
+106
+00:04:57,630 --> 00:05:01,650
+Dan masing-masing cuma sekali, jadi ini
+yang bisa terjadi, bukan seberapa sering.
+
+107
+00:05:02,510 --> 00:05:06,200
+Jadi, inilah siklus yang membuat agen
+terus bekerja, dilihat dari meja.
+
+108
+00:05:06,250 --> 00:05:07,850
+Tata seluruh tumpukan.
+
+109
+00:05:07,900 --> 00:05:09,730
+Model menulis satu kartu.
+
+110
+00:05:09,780 --> 00:05:11,460
+Kalau itu permintaan, jalankan.
+
+111
+00:05:11,510 --> 00:05:15,450
+Taruh permintaan dan hasilnya di atas,
+lalu tata lagi seluruh tumpukan.
+
+112
+00:05:15,500 --> 00:05:18,560
+Kalau itu jawaban,
+tanpa permintaan, berhenti.
+
+113
+00:05:19,950 --> 00:05:23,330
+Model bisa macet, dan terus
+meminta hal yang sama selamanya.
+
+114
+00:05:23,380 --> 00:05:25,310
+Jadi bengkel memasang batas.
+
+115
+00:05:25,360 --> 00:05:27,880
+Di contoh buku itu, delapan panggilan.
+
+116
+00:05:28,700 --> 00:05:32,350
+Sekarang kamu mengetik:
+bagaimana dengan Tokyo? Tiga kata.
+
+117
+00:05:32,400 --> 00:05:35,460
+Itu hanya masuk akal karena
+bengkel menyimpan kartu lama,
+
+118
+00:05:35,510 --> 00:05:37,900
+dan menatanya lagi semua di bawahnya.
+
+119
+00:05:38,100 --> 00:05:39,710
+Lihat bentuk tumpukannya.
+
+120
+00:05:39,760 --> 00:05:42,880
+Dalam satu obrolan, bagian
+bawah biasanya tetap sama:
+
+121
+00:05:42,930 --> 00:05:45,190
+system prompt dan definisi alat.
+
+122
+00:05:45,240 --> 00:05:47,930
+Sisanya bertambah, kartu demi kartu.
+
+123
+00:05:47,980 --> 00:05:51,540
+Kalau terlalu tinggi, bengkel bisa
+memendekkan kartu yang lebih lama.
+
+124
+00:05:51,590 --> 00:05:53,600
+Itu perlu pelajaran tersendiri.
+
+125
+00:05:53,890 --> 00:05:56,090
+Tentu saja, tidak ada kartu sungguhan.
+
+126
+00:05:56,140 --> 00:06:00,150
+Itu satu teks panjang, dengan
+tanda kecil di awal setiap bagian.
+
+127
+00:06:01,930 --> 00:06:04,360
+Dan bengkel memilih apa yang masuk.
+
+128
+00:06:04,410 --> 00:06:07,850
+Sebelum tiap kartu, model ini
+juga menuliskan pemikirannya.
+
+129
+00:06:07,900 --> 00:06:11,380
+Di percobaan ini, pemikiran itu
+tidak ikut di panggilan kedua.
+
+130
+00:06:12,040 --> 00:06:14,500
+Kini beberapa layanan bisa
+menyimpan obrolan lama,
+
+131
+00:06:14,550 --> 00:06:17,100
+jadi bengkel tak perlu mengirimnya lagi.
+
+132
+00:06:17,150 --> 00:06:19,910
+Tapi model tetap bekerja
+dari seluruh tumpukan.
+
+133
+00:06:19,960 --> 00:06:23,250
+Dan pengembang yang memakai
+layanan OpenAI tetap membayar
+
+134
+00:06:23,300 --> 00:06:27,210
+bagian lama itu di setiap panggilan,
+meski sering dengan harga lebih murah.
+
+135
+00:06:28,010 --> 00:06:31,410
+Ayo tata tumpukannya sekali
+lagi, dari meja kosong.
+
+136
+00:06:31,480 --> 00:06:34,340
+System prompt: apa yang
+diinginkan pengembang.
+
+137
+00:06:34,390 --> 00:06:37,120
+Definisi alat: apa yang boleh dia minta.
+
+138
+00:06:37,170 --> 00:06:39,560
+Pesan pengguna: apa yang kamu mau.
+
+139
+00:06:39,610 --> 00:06:42,290
+Pesan asisten: apa yang ditulis model.
+
+140
+00:06:42,340 --> 00:06:44,880
+Hasil alat: apa yang dikembalikan.
+
+141
+00:06:45,010 --> 00:06:47,370
+Setiap panggilan, seluruh tumpukan lagi.
+
+142
+00:06:47,420 --> 00:06:50,710
+Selain hasil pelatihannya,
+cuma itu yang dimiliki model.
+
+143
+00:06:50,760 --> 00:06:53,630
+Jadi, kalau agen berbuat
+aneh, tanyakan dulu:
+
+144
+00:06:53,680 --> 00:06:55,300
+apa isi tumpukannya?
+
+145
+00:06:56,390 --> 00:06:58,120
+Satu pertanyaan untuk kamu pikirkan.
+
+146
+00:06:58,170 --> 00:07:01,350
+Di awal obrolan panjang,
+kamu memberi asistenmu satu aturan.
+
+147
+00:07:01,400 --> 00:07:03,820
+Sejam kemudian, dia melanggarnya.
+
+148
+00:07:03,870 --> 00:07:05,770
+Apa yang akan kamu cek pertama?
+
+149
+00:07:08,840 --> 00:07:11,640
+Di video berikutnya,
+kita tetap di dasar tumpukan.
+
+150
+00:07:11,690 --> 00:07:16,060
+Misalkan satu baris di sana menunjukkan jam
+saat ini, jadi berubah di tiap panggilan.
+
+151
+00:07:16,110 --> 00:07:19,600
+Kenapa itu bisa membuat tiap panggilan
+lebih lambat dan lebih mahal?

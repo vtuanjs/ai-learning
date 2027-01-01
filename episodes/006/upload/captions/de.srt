@@ -1,0 +1,679 @@
+1
+00:00:00,000 --> 00:00:04,770
+In dieser Lektion sehen wir, was ein Modell
+wirklich bekommt, bevor es antwortet.
+
+2
+00:00:04,930 --> 00:00:08,850
+Wir beginnen mit einem echten Fehler,
+gemacht von einem sehr kleinen Modell.
+
+3
+00:00:08,900 --> 00:00:11,260
+Dann öffnen wir alles,
+was es bekommen hat,
+
+4
+00:00:11,310 --> 00:00:14,380
+Stück für Stück, und geben
+jedem Stück seinen Namen.
+
+5
+00:00:14,430 --> 00:00:18,640
+Am Ende kommt ein Satz dazu,
+und dasselbe Modell versucht es noch mal.
+
+6
+00:00:18,690 --> 00:00:20,910
+Programmieren musst du dafür nicht können.
+
+7
+00:00:21,210 --> 00:00:22,360
+Hier ist die Frage.
+
+8
+00:00:22,410 --> 00:00:25,090
+Wie spät ist es in Vancouver,
+und wie ist das Wetter?
+
+9
+00:00:25,140 --> 00:00:27,650
+Das ist eine Stadt an
+der Westküste Kanadas.
+
+10
+00:00:27,700 --> 00:00:31,830
+Das ist ein echter Lauf aus den
+Testdateien zum Buch hinter dieser Reihe:
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth von Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+Das Modell ist so klein, dass es auf
+dem eigenen Computer des Autors lief.
+
+13
+00:00:38,560 --> 00:00:39,840
+Die Antwort sah gut aus.
+
+14
+00:00:39,890 --> 00:00:44,280
+Überwiegend klar, etwa achtzehn Grad
+und kurz nach zwei Uhr nachmittags.
+
+15
+00:00:45,050 --> 00:00:48,250
+Aber in Vancouver war es kurz
+nach elf Uhr vormittags.
+
+16
+00:00:48,300 --> 00:00:50,790
+Die Uhrzeit lag drei Stunden daneben.
+
+17
+00:00:51,550 --> 00:00:54,210
+Um den Grund zu finden,
+beginnen wir nicht beim Modell.
+
+18
+00:00:54,260 --> 00:00:56,340
+Wir beginnen bei dem, was es bekam.
+
+19
+00:00:57,100 --> 00:00:58,660
+Dieser Papagei ist das Modell.
+
+20
+00:00:58,710 --> 00:01:00,330
+Der Tisch ist sein Kontext:
+
+21
+00:01:00,380 --> 00:01:02,290
+alles, was es gerade sehen kann.
+
+22
+00:01:02,340 --> 00:01:04,970
+Die Werkstatt drumherum
+ist normale Software.
+
+23
+00:01:05,090 --> 00:01:08,960
+Jedes Mal, wenn die Werkstatt den
+Papagei etwas fragt, ist das ein Aufruf.
+
+24
+00:01:09,010 --> 00:01:11,390
+Und jeder Aufruf beginnt
+mit einem leeren Tisch.
+
+25
+00:01:11,440 --> 00:01:14,300
+Also muss die Werkstatt einen
+Stapel Karten auslegen.
+
+26
+00:01:14,350 --> 00:01:16,820
+Ganz unten: Anweisungen vom Entwickler.
+
+27
+00:01:16,870 --> 00:01:18,440
+Du bist ein hilfreicher Assistent.
+
+28
+00:01:18,490 --> 00:01:20,410
+Nutze Tools für aktuelle Fakten.
+
+29
+00:01:20,460 --> 00:01:22,780
+Diese Karte heißt System-Prompt.
+
+30
+00:01:22,830 --> 00:01:25,540
+Darüber: die zwei Tools,
+die er anfordern darf.
+
+31
+00:01:25,590 --> 00:01:28,160
+Was jedes tut, und was man eintragen muss.
+
+32
+00:01:29,150 --> 00:01:31,120
+Das sind die Tool-Definitionen.
+
+33
+00:01:31,260 --> 00:01:32,770
+Dann kommt deine Frage.
+
+34
+00:01:32,820 --> 00:01:34,360
+Ihre letzte Zeile ließ ich weg:
+
+35
+00:01:34,410 --> 00:01:35,870
+Rufe beide Tools auf.
+
+36
+00:01:35,920 --> 00:01:37,790
+Das ist die User-Nachricht.
+
+37
+00:01:37,840 --> 00:01:40,040
+Der einfachste Aufruf hat nur zwei Karten:
+
+38
+00:01:40,090 --> 00:01:41,800
+Anweisungen und eine Nachricht.
+
+39
+00:01:41,850 --> 00:01:44,560
+Dieser braucht Tools, also hat er drei.
+
+40
+00:01:44,610 --> 00:01:45,970
+Schau jetzt auf die Größe.
+
+41
+00:01:46,020 --> 00:01:50,050
+In diesem Aufruf ist deine Frage
+weniger als fünf Prozent des Textes.
+
+42
+00:01:50,870 --> 00:01:52,780
+Den Rest hat die Werkstatt dazugelegt.
+
+43
+00:01:53,030 --> 00:01:55,750
+Der Papagei liest den
+Stapel von unten nach oben.
+
+44
+00:01:56,190 --> 00:01:58,190
+Dann schreibt er eine eigene Karte.
+
+45
+00:01:58,240 --> 00:01:59,430
+Noch keine Antwort.
+
+46
+00:01:59,480 --> 00:02:03,040
+Zwei Anfragen: eine nach der Uhrzeit,
+eine nach der Temperatur.
+
+47
+00:02:03,940 --> 00:02:06,470
+Was das Modell auch schreibt,
+Anfrage oder Antwort,
+
+48
+00:02:06,520 --> 00:02:08,650
+heißt Assistant-Nachricht.
+
+49
+00:02:08,700 --> 00:02:10,320
+Der Papagei kann nur fragen.
+
+50
+00:02:10,370 --> 00:02:12,270
+Die Werkstatt führt die Tools aus.
+
+51
+00:02:12,320 --> 00:02:16,150
+Keine Anfrage muss auf die andere warten,
+also laufen beide gleichzeitig.
+
+52
+00:02:16,200 --> 00:02:18,250
+Die Uhr antwortet fast sofort.
+
+53
+00:02:18,300 --> 00:02:20,460
+Das Wetter braucht etwa drei Sekunden.
+
+54
+00:02:20,510 --> 00:02:24,080
+Jede Antwort kommt als neue
+Karte zurück: ein Tool-Ergebnis.
+
+55
+00:02:24,130 --> 00:02:27,760
+Viele Systeme geben jeder Anfrage und
+ihrem Ergebnis das gleiche Etikett.
+
+56
+00:02:27,810 --> 00:02:31,800
+Vertauscht man zwei, bekäme das Modell
+die Uhrzeit als Temperatur gemeldet.
+
+57
+00:02:32,440 --> 00:02:37,000
+Also fünf Arten von Karten.
+System-Prompt. Tool-Definitionen.
+
+58
+00:02:37,050 --> 00:02:40,600
+User-Nachricht.
+Assistant-Nachricht. Tool-Ergebnis.
+
+59
+00:02:40,940 --> 00:02:42,710
+Jetzt ist der erste Aufruf vorbei.
+
+60
+00:02:42,760 --> 00:02:44,610
+Der Papagei behält nichts davon.
+
+61
+00:02:44,660 --> 00:02:46,310
+Der Tisch ist wieder leer.
+
+62
+00:02:46,360 --> 00:02:49,840
+Vielleicht denkst du, die Werkstatt
+schickt nur die zwei neuen Ergebnisse.
+
+63
+00:02:49,890 --> 00:02:53,970
+Doch dann sähe der Papagei Uhrzeit
+und Temperatur, aber keine Frage.
+
+64
+00:02:55,130 --> 00:02:58,000
+Also legt die Werkstatt
+den ganzen Stapel neu aus.
+
+65
+00:02:58,050 --> 00:03:01,470
+System-Prompt. Tool-Definitionen.
+Deine Nachricht.
+
+66
+00:03:01,520 --> 00:03:03,090
+Die Anfragen des Papageis.
+
+67
+00:03:03,140 --> 00:03:05,390
+Und obendrauf die zwei Ergebnisse.
+
+68
+00:03:05,440 --> 00:03:08,480
+In Lektion eins schienen die
+Karten auf dem Tisch zu bleiben.
+
+69
+00:03:08,530 --> 00:03:10,560
+In Wahrheit passierte das hier.
+
+70
+00:03:10,610 --> 00:03:14,110
+In diesem Lauf beginnt der zweite
+Aufruf mit dem ganzen ersten,
+
+71
+00:03:14,160 --> 00:03:15,510
+Buchstabe für Buchstabe.
+
+72
+00:03:16,400 --> 00:03:18,000
+Nur das Oberste ist neu.
+
+73
+00:03:18,050 --> 00:03:20,470
+Der Papagei liest alles
+und schreibt die Antwort:
+
+74
+00:03:20,520 --> 00:03:22,760
+kurz nach zwei Uhr nachmittags.
+
+75
+00:03:23,290 --> 00:03:26,790
+Hier sind noch mal alle Karten.
+Die Anweisungen. Die Tools.
+
+76
+00:03:26,840 --> 00:03:29,620
+Die Frage. Die Anfragen. Die Ergebnisse.
+
+77
+00:03:29,670 --> 00:03:33,470
+Auf einer davon begann der Fehler.
+Auf welcher? Schau mal.
+
+78
+00:03:38,310 --> 00:03:40,020
+Auf der, die das Modell schrieb.
+
+79
+00:03:40,070 --> 00:03:42,390
+Für das Wetter fragte es nach Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+Für die Uhrzeit fragte es nach New York.
+
+81
+00:03:46,050 --> 00:03:47,360
+Die Uhr tat ihren Job.
+
+82
+00:03:47,410 --> 00:03:50,290
+In New York war es
+wirklich kurz nach zwei.
+
+83
+00:03:50,340 --> 00:03:52,390
+Warum New York? Sicher
+wissen wir es nicht.
+
+84
+00:03:52,440 --> 00:03:53,880
+Aber schau auf die Tool-Karte.
+
+85
+00:03:53,930 --> 00:03:56,900
+Das erste Beispiel beim
+Uhrzeit-Tool ist New York.
+
+86
+00:03:57,930 --> 00:03:59,640
+Und es gab eine zweite Chance.
+
+87
+00:03:59,690 --> 00:04:01,770
+Auch auf der Ergebniskarte stand New York.
+
+88
+00:04:01,820 --> 00:04:05,150
+Das Modell las das und sagte
+dem Nutzer trotzdem: Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+Alles auf dem Tisch heißt also nicht,
+dass das Modell es gut liest.
+
+90
+00:04:10,160 --> 00:04:12,610
+Alle automatischen Tests
+des Autors bestand es.
+
+91
+00:04:12,660 --> 00:04:14,890
+Keiner prüfte,
+nach welcher Stadt es fragte.
+
+92
+00:04:14,940 --> 00:04:17,130
+Das fand der Autor von Hand heraus.
+
+93
+00:04:17,760 --> 00:04:20,820
+Etwa anderthalb Minuten später
+startete der Autor es noch mal.
+
+94
+00:04:20,870 --> 00:04:23,690
+Gleiches Modell, gleiche
+Frage, gleiche Tools.
+
+95
+00:04:23,740 --> 00:04:26,420
+Auf die unterste Karte kam ein Satz dazu.
+
+96
+00:04:28,450 --> 00:04:29,080
+Kurz:
+
+97
+00:04:29,130 --> 00:04:33,330
+Für die Uhrzeit in Vancouver trage
+Vancouver ein, keine andere Stadt.
+
+98
+00:04:34,010 --> 00:04:36,420
+Diesmal steht in der Anfrage Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+Die Uhr sagt elf Minuten nach elf.
+
+100
+00:04:38,800 --> 00:04:40,390
+Und die Antwort auch.
+
+101
+00:04:41,690 --> 00:04:43,550
+Dazwischen hat es nichts gelernt.
+
+102
+00:04:43,600 --> 00:04:45,840
+Es bekam nur einen anderen Stapel.
+
+103
+00:04:46,480 --> 00:04:49,540
+Und dieses Modell ist eine Datei,
+etwa ein halbes Gigabyte.
+
+104
+00:04:49,590 --> 00:04:54,300
+Als klar war, was einzutragen ist, schaffte
+selbst so ein kleines Modell die ganze Aufgabe.
+
+105
+00:04:54,350 --> 00:04:57,580
+Zwei Warnungen. Dieser Satz
+deckt nur Vancouver ab.
+
+106
+00:04:57,630 --> 00:05:01,650
+Und bei je einem Lauf zeigt das,
+was passieren kann, nicht wie oft.
+
+107
+00:05:02,510 --> 00:05:06,200
+Hier also die Schleife, die einen
+Agenten antreibt, vom Tisch aus gesehen.
+
+108
+00:05:06,250 --> 00:05:07,850
+Den ganzen Stapel auslegen.
+
+109
+00:05:07,900 --> 00:05:09,730
+Das Modell schreibt eine Karte.
+
+110
+00:05:09,780 --> 00:05:11,460
+Ist es eine Anfrage: ausführen.
+
+111
+00:05:11,510 --> 00:05:15,450
+Anfrage und Ergebnisse obendrauf legen,
+dann den ganzen Stapel neu auslegen.
+
+112
+00:05:15,500 --> 00:05:18,560
+Ist es eine Antwort
+ohne Anfrage: aufhören.
+
+113
+00:05:19,950 --> 00:05:23,330
+Ein Modell kann hängen bleiben
+und ewig dasselbe anfordern.
+
+114
+00:05:23,380 --> 00:05:25,310
+Also setzt die Werkstatt eine Grenze.
+
+115
+00:05:25,360 --> 00:05:27,880
+Im Beispiel aus dem Buch: acht Aufrufe.
+
+116
+00:05:28,700 --> 00:05:32,350
+Jetzt tippst du:
+Und in Tokio? Drei Wörter.
+
+117
+00:05:32,400 --> 00:05:35,460
+Die ergeben nur Sinn, weil die
+Werkstatt die alten Karten aufhob
+
+118
+00:05:35,510 --> 00:05:37,900
+und sie alle wieder darunterlegt.
+
+119
+00:05:38,100 --> 00:05:39,710
+Schau auf die Form des Stapels.
+
+120
+00:05:39,760 --> 00:05:42,880
+Innerhalb eines Chats bleibt
+der untere Teil meist gleich:
+
+121
+00:05:42,930 --> 00:05:45,190
+System-Prompt und Tool-Definitionen.
+
+122
+00:05:45,240 --> 00:05:47,930
+Der Rest wächst, Karte für Karte.
+
+123
+00:05:47,980 --> 00:05:51,540
+Wird er zu hoch, kürzt die Werkstatt
+vielleicht die älteren Karten.
+
+124
+00:05:51,590 --> 00:05:53,600
+Das ist eine eigene Lektion.
+
+125
+00:05:53,890 --> 00:05:56,090
+Natürlich gibt es keine echten Karten.
+
+126
+00:05:56,140 --> 00:06:00,150
+Es ist ein langer Text, mit kleinen
+Markierungen, wo jeder Teil beginnt.
+
+127
+00:06:01,930 --> 00:06:04,360
+Und die Werkstatt wählt, was hineinkommt.
+
+128
+00:06:04,410 --> 00:06:07,850
+Vor jeder Karte schrieb dieses
+Modell auch einige Gedanken auf.
+
+129
+00:06:07,900 --> 00:06:11,380
+In diesem Lauf fehlten diese
+Gedanken im zweiten Aufruf.
+
+130
+00:06:12,040 --> 00:06:14,500
+Manche Dienste können alte
+Gespräche jetzt behalten,
+
+131
+00:06:14,550 --> 00:06:17,100
+sodass die Werkstatt sie
+nicht neu schicken muss.
+
+132
+00:06:17,150 --> 00:06:19,910
+Aber das Modell arbeitet
+trotzdem mit dem ganzen Stapel.
+
+133
+00:06:19,960 --> 00:06:23,250
+Und wer auf dem Dienst von
+OpenAI aufbaut, zahlt trotzdem
+
+134
+00:06:23,300 --> 00:06:27,210
+bei jedem Aufruf für diesen alten Teil,
+wenn auch oft zu einem niedrigeren Preis.
+
+135
+00:06:28,010 --> 00:06:31,410
+Legen wir den Stapel noch einmal
+aus, vom leeren Tisch an.
+
+136
+00:06:31,480 --> 00:06:34,340
+Der System-Prompt:
+was der Entwickler will.
+
+137
+00:06:34,390 --> 00:06:37,120
+Die Tool-Definitionen:
+was es anfordern darf.
+
+138
+00:06:37,170 --> 00:06:39,560
+Die User-Nachricht: was du willst.
+
+139
+00:06:39,610 --> 00:06:42,290
+Die Assistant-Nachrichten:
+was das Modell schrieb.
+
+140
+00:06:42,340 --> 00:06:44,880
+Die Tool-Ergebnisse: was zurückkam.
+
+141
+00:06:45,010 --> 00:06:47,370
+Bei jedem Aufruf wieder der ganze Stapel.
+
+142
+00:06:47,420 --> 00:06:50,710
+Außer seinem Training ist das
+alles, was das Modell hat.
+
+143
+00:06:50,760 --> 00:06:53,630
+Macht ein Agent also etwas
+Seltsames, frag zuerst:
+
+144
+00:06:53,680 --> 00:06:55,300
+Was lag im Stapel?
+
+145
+00:06:56,390 --> 00:06:58,120
+Eine Frage zum Mitnehmen:
+
+146
+00:06:58,170 --> 00:07:01,350
+Am Anfang eines langen Chats gibst
+du dem Assistenten eine Regel.
+
+147
+00:07:01,400 --> 00:07:03,820
+Eine Stunde später bricht er sie.
+
+148
+00:07:03,870 --> 00:07:05,770
+Was würdest du zuerst prüfen?
+
+149
+00:07:08,840 --> 00:07:11,640
+Nächstes Mal bleiben wir
+ganz unten im Stapel.
+
+150
+00:07:11,690 --> 00:07:16,060
+Angenommen, eine Zeile dort zeigt die
+Uhrzeit und ändert sich bei jedem Aufruf.
+
+151
+00:07:16,110 --> 00:07:19,600
+Warum kann das jeden Aufruf
+langsamer und teurer machen?

@@ -1,0 +1,790 @@
+1
+00:00:00,000 --> 00:00:02,920
+Trong bài này, ta xem một dòng chữ nhỏ
+
+2
+00:00:02,970 --> 00:00:06,620
+có thể làm một AI Agent
+chậm hơn và tốn tiền hơn.
+
+3
+00:00:06,760 --> 00:00:09,880
+Việc của nó chỉ là cho Agent biết mấy giờ.
+
+4
+00:00:09,930 --> 00:00:14,660
+Đầu tiên, ta xem model đọc thế nào, và phần
+nào của việc đọc có thể cất lại để dùng tiếp.
+
+5
+00:00:14,710 --> 00:00:18,940
+Rồi ta đổi đúng dòng đó,
+và xem mất đi bao nhiêu.
+
+6
+00:00:18,990 --> 00:00:20,970
+Sau đó là một thử nghiệm thật.
+
+7
+00:00:21,020 --> 00:00:23,020
+Bạn sẽ được đoán kết quả.
+
+8
+00:00:23,540 --> 00:00:26,620
+Một cửa hàng có AI Agent trả lời khách.
+
+9
+00:00:26,670 --> 00:00:28,140
+Con vẹt là model.
+
+10
+00:00:28,190 --> 00:00:31,770
+Ngoài những gì học được lúc huấn luyện,
+nó chỉ có những tấm thẻ trên bàn.
+
+11
+00:00:31,820 --> 00:00:33,740
+Dưới cùng là nội quy của cửa hàng:
+
+12
+00:00:33,790 --> 00:00:35,910
+có người trực hỗ trợ từ
+chín giờ tới năm giờ.
+
+13
+00:00:35,960 --> 00:00:37,640
+Rồi tới danh sách tool.
+
+14
+00:00:37,690 --> 00:00:39,250
+Trên cùng, một khách hỏi:
+
+15
+00:00:39,300 --> 00:00:41,330
+giờ tôi nói chuyện với ai được không?
+
+16
+00:00:41,390 --> 00:00:43,810
+Muốn trả lời thì con
+vẹt phải biết mấy giờ.
+
+17
+00:00:43,860 --> 00:00:47,090
+Nên lập trình viên luồn thêm
+một thẻ xuống dưới chồng.
+
+18
+00:00:47,140 --> 00:00:49,470
+Bây giờ là hai giờ năm phút.
+
+19
+00:00:49,580 --> 00:00:53,090
+Mỗi lần Agent cần tới model,
+cả chồng thẻ lại được đưa vào.
+
+20
+00:00:53,140 --> 00:00:54,670
+Đó là một lần gọi.
+
+21
+00:00:54,720 --> 00:00:57,340
+Và ở lần gọi nào, thẻ đồng hồ cũng mới.
+
+22
+00:00:57,390 --> 00:01:00,600
+Một thẻ thay đổi. Ba thẻ
+nằm trên nó giữ nguyên.
+
+23
+00:01:00,650 --> 00:01:02,990
+Vậy phải làm lại bao nhiêu việc?
+
+24
+00:01:04,250 --> 00:01:06,270
+Con vẹt đọc từ dưới lên.
+
+25
+00:01:06,320 --> 00:01:09,270
+Đọc mỗi thẻ, nó nặn một
+mẩu ghi nhỏ bằng đất sét.
+
+26
+00:01:09,400 --> 00:01:10,630
+Đầu tiên là đồng hồ.
+
+27
+00:01:10,680 --> 00:01:13,330
+Mẩu ghi viết: đang là hai giờ năm phút.
+
+28
+00:01:13,390 --> 00:01:16,560
+Tiếp theo là nội quy:
+mở từ chín giờ tới năm giờ.
+
+29
+00:01:16,610 --> 00:01:19,890
+Con vẹt nhìn xuống đồng hồ,
+rồi ghép hai điều lại.
+
+30
+00:01:19,940 --> 00:01:22,550
+Mẩu ghi này viết: đang mở cửa.
+
+31
+00:01:22,620 --> 00:01:23,940
+Nhìn lại mẩu ghi đó.
+
+32
+00:01:23,990 --> 00:01:27,950
+Nó là của thẻ nội quy, nhưng
+giờ giấc đã nằm sẵn bên trong.
+
+33
+00:01:28,640 --> 00:01:32,350
+Rồi tới câu hỏi. Con vẹt nhìn
+lại mọi mẩu ghi bên dưới.
+
+34
+00:01:32,400 --> 00:01:35,880
+Nó lấy nhiều từ nội quy,
+và chỉ một ít từ các mẩu khác.
+
+35
+00:01:35,940 --> 00:01:38,550
+Việc nhìn lại này gọi là
+attention, tức sự chú ý.
+
+36
+00:01:38,750 --> 00:01:40,600
+Mỗi mẩu ghi có hai nửa.
+
+37
+00:01:40,650 --> 00:01:43,620
+Key cho biết mẩu này nói
+về gì, để tìm ra nó.
+
+38
+00:01:43,670 --> 00:01:46,200
+Value là thứ lấy được từ nó.
+
+39
+00:01:46,250 --> 00:01:49,910
+Vậy mẩu ghi nào cũng được làm ra trong
+lúc nhìn xuống. Không bao giờ nhìn lên.
+
+40
+00:01:50,550 --> 00:01:52,220
+Làm mẩu ghi thì tốn công.
+
+41
+00:01:52,270 --> 00:01:55,460
+Nên dịch vụ chạy model cất
+chúng lại, trong một cái khay.
+
+42
+00:01:55,540 --> 00:01:58,310
+Trước hết, cái khay có ích
+ngay trong một câu trả lời.
+
+43
+00:01:58,360 --> 00:02:01,780
+Con vẹt đọc và viết từng
+mẩu chữ nhỏ, gọi là token.
+
+44
+00:02:01,830 --> 00:02:05,480
+Với mỗi mẩu mới viết ra,
+nó nhìn lại tất cả mẩu ghi.
+
+45
+00:02:05,530 --> 00:02:09,240
+Không có khay, cứ mỗi mẩu chữ nó
+lại phải làm lại toàn bộ mẩu ghi.
+
+46
+00:02:09,290 --> 00:02:12,590
+Có khay, mỗi lần nó chỉ làm thêm một mẩu.
+
+47
+00:02:12,640 --> 00:02:14,780
+Các key và value, cất trong một cái khay.
+
+48
+00:02:14,830 --> 00:02:16,810
+Đó là KV cache.
+
+49
+00:02:20,000 --> 00:02:22,240
+Cái khay còn có thể giúp ở lần gọi sau.
+
+50
+00:02:22,290 --> 00:02:24,020
+Cả chồng thẻ lại được gửi tới.
+
+51
+00:02:24,070 --> 00:02:27,970
+Nhưng nếu các thẻ giống hệt lần trước,
+mẩu ghi cũ có thể được cài lại.
+
+52
+00:02:28,020 --> 00:02:30,800
+Chỉ các thẻ mới ở trên
+cùng cần mẩu ghi mới.
+
+53
+00:02:30,850 --> 00:02:33,350
+Cách này thường được
+gọi là prompt caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+Cái khay không phải là trí nhớ.
+
+55
+00:02:35,120 --> 00:02:37,200
+Con vẹt vẫn nhận đủ mọi thẻ.
+
+56
+00:02:37,250 --> 00:02:39,920
+Nó chỉ khỏi làm lại phần việc đã làm rồi.
+
+57
+00:02:40,240 --> 00:02:41,400
+Quay lại cửa hàng của ta.
+
+58
+00:02:41,450 --> 00:02:44,430
+Một phút sau, cả chồng
+thẻ lại được đưa vào.
+
+59
+00:02:44,480 --> 00:02:48,790
+Đồng hồ giờ ghi hai giờ sáu phút,
+nên mẩu ghi cũ của nó phải bỏ.
+
+60
+00:02:48,870 --> 00:02:51,690
+Nhưng mẩu ghi của nội quy được
+làm ra khi nhìn đồng hồ cũ.
+
+61
+00:02:51,740 --> 00:02:53,410
+Nên nó cũng phải bỏ.
+
+62
+00:02:53,460 --> 00:02:55,360
+Danh sách tool. Câu hỏi.
+
+63
+00:02:55,410 --> 00:02:58,920
+Mẩu ghi nào nằm trên đồng hồ cũng được
+làm ra khi giờ cũ còn ở bên dưới.
+
+64
+00:02:58,970 --> 00:03:00,260
+Bỏ hết.
+
+65
+00:03:00,310 --> 00:03:01,250
+Nhưng khoan.
+
+66
+00:03:01,550 --> 00:03:03,950
+Hai giờ sáu phút thì cửa hàng vẫn mở.
+
+67
+00:03:04,000 --> 00:03:05,750
+Mẩu ghi đó vẫn đúng mà.
+
+68
+00:03:05,800 --> 00:03:07,610
+Đúng. Nhưng không có gì kiểm tra điều đó.
+
+69
+00:03:07,660 --> 00:03:11,110
+Và lúc năm giờ một phút,
+chính mẩu ghi ấy sẽ sai.
+
+70
+00:03:11,960 --> 00:03:14,040
+Nên quy tắc rất chặt.
+
+71
+00:03:14,820 --> 00:03:17,330
+Bên dưới chỗ khác nhau đầu
+tiên, mẩu ghi được giữ.
+
+72
+00:03:17,380 --> 00:03:19,910
+Từ chỗ đó trở lên, làm lại hết.
+
+73
+00:03:20,810 --> 00:03:23,730
+Và chưa làm xong thì chưa
+viết được câu trả lời.
+
+74
+00:03:23,780 --> 00:03:26,490
+Vì vậy một dòng có thể tốn đến thế.
+
+75
+00:03:26,540 --> 00:03:27,890
+Bạn không trả tiền cho dòng đó.
+
+76
+00:03:27,940 --> 00:03:30,650
+Bạn trả tiền cho mọi thứ xếp trên nó.
+
+77
+00:03:31,400 --> 00:03:33,240
+Và chỗ khác nhau có thể rất nhỏ.
+
+78
+00:03:33,290 --> 00:03:37,720
+Các thẻ được nối thành một dải chữ
+dài, luôn theo cùng một khuôn.
+
+79
+00:03:37,770 --> 00:03:40,220
+Chỉ một dấu cách thừa cũng có thể là đủ.
+
+80
+00:03:42,120 --> 00:03:45,400
+Giờ tới một thử nghiệm thật, lấy từ
+cuốn sách làm nền cho loạt bài này:
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth, của Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+Model là Kimi K2.6. Việc thì nhỏ:
+
+83
+00:03:52,210 --> 00:03:54,810
+tìm các file code trong
+một thư mục, đọc hai file,
+
+84
+00:03:54,860 --> 00:03:57,200
+rồi tóm tắt trong ba câu.
+
+85
+00:03:57,330 --> 00:04:00,440
+Ở bản một, phần dưới không bao giờ đổi.
+
+86
+00:04:00,490 --> 00:04:02,830
+Việc xong sau ba lần gọi. Dịch vụ báo là
+
+87
+00:04:02,880 --> 00:04:06,880
+mẩu ghi đã cất được dùng lại cho
+bảy trăm sáu mươi tám token.
+
+88
+00:04:06,930 --> 00:04:09,350
+Phần chữ còn lại chủ yếu là hai file.
+
+89
+00:04:09,400 --> 00:04:11,610
+Chúng chỉ tới ở lần gọi cuối.
+
+90
+00:04:11,840 --> 00:04:14,240
+Bản hai có đúng ba tool đó.
+
+91
+00:04:14,290 --> 00:04:16,050
+Cùng tên, cùng chữ.
+
+92
+00:04:16,100 --> 00:04:19,140
+Nhưng trước mỗi lần gọi,
+thứ tự của chúng bị xáo lại.
+
+93
+00:04:19,190 --> 00:04:22,760
+Theo khuôn của model này,
+danh sách tool nằm dưới cùng.
+
+94
+00:04:22,810 --> 00:04:25,160
+Vậy con số bảy trăm sáu
+mươi tám sẽ ra sao?
+
+95
+00:04:25,210 --> 00:04:28,170
+Nó giảm một chút, hay giảm
+nhiều? Bạn đoán thử nhé.
+
+96
+00:04:30,770 --> 00:04:32,990
+Hai trăm năm mươi sáu.
+
+97
+00:04:33,460 --> 00:04:35,110
+Chỉ còn một phần ba.
+
+98
+00:04:35,160 --> 00:04:37,210
+Với bạn thì vẫn là bộ đồ nghề đó.
+
+99
+00:04:37,260 --> 00:04:39,520
+Với cái khay thì đây
+là một chồng thẻ khác.
+
+100
+00:04:39,570 --> 00:04:42,200
+Sao không về không?
+File kết quả không ghi.
+
+101
+00:04:42,250 --> 00:04:45,870
+Nhưng chỉ có ba tool, nên có
+thể một thứ tự cũ đã lặp lại.
+
+102
+00:04:45,920 --> 00:04:49,140
+Một bản khác có cái đồng hồ,
+nằm trên danh sách tool và nội quy.
+
+103
+00:04:49,190 --> 00:04:51,620
+Tổng của nó ra bằng đúng bản một.
+
+104
+00:04:51,670 --> 00:04:54,330
+Nhưng con số đó không cho biết
+đồng hồ có hại hay không.
+
+105
+00:04:54,380 --> 00:04:56,910
+Bản đồng hồ chạy ngay sau bản một.
+
+106
+00:04:56,960 --> 00:04:58,720
+Nên có thể nó được giúp thêm:
+
+107
+00:04:58,770 --> 00:05:01,440
+những mẩu ghi mà bản
+một để lại trong khay.
+
+108
+00:05:01,490 --> 00:05:03,630
+Con số tụt của bản hai
+cũng có điểm phải để ý.
+
+109
+00:05:03,680 --> 00:05:06,450
+Ở bản một, thẻ ghi việc nằm yên bên dưới.
+
+110
+00:05:06,500 --> 00:05:09,720
+Ở hai bản kia, trước mỗi lần gọi
+nó lại được đặt lên trên cùng.
+
+111
+00:05:09,770 --> 00:05:12,570
+Vậy con số tụt có thể
+không chỉ do đảo tool.
+
+112
+00:05:12,620 --> 00:05:14,760
+Và mỗi bản chỉ chạy một lần.
+
+113
+00:05:14,810 --> 00:05:17,570
+Các con số này là ví dụ,
+không phải quy luật.
+
+114
+00:05:18,090 --> 00:05:20,080
+Giờ hãy hình dung một việc dài.
+
+115
+00:05:20,130 --> 00:05:24,430
+Năm mươi lần gọi, kết quả nối tiếp kết quả,
+xếp hết lên trên một cái đồng hồ.
+
+116
+00:05:24,480 --> 00:05:27,460
+Lần gọi nào cũng phải làm lại
+toàn bộ mẩu ghi của chúng.
+
+117
+00:05:27,510 --> 00:05:29,390
+Vậy đừng chỉ hỏi cái gì thay đổi.
+
+118
+00:05:29,440 --> 00:05:31,630
+Hãy hỏi có bao nhiêu thứ nằm trên nó.
+
+119
+00:05:32,450 --> 00:05:35,860
+Giờ tới tiền đọc chồng thẻ,
+tính theo tháng mười hai năm 2026.
+
+120
+00:05:35,910 --> 00:05:38,400
+Tiền viết câu trả lời thì tính riêng.
+
+121
+00:05:38,450 --> 00:05:43,760
+Với nhiều model Claude, dùng lại mẩu ghi
+đã cất chỉ tốn một phần mười giá thường.
+
+122
+00:05:43,810 --> 00:05:47,030
+Nhưng lần đầu cất chúng thì tốn
+hơn giá thường một phần tư.
+
+123
+00:05:47,080 --> 00:05:49,890
+Giả sử bạn gửi cùng một chồng
+thẻ mười lần liên tiếp.
+
+124
+00:05:49,940 --> 00:05:54,250
+Nếu phần dưới không đổi, bạn trả tiền
+cho khoảng hai chồng, không phải mười.
+
+125
+00:05:54,890 --> 00:05:56,500
+Có cái đồng hồ dưới cùng,
+
+126
+00:05:56,550 --> 00:06:00,100
+lần nào bạn cũng cất mẩu ghi mới,
+mà không bao giờ được dùng lại.
+
+127
+00:06:00,150 --> 00:06:02,750
+Tính ra là mười hai chồng rưỡi.
+
+128
+00:06:03,720 --> 00:06:06,650
+Nhiều hơn cả khi không
+cất gì giữa các lần gọi.
+
+129
+00:06:06,700 --> 00:06:09,420
+Các model mới hơn của OpenAI
+cũng tính tiền tương tự.
+
+130
+00:06:09,720 --> 00:06:10,680
+Vậy có ba thói quen.
+
+131
+00:06:10,730 --> 00:06:12,430
+Một: đóng băng phần dưới.
+
+132
+00:06:12,480 --> 00:06:15,950
+Nội quy và tool giữ nguyên
+từng chữ, nguyên thứ tự.
+
+133
+00:06:16,000 --> 00:06:18,680
+Hai: thứ gì hay đổi thì đặt lên trên.
+
+134
+00:06:18,730 --> 00:06:20,790
+Giờ, số dư, số lần đếm:
+
+135
+00:06:20,840 --> 00:06:22,980
+mỗi lần cập nhật là một thẻ mới.
+
+136
+00:06:23,030 --> 00:06:25,260
+Còn thẻ đồng hồ cũ? Cứ để yên đó.
+
+137
+00:06:25,310 --> 00:06:29,730
+Thẻ mới ghi rõ nó đúng vào lúc nào,
+để con vẹt phân biệt được phải dùng thẻ nào.
+
+138
+00:06:29,780 --> 00:06:30,490
+Ba:
+
+139
+00:06:30,540 --> 00:06:34,180
+giữ đúng khuôn chuẩn,
+và dán đúng nhãn cho từng thẻ.
+
+140
+00:06:34,230 --> 00:06:36,360
+Nhãn không chỉ quan trọng với cái khay.
+
+141
+00:06:36,410 --> 00:06:40,490
+Ghi chú của chính model, tức phần suy nghĩ của nó,
+cũng có thể là những tấm thẻ trên bàn.
+
+142
+00:06:40,540 --> 00:06:43,890
+Ở một số model, có câu hỏi
+mới thì ghi chú cũ bị dọn đi.
+
+143
+00:06:43,940 --> 00:06:47,120
+Nên nếu kết quả tool bị dán nhầm
+nhãn thành tin nhắn người dùng,
+
+144
+00:06:47,170 --> 00:06:50,290
+con vẹt có thể mất các ghi chú
+đó ngay giữa chừng công việc.
+
+145
+00:06:50,340 --> 00:06:54,190
+Và với một số model Claude mới,
+ghi chú bị buộc vào mọi thứ nằm dưới nó.
+
+146
+00:06:54,240 --> 00:06:57,480
+Đổi phần dưới, và lần gọi
+sau có thể hỏng vì báo lỗi.
+
+147
+00:06:57,730 --> 00:07:01,390
+Trong hệ thống lớn, nhiều cuộc trò chuyện
+có thể dùng chung các thẻ dưới đáy.
+
+148
+00:07:01,440 --> 00:07:05,230
+Nhưng đặt ba thiết lập vào đó,
+như ngôn ngữ, mỗi cái hai lựa chọn,
+
+149
+00:07:05,280 --> 00:07:07,850
+thì có thể ra tám chồng thẻ khác nhau.
+
+150
+00:07:08,540 --> 00:07:10,670
+Nên các thiết lập đó
+cũng hãy dời lên trên.
+
+151
+00:07:10,720 --> 00:07:12,610
+Còn nếu vẫn có gì đó làm hỏng chồng thẻ?
+
+152
+00:07:12,660 --> 00:07:17,380
+Giờ đã có một dịch vụ so được hai lần
+gọi, và gọi tên thứ đầu tiên bị đổi.
+
+153
+00:07:18,270 --> 00:07:20,350
+Giờ tới chỗ đất sét chưa nói hết.
+
+154
+00:07:20,400 --> 00:07:22,520
+Mẩu ghi thật không có chữ nào.
+
+155
+00:07:22,570 --> 00:07:27,180
+Chúng là những dãy số dài, làm cho
+từng token chứ không phải từng thẻ.
+
+156
+00:07:27,230 --> 00:07:29,760
+Có khay không có nghĩa là
+chồng thẻ dài thì miễn phí.
+
+157
+00:07:29,810 --> 00:07:33,090
+Token mới nào cũng vẫn phải
+nhìn lại tất cả mẩu ghi.
+
+158
+00:07:33,140 --> 00:07:37,890
+Mẩu ghi chỉ được giữ một thời gian, và chồng
+thẻ quá ngắn thì có thể không được cất gì.
+
+159
+00:07:37,940 --> 00:07:39,890
+Và rẻ không phải là mục đích.
+
+160
+00:07:39,940 --> 00:07:42,850
+Vứt bớt thẻ cũ thì chồng thẻ ngắn lại.
+
+161
+00:07:42,900 --> 00:07:45,860
+Nhưng con vẹt có thể mất
+một điều nó còn cần.
+
+162
+00:07:46,200 --> 00:07:48,200
+Thêm một lần nữa, từ mặt bàn trống.
+
+163
+00:07:48,250 --> 00:07:50,080
+Con vẹt đọc từ dưới lên.
+
+164
+00:07:50,130 --> 00:07:54,190
+Thẻ nào cũng có một mẩu ghi,
+làm ra trong lúc nhìn mọi thứ bên dưới.
+
+165
+00:07:54,280 --> 00:07:55,810
+Mẩu ghi được cất lại.
+
+166
+00:07:55,860 --> 00:07:58,730
+Lần gọi sau, thẻ nào như
+cũ thì dùng mẩu ghi cũ.
+
+167
+00:07:58,780 --> 00:08:00,510
+Chỉ phần trên cùng là mới.
+
+168
+00:08:00,560 --> 00:08:04,630
+Đổi một thẻ, thì mọi mẩu ghi
+từ đó trở lên phải làm lại.
+
+169
+00:08:04,680 --> 00:08:08,210
+Vậy hãy giữ yên phần dưới,
+và đặt đồng hồ lên trên cùng.
+
+170
+00:08:09,190 --> 00:08:11,100
+Một câu hỏi để bạn mang theo.
+
+171
+00:08:11,150 --> 00:08:13,860
+Agent còn cần biết tiền trong
+tài khoản mua hàng của khách,
+
+172
+00:08:13,910 --> 00:08:16,380
+một con số thay đổi ngay
+trong lúc trò chuyện.
+
+173
+00:08:16,430 --> 00:08:18,060
+Bạn đặt thẻ đó ở đâu?
+
+174
+00:08:18,110 --> 00:08:21,360
+Khi con số đổi, thẻ cũ thì sao?
+
+175
+00:08:24,250 --> 00:08:27,250
+Lần tới, ta cầm lên chính
+tấm thẻ vừa đóng băng.
+
+176
+00:08:27,300 --> 00:08:30,760
+Viết nội quy thế nào để một
+AI thật sự làm theo được?

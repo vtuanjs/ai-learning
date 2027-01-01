@@ -1,0 +1,93 @@
+1
+00:00:00,190 --> 00:00:03,360
+All five were sent to a human,
+with no explanation.
+
+2
+00:00:03,410 --> 00:00:05,530
+In this test, that's a failure.
+
+3
+00:00:05,800 --> 00:00:08,470
+An angry passenger wants a full refund.
+
+4
+00:00:08,590 --> 00:00:10,280
+The rule lands on the desk:
+
+5
+00:00:10,330 --> 00:00:14,460
+no refund, but if you haven't flown,
+you can get some taxes back.
+
+6
+00:00:14,580 --> 00:00:16,310
+So the answer is right there.
+
+7
+00:00:16,360 --> 00:00:18,870
+But the parrot sends the
+passenger to a human.
+
+8
+00:00:19,290 --> 00:00:21,780
+Why? One line in its instructions.
+
+9
+00:00:21,830 --> 00:00:23,800
+In short: if a passenger is upset,
+
+10
+00:00:23,850 --> 00:00:27,210
+or wants more than the rules
+allow, send them to a human.
+
+11
+00:00:27,260 --> 00:00:28,290
+Don't argue.
+
+12
+00:00:28,340 --> 00:00:29,700
+It sounds kind.
+
+13
+00:00:30,620 --> 00:00:32,520
+So let's fix that line.
+
+14
+00:00:32,590 --> 00:00:36,450
+Here, the author told the parrot what
+to aim for, almost word for word.
+
+15
+00:00:36,500 --> 00:00:39,650
+It changed that line and
+one other, nothing else.
+
+16
+00:00:39,820 --> 00:00:40,910
+The new line says:
+
+17
+00:00:40,960 --> 00:00:44,720
+never send someone to a human
+just for arguing about the rules.
+
+18
+00:00:45,140 --> 00:00:48,950
+The difficult passengers:
+from zero out of five, to two.
+
+19
+00:00:49,420 --> 00:00:51,490
+Two were still sent to a human.
+
+20
+00:00:52,960 --> 00:00:56,110
+This is one model,
+with one try per message.
+
+21
+00:00:56,530 --> 00:00:59,890
+A model can read an instruction,
+and still not follow it.

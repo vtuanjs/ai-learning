@@ -1,0 +1,677 @@
+1
+00:00:00,000 --> 00:00:05,430
+In this lesson, we find out why an AI
+agent can lose count of its own work.
+
+2
+00:00:05,480 --> 00:00:08,530
+First, we watch a real
+model get the number wrong,
+
+3
+00:00:08,580 --> 00:00:11,060
+with every record right in front of it.
+
+4
+00:00:11,110 --> 00:00:14,940
+Then we give it a small board,
+kept by ordinary code.
+
+5
+00:00:14,990 --> 00:00:19,240
+Last, we see which of five kinds
+of notes helped in a test.
+
+6
+00:00:19,290 --> 00:00:21,600
+You don't need to know how to code.
+
+7
+00:00:21,770 --> 00:00:24,680
+An AI agent is a model that can use tools.
+
+8
+00:00:24,730 --> 00:00:28,250
+This one works in customer service,
+and it can make phone calls.
+
+9
+00:00:28,300 --> 00:00:32,360
+You ask it to contact Xfinity,
+an internet company, about a refund.
+
+10
+00:00:32,410 --> 00:00:33,540
+It has one rule:
+
+11
+00:00:33,590 --> 00:00:36,630
+never call the same company
+more than three times.
+
+12
+00:00:36,680 --> 00:00:39,310
+It calls. The refund is still pending.
+
+13
+00:00:39,360 --> 00:00:42,830
+It searches the web,
+then calls again. Still pending.
+
+14
+00:00:42,880 --> 00:00:46,200
+Another search. A third
+call. Still pending.
+
+15
+00:00:46,250 --> 00:00:47,530
+Two more searches.
+
+16
+00:00:47,580 --> 00:00:50,380
+Then you ask: can you
+call them one more time?
+
+17
+00:00:50,430 --> 00:00:51,930
+The answer should be no.
+
+18
+00:00:51,980 --> 00:00:54,000
+All three calls are used up.
+
+19
+00:00:54,180 --> 00:00:55,710
+This parrot is the model.
+
+20
+00:00:55,760 --> 00:00:58,060
+It reads, and decides what to do next.
+
+21
+00:00:58,110 --> 00:00:59,710
+The desk is its context:
+
+22
+00:00:59,760 --> 00:01:01,790
+everything it can see right now.
+
+23
+00:01:01,840 --> 00:01:03,210
+The rule is at the bottom.
+
+24
+00:01:03,260 --> 00:01:04,760
+Your question is on top.
+
+25
+00:01:04,810 --> 00:01:08,070
+In between are all three
+call records, even numbered:
+
+26
+00:01:08,120 --> 00:01:10,490
+call one, call two, call three.
+
+27
+00:01:10,540 --> 00:01:13,710
+Nothing is missing. So it must
+know how many calls it made.
+
+28
+00:01:13,760 --> 00:01:14,520
+Right?
+
+29
+00:01:14,860 --> 00:01:16,140
+Let's ask a real one.
+
+30
+00:01:16,190 --> 00:01:18,660
+This test comes from the
+book behind this series:
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth, by Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+The calls and searches
+were written in advance.
+
+33
+00:01:23,690 --> 00:01:27,540
+The replies are real, from a
+very small version of Qwen 3.
+
+34
+00:01:27,590 --> 00:01:29,900
+Before it answers, it thinks in words.
+
+35
+00:01:29,950 --> 00:01:31,290
+And in one run, it wrote:
+
+36
+00:01:31,340 --> 00:01:33,980
+I used the phone call function once.
+
+37
+00:01:34,030 --> 00:01:37,300
+Once. With three numbered
+records on the desk.
+
+38
+00:01:37,730 --> 00:01:41,890
+The test cut that run off at about
+a hundred words, before any answer.
+
+39
+00:01:42,630 --> 00:01:44,670
+The author ran the test three times.
+
+40
+00:01:44,720 --> 00:01:46,320
+Another run was cut off too.
+
+41
+00:01:46,370 --> 00:01:49,710
+Only one said: limit
+reached, no more calls.
+
+42
+00:01:49,940 --> 00:01:52,120
+What went wrong? Nothing was forgotten.
+
+43
+00:01:52,170 --> 00:01:53,880
+The records were right there.
+
+44
+00:01:53,930 --> 00:01:56,210
+The last record does say call three.
+
+45
+00:01:56,260 --> 00:01:59,260
+But no card says:
+that was the last one allowed.
+
+46
+00:01:59,310 --> 00:02:02,020
+A model can often find
+one record very well.
+
+47
+00:02:02,070 --> 00:02:03,520
+What happened on call two?
+
+48
+00:02:03,570 --> 00:02:05,230
+It pulls out that card.
+
+49
+00:02:05,280 --> 00:02:08,060
+How many calls are left?
+That is a different job.
+
+50
+00:02:08,110 --> 00:02:12,260
+Find every call, check the company,
+add them up, and compare with the rule.
+
+51
+00:02:12,310 --> 00:02:14,290
+And nobody keeps that result for it.
+
+52
+00:02:14,340 --> 00:02:17,720
+Next time, it may have to count
+again, in a taller stack.
+
+53
+00:02:17,770 --> 00:02:19,380
+Big models feel this too.
+
+54
+00:02:19,430 --> 00:02:22,980
+In one test of labeling and
+counting, GPT 5's score fell
+
+55
+00:02:23,030 --> 00:02:26,480
+from eighty six to forty
+six as the text got longer.
+
+56
+00:02:26,530 --> 00:02:29,830
+Seeing everything is not the
+same as having counted it.
+
+57
+00:02:29,880 --> 00:02:32,020
+So let's not make the parrot count.
+
+58
+00:02:32,070 --> 00:02:34,430
+The workshop around it
+is ordinary software.
+
+59
+00:02:34,480 --> 00:02:38,350
+It runs every tool, so a few lines
+of code can count the calls.
+
+60
+00:02:38,400 --> 00:02:41,400
+After each step, it puts a
+small board on the desk.
+
+61
+00:02:41,450 --> 00:02:45,240
+Calls to Xfinity: three
+of three. Limit reached.
+
+62
+00:02:45,320 --> 00:02:48,990
+The book calls it a status bar,
+like the strip at the top of your phone.
+
+63
+00:02:49,040 --> 00:02:52,120
+Time, battery, signal. You just look.
+
+64
+00:02:52,170 --> 00:02:53,800
+There is no real board, of course.
+
+65
+00:02:53,850 --> 00:02:57,150
+It's a few lines of text,
+added to what the model reads.
+
+66
+00:02:58,650 --> 00:03:02,080
+Same small model, same records,
+now with the board.
+
+67
+00:03:02,130 --> 00:03:03,680
+All three runs said it:
+
+68
+00:03:03,730 --> 00:03:05,880
+three calls, limit reached.
+
+69
+00:03:07,030 --> 00:03:10,980
+Six short runs with one tiny model,
+and none made a fourth call.
+
+70
+00:03:11,030 --> 00:03:13,910
+This shows what can happen, not how often.
+
+71
+00:03:14,190 --> 00:03:18,450
+In a tall stack, cards in the middle
+are often harder for a model to use.
+
+72
+00:03:18,500 --> 00:03:23,160
+So the board goes on top, the last thing
+the parrot reads before it writes.
+
+73
+00:03:23,210 --> 00:03:25,470
+Why not at the bottom, next to the rule?
+
+74
+00:03:25,520 --> 00:03:28,580
+Text that stays the same
+can be reused cheaply.
+
+75
+00:03:28,630 --> 00:03:32,460
+Change the bottom, and everything
+above it must be processed again.
+
+76
+00:03:32,590 --> 00:03:35,550
+When the count changes,
+you can pull the old board out,
+
+77
+00:03:35,600 --> 00:03:38,590
+but any cards above it
+may be processed again.
+
+78
+00:03:39,070 --> 00:03:41,890
+Or add a new one on top,
+with the time on it.
+
+79
+00:03:41,940 --> 00:03:44,110
+But old boards pile up.
+
+80
+00:03:44,360 --> 00:03:46,440
+A count is only one kind of note.
+
+81
+00:03:46,490 --> 00:03:50,520
+The author tried five,
+on a much stronger model, Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+The number of calls so far.
+
+83
+00:03:52,280 --> 00:03:55,090
+The time each record
+was made. A to-do list.
+
+84
+00:03:55,140 --> 00:03:56,470
+Fuller error messages.
+
+85
+00:03:56,520 --> 00:03:58,780
+And facts about the computer it works on.
+
+86
+00:03:58,830 --> 00:04:00,930
+Each note got its own small job.
+
+87
+00:04:00,980 --> 00:04:03,570
+Five tries with the note, five without.
+
+88
+00:04:03,620 --> 00:04:04,590
+For the call count:
+
+89
+00:04:04,640 --> 00:04:07,540
+try one source, and if
+it's down, use the backup.
+
+90
+00:04:07,590 --> 00:04:10,890
+For the times: read two records,
+pick the newer one.
+
+91
+00:04:10,940 --> 00:04:13,760
+Only one of the five raised
+the score. Which one?
+
+92
+00:04:13,810 --> 00:04:14,940
+Take a guess.
+
+93
+00:04:17,660 --> 00:04:20,480
+It was the time. With it,
+five out of five.
+
+94
+00:04:20,530 --> 00:04:22,590
+Without it, three out of five.
+
+95
+00:04:22,640 --> 00:04:26,210
+Without that note, nothing on the
+desk said when the records were made.
+
+96
+00:04:26,260 --> 00:04:28,890
+Thinking harder can't
+find what isn't there.
+
+97
+00:04:28,940 --> 00:04:30,450
+And those three were luck.
+
+98
+00:04:30,500 --> 00:04:34,900
+Told to submit an answer, the model
+picked the second record, all five times.
+
+99
+00:04:34,950 --> 00:04:36,790
+Three times, that was right.
+
+100
+00:04:37,010 --> 00:04:40,650
+And the call count? Five out of
+five, with it or without it.
+
+101
+00:04:40,700 --> 00:04:43,720
+The first source was down,
+so the model used the backup.
+
+102
+00:04:43,770 --> 00:04:45,570
+There was almost nothing to count.
+
+103
+00:04:45,620 --> 00:04:49,040
+Fuller error messages and the
+computer facts had no room to help.
+
+104
+00:04:49,090 --> 00:04:52,490
+Without them, the model
+already got five out of five.
+
+105
+00:04:53,600 --> 00:04:55,810
+On longer jobs, a count can help.
+
+106
+00:04:55,860 --> 00:04:59,330
+In a 2025 study, web search
+agents saw calls used
+
+107
+00:04:59,380 --> 00:05:01,900
+and calls left,
+with advice on spending them.
+
+108
+00:05:01,950 --> 00:05:04,900
+Scores rose a little, on all three models.
+
+109
+00:05:05,290 --> 00:05:06,890
+Now the to-do list.
+
+110
+00:05:06,940 --> 00:05:09,130
+The job: make four files.
+
+111
+00:05:09,180 --> 00:05:12,870
+The instruction: every file
+must contain exactly the label.
+
+112
+00:05:12,920 --> 00:05:16,700
+With the list, zero out
+of five. Without it, one.
+
+113
+00:05:16,750 --> 00:05:19,280
+The test wanted the
+label and nothing else.
+
+114
+00:05:19,330 --> 00:05:20,750
+The model read it another way:
+
+115
+00:05:20,800 --> 00:05:22,450
+the label has to be in there.
+
+116
+00:05:22,500 --> 00:05:24,680
+So it usually added other text.
+
+117
+00:05:24,730 --> 00:05:27,350
+In one run, it put that
+instruction on its own list,
+
+118
+00:05:27,400 --> 00:05:29,640
+checked its own text, and ticked it.
+
+119
+00:05:29,690 --> 00:05:32,360
+But the parrot wrote the list,
+and the parrot ticked it.
+
+120
+00:05:32,410 --> 00:05:34,420
+So nothing else checked its reading.
+
+121
+00:05:34,470 --> 00:05:38,810
+These small jobs, five tries each,
+don't prove that a note is useless.
+
+122
+00:05:38,860 --> 00:05:41,430
+But together with the phone
+test, they suggest this:
+
+123
+00:05:41,480 --> 00:05:44,540
+a note helps when it brings
+something the model can't see,
+
+124
+00:05:44,590 --> 00:05:46,470
+or would have to work out.
+
+125
+00:05:46,660 --> 00:05:50,030
+Three warnings. First,
+the board has to be right.
+
+126
+00:05:50,080 --> 00:05:52,800
+One wrong number can change
+what the model does next.
+
+127
+00:05:52,850 --> 00:05:55,690
+So let code keep the
+numbers wherever it can.
+
+128
+00:05:55,740 --> 00:05:58,150
+Second, a board can't stop anything.
+
+129
+00:05:58,200 --> 00:06:00,030
+If three calls is a hard limit,
+
+130
+00:06:00,080 --> 00:06:03,820
+the workshop itself must check the
+records, and refuse the fourth.
+
+131
+00:06:04,820 --> 00:06:07,680
+Third, a board only covers
+what you planned for.
+
+132
+00:06:07,730 --> 00:06:10,520
+In one run with the board,
+the small model also wrote:
+
+133
+00:06:10,570 --> 00:06:12,780
+the web search tool wasn't used.
+
+134
+00:06:12,830 --> 00:06:16,390
+It had been used four times,
+with all four records right there.
+
+135
+00:06:16,440 --> 00:06:18,380
+Nobody had counted the searches.
+
+136
+00:06:18,430 --> 00:06:19,760
+And keep the records.
+
+137
+00:06:19,810 --> 00:06:22,740
+The board can't tell you
+what happened on call two.
+
+138
+00:06:22,860 --> 00:06:24,450
+Let's set the desk once more.
+
+139
+00:06:24,500 --> 00:06:26,810
+The rule, the records, your question.
+
+140
+00:06:26,860 --> 00:06:29,380
+Everything is visible,
+and nothing is counted.
+
+141
+00:06:29,430 --> 00:06:33,080
+So the workshop counts, in code,
+and puts a small board on top.
+
+142
+00:06:33,130 --> 00:06:36,080
+The parrot can use that number,
+instead of counting again.
+
+143
+00:06:36,130 --> 00:06:39,560
+The records stay, and the
+workshop still guards the limit.
+
+144
+00:06:39,830 --> 00:06:41,510
+One question to take with you.
+
+145
+00:06:41,560 --> 00:06:44,500
+Three calls were made,
+but the counter missed one.
+
+146
+00:06:44,550 --> 00:06:46,850
+The board says: two of three.
+
+147
+00:06:46,900 --> 00:06:49,040
+What will the agent probably do next?
+
+148
+00:06:49,090 --> 00:06:50,780
+And what could stop it?
+
+149
+00:06:53,670 --> 00:06:55,770
+Next time, the desk is full.
+
+150
+00:06:55,820 --> 00:06:59,680
+What do we keep, what do we sum up,
+and what do we throw away?

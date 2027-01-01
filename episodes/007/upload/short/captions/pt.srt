@@ -1,0 +1,88 @@
+1
+00:00:00,190 --> 00:00:04,190
+Mude um cartão, e todas as plaquinhas
+dali para cima são refeitas.
+
+2
+00:00:04,240 --> 00:00:05,800
+Em cima, um cliente pergunta:
+
+3
+00:00:05,850 --> 00:00:07,650
+posso falar com alguém agora?
+
+4
+00:00:07,700 --> 00:00:10,120
+Para responder,
+o papagaio precisa da hora.
+
+5
+00:00:10,170 --> 00:00:13,440
+Então um desenvolvedor enfia
+mais um cartão embaixo da pilha.
+
+6
+00:00:13,490 --> 00:00:15,320
+O papagaio lê de baixo para cima.
+
+7
+00:00:15,370 --> 00:00:19,250
+Cada cartão ganha uma plaquinha,
+feita olhando tudo o que está abaixo.
+
+8
+00:00:19,300 --> 00:00:22,340
+Depois, as regras.
+Aberto das nove às cinco.
+
+9
+00:00:22,390 --> 00:00:25,580
+O papagaio olha de novo para o relógio,
+embaixo, e junta as duas coisas.
+
+10
+00:00:25,630 --> 00:00:28,060
+Esta plaquinha diz: aberto agora.
+
+11
+00:00:28,110 --> 00:00:29,970
+Fazer plaquinhas dá trabalho.
+
+12
+00:00:30,020 --> 00:00:33,010
+Um minuto depois, a pilha
+inteira entra de novo.
+
+13
+00:00:33,060 --> 00:00:36,950
+Mas, se os cartões forem exatamente iguais,
+as plaquinhas antigas podem voltar.
+
+14
+00:00:37,000 --> 00:00:41,130
+Agora o relógio diz duas e seis,
+então a plaquinha antiga dele sai.
+
+15
+00:00:41,180 --> 00:00:44,000
+Mas a das regras foi feita
+olhando para o relógio antigo.
+
+16
+00:00:44,050 --> 00:00:45,630
+Então ela sai também.
+
+17
+00:00:46,300 --> 00:00:49,180
+É por isso que uma linha
+pode custar tanto.
+
+18
+00:00:49,230 --> 00:00:51,840
+Você paga por tudo o que
+está empilhado em cima dela.
+
+19
+00:00:51,910 --> 00:00:55,340
+Então deixe a base quieta
+e ponha o relógio em cima.

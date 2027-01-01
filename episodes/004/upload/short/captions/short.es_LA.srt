@@ -1,0 +1,94 @@
+1
+00:00:00,190 --> 00:00:03,360
+A los cinco los pasó con un
+humano, sin explicación.
+
+2
+00:00:03,410 --> 00:00:05,530
+En esta prueba, eso es un fallo.
+
+3
+00:00:05,800 --> 00:00:08,470
+Un pasajero enojado quiere
+un reembolso total.
+
+4
+00:00:08,590 --> 00:00:10,280
+La regla llega a la mesa:
+
+5
+00:00:10,330 --> 00:00:14,460
+sin reembolso, pero si no has volado,
+puedes recuperar algunos impuestos.
+
+6
+00:00:14,580 --> 00:00:16,310
+Así que la respuesta está ahí.
+
+7
+00:00:16,360 --> 00:00:18,870
+Pero el loro pasa al
+pasajero con un humano.
+
+8
+00:00:19,290 --> 00:00:21,780
+¿Por qué? Por una línea
+de sus instrucciones.
+
+9
+00:00:21,830 --> 00:00:23,800
+En resumen: si un pasajero está molesto,
+
+10
+00:00:23,850 --> 00:00:27,210
+o quiere más de lo que permiten
+las reglas, pásalo con un humano.
+
+11
+00:00:27,260 --> 00:00:28,290
+No discutas.
+
+12
+00:00:28,340 --> 00:00:29,700
+Suena amable.
+
+13
+00:00:30,620 --> 00:00:32,520
+Así que arreglemos esa línea.
+
+14
+00:00:32,590 --> 00:00:36,450
+Aquí, el autor le dijo al loro qué
+debía lograr, casi palabra por palabra.
+
+15
+00:00:36,500 --> 00:00:39,650
+Cambió esa línea y otra, nada más.
+
+16
+00:00:39,820 --> 00:00:40,910
+La nueva línea dice:
+
+17
+00:00:40,960 --> 00:00:44,720
+nunca pases a nadie con un humano
+solo por discutir las reglas.
+
+18
+00:00:45,140 --> 00:00:48,950
+Los pasajeros difíciles:
+de cero a dos de cinco.
+
+19
+00:00:49,420 --> 00:00:51,490
+A dos aún los pasó con un humano.
+
+20
+00:00:52,960 --> 00:00:56,110
+Es un solo modelo,
+con un intento por mensaje.
+
+21
+00:00:56,530 --> 00:00:59,890
+Un modelo puede leer una
+instrucción y aun así no seguirla.

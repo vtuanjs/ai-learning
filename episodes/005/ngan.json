@@ -1,0 +1,18 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    ["In this test, the right pages", "beat all the pages.", 0.45],
+    ["In March twenty twenty six, researchers", "a pretend bank.", 0.3],
+    ["There are ninety seven tasks,", "about seven hundred.", 0.35],
+    ["The model is GPT 5.2.", "percent of the tasks.", 0.3],
+    ["Next, all seven hundred", "About twelve percent.", 0.35],
+    ["The right pages were in that pile", "hundreds of others.", 0.35],
+    ["Then, only the pages each task", "About thirty three percent.", 0.45],
+    ["Even with them, GPT 5.2", "most of the tasks.", 0.4],
+    ["Same model. Same tasks.", "Only the desk changed.", 0.35],
+    ["The model matters too.", "matters too.", 0.15],
+    ["But even a newer model", "know your company.", 0.25],
+    ["So before you ask for a smarter model,", "look at the desk.", 2.9]
+  ]
+}

@@ -1,0 +1,670 @@
+1
+00:00:00,000 --> 00:00:05,430
+Trong bài này, ta tìm hiểu vì sao một AI
+Agent có thể đếm sai chính việc nó đã làm.
+
+2
+00:00:05,480 --> 00:00:08,530
+Đầu tiên, ta xem một model thật đếm sai,
+
+3
+00:00:08,580 --> 00:00:11,060
+dù mọi bản ghi nằm ngay trước mặt nó.
+
+4
+00:00:11,110 --> 00:00:14,940
+Rồi ta đưa cho nó một tấm bảng nhỏ,
+do code bình thường cập nhật.
+
+5
+00:00:14,990 --> 00:00:19,240
+Cuối cùng, ta xem trong năm loại ghi chú,
+loại nào đã giúp trong một bài thử.
+
+6
+00:00:19,290 --> 00:00:21,600
+Bạn không cần biết code.
+
+7
+00:00:21,770 --> 00:00:24,680
+AI Agent là một model dùng được tool.
+
+8
+00:00:24,730 --> 00:00:28,250
+Con này làm chăm sóc khách
+hàng, và nó gọi điện được.
+
+9
+00:00:28,300 --> 00:00:32,360
+Bạn nhờ nó liên hệ Xfinity,
+một hãng internet, về khoản hoàn tiền.
+
+10
+00:00:32,410 --> 00:00:33,540
+Nó có một nội quy:
+
+11
+00:00:33,590 --> 00:00:36,630
+không bao giờ gọi cùng
+một công ty quá ba lần.
+
+12
+00:00:36,680 --> 00:00:39,310
+Nó gọi. Tiền vẫn chưa được hoàn.
+
+13
+00:00:39,360 --> 00:00:42,830
+Nó tìm trên web, rồi gọi lại. Vẫn chưa.
+
+14
+00:00:42,880 --> 00:00:46,200
+Lại tìm. Cuộc gọi thứ ba. Vẫn chưa.
+
+15
+00:00:46,250 --> 00:00:47,530
+Thêm hai lượt tìm nữa.
+
+16
+00:00:47,580 --> 00:00:50,380
+Rồi bạn hỏi: bạn gọi cho họ
+thêm lần nữa được không?
+
+17
+00:00:50,430 --> 00:00:51,930
+Câu trả lời phải là không.
+
+18
+00:00:51,980 --> 00:00:54,000
+Cả ba lượt gọi đã dùng hết.
+
+19
+00:00:54,180 --> 00:00:55,710
+Con vẹt này là model.
+
+20
+00:00:55,760 --> 00:00:58,060
+Nó đọc, rồi quyết định làm gì tiếp.
+
+21
+00:00:58,110 --> 00:00:59,710
+Mặt bàn là ngữ cảnh của nó:
+
+22
+00:00:59,760 --> 00:01:01,790
+mọi thứ nó thấy được lúc này.
+
+23
+00:01:01,840 --> 00:01:03,210
+Nội quy nằm dưới đáy.
+
+24
+00:01:03,260 --> 00:01:04,760
+Câu hỏi của bạn ở trên cùng.
+
+25
+00:01:04,810 --> 00:01:08,070
+Ở giữa là cả ba bản ghi
+cuộc gọi, còn được đánh số:
+
+26
+00:01:08,120 --> 00:01:10,490
+cuộc một, cuộc hai, cuộc ba.
+
+27
+00:01:10,540 --> 00:01:13,710
+Không thiếu gì cả. Vậy chắc nó
+phải biết mình đã gọi mấy lần.
+
+28
+00:01:13,760 --> 00:01:14,520
+Đúng không?
+
+29
+00:01:14,860 --> 00:01:16,140
+Ta hỏi thử một model thật.
+
+30
+00:01:16,190 --> 00:01:18,660
+Bài thử này lấy từ cuốn
+sách làm nền cho loạt bài:
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth, của Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+Các cuộc gọi và lượt
+tìm kiếm được soạn sẵn.
+
+33
+00:01:23,690 --> 00:01:27,540
+Câu trả lời là thật,
+của một bản rất nhỏ của Qwen 3.
+
+34
+00:01:27,590 --> 00:01:29,900
+Trước khi trả lời, nó suy nghĩ bằng chữ.
+
+35
+00:01:29,950 --> 00:01:31,290
+Và ở một lượt chạy, nó viết:
+
+36
+00:01:31,340 --> 00:01:33,980
+tôi đã dùng chức năng gọi điện một lần.
+
+37
+00:01:34,030 --> 00:01:37,300
+Một lần. Trong khi trên
+bàn có ba bản ghi đánh số.
+
+38
+00:01:37,730 --> 00:01:41,890
+Bài thử cắt lượt đó ở khoảng một
+trăm từ, trước khi có câu trả lời.
+
+39
+00:01:42,630 --> 00:01:44,670
+Tác giả chạy bài thử ba lượt.
+
+40
+00:01:44,720 --> 00:01:46,320
+Một lượt nữa cũng bị cắt.
+
+41
+00:01:46,370 --> 00:01:49,710
+Chỉ một lượt nói:
+đã hết lượt, không gọi nữa.
+
+42
+00:01:49,940 --> 00:01:52,120
+Sai ở đâu? Không có gì bị quên cả.
+
+43
+00:01:52,170 --> 00:01:53,880
+Các bản ghi vẫn nằm đó.
+
+44
+00:01:53,930 --> 00:01:56,210
+Bản ghi cuối có ghi cuộc ba.
+
+45
+00:01:56,260 --> 00:01:59,260
+Nhưng không thẻ nào ghi:
+đó là cuộc cuối cùng được phép.
+
+46
+00:01:59,310 --> 00:02:02,020
+Model thường tìm một bản ghi rất giỏi.
+
+47
+00:02:02,070 --> 00:02:03,520
+Cuộc gọi thứ hai có chuyện gì?
+
+48
+00:02:03,570 --> 00:02:05,230
+Nó rút đúng thẻ đó ra.
+
+49
+00:02:05,280 --> 00:02:08,060
+Còn được gọi mấy lần nữa?
+Đó là một việc khác.
+
+50
+00:02:08,110 --> 00:02:12,260
+Phải tìm đủ mọi cuộc gọi, xem gọi cho công
+ty nào, cộng lại, rồi so với nội quy.
+
+51
+00:02:12,310 --> 00:02:14,290
+Và không ai giữ kết quả đó giùm nó.
+
+52
+00:02:14,340 --> 00:02:17,720
+Lần sau, có thể nó phải đếm lại,
+trong một chồng thẻ cao hơn.
+
+53
+00:02:17,770 --> 00:02:19,380
+Model lớn cũng gặp chuyện này.
+
+54
+00:02:19,430 --> 00:02:22,980
+Trong một bài thử gán nhãn và
+đếm, điểm của GPT 5 tụt từ
+
+55
+00:02:23,030 --> 00:02:26,480
+tám mươi sáu xuống bốn mươi
+sáu khi văn bản dài ra.
+
+56
+00:02:26,530 --> 00:02:29,830
+Thấy hết mọi thứ không có nghĩa là đã đếm.
+
+57
+00:02:29,880 --> 00:02:32,020
+Vậy đừng bắt con vẹt đếm.
+
+58
+00:02:32,070 --> 00:02:34,430
+Căn xưởng quanh nó là
+phần mềm bình thường.
+
+59
+00:02:34,480 --> 00:02:38,350
+Phần mềm chạy mọi tool, nên vài
+dòng code là đếm được các cuộc gọi.
+
+60
+00:02:38,400 --> 00:02:41,400
+Sau mỗi bước, nó đặt một
+tấm bảng nhỏ lên bàn.
+
+61
+00:02:41,450 --> 00:02:45,240
+Gọi Xfinity: ba trên ba. Hết lượt.
+
+62
+00:02:45,320 --> 00:02:48,990
+Sách gọi nó là thanh trạng thái,
+giống dải trên cùng của điện thoại.
+
+63
+00:02:49,040 --> 00:02:52,120
+Giờ, pin, sóng. Bạn chỉ liếc một cái.
+
+64
+00:02:52,170 --> 00:02:53,800
+Tất nhiên không có tấm bảng nào thật.
+
+65
+00:02:53,850 --> 00:02:57,150
+Đó là vài dòng chữ,
+thêm vào những gì model đọc.
+
+66
+00:02:58,650 --> 00:03:02,080
+Vẫn model nhỏ đó, vẫn các bản
+ghi đó, giờ có thêm tấm bảng.
+
+67
+00:03:02,130 --> 00:03:03,680
+Cả ba lượt chạy đều nói ra:
+
+68
+00:03:03,730 --> 00:03:05,880
+ba cuộc gọi, hết lượt.
+
+69
+00:03:07,030 --> 00:03:10,980
+Sáu lượt ngắn, với một model tí hon.
+Không lượt nào gọi cuộc thứ tư.
+
+70
+00:03:11,030 --> 00:03:13,910
+Nó cho thấy điều có thể xảy ra,
+không cho biết xảy ra nhiều hay ít.
+
+71
+00:03:14,190 --> 00:03:18,450
+Trong một chồng thẻ cao, model
+thường khó dùng các thẻ ở giữa hơn.
+
+72
+00:03:18,500 --> 00:03:23,160
+Nên tấm bảng đặt trên cùng, là thứ
+cuối cùng con vẹt đọc trước khi viết.
+
+73
+00:03:23,210 --> 00:03:25,470
+Sao không đặt dưới đáy, cạnh nội quy?
+
+74
+00:03:25,520 --> 00:03:28,580
+Phần chữ giữ nguyên thì
+được dùng lại với giá rẻ.
+
+75
+00:03:28,630 --> 00:03:32,460
+Đổi phần đáy là mọi thứ
+phía trên phải xử lý lại.
+
+76
+00:03:32,590 --> 00:03:35,550
+Khi con số thay đổi,
+bạn có thể rút bảng cũ ra,
+
+77
+00:03:35,600 --> 00:03:38,590
+nhưng các thẻ nằm trên nó
+có thể phải xử lý lại.
+
+78
+00:03:39,070 --> 00:03:41,890
+Hoặc thêm bảng mới lên
+trên cùng, có ghi giờ.
+
+79
+00:03:41,940 --> 00:03:44,110
+Nhưng bảng cũ cứ chất đống.
+
+80
+00:03:44,360 --> 00:03:46,440
+Con số đếm chỉ là một loại ghi chú.
+
+81
+00:03:46,490 --> 00:03:50,520
+Tác giả thử năm loại, với một model
+mạnh hơn nhiều tên là Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+Số lần gọi tới lúc này.
+
+83
+00:03:52,280 --> 00:03:55,090
+Giờ tạo của từng bản ghi.
+Một danh sách việc cần làm.
+
+84
+00:03:55,140 --> 00:03:56,470
+Thông báo lỗi đầy đủ hơn.
+
+85
+00:03:56,520 --> 00:03:58,780
+Và thông tin về chiếc
+máy tính nó đang dùng.
+
+86
+00:03:58,830 --> 00:04:00,930
+Mỗi loại có một việc nhỏ riêng.
+
+87
+00:04:00,980 --> 00:04:03,570
+Năm lần có ghi chú, năm lần không.
+
+88
+00:04:03,620 --> 00:04:04,590
+Với số lần gọi:
+
+89
+00:04:04,640 --> 00:04:07,540
+thử một nguồn, nguồn đó hỏng
+thì dùng nguồn dự phòng.
+
+90
+00:04:07,590 --> 00:04:10,890
+Với giờ tạo: đọc hai bản ghi,
+rồi chọn bản mới hơn.
+
+91
+00:04:10,940 --> 00:04:13,760
+Chỉ một trong năm loại làm
+điểm tăng lên. Loại nào?
+
+92
+00:04:13,810 --> 00:04:14,940
+Bạn đoán thử nhé.
+
+93
+00:04:17,660 --> 00:04:20,480
+Là giờ tạo. Có nó thì đúng năm trên năm.
+
+94
+00:04:20,530 --> 00:04:22,590
+Không có thì đúng ba trên năm.
+
+95
+00:04:22,640 --> 00:04:26,210
+Không có ghi chú đó, trên bàn không có
+gì cho biết bản ghi được tạo lúc nào.
+
+96
+00:04:26,260 --> 00:04:28,890
+Thứ không có ở đó thì nghĩ
+bao nhiêu cũng không ra.
+
+97
+00:04:28,940 --> 00:04:30,450
+Mà ba lần đúng đó là may.
+
+98
+00:04:30,500 --> 00:04:34,900
+Bị yêu cầu phải nộp câu trả lời,
+model chọn bản ghi thứ hai, cả năm lần.
+
+99
+00:04:34,950 --> 00:04:36,790
+Có ba lần chọn vậy là đúng.
+
+100
+00:04:37,010 --> 00:04:40,650
+Còn số lần gọi? Có hay
+không đều năm trên năm.
+
+101
+00:04:40,700 --> 00:04:43,720
+Nguồn đầu hỏng thì model
+sang nguồn dự phòng.
+
+102
+00:04:43,770 --> 00:04:45,570
+Gần như chẳng có gì để đếm.
+
+103
+00:04:45,620 --> 00:04:49,040
+Thông báo lỗi đầy đủ và thông tin
+máy tính thì không còn chỗ để giúp.
+
+104
+00:04:49,090 --> 00:04:52,490
+Không có chúng, model đã
+đúng năm trên năm rồi.
+
+105
+00:04:53,600 --> 00:04:55,810
+Với việc dài hơn,
+con số đếm có thể có ích.
+
+106
+00:04:55,860 --> 00:04:59,330
+Trong một nghiên cứu năm 2025,
+các Agent tìm trên web được thấy đã dùng
+
+107
+00:04:59,380 --> 00:05:01,900
+và còn bao nhiêu lượt gọi,
+kèm lời khuyên cách dùng.
+
+108
+00:05:01,950 --> 00:05:04,900
+Điểm tăng một chút, ở cả ba model.
+
+109
+00:05:05,290 --> 00:05:06,890
+Giờ tới danh sách việc.
+
+110
+00:05:06,940 --> 00:05:09,130
+Việc: tạo bốn file.
+
+111
+00:05:09,180 --> 00:05:12,870
+Lời dặn: file nào cũng
+phải chứa đúng cái nhãn.
+
+112
+00:05:12,920 --> 00:05:16,700
+Có danh sách thì được không trên
+năm. Không có thì được một.
+
+113
+00:05:16,750 --> 00:05:19,280
+Bài thử muốn chỉ có cái
+nhãn, không gì khác.
+
+114
+00:05:19,330 --> 00:05:20,750
+Model hiểu cách khác:
+
+115
+00:05:20,800 --> 00:05:22,450
+trong file phải có cái nhãn.
+
+116
+00:05:22,500 --> 00:05:24,680
+Nên nó thường viết thêm chữ khác.
+
+117
+00:05:24,730 --> 00:05:27,350
+Ở một lượt, nó đưa lời dặn
+đó vào danh sách của mình,
+
+118
+00:05:27,400 --> 00:05:29,640
+soát lại chữ mình vừa viết,
+rồi đánh dấu xong.
+
+119
+00:05:29,690 --> 00:05:32,360
+Nhưng danh sách do con vẹt viết,
+và cũng chính nó đánh dấu.
+
+120
+00:05:32,410 --> 00:05:34,420
+Nên không gì khác kiểm
+tra cách hiểu của nó.
+
+121
+00:05:34,470 --> 00:05:38,810
+Những việc nhỏ này, mỗi loại năm lần thử,
+không chứng minh loại ghi chú nào là vô ích.
+
+122
+00:05:38,860 --> 00:05:41,430
+Nhưng cộng với bài thử gọi điện,
+chúng gợi ra điều này:
+
+123
+00:05:41,480 --> 00:05:44,540
+ghi chú có ích khi nó mang tới
+điều model không thấy được,
+
+124
+00:05:44,590 --> 00:05:46,470
+hoặc phải tự tính ra.
+
+125
+00:05:46,660 --> 00:05:50,030
+Ba điều cần nhớ. Một, tấm bảng phải đúng.
+
+126
+00:05:50,080 --> 00:05:52,800
+Một con số sai có thể làm đổi
+việc model làm tiếp theo.
+
+127
+00:05:52,850 --> 00:05:55,690
+Nên càng để code giữ các con số càng tốt.
+
+128
+00:05:55,740 --> 00:05:58,150
+Hai, tấm bảng không chặn được gì.
+
+129
+00:05:58,200 --> 00:06:00,030
+Nếu ba cuộc gọi là giới hạn cứng,
+
+130
+00:06:00,080 --> 00:06:03,820
+chính căn xưởng phải soát các bản
+ghi, rồi từ chối cuộc thứ tư.
+
+131
+00:06:04,820 --> 00:06:07,680
+Ba, tấm bảng chỉ lo được
+những gì bạn đã tính trước.
+
+132
+00:06:07,730 --> 00:06:10,520
+Ở một lượt có tấm bảng,
+model nhỏ còn viết:
+
+133
+00:06:10,570 --> 00:06:12,780
+tool tìm kiếm web chưa được dùng.
+
+134
+00:06:12,830 --> 00:06:16,390
+Nó đã được dùng bốn lần,
+cả bốn bản ghi nằm ngay đấy.
+
+135
+00:06:16,440 --> 00:06:18,380
+Chưa ai đếm các lượt tìm kiếm.
+
+136
+00:06:18,430 --> 00:06:19,760
+Và hãy giữ các bản ghi.
+
+137
+00:06:19,810 --> 00:06:22,740
+Tấm bảng không cho bạn biết
+cuộc gọi thứ hai có chuyện gì.
+
+138
+00:06:22,860 --> 00:06:24,450
+Ta bày lại mặt bàn một lần nữa.
+
+139
+00:06:24,500 --> 00:06:26,810
+Nội quy, các bản ghi, câu hỏi của bạn.
+
+140
+00:06:26,860 --> 00:06:29,380
+Thứ gì cũng thấy, mà chưa thứ gì được đếm.
+
+141
+00:06:29,430 --> 00:06:33,080
+Nên căn xưởng đếm bằng code,
+rồi đặt một tấm bảng nhỏ lên trên cùng.
+
+142
+00:06:33,130 --> 00:06:36,080
+Con vẹt dùng được con số đó,
+thay vì đếm lại.
+
+143
+00:06:36,130 --> 00:06:39,560
+Các bản ghi vẫn ở lại,
+và căn xưởng vẫn canh giới hạn.
+
+144
+00:06:39,830 --> 00:06:41,510
+Một câu hỏi để bạn mang theo.
+
+145
+00:06:41,560 --> 00:06:44,500
+Đã gọi ba cuộc, nhưng bộ đếm sót một.
+
+146
+00:06:44,550 --> 00:06:46,850
+Tấm bảng ghi: hai trên ba.
+
+147
+00:06:46,900 --> 00:06:49,040
+Agent có lẽ sẽ làm gì tiếp?
+
+148
+00:06:49,090 --> 00:06:50,780
+Và cái gì chặn được nó?
+
+149
+00:06:53,670 --> 00:06:55,770
+Lần tới, mặt bàn đã đầy.
+
+150
+00:06:55,820 --> 00:06:59,680
+Ta giữ gì, tóm tắt gì, và bỏ gì?

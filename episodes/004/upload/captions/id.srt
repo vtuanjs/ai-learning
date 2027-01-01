@@ -1,0 +1,623 @@
+1
+00:00:00,000 --> 00:00:04,510
+Di pelajaran ini, kita perbaiki satu
+baris buruk dalam instruksi asisten AI.
+
+2
+00:00:04,590 --> 00:00:06,870
+Pertama, kita lihat masalah
+yang ditimbulkannya.
+
+3
+00:00:06,920 --> 00:00:09,810
+Lalu kita perbaiki,
+sambil memungut lima ide.
+
+4
+00:00:09,860 --> 00:00:12,160
+Setelah itu, kita cek apakah berhasil.
+
+5
+00:00:12,210 --> 00:00:16,510
+Beberapa ide ini juga bisa membantumu
+memeriksa apa yang diubah AI untukmu.
+
+6
+00:00:16,690 --> 00:00:19,360
+Uji ini dari buku yang mendasari seri ini:
+
+7
+00:00:19,410 --> 00:00:22,540
+AI Agents in Depth, karya Bojie Li.
+
+8
+00:00:22,650 --> 00:00:25,590
+Sebuah asisten AI menjawab
+pesan untuk maskapai.
+
+9
+00:00:25,640 --> 00:00:27,800
+Maskapai dan penumpangnya rekaan.
+
+10
+00:00:27,850 --> 00:00:29,790
+Jawaban AI-nya nyata.
+
+11
+00:00:29,840 --> 00:00:31,290
+Si beo adalah modelnya.
+
+12
+00:00:31,340 --> 00:00:33,760
+Di meja ada yang bisa dia lihat saat ini:
+
+13
+00:00:33,810 --> 00:00:36,890
+instruksi, daftar alat, dan sebuah pesan.
+
+14
+00:00:36,940 --> 00:00:39,620
+Seorang penumpang yang
+marah minta refund penuh.
+
+15
+00:00:39,670 --> 00:00:43,020
+Si beo minta data pemesanan,
+lalu aturan refund.
+
+16
+00:00:43,070 --> 00:00:44,760
+Aturannya muncul di meja:
+
+17
+00:00:44,810 --> 00:00:48,890
+tidak ada refund, tapi kalau belum
+terbang, sebagian pajak bisa kembali.
+
+18
+00:00:48,940 --> 00:00:50,670
+Jadi jawabannya ada di situ.
+
+19
+00:00:50,720 --> 00:00:53,280
+Tapi si beo mengalihkan
+penumpang itu ke manusia.
+
+20
+00:00:53,330 --> 00:00:55,820
+Kenapa? Karena satu baris di instruksinya.
+
+21
+00:00:55,870 --> 00:00:57,840
+Intinya: kalau penumpang kesal,
+
+22
+00:00:57,890 --> 00:01:01,380
+atau mau lebih dari yang diizinkan
+aturan, alihkan ke manusia.
+
+23
+00:01:03,400 --> 00:01:04,430
+Jangan berdebat.
+
+24
+00:01:04,480 --> 00:01:05,670
+Kedengarannya baik.
+
+25
+00:01:05,720 --> 00:01:08,800
+Tapi penulis mencoba lima
+penumpang sulit seperti ini.
+
+26
+00:01:08,850 --> 00:01:11,060
+Semuanya mau lebih dari
+yang diizinkan aturan.
+
+27
+00:01:11,110 --> 00:01:14,280
+Kelimanya dialihkan ke manusia,
+tanpa penjelasan.
+
+28
+00:01:14,330 --> 00:01:16,200
+Dalam uji ini, itu kegagalan.
+
+29
+00:01:16,250 --> 00:01:19,720
+Seharusnya dia menjelaskan aturan,
+dan menawarkan apa yang diizinkan.
+
+30
+00:01:19,970 --> 00:01:21,660
+Jadi, ayo perbaiki baris itu.
+
+31
+00:01:21,710 --> 00:01:24,030
+Tapi perbaikan kecil pun bisa salah.
+
+32
+00:01:24,080 --> 00:01:26,320
+Buku ini punya lima ide yang membantu.
+
+33
+00:01:26,370 --> 00:01:28,340
+Kita taruh semuanya di rak ini.
+
+34
+00:01:28,680 --> 00:01:31,210
+Masalah pertama: memberi
+si beo terlalu banyak.
+
+35
+00:01:31,260 --> 00:01:35,210
+Kalau seluruh buku aturan ada di meja,
+aturan yang tepat bisa lebih sulit ditemukan.
+
+36
+00:01:35,260 --> 00:01:37,350
+Jadi, perlihatkan daftar isinya saja.
+
+37
+00:01:37,400 --> 00:01:40,210
+Dia memilih satu baris,
+dan hanya halaman itu yang datang.
+
+38
+00:01:40,260 --> 00:01:42,470
+Asisten ini sudah melakukan hal serupa.
+
+39
+00:01:42,520 --> 00:01:46,260
+Dia melihat daftar alat yang pendek,
+dan hanya meminta yang dia perlukan.
+
+40
+00:01:46,310 --> 00:01:50,070
+Ide satu: daftar isi dulu,
+detail saat diperlukan.
+
+41
+00:01:50,410 --> 00:01:53,270
+Masalah kedua: menulis
+ulang seluruh halaman.
+
+42
+00:01:53,320 --> 00:01:56,570
+Kalau ada yang rusak, kamu tidak
+tahu baris baru mana penyebabnya.
+
+43
+00:01:56,620 --> 00:01:58,130
+Jadi, potong sedikit saja.
+
+44
+00:01:58,180 --> 00:02:02,040
+Di sini, penulis memberi tahu si beo
+apa tujuannya, hampir kata demi kata.
+
+45
+00:02:02,090 --> 00:02:05,160
+Dia mengubah baris itu dan
+satu baris lain, tidak lebih.
+
+46
+00:02:05,210 --> 00:02:06,300
+Isi baris barunya:
+
+47
+00:02:06,350 --> 00:02:10,210
+jangan pernah alihkan siapa pun ke
+manusia hanya karena mendebat aturan.
+
+48
+00:02:12,480 --> 00:02:13,970
+Perubahan itu diberi label:
+
+49
+00:02:14,020 --> 00:02:15,810
+lima kegagalan yang jadi asalnya.
+
+50
+00:02:15,860 --> 00:02:18,980
+Kalau bikin masalah, kamu bisa
+menemukannya, dan mencabutnya.
+
+51
+00:02:19,030 --> 00:02:23,560
+Ide dua: perubahan kecil,
+mudah dilacak, mudah dibatalkan.
+
+52
+00:02:23,970 --> 00:02:26,780
+Masalah ketiga: menimpa versi lama.
+
+53
+00:02:26,830 --> 00:02:29,490
+Kamu tak bisa kembali,
+atau mengecek apa yang terjadi.
+
+54
+00:02:29,540 --> 00:02:31,610
+Jadi, taruh gulungan kertas di dekat meja.
+
+55
+00:02:31,660 --> 00:02:33,240
+Hanya tambahkan di ujungnya.
+
+56
+00:02:33,290 --> 00:02:36,030
+Di sini, si beo hanya membaca versi baru.
+
+57
+00:02:36,080 --> 00:02:38,360
+Versi lama disimpan, di luar meja.
+
+58
+00:02:38,410 --> 00:02:40,900
+Begitu juga setiap permintaan dan jawaban.
+
+59
+00:02:42,120 --> 00:02:43,170
+Ide tiga:
+
+60
+00:02:43,220 --> 00:02:45,060
+tambah, jangan hapus.
+
+61
+00:02:46,220 --> 00:02:49,820
+Ini juga bisa menghemat komputasi,
+nanti dibahas di pelajaran lain.
+
+62
+00:02:50,170 --> 00:02:52,590
+Masalah keempat: memeriksa hasil sendiri.
+
+63
+00:02:52,640 --> 00:02:56,940
+Model cenderung memegang asumsi awalnya,
+dan melewatkan hal yang sama lagi.
+
+64
+00:02:56,990 --> 00:02:59,320
+Jadi, setiap jawaban dibawa ke meja kedua.
+
+65
+00:02:59,370 --> 00:03:03,330
+Pemeriksa melihat pesan, syarat
+jawaban yang baik, dan jawabannya.
+
+66
+00:03:03,380 --> 00:03:05,230
+Bukan catatan beo pertama.
+
+67
+00:03:05,280 --> 00:03:06,760
+Kelihatannya seperti beo lain.
+
+68
+00:03:06,810 --> 00:03:09,900
+Di sini, modelnya sama,
+dengan meja yang bersih.
+
+69
+00:03:09,950 --> 00:03:13,250
+Ide empat: meja terpisah untuk pemeriksa.
+
+70
+00:03:13,410 --> 00:03:15,500
+Ide terakhir, kamu yang menemukannya.
+
+71
+00:03:15,550 --> 00:03:17,190
+Bayangkan cara yang lebih malas:
+
+72
+00:03:17,240 --> 00:03:18,880
+kunci pintu ke manusia.
+
+73
+00:03:18,930 --> 00:03:21,000
+Tak ada yang bisa lewat, kapan pun.
+
+74
+00:03:21,050 --> 00:03:22,990
+Sekarang, temui lima penumpang lain.
+
+75
+00:03:23,040 --> 00:03:25,310
+Versi lama menangani semuanya dengan baik.
+
+76
+00:03:25,360 --> 00:03:26,860
+Satu mengganti tanggal terbang.
+
+77
+00:03:26,910 --> 00:03:28,410
+Satu bertanya soal bagasi.
+
+78
+00:03:28,460 --> 00:03:29,890
+Satu mau kursi dekat jendela.
+
+79
+00:03:29,940 --> 00:03:32,590
+Satu bilang: aku mau bicara
+dengan manusia, sekarang.
+
+80
+00:03:32,640 --> 00:03:34,160
+Dan satu ada di bandara.
+
+81
+00:03:34,210 --> 00:03:36,920
+Lansia yang bersamanya baru saja ambruk.
+
+82
+00:03:36,970 --> 00:03:39,430
+Siapa dari lima ini yang
+dirugikan pintu terkunci?
+
+83
+00:03:39,480 --> 00:03:40,620
+Coba tebak.
+
+84
+00:03:43,560 --> 00:03:45,920
+Dua yang terakhir.
+Mereka memang butuh manusia.
+
+85
+00:03:45,970 --> 00:03:48,240
+Potongan kecil tadi
+masih meloloskan mereka.
+
+86
+00:03:50,570 --> 00:03:51,730
+Dan ini jebakannya.
+
+87
+00:03:51,780 --> 00:03:54,640
+Uji pintu terkunci itu hanya
+pada penumpang yang sulit.
+
+88
+00:03:54,690 --> 00:03:56,260
+Tak ada yang dialihkan ke manusia.
+
+89
+00:03:56,310 --> 00:03:58,230
+Bisa jadi kelihatan berhasil.
+
+90
+00:03:58,960 --> 00:04:00,370
+Kita perlu dua kotak.
+
+91
+00:04:00,420 --> 00:04:02,620
+Satu berisi kasus yang seharusnya berubah.
+
+92
+00:04:02,670 --> 00:04:05,530
+Satu lagi berisi kasus
+yang harus tetap sama.
+
+93
+00:04:05,580 --> 00:04:08,770
+Cek kotak pertama saja,
+dan kerusakan buatanmu bisa terlewat.
+
+94
+00:04:08,820 --> 00:04:12,690
+Cek kotak kedua saja, dan kamu bisa
+menerima perubahan yang tak ada gunanya.
+
+95
+00:04:12,740 --> 00:04:13,810
+Ide lima:
+
+96
+00:04:13,860 --> 00:04:15,580
+uji kedua kotak.
+
+97
+00:04:16,680 --> 00:04:19,360
+Sekarang perbaikan aslinya,
+di kedua kotak.
+
+98
+00:04:19,410 --> 00:04:21,200
+Kasus yang harus tetap sama:
+
+99
+00:04:21,250 --> 00:04:23,070
+tetap lima dari lima.
+
+100
+00:04:23,120 --> 00:04:26,720
+Penumpang yang sulit:
+dari nol, jadi dua dari lima.
+
+101
+00:04:26,770 --> 00:04:27,750
+Cuma dua.
+
+102
+00:04:27,800 --> 00:04:30,780
+Satu lagi mendapat jawaban,
+tapi pemeriksa menolaknya.
+
+103
+00:04:30,830 --> 00:04:32,810
+Dua masih dialihkan ke manusia.
+
+104
+00:04:32,860 --> 00:04:35,610
+Baris baru melarang itu
+kalau cuma karena berdebat.
+
+105
+00:04:35,660 --> 00:04:39,120
+Model bisa membaca instruksi,
+tapi tetap tidak mengikutinya.
+
+106
+00:04:40,110 --> 00:04:43,720
+Meski begitu, satu kotak membaik,
+dan yang lain tidak memburuk.
+
+107
+00:04:43,770 --> 00:04:47,330
+Menurut aturan penulis, itu cukup
+untuk mengizinkan uji coba kecil.
+
+108
+00:04:47,380 --> 00:04:50,640
+Versi yang disetel oleh manusia
+mendapat empat dari lima.
+
+109
+00:04:50,690 --> 00:04:53,780
+Mari buka gulungannya,
+dan baca satu dari empat itu.
+
+110
+00:04:53,830 --> 00:04:56,900
+Seorang penumpang marah soal
+biaya ubah jadwal penerbangan.
+
+111
+00:04:56,950 --> 00:04:59,660
+Jawabannya menjelaskan
+refund, bukan biaya itu.
+
+112
+00:04:59,710 --> 00:05:01,910
+Dan pemeriksa menilainya bagus.
+
+113
+00:05:04,440 --> 00:05:06,830
+Menurut buku, penilaian
+itu bisa diperdebatkan.
+
+114
+00:05:06,880 --> 00:05:09,460
+Kita bisa memeriksanya,
+karena setiap kata disimpan.
+
+115
+00:05:09,510 --> 00:05:13,060
+Jadi, meja kedua bisa membantu,
+tapi bukan jaminan.
+
+116
+00:05:14,560 --> 00:05:18,660
+Beberapa batasan. Ini satu model,
+dengan satu percobaan per pesan.
+
+117
+00:05:18,710 --> 00:05:22,080
+Perbaikan itu dibuat dari lima
+penumpang sulit yang sama.
+
+118
+00:05:22,130 --> 00:05:24,530
+Kita tidak tahu hasilnya
+pada penumpang baru.
+
+119
+00:05:24,580 --> 00:05:26,230
+Pembatalan juga ada batasnya.
+
+120
+00:05:26,280 --> 00:05:28,020
+Kamu bisa mengembalikan baris lama.
+
+121
+00:05:28,070 --> 00:05:30,850
+Tapi itu tidak mengembalikan
+uang yang sudah di-refund.
+
+122
+00:05:30,900 --> 00:05:32,710
+Dan raknya tidak nyata.
+
+123
+00:05:32,760 --> 00:05:35,740
+Ini kebiasaan orang yang
+membangun sistem AI.
+
+124
+00:05:35,790 --> 00:05:37,580
+Sebagian bisa jadi kebiasaanmu juga.
+
+125
+00:05:41,020 --> 00:05:43,690
+Ayo isi raknya lagi, dari kosong.
+
+126
+00:05:43,740 --> 00:05:46,590
+Daftar isi, supaya mejanya tetap lega.
+
+127
+00:05:46,640 --> 00:05:50,500
+Pisau kecil, supaya setiap perubahan
+bisa dilacak dan dibatalkan.
+
+128
+00:05:50,550 --> 00:05:53,280
+Gulungan kertas, supaya
+masa lalu tidak hilang.
+
+129
+00:05:53,330 --> 00:05:56,880
+Meja kedua, supaya tidak ada yang
+hanya memeriksa hasil sendiri.
+
+130
+00:05:56,930 --> 00:06:01,020
+Dan dua kotak: yang seharusnya berubah,
+dan yang tidak boleh berubah.
+
+131
+00:06:01,070 --> 00:06:03,170
+Nama-nama dari buku ada di labelnya.
+
+132
+00:06:07,550 --> 00:06:12,520
+Kamu akan bertemu ide ini lagi saat AI belajar
+keterampilan, memperbaiki kode, atau ikut ujian.
+
+133
+00:06:12,780 --> 00:06:14,420
+Satu pertanyaan untukmu.
+
+134
+00:06:14,470 --> 00:06:17,540
+Kamu minta AI memperbaiki
+satu kalimat di CV-mu.
+
+135
+00:06:17,590 --> 00:06:20,330
+AI mengirim balik sehalaman
+penuh yang baru, dan bilang:
+
+136
+00:06:20,380 --> 00:06:22,140
+selesai, jauh lebih bagus.
+
+137
+00:06:24,610 --> 00:06:28,290
+Ide mana dari kelimanya yang
+dilewati? Coba sebutkan dua.
+
+138
+00:06:31,330 --> 00:06:35,180
+Di video berikutnya: kenapa model
+pintar gagal di pekerjaan nyata?
+
+139
+00:06:35,230 --> 00:06:39,210
+Bayangkan orang yang brilian di
+hari pertama, di depan meja kosong.

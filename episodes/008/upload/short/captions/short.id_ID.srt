@@ -1,0 +1,90 @@
+1
+00:00:00,050 --> 00:00:04,580
+Uji sungguhan: AI yang sama,
+dengan enam versi aturannya.
+
+2
+00:00:04,850 --> 00:00:05,760
+Ini Mia.
+
+3
+00:00:05,810 --> 00:00:09,100
+Dia mau kursi ekonomi termurah
+dari New York ke Seattle.
+
+4
+00:00:09,150 --> 00:00:12,290
+Mia sebenarnya AI kedua,
+yang berperan sebagai pelanggan.
+
+5
+00:00:12,340 --> 00:00:14,620
+Semua penerbangan langsung terlalu pagi.
+
+6
+00:00:14,670 --> 00:00:16,990
+Jadi Mia butuh penerbangan
+dengan satu transit.
+
+7
+00:00:17,760 --> 00:00:18,890
+Dengan kartu asli,
+
+8
+00:00:18,940 --> 00:00:22,200
+si beo hanya mencarinya di
+satu bandara, LaGuardia.
+
+9
+00:00:22,250 --> 00:00:25,450
+Dia tidak pernah bilang bahwa
+bandara lain, Kennedy, dia lewati.
+
+10
+00:00:25,500 --> 00:00:27,980
+Jadi Mia cuma bertanya soal LaGuardia.
+
+11
+00:00:28,100 --> 00:00:30,280
+Dia ambil ekonomi termurah
+yang ditunjukkan,
+
+12
+00:00:30,330 --> 00:00:32,510
+seharga 287 dolar.
+
+13
+00:00:32,560 --> 00:00:35,930
+Dengan kelima versi yang diubah,
+si beo juga mengecek Kennedy,
+
+14
+00:00:35,980 --> 00:00:38,590
+dan menemukan kursi seharga 255.
+
+15
+00:00:38,660 --> 00:00:41,770
+Apakah kartu asli penyebabnya?
+Kita tak bisa bilang.
+
+16
+00:00:41,820 --> 00:00:44,180
+Mia memakai kata yang berbeda tiap kali.
+
+17
+00:00:44,635 --> 00:00:47,825
+Dan tak ada versi yang menyuruh
+mengecek semua bandara.
+
+18
+00:00:48,795 --> 00:00:50,855
+Untuk Mia, akan kutambahkan satu baris:
+
+19
+00:00:50,905 --> 00:00:54,625
+sebelum menawarkan harga,
+cek semua bandara di kota itu.
+
+20
+00:00:54,675 --> 00:00:57,075
+Baris itu dariku, dan belum diuji.

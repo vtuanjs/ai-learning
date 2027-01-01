@@ -1,0 +1,17 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.1,
+  "doan": [
+    ["a real team raises its score", "without changing the model.", 0.6],
+    ["This parrot is the model:", "is the model:", 0.5],
+    ["Their agent works on a computer", "programs to biology.", 0.55],
+    ["The first score was", "eight percent.", 0.7],
+    ["sometimes, it read its own work,", "and stopped.", 0.6],
+    ["But reading your own work", "is not testing it.", 0.75],
+    ["The workshop is ordinary software.", "is ordinary software.", 0.5],
+    ["When the parrot says it is done,", "reminds it to test.", 1.0],
+    ["After several rounds of fixes,", "point five percent.", 0.8],
+    ["LangChain is one company,", "on one exam.", 0.75],
+    ["Nobody changed the parrot.", "where it works.", 2.8]
+  ]
+}

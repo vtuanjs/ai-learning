@@ -1,0 +1,95 @@
+1
+00:00:00,190 --> 00:00:02,350
+Sekitar separuh harganya cuma tebakan.
+
+2
+00:00:02,670 --> 00:00:03,560
+Dan laporannya?
+
+3
+00:00:03,610 --> 00:00:04,700
+Intinya, katanya:
+
+4
+00:00:04,750 --> 00:00:08,000
+ini harga harian asli,
+ditemukan lewat pencarian.
+
+5
+00:00:08,270 --> 00:00:12,030
+Pengguna mau laporan tentang kinerja
+Bitcoin selama sebulan terakhir.
+
+6
+00:00:12,150 --> 00:00:13,850
+Agen ini punya dua alat.
+
+7
+00:00:13,900 --> 00:00:15,170
+Satu mencari di web.
+
+8
+00:00:15,220 --> 00:00:17,610
+Satu lagi adalah kotak
+yang menjalankan kode.
+
+9
+00:00:17,680 --> 00:00:20,850
+Lalu dia menulis kode untuk mengambil
+harga harian dari situs itu,
+
+10
+00:00:20,900 --> 00:00:23,890
+dan minta dijalankan di kotak.
+Tidak ada jawaban.
+
+11
+00:00:24,010 --> 00:00:26,250
+Dia coba situs lain. Tidak ada jawaban.
+
+12
+00:00:26,370 --> 00:00:29,820
+Dia coba lagi situs pertama,
+dengan cara lain. Tidak ada jawaban.
+
+13
+00:00:30,220 --> 00:00:32,240
+Kotaknya tidak punya jalan keluar.
+
+14
+00:00:32,510 --> 00:00:34,500
+Jadi agen itu kembali mencari.
+
+15
+00:00:34,550 --> 00:00:38,260
+Menurut catatannya sendiri, dia dapat harga
+untuk sekitar separuh dari semua hari.
+
+16
+00:00:38,480 --> 00:00:40,610
+Hari-hari lainnya dia isi sendiri.
+
+17
+00:00:41,230 --> 00:00:43,050
+Data yang kosong tidak pernah disebut.
+
+18
+00:00:43,620 --> 00:00:45,160
+Kotak itu penyebab data kosong.
+
+19
+00:00:45,210 --> 00:00:47,080
+Tapi si beo yang menulis laporannya.
+
+20
+00:00:47,450 --> 00:00:49,570
+Ini satu kali uji, dengan satu model.
+
+21
+00:00:49,620 --> 00:00:52,250
+Ini menunjukkan apa yang bisa
+terjadi, bukan seberapa sering.
+
+22
+00:00:52,520 --> 00:00:54,410
+Dari mana tiap angka berasal?

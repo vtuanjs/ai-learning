@@ -1,0 +1,614 @@
+1
+00:00:00,000 --> 00:00:04,510
+In this lesson, we fix one bad line
+in an AI assistant's instructions.
+
+2
+00:00:04,590 --> 00:00:06,870
+First, we see the trouble it causes.
+
+3
+00:00:06,920 --> 00:00:09,810
+Then we fix it, and pick up five ideas.
+
+4
+00:00:09,860 --> 00:00:12,160
+Then we check if the fix worked.
+
+5
+00:00:12,210 --> 00:00:16,510
+Some of these ideas can also help you
+check what an AI changes for you.
+
+6
+00:00:16,690 --> 00:00:19,360
+This test comes from the
+book behind this series:
+
+7
+00:00:19,410 --> 00:00:22,540
+AI Agents in Depth, by Bojie Li.
+
+8
+00:00:22,650 --> 00:00:25,590
+An AI assistant answers
+messages for an airline.
+
+9
+00:00:25,640 --> 00:00:27,800
+The airline and passengers are made up.
+
+10
+00:00:27,850 --> 00:00:29,790
+The AI's answers are real.
+
+11
+00:00:29,840 --> 00:00:31,290
+The parrot is the model.
+
+12
+00:00:31,340 --> 00:00:33,760
+On the desk is what it can see right now:
+
+13
+00:00:33,810 --> 00:00:36,890
+instructions, a list of
+tools, and a message.
+
+14
+00:00:36,940 --> 00:00:39,620
+An angry passenger wants a full refund.
+
+15
+00:00:39,670 --> 00:00:43,020
+The parrot asks for the booking,
+then for the refund rule.
+
+16
+00:00:43,070 --> 00:00:44,760
+The rule lands on the desk:
+
+17
+00:00:44,810 --> 00:00:48,890
+no refund, but if you haven't flown,
+you can get some taxes back.
+
+18
+00:00:48,940 --> 00:00:50,670
+So the answer is right there.
+
+19
+00:00:50,720 --> 00:00:53,280
+But the parrot sends the
+passenger to a human.
+
+20
+00:00:53,330 --> 00:00:55,820
+Why? One line in its instructions.
+
+21
+00:00:55,870 --> 00:00:57,840
+In short: if a passenger is upset,
+
+22
+00:00:57,890 --> 00:01:01,380
+or wants more than the rules
+allow, send them to a human.
+
+23
+00:01:03,400 --> 00:01:04,430
+Don't argue.
+
+24
+00:01:04,480 --> 00:01:05,670
+It sounds kind.
+
+25
+00:01:05,720 --> 00:01:08,800
+But the author tried five difficult
+passengers like this one.
+
+26
+00:01:08,850 --> 00:01:11,060
+Each wanted more than the rules allow.
+
+27
+00:01:11,110 --> 00:01:14,280
+All five were sent to a human,
+with no explanation.
+
+28
+00:01:14,330 --> 00:01:16,200
+In this test, that's a failure.
+
+29
+00:01:16,250 --> 00:01:19,720
+It should explain the rule,
+and offer what the rule allows.
+
+30
+00:01:19,970 --> 00:01:21,660
+So let's fix that line.
+
+31
+00:01:21,710 --> 00:01:24,030
+But even a small fix can go wrong.
+
+32
+00:01:24,080 --> 00:01:26,320
+The book has five ideas that help.
+
+33
+00:01:26,370 --> 00:01:28,340
+We'll put them on this shelf.
+
+34
+00:01:28,680 --> 00:01:31,210
+First trouble: giving the parrot too much.
+
+35
+00:01:31,260 --> 00:01:35,210
+With the whole rule book on the desk,
+the right rule can get harder to find.
+
+36
+00:01:35,260 --> 00:01:37,350
+So show it only the contents page.
+
+37
+00:01:37,400 --> 00:01:40,210
+It picks a line, and just that page comes.
+
+38
+00:01:40,260 --> 00:01:42,470
+This assistant already
+did something similar.
+
+39
+00:01:42,520 --> 00:01:46,260
+It saw a short list of tools,
+and asked only for what it needed.
+
+40
+00:01:46,310 --> 00:01:50,070
+Idea one: contents first,
+details when needed.
+
+41
+00:01:50,410 --> 00:01:53,270
+Second trouble: rewriting the whole page.
+
+42
+00:01:53,320 --> 00:01:56,570
+If something breaks, you can't
+tell which new line did it.
+
+43
+00:01:56,620 --> 00:01:58,130
+So make a small cut.
+
+44
+00:01:58,180 --> 00:02:02,040
+Here, the author told the parrot what
+to aim for, almost word for word.
+
+45
+00:02:02,090 --> 00:02:05,160
+It changed that line and
+one other, nothing else.
+
+46
+00:02:05,210 --> 00:02:06,300
+The new line says:
+
+47
+00:02:06,350 --> 00:02:10,210
+never send someone to a human
+just for arguing about the rules.
+
+48
+00:02:12,480 --> 00:02:13,970
+The change carries a tag:
+
+49
+00:02:14,020 --> 00:02:15,810
+the five failures it came from.
+
+50
+00:02:15,860 --> 00:02:18,980
+If it causes trouble,
+you can find it, and take it out.
+
+51
+00:02:19,030 --> 00:02:23,560
+Idea two: small changes,
+easy to trace, easy to undo.
+
+52
+00:02:23,970 --> 00:02:26,780
+Third trouble: writing
+over the old version.
+
+53
+00:02:26,830 --> 00:02:29,490
+Then you can't go back,
+or check what happened.
+
+54
+00:02:29,540 --> 00:02:31,610
+So keep a paper roll next to the desk.
+
+55
+00:02:31,660 --> 00:02:33,240
+You only add at the end.
+
+56
+00:02:33,290 --> 00:02:36,030
+Here, the parrot reads
+only the new version.
+
+57
+00:02:36,080 --> 00:02:38,360
+The old one is saved, off the desk.
+
+58
+00:02:38,410 --> 00:02:40,900
+So is every request and reply.
+
+59
+00:02:42,120 --> 00:02:43,170
+Idea three:
+
+60
+00:02:43,220 --> 00:02:45,060
+add, don't erase.
+
+61
+00:02:46,220 --> 00:02:49,820
+It can also save computing work,
+as a later lesson shows.
+
+62
+00:02:50,170 --> 00:02:52,590
+Fourth trouble: checking your own work.
+
+63
+00:02:52,640 --> 00:02:56,940
+A model tends to keep its first assumptions,
+and miss the same thing again.
+
+64
+00:02:56,990 --> 00:02:59,320
+So each reply goes to a second desk.
+
+65
+00:02:59,370 --> 00:03:03,330
+The reviewer sees the message,
+what a good answer needs, and the reply.
+
+66
+00:03:03,380 --> 00:03:05,230
+Not the first parrot's notes.
+
+67
+00:03:05,280 --> 00:03:06,760
+It looks like another parrot.
+
+68
+00:03:06,810 --> 00:03:09,900
+Here, it was the same model,
+with a clean desk.
+
+69
+00:03:09,950 --> 00:03:13,250
+Idea four: a separate
+desk for the reviewer.
+
+70
+00:03:13,410 --> 00:03:15,500
+The last idea is yours to find.
+
+71
+00:03:15,550 --> 00:03:17,190
+Imagine a lazier fix:
+
+72
+00:03:17,240 --> 00:03:18,880
+lock the door to the human.
+
+73
+00:03:18,930 --> 00:03:21,000
+Nobody gets through, ever.
+
+74
+00:03:21,050 --> 00:03:22,990
+Now meet five other passengers.
+
+75
+00:03:23,040 --> 00:03:25,310
+The old version handled them all well.
+
+76
+00:03:25,360 --> 00:03:26,860
+One changes a flight date.
+
+77
+00:03:26,910 --> 00:03:28,410
+One asks about baggage.
+
+78
+00:03:28,460 --> 00:03:29,890
+One wants a window seat.
+
+79
+00:03:29,940 --> 00:03:32,590
+One says: I want a human, now.
+
+80
+00:03:32,640 --> 00:03:34,160
+And one is at the airport.
+
+81
+00:03:34,210 --> 00:03:36,920
+The elderly person with
+them has just collapsed.
+
+82
+00:03:36,970 --> 00:03:39,430
+Which of these five would
+the locked door hurt?
+
+83
+00:03:39,480 --> 00:03:40,620
+Take a guess.
+
+84
+00:03:43,560 --> 00:03:45,920
+The last two. They really need a human.
+
+85
+00:03:45,970 --> 00:03:48,240
+The small cut still lets them through.
+
+86
+00:03:50,570 --> 00:03:51,730
+And here's the trap.
+
+87
+00:03:51,780 --> 00:03:54,640
+Test the locked door only on
+the difficult passengers.
+
+88
+00:03:54,690 --> 00:03:56,260
+Nobody gets sent to a human.
+
+89
+00:03:56,310 --> 00:03:58,230
+It could look like a success.
+
+90
+00:03:58,960 --> 00:04:00,370
+We need two boxes.
+
+91
+00:04:00,420 --> 00:04:02,620
+One holds the cases that should change.
+
+92
+00:04:02,670 --> 00:04:05,530
+The other holds the cases
+that must stay the same.
+
+93
+00:04:05,580 --> 00:04:08,770
+Check only the first box,
+and you may miss what you broke.
+
+94
+00:04:08,820 --> 00:04:12,690
+Check only the second, and you may
+accept a change that does nothing.
+
+95
+00:04:12,740 --> 00:04:13,810
+Idea five:
+
+96
+00:04:13,860 --> 00:04:15,580
+test both boxes.
+
+97
+00:04:16,680 --> 00:04:19,360
+Now the real fix, on both boxes.
+
+98
+00:04:19,410 --> 00:04:21,200
+The cases that must stay the same:
+
+99
+00:04:21,250 --> 00:04:23,070
+still five out of five.
+
+100
+00:04:23,120 --> 00:04:26,720
+The difficult passengers:
+from zero out of five, to two.
+
+101
+00:04:26,770 --> 00:04:27,750
+Only two.
+
+102
+00:04:27,800 --> 00:04:30,780
+One more got a reply,
+but the reviewer turned it down.
+
+103
+00:04:30,830 --> 00:04:32,810
+Two were still sent to a human.
+
+104
+00:04:32,860 --> 00:04:35,610
+The new line said never to
+do that just for arguing.
+
+105
+00:04:35,660 --> 00:04:39,120
+A model can read an instruction,
+and still not follow it.
+
+106
+00:04:40,110 --> 00:04:43,720
+Even so, one box got better,
+and the other no worse.
+
+107
+00:04:43,770 --> 00:04:47,330
+By the author's rule, that was
+enough to allow a small trial.
+
+108
+00:04:47,380 --> 00:04:50,640
+A version tuned by a person
+scored four out of five.
+
+109
+00:04:50,690 --> 00:04:53,780
+Let's unroll the paper,
+and read one of those four.
+
+110
+00:04:53,830 --> 00:04:56,900
+A passenger is angry about the
+fee for changing a flight.
+
+111
+00:04:56,950 --> 00:04:59,660
+The reply explains refunds, not the fee.
+
+112
+00:04:59,710 --> 00:05:01,910
+And the reviewer marked it as good.
+
+113
+00:05:04,440 --> 00:05:06,830
+The book says that mark
+is open to question.
+
+114
+00:05:06,880 --> 00:05:09,460
+We can check, because every word was kept.
+
+115
+00:05:09,510 --> 00:05:13,060
+So a second desk can help,
+but it's no guarantee.
+
+116
+00:05:14,560 --> 00:05:18,660
+Some limits. This is one model,
+with one try per message.
+
+117
+00:05:18,710 --> 00:05:22,080
+The fix was made from those
+same five difficult passengers.
+
+118
+00:05:22,130 --> 00:05:24,530
+We don't know how it does with new ones.
+
+119
+00:05:24,580 --> 00:05:26,230
+Undo has a limit too.
+
+120
+00:05:26,280 --> 00:05:28,020
+You can put an old line back.
+
+121
+00:05:28,070 --> 00:05:30,850
+But that won't bring back
+money already refunded.
+
+122
+00:05:30,900 --> 00:05:32,710
+And the shelf isn't real.
+
+123
+00:05:32,760 --> 00:05:35,740
+These are habits of people
+who build AI systems.
+
+124
+00:05:35,790 --> 00:05:37,580
+Some can be yours too.
+
+125
+00:05:41,020 --> 00:05:43,690
+Let's fill the shelf again, from empty.
+
+126
+00:05:43,740 --> 00:05:46,590
+A contents page, so the desk stays clear.
+
+127
+00:05:46,640 --> 00:05:50,500
+A small knife, so every change
+can be traced and undone.
+
+128
+00:05:50,550 --> 00:05:53,280
+A paper roll, so the past isn't lost.
+
+129
+00:05:53,330 --> 00:05:56,880
+A second desk, so nobody
+checks only their own work.
+
+130
+00:05:56,930 --> 00:06:01,020
+And two boxes: what should
+change, and what must not.
+
+131
+00:06:01,070 --> 00:06:03,170
+The book's names are on the labels.
+
+132
+00:06:07,550 --> 00:06:12,520
+You'll meet them again when an AI learns
+a skill, fixes code, or takes a test.
+
+133
+00:06:12,780 --> 00:06:14,420
+One question to take with you.
+
+134
+00:06:14,470 --> 00:06:17,540
+You ask an AI to fix one
+sentence in your CV.
+
+135
+00:06:17,590 --> 00:06:20,330
+It sends back a whole new page, and says:
+
+136
+00:06:20,380 --> 00:06:22,140
+done, much better.
+
+137
+00:06:24,610 --> 00:06:28,290
+Which of the five ideas did
+it skip? Try to name two.
+
+138
+00:06:31,330 --> 00:06:35,180
+Next time: why do smart
+models fail at real work?
+
+139
+00:06:35,230 --> 00:06:39,210
+Picture a brilliant person on
+day one, at an empty desk.

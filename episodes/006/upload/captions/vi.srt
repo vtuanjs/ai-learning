@@ -1,0 +1,663 @@
+1
+00:00:00,000 --> 00:00:04,770
+Trong bài này, ta xem model thật ra
+nhận được những gì trước khi trả lời.
+
+2
+00:00:04,930 --> 00:00:08,850
+Ta bắt đầu từ một lỗi thật,
+của một model rất nhỏ.
+
+3
+00:00:08,900 --> 00:00:11,260
+Rồi ta mở ra mọi thứ đã được gửi cho nó,
+
+4
+00:00:11,310 --> 00:00:14,380
+từng phần một, và gọi tên từng phần.
+
+5
+00:00:14,430 --> 00:00:18,640
+Cuối bài, thêm đúng một câu,
+và cũng model đó thử lại.
+
+6
+00:00:18,690 --> 00:00:20,910
+Bạn không cần biết code.
+
+7
+00:00:21,210 --> 00:00:22,360
+Đây là câu hỏi.
+
+8
+00:00:22,410 --> 00:00:25,090
+Ở Vancouver bây giờ là mấy
+giờ và thời tiết thế nào?
+
+9
+00:00:25,140 --> 00:00:27,650
+Đó là một thành phố ở bờ tây Canada.
+
+10
+00:00:27,700 --> 00:00:31,830
+Đây là lượt chạy thật, từ các file thí
+nghiệm của cuốn sách mà loạt bài này theo:
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth, của Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+Model này nhỏ tới mức chạy được
+ngay trên máy của tác giả.
+
+13
+00:00:38,560 --> 00:00:39,840
+Câu trả lời trông ổn.
+
+14
+00:00:39,890 --> 00:00:44,280
+Trời gần như quang, khoảng mười
+tám độ, và mới hơn hai giờ chiều.
+
+15
+00:00:45,050 --> 00:00:48,250
+Nhưng ở Vancouver lúc đó
+mới hơn mười một giờ sáng.
+
+16
+00:00:48,300 --> 00:00:50,790
+Giờ bị sai ba tiếng.
+
+17
+00:00:51,550 --> 00:00:54,210
+Muốn biết vì sao,
+ta đừng bắt đầu từ model.
+
+18
+00:00:54,260 --> 00:00:56,340
+Hãy bắt đầu từ những gì nó nhận được.
+
+19
+00:00:57,100 --> 00:00:58,660
+Con vẹt này là model.
+
+20
+00:00:58,710 --> 00:01:00,330
+Mặt bàn là ngữ cảnh của nó:
+
+21
+00:01:00,380 --> 00:01:02,290
+mọi thứ nó thấy được lúc này.
+
+22
+00:01:02,340 --> 00:01:04,970
+Căn xưởng quanh nó là
+phần mềm bình thường.
+
+23
+00:01:05,090 --> 00:01:08,960
+Mỗi lần xưởng hỏi con vẹt là một lần gọi.
+
+24
+00:01:09,010 --> 00:01:11,390
+Và lần gọi nào cũng bắt
+đầu với mặt bàn trống.
+
+25
+00:01:11,440 --> 00:01:14,300
+Nên xưởng phải bày ra một chồng thẻ.
+
+26
+00:01:14,350 --> 00:01:16,820
+Dưới đáy: lời dặn của người làm phần mềm.
+
+27
+00:01:16,870 --> 00:01:18,440
+Bạn là một trợ lý hữu ích.
+
+28
+00:01:18,490 --> 00:01:20,410
+Cần thông tin hiện tại thì dùng tool.
+
+29
+00:01:20,460 --> 00:01:22,780
+Thẻ này gọi là system prompt.
+
+30
+00:01:22,830 --> 00:01:25,540
+Chồng lên trên: hai tool
+mà nó được phép xin.
+
+31
+00:01:25,590 --> 00:01:28,160
+Mỗi cái làm gì, và phải điền gì.
+
+32
+00:01:29,150 --> 00:01:31,120
+Đó là các định nghĩa tool.
+
+33
+00:01:31,260 --> 00:01:32,770
+Rồi tới câu hỏi của bạn.
+
+34
+00:01:32,820 --> 00:01:34,360
+Tôi bỏ sót dòng cuối của nó:
+
+35
+00:01:34,410 --> 00:01:35,870
+hãy gọi cả hai tool.
+
+36
+00:01:35,920 --> 00:01:37,790
+Đó là tin nhắn người dùng.
+
+37
+00:01:37,840 --> 00:01:40,040
+Lần gọi đơn giản nhất chỉ có hai thẻ:
+
+38
+00:01:40,090 --> 00:01:41,800
+lời dặn và một tin nhắn.
+
+39
+00:01:41,850 --> 00:01:44,560
+Lần này cần tool nên có ba.
+
+40
+00:01:44,610 --> 00:01:45,970
+Giờ nhìn kích thước.
+
+41
+00:01:46,020 --> 00:01:50,050
+Trong lần gọi này, câu hỏi của bạn
+chưa tới năm phần trăm phần chữ.
+
+42
+00:01:50,870 --> 00:01:52,780
+Phần còn lại đều do xưởng đưa vào.
+
+43
+00:01:53,030 --> 00:01:55,750
+Con vẹt đọc chồng thẻ từ dưới lên.
+
+44
+00:01:56,190 --> 00:01:58,190
+Rồi nó tự viết một tấm thẻ.
+
+45
+00:01:58,240 --> 00:01:59,430
+Chưa phải câu trả lời.
+
+46
+00:01:59,480 --> 00:02:03,040
+Là hai yêu cầu: một cho
+giờ, một cho nhiệt độ.
+
+47
+00:02:03,940 --> 00:02:06,470
+Model viết ra gì, dù là
+yêu cầu hay câu trả lời,
+
+48
+00:02:06,520 --> 00:02:08,650
+cũng gọi là tin nhắn assistant.
+
+49
+00:02:08,700 --> 00:02:10,320
+Con vẹt chỉ xin được thôi.
+
+50
+00:02:10,370 --> 00:02:12,270
+Xưởng mới là bên chạy tool.
+
+51
+00:02:12,320 --> 00:02:16,150
+Hai yêu cầu không phải chờ nhau,
+nên cả hai chạy cùng lúc.
+
+52
+00:02:16,200 --> 00:02:18,250
+Đồng hồ trả lời gần như ngay lập tức.
+
+53
+00:02:18,300 --> 00:02:20,460
+Thời tiết mất khoảng ba giây.
+
+54
+00:02:20,510 --> 00:02:24,080
+Mỗi câu trả về thành một
+tấm thẻ mới: kết quả tool.
+
+55
+00:02:24,130 --> 00:02:27,760
+Nhiều hệ thống gắn cùng một nhãn
+lên yêu cầu và kết quả của nó.
+
+56
+00:02:27,810 --> 00:02:31,800
+Đổi nhầm hai nhãn, model sẽ được báo
+rằng giờ là một con số nhiệt độ.
+
+57
+00:02:32,440 --> 00:02:37,000
+Vậy là có năm loại thẻ.
+System prompt. Định nghĩa tool.
+
+58
+00:02:37,050 --> 00:02:40,600
+Tin nhắn người dùng.
+Tin nhắn assistant. Kết quả tool.
+
+59
+00:02:40,940 --> 00:02:42,710
+Giờ lần gọi thứ nhất đã xong.
+
+60
+00:02:42,760 --> 00:02:44,610
+Con vẹt không giữ lại gì từ đó.
+
+61
+00:02:44,660 --> 00:02:46,310
+Mặt bàn lại trống trơn.
+
+62
+00:02:46,360 --> 00:02:49,840
+Bạn có thể nghĩ xưởng chỉ
+cần gửi hai kết quả mới.
+
+63
+00:02:49,890 --> 00:02:53,970
+Nhưng như vậy con vẹt sẽ thấy một mốc giờ
+và một nhiệt độ, mà không thấy câu hỏi nào.
+
+64
+00:02:55,130 --> 00:02:58,000
+Nên xưởng bày lại cả chồng thẻ.
+
+65
+00:02:58,050 --> 00:03:01,470
+System prompt. Định nghĩa
+tool. Tin nhắn của bạn.
+
+66
+00:03:01,520 --> 00:03:03,090
+Yêu cầu của chính con vẹt.
+
+67
+00:03:03,140 --> 00:03:05,390
+Và trên cùng là hai kết quả.
+
+68
+00:03:05,440 --> 00:03:08,480
+Ở bài một, các tấm thẻ
+trông như nằm yên trên bàn.
+
+69
+00:03:08,530 --> 00:03:10,560
+Thật ra chuyện diễn ra là thế này.
+
+70
+00:03:10,610 --> 00:03:14,110
+Trong lượt chạy này, lần gọi thứ hai
+mở đầu bằng nguyên lần gọi thứ nhất,
+
+71
+00:03:14,160 --> 00:03:15,510
+giống từng chữ.
+
+72
+00:03:16,400 --> 00:03:18,000
+Chỉ phần trên cùng là mới.
+
+73
+00:03:18,050 --> 00:03:20,470
+Con vẹt đọc hết, rồi viết câu trả lời:
+
+74
+00:03:20,520 --> 00:03:22,760
+mới hơn hai giờ chiều.
+
+75
+00:03:23,290 --> 00:03:26,790
+Đây là toàn bộ thẻ một lần
+nữa. Lời dặn. Các tool.
+
+76
+00:03:26,840 --> 00:03:29,620
+Câu hỏi. Các yêu cầu. Các kết quả.
+
+77
+00:03:29,670 --> 00:03:33,470
+Lỗi bắt đầu từ một trong số đó.
+Thẻ nào? Bạn nhìn thử nhé.
+
+78
+00:03:38,310 --> 00:03:40,020
+Là tấm thẻ do chính model viết.
+
+79
+00:03:40,070 --> 00:03:42,390
+Để hỏi thời tiết, nó ghi Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+Để hỏi giờ, nó ghi New York.
+
+81
+00:03:46,050 --> 00:03:47,360
+Đồng hồ làm đúng việc của nó.
+
+82
+00:03:47,410 --> 00:03:50,290
+Lúc đó đúng là mới hơn
+hai giờ, ở New York.
+
+83
+00:03:50,340 --> 00:03:52,390
+Sao lại là New York? Ta không chắc được.
+
+84
+00:03:52,440 --> 00:03:53,880
+Nhưng nhìn thẻ tool mà xem.
+
+85
+00:03:53,930 --> 00:03:56,900
+Ví dụ đầu tiên của tool giờ là New York.
+
+86
+00:03:57,930 --> 00:03:59,640
+Và nó đã có cơ hội thứ hai.
+
+87
+00:03:59,690 --> 00:04:01,770
+Thẻ kết quả cũng ghi New York.
+
+88
+00:04:01,820 --> 00:04:05,150
+Model đọc thẻ đó, mà vẫn báo
+cho người dùng là Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+Vậy có đủ mọi thứ trên bàn không
+có nghĩa là model sẽ đọc kỹ.
+
+90
+00:04:10,160 --> 00:04:12,610
+Các bước kiểm tra tự động
+của tác giả đều báo đạt.
+
+91
+00:04:12,660 --> 00:04:14,890
+Không bước nào xem nó hỏi
+giờ của thành phố nào.
+
+92
+00:04:14,940 --> 00:04:17,130
+Tác giả tự tay bắt được chỗ đó.
+
+93
+00:04:17,760 --> 00:04:20,820
+Khoảng một phút rưỡi sau,
+tác giả chạy lại.
+
+94
+00:04:20,870 --> 00:04:23,690
+Cùng model, cùng câu hỏi, cùng tool.
+
+95
+00:04:23,740 --> 00:04:26,420
+Tấm thẻ dưới đáy được thêm một câu.
+
+96
+00:04:28,450 --> 00:04:29,080
+Tóm lại là:
+
+97
+00:04:29,130 --> 00:04:33,330
+muốn biết giờ Vancouver thì điền
+Vancouver, đừng điền thành phố khác.
+
+98
+00:04:34,010 --> 00:04:36,420
+Lần này, yêu cầu ghi Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+Đồng hồ báo mười một giờ mười một.
+
+100
+00:04:38,800 --> 00:04:40,390
+Câu trả lời cũng vậy.
+
+101
+00:04:41,690 --> 00:04:43,550
+Giữa hai lượt, model không học thêm gì.
+
+102
+00:04:43,600 --> 00:04:45,840
+Nó chỉ nhận một chồng thẻ khác.
+
+103
+00:04:46,480 --> 00:04:49,540
+Mà model này chỉ là một file,
+khoảng nửa gigabyte.
+
+104
+00:04:49,590 --> 00:04:54,300
+Được dặn rõ phải điền gì, một model nhỏ
+như thế cũng làm trọn được việc này.
+
+105
+00:04:54,350 --> 00:04:57,580
+Hai điều cần nhớ.
+Câu đó chỉ lo cho Vancouver.
+
+106
+00:04:57,630 --> 00:05:01,650
+Và mỗi bên chỉ một lượt chạy: biết chuyện gì
+có thể xảy ra, không biết có thường không.
+
+107
+00:05:02,510 --> 00:05:06,200
+Vậy đây là vòng lặp giữ cho một
+Agent làm việc, nhìn từ mặt bàn.
+
+108
+00:05:06,250 --> 00:05:07,850
+Bày ra cả chồng thẻ.
+
+109
+00:05:07,900 --> 00:05:09,730
+Model viết một tấm thẻ.
+
+110
+00:05:09,780 --> 00:05:11,460
+Nếu đó là yêu cầu thì chạy.
+
+111
+00:05:11,510 --> 00:05:15,450
+Đặt yêu cầu và kết quả lên trên
+cùng, rồi bày lại cả chồng.
+
+112
+00:05:15,500 --> 00:05:18,560
+Nếu đó là câu trả lời,
+không xin gì nữa, thì dừng.
+
+113
+00:05:19,950 --> 00:05:23,330
+Model có thể bị kẹt,
+và cứ xin mãi một thứ.
+
+114
+00:05:23,380 --> 00:05:25,310
+Nên xưởng đặt giới hạn.
+
+115
+00:05:25,360 --> 00:05:27,880
+Trong ví dụ của sách là tám lần gọi.
+
+116
+00:05:28,700 --> 00:05:32,350
+Giờ bạn gõ: còn Tokyo
+thì sao? Vài chữ thôi.
+
+117
+00:05:32,400 --> 00:05:35,460
+Chúng chỉ có nghĩa vì
+xưởng đã giữ các thẻ cũ,
+
+118
+00:05:35,510 --> 00:05:37,900
+và bày lại tất cả ở bên dưới.
+
+119
+00:05:38,100 --> 00:05:39,710
+Nhìn hình dáng chồng thẻ.
+
+120
+00:05:39,760 --> 00:05:42,880
+Trong một cuộc trò chuyện,
+phần đáy thường giữ nguyên:
+
+121
+00:05:42,930 --> 00:05:45,190
+system prompt và định nghĩa tool.
+
+122
+00:05:45,240 --> 00:05:47,930
+Phần còn lại dài ra, từng thẻ một.
+
+123
+00:05:47,980 --> 00:05:51,540
+Khi chồng quá cao, xưởng
+có thể rút gọn các thẻ cũ.
+
+124
+00:05:51,590 --> 00:05:53,600
+Chuyện đó cần một bài riêng.
+
+125
+00:05:53,890 --> 00:05:56,090
+Tất nhiên không có tấm thẻ thật nào.
+
+126
+00:05:56,140 --> 00:06:00,150
+Đó là một đoạn chữ dài, có những
+dấu nhỏ ở chỗ mỗi phần bắt đầu.
+
+127
+00:06:01,930 --> 00:06:04,360
+Và xưởng chọn cái gì được đưa vào.
+
+128
+00:06:04,410 --> 00:06:07,850
+Trước mỗi tấm thẻ, model này
+còn viết ra một đoạn suy nghĩ.
+
+129
+00:06:07,900 --> 00:06:11,380
+Trong lượt chạy này, đoạn đó không
+được đưa vào lần gọi thứ hai.
+
+130
+00:06:12,040 --> 00:06:14,500
+Một số dịch vụ giờ giữ
+hộ cuộc trò chuyện cũ,
+
+131
+00:06:14,550 --> 00:06:17,100
+nên xưởng không phải gửi lại phần đó.
+
+132
+00:06:17,150 --> 00:06:19,910
+Nhưng model vẫn làm việc với cả chồng.
+
+133
+00:06:19,960 --> 00:06:23,250
+Và người làm phần mềm trên dịch
+vụ của OpenAI vẫn trả tiền
+
+134
+00:06:23,300 --> 00:06:27,210
+cho phần cũ đó ở mỗi lần gọi,
+dù thường với giá thấp hơn.
+
+135
+00:06:28,010 --> 00:06:31,410
+Ta bày lại chồng thẻ một
+lần nữa, từ mặt bàn trống.
+
+136
+00:06:31,480 --> 00:06:34,340
+System prompt:
+điều người làm phần mềm muốn.
+
+137
+00:06:34,390 --> 00:06:37,120
+Định nghĩa tool: thứ nó được phép xin.
+
+138
+00:06:37,170 --> 00:06:39,560
+Tin nhắn người dùng: điều bạn muốn.
+
+139
+00:06:39,610 --> 00:06:42,290
+Tin nhắn assistant: thứ model đã viết.
+
+140
+00:06:42,340 --> 00:06:44,880
+Kết quả tool: thứ được trả về.
+
+141
+00:06:45,010 --> 00:06:47,370
+Lần gọi nào cũng là cả chồng thẻ, từ đầu.
+
+142
+00:06:47,420 --> 00:06:50,710
+Ngoài những gì học được lúc huấn
+luyện, model chỉ có chừng đó.
+
+143
+00:06:50,760 --> 00:06:53,630
+Vậy khi một Agent làm chuyện lạ,
+hãy hỏi trước tiên:
+
+144
+00:06:53,680 --> 00:06:55,300
+trong chồng thẻ có gì?
+
+145
+00:06:56,390 --> 00:06:58,120
+Một câu hỏi để bạn mang theo.
+
+146
+00:06:58,170 --> 00:07:01,350
+Đầu một cuộc trò chuyện dài,
+bạn dặn trợ lý một điều.
+
+147
+00:07:01,400 --> 00:07:03,820
+Một tiếng sau, nó làm trái điều đó.
+
+148
+00:07:03,870 --> 00:07:05,770
+Bạn sẽ kiểm tra gì trước tiên?
+
+149
+00:07:08,840 --> 00:07:11,640
+Lần tới, ta ở lại dưới đáy chồng thẻ.
+
+150
+00:07:11,690 --> 00:07:16,060
+Giả sử một dòng ở đó ghi giờ hiện tại,
+nên lần gọi nào nó cũng đổi.
+
+151
+00:07:16,110 --> 00:07:19,600
+Vì sao chuyện đó lại có thể làm
+mọi lần gọi chậm hơn và tốn hơn?

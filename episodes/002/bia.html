@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>002 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 002, hai kiểu. Vẽ: node tools/dung.mjs 002 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không nằm ở góc dưới bên phải vì YouTube đặt thời lượng ở đó.
+import { MAU, the, chu, dat } from '/brand/workshop.js';
+import { THREE } from '/brand/sculpt.js';
+import { chuPhang, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, dai, trai, tuongGo } from '/brand/dien.js';
+import * as D from './do.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+const { vach, CUA, XOAY } = D, CAM = '#E8730A', XANH = '#1F56BD', NG = .72;
+const to = (x, dong, X, Y, co, al = 'left') => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = al; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co); chuPhang(x, s, X, Y + i * co, x.font, col, al); });
+// A: cánh cửa là ranh giới
+canh('A', 'a', { troi: 0, may: { pos: [1.7, 3.7, 11.6], look: [1.55, 1.75, 0], fov: 25 }, dung(S) { S.dat(D.nenGo()); S.dat(D.dungNgoai()); S.dat(D.dungVach()); const c = S.dat(D.cuaMo({}), CUA, [0, XOAY, 0], 1.12); c.rieng((t, g) => g.userData.mo(1)); S.dat(trai(4.4, 1.7), [-.9, 0, 2.0]);
+    const v = S.vet('chi', [-.5, 0, .5], .32, 1.14); v.toMat(-1, 9, 1.12); S.dat(D.webCoc('Web'), [4.75, 0, -.4], [0, -.12, 0], 1.12); },
+  ve(x) { to(x, [['Agent', CAM]], 84, 158, 250); to(x, [['World', XANH]], 1850, 158, 250, 'right'); } });
+// B: 15 ngày tìm được giá, 16 ngày model tự điền
+const COGIA = new Set([0, 8, 11, 12, 13, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+canh('B', 'b', { troi: 0, may: { pos: [0, 4.2, 11.0], look: [0, 1.62, 0], fov: 25 }, dung(S) { S.dat(D.nenGo()); S.dat(trai(9.4, 3.0), [.3, 0, 1.5]); const v = S.vet('xuoi', [-2.75, 0, -.2], .28, 1.42); v.toMat(.5, 3, 1.3).nhin(.5, { nghieng: .13, cui: .04 }, .1);
+    for (let i = 0; i < 31; i++) { const co = COGIA.has(i), h = Math.floor(i / 11), k = i % 11, g = new THREE.Group(); g.add(D.oNgay(co ? XANH : CAM)); dat(g, chu(String(i < 30 ? i + 2 : 1), .17, .17, { mau: '#fff', co: .95 }), [0, .17, .04]); S.dat(g, [-.92 + k * .385, .06 + (2 - h) * .69, .75], [0, 0, 0], 1.98); } },
+  ve(x) { to(x, [['15 found.', XANH], ['16 guessed.', CAM]], 760, 170, 200); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>

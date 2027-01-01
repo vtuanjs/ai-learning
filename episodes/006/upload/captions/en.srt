@@ -1,0 +1,671 @@
+1
+00:00:00,000 --> 00:00:04,770
+In this lesson, we look at what a model
+actually receives before it answers.
+
+2
+00:00:04,930 --> 00:00:08,850
+We start with a real mistake,
+made by a very small model.
+
+3
+00:00:08,900 --> 00:00:11,260
+Then we open up everything it was sent,
+
+4
+00:00:11,310 --> 00:00:14,380
+piece by piece, and give
+each piece its name.
+
+5
+00:00:14,430 --> 00:00:18,640
+At the end, one sentence is added,
+and the same model tries again.
+
+6
+00:00:18,690 --> 00:00:20,910
+You don't need to know how to code.
+
+7
+00:00:21,210 --> 00:00:22,360
+Here is the question.
+
+8
+00:00:22,410 --> 00:00:25,090
+What are the current time
+and weather in Vancouver?
+
+9
+00:00:25,140 --> 00:00:27,650
+That's a city on the west coast of Canada.
+
+10
+00:00:27,700 --> 00:00:31,830
+This is a real run, from the test files
+behind the book this series follows:
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth, by Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+The model is so small that it ran
+on the author's own computer.
+
+13
+00:00:38,560 --> 00:00:39,840
+The answer looked fine.
+
+14
+00:00:39,890 --> 00:00:44,280
+Mostly clear, about eighteen degrees,
+and just after two in the afternoon.
+
+15
+00:00:45,050 --> 00:00:48,250
+But in Vancouver, it was just
+after eleven in the morning.
+
+16
+00:00:48,300 --> 00:00:50,790
+The time was wrong by three hours.
+
+17
+00:00:51,550 --> 00:00:54,210
+To find out why, let's
+not start with the model.
+
+18
+00:00:54,260 --> 00:00:56,340
+Let's start with what it received.
+
+19
+00:00:57,100 --> 00:00:58,660
+This parrot is the model.
+
+20
+00:00:58,710 --> 00:01:00,330
+The desk is its context:
+
+21
+00:01:00,380 --> 00:01:02,290
+everything it can see right now.
+
+22
+00:01:02,340 --> 00:01:04,970
+The workshop around it
+is ordinary software.
+
+23
+00:01:05,090 --> 00:01:08,960
+Each time the workshop asks the
+parrot something, that is one call.
+
+24
+00:01:09,010 --> 00:01:11,390
+And every call starts with an empty desk.
+
+25
+00:01:11,440 --> 00:01:14,300
+So the workshop has to
+lay out a stack of cards.
+
+26
+00:01:14,350 --> 00:01:16,820
+At the bottom: instructions
+from the developer.
+
+27
+00:01:16,870 --> 00:01:18,440
+You are a helpful assistant.
+
+28
+00:01:18,490 --> 00:01:20,410
+Use tools for current facts.
+
+29
+00:01:20,460 --> 00:01:22,780
+This card is called the system prompt.
+
+30
+00:01:22,830 --> 00:01:25,540
+On top of that: the two
+tools it may ask for.
+
+31
+00:01:25,590 --> 00:01:28,160
+What each one does, and what to fill in.
+
+32
+00:01:29,150 --> 00:01:31,120
+These are the tool definitions.
+
+33
+00:01:31,260 --> 00:01:32,770
+Then comes your question.
+
+34
+00:01:32,820 --> 00:01:34,360
+I left out its last line:
+
+35
+00:01:34,410 --> 00:01:35,870
+call both tools.
+
+36
+00:01:35,920 --> 00:01:37,790
+This is the user message.
+
+37
+00:01:37,840 --> 00:01:40,040
+The simplest call has just two cards:
+
+38
+00:01:40,090 --> 00:01:41,800
+instructions, and a message.
+
+39
+00:01:41,850 --> 00:01:44,560
+This one needs tools, so it has three.
+
+40
+00:01:44,610 --> 00:01:45,970
+Now look at the size.
+
+41
+00:01:46,020 --> 00:01:50,050
+In this call, your question is less
+than five percent of the text.
+
+42
+00:01:50,870 --> 00:01:52,780
+The workshop put in the rest.
+
+43
+00:01:53,030 --> 00:01:55,750
+The parrot reads the
+stack from the bottom up.
+
+44
+00:01:56,190 --> 00:01:58,190
+Then it writes a card of its own.
+
+45
+00:01:58,240 --> 00:01:59,430
+Not an answer yet.
+
+46
+00:01:59,480 --> 00:02:03,040
+Two requests: one for the time,
+and one for the temperature.
+
+47
+00:02:03,940 --> 00:02:06,470
+Whatever the model writes,
+a request or an answer,
+
+48
+00:02:06,520 --> 00:02:08,650
+is called an assistant message.
+
+49
+00:02:08,700 --> 00:02:10,320
+The parrot can only ask.
+
+50
+00:02:10,370 --> 00:02:12,270
+The workshop runs the tools.
+
+51
+00:02:12,320 --> 00:02:16,150
+Neither request has to wait for the
+other, so both run at the same time.
+
+52
+00:02:16,200 --> 00:02:18,250
+The clock answers almost instantly.
+
+53
+00:02:18,300 --> 00:02:20,460
+The weather takes about three seconds.
+
+54
+00:02:20,510 --> 00:02:24,080
+Each reply comes back as a
+new card: a tool result.
+
+55
+00:02:24,130 --> 00:02:27,760
+Many systems put a matching tag
+on each request and its result.
+
+56
+00:02:27,810 --> 00:02:31,800
+Swap two tags, and the model would be
+told that the time is a temperature.
+
+57
+00:02:32,440 --> 00:02:37,000
+So, five kinds of cards.
+System prompt. Tool definitions.
+
+58
+00:02:37,050 --> 00:02:40,600
+User message. Assistant
+message. Tool result.
+
+59
+00:02:40,940 --> 00:02:42,710
+Now the first call is over.
+
+60
+00:02:42,760 --> 00:02:44,610
+The parrot keeps nothing from it.
+
+61
+00:02:44,660 --> 00:02:46,310
+The desk is empty again.
+
+62
+00:02:46,360 --> 00:02:49,840
+You might expect the workshop to
+send just the two new results.
+
+63
+00:02:49,890 --> 00:02:53,970
+But then the parrot would see a time
+and a temperature, and no question.
+
+64
+00:02:55,130 --> 00:02:58,000
+So the workshop lays out
+the whole stack again.
+
+65
+00:02:58,050 --> 00:03:01,470
+System prompt.
+Tool definitions. Your message.
+
+66
+00:03:01,520 --> 00:03:03,090
+The parrot's own requests.
+
+67
+00:03:03,140 --> 00:03:05,390
+And on top, the two results.
+
+68
+00:03:05,440 --> 00:03:08,480
+In lesson one, the cards
+seemed to stay on the desk.
+
+69
+00:03:08,530 --> 00:03:10,560
+This is what was really happening.
+
+70
+00:03:10,610 --> 00:03:14,110
+In this run, the second call
+begins with the whole first call,
+
+71
+00:03:14,160 --> 00:03:15,510
+letter for letter.
+
+72
+00:03:16,400 --> 00:03:18,000
+Only the top is new.
+
+73
+00:03:18,050 --> 00:03:20,470
+The parrot reads it all,
+and writes its answer:
+
+74
+00:03:20,520 --> 00:03:22,760
+just after two in the afternoon.
+
+75
+00:03:23,290 --> 00:03:26,790
+Here are all the cards again.
+The instructions. The tools.
+
+76
+00:03:26,840 --> 00:03:29,620
+The question. The requests. The results.
+
+77
+00:03:29,670 --> 00:03:33,470
+The mistake began on one of them.
+Which one? Take a look.
+
+78
+00:03:38,310 --> 00:03:40,020
+It's the card the model wrote.
+
+79
+00:03:40,070 --> 00:03:42,390
+To get the weather,
+it asked for Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+To get the time, it asked for New York.
+
+81
+00:03:46,050 --> 00:03:47,360
+The clock did its job.
+
+82
+00:03:47,410 --> 00:03:50,290
+It really was just after two, in New York.
+
+83
+00:03:50,340 --> 00:03:52,390
+Why New York? We can't be sure.
+
+84
+00:03:52,440 --> 00:03:53,880
+But look at the tool card.
+
+85
+00:03:53,930 --> 00:03:56,900
+The time tool's first example is New York.
+
+86
+00:03:57,930 --> 00:03:59,640
+And there was a second chance.
+
+87
+00:03:59,690 --> 00:04:01,770
+The result card said New York too.
+
+88
+00:04:01,820 --> 00:04:05,150
+The model read it, and still
+told the user: Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+So having it all on the desk doesn't
+mean the model will read it well.
+
+90
+00:04:10,160 --> 00:04:12,610
+The author's automatic checks all passed.
+
+91
+00:04:12,660 --> 00:04:14,890
+None of them looked at
+which city it asked for.
+
+92
+00:04:14,940 --> 00:04:17,130
+The author caught that by hand.
+
+93
+00:04:17,760 --> 00:04:20,820
+About a minute and a half later,
+the author ran it again.
+
+94
+00:04:20,870 --> 00:04:23,690
+Same model, same question, same tools.
+
+95
+00:04:23,740 --> 00:04:26,420
+One sentence was added to the bottom card.
+
+96
+00:04:28,450 --> 00:04:29,080
+In short:
+
+97
+00:04:29,130 --> 00:04:33,330
+for the time in Vancouver,
+fill in Vancouver, not another city.
+
+98
+00:04:34,010 --> 00:04:36,420
+This time, the request says Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+The clock says eleven minutes past eleven.
+
+100
+00:04:38,800 --> 00:04:40,390
+And so does the answer.
+
+101
+00:04:41,690 --> 00:04:43,550
+The model learned nothing in between.
+
+102
+00:04:43,600 --> 00:04:45,840
+It just received a different stack.
+
+103
+00:04:46,480 --> 00:04:49,540
+And this model is one file,
+about half a gigabyte.
+
+104
+00:04:49,590 --> 00:04:54,300
+Told exactly what to fill in, even a
+model that small did the whole task.
+
+105
+00:04:54,350 --> 00:04:57,580
+Two warnings. That sentence
+only covers Vancouver.
+
+106
+00:04:57,630 --> 00:05:01,650
+And with one run each, this shows
+what can happen, not how often.
+
+107
+00:05:02,510 --> 00:05:06,200
+So here is the loop that keeps an
+agent working, seen from the desk.
+
+108
+00:05:06,250 --> 00:05:07,850
+Lay out the whole stack.
+
+109
+00:05:07,900 --> 00:05:09,730
+The model writes one card.
+
+110
+00:05:09,780 --> 00:05:11,460
+If it's a request, run it.
+
+111
+00:05:11,510 --> 00:05:15,450
+Put the request and the results on top,
+and lay out the whole stack again.
+
+112
+00:05:15,500 --> 00:05:18,560
+If it's an answer, with no request, stop.
+
+113
+00:05:19,950 --> 00:05:23,330
+A model may get stuck, and ask
+for the same thing forever.
+
+114
+00:05:23,380 --> 00:05:25,310
+So the workshop sets a limit.
+
+115
+00:05:25,360 --> 00:05:27,880
+In the book's example, eight calls.
+
+116
+00:05:28,700 --> 00:05:32,350
+Now you type: what about
+Tokyo? Three words.
+
+117
+00:05:32,400 --> 00:05:35,460
+They only make sense because the
+workshop kept the old cards,
+
+118
+00:05:35,510 --> 00:05:37,900
+and lays them all out again underneath.
+
+119
+00:05:38,100 --> 00:05:39,710
+Look at the shape of the stack.
+
+120
+00:05:39,760 --> 00:05:42,880
+Within one chat, the bottom
+usually stays the same:
+
+121
+00:05:42,930 --> 00:05:45,190
+system prompt and tool definitions.
+
+122
+00:05:45,240 --> 00:05:47,930
+The rest grows, card by card.
+
+123
+00:05:47,980 --> 00:05:51,540
+When it gets too tall, the workshop
+may shorten the older cards.
+
+124
+00:05:51,590 --> 00:05:53,600
+That is a lesson of its own.
+
+125
+00:05:53,890 --> 00:05:56,090
+Of course, there are no real cards.
+
+126
+00:05:56,140 --> 00:06:00,150
+It is one long text, with small
+marks where each part begins.
+
+127
+00:06:01,930 --> 00:06:04,360
+And the workshop chooses what goes in.
+
+128
+00:06:04,410 --> 00:06:07,850
+Before each card, this model
+also wrote out some thinking.
+
+129
+00:06:07,900 --> 00:06:11,380
+In this run, that thinking was
+left out of the second call.
+
+130
+00:06:12,040 --> 00:06:14,500
+Some services can now keep
+the old conversation,
+
+131
+00:06:14,550 --> 00:06:17,100
+so the workshop doesn't
+have to send it again.
+
+132
+00:06:17,150 --> 00:06:19,910
+But the model still works
+from the whole stack.
+
+133
+00:06:19,960 --> 00:06:23,250
+And developers who build on
+OpenAI's service still pay for
+
+134
+00:06:23,300 --> 00:06:27,210
+that old part on every call,
+though often at a lower price.
+
+135
+00:06:28,010 --> 00:06:31,410
+Let's lay out the stack once
+more, from an empty desk.
+
+136
+00:06:31,480 --> 00:06:34,340
+The system prompt:
+what the developer wants.
+
+137
+00:06:34,390 --> 00:06:37,120
+The tool definitions: what it may ask for.
+
+138
+00:06:37,170 --> 00:06:39,560
+The user message: what you want.
+
+139
+00:06:39,610 --> 00:06:42,290
+The assistant messages:
+what the model wrote.
+
+140
+00:06:42,340 --> 00:06:44,880
+The tool results: what came back.
+
+141
+00:06:45,010 --> 00:06:47,370
+Every call, the whole stack again.
+
+142
+00:06:47,420 --> 00:06:50,710
+Apart from its training,
+that is all the model has.
+
+143
+00:06:50,760 --> 00:06:53,630
+So when an agent does
+something strange, first ask:
+
+144
+00:06:53,680 --> 00:06:55,300
+what was in the stack?
+
+145
+00:06:56,390 --> 00:06:58,120
+One question to take with you.
+
+146
+00:06:58,170 --> 00:07:01,350
+Early in a long chat,
+you give your assistant a rule.
+
+147
+00:07:01,400 --> 00:07:03,820
+An hour later, it breaks that rule.
+
+148
+00:07:03,870 --> 00:07:05,770
+What would you check first?
+
+149
+00:07:08,840 --> 00:07:11,640
+Next time, we stay at
+the bottom of the stack.
+
+150
+00:07:11,690 --> 00:07:16,060
+Suppose a line there shows the current
+time, so it changes on every call.
+
+151
+00:07:16,110 --> 00:07:19,600
+Why can that make every call
+slower and more expensive?

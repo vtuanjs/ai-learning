@@ -1,0 +1,19 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    ["All five were sent", "that's a failure.", 0.6],
+    ["An angry passenger wants", "a full refund.", 0.45],
+    ["The rule lands on", "some taxes back.", 0.45],
+    ["So the answer is", "to a human.", 0.75],
+    ["Why? One line in", "send them to a human.", 0.35],
+    ["Don't argue.", "It sounds kind.", 1.25],
+    ["So let's fix that line.", "that line.", 0.4],
+    ["Here, the author told the parrot", "nothing else.", 0.5],
+    ["The new line says:", "about the rules.", 0.75],
+    ["The difficult passengers: from", "to two.", 0.8],
+    ["Two were still sent", "to a human.", 1.8],
+    ["This is one model,", "one try per message.", 0.75],
+    ["A model can read", "not follow it.", 2.7]
+  ]
+}

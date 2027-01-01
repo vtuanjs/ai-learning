@@ -1,0 +1,551 @@
+1
+00:00:00,000 --> 00:00:03,390
+Trong bài này, ta đi tìm
+đường biên của một AI Agent:
+
+2
+00:00:03,440 --> 00:00:06,590
+Agent kết thúc ở đâu,
+và thế giới bắt đầu từ đâu.
+
+3
+00:00:06,760 --> 00:00:11,380
+Đầu tiên, ta dựng một cánh cửa,
+rồi xếp xem cái gì ở trong, cái gì ở ngoài.
+
+4
+00:00:11,510 --> 00:00:14,420
+Rồi ta xem một Agent thật bị kẹt.
+
+5
+00:00:14,500 --> 00:00:17,220
+Sau đó, ta xem ai nên
+kiểm tra những gì đi ra,
+
+6
+00:00:17,270 --> 00:00:20,140
+và Agent cất được những điều nó học ở đâu.
+
+7
+00:00:20,190 --> 00:00:24,380
+Xem xong, bạn sẽ biết nên nhìn vào
+đâu trước khi một Agent bị kẹt.
+
+8
+00:00:24,870 --> 00:00:26,860
+Hãy hình dung Agent là một căn xưởng.
+
+9
+00:00:26,910 --> 00:00:27,990
+Con vẹt là model:
+
+10
+00:00:28,040 --> 00:00:30,900
+nó đọc, rồi quyết định làm gì tiếp theo.
+
+11
+00:00:30,950 --> 00:00:33,150
+Mặt bàn là những gì nó thấy được lúc này.
+
+12
+00:00:33,200 --> 00:00:35,650
+Trên tường là các tool nó có thể xin dùng.
+
+13
+00:00:35,700 --> 00:00:37,900
+Còn căn phòng là phần mềm bình thường.
+
+14
+00:00:37,950 --> 00:00:40,730
+Phần mềm chạy các tool,
+rồi mang kết quả về.
+
+15
+00:00:40,870 --> 00:00:42,340
+Giờ ta lắp một cánh cửa.
+
+16
+00:00:42,390 --> 00:00:44,620
+Mọi thứ ở phía này là Agent.
+
+17
+00:00:44,670 --> 00:00:46,490
+Phía bên kia là thế giới.
+
+18
+00:00:46,540 --> 00:00:49,830
+Kỹ sư gọi đó là môi trường.
+Các trang web. Các file.
+
+19
+00:00:49,880 --> 00:00:51,480
+Các Agent khác. Và bạn.
+
+20
+00:00:51,530 --> 00:00:54,020
+Đúng vậy, cả các file
+trên cùng một máy tính.
+
+21
+00:00:54,070 --> 00:00:56,820
+Con vẹt chỉ nhận được một
+bản sao, đặt trên bàn.
+
+22
+00:00:57,220 --> 00:01:00,280
+Giờ là một lượt chạy thật, lấy từ
+cuốn sách làm nền cho loạt bài:
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth, của Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+Người dùng muốn một bản báo cáo
+xem một tháng qua Bitcoin ra sao,
+
+25
+00:01:06,410 --> 00:01:08,040
+kèm lời khuyên mua bán.
+
+26
+00:01:08,810 --> 00:01:10,510
+Agent này có hai tool.
+
+27
+00:01:10,560 --> 00:01:11,830
+Một cái tìm trên web.
+
+28
+00:01:11,880 --> 00:01:14,200
+Cái kia là một chiếc hộp chạy code.
+
+29
+00:01:14,250 --> 00:01:16,630
+Nó được dặn là chỗ nào
+chưa rõ thì phải hỏi.
+
+30
+00:01:16,680 --> 00:01:18,070
+Nên nó hỏi người dùng:
+
+31
+00:01:18,120 --> 00:01:19,900
+lấy giá từ trang nào?
+
+32
+00:01:19,950 --> 00:01:21,890
+Câu trả lời đi vào qua cửa.
+
+33
+00:01:21,940 --> 00:01:24,910
+Rồi nó tìm tin tức. Các trang web đi vào.
+
+34
+00:01:24,960 --> 00:01:28,130
+Tiếp theo, nó viết code để lấy
+giá từng ngày từ trang đó,
+
+35
+00:01:28,180 --> 00:01:31,250
+và xin chạy trong hộp. Không có trả lời.
+
+36
+00:01:31,300 --> 00:01:33,490
+Nó thử một trang khác. Không có trả lời.
+
+37
+00:01:33,540 --> 00:01:37,090
+Nó thử lại trang đầu,
+bằng cách khác. Không có trả lời.
+
+38
+00:01:37,910 --> 00:01:41,490
+Thử ba lần, và không có gì trở về.
+Vậy vấn đề nằm ở đâu?
+
+39
+00:01:41,540 --> 00:01:45,220
+Ở con vẹt? Ở đoạn code nó viết?
+Hay ở chiếc hộp? Bạn đoán thử nhé.
+
+40
+00:01:47,860 --> 00:01:51,070
+Là chiếc hộp. Tool tìm kiếm ra được web.
+
+41
+00:01:51,120 --> 00:01:53,050
+Còn chiếc hộp thì không có lối ra.
+
+42
+00:01:53,100 --> 00:01:55,610
+Con vẹt thông minh hơn cũng
+sẽ đụng đúng bức tường đó.
+
+43
+00:01:55,660 --> 00:01:57,650
+Nên Agent quay lại tìm kiếm.
+
+44
+00:01:57,700 --> 00:02:01,510
+Theo ghi chú của chính nó, nó tìm
+được giá của khoảng một nửa số ngày.
+
+45
+00:02:01,940 --> 00:02:03,910
+Những ngày còn lại nó tự điền vào.
+
+46
+00:02:03,960 --> 00:02:05,770
+Rồi chiếc hộp tính toán.
+
+47
+00:02:05,820 --> 00:02:09,410
+Phép tính là thật. Khoảng một
+nửa số giá là phỏng đoán.
+
+48
+00:02:10,740 --> 00:02:11,630
+Còn bản báo cáo?
+
+49
+00:02:11,680 --> 00:02:12,770
+Nó nói, tóm lại là:
+
+50
+00:02:12,820 --> 00:02:15,850
+đây là giá thật từng ngày,
+tìm được trên web.
+
+51
+00:02:15,900 --> 00:02:17,820
+Nó không hề nhắc tới những chỗ trống.
+
+52
+00:02:18,750 --> 00:02:20,290
+Chiếc hộp gây ra những chỗ trống.
+
+53
+00:02:20,340 --> 00:02:22,240
+Nhưng con vẹt mới là bên viết bản báo cáo.
+
+54
+00:02:22,290 --> 00:02:24,350
+Giá thật vẫn ở ngoài kia.
+
+55
+00:02:24,400 --> 00:02:27,650
+Trên bàn chỉ có một bản sao,
+với những chỗ trống đã được điền vào.
+
+56
+00:02:28,390 --> 00:02:31,280
+Vậy, vẫn với con vẹt đó,
+có hai thứ quyết định giới hạn:
+
+57
+00:02:31,330 --> 00:02:34,680
+cái gì vào được, và các tool
+làm được gì ở ngoài kia.
+
+58
+00:02:35,370 --> 00:02:36,860
+Lấy hai Agent khác làm ví dụ.
+
+59
+00:02:36,910 --> 00:02:38,510
+Cursor giúp lập trình viên.
+
+60
+00:02:38,560 --> 00:02:40,750
+Code và thông báo lỗi đi vào.
+
+61
+00:02:40,800 --> 00:02:43,580
+Nó sửa được file, và chạy
+được các bài kiểm tra.
+
+62
+00:02:43,630 --> 00:02:45,720
+Pine AI lo việc vặt.
+
+63
+00:02:45,770 --> 00:02:47,890
+Hoá đơn của bạn đi vào, nếu bạn cho phép.
+
+64
+00:02:47,940 --> 00:02:51,070
+Nó gọi điện được cho công ty,
+và xin giảm giá.
+
+65
+00:02:51,120 --> 00:02:55,200
+Tool có thể để nhìn, để làm, để gọi
+Agent khác, hoặc để nói chuyện với bạn.
+
+66
+00:02:55,250 --> 00:02:57,930
+Và có một loại chạy chiều
+ngược lại, như chuông cửa:
+
+67
+00:02:57,980 --> 00:03:00,810
+một email tới, và đánh thức Agent.
+
+68
+00:03:00,860 --> 00:03:04,770
+Vậy khi một Agent bị kẹt,
+hãy xem cánh cửa và các tool trước.
+
+69
+00:03:04,820 --> 00:03:08,840
+Có đúng thông tin, hoặc đúng tool,
+thì thường có thể làm được việc đó.
+
+70
+00:03:08,890 --> 00:03:11,340
+Nếu cả hai đều ổn, lúc đó
+hãy thử một model tốt hơn.
+
+71
+00:03:11,390 --> 00:03:15,860
+Ở đây, một tool mang giá vào có thể giúp
+được, và chiếc hộp vẫn có thể đóng kín.
+
+72
+00:03:15,910 --> 00:03:19,670
+Nếu đoạn code gây hại, hộp kín
+giúp giữ cái hại đó ở bên trong.
+
+73
+00:03:20,080 --> 00:03:23,390
+Bản báo cáo Bitcoin có đưa ra lời
+khuyên mua bán mà người dùng đã xin.
+
+74
+00:03:23,440 --> 00:03:25,890
+Nhưng Agent không có tool nào để mua bán.
+
+75
+00:03:25,940 --> 00:03:27,610
+Giờ thử tưởng tượng ta cho nó một cái.
+
+76
+00:03:27,660 --> 00:03:29,900
+Một bước sai là mất tiền thật.
+
+77
+00:03:29,950 --> 00:03:32,880
+Vì vậy căn xưởng phải kiểm
+tra từng yêu cầu trước đã.
+
+78
+00:03:32,930 --> 00:03:34,750
+Được phép không? Có dưới hạn mức không?
+
+79
+00:03:34,800 --> 00:03:36,680
+Có cần một người đồng ý không?
+
+80
+00:03:37,630 --> 00:03:39,510
+Các bước này có thể là code bình thường.
+
+81
+00:03:39,560 --> 00:03:42,480
+Như vậy chúng không phụ thuộc
+vào sự cẩn thận của con vẹt.
+
+82
+00:03:44,150 --> 00:03:45,700
+Báo cáo cũng cần được kiểm tra.
+
+83
+00:03:45,750 --> 00:03:47,620
+Từng con số lấy từ đâu ra?
+
+84
+00:03:47,670 --> 00:03:51,390
+Những việc rủi ro, như trả tiền hay
+xoá dữ liệu, nên có tool riêng,
+
+85
+00:03:51,440 --> 00:03:54,650
+với giới hạn chặt và ghi lại mỗi lần dùng.
+
+86
+00:03:55,520 --> 00:03:57,830
+Mọi thứ ở trong cửa, trừ con vẹt,
+
+87
+00:03:57,880 --> 00:04:01,430
+được gọi là harness, giống bộ dây
+cương trên một con ngựa khoẻ.
+
+88
+00:04:02,410 --> 00:04:04,550
+Model giỏi hơn vẫn cần
+những bước kiểm tra này.
+
+89
+00:04:04,600 --> 00:04:08,210
+Model tự làm càng nhiều,
+sai sót càng có thể lan xa.
+
+90
+00:04:08,500 --> 00:04:10,180
+Agent của ta có học được một điều:
+
+91
+00:04:10,230 --> 00:04:12,170
+chiếc hộp không ra được web.
+
+92
+00:04:12,220 --> 00:04:14,840
+Có ba chỗ để cất một bài học như vậy.
+
+93
+00:04:14,890 --> 00:04:16,270
+Một: mặt bàn.
+
+94
+00:04:16,320 --> 00:04:20,560
+Ba lần hỏng còn nằm ở đó, nên Agent
+thôi không xin giá từ chiếc hộp nữa.
+
+95
+00:04:20,610 --> 00:04:23,110
+Dọn bàn đi là bài học mất.
+
+96
+00:04:23,850 --> 00:04:27,180
+Hai: một file, hoặc một
+thay đổi ở chính căn xưởng.
+
+97
+00:04:27,230 --> 00:04:30,220
+Cách này còn lại lâu dài,
+và con người đọc được, sửa được.
+
+98
+00:04:30,270 --> 00:04:33,400
+Ba: chính con vẹt, khi con
+người huấn luyện nó lần nữa.
+
+99
+00:04:33,450 --> 00:04:35,390
+Cách này chậm hơn và tốn hơn.
+
+100
+00:04:35,440 --> 00:04:38,080
+Nó hợp với những kỹ năng khó viết ra.
+
+101
+00:04:38,360 --> 00:04:41,860
+Vậy huấn luyện có biến con vẹt
+thành cả Agent được không?
+
+102
+00:04:41,910 --> 00:04:44,620
+Nó dạy được con vẹt khi nào nên xin tool.
+
+103
+00:04:44,670 --> 00:04:47,180
+Nhưng vẫn phải có thứ khác chạy tool đó.
+
+104
+00:04:47,230 --> 00:04:50,120
+Nhìn từ ngoài, có thể
+tưởng con vẹt làm hết.
+
+105
+00:04:50,170 --> 00:04:54,480
+Trong lượt chạy của ta, việc tìm kiếm và chiếc
+hộp chạy trên máy của công ty làm ra model.
+
+106
+00:04:54,530 --> 00:04:58,930
+Căn xưởng đó không nằm trên máy của
+người dùng, nhưng nó vẫn có đó.
+
+107
+00:04:59,160 --> 00:05:01,280
+Đây là một lượt chạy, với một model.
+
+108
+00:05:01,330 --> 00:05:04,060
+Nó cho thấy điều có thể xảy ra,
+không nói có hay xảy ra không.
+
+109
+00:05:05,930 --> 00:05:07,450
+Không có cánh cửa nào thật cả.
+
+110
+00:05:07,500 --> 00:05:09,700
+Kỹ sư quyết định vẽ đường biên ở đâu.
+
+111
+00:05:09,750 --> 00:05:12,950
+Có người đặt chiếc hộp chạy code
+ở trong, có người đặt ở ngoài.
+
+112
+00:05:13,940 --> 00:05:15,360
+Ta vẽ lại một lần nữa.
+
+113
+00:05:15,410 --> 00:05:19,800
+Bên trong: một con vẹt quyết
+định, một mặt bàn, các tool,
+
+114
+00:05:19,850 --> 00:05:23,810
+và một căn xưởng chạy các tool đó,
+và nên kiểm tra những gì đi ra.
+
+115
+00:05:23,860 --> 00:05:25,910
+Bên ngoài: thế giới.
+
+116
+00:05:25,960 --> 00:05:28,890
+Thứ gì không vào được
+thì Agent không thấy.
+
+117
+00:05:28,940 --> 00:05:32,300
+Việc gì không có tool làm
+thì nó chỉ nói về được thôi.
+
+118
+00:05:32,660 --> 00:05:34,440
+Một câu hỏi để bạn mang theo.
+
+119
+00:05:34,490 --> 00:05:36,450
+Một Agent gọi công ty điện thoại của bạn.
+
+120
+00:05:36,500 --> 00:05:39,900
+Người ở đó nói: xong rồi,
+hoá đơn của bạn sẽ giảm.
+
+121
+00:05:39,950 --> 00:05:41,830
+Còn thứ gì phải đi vào qua cửa,
+
+122
+00:05:41,880 --> 00:05:44,780
+thì Agent mới biết được
+điều đó đã thật sự xảy ra?
+
+123
+00:05:47,780 --> 00:05:50,910
+Lần tới: vẫn con vẹt đó,
+trong một căn xưởng tốt hơn.
+
+124
+00:05:50,960 --> 00:05:52,550
+Điều đó thay đổi được bao nhiêu?

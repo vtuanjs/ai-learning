@@ -1,0 +1,810 @@
+1
+00:00:00,000 --> 00:00:02,920
+Dans cette leçon, on regarde
+une petite ligne de texte
+
+2
+00:00:02,970 --> 00:00:06,620
+qui peut rendre un agent
+IA plus lent et plus cher.
+
+3
+00:00:06,760 --> 00:00:09,880
+Elle dit seulement à l'agent
+quelle heure il est.
+
+4
+00:00:09,930 --> 00:00:14,660
+D'abord, on voit comment un modèle lit,
+et quelle part de ce travail peut être gardée.
+
+5
+00:00:14,710 --> 00:00:18,940
+Puis on change cette seule ligne,
+et on regarde combien on perd.
+
+6
+00:00:18,990 --> 00:00:20,970
+Ensuite, un vrai test.
+
+7
+00:00:21,020 --> 00:00:23,020
+À toi de deviner le résultat.
+
+8
+00:00:23,540 --> 00:00:26,620
+Une boutique a un agent IA
+qui répond à ses clients.
+
+9
+00:00:26,670 --> 00:00:28,140
+Le perroquet est le modèle.
+
+10
+00:00:28,190 --> 00:00:31,770
+À part son entraînement, il n'a que
+les cartes posées sur le bureau.
+
+11
+00:00:31,820 --> 00:00:33,740
+Tout en bas, les règles de la boutique.
+
+12
+00:00:33,790 --> 00:00:35,910
+Le support est ouvert de 9 h à 17 h.
+
+13
+00:00:35,960 --> 00:00:37,640
+Puis une liste d'outils.
+
+14
+00:00:37,690 --> 00:00:39,250
+Au-dessus, un client demande :
+
+15
+00:00:39,300 --> 00:00:41,330
+je peux parler à quelqu'un maintenant ?
+
+16
+00:00:41,390 --> 00:00:43,810
+Pour répondre, le perroquet
+a besoin de l'heure.
+
+17
+00:00:43,860 --> 00:00:47,090
+Alors un développeur glisse une
+carte de plus sous la pile.
+
+18
+00:00:47,140 --> 00:00:49,470
+Heure actuelle : 14 h 05.
+
+19
+00:00:49,580 --> 00:00:53,090
+Chaque fois que l'agent a besoin du
+modèle, toute la pile est renvoyée.
+
+20
+00:00:53,140 --> 00:00:54,670
+C'est un appel.
+
+21
+00:00:54,720 --> 00:00:57,340
+Et à chaque appel, la carte
+de l'horloge est nouvelle.
+
+22
+00:00:57,390 --> 00:01:00,600
+Une carte change. Les trois
+au-dessus restent les mêmes.
+
+23
+00:01:00,650 --> 00:01:02,990
+Alors, combien de travail
+faut-il refaire ?
+
+24
+00:01:04,250 --> 00:01:06,270
+Le perroquet lit de bas en haut.
+
+25
+00:01:06,320 --> 00:01:09,270
+Pour chaque carte, il fait une
+petite plaquette d'argile.
+
+26
+00:01:09,400 --> 00:01:10,630
+D'abord, l'horloge.
+
+27
+00:01:10,680 --> 00:01:13,330
+La plaquette dit : il est 14 h 05.
+
+28
+00:01:13,390 --> 00:01:16,560
+Ensuite, les règles. Ouvert de 9 h à 17 h.
+
+29
+00:01:16,610 --> 00:01:19,890
+Le perroquet regarde l'horloge,
+plus bas, et relie les deux.
+
+30
+00:01:19,940 --> 00:01:22,550
+Cette plaquette dit : ouvert en ce moment.
+
+31
+00:01:22,620 --> 00:01:23,940
+Regarde-la bien.
+
+32
+00:01:23,990 --> 00:01:27,950
+Elle appartient aux règles,
+mais l'heure est déjà incrustée dedans.
+
+33
+00:01:28,640 --> 00:01:32,350
+Puis la question. Le perroquet regarde à
+nouveau toutes les plaquettes du dessous.
+
+34
+00:01:32,400 --> 00:01:35,880
+Il prend beaucoup aux règles,
+et juste un peu aux autres.
+
+35
+00:01:35,940 --> 00:01:38,550
+Ce regard en arrière
+s'appelle l'attention.
+
+36
+00:01:38,750 --> 00:01:40,600
+Chaque plaquette a deux moitiés.
+
+37
+00:01:40,650 --> 00:01:43,620
+La clé (key) dit de quoi parle
+la plaquette, pour la retrouver.
+
+38
+00:01:43,670 --> 00:01:46,200
+La valeur (value), c'est
+ce qu'on peut y prendre.
+
+39
+00:01:46,250 --> 00:01:49,910
+Donc chaque plaquette est faite en
+regardant en bas. Jamais en haut.
+
+40
+00:01:50,550 --> 00:01:52,220
+Les plaquettes demandent du travail.
+
+41
+00:01:52,270 --> 00:01:55,460
+Alors le service qui fait tourner le
+modèle les garde, sur un plateau.
+
+42
+00:01:55,540 --> 00:01:58,310
+D'abord, le plateau aide à
+l'intérieur d'une même réponse.
+
+43
+00:01:58,360 --> 00:02:01,780
+Le perroquet lit et écrit par
+petits morceaux, appelés tokens.
+
+44
+00:02:01,830 --> 00:02:05,480
+Pour chaque nouveau morceau,
+il regarde à nouveau toutes les plaquettes.
+
+45
+00:02:05,530 --> 00:02:09,240
+Sans le plateau, il referait toutes
+les plaquettes, à chaque morceau.
+
+46
+00:02:09,290 --> 00:02:12,590
+Avec le plateau, il n'en fait
+qu'une nouvelle à chaque fois.
+
+47
+00:02:12,640 --> 00:02:14,780
+Clés et valeurs, gardées sur un plateau.
+
+48
+00:02:14,830 --> 00:02:16,810
+C'est le KV cache.
+
+49
+00:02:20,000 --> 00:02:22,240
+Le plateau peut aussi
+aider à l'appel suivant.
+
+50
+00:02:22,290 --> 00:02:24,020
+Toute la pile arrive à nouveau.
+
+51
+00:02:24,070 --> 00:02:27,970
+Mais si les cartes sont identiques,
+leurs anciennes plaquettes peuvent revenir.
+
+52
+00:02:28,020 --> 00:02:30,800
+Seules les nouvelles cartes du
+haut ont besoin de plaquettes.
+
+53
+00:02:30,850 --> 00:02:33,350
+On appelle ça en général
+le prompt caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+Le plateau n'est pas une mémoire.
+
+55
+00:02:35,120 --> 00:02:37,200
+Le perroquet reçoit toujours chaque carte.
+
+56
+00:02:37,250 --> 00:02:39,920
+Il saute juste le travail déjà fait.
+
+57
+00:02:40,240 --> 00:02:41,400
+Retour à notre boutique.
+
+58
+00:02:41,450 --> 00:02:44,430
+Une minute plus tard,
+toute la pile est renvoyée.
+
+59
+00:02:44,480 --> 00:02:48,790
+L'horloge dit maintenant 14 h 06,
+donc son ancienne plaquette part.
+
+60
+00:02:48,870 --> 00:02:51,690
+Mais celle des règles a été faite
+en regardant l'ancienne heure.
+
+61
+00:02:51,740 --> 00:02:53,410
+Donc elle part aussi.
+
+62
+00:02:53,460 --> 00:02:55,360
+Les outils. La question.
+
+63
+00:02:55,410 --> 00:02:58,920
+Toute plaquette au-dessus de l'horloge
+a été faite avec l'ancienne heure.
+
+64
+00:02:58,970 --> 00:03:00,260
+Elles partent toutes.
+
+65
+00:03:00,310 --> 00:03:01,250
+Mais attends.
+
+66
+00:03:01,550 --> 00:03:03,950
+À 14 h 06, la boutique est encore ouverte.
+
+67
+00:03:04,000 --> 00:03:05,750
+Cette plaquette était encore juste.
+
+68
+00:03:05,800 --> 00:03:07,610
+C'est vrai. Mais rien ne le vérifie.
+
+69
+00:03:07,660 --> 00:03:11,110
+Et à 17 h 01, la même
+plaquette serait fausse.
+
+70
+00:03:11,960 --> 00:03:14,040
+Alors la règle est stricte.
+
+71
+00:03:14,820 --> 00:03:17,330
+Sous la première différence,
+elles peuvent rester.
+
+72
+00:03:17,380 --> 00:03:19,910
+À partir de là, vers le
+haut, tout est refait.
+
+73
+00:03:20,810 --> 00:03:23,730
+Et la réponse ne peut pas
+commencer avant que ce soit fini.
+
+74
+00:03:23,780 --> 00:03:26,490
+Voilà pourquoi une seule
+ligne peut coûter si cher.
+
+75
+00:03:26,540 --> 00:03:27,890
+Tu ne paies pas la ligne.
+
+76
+00:03:27,940 --> 00:03:30,650
+Tu paies tout ce qui est empilé dessus.
+
+77
+00:03:31,400 --> 00:03:33,240
+Et une différence peut être minuscule.
+
+78
+00:03:33,290 --> 00:03:37,720
+Les cartes sont réunies en une longue
+bande de texte, toujours au même format.
+
+79
+00:03:37,770 --> 00:03:40,220
+Un espace en trop peut suffire.
+
+80
+00:03:42,120 --> 00:03:45,400
+Maintenant, un vrai test, tiré du
+livre à l'origine de cette série :
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth, de Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+Le modèle est Kimi K2.6.
+La tâche est petite.
+
+83
+00:03:52,210 --> 00:03:54,810
+Trouver les fichiers de code
+d'un dossier, en lire deux,
+
+84
+00:03:54,860 --> 00:03:57,200
+et les résumer en trois phrases.
+
+85
+00:03:57,330 --> 00:04:00,440
+Dans la version un,
+rien ne change jamais en bas.
+
+86
+00:04:00,490 --> 00:04:02,830
+Il a fallu trois appels.
+Le service a indiqué
+
+87
+00:04:02,880 --> 00:04:06,880
+que des plaquettes gardées
+avaient resservi pour 768 tokens.
+
+88
+00:04:06,930 --> 00:04:09,350
+Le reste du texte, c'était
+surtout les deux fichiers.
+
+89
+00:04:09,400 --> 00:04:11,610
+Ils ne sont arrivés qu'au dernier appel.
+
+90
+00:04:11,840 --> 00:04:14,240
+La version deux a les trois mêmes outils.
+
+91
+00:04:14,290 --> 00:04:16,050
+Mêmes noms, mêmes mots.
+
+92
+00:04:16,100 --> 00:04:19,140
+Mais avant chaque appel,
+leur ordre est mélangé.
+
+93
+00:04:19,190 --> 00:04:22,760
+Dans le format de ce modèle,
+la liste d'outils est tout en bas.
+
+94
+00:04:22,810 --> 00:04:25,160
+Alors, que devient le chiffre de 768 ?
+
+95
+00:04:25,210 --> 00:04:28,170
+Il baisse un peu, ou beaucoup ?
+Essaie de deviner.
+
+96
+00:04:30,770 --> 00:04:32,990
+256.
+
+97
+00:04:33,460 --> 00:04:35,110
+Il n'en reste qu'un tiers.
+
+98
+00:04:35,160 --> 00:04:37,210
+Pour toi, c'est la même boîte à outils.
+
+99
+00:04:37,260 --> 00:04:39,520
+Pour le plateau, c'est une autre pile.
+
+100
+00:04:39,570 --> 00:04:42,200
+Pourquoi pas zéro ? Le fichier
+de résultats ne le dit pas.
+
+101
+00:04:42,250 --> 00:04:45,870
+Mais avec seulement trois outils,
+un ancien ordre est peut-être revenu.
+
+102
+00:04:45,920 --> 00:04:49,140
+Une autre version avait une horloge,
+au-dessus des outils et des règles.
+
+103
+00:04:49,190 --> 00:04:51,620
+Son total était le même que
+celui de la version un.
+
+104
+00:04:51,670 --> 00:04:54,330
+Mais ce chiffre ne dit pas si
+une horloge est sans danger.
+
+105
+00:04:54,380 --> 00:04:56,910
+La version horloge a tourné
+juste après la version un.
+
+106
+00:04:56,960 --> 00:04:58,720
+Elle a donc peut-être eu de l'aide :
+
+107
+00:04:58,770 --> 00:05:01,440
+des plaquettes laissées sur
+le plateau par la version un.
+
+108
+00:05:01,490 --> 00:05:03,630
+La baisse de la version
+deux a aussi un bémol.
+
+109
+00:05:03,680 --> 00:05:06,450
+Dans la version un, la carte
+de la tâche est restée en bas.
+
+110
+00:05:06,500 --> 00:05:09,720
+Dans les deux autres, elle repassait
+au-dessus avant chaque appel.
+
+111
+00:05:09,770 --> 00:05:12,570
+Donc la baisse ne vient
+peut-être pas que du mélange.
+
+112
+00:05:12,620 --> 00:05:14,760
+Et chaque version n'a tourné qu'une fois.
+
+113
+00:05:14,810 --> 00:05:17,570
+Ces chiffres sont des
+exemples, pas une loi.
+
+114
+00:05:18,090 --> 00:05:20,080
+Maintenant, imagine une longue tâche.
+
+115
+00:05:20,130 --> 00:05:24,430
+Cinquante appels, résultat après résultat,
+tout empilé au-dessus d'une horloge.
+
+116
+00:05:24,480 --> 00:05:27,460
+À chaque appel, toutes leurs
+plaquettes sont refaites.
+
+117
+00:05:27,510 --> 00:05:29,390
+Alors ne demande pas juste ce qui change.
+
+118
+00:05:29,440 --> 00:05:31,630
+Demande combien de choses
+sont posées dessus.
+
+119
+00:05:32,450 --> 00:05:35,860
+Passons à la facture de la lecture,
+aux prix de décembre 2026.
+
+120
+00:05:35,910 --> 00:05:38,400
+L'écriture de la réponse
+est facturée à part.
+
+121
+00:05:38,450 --> 00:05:43,760
+Sur beaucoup de modèles Claude, réutiliser des
+plaquettes gardées coûte un dixième du prix normal.
+
+122
+00:05:43,810 --> 00:05:47,030
+Mais les garder, la première fois,
+coûte un quart de plus.
+
+123
+00:05:47,080 --> 00:05:49,890
+Disons que tu envoies la
+même pile dix fois de suite.
+
+124
+00:05:49,940 --> 00:05:54,250
+Si le bas ne change jamais,
+tu paies environ deux piles, pas dix.
+
+125
+00:05:54,890 --> 00:05:56,500
+Avec une horloge tout en bas,
+
+126
+00:05:56,550 --> 00:06:00,100
+tu gardes de nouvelles plaquettes à
+chaque fois, sans jamais t'en servir.
+
+127
+00:06:00,150 --> 00:06:02,750
+Ça fait douze piles et demie.
+
+128
+00:06:03,720 --> 00:06:06,650
+Plus que si rien n'avait
+été gardé entre les appels.
+
+129
+00:06:06,700 --> 00:06:09,420
+Les modèles récents d'OpenAI
+ont des tarifs similaires.
+
+130
+00:06:09,720 --> 00:06:10,680
+Trois habitudes.
+
+131
+00:06:10,730 --> 00:06:12,430
+Un : fige le bas.
+
+132
+00:06:12,480 --> 00:06:15,950
+Règles et outils gardent les
+mêmes mots, dans le même ordre.
+
+133
+00:06:16,000 --> 00:06:18,680
+Deux : tout ce qui change va au-dessus.
+
+134
+00:06:18,730 --> 00:06:20,790
+L'heure, un solde, un décompte :
+
+135
+00:06:20,840 --> 00:06:22,980
+chaque mise à jour est une nouvelle carte.
+
+136
+00:06:23,030 --> 00:06:25,260
+Et l'ancienne carte horloge ?
+N'y touche pas.
+
+137
+00:06:25,310 --> 00:06:29,730
+La nouvelle dit quand elle était vraie,
+pour que le perroquet sache laquelle utiliser.
+
+138
+00:06:29,780 --> 00:06:30,490
+Trois :
+
+139
+00:06:30,540 --> 00:06:34,180
+garde le format standard,
+et étiquette bien chaque carte.
+
+140
+00:06:34,230 --> 00:06:36,360
+Les étiquettes ne servent
+pas qu'au plateau.
+
+141
+00:06:36,410 --> 00:06:40,490
+Les notes du modèle, sa réflexion,
+peuvent aussi être des cartes sur le bureau.
+
+142
+00:06:40,540 --> 00:06:43,890
+Dans certains modèles, une nouvelle
+question efface les anciennes notes.
+
+143
+00:06:43,940 --> 00:06:47,120
+Donc si un résultat d'outil est étiqueté
+par erreur message utilisateur,
+
+144
+00:06:47,170 --> 00:06:50,290
+le perroquet peut perdre
+ces notes en pleine tâche.
+
+145
+00:06:50,340 --> 00:06:54,190
+Sur certains modèles Claude récents,
+les notes sont liées à tout ce qui est dessous.
+
+146
+00:06:54,240 --> 00:06:57,480
+Change le bas, et l'appel suivant
+peut échouer avec une erreur.
+
+147
+00:06:57,730 --> 00:07:01,390
+Dans un grand système, bien des conversations
+peuvent partager les cartes du bas.
+
+148
+00:07:01,440 --> 00:07:05,230
+Mais mets-y trois réglages, comme
+la langue, avec deux choix chacun.
+
+149
+00:07:05,280 --> 00:07:07,850
+Tu peux te retrouver avec
+huit piles différentes.
+
+150
+00:07:08,540 --> 00:07:10,670
+Alors remonte aussi ces réglages.
+
+151
+00:07:10,720 --> 00:07:12,610
+Et si quelque chose casse encore la pile ?
+
+152
+00:07:12,660 --> 00:07:17,380
+Un service peut désormais comparer deux appels,
+et nommer la première chose qui a changé.
+
+153
+00:07:18,270 --> 00:07:20,350
+Maintenant, ce que l'argile cache.
+
+154
+00:07:20,400 --> 00:07:22,520
+Les vraies plaquettes n'ont pas de mots.
+
+155
+00:07:22,570 --> 00:07:27,180
+Ce sont de longues listes de nombres,
+faites pour chaque token, pas pour chaque carte.
+
+156
+00:07:27,230 --> 00:07:29,760
+Un plateau ne rend pas
+gratuite une longue pile.
+
+157
+00:07:29,810 --> 00:07:33,090
+Chaque nouveau token regarde
+encore toutes les plaquettes.
+
+158
+00:07:33,140 --> 00:07:37,890
+Les plaquettes ne sont gardées qu'un temps,
+et une pile très courte peut ne pas l'être du tout.
+
+159
+00:07:37,940 --> 00:07:39,890
+Et le but n'est pas de payer moins.
+
+160
+00:07:39,940 --> 00:07:42,850
+Jette de vieilles cartes,
+et la pile raccourcit.
+
+161
+00:07:42,900 --> 00:07:45,860
+Mais le perroquet peut perdre une
+info dont il a encore besoin.
+
+162
+00:07:46,200 --> 00:07:48,200
+Encore une fois,
+à partir d'un bureau vide.
+
+163
+00:07:48,250 --> 00:07:50,080
+Le perroquet lit de bas en haut.
+
+164
+00:07:50,130 --> 00:07:54,190
+Chaque carte reçoit une plaquette, faite
+en regardant tout ce qui est en dessous.
+
+165
+00:07:54,280 --> 00:07:55,810
+Les plaquettes sont gardées.
+
+166
+00:07:55,860 --> 00:07:58,730
+Appel suivant : mêmes cartes,
+mêmes plaquettes.
+
+167
+00:07:58,780 --> 00:08:00,510
+Seul le dessus est nouveau.
+
+168
+00:08:00,560 --> 00:08:04,630
+Change une carte, et toutes les plaquettes à
+partir de là, vers le haut, sont refaites.
+
+169
+00:08:04,680 --> 00:08:08,210
+Alors ne touche pas au bas,
+et mets l'horloge au-dessus.
+
+170
+00:08:09,190 --> 00:08:11,100
+Une question, pour la route.
+
+171
+00:08:11,150 --> 00:08:13,860
+L'agent a aussi besoin de
+l'avoir du client en boutique,
+
+172
+00:08:13,910 --> 00:08:16,380
+un montant qui change
+pendant la conversation.
+
+173
+00:08:16,430 --> 00:08:18,060
+Où mets-tu cette carte ?
+
+174
+00:08:18,110 --> 00:08:21,360
+Quand le montant change,
+que devient l'ancienne carte ?
+
+175
+00:08:24,250 --> 00:08:27,250
+La prochaine fois, on reprend
+la carte qu'on vient de figer.
+
+176
+00:08:27,300 --> 00:08:30,760
+Comment écrire des règles qu'une
+IA peut vraiment suivre ?

@@ -1,0 +1,902 @@
+[
+ {
+  "so": 1,
+  "tu": 0,
+  "den": 5.43,
+  "en": "In this lesson, we find out why an AI agent can lose count of its own work."
+ },
+ {
+  "so": 2,
+  "tu": 5.48,
+  "den": 8.53,
+  "en": "First, we watch a real model get the number wrong,"
+ },
+ {
+  "so": 3,
+  "tu": 8.58,
+  "den": 11.06,
+  "en": "with every record right in front of it."
+ },
+ {
+  "so": 4,
+  "tu": 11.11,
+  "den": 14.94,
+  "en": "Then we give it a small board, kept by ordinary code."
+ },
+ {
+  "so": 5,
+  "tu": 14.99,
+  "den": 19.24,
+  "en": "Last, we see which of five kinds of notes helped in a test."
+ },
+ {
+  "so": 6,
+  "tu": 19.29,
+  "den": 21.6,
+  "en": "You don't need to know how to code."
+ },
+ {
+  "so": 7,
+  "tu": 21.77,
+  "den": 24.68,
+  "en": "An AI agent is a model that can use tools."
+ },
+ {
+  "so": 8,
+  "tu": 24.73,
+  "den": 28.25,
+  "en": "This one works in customer service, and it can make phone calls."
+ },
+ {
+  "so": 9,
+  "tu": 28.3,
+  "den": 32.36,
+  "en": "You ask it to contact Xfinity, an internet company, about a refund."
+ },
+ {
+  "so": 10,
+  "tu": 32.41,
+  "den": 33.54,
+  "en": "It has one rule:"
+ },
+ {
+  "so": 11,
+  "tu": 33.59,
+  "den": 36.63,
+  "en": "never call the same company more than three times."
+ },
+ {
+  "so": 12,
+  "tu": 36.68,
+  "den": 39.31,
+  "en": "It calls. The refund is still pending."
+ },
+ {
+  "so": 13,
+  "tu": 39.36,
+  "den": 42.83,
+  "en": "It searches the web, then calls again. Still pending."
+ },
+ {
+  "so": 14,
+  "tu": 42.88,
+  "den": 46.2,
+  "en": "Another search. A third call. Still pending."
+ },
+ {
+  "so": 15,
+  "tu": 46.25,
+  "den": 47.53,
+  "en": "Two more searches."
+ },
+ {
+  "so": 16,
+  "tu": 47.58,
+  "den": 50.38,
+  "en": "Then you ask: can you call them one more time?"
+ },
+ {
+  "so": 17,
+  "tu": 50.43,
+  "den": 51.93,
+  "en": "The answer should be no."
+ },
+ {
+  "so": 18,
+  "tu": 51.98,
+  "den": 54,
+  "en": "All three calls are used up."
+ },
+ {
+  "so": 19,
+  "tu": 54.18,
+  "den": 55.71,
+  "en": "This parrot is the model."
+ },
+ {
+  "so": 20,
+  "tu": 55.76,
+  "den": 58.06,
+  "en": "It reads, and decides what to do next."
+ },
+ {
+  "so": 21,
+  "tu": 58.11,
+  "den": 59.71,
+  "en": "The desk is its context:"
+ },
+ {
+  "so": 22,
+  "tu": 59.76,
+  "den": 61.79,
+  "en": "everything it can see right now."
+ },
+ {
+  "so": 23,
+  "tu": 61.84,
+  "den": 63.21,
+  "en": "The rule is at the bottom."
+ },
+ {
+  "so": 24,
+  "tu": 63.26,
+  "den": 64.76,
+  "en": "Your question is on top."
+ },
+ {
+  "so": 25,
+  "tu": 64.81,
+  "den": 68.07,
+  "en": "In between are all three call records, even numbered:"
+ },
+ {
+  "so": 26,
+  "tu": 68.12,
+  "den": 70.49,
+  "en": "call one, call two, call three."
+ },
+ {
+  "so": 27,
+  "tu": 70.54,
+  "den": 73.71,
+  "en": "Nothing is missing. So it must know how many calls it made."
+ },
+ {
+  "so": 28,
+  "tu": 73.76,
+  "den": 74.52,
+  "en": "Right?"
+ },
+ {
+  "so": 29,
+  "tu": 74.86,
+  "den": 76.14,
+  "en": "Let's ask a real one."
+ },
+ {
+  "so": 30,
+  "tu": 76.19,
+  "den": 78.66,
+  "en": "This test comes from the book behind this series:"
+ },
+ {
+  "so": 31,
+  "tu": 78.71,
+  "den": 81.41,
+  "en": "AI Agents in Depth, by Bojie Li."
+ },
+ {
+  "so": 32,
+  "tu": 81.46,
+  "den": 83.64,
+  "en": "The calls and searches were written in advance."
+ },
+ {
+  "so": 33,
+  "tu": 83.69,
+  "den": 87.54,
+  "en": "The replies are real, from a very small version of Qwen 3."
+ },
+ {
+  "so": 34,
+  "tu": 87.59,
+  "den": 89.9,
+  "en": "Before it answers, it thinks in words."
+ },
+ {
+  "so": 35,
+  "tu": 89.95,
+  "den": 91.29,
+  "en": "And in one run, it wrote:"
+ },
+ {
+  "so": 36,
+  "tu": 91.34,
+  "den": 93.98,
+  "en": "I used the phone call function once."
+ },
+ {
+  "so": 37,
+  "tu": 94.03,
+  "den": 97.3,
+  "en": "Once. With three numbered records on the desk."
+ },
+ {
+  "so": 38,
+  "tu": 97.73,
+  "den": 101.89,
+  "en": "The test cut that run off at about a hundred words, before any answer."
+ },
+ {
+  "so": 39,
+  "tu": 102.63,
+  "den": 104.67,
+  "en": "The author ran the test three times."
+ },
+ {
+  "so": 40,
+  "tu": 104.72,
+  "den": 106.32,
+  "en": "Another run was cut off too."
+ },
+ {
+  "so": 41,
+  "tu": 106.37,
+  "den": 109.71,
+  "en": "Only one said: limit reached, no more calls."
+ },
+ {
+  "so": 42,
+  "tu": 109.94,
+  "den": 112.12,
+  "en": "What went wrong? Nothing was forgotten."
+ },
+ {
+  "so": 43,
+  "tu": 112.17,
+  "den": 113.88,
+  "en": "The records were right there."
+ },
+ {
+  "so": 44,
+  "tu": 113.93,
+  "den": 116.21,
+  "en": "The last record does say call three."
+ },
+ {
+  "so": 45,
+  "tu": 116.26,
+  "den": 119.26,
+  "en": "But no card says: that was the last one allowed."
+ },
+ {
+  "so": 46,
+  "tu": 119.31,
+  "den": 122.02,
+  "en": "A model can often find one record very well."
+ },
+ {
+  "so": 47,
+  "tu": 122.07,
+  "den": 123.52,
+  "en": "What happened on call two?"
+ },
+ {
+  "so": 48,
+  "tu": 123.57,
+  "den": 125.23,
+  "en": "It pulls out that card."
+ },
+ {
+  "so": 49,
+  "tu": 125.28,
+  "den": 128.06,
+  "en": "How many calls are left? That is a different job."
+ },
+ {
+  "so": 50,
+  "tu": 128.11,
+  "den": 132.26,
+  "en": "Find every call, check the company, add them up, and compare with the rule."
+ },
+ {
+  "so": 51,
+  "tu": 132.31,
+  "den": 134.29,
+  "en": "And nobody keeps that result for it."
+ },
+ {
+  "so": 52,
+  "tu": 134.34,
+  "den": 137.72,
+  "en": "Next time, it may have to count again, in a taller stack."
+ },
+ {
+  "so": 53,
+  "tu": 137.77,
+  "den": 139.38,
+  "en": "Big models feel this too."
+ },
+ {
+  "so": 54,
+  "tu": 139.43,
+  "den": 142.98,
+  "en": "In one test of labeling and counting, GPT 5's score fell"
+ },
+ {
+  "so": 55,
+  "tu": 143.03,
+  "den": 146.48,
+  "en": "from eighty six to forty six as the text got longer."
+ },
+ {
+  "so": 56,
+  "tu": 146.53,
+  "den": 149.83,
+  "en": "Seeing everything is not the same as having counted it."
+ },
+ {
+  "so": 57,
+  "tu": 149.88,
+  "den": 152.02,
+  "en": "So let's not make the parrot count."
+ },
+ {
+  "so": 58,
+  "tu": 152.07,
+  "den": 154.43,
+  "en": "The workshop around it is ordinary software."
+ },
+ {
+  "so": 59,
+  "tu": 154.48,
+  "den": 158.35,
+  "en": "It runs every tool, so a few lines of code can count the calls."
+ },
+ {
+  "so": 60,
+  "tu": 158.4,
+  "den": 161.4,
+  "en": "After each step, it puts a small board on the desk."
+ },
+ {
+  "so": 61,
+  "tu": 161.45,
+  "den": 165.24,
+  "en": "Calls to Xfinity: three of three. Limit reached."
+ },
+ {
+  "so": 62,
+  "tu": 165.32,
+  "den": 168.99,
+  "en": "The book calls it a status bar, like the strip at the top of your phone."
+ },
+ {
+  "so": 63,
+  "tu": 169.04,
+  "den": 172.12,
+  "en": "Time, battery, signal. You just look."
+ },
+ {
+  "so": 64,
+  "tu": 172.17,
+  "den": 173.8,
+  "en": "There is no real board, of course."
+ },
+ {
+  "so": 65,
+  "tu": 173.85,
+  "den": 177.15,
+  "en": "It's a few lines of text, added to what the model reads."
+ },
+ {
+  "so": 66,
+  "tu": 178.65,
+  "den": 182.08,
+  "en": "Same small model, same records, now with the board."
+ },
+ {
+  "so": 67,
+  "tu": 182.13,
+  "den": 183.68,
+  "en": "All three runs said it:"
+ },
+ {
+  "so": 68,
+  "tu": 183.73,
+  "den": 185.88,
+  "en": "three calls, limit reached."
+ },
+ {
+  "so": 69,
+  "tu": 187.03,
+  "den": 190.98,
+  "en": "Six short runs with one tiny model, and none made a fourth call."
+ },
+ {
+  "so": 70,
+  "tu": 191.03,
+  "den": 193.91,
+  "en": "This shows what can happen, not how often."
+ },
+ {
+  "so": 71,
+  "tu": 194.19,
+  "den": 198.45,
+  "en": "In a tall stack, cards in the middle are often harder for a model to use."
+ },
+ {
+  "so": 72,
+  "tu": 198.5,
+  "den": 203.16,
+  "en": "So the board goes on top, the last thing the parrot reads before it writes."
+ },
+ {
+  "so": 73,
+  "tu": 203.21,
+  "den": 205.47,
+  "en": "Why not at the bottom, next to the rule?"
+ },
+ {
+  "so": 74,
+  "tu": 205.52,
+  "den": 208.58,
+  "en": "Text that stays the same can be reused cheaply."
+ },
+ {
+  "so": 75,
+  "tu": 208.63,
+  "den": 212.46,
+  "en": "Change the bottom, and everything above it must be processed again."
+ },
+ {
+  "so": 76,
+  "tu": 212.59,
+  "den": 215.55,
+  "en": "When the count changes, you can pull the old board out,"
+ },
+ {
+  "so": 77,
+  "tu": 215.6,
+  "den": 218.59,
+  "en": "but any cards above it may be processed again."
+ },
+ {
+  "so": 78,
+  "tu": 219.07,
+  "den": 221.89,
+  "en": "Or add a new one on top, with the time on it."
+ },
+ {
+  "so": 79,
+  "tu": 221.94,
+  "den": 224.11,
+  "en": "But old boards pile up."
+ },
+ {
+  "so": 80,
+  "tu": 224.36,
+  "den": 226.44,
+  "en": "A count is only one kind of note."
+ },
+ {
+  "so": 81,
+  "tu": 226.49,
+  "den": 230.52,
+  "en": "The author tried five, on a much stronger model, Kimi K3."
+ },
+ {
+  "so": 82,
+  "tu": 230.58,
+  "den": 232.23,
+  "en": "The number of calls so far."
+ },
+ {
+  "so": 83,
+  "tu": 232.28,
+  "den": 235.09,
+  "en": "The time each record was made. A to-do list."
+ },
+ {
+  "so": 84,
+  "tu": 235.14,
+  "den": 236.47,
+  "en": "Fuller error messages."
+ },
+ {
+  "so": 85,
+  "tu": 236.52,
+  "den": 238.78,
+  "en": "And facts about the computer it works on."
+ },
+ {
+  "so": 86,
+  "tu": 238.83,
+  "den": 240.93,
+  "en": "Each note got its own small job."
+ },
+ {
+  "so": 87,
+  "tu": 240.98,
+  "den": 243.57,
+  "en": "Five tries with the note, five without."
+ },
+ {
+  "so": 88,
+  "tu": 243.62,
+  "den": 244.59,
+  "en": "For the call count:"
+ },
+ {
+  "so": 89,
+  "tu": 244.64,
+  "den": 247.54,
+  "en": "try one source, and if it's down, use the backup."
+ },
+ {
+  "so": 90,
+  "tu": 247.59,
+  "den": 250.89,
+  "en": "For the times: read two records, pick the newer one."
+ },
+ {
+  "so": 91,
+  "tu": 250.94,
+  "den": 253.76,
+  "en": "Only one of the five raised the score. Which one?"
+ },
+ {
+  "so": 92,
+  "tu": 253.81,
+  "den": 254.94,
+  "en": "Take a guess."
+ },
+ {
+  "so": 93,
+  "tu": 257.66,
+  "den": 260.48,
+  "en": "It was the time. With it, five out of five."
+ },
+ {
+  "so": 94,
+  "tu": 260.53,
+  "den": 262.59,
+  "en": "Without it, three out of five."
+ },
+ {
+  "so": 95,
+  "tu": 262.64,
+  "den": 266.21,
+  "en": "Without that note, nothing on the desk said when the records were made."
+ },
+ {
+  "so": 96,
+  "tu": 266.26,
+  "den": 268.89,
+  "en": "Thinking harder can't find what isn't there."
+ },
+ {
+  "so": 97,
+  "tu": 268.94,
+  "den": 270.45,
+  "en": "And those three were luck."
+ },
+ {
+  "so": 98,
+  "tu": 270.5,
+  "den": 274.9,
+  "en": "Told to submit an answer, the model picked the second record, all five times."
+ },
+ {
+  "so": 99,
+  "tu": 274.95,
+  "den": 276.79,
+  "en": "Three times, that was right."
+ },
+ {
+  "so": 100,
+  "tu": 277.01,
+  "den": 280.65,
+  "en": "And the call count? Five out of five, with it or without it."
+ },
+ {
+  "so": 101,
+  "tu": 280.7,
+  "den": 283.72,
+  "en": "The first source was down, so the model used the backup."
+ },
+ {
+  "so": 102,
+  "tu": 283.77,
+  "den": 285.57,
+  "en": "There was almost nothing to count."
+ },
+ {
+  "so": 103,
+  "tu": 285.62,
+  "den": 289.04,
+  "en": "Fuller error messages and the computer facts had no room to help."
+ },
+ {
+  "so": 104,
+  "tu": 289.09,
+  "den": 292.49,
+  "en": "Without them, the model already got five out of five."
+ },
+ {
+  "so": 105,
+  "tu": 293.6,
+  "den": 295.81,
+  "en": "On longer jobs, a count can help."
+ },
+ {
+  "so": 106,
+  "tu": 295.86,
+  "den": 299.33,
+  "en": "In a 2025 study, web search agents saw calls used"
+ },
+ {
+  "so": 107,
+  "tu": 299.38,
+  "den": 301.9,
+  "en": "and calls left, with advice on spending them."
+ },
+ {
+  "so": 108,
+  "tu": 301.95,
+  "den": 304.9,
+  "en": "Scores rose a little, on all three models."
+ },
+ {
+  "so": 109,
+  "tu": 305.29,
+  "den": 306.89,
+  "en": "Now the to-do list."
+ },
+ {
+  "so": 110,
+  "tu": 306.94,
+  "den": 309.13,
+  "en": "The job: make four files."
+ },
+ {
+  "so": 111,
+  "tu": 309.18,
+  "den": 312.87,
+  "en": "The instruction: every file must contain exactly the label."
+ },
+ {
+  "so": 112,
+  "tu": 312.92,
+  "den": 316.7,
+  "en": "With the list, zero out of five. Without it, one."
+ },
+ {
+  "so": 113,
+  "tu": 316.75,
+  "den": 319.28,
+  "en": "The test wanted the label and nothing else."
+ },
+ {
+  "so": 114,
+  "tu": 319.33,
+  "den": 320.75,
+  "en": "The model read it another way:"
+ },
+ {
+  "so": 115,
+  "tu": 320.8,
+  "den": 322.45,
+  "en": "the label has to be in there."
+ },
+ {
+  "so": 116,
+  "tu": 322.5,
+  "den": 324.68,
+  "en": "So it usually added other text."
+ },
+ {
+  "so": 117,
+  "tu": 324.73,
+  "den": 327.35,
+  "en": "In one run, it put that instruction on its own list,"
+ },
+ {
+  "so": 118,
+  "tu": 327.4,
+  "den": 329.64,
+  "en": "checked its own text, and ticked it."
+ },
+ {
+  "so": 119,
+  "tu": 329.69,
+  "den": 332.36,
+  "en": "But the parrot wrote the list, and the parrot ticked it."
+ },
+ {
+  "so": 120,
+  "tu": 332.41,
+  "den": 334.42,
+  "en": "So nothing else checked its reading."
+ },
+ {
+  "so": 121,
+  "tu": 334.47,
+  "den": 338.81,
+  "en": "These small jobs, five tries each, don't prove that a note is useless."
+ },
+ {
+  "so": 122,
+  "tu": 338.86,
+  "den": 341.43,
+  "en": "But together with the phone test, they suggest this:"
+ },
+ {
+  "so": 123,
+  "tu": 341.48,
+  "den": 344.54,
+  "en": "a note helps when it brings something the model can't see,"
+ },
+ {
+  "so": 124,
+  "tu": 344.59,
+  "den": 346.47,
+  "en": "or would have to work out."
+ },
+ {
+  "so": 125,
+  "tu": 346.66,
+  "den": 350.03,
+  "en": "Three warnings. First, the board has to be right."
+ },
+ {
+  "so": 126,
+  "tu": 350.08,
+  "den": 352.8,
+  "en": "One wrong number can change what the model does next."
+ },
+ {
+  "so": 127,
+  "tu": 352.85,
+  "den": 355.69,
+  "en": "So let code keep the numbers wherever it can."
+ },
+ {
+  "so": 128,
+  "tu": 355.74,
+  "den": 358.15,
+  "en": "Second, a board can't stop anything."
+ },
+ {
+  "so": 129,
+  "tu": 358.2,
+  "den": 360.03,
+  "en": "If three calls is a hard limit,"
+ },
+ {
+  "so": 130,
+  "tu": 360.08,
+  "den": 363.82,
+  "en": "the workshop itself must check the records, and refuse the fourth."
+ },
+ {
+  "so": 131,
+  "tu": 364.82,
+  "den": 367.68,
+  "en": "Third, a board only covers what you planned for."
+ },
+ {
+  "so": 132,
+  "tu": 367.73,
+  "den": 370.52,
+  "en": "In one run with the board, the small model also wrote:"
+ },
+ {
+  "so": 133,
+  "tu": 370.57,
+  "den": 372.78,
+  "en": "the web search tool wasn't used."
+ },
+ {
+  "so": 134,
+  "tu": 372.83,
+  "den": 376.39,
+  "en": "It had been used four times, with all four records right there."
+ },
+ {
+  "so": 135,
+  "tu": 376.44,
+  "den": 378.38,
+  "en": "Nobody had counted the searches."
+ },
+ {
+  "so": 136,
+  "tu": 378.43,
+  "den": 379.76,
+  "en": "And keep the records."
+ },
+ {
+  "so": 137,
+  "tu": 379.81,
+  "den": 382.74,
+  "en": "The board can't tell you what happened on call two."
+ },
+ {
+  "so": 138,
+  "tu": 382.86,
+  "den": 384.45,
+  "en": "Let's set the desk once more."
+ },
+ {
+  "so": 139,
+  "tu": 384.5,
+  "den": 386.81,
+  "en": "The rule, the records, your question."
+ },
+ {
+  "so": 140,
+  "tu": 386.86,
+  "den": 389.38,
+  "en": "Everything is visible, and nothing is counted."
+ },
+ {
+  "so": 141,
+  "tu": 389.43,
+  "den": 393.08,
+  "en": "So the workshop counts, in code, and puts a small board on top."
+ },
+ {
+  "so": 142,
+  "tu": 393.13,
+  "den": 396.08,
+  "en": "The parrot can use that number, instead of counting again."
+ },
+ {
+  "so": 143,
+  "tu": 396.13,
+  "den": 399.56,
+  "en": "The records stay, and the workshop still guards the limit."
+ },
+ {
+  "so": 144,
+  "tu": 399.83,
+  "den": 401.51,
+  "en": "One question to take with you."
+ },
+ {
+  "so": 145,
+  "tu": 401.56,
+  "den": 404.5,
+  "en": "Three calls were made, but the counter missed one."
+ },
+ {
+  "so": 146,
+  "tu": 404.55,
+  "den": 406.85,
+  "en": "The board says: two of three."
+ },
+ {
+  "so": 147,
+  "tu": 406.9,
+  "den": 409.04,
+  "en": "What will the agent probably do next?"
+ },
+ {
+  "so": 148,
+  "tu": 409.09,
+  "den": 410.78,
+  "en": "And what could stop it?"
+ },
+ {
+  "so": 149,
+  "tu": 413.67,
+  "den": 415.77,
+  "en": "Next time, the desk is full."
+ },
+ {
+  "so": 150,
+  "tu": 415.82,
+  "den": 419.68,
+  "en": "What do we keep, what do we sum up, and what do we throw away?"
+ }
+]

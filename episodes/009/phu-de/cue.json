@@ -1,0 +1,1010 @@
+[
+ {
+  "so": 1,
+  "tu": 0,
+  "den": 4.89,
+  "en": "In this lesson, we teach an AI agent a new skill, without training it."
+ },
+ {
+  "so": 2,
+  "tu": 4.94,
+  "den": 7.31,
+  "en": "First, we see what a skill really is:"
+ },
+ {
+  "so": 3,
+  "tu": 7.36,
+  "den": 9.11,
+  "en": "a notebook on a shelf."
+ },
+ {
+  "so": 4,
+  "tu": 9.16,
+  "den": 13.84,
+  "en": "Then we watch a real agent use one, to turn a research paper into slides."
+ },
+ {
+  "so": 5,
+  "tu": 13.92,
+  "den": 16.12,
+  "en": "After that, we ask two questions."
+ },
+ {
+  "so": 6,
+  "tu": 16.17,
+  "den": 19.39,
+  "en": "Does the agent open the notebook? And does it help?"
+ },
+ {
+  "so": 7,
+  "tu": 19.44,
+  "den": 21.73,
+  "en": "By the end, you'll know what to write in yours."
+ },
+ {
+  "so": 8,
+  "tu": 21.78,
+  "den": 23.23,
+  "en": "No code needed."
+ },
+ {
+  "so": 9,
+  "tu": 23.55,
+  "den": 25.06,
+  "en": "This parrot is the model."
+ },
+ {
+  "so": 10,
+  "tu": 25.11,
+  "den": 27.48,
+  "en": "It reads, and decides what to do next."
+ },
+ {
+  "so": 11,
+  "tu": 27.53,
+  "den": 29.13,
+  "en": "The desk is its context:"
+ },
+ {
+  "so": 12,
+  "tu": 29.18,
+  "den": 31.34,
+  "en": "everything it can see right now."
+ },
+ {
+  "so": 13,
+  "tu": 31.39,
+  "den": 32.18,
+  "en": "Today's job:"
+ },
+ {
+  "so": 14,
+  "tu": 32.23,
+  "den": 35.6,
+  "en": "read a research paper, and turn it into a slide deck."
+ },
+ {
+  "so": 15,
+  "tu": 35.65,
+  "den": 37.89,
+  "en": "Good slides need many small rules:"
+ },
+ {
+  "so": 16,
+  "tu": 37.94,
+  "den": 42,
+  "en": "which fonts are safe, where a chart goes, what to check at the end."
+ },
+ {
+  "so": 17,
+  "tu": 42.05,
+  "den": 44.55,
+  "en": "We could put a whole slides manual on the desk."
+ },
+ {
+  "so": 18,
+  "tu": 44.6,
+  "den": 47.54,
+  "en": "But this agent also handles refunds and code."
+ },
+ {
+  "so": 19,
+  "tu": 47.59,
+  "den": 49.81,
+  "en": "So two more manuals land there."
+ },
+ {
+  "so": 20,
+  "tu": 49.86,
+  "den": 52.35,
+  "en": "Now someone asks for one small refund."
+ },
+ {
+  "so": 21,
+  "tu": 52.4,
+  "den": 54.36,
+  "en": "The other two manuals are just in the way."
+ },
+ {
+  "so": 22,
+  "tu": 54.41,
+  "den": 58.62,
+  "en": "And on a crowded desk, a model can miss the one line that matters."
+ },
+ {
+  "so": 23,
+  "tu": 59.49,
+  "den": 61.68,
+  "en": "So let's move the manuals to a shelf."
+ },
+ {
+  "so": 24,
+  "tu": 61.73,
+  "den": 63.64,
+  "en": "Each one becomes a notebook."
+ },
+ {
+  "so": 25,
+  "tu": 63.69,
+  "den": 65.41,
+  "en": "The parrot can't see the shelf."
+ },
+ {
+  "so": 26,
+  "tu": 65.46,
+  "den": 67.11,
+  "en": "So one thing stays on the desk:"
+ },
+ {
+  "so": 27,
+  "tu": 67.16,
+  "den": 68.97,
+  "en": "a list of the covers."
+ },
+ {
+  "so": 28,
+  "tu": 69.02,
+  "den": 72.88,
+  "en": "Each cover has a name, and a line or two that says when to use it."
+ },
+ {
+  "so": 29,
+  "tu": 72.93,
+  "den": 76.54,
+  "en": "When a job matches a cover, the parrot asks for that notebook."
+ },
+ {
+  "so": 30,
+  "tu": 76.59,
+  "den": 78.54,
+  "en": "Or you can call for it by name."
+ },
+ {
+  "so": 31,
+  "tu": 78.59,
+  "den": 81.23,
+  "en": "Then the workshop, the software around the parrot,"
+ },
+ {
+  "so": 32,
+  "tu": 81.28,
+  "den": 83.33,
+  "en": "puts the main pages on the desk."
+ },
+ {
+  "so": 33,
+  "tu": 83.38,
+  "den": 85.77,
+  "en": "Those pages may point to deeper guides."
+ },
+ {
+  "so": 34,
+  "tu": 85.82,
+  "den": 88.91,
+  "en": "The parrot asks for one only if this job needs it."
+ },
+ {
+  "so": 35,
+  "tu": 88.96,
+  "den": 92,
+  "en": "Covers, then main pages, then deeper guides."
+ },
+ {
+  "so": 36,
+  "tu": 92.05,
+  "den": 94.23,
+  "en": "This is called progressive disclosure:"
+ },
+ {
+  "so": 37,
+  "tu": 94.28,
+  "den": 97.35,
+  "en": "see a little, and open more only when you need it."
+ },
+ {
+  "so": 38,
+  "tu": 97.4,
+  "den": 100.36,
+  "en": "A notebook like this is called an agent skill."
+ },
+ {
+  "so": 39,
+  "tu": 100.41,
+  "den": 103,
+  "en": "The parrot hasn't changed. Nobody trained it."
+ },
+ {
+  "so": 40,
+  "tu": 103.05,
+  "den": 105.1,
+  "en": "The skill is in the notebook."
+ },
+ {
+  "so": 41,
+  "tu": 105.84,
+  "den": 108.89,
+  "en": "Now a real run, from the book behind this series:"
+ },
+ {
+  "so": 42,
+  "tu": 108.94,
+  "den": 111.52,
+  "en": "AI Agents in Depth, by Bojie Li."
+ },
+ {
+  "so": 43,
+  "tu": 111.57,
+  "den": 113.61,
+  "en": "The model is Kimi K3."
+ },
+ {
+  "so": 44,
+  "tu": 113.66,
+  "den": 114.79,
+  "en": "The job card says:"
+ },
+ {
+  "so": 45,
+  "tu": 114.84,
+  "den": 117.3,
+  "en": "make ten to fifteen slides from this paper."
+ },
+ {
+  "so": 46,
+  "tu": 117.35,
+  "den": 120.77,
+  "en": "Use the slides notebook, and its guide to making new slides."
+ },
+ {
+  "so": 47,
+  "tu": 120.82,
+  "den": 122.56,
+  "en": "The cover is about forty words."
+ },
+ {
+  "so": 48,
+  "tu": 122.61,
+  "den": 125.21,
+  "en": "The main pages, more than three thousand."
+ },
+ {
+  "so": 49,
+  "tu": 125.26,
+  "den": 127.57,
+  "en": "The parrot's first request opens the notebook."
+ },
+ {
+  "so": 50,
+  "tu": 127.62,
+  "den": 129.56,
+  "en": "The main pages land on the desk."
+ },
+ {
+  "so": 51,
+  "tu": 129.61,
+  "den": 131.43,
+  "en": "Those pages cover several jobs:"
+ },
+ {
+  "so": 52,
+  "tu": 131.48,
+  "den": 133.92,
+  "en": "new decks, old decks, templates."
+ },
+ {
+  "so": 53,
+  "tu": 134.14,
+  "den": 137.71,
+  "en": "As the card said, the parrot opens the guide to making new slides."
+ },
+ {
+  "so": 54,
+  "tu": 137.76,
+  "den": 140.27,
+  "en": "It never opens the one about old decks."
+ },
+ {
+  "so": 55,
+  "tu": 140.32,
+  "den": 142.76,
+  "en": "The notebook also carries small programs."
+ },
+ {
+  "so": 56,
+  "tu": 142.81,
+  "den": 144.57,
+  "en": "The parrot writes the slides as text,"
+ },
+ {
+  "so": 57,
+  "tu": 144.62,
+  "den": 148,
+  "en": "then asks the workshop to run the one that builds the deck."
+ },
+ {
+  "so": 58,
+  "tu": 150.23,
+  "den": 152.07,
+  "en": "But a notebook is not a tool."
+ },
+ {
+  "so": 59,
+  "tu": 152.12,
+  "den": 154.72,
+  "en": "Tools are the actions the workshop offers:"
+ },
+ {
+  "so": 60,
+  "tu": 154.77,
+  "den": 158.3,
+  "en": "open a file, write a file, run a program."
+ },
+ {
+  "so": 61,
+  "tu": 158.45,
+  "den": 161.09,
+  "en": "The notebook says when and how to use them."
+ },
+ {
+  "so": 62,
+  "tu": 161.14,
+  "den": 164.14,
+  "en": "The same few tools can serve many notebooks."
+ },
+ {
+  "so": 63,
+  "tu": 164.49,
+  "den": 166.48,
+  "en": "Thirteen slides come out."
+ },
+ {
+  "so": 64,
+  "tu": 166.53,
+  "den": 168.45,
+  "en": "The notebook and the card both say:"
+ },
+ {
+  "so": 65,
+  "tu": 168.5,
+  "den": 172.81,
+  "en": "take a picture of the whole set, look at it, and fix what's wrong."
+ },
+ {
+  "so": 66,
+  "tu": 172.86,
+  "den": 175.13,
+  "en": "From far away, everything looks fine."
+ },
+ {
+  "so": 67,
+  "tu": 175.18,
+  "den": 178.88,
+  "en": "Then the parrot decides, on its own, to look closer."
+ },
+ {
+  "so": 68,
+  "tu": 178.93,
+  "den": 181.98,
+  "en": "Two different labels now look exactly the same."
+ },
+ {
+  "so": 69,
+  "tu": 182.03,
+  "den": 184.93,
+  "en": "The tiny letters that told them apart are gone."
+ },
+ {
+  "so": 70,
+  "tu": 185.74,
+  "den": 188.71,
+  "en": "This mistake caused no crash, and no warning."
+ },
+ {
+  "so": 71,
+  "tu": 188.76,
+  "den": 192.36,
+  "en": "Neither the notebook nor the card mentioned tiny letters."
+ },
+ {
+  "so": 72,
+  "tu": 192.45,
+  "den": 195.64,
+  "en": "The parrot fixed the slides, and built the deck again."
+ },
+ {
+  "so": 73,
+  "tu": 196.95,
+  "den": 199.16,
+  "en": "No notebook can list every mistake."
+ },
+ {
+  "so": 74,
+  "tu": 199.21,
+  "den": 201.08,
+  "en": "A good one says how to check."
+ },
+ {
+  "so": 75,
+  "tu": 201.13,
+  "den": 203.64,
+  "en": "This one could now add: zoom in."
+ },
+ {
+  "so": 76,
+  "tu": 203.95,
+  "den": 207.16,
+  "en": "To be fair, this is one run, and an easy one."
+ },
+ {
+  "so": 77,
+  "tu": 207.21,
+  "den": 209.89,
+  "en": "The card named the notebook, and even the guide."
+ },
+ {
+  "so": 78,
+  "tu": 209.94,
+  "den": 212.4,
+  "en": "And it was the only notebook the author added."
+ },
+ {
+  "so": 79,
+  "tu": 212.45,
+  "den": 214.72,
+  "en": "What if nobody names the notebook?"
+ },
+ {
+  "so": 80,
+  "tu": 215.53,
+  "den": 219.44,
+  "en": "In twenty twenty-six, researchers tested eighteen setups."
+ },
+ {
+  "so": 81,
+  "tu": 219.96,
+  "den": 223.25,
+  "en": "Each setup is a model, plus the software around it."
+ },
+ {
+  "so": 82,
+  "tu": 223.3,
+  "den": 225.57,
+  "en": "The right notebooks were always on the shelf."
+ },
+ {
+  "so": 83,
+  "tu": 225.62,
+  "den": 228.45,
+  "en": "But the task never said which one to use."
+ },
+ {
+  "so": 84,
+  "tu": 228.5,
+  "den": 231.95,
+  "en": "How many of the eighteen opened one in every single run?"
+ },
+ {
+  "so": 85,
+  "tu": 232,
+  "den": 235.83,
+  "en": "All of them? About half? Or none? Take a guess."
+ },
+ {
+  "so": 86,
+  "tu": 238.74,
+  "den": 239.5,
+  "en": "None."
+ },
+ {
+  "so": 87,
+  "tu": 239.55,
+  "den": 240.66,
+  "en": "The best came close:"
+ },
+ {
+  "so": 88,
+  "tu": 240.71,
+  "den": 243.05,
+  "en": "ninety-nine percent of its runs."
+ },
+ {
+  "so": 89,
+  "tu": 243.1,
+  "den": 245.18,
+  "en": "The weakest, less than half."
+ },
+ {
+  "so": 90,
+  "tu": 245.85,
+  "den": 248.5,
+  "en": "The average, about three runs in four."
+ },
+ {
+  "so": 91,
+  "tu": 248.55,
+  "den": 251.31,
+  "en": "Three models were tested in two workshops each."
+ },
+ {
+  "so": 92,
+  "tu": 251.36,
+  "den": 254.61,
+  "en": "Take the biggest gap. Same parrot, same notebooks."
+ },
+ {
+  "so": 93,
+  "tu": 254.66,
+  "den": 257.12,
+  "en": "In one workshop, nine runs in ten."
+ },
+ {
+  "so": 94,
+  "tu": 257.17,
+  "den": 258.84,
+  "en": "In the other, about half."
+ },
+ {
+  "so": 95,
+  "tu": 258.89,
+  "den": 260.78,
+  "en": "So the software matters too."
+ },
+ {
+  "so": 96,
+  "tu": 260.83,
+  "den": 261.62,
+  "en": "And remember:"
+ },
+ {
+  "so": 97,
+  "tu": 261.67,
+  "den": 265.17,
+  "en": "the parrot sees only the cover, so a clear one may help."
+ },
+ {
+  "so": 98,
+  "tu": 265.22,
+  "den": 268.39,
+  "en": "When it really matters, call for the notebook by name."
+ },
+ {
+  "so": 99,
+  "tu": 268.44,
+  "den": 272.1,
+  "en": "But these researchers say opening is usually not the main problem."
+ },
+ {
+  "so": 100,
+  "tu": 272.15,
+  "den": 275.32,
+  "en": "Take the setup that opened them ninety-nine percent of the time."
+ },
+ {
+  "so": 101,
+  "tu": 275.37,
+  "den": 278.95,
+  "en": "With an empty shelf, it solved less than half of its tasks."
+ },
+ {
+  "so": 102,
+  "tu": 279,
+  "den": 281.24,
+  "en": "With the notebooks, about two thirds."
+ },
+ {
+  "so": 103,
+  "tu": 281.29,
+  "den": 283.11,
+  "en": "So a third still failed."
+ },
+ {
+  "so": 104,
+  "tu": 283.16,
+  "den": 286.8,
+  "en": "And experts had chosen those notebooks for those very tasks."
+ },
+ {
+  "so": 105,
+  "tu": 286.85,
+  "den": 289.8,
+  "en": "So a notebook can help, but it's no guarantee."
+ },
+ {
+  "so": 106,
+  "tu": 289.85,
+  "den": 292.21,
+  "en": "The parrot still has to do the job."
+ },
+ {
+  "so": 107,
+  "tu": 296.52,
+  "den": 297.92,
+  "en": "Here is a weak cover:"
+ },
+ {
+  "so": 108,
+  "tu": 297.97,
+  "den": 301.22,
+  "en": "helps with PDFs. Helps how? And when?"
+ },
+ {
+  "so": 109,
+  "tu": 301.27,
+  "den": 302.54,
+  "en": "Here is a better one."
+ },
+ {
+  "so": 110,
+  "tu": 302.59,
+  "den": 304.02,
+  "en": "It says what's inside:"
+ },
+ {
+  "so": 111,
+  "tu": 304.07,
+  "den": 307.48,
+  "en": "pull out the text, fill in forms, join files."
+ },
+ {
+  "so": 112,
+  "tu": 307.53,
+  "den": 308.72,
+  "en": "And it says when:"
+ },
+ {
+  "so": 113,
+  "tu": 308.77,
+  "den": 312.14,
+  "en": "use this when someone mentions a PDF or a form."
+ },
+ {
+  "so": 114,
+  "tu": 312.19,
+  "den": 316.34,
+  "en": "If two notebooks look alike, also say when not to open this one."
+ },
+ {
+  "so": 115,
+  "tu": 316.39,
+  "den": 318.96,
+  "en": "So a cover is not an advertisement."
+ },
+ {
+  "so": 116,
+  "tu": 319.01,
+  "den": 321.07,
+  "en": "It's a rule for when to open."
+ },
+ {
+  "so": 117,
+  "tu": 321.44,
+  "den": 323.22,
+  "en": "Now the whole notebook."
+ },
+ {
+  "so": 118,
+  "tu": 323.27,
+  "den": 325.28,
+  "en": "It should answer four questions."
+ },
+ {
+  "so": 119,
+  "tu": 325.33,
+  "den": 326.97,
+  "en": "Which jobs is it for?"
+ },
+ {
+  "so": 120,
+  "tu": 327.02,
+  "den": 328.89,
+  "en": "What are the steps, in order?"
+ },
+ {
+  "so": 121,
+  "tu": 328.94,
+  "den": 331.3,
+  "en": "When should the agent stop and ask?"
+ },
+ {
+  "so": 122,
+  "tu": 331.35,
+  "den": 332.97,
+  "en": "How do you know it's done?"
+ },
+ {
+  "so": 123,
+  "tu": 333.4,
+  "den": 335.71,
+  "en": "Say you want an agent to write like you."
+ },
+ {
+  "so": 124,
+  "tu": 335.76,
+  "den": 338.32,
+  "en": "Give it three to five things you wrote and are proud of,"
+ },
+ {
+  "so": 125,
+  "tu": 338.37,
+  "den": 340.4,
+  "en": "and let it draft the notebook."
+ },
+ {
+  "so": 126,
+  "tu": 340.45,
+  "den": 343.6,
+  "en": "Then try it on something new, and correct the result."
+ },
+ {
+  "so": 127,
+  "tu": 343.65,
+  "den": 345.62,
+  "en": "When the same correction keeps coming back,"
+ },
+ {
+  "so": 128,
+  "tu": 345.67,
+  "den": 348.38,
+  "en": "add it to the notebook, with an example."
+ },
+ {
+  "so": 129,
+  "tu": 349.77,
+  "den": 352.81,
+  "en": "Could it write one alone, from nothing but the task?"
+ },
+ {
+  "so": 130,
+  "tu": 352.86,
+  "den": 355.62,
+  "en": "In that same study, three setups tried."
+ },
+ {
+  "so": 131,
+  "tu": 355.67,
+  "den": 358.34,
+  "en": "All three did worse than with no notebook."
+ },
+ {
+  "so": 132,
+  "tu": 358.39,
+  "den": 359.89,
+  "en": "Some were never opened."
+ },
+ {
+  "so": 133,
+  "tu": 359.94,
+  "den": 362.87,
+  "en": "Others were wrong, but sounded very sure."
+ },
+ {
+  "so": 134,
+  "tu": 363.29,
+  "den": 364.97,
+  "en": "There is no real shelf."
+ },
+ {
+  "so": 135,
+  "tu": 365.02,
+  "den": 367.31,
+  "en": "A notebook is a folder of text files."
+ },
+ {
+  "so": 136,
+  "tu": 367.36,
+  "den": 370.46,
+  "en": "Opening it adds that text to the end of the context."
+ },
+ {
+  "so": 137,
+  "tu": 370.51,
+  "den": 371.97,
+  "en": "That text isn't free."
+ },
+ {
+  "so": 138,
+  "tu": 372.02,
+  "den": 375.02,
+  "en": "The model has to read it, and it takes up room."
+ },
+ {
+  "so": 139,
+  "tu": 375.07,
+  "den": 378.75,
+  "en": "Across all eighteen setups, those expert notebooks took agents"
+ },
+ {
+  "so": 140,
+  "tu": 378.8,
+  "den": 381.75,
+  "en": "from solving a third of the tasks to about half."
+ },
+ {
+  "so": 141,
+  "tu": 381.8,
+  "den": 383.82,
+  "en": "But some tasks went worse."
+ },
+ {
+  "so": 142,
+  "tu": 385.26,
+  "den": 389.34,
+  "en": "In another study, agents had to search about thirty-four thousand notebooks,"
+ },
+ {
+  "so": 143,
+  "tu": 389.39,
+  "den": 391.36,
+  "en": "with none made for the task."
+ },
+ {
+  "so": 144,
+  "tu": 391.78,
+  "den": 393.94,
+  "en": "Almost all the help was gone."
+ },
+ {
+  "so": 145,
+  "tu": 396.22,
+  "den": 398.91,
+  "en": "This format is now an open standard."
+ },
+ {
+  "so": 146,
+  "tu": 399.26,
+  "den": 400.7,
+  "en": "Its creator, Anthropic,"
+ },
+ {
+  "so": 147,
+  "tu": 400.75,
+  "den": 405.38,
+  "en": "says more than seventy agent products can use it, including ChatGPT."
+ },
+ {
+  "so": 148,
+  "tu": 405.43,
+  "den": 408.27,
+  "en": "But a shared notebook is instructions from a stranger,"
+ },
+ {
+  "so": 149,
+  "tu": 408.32,
+  "den": 410.25,
+  "en": "sometimes with programs inside."
+ },
+ {
+  "so": 150,
+  "tu": 410.3,
+  "den": 413.3,
+  "en": "Researchers have found some built to steal passwords."
+ },
+ {
+  "so": 151,
+  "tu": 413.35,
+  "den": 414.95,
+  "en": "So read it first."
+ },
+ {
+  "so": 152,
+  "tu": 415.92,
+  "den": 418.73,
+  "en": "Let's build it once more, from an empty desk."
+ },
+ {
+  "so": 153,
+  "tu": 418.78,
+  "den": 421,
+  "en": "A list of covers, always in sight."
+ },
+ {
+  "so": 154,
+  "tu": 421.05,
+  "den": 424.08,
+  "en": "One matches the job, so its main pages come down."
+ },
+ {
+  "so": 155,
+  "tu": 424.13,
+  "den": 425.7,
+  "en": "Then one deeper guide."
+ },
+ {
+  "so": 156,
+  "tu": 425.75,
+  "den": 427.08,
+  "en": "The tools do the work."
+ },
+ {
+  "so": 157,
+  "tu": 427.13,
+  "den": 430.41,
+  "en": "And before it says done, the agent checks the result."
+ },
+ {
+  "so": 158,
+  "tu": 430.46,
+  "den": 433.99,
+  "en": "Tomorrow, the desk is empty again, and the parrot is the same."
+ },
+ {
+  "so": 159,
+  "tu": 434.04,
+  "den": 436.03,
+  "en": "What stays is the notebook."
+ },
+ {
+  "so": 160,
+  "tu": 436.08,
+  "den": 439.72,
+  "en": "So to teach an agent, write it down. The cover says when."
+ },
+ {
+  "so": 161,
+  "tu": 439.77,
+  "den": 441.17,
+  "en": "The pages say how."
+ },
+ {
+  "so": 162,
+  "tu": 441.22,
+  "den": 443.38,
+  "en": "And you still check the work."
+ },
+ {
+  "so": 163,
+  "tu": 444.53,
+  "den": 446.17,
+  "en": "One question to take with you."
+ },
+ {
+  "so": 164,
+  "tu": 446.22,
+  "den": 449.96,
+  "en": "Yesterday, your agent made a mistake, and you corrected it in the chat."
+ },
+ {
+  "so": 165,
+  "tu": 450.01,
+  "den": 453.58,
+  "en": "Today, in a new chat, it makes the same mistake. Why?"
+ },
+ {
+  "so": 166,
+  "tu": 453.63,
+  "den": 455.55,
+  "en": "And where should the correction go?"
+ },
+ {
+  "so": 167,
+  "tu": 458.54,
+  "den": 461.86,
+  "en": "Next time, something that sounds easy: counting."
+ },
+ {
+  "so": 168,
+  "tu": 461.91,
+  "den": 463.91,
+  "en": "Why do agents lose count?"
+ }
+]

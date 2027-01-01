@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>009 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 009, hai kiểu. Vẽ: node tools/dung.mjs 009 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không nằm ở góc dưới bên phải vì YouTube đặt thời lượng ở đó.
+import { MAU, soTay, keSo, butChi } from '/brand/workshop.js';
+import { chuPhang, T } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, dai, banGo, trai } from '/brand/dien.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+const to = (x, dong, X, Y, co) => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co * 1.0); chuPhang(x, s, X, Y + i * co * 1.0, x.font, col); });
+canh('A', 'a', { troi: 0, may: { pos: [0, 3.4, 10.6], look: [0, 1.75, 0], fov: 25 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); S.vet('xuoi', [-2.35, 0, 0], .32, 1.35).nhin(0, { cui: .06, xoay: .15 }, .1); const q = S.dat(soTay('SKILL', { trang: ['1 · plan', '2 · build', '3 · check'], mauTrang: MAU.muc }), [1.75, 0, .3], [-.06, -.1, 0], 1.42); q.rieng((t, g) => g.userData.mo(1)); S.dat(butChi(), [2.62, .62, 1.0], [0, 0, -.6], 1.15); },
+  ve(x) { to(x, [['Teach it', MAU.muc], ['a skill', '#E8730A']], 790, 150, 210); } });
+canh('B', 'b', { troi: 0, may: { pos: [0, 3.4, 10.6], look: [0, 1.75, 0], fov: 25 }, dung(S) { S.dat(banGo(17), [0, 0, 2.1]); S.vet('xuoi', [-2.35, 0, 0], .1, 1.35).nhin(0, { xoay: -.45, cui: .02 }, .1); S.dat(soTay('SKILL', { bui: true }), [1.1, 0, .3], [-.06, -.12, 0], 1.5); },
+  ve(x) { to(x, [['Opened?', MAU.muc], ['Not always', MAU.hong]], 750, 150, 200); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>

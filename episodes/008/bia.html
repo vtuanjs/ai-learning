@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>008 · ảnh bìa</title><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><script type="module">
+// Ảnh bìa YouTube của tập 008, hai kiểu. Vẽ: node tools/dung.mjs 008 --that --trang bia.html --anh 0.3 1.9, rồi thu về 1280x720.
+// Chữ to, nhiều nhất bốn chữ, không để gì ở góc dưới bên phải vì YouTube đặt thời lượng ở đó. Các hàm dưới đây chép từ index.html.
+// Chuyển động của tập 008, lời nháp 4. Mỗi vật gắn vào mấy chữ trong lời (S.luc). Render: node tools/dung.mjs 008. Xem trước khi có giọng: --trang "index.html?gio=gia"
+// Số liệu và câu trích: các lượt chạy exp2-4-kimi-k3-20260730-v7 và exp2-5-kimi-k3-20260730-v1 (30/7/2026), wiki.md của bộ đề, chương 2, repo bojieli/ai-agent-book, commit 2531d2b. Hai bài báo: nguồn R1 và R2 trong docs/loi/008.md.
+import { MAU, the, vetSang, sach, bongNoi, muiTen, dat, dongChu, theNam, xepChong, lichThe, keTuong, dongTien, chu, banChai } from '/brand/workshop.js';
+import { but } from '/brand/mascots.js';
+import { THREE, clay } from '/brand/sculpt.js';
+import { chuPhang, o, nhan as nhan0, bang, ten, bong, S as SANS, M, T, NHAT } from '/brand/canh.js';
+import { napGiong, canh, xepCanh, khung, moHet, dai, hien, muot, cham, kep, quay, banGo, trai, TIENG } from '/brand/dien.js';
+import { dongViet, tamVe, tamPhang, gachThe as gach, vietThe as viet, KTHE as K, nhuomVet, muRom, vaLi, bangTenDeo, taiNghe, banTay, oKhoa, khien, cayRay, thapSan, mayBay, phongTroi, loNhan, xuNam, bacThang, VIEN, vienBi, khanPhu, manhGiay, tuongTo, soDay, dauHoi, bongXuong } from '/brand/workshop.js';
+napGiong({ dai: 2, chu: [{ chu: 'a', tu: 0, den: .1 }, { chu: 'b', tu: 1, den: 1.1 }] });
+
+const { PI, sin, cos, max, min, floor } = Math, CHAY = "REAL RUN · Kimi K3 · 30 Jul 2026 · run by the book's author", DUNGSAN = 'made-up airline, flights and prices', THAT = `${CHAY} · ${DUNGSAN}`, VE = 'DRAWING', SACH = 'BOOK EXAMPLE';
+const CAM = '#B4690B', DAUCAM = '#E8730A', XANH = '#1F56BD', DAUXANH = '#1B4FB8', LA = MAU.toolDam, HONG = MAU.hong, XAM = '#6F7F8E', VANG = '#FFD04A', model = { mau: DAUCAM };
+const MIA = ['#F4EADB', '#FFF8EC', '#F2C14E', '#D9C7AE', '#E8DCC8'], MOI = ['#FAD59A', '#FFF6E6', '#F2AE97', '#A5C2EE', '#BDD3F5'];
+// ---------- việc của một vật ----------
+const boCan = g => { g.traverse(m => { if (m.geometry?.type === 'CapsuleGeometry') m.visible = false; }); return g; }; // cái rây không cán, khỏi giống cây vợt
+const khoaTreo = s => { const g = new THREE.Group(); dat(g, oKhoa('#E0AC3E'), [0, -.24 * s, 0], [0, 0, 0], .95 * s); return g; }; // ổ khoá đồng, gốc ở giữa quai và thân
+const them = (v, g) => { const f = v.f; v.f = (t, q) => { f?.(t, q); g(t, q); }; return v; };
+const ban = S => S.dat(banGo(17), [0, 0, 2.1]);
+const dung = (S, q, x, z, { r = 0, s = 1, ng = 1.12, h } = {}) => { const v = S.nam(q, x, z, r, s, { nghieng: ng, h: h ?? q.userData.h ?? 1 }); v.the = q; v.o.children.slice(1).forEach(m => { m.visible = false; }); return v; }; // dựng một tấm thẻ trên bàn, ngả ra sau
+const roi = (S, c, t, { cao = 3.6, d = .55, to = 1 } = {}) => { c.hien(t, 'roi', { cao, d }); S.tieng(t + d * .62, 'dat', to); return c; };
+const noRa = (S, c, t, { d = .38, tieng = 'giay', to = 1 } = {}) => { c.hien(t, 'no', { d }); S.tieng(t + .08, tieng, to); return c; };
+const nhac = (c, t, h = .3, d = .5) => them(c, (T0, g) => { const u = (T0 - t) / d; if (u > 0 && u < 1) g.position.y += h * sin(u * PI); }); // nhấc lên một cái cho người xem nhìn
+const vet = (S, x, z = -.3, xoay = 0, s = .92, canh = 'xuoi') => S.vet(canh, [x, 0, z], xoay, s);
+const mui = (S, p, col, ts, { d = .6, r = .06, het = 1e9 } = {}) => S.dat(muiTen(p, col, r)).rieng((t, g) => { g.userData.ve([].concat(ts).reduce((a, q) => t >= q ? kep((t - q) / d) : a, 0)); if (t > het) g.visible = false; });
+// Bong bóng lời nhiều dòng canh trái, tô vàng được một cụm chữ. b.dong[i]
+const lung = (S, dong, p, { w = 3.6, h = .5 + dong.length * .3, duoi = -1, co = .2, r = 0, nang = 700 } = {}) => { const g = bongNoi([' '], { w, h, duoi }), lh = co * 1.38, D = dong.map((s, i) => dat(g, dongChu(s, co, { nang }), [-w / 2 + .24, ((dong.length - 1) / 2 - i) * lh, .086])), v = S.dat(g, p, [0, r, 0]); v.dong = D; return v; };
+const toChu = (v, D, cum, t0, { t1 = 1e9, mau = VANG, d = .4, z = -.003 } = {}) => { const [a, b] = D.userData.cho(cum), co = D.userData.co, m = new THREE.Mesh(new THREE.PlaneGeometry(1, co * 1.3).translate(.5, 0, 0), new THREE.MeshStandardMaterial({ color: mau, roughness: .9, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1.5 })); m.renderOrder = 1; m.position.set(a - .03, 0, z); D.add(m); return them(v, t => { const u = muot((t - t0) / d), k = 1 - muot((t - t1) / .35); m.visible = u > .01 && k > .01; m.scale.x = max(.001, (b - a + .06) * u); m.material.opacity = k; }); };
+// Bàn tay người: ống tay nối dài để luôn ra khỏi mép khung, không bao giờ thấy đầu cụt
+const tayNguoi = () => { const g = new THREE.Group(); g.add(banTay()); const u = new THREE.Vector3(2, -.19, 0).normalize(), m = new THREE.Mesh(new THREE.CylinderGeometry(.37, .335, 8, 40), clay('#5F7D8C', { bump: .6 })); m.position.set(3.1, -.332, 0).addScaledVector(u, 4); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), u); m.castShadow = m.receiveShadow = true; g.add(m); return g; };
+const noi = (S, v, t, het) => { v.hien(t, 'no', { d: .34 }); if (het !== undefined) v.bien(het, .25); S.tieng(t + .04, 'pop', .8); return v; };
+// ---------- thẻ nội quy lớn: đầu xanh, bên phải đầu thẻ là tên công việc, các dòng viết ra và xoá đi được ----------
+const luat = (viec = '', { w = 4.6, h = 2.5, co = .2, cach = .32, dau = DAUXANH, tieuDe = 'RULES', le = .24, dinh = .74, nho = '' } = {}) => {
+  const g = tamVe(w, h, (x, W, H) => { viet(x, tieuDe, le * K, .21 * K, .25 * K, { font: M, nang: 800, col: '#fff' }); if (viec) viet(x, viec, W - le * K, .215 * K, .2 * K, { font: M, nang: 800, col: '#D6E4FF', al: 'right' }); if (nho) viet(x, nho, W - .16 * K, H - .13 * K, .135 * K, { nang: 600, col: NHAT, al: 'right' }); }, { dau, cao: .42 });
+  g.userData.y = i => h / 2 - dinh - i * cach; g.userData.x0 = -w / 2 + le; g.userData.viet = (i, s, c = {}) => { const { x = 0, co: k = co, ...q } = c, D = dongViet(s, k, q); dat(g, D, [-w / 2 + le + x, g.userData.y(i), .066]); return D; }; return g; };
+// Viết một dòng ra lúc t, có cây bút chạy theo. Trả về lúc viết xong
+let BUT; const vietVao = (S, v, D, t, d = .7, { but: cay = true } = {}) => { const W = D.userData.w, b = cay && new THREE.Group(); if (cay) { b.add((BUT ??= but()).clone(true)); b.children[0].position.set(0, -.366, 0); b.rotation.set(.5, 0, 2.5); b.scale.setScalar(1.5); D.add(b); } them(v, T0 => { const u = kep((T0 - t) / d); D.userData.ve(0, u); if (cay) { b.visible = T0 > t - .12 && T0 < t + d + .12; b.position.set(W * u, .02 * sin(T0 * 26), .06); } }); S.tieng(t, 'viet'); return t + d; };
+// Chổi quét một hoặc nhiều dòng: quét từ trái sang phải
+let CHOI; const chai = () => (CHOI ??= banChai()).clone();
+const xoaDi = (S, v, Ds, t, d = .8) => { Ds = [].concat(Ds); const g = Ds[0].parent, W = max(...Ds.map(D => D.userData.w)), x0 = min(...Ds.map(D => D.position.x)), y = Ds.reduce((a, D) => a + D.position.y, 0) / Ds.length, b = chai(); b.rotation.set(PI / 2, 0, 0); b.scale.setScalar(Ds.length > 1 ? 1.05 : .8); g.add(b); them(v, T0 => { const u = (T0 - t) / d; b.visible = u > -.25 && u < 1.25; b.position.set(x0 + (W + .3) * muot(u) - .1, y - .02, .05 + .9 * max(0, -u * 4, (u - 1) * 4)); if (u > 0) for (const D of Ds) D.userData.ve(min(1, max(D.userData.a ?? 0, (W + .3) * muot(u) / D.userData.w)), 1); }); S.tieng(t, 'quet'); return t + d; };
+// Dấu hỏi trên đầu: hiện lúc t0, rơi xuống lúc t1
+const hoi = (S, p, t0, t1, { s = .8, col } = {}) => { const v = S.dat(dauHoi(col), p, [0, 0, 0], s).hien(t0, 'no', { d: .35 }); S.tieng(t0 + .04, 'pop', .7); them(v, (t, g) => { g.rotation.y = .3 * sin(t * 1.7); if (t1 === undefined) return; const u = (t - t1) / .62; if (u <= 0) return; if (u > 1.5) { g.visible = false; return; } const k = min(1, u); g.position.y = p[1] * (1 - k * k) + .12; g.position.x += .55 * k; g.position.z += .7 * k; g.rotation.z = -1.5 * k; if (u > .4) g.scale.multiplyScalar(max(.001, 1 - (u - .4) / .5)); if (u > .9) g.visible = false; }); if (t1 !== undefined) S.tieng(t1 + .55, 'cham', .7); return v; };
+const mia = (S, x, z = .2, xoay = .3, s = .88) => { const v = vet(S, x, z, xoay, s); v.mu = muRom(); v.vali = vaLi(); return v; }, mac = v => { nhuomVet(v, MIA); dat(v.o, v.mu, [0, 2.1, -.02]); dat(v.o, v.vali, [-1.02, 0, .62], [0, .2, 0], .95); return v; };
+// ---------- chữ phẳng ----------
+const nhan = (x, s) => nhan0(x, s, s.startsWith('STUDY') ? '#3E6A84' : s.startsWith('EARLIER') ? '#8A5A1E' : undefined);
+const nhanDo = (x, t, S, s, p, [dx, dy], col, t0, t1, c) => hien(x, t, t0, () => { const [X, Y] = S.chieu(...p); ten(x, s, X + dx, Y + dy, col, c); }, { t1, d: .3 });
+const vien = (x, s, X = 1866, col = '#fff', nen = MAU.muc, Y = 44) => { x.font = `800 38px "${T}"`; const w = x.measureText(s).width + 52; o(x, X - w, Y, w, 72, 22, nen); chuPhang(x, s, X - w / 2, Y + 39, x.font, col, 'center'); return X - w - 14; };
+const nho = (x, s, X, Y, { col = NHAT, co = 30, al = 'left' } = {}) => chuPhang(x, s, X, Y, `600 ${co}px "${SANS}"`, col, al);
+const cum = (x, s, X, Y, { co = 32, col = MAU.muc } = {}) => ten(x, s, X, Y, col, { co }); // viên chữ nhỏ, tâm ở X, Y
+
+// Một trang web nằm trên bàn: đầu xám vì nó đến từ bên ngoài. dong: vẽ thêm vào thân trang, hệ điểm ảnh K điểm cho một đơn vị
+const trangGia = ({ w = 2.3, h = 1.75, ten: s = 'a web page', nen, ve: them0 } = {}) => tamVe(w, h, (x, W, H, ...tt) => { ['#F4F1EA', '#F4F1EA', '#F4F1EA'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc((.14 + i * .1) * K, .155 * K, .03 * K, 0, 7); x.fill(); }); x.fillStyle = '#F4F1EA'; x.beginPath(); x.roundRect(.46 * K, .045 * K, W - .6 * K, .22 * K, .07 * K); x.fill(); viet(x, s, .54 * K, .16 * K, .165 * K, { nang: 700, col: NHAT }); if (them0) return them0(x, W, H, ...tt); for (let i = 0; i < 5; i++) gach(x, .2 * K, (.55 + i * .22) * K, W - (.4 + [.1, .5, .2, .7, .3][i]) * K, .07 * K); }, { dau: '#8E93A6', cao: .31, ...(nen && { nen }) });
+
+
+const to = (x, dong, X, Y, co) => dong.forEach(([s, col], i) => { x.lineJoin = 'round'; x.lineWidth = co * .16; x.strokeStyle = '#FFFBF0'; x.font = `800 ${co}px "${T}"`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.strokeText(s, X, Y + i * co); chuPhang(x, s, X, Y + i * co, x.font, col); });
+canh('A', 'a', { troi: 0, may: { pos: [0, 3.7, 10.6], look: [0, 1.75, 0], fov: 25 }, dung(S) { ban(S); S.dat(trai(5.2, 1.9), [1.75, 0, 1.15]); const v = vet(S, -2.35, -.1, .22, 1.3); v.nhin(-.5, { nghieng: .16, xoay: .3 }, .1); const g = luat('', { w: 4.5, h: 1.95, dinh: 1.16 }), c = dung(S, g, 1.75, .75, { ng: 1.08 }), D = g.userData.viet(0, 'Be brief.', { co: .8 }); D.userData.ve(0, 1); },
+  ve(x) { to(x, [['How brief?', '#E8730A']], 800, 225, 200); } });
+canh('B', 'b', { troi: 0, may: { pos: [0, 3.7, 10.6], look: [0, 1.75, 0], fov: 25 }, dung(S) { ban(S); const r = manhGiay(null, { w: 3.7, h: 1.0 }), hd = manhGiay(null, { w: 3.7, h: .42, mau: DAUXANH }); dat(r, hd, [0, .5, .005]); dat(hd, dongChu('RULES', .3, { font: M, nang: 800, mau: '#fff', sang: .3 }), [-1.7, 0, .03]); [2.9, 2.4].forEach((w, i) => { const m = manhGiay(null, { w, h: .09, mau: '#C9C1CC' }); dat(r, m, [-1.7 + w / 2, .02 - i * .26, .03]); }); S.dat(r, [-1.9, .5, 1.75], [-.95, 0, 0]); S.dat(trai(4.2, 1.7), [-1.9, 0, 1.6]);
+    const v = vet(S, -2.1, -.35, .45, 1.3); v.nhin(.5, { cui: -.08, xoay: .35 }, .1); const T0 = tamVe(1.7, 1.15, (x, W) => { viet(x, 'EMAIL', .15 * K, .18 * K, .22 * K, { font: M, nang: 800, col: '#fff' }); [1.35, 1.1, 1.25].forEach((w, i) => gach(x, .16 * K, (.52 + i * .2) * K, w * K, .07 * K, '#8B8092')); }, { dau: DAUCAM, cao: .35 }); dat(v.o, T0, [.35, .78, 1.0], [-.12, 0, 0], .8); S.dat(khoaTreo(2.7), [1.7, 1.2, .7], [0, -.18, .06]); },
+  ve(x) { to(x, [['Rules', '#1F56BD'], ['aren’t locks', MAU.muc]], 790, 130, 185); } });
+const ds = xepCanh(); window.DUNG = { ds, dai: dai(), khung: (t, w, h, n, q = .95) => khung(t, w, h, n).toDataURL('image/jpeg', q).split(',')[1], tieng: () => [] }; window.READY = true;
+</script></body></html>

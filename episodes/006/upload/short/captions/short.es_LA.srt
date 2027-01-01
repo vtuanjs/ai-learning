@@ -1,0 +1,91 @@
+1
+00:00:00,190 --> 00:00:02,580
+La hora tenía un error de tres horas.
+
+2
+00:00:03,200 --> 00:00:04,350
+Esta es la pregunta.
+
+3
+00:00:04,400 --> 00:00:07,140
+¿Qué hora es y cómo está el
+clima ahora en Vancouver?
+
+4
+00:00:07,710 --> 00:00:10,030
+Para el clima, el modelo
+preguntó por Vancouver.
+
+5
+00:00:10,080 --> 00:00:12,500
+Para la hora, preguntó por Nueva York.
+
+6
+00:00:13,170 --> 00:00:14,480
+El reloj hizo su trabajo.
+
+7
+00:00:14,530 --> 00:00:17,440
+De verdad eran poco más de
+las dos, en Nueva York.
+
+8
+00:00:17,710 --> 00:00:19,760
+¿Por qué Nueva York? No hay certeza.
+
+9
+00:00:19,810 --> 00:00:21,250
+Pero mira las herramientas.
+
+10
+00:00:21,300 --> 00:00:24,170
+El primer ejemplo de la
+herramienta de hora es Nueva York.
+
+11
+00:00:24,640 --> 00:00:27,700
+Cerca de un minuto y medio
+después, el autor lo repitió.
+
+12
+00:00:27,750 --> 00:00:30,570
+Mismo modelo, misma pregunta,
+mismas herramientas.
+
+13
+00:00:30,620 --> 00:00:33,200
+Se añadió una frase a la tarjeta de abajo.
+
+14
+00:00:33,320 --> 00:00:33,950
+En resumen:
+
+15
+00:00:34,000 --> 00:00:38,100
+para la hora en Vancouver,
+pon Vancouver, no otra ciudad.
+
+16
+00:00:39,370 --> 00:00:41,780
+Esta vez, la solicitud dice Vancouver.
+
+17
+00:00:41,830 --> 00:00:44,110
+El reloj dice las once y once.
+
+18
+00:00:44,160 --> 00:00:45,650
+Y la respuesta también.
+
+19
+00:00:45,820 --> 00:00:49,740
+Y con una prueba de cada una, esto muestra
+lo que puede pasar, no con qué frecuencia.
+
+20
+00:00:50,210 --> 00:00:52,070
+En medio, el modelo no aprendió nada.
+
+21
+00:00:52,120 --> 00:00:54,260
+Solo recibió otra pila de tarjetas.

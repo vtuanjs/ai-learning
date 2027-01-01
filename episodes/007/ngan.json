@@ -1,0 +1,21 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    ["Change one card, and every tag", "is made again.", 0.3],
+    ["On top, a customer asks:", "talk to someone now?", 0.25],
+    ["To answer that, the parrot", "card under the stack.", 0.3],
+    ["The parrot reads from the bottom up. Every", "looking at everything below.", 0.3],
+    ["Next, the rules. Open from", "nine to five.", 0.27],
+    ["The parrot looks back down", "puts the two together.", 0.27],
+    ["This tag says: open", "open right now.", 0.3],
+    ["Making tags takes work.", "takes work.", 0.35],
+    ["One minute later, the whole", "goes in again.", 0.3],
+    ["But if the cards are exactly", "can go back on.", 0.32],
+    ["The clock now says six", "its old tag goes.", 0.3],
+    ["But the rules tag was", "So it goes too.", 1.0],
+    ["That is why one line", "cost so much.", 0.3],
+    ["You pay for everything stacked", "on top of it.", 0.4],
+    ["So keep the bottom still,", "the clock on top.", 4.85]
+  ]
+}

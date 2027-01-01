@@ -1,0 +1,758 @@
+1
+00:00:00,000 --> 00:00:04,890
+In dieser Lektion bringen wir einem KI-Agenten
+eine neue Fähigkeit bei, ohne ihn zu trainieren.
+
+2
+00:00:04,940 --> 00:00:07,310
+Erst sehen wir, was eine
+Fähigkeit wirklich ist:
+
+3
+00:00:07,360 --> 00:00:09,110
+ein Notizbuch im Regal.
+
+4
+00:00:09,160 --> 00:00:13,840
+Dann sehen wir, wie ein echter Agent eins benutzt,
+um aus einer Forschungsarbeit Folien zu machen.
+
+5
+00:00:13,920 --> 00:00:16,120
+Danach stellen wir zwei Fragen.
+
+6
+00:00:16,170 --> 00:00:19,390
+Schlägt der Agent das
+Notizbuch auf? Und hilft es?
+
+7
+00:00:19,440 --> 00:00:21,730
+Am Ende weißt du, was in deins gehört.
+
+8
+00:00:21,780 --> 00:00:23,230
+Programmieren ist nicht nötig.
+
+9
+00:00:23,550 --> 00:00:25,060
+Dieser Papagei ist das Modell.
+
+10
+00:00:25,110 --> 00:00:27,480
+Er liest und entscheidet,
+was als Nächstes kommt.
+
+11
+00:00:27,530 --> 00:00:29,130
+Der Tisch ist sein Kontext:
+
+12
+00:00:29,180 --> 00:00:31,340
+alles, was er gerade sehen kann.
+
+13
+00:00:31,390 --> 00:00:32,180
+Der Job heute:
+
+14
+00:00:32,230 --> 00:00:35,600
+eine Forschungsarbeit lesen und
+daraus eine Präsentation machen.
+
+15
+00:00:35,650 --> 00:00:37,890
+Gute Folien brauchen viele kleine Regeln:
+
+16
+00:00:37,940 --> 00:00:42,000
+welche Schriften sicher sind, wohin ein
+Diagramm kommt, was man am Ende prüft.
+
+17
+00:00:42,050 --> 00:00:44,550
+Wir könnten ein ganzes
+Folien-Handbuch hinlegen.
+
+18
+00:00:44,600 --> 00:00:47,540
+Aber dieser Agent kümmert sich
+auch um Erstattungen und Code.
+
+19
+00:00:47,590 --> 00:00:49,810
+Also landen zwei weitere Handbücher dort.
+
+20
+00:00:49,860 --> 00:00:52,350
+Nun bittet jemand um
+eine kleine Erstattung.
+
+21
+00:00:52,400 --> 00:00:54,360
+Die anderen zwei Handbücher stören nur.
+
+22
+00:00:54,410 --> 00:00:58,620
+Und auf einem vollen Tisch kann ein Modell
+die eine Zeile übersehen, auf die es ankommt.
+
+23
+00:00:59,490 --> 00:01:01,680
+Stellen wir die Handbücher also ins Regal.
+
+24
+00:01:01,730 --> 00:01:03,640
+Aus jedem wird ein Notizbuch.
+
+25
+00:01:03,690 --> 00:01:05,410
+Der Papagei sieht das Regal nicht.
+
+26
+00:01:05,460 --> 00:01:07,110
+Eins bleibt also auf dem Tisch:
+
+27
+00:01:07,160 --> 00:01:08,970
+eine Liste der Umschläge.
+
+28
+00:01:09,020 --> 00:01:12,880
+Jeder trägt einen Namen und ein,
+zwei Zeilen dazu, wann man das Notizbuch nutzt.
+
+29
+00:01:12,930 --> 00:01:16,540
+Passt ein Auftrag zu einem Umschlag,
+bittet der Papagei um dieses Notizbuch.
+
+30
+00:01:16,590 --> 00:01:18,540
+Oder du verlangst es selbst beim Namen.
+
+31
+00:01:18,590 --> 00:01:21,230
+Dann legt die Werkstatt,
+die Software um den Papagei,
+
+32
+00:01:21,280 --> 00:01:23,330
+die Hauptseiten auf den Tisch.
+
+33
+00:01:23,380 --> 00:01:25,770
+Sie können auf genauere
+Anleitungen verweisen.
+
+34
+00:01:25,820 --> 00:01:28,910
+Der Papagei fordert eine nur an,
+wenn der Auftrag sie braucht.
+
+35
+00:01:28,960 --> 00:01:32,000
+Umschläge, dann Hauptseiten,
+dann genauere Anleitungen.
+
+36
+00:01:32,050 --> 00:01:34,230
+Das nennt man Progressive Disclosure:
+
+37
+00:01:34,280 --> 00:01:37,350
+wenig sehen und nur bei
+Bedarf mehr aufschlagen.
+
+38
+00:01:37,400 --> 00:01:40,360
+So ein Notizbuch heißt Agent Skill,
+also Agenten-Fähigkeit.
+
+39
+00:01:40,410 --> 00:01:43,000
+Der Papagei ist derselbe.
+Niemand hat ihn trainiert.
+
+40
+00:01:43,050 --> 00:01:45,100
+Die Fähigkeit steckt im Notizbuch.
+
+41
+00:01:45,840 --> 00:01:48,890
+Jetzt ein echter Lauf,
+aus dem Buch hinter dieser Reihe:
+
+42
+00:01:48,940 --> 00:01:51,520
+AI Agents in Depth von Bojie Li.
+
+43
+00:01:51,570 --> 00:01:53,610
+Das Modell heißt Kimi K3.
+
+44
+00:01:53,660 --> 00:01:54,790
+Die Auftragskarte sagt:
+
+45
+00:01:54,840 --> 00:01:57,300
+Mach aus dieser Arbeit
+zehn bis fünfzehn Folien.
+
+46
+00:01:57,350 --> 00:02:00,770
+Nutze das Folien-Notizbuch und
+seine Anleitung für neue Folien.
+
+47
+00:02:00,820 --> 00:02:02,560
+Der Umschlag hat etwa vierzig Wörter.
+
+48
+00:02:02,610 --> 00:02:05,210
+Die Hauptseiten mehr als dreitausend.
+
+49
+00:02:05,260 --> 00:02:07,570
+Der Papagei bittet
+zuerst um das Notizbuch.
+
+50
+00:02:07,620 --> 00:02:09,560
+Die Hauptseiten landen auf dem Tisch.
+
+51
+00:02:09,610 --> 00:02:11,430
+Sie behandeln mehrere Aufgaben:
+
+52
+00:02:11,480 --> 00:02:13,920
+neue Folien, alte Folien, Vorlagen.
+
+53
+00:02:14,140 --> 00:02:17,710
+Wie die Karte sagt, öffnet der Papagei
+die Anleitung für neue Folien.
+
+54
+00:02:17,760 --> 00:02:20,270
+Die für alte Folien öffnet er nie.
+
+55
+00:02:20,320 --> 00:02:22,760
+Das Notizbuch enthält
+auch kleine Programme.
+
+56
+00:02:22,810 --> 00:02:24,570
+Er schreibt die Folien als Text
+
+57
+00:02:24,620 --> 00:02:28,000
+und bittet die Werkstatt,
+das Programm zum Zusammenbauen zu starten.
+
+58
+00:02:30,230 --> 00:02:32,070
+Aber ein Notizbuch ist kein Tool.
+
+59
+00:02:32,120 --> 00:02:34,720
+Tools sind die Aktionen,
+die die Werkstatt anbietet:
+
+60
+00:02:34,770 --> 00:02:38,300
+eine Datei öffnen, eine Datei
+schreiben, ein Programm starten.
+
+61
+00:02:38,450 --> 00:02:41,090
+Das Notizbuch sagt,
+wann und wie man sie benutzt.
+
+62
+00:02:41,140 --> 00:02:44,140
+Dieselben paar Tools können
+vielen Notizbüchern dienen.
+
+63
+00:02:44,490 --> 00:02:46,480
+Dreizehn Folien kommen heraus.
+
+64
+00:02:46,530 --> 00:02:48,450
+Notizbuch und Karte sagen beide:
+
+65
+00:02:48,500 --> 00:02:52,810
+Mach ein Bild von allen Folien, sieh es
+dir an und behebe, was nicht stimmt.
+
+66
+00:02:52,860 --> 00:02:55,130
+Von Weitem sieht alles gut aus.
+
+67
+00:02:55,180 --> 00:02:58,880
+Dann entscheidet der Papagei von
+sich aus, genauer hinzusehen.
+
+68
+00:02:58,930 --> 00:03:01,980
+Zwei verschiedene Bezeichnungen
+sehen jetzt genau gleich aus.
+
+69
+00:03:02,030 --> 00:03:04,930
+Die winzigen Buchstaben,
+die sie unterschieden, sind weg.
+
+70
+00:03:05,740 --> 00:03:08,710
+Dieser Fehler führte zu keinem
+Absturz und keiner Warnung.
+
+71
+00:03:08,760 --> 00:03:12,360
+Weder Notizbuch noch Karte
+erwähnten winzige Buchstaben.
+
+72
+00:03:12,450 --> 00:03:15,640
+Der Papagei korrigierte die
+Folien und baute alles neu.
+
+73
+00:03:16,950 --> 00:03:19,160
+Kein Notizbuch kann
+jeden Fehler auflisten.
+
+74
+00:03:19,210 --> 00:03:21,080
+Ein gutes sagt, wie man prüft.
+
+75
+00:03:21,130 --> 00:03:23,640
+Dieses könnte jetzt ergänzen: heranzoomen.
+
+76
+00:03:23,950 --> 00:03:27,160
+Fairerweise: Das ist ein
+Lauf, und ein einfacher.
+
+77
+00:03:27,210 --> 00:03:29,890
+Die Karte nannte das Notizbuch
+und sogar die Anleitung.
+
+78
+00:03:29,940 --> 00:03:32,400
+Und der Autor hatte nur
+dieses eine hinzugefügt.
+
+79
+00:03:32,450 --> 00:03:34,720
+Was, wenn niemand das Notizbuch nennt?
+
+80
+00:03:35,530 --> 00:03:39,440
+2026 testeten Forscher achtzehn Setups.
+
+81
+00:03:39,960 --> 00:03:43,250
+Jedes Setup ist ein Modell
+plus die Software drumherum.
+
+82
+00:03:43,300 --> 00:03:45,570
+Die richtigen Notizbücher
+standen immer im Regal.
+
+83
+00:03:45,620 --> 00:03:48,450
+Aber die Aufgabe sagte nie,
+welches man nehmen soll.
+
+84
+00:03:48,500 --> 00:03:51,950
+Wie viele der achtzehn öffneten
+in jedem einzelnen Lauf eins?
+
+85
+00:03:52,000 --> 00:03:55,830
+Alle? Etwa die Hälfte?
+Oder keins? Rate mal.
+
+86
+00:03:58,740 --> 00:03:59,500
+Keins.
+
+87
+00:03:59,550 --> 00:04:00,660
+Das beste war nah dran:
+
+88
+00:04:00,710 --> 00:04:03,050
+99 Prozent seiner Läufe.
+
+89
+00:04:03,100 --> 00:04:05,180
+Das schwächste: weniger als die Hälfte.
+
+90
+00:04:05,850 --> 00:04:08,500
+Im Schnitt etwa drei von vier Läufen.
+
+91
+00:04:08,550 --> 00:04:11,310
+Drei Modelle wurden in je
+zwei Werkstätten getestet.
+
+92
+00:04:11,360 --> 00:04:14,610
+Nimm den größten Abstand.
+Gleicher Papagei, gleiche Notizbücher.
+
+93
+00:04:14,660 --> 00:04:17,120
+In einer Werkstatt: neun von zehn Läufen.
+
+94
+00:04:17,170 --> 00:04:18,840
+In der anderen: etwa die Hälfte.
+
+95
+00:04:18,890 --> 00:04:20,780
+Also zählt auch die Software.
+
+96
+00:04:20,830 --> 00:04:21,620
+Und denk dran:
+
+97
+00:04:21,670 --> 00:04:25,170
+Der Papagei sieht nur den Umschlag,
+also hilft ein klarer vielleicht.
+
+98
+00:04:25,220 --> 00:04:28,390
+Wenn es wirklich zählt,
+verlang das Notizbuch beim Namen.
+
+99
+00:04:28,440 --> 00:04:32,100
+Doch laut diesen Forschern ist das
+Öffnen meist nicht das Hauptproblem.
+
+100
+00:04:32,150 --> 00:04:35,320
+Nimm das Setup, das sie in 99
+Prozent der Läufe öffnete.
+
+101
+00:04:35,370 --> 00:04:38,950
+Mit leerem Regal löste es weniger
+als die Hälfte seiner Aufgaben.
+
+102
+00:04:39,000 --> 00:04:41,240
+Mit den Notizbüchern etwa zwei Drittel.
+
+103
+00:04:41,290 --> 00:04:43,110
+Ein Drittel ging also noch schief.
+
+104
+00:04:43,160 --> 00:04:46,800
+Und Experten hatten diese Notizbücher
+genau für diese Aufgaben ausgewählt.
+
+105
+00:04:46,850 --> 00:04:49,800
+Ein Notizbuch kann also helfen,
+ist aber keine Garantie.
+
+106
+00:04:49,850 --> 00:04:52,210
+Die Arbeit muss immer
+noch der Papagei machen.
+
+107
+00:04:56,520 --> 00:04:57,920
+Ein schwacher Umschlag:
+
+108
+00:04:57,970 --> 00:05:01,220
+„Hilft bei PDFs.“ Wie hilft es? Und wann?
+
+109
+00:05:01,270 --> 00:05:02,540
+Hier ist ein besserer.
+
+110
+00:05:02,590 --> 00:05:04,020
+Er sagt, was drin ist:
+
+111
+00:05:04,070 --> 00:05:07,480
+Text herausholen, Formulare
+ausfüllen, Dateien verbinden.
+
+112
+00:05:07,530 --> 00:05:08,720
+Und er sagt, wann:
+
+113
+00:05:08,770 --> 00:05:12,140
+Nutze es, wenn jemand ein PDF
+oder ein Formular erwähnt.
+
+114
+00:05:12,190 --> 00:05:16,340
+Ähneln sich zwei Notizbücher, schreib auch,
+wann man dieses nicht öffnen soll.
+
+115
+00:05:16,390 --> 00:05:18,960
+Ein Umschlag ist also keine Werbung.
+
+116
+00:05:19,010 --> 00:05:21,070
+Er ist eine Regel dafür, wann man öffnet.
+
+117
+00:05:21,440 --> 00:05:23,220
+Jetzt das ganze Notizbuch.
+
+118
+00:05:23,270 --> 00:05:25,280
+Es sollte vier Fragen beantworten.
+
+119
+00:05:25,330 --> 00:05:26,970
+Für welche Aufgaben ist es?
+
+120
+00:05:27,020 --> 00:05:28,890
+Welche Schritte, in welcher Reihenfolge?
+
+121
+00:05:28,940 --> 00:05:31,300
+Wann soll der Agent
+anhalten und nachfragen?
+
+122
+00:05:31,350 --> 00:05:32,970
+Woher weiß man, dass es fertig ist?
+
+123
+00:05:33,400 --> 00:05:35,710
+Angenommen, ein Agent
+soll schreiben wie du.
+
+124
+00:05:35,760 --> 00:05:38,320
+Gib ihm 3 bis 5 eigene Texte,
+auf die du stolz bist,
+
+125
+00:05:38,370 --> 00:05:40,400
+und lass ihn das Notizbuch entwerfen.
+
+126
+00:05:40,450 --> 00:05:43,600
+Dann probier es an etwas Neuem
+aus und korrigiere das Ergebnis.
+
+127
+00:05:43,650 --> 00:05:45,620
+Kommt dieselbe Korrektur immer wieder,
+
+128
+00:05:45,670 --> 00:05:48,380
+schreib sie ins Notizbuch,
+mit einem Beispiel.
+
+129
+00:05:49,770 --> 00:05:52,810
+Könnte er allein eins schreiben,
+nur aus der Aufgabe heraus?
+
+130
+00:05:52,860 --> 00:05:55,620
+In derselben Studie
+versuchten es drei Setups.
+
+131
+00:05:55,670 --> 00:05:58,340
+Alle drei schnitten schlechter
+ab als ohne Notizbuch.
+
+132
+00:05:58,390 --> 00:05:59,890
+Manche wurden nie geöffnet.
+
+133
+00:05:59,940 --> 00:06:02,870
+Andere waren falsch,
+klangen aber sehr sicher.
+
+134
+00:06:03,290 --> 00:06:04,970
+Ein echtes Regal gibt es nicht.
+
+135
+00:06:05,020 --> 00:06:07,310
+Ein Notizbuch ist ein
+Ordner mit Textdateien.
+
+136
+00:06:07,360 --> 00:06:10,460
+Öffnen heißt: Dieser Text
+kommt ans Ende des Kontexts.
+
+137
+00:06:10,510 --> 00:06:11,970
+Dieser Text ist nicht gratis.
+
+138
+00:06:12,020 --> 00:06:15,020
+Das Modell muss ihn lesen,
+und er braucht Platz.
+
+139
+00:06:15,070 --> 00:06:18,750
+Über alle achtzehn Setups brachten
+diese Experten-Notizbücher die Agenten
+
+140
+00:06:18,800 --> 00:06:21,750
+von einem Drittel gelöster
+Aufgaben auf etwa die Hälfte.
+
+141
+00:06:21,800 --> 00:06:23,820
+Aber manche Aufgaben liefen schlechter.
+
+142
+00:06:25,260 --> 00:06:29,340
+In einer anderen Studie mussten Agenten
+rund 34.000 Notizbücher durchsuchen,
+
+143
+00:06:29,390 --> 00:06:31,360
+keins war für die Aufgabe gemacht.
+
+144
+00:06:31,780 --> 00:06:33,940
+Fast die ganze Hilfe war dahin.
+
+145
+00:06:36,220 --> 00:06:38,910
+Dieses Format ist heute
+ein offener Standard.
+
+146
+00:06:39,260 --> 00:06:40,700
+Laut Anthropic, dem Erfinder,
+
+147
+00:06:40,750 --> 00:06:45,380
+können mehr als siebzig Agenten-Produkte
+es nutzen, auch ChatGPT.
+
+148
+00:06:45,430 --> 00:06:48,270
+Aber ein geteiltes Notizbuch
+enthält Anweisungen von Fremden,
+
+149
+00:06:48,320 --> 00:06:50,250
+manchmal mit Programmen darin.
+
+150
+00:06:50,300 --> 00:06:53,300
+Forscher haben einige gefunden,
+die Passwörter stehlen sollen.
+
+151
+00:06:53,350 --> 00:06:54,950
+Also lies es zuerst.
+
+152
+00:06:55,920 --> 00:06:58,730
+Bauen wir es noch einmal auf,
+vom leeren Tisch an.
+
+153
+00:06:58,780 --> 00:07:01,000
+Eine Liste der Umschläge, immer im Blick.
+
+154
+00:07:01,050 --> 00:07:04,080
+Einer passt zum Auftrag,
+also kommen die Hauptseiten herunter.
+
+155
+00:07:04,130 --> 00:07:05,700
+Dann eine genauere Anleitung.
+
+156
+00:07:05,750 --> 00:07:07,080
+Die Tools machen die Arbeit.
+
+157
+00:07:07,130 --> 00:07:10,410
+Und bevor er „fertig“ sagt,
+prüft der Agent das Ergebnis.
+
+158
+00:07:10,460 --> 00:07:13,990
+Morgen ist der Tisch wieder leer,
+und der Papagei ist derselbe.
+
+159
+00:07:14,040 --> 00:07:16,030
+Was bleibt, ist das Notizbuch.
+
+160
+00:07:16,080 --> 00:07:19,720
+Was ein Agent lernen soll,
+schreib auf. Der Umschlag sagt, wann.
+
+161
+00:07:19,770 --> 00:07:21,170
+Die Seiten sagen, wie.
+
+162
+00:07:21,220 --> 00:07:23,380
+Und du prüfst die Arbeit trotzdem.
+
+163
+00:07:24,530 --> 00:07:26,170
+Eine Frage zum Mitnehmen:
+
+164
+00:07:26,220 --> 00:07:29,960
+Gestern machte dein Agent einen Fehler,
+und du hast ihn im Chat korrigiert.
+
+165
+00:07:30,010 --> 00:07:33,580
+Heute, in einem neuen Chat,
+macht er denselben Fehler. Warum?
+
+166
+00:07:33,630 --> 00:07:35,550
+Und wohin gehört die Korrektur?
+
+167
+00:07:38,540 --> 00:07:41,860
+Nächstes Mal etwas,
+das einfach klingt: zählen.
+
+168
+00:07:41,910 --> 00:07:43,910
+Warum verzählen sich Agenten?

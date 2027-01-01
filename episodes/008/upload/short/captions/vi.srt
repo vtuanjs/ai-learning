@@ -1,0 +1,89 @@
+1
+00:00:00,050 --> 00:00:04,580
+Một thử nghiệm thật: cùng một AI,
+với sáu phiên bản nội quy.
+
+2
+00:00:04,850 --> 00:00:05,760
+Đây là Mia.
+
+3
+00:00:05,810 --> 00:00:09,100
+Cô ấy muốn ghế hạng phổ thông rẻ
+nhất từ New York tới Seattle.
+
+4
+00:00:09,150 --> 00:00:12,290
+Mia thật ra là một AI
+thứ hai, đóng vai khách.
+
+5
+00:00:12,340 --> 00:00:14,620
+Các chuyến bay thẳng đều đi quá sớm.
+
+6
+00:00:14,670 --> 00:00:16,990
+Nên Mia cần một chuyến có một điểm dừng.
+
+7
+00:00:17,760 --> 00:00:18,890
+Với tấm thẻ gốc,
+
+8
+00:00:18,940 --> 00:00:22,200
+con vẹt chỉ tìm loại vé đó
+ở một sân bay, LaGuardia.
+
+9
+00:00:22,250 --> 00:00:25,450
+Nó không hề nói với cô ấy là nó đã
+bỏ qua một sân bay khác, Kennedy.
+
+10
+00:00:25,500 --> 00:00:27,980
+Nên Mia chỉ hỏi về LaGuardia.
+
+11
+00:00:28,100 --> 00:00:30,280
+Cô ấy lấy ghế phổ thông
+rẻ nhất mà nó đưa ra,
+
+12
+00:00:30,330 --> 00:00:32,510
+hai trăm tám mươi bảy đô la.
+
+13
+00:00:32,560 --> 00:00:35,930
+Với cả năm bản bị sửa,
+con vẹt đều xem cả Kennedy,
+
+14
+00:00:35,980 --> 00:00:38,590
+và tìm ra ghế hai trăm năm mươi lăm đô la.
+
+15
+00:00:38,660 --> 00:00:41,770
+Có phải tấm thẻ gốc gây ra
+lỗi đó? Ta không biết được.
+
+16
+00:00:41,820 --> 00:00:44,180
+Mỗi lần Mia nói một kiểu.
+
+17
+00:00:44,635 --> 00:00:47,825
+Và không bản nội quy nào dặn
+nó phải xem mọi sân bay.
+
+18
+00:00:48,795 --> 00:00:50,855
+Với việc của Mia, tôi sẽ thêm một dòng:
+
+19
+00:00:50,905 --> 00:00:54,625
+trước khi báo giá, hãy xem
+mọi sân bay trong thành phố.
+
+20
+00:00:54,675 --> 00:00:57,075
+Dòng đó là của tôi, và chưa được thử.

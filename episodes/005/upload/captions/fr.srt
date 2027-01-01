@@ -1,0 +1,661 @@
+1
+00:00:00,000 --> 00:00:04,570
+Dans cette leçon, on découvre pourquoi un
+modèle malin peut échouer au vrai travail.
+
+2
+00:00:04,620 --> 00:00:09,270
+D'abord, on lui confie un petit travail, et on
+voit une bonne réparation disparaître en une nuit.
+
+3
+00:00:09,320 --> 00:00:11,810
+Puis on trouve les pages
+qui lui manquaient.
+
+4
+00:00:11,860 --> 00:00:13,760
+Ensuite, un vrai test :
+
+5
+00:00:13,810 --> 00:00:16,500
+un modèle, et trois piles de papier.
+
+6
+00:00:16,550 --> 00:00:18,700
+Pas besoin de savoir coder.
+
+7
+00:00:19,090 --> 00:00:22,750
+Imagine un très bon ingénieur,
+le premier jour d'un nouvel emploi.
+
+8
+00:00:22,800 --> 00:00:25,490
+Des années d'expérience,
+et un bureau vide.
+
+9
+00:00:25,540 --> 00:00:27,180
+Il sait écrire des logiciels.
+
+10
+00:00:27,230 --> 00:00:28,880
+Il ne connaît pas l'entreprise :
+
+11
+00:00:28,930 --> 00:00:32,140
+où sont les choses, quelles
+sont les règles, et pourquoi.
+
+12
+00:00:32,240 --> 00:00:33,870
+Ce perroquet, c'est le modèle.
+
+13
+00:00:33,920 --> 00:00:36,710
+Aux tests standards, il peut
+avoir de très bons scores.
+
+14
+00:00:36,760 --> 00:00:40,140
+Mais le vrai travail dépend de choses
+que seule ton entreprise connaît.
+
+15
+00:00:40,190 --> 00:00:43,110
+Donc là, même les modèles
+puissants déçoivent souvent.
+
+16
+00:00:43,190 --> 00:00:44,920
+Le bureau, c'est son contexte :
+
+17
+00:00:44,970 --> 00:00:46,850
+tout ce qu'il voit en ce moment.
+
+18
+00:00:46,900 --> 00:00:49,890
+Deux cartes : une liste
+d'outils, et un travail.
+
+19
+00:00:49,940 --> 00:00:51,670
+Rien sur l'entreprise.
+
+20
+00:00:52,050 --> 00:00:53,800
+Voici une histoire inventée.
+
+21
+00:00:53,850 --> 00:00:56,350
+L'idée vient du livre à
+l'origine de cette série :
+
+22
+00:00:56,400 --> 00:00:59,250
+AI Agents in Depth, de Bojie Li.
+
+23
+00:00:59,300 --> 00:01:01,580
+La consigne : corrige ce bug.
+
+24
+00:01:01,630 --> 00:01:03,750
+Un bug, c'est une erreur dans un logiciel.
+
+25
+00:01:03,800 --> 00:01:06,980
+Ici, une boutique en ligne facture
+la livraison huit dollars.
+
+26
+00:01:07,030 --> 00:01:08,540
+Ça devrait être cinq.
+
+27
+00:01:08,590 --> 00:01:10,790
+Les fichiers de l'entreprise sont dehors.
+
+28
+00:01:10,840 --> 00:01:12,280
+Il ne peut pas les ouvrir.
+
+29
+00:01:12,330 --> 00:01:16,890
+Il ne peut qu'écrire une demande, et un outil
+pose le texte d'un fichier sur le bureau.
+
+30
+00:01:16,940 --> 00:01:18,920
+Le perroquet trouve un
+fichier de réglages.
+
+31
+00:01:18,970 --> 00:01:20,300
+Livraison : huit.
+
+32
+00:01:20,350 --> 00:01:22,990
+Il demande de changer le huit en cinq.
+
+33
+00:01:23,790 --> 00:01:28,100
+Un test rapide. La boutique affiche maintenant
+cinq dollars. Une bonne réparation.
+
+34
+00:01:29,170 --> 00:01:32,080
+Le lendemain matin, la boutique
+facture à nouveau huit dollars.
+
+35
+00:01:32,130 --> 00:01:34,380
+Et personne n'a touché au fichier.
+
+36
+00:01:34,590 --> 00:01:36,600
+Alors, que s'est-il passé ? Un indice.
+
+37
+00:01:36,650 --> 00:01:40,570
+La dernière sauvegarde date de deux heures
+du matin, quand tout le monde dormait.
+
+38
+00:01:40,620 --> 00:01:41,750
+Essaie de deviner.
+
+39
+00:01:44,440 --> 00:01:45,700
+C'était un programme.
+
+40
+00:01:45,750 --> 00:01:48,110
+Chaque nuit, le programme
+réécrit ce fichier
+
+41
+00:01:48,160 --> 00:01:50,760
+d'après un fichier maître, rangé ailleurs.
+
+42
+00:01:50,810 --> 00:01:52,320
+Le perroquet a réparé la copie.
+
+43
+00:01:52,370 --> 00:01:54,410
+Le fichier maître disait encore huit.
+
+44
+00:01:54,460 --> 00:01:56,220
+Le modèle savait faire ce travail.
+
+45
+00:01:56,270 --> 00:01:58,190
+Une note manquait sur son bureau :
+
+46
+00:01:58,240 --> 00:02:01,180
+ne modifie pas ce fichier,
+change le fichier maître.
+
+47
+00:02:01,230 --> 00:02:03,540
+Il y a une minute,
+tu ne l'avais pas non plus.
+
+48
+00:02:03,590 --> 00:02:05,420
+Ça ne te rendait pas moins malin.
+
+49
+00:02:05,470 --> 00:02:09,570
+Avec cette note sur le bureau, le même
+modèle peut trouver le bon endroit.
+
+50
+00:02:11,020 --> 00:02:14,340
+Un modèle avec un bureau et des
+outils, ça s'appelle un agent.
+
+51
+00:02:14,390 --> 00:02:18,340
+Pour un travail comme le nôtre, il lui
+faut en général trois sortes de pages.
+
+52
+00:02:18,610 --> 00:02:20,720
+Un : comment le projet est construit.
+
+53
+00:02:20,770 --> 00:02:25,170
+Où sont les choses, quel fichier est le maître,
+et comment cette équipe écrit son code.
+
+54
+00:02:25,220 --> 00:02:29,080
+Sans ça, le code peut être correct,
+et pourtant ne pas coller au projet.
+
+55
+00:02:29,400 --> 00:02:31,360
+Deux : comment l'équipe travaille.
+
+56
+00:02:31,410 --> 00:02:34,450
+Qui vérifie chaque changement,
+et ce qu'il faut tester d'abord.
+
+57
+00:02:34,500 --> 00:02:35,230
+Sans ça,
+
+58
+00:02:35,280 --> 00:02:40,110
+l'agent peut mettre un changement non testé
+tout droit dans la version que tous partagent.
+
+59
+00:02:40,850 --> 00:02:43,270
+Trois : où le projet tourne.
+
+60
+00:02:43,320 --> 00:02:46,560
+Comment accéder au système de test,
+une copie d'essai du vrai,
+
+61
+00:02:46,610 --> 00:02:48,940
+et comment gérer ses mots de passe.
+
+62
+00:02:48,990 --> 00:02:51,470
+Sans ça, une réparation peut
+marcher sur un ordinateur
+
+63
+00:02:51,520 --> 00:02:55,210
+et échouer sur le suivant,
+car les deux sont réglés différemment.
+
+64
+00:02:55,260 --> 00:02:57,250
+Seule une description va sur le bureau.
+
+65
+00:02:57,300 --> 00:02:59,990
+Le système lui-même reste dehors.
+
+66
+00:03:00,040 --> 00:03:02,310
+Choisir ce qui va sur
+le bureau, l'organiser
+
+67
+00:03:02,360 --> 00:03:04,690
+et le tenir à jour, ça porte un nom :
+
+68
+00:03:04,740 --> 00:03:06,400
+le context engineering.
+
+69
+00:03:07,430 --> 00:03:09,290
+À quel point le bureau compte-t-il ?
+
+70
+00:03:09,340 --> 00:03:13,940
+En mars 2026, des chercheurs ont publié
+un test avec une banque fictive.
+
+71
+00:03:13,990 --> 00:03:16,000
+Le modèle travaille au service client.
+
+72
+00:03:16,050 --> 00:03:19,610
+Par exemple, un client a perdu un
+portefeuille plein de cartes bancaires.
+
+73
+00:03:19,660 --> 00:03:23,960
+Il y a 97 tâches, conçues pour exiger
+les documents propres à la banque.
+
+74
+00:03:24,010 --> 00:03:26,050
+La banque en a environ sept cents.
+
+75
+00:03:26,100 --> 00:03:28,790
+Le modèle, c'est GPT 5.2.
+
+76
+00:03:28,840 --> 00:03:30,830
+D'abord, il ne reçoit aucun document.
+
+77
+00:03:30,880 --> 00:03:33,580
+Il réussit environ un
+pour cent des tâches.
+
+78
+00:03:33,650 --> 00:03:36,480
+Ensuite, les sept cents vont
+sur le bureau d'un coup.
+
+79
+00:03:36,530 --> 00:03:37,950
+Environ douze pour cent.
+
+80
+00:03:38,070 --> 00:03:42,290
+Les bonnes pages étaient dans cette pile aussi,
+enfouies sous des centaines d'autres.
+
+81
+00:03:42,340 --> 00:03:46,350
+Puis, seulement les pages utiles à chaque
+tâche, choisies par les chercheurs.
+
+82
+00:03:46,400 --> 00:03:48,080
+Environ 33 pour cent.
+
+83
+00:03:48,940 --> 00:03:50,860
+Même modèle. Mêmes tâches.
+
+84
+00:03:50,910 --> 00:03:52,370
+Seul le bureau a changé.
+
+85
+00:03:52,420 --> 00:03:55,800
+Dans ce test, donner les bonnes
+pages a fait mieux que tout donner.
+
+86
+00:03:56,730 --> 00:03:57,950
+Et un quatrième test.
+
+87
+00:03:58,000 --> 00:04:00,410
+Le modèle devait chercher
+les pages tout seul.
+
+88
+00:04:00,460 --> 00:04:01,750
+Environ un quart.
+
+89
+00:04:02,830 --> 00:04:05,570
+Ils ont essayé sept modèles,
+anciens et récents.
+
+90
+00:04:05,620 --> 00:04:09,420
+Tous ont fait mieux en recevant les
+bonnes pages qu'en les cherchant.
+
+91
+00:04:09,470 --> 00:04:12,310
+Mais les deux plus anciens sont
+restés bas dans les deux cas.
+
+92
+00:04:12,360 --> 00:04:14,160
+Sur un tel travail, dit le livre,
+
+93
+00:04:14,210 --> 00:04:18,720
+un modèle assez bon avec les bonnes pages peut
+en battre un plus puissant qui ne les a pas.
+
+94
+00:04:18,960 --> 00:04:20,960
+Mais d'où viennent les bonnes pages ?
+
+95
+00:04:21,010 --> 00:04:23,200
+Beaucoup d'équipes ne
+les ont jamais écrites.
+
+96
+00:04:23,250 --> 00:04:26,070
+La raison d'un choix est
+dans la tête d'une personne.
+
+97
+00:04:26,120 --> 00:04:29,170
+Une nouvelle règle a été évoquée
+une fois, dans un chat privé.
+
+98
+00:04:29,220 --> 00:04:32,070
+Le code montre ce que l'équipe
+a fait, mais pas pourquoi.
+
+99
+00:04:32,120 --> 00:04:35,140
+Les nouveaux collègues butent
+sur ce mur. Les agents aussi.
+
+100
+00:04:35,200 --> 00:04:36,480
+Linux, c'est différent.
+
+101
+00:04:36,530 --> 00:04:40,740
+Ce logiciel tourne partout,
+des petits gadgets aux supercalculateurs.
+
+102
+00:04:40,790 --> 00:04:44,410
+Ses développeurs discutent des changements
+en public, par listes d'e-mails.
+
+103
+00:04:44,460 --> 00:04:45,820
+Si un changement étonne,
+
+104
+00:04:45,870 --> 00:04:48,650
+un nouveau peut remonter
+jusqu'au débat d'origine.
+
+105
+00:04:48,700 --> 00:04:51,090
+Un agent peut utiliser les mêmes archives.
+
+106
+00:04:51,700 --> 00:04:54,520
+Les humains et les modèles
+dépendent tous du contexte.
+
+107
+00:04:54,570 --> 00:04:57,050
+Un humain peut retourner voir
+un collègue et demander.
+
+108
+00:04:57,100 --> 00:04:59,910
+Ce qu'un modèle peut lire dépend
+de ce que l'équipe a écrit,
+
+109
+00:04:59,960 --> 00:05:02,090
+et de ce qui arrive sur son bureau.
+
+110
+00:05:02,140 --> 00:05:06,380
+Donc le bon travail des agents commence par
+des gens qui mettent les choses par écrit.
+
+111
+00:05:06,630 --> 00:05:09,230
+Le bureau se remplit
+aussi pendant le travail.
+
+112
+00:05:09,280 --> 00:05:10,470
+En bleu, ce qui entre :
+
+113
+00:05:10,520 --> 00:05:13,350
+ton message, et chaque
+résultat d'un outil.
+
+114
+00:05:13,400 --> 00:05:15,340
+En orange, ce que le modèle a écrit :
+
+115
+00:05:15,390 --> 00:05:17,210
+des demandes et des réponses.
+
+116
+00:05:17,260 --> 00:05:21,240
+L'étape suivante dépend de toute la rangée,
+pas seulement de la dernière carte.
+
+117
+00:05:21,290 --> 00:05:24,620
+Entre deux étapes, le modèle
+lui-même ne garde rien.
+
+118
+00:05:24,670 --> 00:05:28,940
+Chaque fois, le logiciel ordinaire autour
+de lui doit remettre le bureau en place.
+
+119
+00:05:28,990 --> 00:05:31,400
+Ce logiciel peut raccourcir
+les vieilles cartes.
+
+120
+00:05:31,450 --> 00:05:35,280
+Mais il ne doit pas en jeter une en
+silence si l'étape suivante en a besoin.
+
+121
+00:05:36,000 --> 00:05:39,740
+Deux réserves. D'abord,
+les bonnes pages ne sont pas magiques.
+
+122
+00:05:39,790 --> 00:05:44,180
+Même avec elles, GPT 5.2 a
+raté la plupart des tâches.
+
+123
+00:05:44,980 --> 00:05:46,430
+Le modèle compte aussi.
+
+124
+00:05:46,480 --> 00:05:50,820
+En août, les meilleurs nouveaux modèles
+faisaient bien mieux que GPT 5.2,
+
+125
+00:05:50,870 --> 00:05:52,890
+quand tous devaient chercher.
+
+126
+00:05:54,880 --> 00:05:56,330
+Les deux comptent donc.
+
+127
+00:05:57,390 --> 00:06:00,310
+Mais même un modèle plus récent
+ne connaît pas ton entreprise.
+
+128
+00:06:00,360 --> 00:06:03,370
+Ensuite, le nouvel ingénieur
+n'est qu'une comparaison.
+
+129
+00:06:03,420 --> 00:06:04,910
+Il n'y a personne là-dedans.
+
+130
+00:06:04,960 --> 00:06:07,630
+Un humain découvre l'entreprise
+semaine après semaine.
+
+131
+00:06:07,680 --> 00:06:10,190
+Le modèle ne change pas
+en faisant ton travail.
+
+132
+00:06:10,240 --> 00:06:14,000
+Si demain les pages ont disparu,
+ton entreprise est à nouveau inconnue pour lui.
+
+133
+00:06:14,240 --> 00:06:15,630
+Retour au premier bureau.
+
+134
+00:06:15,680 --> 00:06:19,280
+Un modèle malin, un travail court,
+et rien sur l'entreprise.
+
+135
+00:06:19,330 --> 00:06:22,190
+Il répare la copie, et l'erreur revient.
+
+136
+00:06:22,240 --> 00:06:26,810
+Ajoute maintenant comment le projet est construit,
+comment l'équipe travaille, et où il tourne.
+
+137
+00:06:26,860 --> 00:06:29,360
+Les bonnes pages, pas toutes les pages.
+
+138
+00:06:29,410 --> 00:06:30,240
+Même perroquet.
+
+139
+00:06:30,290 --> 00:06:33,910
+Cette fois, il peut trouver le fichier
+maître, et la réparation tient.
+
+140
+00:06:33,990 --> 00:06:37,870
+Alors, avant de demander un modèle
+plus malin, regarde le bureau.
+
+141
+00:06:38,100 --> 00:06:39,700
+Une question, pour la route.
+
+142
+00:06:39,750 --> 00:06:41,460
+Ton assistant écrit un e-mail poli,
+
+143
+00:06:41,510 --> 00:06:44,780
+et offre une remise que ton entreprise
+a supprimée le mois dernier.
+
+144
+00:06:44,830 --> 00:06:47,100
+Le problème, c'est le
+modèle ou le bureau ?
+
+145
+00:06:47,150 --> 00:06:48,800
+Comment le saurais-tu ?
+
+146
+00:06:51,690 --> 00:06:56,530
+La prochaine fois, on regarde ce que le
+modèle reçoit vraiment, à chaque question.

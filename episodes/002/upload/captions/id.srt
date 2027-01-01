@@ -1,0 +1,564 @@
+1
+00:00:00,000 --> 00:00:03,390
+Di pelajaran ini,
+kita cari batas sebuah agen AI:
+
+2
+00:00:03,440 --> 00:00:06,590
+di mana agen berakhir,
+dan di mana dunia dimulai.
+
+3
+00:00:06,760 --> 00:00:11,380
+Pertama, kita pasang pintu, lalu memilah
+apa yang di dalam dan apa yang di luar.
+
+4
+00:00:11,510 --> 00:00:14,420
+Kemudian kita lihat agen
+sungguhan yang mentok.
+
+5
+00:00:14,500 --> 00:00:17,220
+Setelah itu, siapa yang
+sebaiknya memeriksa yang keluar,
+
+6
+00:00:17,270 --> 00:00:20,140
+dan di mana agen bisa menyimpan
+apa yang dia pelajari.
+
+7
+00:00:20,190 --> 00:00:24,380
+Di akhir, kamu akan tahu harus lihat
+ke mana dulu saat agen mentok.
+
+8
+00:00:24,870 --> 00:00:26,860
+Bayangkan agen sebagai sebuah bengkel.
+
+9
+00:00:26,910 --> 00:00:27,990
+Si beo adalah modelnya:
+
+10
+00:00:28,040 --> 00:00:30,900
+dia membaca, lalu memutuskan
+langkah berikutnya.
+
+11
+00:00:30,950 --> 00:00:33,150
+Meja adalah apa yang
+bisa dia lihat saat ini.
+
+12
+00:00:33,200 --> 00:00:35,650
+Di dinding ada alat-alat
+yang bisa dia minta.
+
+13
+00:00:35,700 --> 00:00:37,900
+Ruangannya sendiri adalah software biasa.
+
+14
+00:00:37,950 --> 00:00:40,730
+Software itu menjalankan alat,
+lalu membawa hasilnya.
+
+15
+00:00:40,870 --> 00:00:42,340
+Sekarang kita pasang pintu.
+
+16
+00:00:42,390 --> 00:00:44,620
+Semua di sisi ini adalah agen.
+
+17
+00:00:44,670 --> 00:00:46,490
+Di sisi sana adalah dunia.
+
+18
+00:00:46,540 --> 00:00:49,830
+Para insinyur menyebutnya
+lingkungan. Situs web. File.
+
+19
+00:00:49,880 --> 00:00:51,480
+Agen lain. Dan kamu.
+
+20
+00:00:51,530 --> 00:00:54,020
+Ya, bahkan file di komputer yang sama.
+
+21
+00:00:54,070 --> 00:00:56,820
+Si beo cuma mendapat salinannya, di meja.
+
+22
+00:00:57,220 --> 00:01:00,280
+Sekarang percobaan nyata,
+dari buku yang mendasari seri ini:
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth, karya Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+Pengguna mau laporan tentang kinerja
+Bitcoin selama sebulan terakhir,
+
+25
+00:01:06,410 --> 00:01:08,040
+lengkap dengan saran trading.
+
+26
+00:01:08,810 --> 00:01:10,510
+Agen ini punya dua alat.
+
+27
+00:01:10,560 --> 00:01:11,830
+Satu mencari di web.
+
+28
+00:01:11,880 --> 00:01:14,200
+Satu lagi adalah kotak
+yang menjalankan kode.
+
+29
+00:01:14,250 --> 00:01:16,630
+Dia disuruh bertanya kalau
+ada yang tidak jelas.
+
+30
+00:01:16,680 --> 00:01:18,070
+Jadi dia bertanya ke pengguna:
+
+31
+00:01:18,120 --> 00:01:19,900
+harga dari situs mana?
+
+32
+00:01:19,950 --> 00:01:21,890
+Jawabannya masuk lewat pintu.
+
+33
+00:01:21,940 --> 00:01:24,910
+Setelah itu, dia mencari
+berita. Halaman web masuk.
+
+34
+00:01:24,960 --> 00:01:28,130
+Lalu dia menulis kode untuk mengambil
+harga harian dari situs itu,
+
+35
+00:01:28,180 --> 00:01:31,250
+dan minta dijalankan di kotak.
+Tidak ada jawaban.
+
+36
+00:01:31,300 --> 00:01:33,490
+Dia coba situs lain. Tidak ada jawaban.
+
+37
+00:01:33,540 --> 00:01:37,090
+Dia coba lagi situs pertama,
+dengan cara lain. Tidak ada jawaban.
+
+38
+00:01:37,910 --> 00:01:41,490
+Tiga kali coba, dan tidak ada yang
+kembali. Jadi, di mana masalahnya?
+
+39
+00:01:41,540 --> 00:01:45,220
+Si beo? Kode yang dia tulis?
+Atau kotaknya? Coba tebak.
+
+40
+00:01:47,860 --> 00:01:51,070
+Ternyata kotaknya.
+Alat pencari bisa menjangkau web.
+
+41
+00:01:51,120 --> 00:01:53,050
+Kotaknya tidak punya jalan keluar.
+
+42
+00:01:53,100 --> 00:01:55,610
+Beo yang lebih pintar akan
+menabrak tembok yang sama.
+
+43
+00:01:55,660 --> 00:01:57,650
+Jadi agen itu kembali mencari.
+
+44
+00:01:57,700 --> 00:02:01,510
+Menurut catatannya sendiri, dia dapat harga
+untuk sekitar separuh dari semua hari.
+
+45
+00:02:01,940 --> 00:02:03,910
+Hari-hari lainnya dia isi sendiri.
+
+46
+00:02:03,960 --> 00:02:05,770
+Lalu kotak itu yang menghitung.
+
+47
+00:02:05,820 --> 00:02:09,410
+Hitungannya nyata. Sekitar
+separuh harganya cuma tebakan.
+
+48
+00:02:10,740 --> 00:02:11,630
+Dan laporannya?
+
+49
+00:02:11,680 --> 00:02:12,770
+Intinya, katanya:
+
+50
+00:02:12,820 --> 00:02:15,850
+ini harga harian asli,
+ditemukan lewat pencarian.
+
+51
+00:02:15,900 --> 00:02:17,820
+Data yang kosong tidak pernah disebut.
+
+52
+00:02:18,750 --> 00:02:20,290
+Kotak itu penyebab data kosong.
+
+53
+00:02:20,340 --> 00:02:22,240
+Tapi si beo yang menulis laporannya.
+
+54
+00:02:22,290 --> 00:02:24,350
+Harga aslinya masih ada di luar.
+
+55
+00:02:24,400 --> 00:02:27,650
+Di meja cuma ada salinan,
+dengan data kosong yang sudah diisi.
+
+56
+00:02:28,390 --> 00:02:31,280
+Jadi, dengan beo yang sama,
+dua hal menentukan batasnya:
+
+57
+00:02:31,330 --> 00:02:34,680
+apa yang bisa masuk, dan apa yang
+bisa dilakukan alat di luar sana.
+
+58
+00:02:35,370 --> 00:02:36,860
+Lihat dua agen lain.
+
+59
+00:02:36,910 --> 00:02:38,510
+Cursor membantu programmer.
+
+60
+00:02:38,560 --> 00:02:40,750
+Kode dan pesan error masuk.
+
+61
+00:02:40,800 --> 00:02:43,580
+Dia bisa mengedit file
+dan menjalankan tes.
+
+62
+00:02:43,630 --> 00:02:45,720
+Pine AI mengurus berbagai keperluan.
+
+63
+00:02:45,770 --> 00:02:47,890
+Tagihanmu masuk, kalau kamu izinkan.
+
+64
+00:02:47,940 --> 00:02:51,070
+Dia bisa menelepon perusahaannya
+dan minta harga lebih murah.
+
+65
+00:02:51,120 --> 00:02:55,200
+Alat bisa melihat, bertindak,
+memanggil agen lain, atau bicara denganmu.
+
+66
+00:02:55,250 --> 00:02:57,930
+Dan satu jenis bekerja sebaliknya,
+seperti bel pintu:
+
+67
+00:02:57,980 --> 00:03:00,810
+ada email masuk, dan agen pun terbangun.
+
+68
+00:03:00,860 --> 00:03:04,770
+Jadi, saat agen mentok,
+periksa dulu pintu dan alatnya.
+
+69
+00:03:04,820 --> 00:03:08,840
+Dengan informasi atau alat yang tepat,
+tugasnya sering kali jadi bisa dikerjakan.
+
+70
+00:03:08,890 --> 00:03:11,340
+Kalau keduanya beres,
+coba model yang lebih bagus.
+
+71
+00:03:11,390 --> 00:03:15,860
+Di sini, alat yang membawa masuk harga bisa
+membantu, dan kotaknya bisa tetap tertutup.
+
+72
+00:03:15,910 --> 00:03:19,670
+Kalau kodenya merusak, kotak tertutup
+membantu menahannya di dalam.
+
+73
+00:03:20,080 --> 00:03:23,390
+Laporan Bitcoin itu memberi saran
+trading yang diminta pengguna.
+
+74
+00:03:23,440 --> 00:03:25,890
+Tapi agennya tidak punya
+alat untuk trading.
+
+75
+00:03:25,940 --> 00:03:27,610
+Sekarang bayangkan kita beri satu.
+
+76
+00:03:27,660 --> 00:03:29,900
+Salah langkah berarti
+uang sungguhan hilang.
+
+77
+00:03:29,950 --> 00:03:32,880
+Jadi bengkel harus memeriksa
+setiap permintaan dulu.
+
+78
+00:03:32,930 --> 00:03:34,750
+Apakah boleh? Masih di bawah batas?
+
+79
+00:03:34,800 --> 00:03:36,680
+Perlu persetujuan manusia?
+
+80
+00:03:37,630 --> 00:03:39,510
+Pemeriksaan ini bisa berupa kode biasa.
+
+81
+00:03:39,560 --> 00:03:42,480
+Jadi tidak bergantung pada
+kehati-hatian si beo.
+
+82
+00:03:44,150 --> 00:03:45,700
+Laporan juga perlu diperiksa.
+
+83
+00:03:45,750 --> 00:03:47,620
+Dari mana tiap angka berasal?
+
+84
+00:03:47,670 --> 00:03:51,390
+Tugas berisiko, seperti membayar atau
+menghapus, sebaiknya punya alat sendiri,
+
+85
+00:03:51,440 --> 00:03:54,650
+dengan batas ketat dan
+catatan setiap pemakaian.
+
+86
+00:03:55,520 --> 00:03:57,830
+Semua yang ada di dalam, kecuali si beo,
+
+87
+00:03:57,880 --> 00:04:01,430
+disebut harness, seperti tali
+kekang pada kuda yang kuat.
+
+88
+00:04:02,410 --> 00:04:04,550
+Model lebih bagus tetap
+butuh pemeriksaan ini.
+
+89
+00:04:04,600 --> 00:04:08,210
+Makin banyak model bekerja sendiri,
+makin jauh kesalahan bisa menjalar.
+
+90
+00:04:08,500 --> 00:04:10,180
+Agen kita memang belajar sesuatu:
+
+91
+00:04:10,230 --> 00:04:12,170
+kotak itu tidak bisa menjangkau web.
+
+92
+00:04:12,220 --> 00:04:14,840
+Ada tiga tempat untuk menyimpan
+pelajaran seperti itu.
+
+93
+00:04:14,890 --> 00:04:16,270
+Satu: meja.
+
+94
+00:04:16,320 --> 00:04:20,560
+Tiga kegagalan ada di sana, jadi agen
+berhenti minta harga ke kotak itu.
+
+95
+00:04:20,610 --> 00:04:23,110
+Meja dibersihkan, pelajarannya hilang.
+
+96
+00:04:23,850 --> 00:04:27,180
+Dua: file, atau perubahan
+pada bengkelnya sendiri.
+
+97
+00:04:27,230 --> 00:04:30,220
+Itu akan bertahan, dan orang
+bisa membaca dan memperbaikinya.
+
+98
+00:04:30,270 --> 00:04:33,400
+Tiga: si beo sendiri,
+saat orang melatihnya lagi.
+
+99
+00:04:33,450 --> 00:04:35,390
+Itu lebih lambat, dan lebih mahal.
+
+100
+00:04:35,440 --> 00:04:38,080
+Cocok untuk keterampilan
+yang sulit dituliskan.
+
+101
+00:04:38,360 --> 00:04:41,860
+Jadi, bisakah pelatihan mengubah
+si beo menjadi agen seutuhnya?
+
+102
+00:04:41,910 --> 00:04:44,620
+Pelatihan bisa mengajari si
+beo kapan harus minta alat.
+
+103
+00:04:44,670 --> 00:04:47,180
+Tapi harus ada hal lain
+yang menjalankan alat itu.
+
+104
+00:04:47,230 --> 00:04:50,120
+Dari luar, si beo mungkin
+tampak mengerjakan semuanya.
+
+105
+00:04:50,170 --> 00:04:54,480
+Di percobaan kita, pencarian dan kotaknya
+berjalan di komputer perusahaan pembuat model.
+
+106
+00:04:54,530 --> 00:04:58,930
+Bengkel itu tidak ada di komputer
+pengguna, tapi tetap ada.
+
+107
+00:04:59,160 --> 00:05:01,280
+Ini satu percobaan, dengan satu model.
+
+108
+00:05:01,330 --> 00:05:04,060
+Ini menunjukkan apa yang bisa
+terjadi, bukan seberapa sering.
+
+109
+00:05:05,930 --> 00:05:07,450
+Tidak ada pintu sungguhan.
+
+110
+00:05:07,500 --> 00:05:09,700
+Para insinyur memutuskan di mana garisnya.
+
+111
+00:05:09,750 --> 00:05:12,950
+Ada yang menaruh kotak kode
+di dalam, ada yang di luar.
+
+112
+00:05:13,940 --> 00:05:15,360
+Ayo gambar sekali lagi.
+
+113
+00:05:15,410 --> 00:05:19,800
+Di dalam: beo yang memutuskan, meja, alat,
+
+114
+00:05:19,850 --> 00:05:23,810
+dan bengkel yang menjalankannya,
+dan sebaiknya memeriksa apa yang keluar.
+
+115
+00:05:23,860 --> 00:05:25,910
+Di luar: dunia.
+
+116
+00:05:25,960 --> 00:05:28,890
+Apa yang tidak bisa masuk,
+tidak bisa dilihat agen.
+
+117
+00:05:28,940 --> 00:05:32,300
+Apa yang tidak bisa dikerjakan alat
+mana pun, cuma bisa dia bicarakan.
+
+118
+00:05:32,660 --> 00:05:34,440
+Satu pertanyaan untuk kamu pikirkan.
+
+119
+00:05:34,490 --> 00:05:36,450
+Sebuah agen menelepon operator teleponmu.
+
+120
+00:05:36,500 --> 00:05:39,900
+Petugas di sana bilang:
+selesai, tagihanmu akan turun.
+
+121
+00:05:39,950 --> 00:05:41,830
+Apa lagi yang harus masuk lewat pintu,
+
+122
+00:05:41,880 --> 00:05:44,780
+sebelum agen bisa tahu bahwa
+itu benar-benar terjadi?
+
+123
+00:05:47,780 --> 00:05:50,910
+Di video berikutnya: beo yang sama,
+di bengkel yang lebih baik.
+
+124
+00:05:50,960 --> 00:05:52,550
+Seberapa besar pengaruhnya?

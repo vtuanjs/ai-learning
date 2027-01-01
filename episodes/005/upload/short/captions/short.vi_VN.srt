@@ -1,0 +1,80 @@
+1
+00:00:00,190 --> 00:00:03,470
+Trong bài thử này,
+đúng trang thắng mọi trang.
+
+2
+00:00:03,590 --> 00:00:08,140
+Tháng ba năm 2026, một nhóm nghiên cứu công
+bố một bài thử với một ngân hàng giả định.
+
+3
+00:00:08,190 --> 00:00:12,490
+Có chín mươi bảy việc, được soạn sao cho phải
+có tài liệu riêng của ngân hàng mới làm được.
+
+4
+00:00:12,540 --> 00:00:14,570
+Ngân hàng có khoảng bảy trăm tài liệu.
+
+5
+00:00:14,620 --> 00:00:17,310
+Model là GPT 5.2.
+
+6
+00:00:17,360 --> 00:00:19,350
+Đầu tiên, nó không được tài liệu nào.
+
+7
+00:00:19,400 --> 00:00:21,920
+Nó làm xong khoảng một phần trăm số việc.
+
+8
+00:00:21,970 --> 00:00:24,800
+Tiếp theo, cả bảy trăm tài liệu
+được đặt lên bàn cùng lúc.
+
+9
+00:00:24,850 --> 00:00:26,140
+Khoảng mười hai phần trăm.
+
+10
+00:00:26,190 --> 00:00:30,300
+Trong chồng đó cũng có đúng những trang cần,
+nhưng bị vùi dưới hàng trăm trang khác.
+
+11
+00:00:30,350 --> 00:00:34,360
+Rồi tới lượt chỉ những trang mà từng
+việc cần, do nhóm nghiên cứu chọn sẵn.
+
+12
+00:00:34,410 --> 00:00:35,990
+Khoảng ba mươi ba phần trăm.
+
+13
+00:00:36,110 --> 00:00:40,400
+Có đủ trang rồi, GPT 5.2
+vẫn hỏng phần lớn số việc.
+
+14
+00:00:40,470 --> 00:00:42,390
+Cùng model. Cùng những việc đó.
+
+15
+00:00:42,440 --> 00:00:44,100
+Chỉ có mặt bàn thay đổi.
+
+16
+00:00:44,150 --> 00:00:45,535
+Model cũng quan trọng.
+
+17
+00:00:45,585 --> 00:00:48,405
+Nhưng model mới tới đâu cũng
+chưa biết gì về công ty của bạn.
+
+18
+00:00:48,455 --> 00:00:52,235
+Vậy trước khi đòi một model thông
+minh hơn, hãy nhìn lên mặt bàn đã.

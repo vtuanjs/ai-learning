@@ -1,0 +1,801 @@
+1
+00:00:00,000 --> 00:00:02,920
+Di pelajaran ini,
+kita lihat satu baris teks kecil
+
+2
+00:00:02,970 --> 00:00:06,620
+yang bisa membuat agen AI
+lebih lambat dan lebih mahal.
+
+3
+00:00:06,760 --> 00:00:09,880
+Fungsinya cuma memberi tahu
+agen jam berapa sekarang.
+
+4
+00:00:09,930 --> 00:00:14,660
+Pertama, kita lihat cara model membaca,
+dan bagian mana dari kerja itu yang bisa disimpan.
+
+5
+00:00:14,710 --> 00:00:18,940
+Lalu kita ubah satu baris itu,
+dan lihat berapa banyak yang hilang.
+
+6
+00:00:18,990 --> 00:00:20,970
+Setelah itu, uji sungguhan.
+
+7
+00:00:21,020 --> 00:00:23,020
+Kamu boleh menebak hasilnya.
+
+8
+00:00:23,540 --> 00:00:26,620
+Sebuah toko punya agen AI
+yang menjawab pelanggannya.
+
+9
+00:00:26,670 --> 00:00:28,140
+Si beo adalah modelnya.
+
+10
+00:00:28,190 --> 00:00:31,770
+Selain hasil latihannya,
+dia cuma punya kartu-kartu di meja.
+
+11
+00:00:31,820 --> 00:00:33,740
+Paling bawah, aturan toko.
+
+12
+00:00:33,790 --> 00:00:35,910
+Layanan buka pukul sembilan sampai lima.
+
+13
+00:00:35,960 --> 00:00:37,640
+Lalu daftar alat.
+
+14
+00:00:37,690 --> 00:00:39,250
+Di atas, pelanggan bertanya:
+
+15
+00:00:39,300 --> 00:00:41,330
+bisa bicara dengan petugas sekarang?
+
+16
+00:00:41,390 --> 00:00:43,810
+Untuk menjawabnya, si beo perlu tahu jam.
+
+17
+00:00:43,860 --> 00:00:47,090
+Jadi pengembang menyelipkan satu
+kartu lagi di bawah tumpukan.
+
+18
+00:00:47,140 --> 00:00:49,470
+Waktu sekarang: pukul dua lewat lima.
+
+19
+00:00:49,580 --> 00:00:53,090
+Setiap kali agen butuh model,
+seluruh tumpukan dimasukkan lagi.
+
+20
+00:00:53,140 --> 00:00:54,670
+Itu satu panggilan.
+
+21
+00:00:54,720 --> 00:00:57,340
+Dan di setiap panggilan,
+kartu jamnya baru.
+
+22
+00:00:57,390 --> 00:01:00,600
+Satu kartu berubah.
+Tiga kartu di atasnya tetap sama.
+
+23
+00:01:00,650 --> 00:01:02,990
+Jadi, berapa banyak kerja
+yang harus diulang?
+
+24
+00:01:04,250 --> 00:01:06,270
+Si beo membaca dari bawah ke atas.
+
+25
+00:01:06,320 --> 00:01:09,270
+Untuk tiap kartu, dia membuat
+keping kecil dari tanah liat.
+
+26
+00:01:09,400 --> 00:01:10,630
+Pertama, jam.
+
+27
+00:01:10,680 --> 00:01:13,330
+Kepingnya berbunyi:
+sekarang pukul dua lewat lima.
+
+28
+00:01:13,390 --> 00:01:16,560
+Berikutnya, aturan.
+Buka pukul sembilan sampai lima.
+
+29
+00:01:16,610 --> 00:01:19,890
+Si beo melihat lagi ke jam di bawah,
+lalu menggabungkan keduanya.
+
+30
+00:01:19,940 --> 00:01:22,550
+Keping ini berbunyi: sedang buka.
+
+31
+00:01:22,620 --> 00:01:23,940
+Lihat lagi keping itu.
+
+32
+00:01:23,990 --> 00:01:27,950
+Keping itu milik aturan,
+tapi jamnya sudah tertanam di dalamnya.
+
+33
+00:01:28,640 --> 00:01:32,350
+Lalu pertanyaannya. Si beo melihat
+lagi semua keping di bawahnya.
+
+34
+00:01:32,400 --> 00:01:35,880
+Dia mengambil banyak dari aturan,
+dan sedikit saja dari yang lain.
+
+35
+00:01:35,940 --> 00:01:38,550
+Melihat ke belakang ini disebut attention.
+
+36
+00:01:38,750 --> 00:01:40,600
+Tiap keping punya dua bagian.
+
+37
+00:01:40,650 --> 00:01:43,620
+Key menyatakan isi keping itu
+tentang apa, agar bisa ditemukan.
+
+38
+00:01:43,670 --> 00:01:46,200
+Value adalah apa yang
+bisa diambil darinya.
+
+39
+00:01:46,250 --> 00:01:49,910
+Jadi setiap keping dibuat dengan
+melihat ke bawah. Tidak pernah ke atas.
+
+40
+00:01:50,550 --> 00:01:52,220
+Membuat keping butuh kerja.
+
+41
+00:01:52,270 --> 00:01:55,460
+Jadi layanan yang menjalankan model
+menyimpannya, di sebuah nampan.
+
+42
+00:01:55,540 --> 00:01:58,310
+Pertama, nampan membantu
+di dalam satu jawaban.
+
+43
+00:01:58,360 --> 00:02:01,780
+Si beo membaca dan menulis dalam
+potongan kecil, disebut token.
+
+44
+00:02:01,830 --> 00:02:05,480
+Untuk tiap potongan baru yang ditulis,
+dia melihat lagi semua keping.
+
+45
+00:02:05,530 --> 00:02:09,240
+Tanpa nampan, dia harus membuat ulang
+semua keping, untuk tiap potongan.
+
+46
+00:02:09,290 --> 00:02:12,590
+Dengan nampan, dia hanya membuat
+satu keping baru setiap kali.
+
+47
+00:02:12,640 --> 00:02:14,780
+Key dan value, disimpan di nampan.
+
+48
+00:02:14,830 --> 00:02:16,810
+Itulah KV cache.
+
+49
+00:02:20,000 --> 00:02:22,240
+Nampan bisa juga membantu
+di panggilan berikut.
+
+50
+00:02:22,290 --> 00:02:24,020
+Seluruh tumpukan datang lagi.
+
+51
+00:02:24,070 --> 00:02:27,970
+Tapi kalau kartunya persis sama,
+keping lamanya bisa dipasang kembali.
+
+52
+00:02:28,020 --> 00:02:30,800
+Hanya kartu baru di atas
+yang butuh keping baru.
+
+53
+00:02:30,850 --> 00:02:33,350
+Ini biasanya disebut prompt caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+Nampan itu bukan ingatan.
+
+55
+00:02:35,120 --> 00:02:37,200
+Si beo tetap menerima semua kartu.
+
+56
+00:02:37,250 --> 00:02:39,920
+Dia cuma melewati kerja
+yang sudah dilakukan.
+
+57
+00:02:40,240 --> 00:02:41,400
+Kembali ke toko kita.
+
+58
+00:02:41,450 --> 00:02:44,430
+Satu menit kemudian, seluruh
+tumpukan dimasukkan lagi.
+
+59
+00:02:44,480 --> 00:02:48,790
+Sekarang jam menunjukkan pukul dua lewat
+enam, jadi keping lamanya dibuang.
+
+60
+00:02:48,870 --> 00:02:51,690
+Tapi keping aturan dibuat
+sambil melihat jam yang lama.
+
+61
+00:02:51,740 --> 00:02:53,410
+Jadi ikut dibuang.
+
+62
+00:02:53,460 --> 00:02:55,360
+Alat. Pertanyaan.
+
+63
+00:02:55,410 --> 00:02:58,920
+Semua keping di atas jam dibuat
+dengan waktu lama di bawahnya.
+
+64
+00:02:58,970 --> 00:03:00,260
+Semuanya dibuang.
+
+65
+00:03:00,310 --> 00:03:01,250
+Tapi tunggu.
+
+66
+00:03:01,550 --> 00:03:03,950
+Pukul dua lewat enam, toko masih buka.
+
+67
+00:03:04,000 --> 00:03:05,750
+Keping itu masih benar.
+
+68
+00:03:05,800 --> 00:03:07,610
+Betul. Tapi tak ada yang mengeceknya.
+
+69
+00:03:07,660 --> 00:03:11,110
+Dan pukul lima lewat satu menit,
+keping yang sama akan salah.
+
+70
+00:03:11,960 --> 00:03:14,040
+Jadi ketentuannya ketat.
+
+71
+00:03:14,820 --> 00:03:17,330
+Di bawah perbedaan pertama,
+keping boleh tetap.
+
+72
+00:03:17,380 --> 00:03:19,910
+Dari situ ke atas, semuanya dibuat ulang.
+
+73
+00:03:20,810 --> 00:03:23,730
+Dan jawaban tak bisa dimulai
+sebelum itu selesai.
+
+74
+00:03:23,780 --> 00:03:26,490
+Itulah sebabnya satu
+baris bisa semahal itu.
+
+75
+00:03:26,540 --> 00:03:27,890
+Yang dibayar bukan barisnya.
+
+76
+00:03:27,940 --> 00:03:30,650
+Kamu membayar semua yang
+bertumpuk di atasnya.
+
+77
+00:03:31,400 --> 00:03:33,240
+Dan perbedaannya bisa sangat kecil.
+
+78
+00:03:33,290 --> 00:03:37,720
+Kartu-kartu disambung jadi satu pita teks
+panjang, selalu dengan format yang sama.
+
+79
+00:03:37,770 --> 00:03:40,220
+Satu spasi tambahan mungkin sudah cukup.
+
+80
+00:03:42,120 --> 00:03:45,400
+Sekarang uji sungguhan,
+dari buku yang mendasari seri ini:
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth, karya Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+Modelnya Kimi K2.6. Tugasnya kecil.
+
+83
+00:03:52,210 --> 00:03:54,810
+Cari file kode di sebuah folder,
+baca dua di antaranya,
+
+84
+00:03:54,860 --> 00:03:57,200
+lalu rangkum dalam tiga kalimat.
+
+85
+00:03:57,330 --> 00:04:00,440
+Di versi satu, bagian bawah
+tidak pernah berubah.
+
+86
+00:04:00,490 --> 00:04:02,830
+Butuh tiga panggilan.
+Layanannya melaporkan
+
+87
+00:04:02,880 --> 00:04:06,880
+bahwa keping tersimpan
+dipakai lagi untuk 768 token.
+
+88
+00:04:06,930 --> 00:04:09,350
+Sisa teksnya sebagian
+besar adalah dua file itu.
+
+89
+00:04:09,400 --> 00:04:11,610
+Keduanya baru datang
+di panggilan terakhir.
+
+90
+00:04:11,840 --> 00:04:14,240
+Versi dua punya tiga alat yang sama.
+
+91
+00:04:14,290 --> 00:04:16,050
+Nama sama, kata-kata sama.
+
+92
+00:04:16,100 --> 00:04:19,140
+Tapi sebelum tiap panggilan,
+urutannya diacak.
+
+93
+00:04:19,190 --> 00:04:22,760
+Dalam format model ini,
+daftar alat ada di paling bawah.
+
+94
+00:04:22,810 --> 00:04:25,160
+Jadi, apa yang terjadi pada angka 768?
+
+95
+00:04:25,210 --> 00:04:28,170
+Turun sedikit, atau banyak? Coba tebak.
+
+96
+00:04:30,770 --> 00:04:32,990
+256.
+
+97
+00:04:33,460 --> 00:04:35,110
+Cuma tersisa sepertiga.
+
+98
+00:04:35,160 --> 00:04:37,210
+Bagimu, itu kotak alat yang sama.
+
+99
+00:04:37,260 --> 00:04:39,520
+Bagi nampan, itu tumpukan yang berbeda.
+
+100
+00:04:39,570 --> 00:04:42,200
+Kenapa bukan nol?
+File hasilnya tidak menyebutkan.
+
+101
+00:04:42,250 --> 00:04:45,870
+Tapi dengan hanya tiga alat,
+urutan lama mungkin muncul lagi.
+
+102
+00:04:45,920 --> 00:04:49,140
+Versi lain punya jam,
+di atas alat dan aturan.
+
+103
+00:04:49,190 --> 00:04:51,620
+Totalnya sama dengan versi satu.
+
+104
+00:04:51,670 --> 00:04:54,330
+Tapi angka itu tak bisa
+menunjukkan apakah jam itu aman.
+
+105
+00:04:54,380 --> 00:04:56,910
+Versi jam dijalankan
+tepat setelah versi satu.
+
+106
+00:04:56,960 --> 00:04:58,720
+Jadi mungkin ada bantuan tambahan:
+
+107
+00:04:58,770 --> 00:05:01,440
+keping yang ditinggalkan
+versi satu di nampan.
+
+108
+00:05:01,490 --> 00:05:03,630
+Penurunan versi dua juga perlu dicermati.
+
+109
+00:05:03,680 --> 00:05:06,450
+Di versi satu, kartu tugas tetap di bawah.
+
+110
+00:05:06,500 --> 00:05:09,720
+Di dua versi lain, kartu itu kembali
+ke atas sebelum tiap panggilan.
+
+111
+00:05:09,770 --> 00:05:12,570
+Jadi penurunannya mungkin
+bukan hanya karena pengacakan.
+
+112
+00:05:12,620 --> 00:05:14,760
+Dan tiap versi hanya dijalankan sekali.
+
+113
+00:05:14,810 --> 00:05:17,570
+Angka-angka ini contoh, bukan hukum pasti.
+
+114
+00:05:18,090 --> 00:05:20,080
+Sekarang bayangkan tugas yang panjang.
+
+115
+00:05:20,130 --> 00:05:24,430
+Lima puluh panggilan, hasil demi hasil,
+semuanya ditumpuk di atas sebuah jam.
+
+116
+00:05:24,480 --> 00:05:27,460
+Di tiap panggilan, semua
+kepingnya dibuat ulang.
+
+117
+00:05:27,510 --> 00:05:29,390
+Jadi jangan cuma tanya apa yang berubah.
+
+118
+00:05:29,440 --> 00:05:31,630
+Tanyakan berapa banyak
+yang ada di atasnya.
+
+119
+00:05:32,450 --> 00:05:35,860
+Sekarang tagihan untuk membaca,
+per Desember 2026.
+
+120
+00:05:35,910 --> 00:05:38,400
+Menulis jawaban ditagih terpisah.
+
+121
+00:05:38,450 --> 00:05:43,760
+Di banyak model Claude, memakai lagi keping
+tersimpan biayanya sepersepuluh harga normal.
+
+122
+00:05:43,810 --> 00:05:47,030
+Tapi menyimpannya, pertama kali,
+seperempat lebih mahal.
+
+123
+00:05:47,080 --> 00:05:49,890
+Misalnya kamu kirim tumpukan
+yang sama sepuluh kali beruntun.
+
+124
+00:05:49,940 --> 00:05:54,250
+Kalau bagian bawah tak pernah berubah,
+kamu membayar sekitar dua tumpukan, bukan sepuluh.
+
+125
+00:05:54,890 --> 00:05:56,500
+Dengan jam di paling bawah,
+
+126
+00:05:56,550 --> 00:06:00,100
+kamu menyimpan keping baru setiap kali,
+dan tak pernah sempat memakainya.
+
+127
+00:06:00,150 --> 00:06:02,750
+Totalnya jadi dua belas setengah tumpukan.
+
+128
+00:06:03,720 --> 00:06:06,650
+Lebih mahal daripada tidak
+menyimpan apa pun antar panggilan.
+
+129
+00:06:06,700 --> 00:06:09,420
+Model OpenAI yang lebih baru
+menagih dengan cara serupa.
+
+130
+00:06:09,720 --> 00:06:10,680
+Tiga kebiasaan.
+
+131
+00:06:10,730 --> 00:06:12,430
+Satu: bekukan bagian bawah.
+
+132
+00:06:12,480 --> 00:06:15,950
+Aturan dan alat memakai kata yang
+sama, dengan urutan yang sama.
+
+133
+00:06:16,000 --> 00:06:18,680
+Dua: apa pun yang berubah ditaruh di atas.
+
+134
+00:06:18,730 --> 00:06:20,790
+Jam, saldo, hitungan:
+
+135
+00:06:20,840 --> 00:06:22,980
+tiap pembaruan adalah kartu baru.
+
+136
+00:06:23,030 --> 00:06:25,260
+Lalu kartu jam yang lama? Biarkan saja.
+
+137
+00:06:25,310 --> 00:06:29,730
+Kartu baru mencantumkan kapan isinya benar,
+jadi si beo tahu mana yang dipakai.
+
+138
+00:06:29,780 --> 00:06:30,490
+Tiga:
+
+139
+00:06:30,540 --> 00:06:34,180
+pertahankan format standar, dan beri
+label yang benar pada tiap kartu.
+
+140
+00:06:34,230 --> 00:06:36,360
+Label penting bukan cuma untuk nampan.
+
+141
+00:06:36,410 --> 00:06:40,490
+Catatan model sendiri, yaitu pemikirannya,
+juga bisa jadi kartu di meja.
+
+142
+00:06:40,540 --> 00:06:43,890
+Di beberapa model, pertanyaan
+baru menghapus catatan lama.
+
+143
+00:06:43,940 --> 00:06:47,120
+Jadi kalau hasil alat salah diberi
+label sebagai pesan pengguna,
+
+144
+00:06:47,170 --> 00:06:50,290
+si beo bisa kehilangan
+catatan itu di tengah tugas.
+
+145
+00:06:50,340 --> 00:06:54,190
+Di beberapa model Claude yang lebih baru,
+catatan terikat pada semua di bawahnya.
+
+146
+00:06:54,240 --> 00:06:57,480
+Ubah bagian bawah, dan panggilan
+berikutnya bisa gagal karena error.
+
+147
+00:06:57,730 --> 00:07:01,390
+Di sistem besar, banyak obrolan
+bisa memakai kartu bawah yang sama.
+
+148
+00:07:01,440 --> 00:07:05,230
+Tapi taruh tiga pengaturan di sana,
+misalnya bahasa, masing-masing dua pilihan.
+
+149
+00:07:05,280 --> 00:07:07,850
+Bisa jadi ada delapan
+tumpukan yang berbeda.
+
+150
+00:07:08,540 --> 00:07:10,670
+Jadi, pindahkan juga
+pengaturan itu ke atas.
+
+151
+00:07:10,720 --> 00:07:12,610
+Kalau masih ada yang merusak tumpukan?
+
+152
+00:07:12,660 --> 00:07:17,380
+Sekarang ada layanan yang bisa membandingkan dua
+panggilan, dan menyebut hal pertama yang berubah.
+
+153
+00:07:18,270 --> 00:07:20,350
+Sekarang, apa yang
+disembunyikan tanah liat.
+
+154
+00:07:20,400 --> 00:07:22,520
+Keping yang asli tidak berisi kata.
+
+155
+00:07:22,570 --> 00:07:27,180
+Isinya daftar angka yang panjang,
+dibuat untuk tiap token, bukan tiap kartu.
+
+156
+00:07:27,230 --> 00:07:29,760
+Nampan tidak membuat tumpukan
+panjang jadi gratis.
+
+157
+00:07:29,810 --> 00:07:33,090
+Tiap token baru tetap
+melihat lagi semua keping.
+
+158
+00:07:33,140 --> 00:07:37,890
+Keping hanya disimpan sementara, dan tumpukan yang
+sangat pendek mungkin tidak disimpan sama sekali.
+
+159
+00:07:37,940 --> 00:07:39,890
+Dan murah bukan tujuannya.
+
+160
+00:07:39,940 --> 00:07:42,850
+Buang kartu lama,
+dan tumpukan jadi pendek.
+
+161
+00:07:42,900 --> 00:07:45,860
+Tapi si beo bisa kehilangan
+fakta yang masih dia perlukan.
+
+162
+00:07:46,200 --> 00:07:48,200
+Sekali lagi, mulai dari meja kosong.
+
+163
+00:07:48,250 --> 00:07:50,080
+Si beo membaca dari bawah ke atas.
+
+164
+00:07:50,130 --> 00:07:54,190
+Tiap kartu mendapat satu keping, dibuat
+dengan melihat semua yang ada di bawahnya.
+
+165
+00:07:54,280 --> 00:07:55,810
+Kepingnya disimpan.
+
+166
+00:07:55,860 --> 00:07:58,730
+Panggilan berikutnya:
+kartu sama, keping sama.
+
+167
+00:07:58,780 --> 00:08:00,510
+Cuma bagian atas yang baru.
+
+168
+00:08:00,560 --> 00:08:04,630
+Ubah satu kartu, dan semua keping
+dari situ ke atas dibuat ulang.
+
+169
+00:08:04,680 --> 00:08:08,210
+Jadi, biarkan bagian bawah tetap,
+dan taruh jam di atas.
+
+170
+00:08:09,190 --> 00:08:11,100
+Satu pertanyaan untuk kamu pikirkan.
+
+171
+00:08:11,150 --> 00:08:13,860
+Agen juga butuh saldo belanja pelanggan,
+
+172
+00:08:13,910 --> 00:08:16,380
+angka yang berubah selama obrolan.
+
+173
+00:08:16,430 --> 00:08:18,060
+Di mana kamu taruh kartu itu?
+
+174
+00:08:18,110 --> 00:08:21,360
+Saat angkanya berubah,
+bagaimana dengan kartu yang lama?
+
+175
+00:08:24,250 --> 00:08:27,250
+Di video berikutnya, kita ambil
+kartu yang baru saja kita bekukan.
+
+176
+00:08:27,300 --> 00:08:30,760
+Bagaimana menulis aturan yang
+benar-benar bisa diikuti AI?

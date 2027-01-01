@@ -1,0 +1,683 @@
+1
+00:00:00,000 --> 00:00:05,430
+En esta lección vemos por qué un agente de IA
+puede perder la cuenta de su propio trabajo.
+
+2
+00:00:05,480 --> 00:00:08,530
+Primero vemos a un modelo real
+equivocarse con el número,
+
+3
+00:00:08,580 --> 00:00:11,060
+con todos los registros justo delante.
+
+4
+00:00:11,110 --> 00:00:14,940
+Luego le damos una pequeña pizarra
+que un código común mantiene al día.
+
+5
+00:00:14,990 --> 00:00:19,240
+Por último, vemos cuál de cinco
+tipos de notas ayudó en una prueba.
+
+6
+00:00:19,290 --> 00:00:21,600
+No necesitas saber programar.
+
+7
+00:00:21,770 --> 00:00:24,680
+Un agente de IA es un modelo
+que puede usar herramientas.
+
+8
+00:00:24,730 --> 00:00:28,250
+Este trabaja en atención al cliente
+y puede hacer llamadas telefónicas.
+
+9
+00:00:28,300 --> 00:00:32,360
+Le pides que contacte a Xfinity,
+una empresa de internet, por un reembolso.
+
+10
+00:00:32,410 --> 00:00:33,540
+Tiene una regla:
+
+11
+00:00:33,590 --> 00:00:36,630
+nunca llamar a la misma
+empresa más de tres veces.
+
+12
+00:00:36,680 --> 00:00:39,310
+Llama. El reembolso sigue pendiente.
+
+13
+00:00:39,360 --> 00:00:42,830
+Busca en la web y vuelve a
+llamar. Sigue pendiente.
+
+14
+00:00:42,880 --> 00:00:46,200
+Otra búsqueda. Una tercera
+llamada. Sigue pendiente.
+
+15
+00:00:46,250 --> 00:00:47,530
+Dos búsquedas más.
+
+16
+00:00:47,580 --> 00:00:50,380
+Entonces preguntas:
+¿puedes llamarlos una vez más?
+
+17
+00:00:50,430 --> 00:00:51,930
+La respuesta debería ser no.
+
+18
+00:00:51,980 --> 00:00:54,000
+Ya se usaron las tres llamadas.
+
+19
+00:00:54,180 --> 00:00:55,710
+Este loro es el modelo.
+
+20
+00:00:55,760 --> 00:00:58,060
+Lee y decide qué hacer después.
+
+21
+00:00:58,110 --> 00:00:59,710
+La mesa es su contexto:
+
+22
+00:00:59,760 --> 00:01:01,790
+todo lo que puede ver ahora mismo.
+
+23
+00:01:01,840 --> 00:01:03,210
+La regla está abajo del todo.
+
+24
+00:01:03,260 --> 00:01:04,760
+Tu pregunta está arriba.
+
+25
+00:01:04,810 --> 00:01:08,070
+En medio están los tres registros
+de llamadas, incluso numerados:
+
+26
+00:01:08,120 --> 00:01:10,490
+llamada uno, llamada dos, llamada tres.
+
+27
+00:01:10,540 --> 00:01:13,710
+No falta nada. Así que debe
+saber cuántas llamadas hizo.
+
+28
+00:01:13,760 --> 00:01:14,520
+¿Verdad?
+
+29
+00:01:14,860 --> 00:01:16,140
+Preguntémosle a uno real.
+
+30
+00:01:16,190 --> 00:01:18,660
+Esta prueba viene del libro
+en que se basa la serie:
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth, de Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+Las llamadas y búsquedas
+se escribieron antes.
+
+33
+00:01:23,690 --> 00:01:27,540
+Las respuestas son reales,
+de una versión muy pequeña de Qwen 3.
+
+34
+00:01:27,590 --> 00:01:29,900
+Antes de responder, piensa con palabras.
+
+35
+00:01:29,950 --> 00:01:31,290
+Y en un intento, escribió:
+
+36
+00:01:31,340 --> 00:01:33,980
+usé la función de llamada
+telefónica una vez.
+
+37
+00:01:34,030 --> 00:01:37,300
+Una vez. Con tres registros
+numerados en la mesa.
+
+38
+00:01:37,730 --> 00:01:41,890
+La prueba cortó ese intento a las cien palabras,
+más o menos, antes de que respondiera.
+
+39
+00:01:42,630 --> 00:01:44,670
+El autor hizo la prueba tres veces.
+
+40
+00:01:44,720 --> 00:01:46,320
+Otro intento también se cortó.
+
+41
+00:01:46,370 --> 00:01:49,710
+Solo uno dijo: límite alcanzado,
+no más llamadas.
+
+42
+00:01:49,940 --> 00:01:52,120
+¿Qué falló? No se olvidó nada.
+
+43
+00:01:52,170 --> 00:01:53,880
+Los registros estaban ahí mismo.
+
+44
+00:01:53,930 --> 00:01:56,210
+El último registro sí dice llamada tres.
+
+45
+00:01:56,260 --> 00:01:59,260
+Pero ninguna tarjeta dice:
+esa era la última permitida.
+
+46
+00:01:59,310 --> 00:02:02,020
+A menudo, un modelo puede
+encontrar muy bien un registro.
+
+47
+00:02:02,070 --> 00:02:03,520
+¿Qué pasó en la llamada dos?
+
+48
+00:02:03,570 --> 00:02:05,230
+Saca esa tarjeta.
+
+49
+00:02:05,280 --> 00:02:08,060
+¿Cuántas llamadas quedan?
+Eso ya es otro trabajo.
+
+50
+00:02:08,110 --> 00:02:12,260
+Hay que hallar cada llamada, ver la empresa,
+sumarlas y comparar con la regla.
+
+51
+00:02:12,310 --> 00:02:14,290
+Y nadie le guarda ese resultado.
+
+52
+00:02:14,340 --> 00:02:17,720
+La próxima vez quizá tenga que contar
+de nuevo, en una pila más alta.
+
+53
+00:02:17,770 --> 00:02:19,380
+Los modelos grandes no se libran.
+
+54
+00:02:19,430 --> 00:02:22,980
+En una prueba de etiquetar y contar,
+la puntuación de GPT 5 cayó
+
+55
+00:02:23,030 --> 00:02:26,480
+de 86 a 46 a medida que el
+texto se hacía más largo.
+
+56
+00:02:26,530 --> 00:02:29,830
+Verlo todo no es lo mismo
+que haberlo contado.
+
+57
+00:02:29,880 --> 00:02:32,020
+Así que no hagamos que el loro cuente.
+
+58
+00:02:32,070 --> 00:02:34,430
+El taller que lo rodea es software común.
+
+59
+00:02:34,480 --> 00:02:38,350
+Ejecuta cada herramienta, así que unas
+líneas de código pueden contar las llamadas.
+
+60
+00:02:38,400 --> 00:02:41,400
+Después de cada paso, pone una
+pequeña pizarra en la mesa.
+
+61
+00:02:41,450 --> 00:02:45,240
+Llamadas a Xfinity:
+tres de tres. Límite alcanzado.
+
+62
+00:02:45,320 --> 00:02:48,990
+El libro la llama barra de estado,
+como la franja de arriba de tu teléfono.
+
+63
+00:02:49,040 --> 00:02:52,120
+Hora, batería, señal. Basta con mirar.
+
+64
+00:02:52,170 --> 00:02:53,800
+No hay una pizarra real, claro.
+
+65
+00:02:53,850 --> 00:02:57,150
+Son unas líneas de texto que se
+añaden a lo que lee el modelo.
+
+66
+00:02:58,650 --> 00:03:02,080
+El mismo modelo pequeño, los mismos
+registros, ahora con la pizarra.
+
+67
+00:03:02,130 --> 00:03:03,680
+Los tres intentos lo dijeron:
+
+68
+00:03:03,730 --> 00:03:05,880
+tres llamadas, límite alcanzado.
+
+69
+00:03:07,030 --> 00:03:10,980
+Seis intentos cortos con un modelo diminuto,
+y en ninguno hizo una cuarta llamada.
+
+70
+00:03:11,030 --> 00:03:13,910
+Muestra lo que puede pasar,
+no con qué frecuencia.
+
+71
+00:03:14,190 --> 00:03:18,450
+En una pila alta, las tarjetas del medio suelen
+ser más difíciles de usar para un modelo.
+
+72
+00:03:18,500 --> 00:03:23,160
+Por eso la pizarra va arriba: es lo
+último que lee el loro antes de escribir.
+
+73
+00:03:23,210 --> 00:03:25,470
+¿Por qué no abajo, junto a la regla?
+
+74
+00:03:25,520 --> 00:03:28,580
+El texto que no cambia se
+puede reutilizar a bajo costo.
+
+75
+00:03:28,630 --> 00:03:32,460
+Si cambias lo de abajo, hay que volver
+a procesar todo lo que está encima.
+
+76
+00:03:32,590 --> 00:03:35,550
+Cuando cambia la cuenta,
+puedes sacar la pizarra vieja,
+
+77
+00:03:35,600 --> 00:03:38,590
+pero quizá haya que reprocesar
+las tarjetas que tenga encima.
+
+78
+00:03:39,070 --> 00:03:41,890
+O añadir una nueva arriba,
+con la hora anotada.
+
+79
+00:03:41,940 --> 00:03:44,110
+Pero las pizarras viejas se acumulan.
+
+80
+00:03:44,360 --> 00:03:46,440
+Una cuenta es solo un tipo de nota.
+
+81
+00:03:46,490 --> 00:03:50,520
+El autor probó cinco, con un
+modelo mucho más potente, Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+El número de llamadas hasta ahora.
+
+83
+00:03:52,280 --> 00:03:55,090
+La hora en que se creó cada
+registro. Una lista de tareas.
+
+84
+00:03:55,140 --> 00:03:56,470
+Errores con más detalle.
+
+85
+00:03:56,520 --> 00:03:58,780
+Y datos sobre la computadora
+en la que trabaja.
+
+86
+00:03:58,830 --> 00:04:00,930
+Cada nota tuvo su propia tarea pequeña.
+
+87
+00:04:00,980 --> 00:04:03,570
+Cinco intentos con la
+nota y cinco sin ella.
+
+88
+00:04:03,620 --> 00:04:04,590
+Para contar llamadas:
+
+89
+00:04:04,640 --> 00:04:07,540
+probar una fuente y, si no
+funciona, usar la de respaldo.
+
+90
+00:04:07,590 --> 00:04:10,890
+Para la hora: leer dos registros
+y elegir el más nuevo.
+
+91
+00:04:10,940 --> 00:04:13,760
+Solo una de las cinco subió
+la puntuación. ¿Cuál?
+
+92
+00:04:13,810 --> 00:04:14,940
+Adivina.
+
+93
+00:04:17,660 --> 00:04:20,480
+Fue la hora. Con ella, cinco de cinco.
+
+94
+00:04:20,530 --> 00:04:22,590
+Sin ella, tres de cinco.
+
+95
+00:04:22,640 --> 00:04:26,210
+Sin esa nota, nada en la mesa decía
+cuándo se habían creado los registros.
+
+96
+00:04:26,260 --> 00:04:28,890
+Pensar más no sirve para
+encontrar lo que no está.
+
+97
+00:04:28,940 --> 00:04:30,450
+Y esas tres fueron suerte.
+
+98
+00:04:30,500 --> 00:04:34,900
+Al pedirle que entregara una respuesta,
+eligió el segundo registro las cinco veces.
+
+99
+00:04:34,950 --> 00:04:36,790
+Tres veces, eso era lo correcto.
+
+100
+00:04:37,010 --> 00:04:40,650
+¿Y la cuenta de llamadas? Cinco
+de cinco, con ella o sin ella.
+
+101
+00:04:40,700 --> 00:04:43,720
+La primera fuente no funcionaba,
+así que usó la de respaldo.
+
+102
+00:04:43,770 --> 00:04:45,570
+Casi no había nada que contar.
+
+103
+00:04:45,620 --> 00:04:49,040
+Los errores detallados y los datos del
+equipo no tenían margen para ayudar.
+
+104
+00:04:49,090 --> 00:04:52,490
+Sin ellos, el modelo ya
+lograba cinco de cinco.
+
+105
+00:04:53,600 --> 00:04:55,810
+En tareas más largas,
+una cuenta puede ayudar.
+
+106
+00:04:55,860 --> 00:04:59,330
+En un estudio de 2025, unos agentes de
+búsqueda web veían las llamadas usadas
+
+107
+00:04:59,380 --> 00:05:01,900
+y las restantes,
+con consejos para gastarlas.
+
+108
+00:05:01,950 --> 00:05:04,900
+La puntuación subió un poco,
+en los tres modelos.
+
+109
+00:05:05,290 --> 00:05:06,890
+Ahora, la lista de tareas.
+
+110
+00:05:06,940 --> 00:05:09,130
+El trabajo: crear cuatro archivos.
+
+111
+00:05:09,180 --> 00:05:12,870
+La instrucción: cada archivo debe
+contener exactamente la etiqueta.
+
+112
+00:05:12,920 --> 00:05:16,700
+Con la lista, cero de
+cinco. Sin ella, uno.
+
+113
+00:05:16,750 --> 00:05:19,280
+La prueba quería la etiqueta y nada más.
+
+114
+00:05:19,330 --> 00:05:20,750
+El modelo entendió otra cosa:
+
+115
+00:05:20,800 --> 00:05:22,450
+la etiqueta tiene que estar ahí.
+
+116
+00:05:22,500 --> 00:05:24,680
+Por eso solía añadir otro texto.
+
+117
+00:05:24,730 --> 00:05:27,350
+En un intento, puso esa
+instrucción en su propia lista,
+
+118
+00:05:27,400 --> 00:05:29,640
+revisó su propio texto
+y la marcó como hecha.
+
+119
+00:05:29,690 --> 00:05:32,360
+Pero el loro escribió la lista,
+y el loro la marcó.
+
+120
+00:05:32,410 --> 00:05:34,420
+Así que nadie más revisó
+su interpretación.
+
+121
+00:05:34,470 --> 00:05:38,810
+Estas tareas pequeñas, con cinco intentos
+cada una, no prueban que una nota sea inútil.
+
+122
+00:05:38,860 --> 00:05:41,430
+Pero junto con la prueba del
+teléfono, sugieren esto:
+
+123
+00:05:41,480 --> 00:05:44,540
+una nota ayuda cuando aporta
+algo que el modelo no puede ver
+
+124
+00:05:44,590 --> 00:05:46,470
+o que tendría que calcular.
+
+125
+00:05:46,660 --> 00:05:50,030
+Tres advertencias. Primera:
+la pizarra tiene que ser correcta.
+
+126
+00:05:50,080 --> 00:05:52,800
+Un número erróneo puede
+cambiar lo que hará el modelo.
+
+127
+00:05:52,850 --> 00:05:55,690
+Deja que el código lleve los
+números siempre que pueda.
+
+128
+00:05:55,740 --> 00:05:58,150
+Segunda: una pizarra
+no puede detener nada.
+
+129
+00:05:58,200 --> 00:06:00,030
+Si tres llamadas es un límite estricto,
+
+130
+00:06:00,080 --> 00:06:03,820
+el propio taller debe revisar los
+registros y rechazar la cuarta.
+
+131
+00:06:04,820 --> 00:06:07,680
+Tercera: una pizarra solo
+cubre lo que tenías previsto.
+
+132
+00:06:07,730 --> 00:06:10,520
+En un intento con pizarra,
+el modelo pequeño también puso:
+
+133
+00:06:10,570 --> 00:06:12,780
+la herramienta de búsqueda web no se usó.
+
+134
+00:06:12,830 --> 00:06:16,390
+Se había usado cuatro veces,
+con los cuatro registros ahí mismo.
+
+135
+00:06:16,440 --> 00:06:18,380
+Nadie había contado las búsquedas.
+
+136
+00:06:18,430 --> 00:06:19,760
+Y conserva los registros.
+
+137
+00:06:19,810 --> 00:06:22,740
+La pizarra no puede decirte
+qué pasó en la llamada dos.
+
+138
+00:06:22,860 --> 00:06:24,450
+Preparemos la mesa una vez más.
+
+139
+00:06:24,500 --> 00:06:26,810
+La regla, los registros, tu pregunta.
+
+140
+00:06:26,860 --> 00:06:29,380
+Todo está a la vista, y nada está contado.
+
+141
+00:06:29,430 --> 00:06:33,080
+Así que el taller cuenta, con código,
+y pone una pequeña pizarra arriba.
+
+142
+00:06:33,130 --> 00:06:36,080
+El loro puede usar ese número,
+en vez de contar otra vez.
+
+143
+00:06:36,130 --> 00:06:39,560
+Los registros se quedan,
+y el taller sigue vigilando el límite.
+
+144
+00:06:39,830 --> 00:06:41,510
+Una pregunta para que te lleves.
+
+145
+00:06:41,560 --> 00:06:44,500
+Se hicieron tres llamadas,
+pero al contador se le pasó una.
+
+146
+00:06:44,550 --> 00:06:46,850
+La pizarra dice: dos de tres.
+
+147
+00:06:46,900 --> 00:06:49,040
+¿Qué hará probablemente el agente ahora?
+
+148
+00:06:49,090 --> 00:06:50,780
+¿Y qué podría detenerlo?
+
+149
+00:06:53,670 --> 00:06:55,770
+La próxima vez, la mesa está llena.
+
+150
+00:06:55,820 --> 00:06:59,680
+¿Qué guardamos,
+qué resumimos y qué tiramos?

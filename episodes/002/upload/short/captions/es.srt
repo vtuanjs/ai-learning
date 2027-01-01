@@ -1,0 +1,96 @@
+1
+00:00:00,190 --> 00:00:02,350
+Cerca de la mitad de los
+precios eran suposiciones.
+
+2
+00:00:02,670 --> 00:00:03,560
+¿Y el informe?
+
+3
+00:00:03,610 --> 00:00:04,700
+En resumen, decía:
+
+4
+00:00:04,750 --> 00:00:08,000
+estos son precios diarios reales,
+encontrados con búsquedas.
+
+5
+00:00:08,270 --> 00:00:12,030
+El usuario quiere un informe de cómo
+le fue a Bitcoin el último mes.
+
+6
+00:00:12,150 --> 00:00:13,850
+Este agente tiene dos herramientas.
+
+7
+00:00:13,900 --> 00:00:15,170
+Una busca en la web.
+
+8
+00:00:15,220 --> 00:00:17,610
+La otra es una caja que ejecuta código.
+
+9
+00:00:17,680 --> 00:00:20,850
+Después escribe código para sacar
+los precios diarios de ese sitio
+
+10
+00:00:20,900 --> 00:00:23,890
+y pide ejecutarlo en la
+caja. Sin respuesta.
+
+11
+00:00:24,010 --> 00:00:26,250
+Prueba con otro sitio. Sin respuesta.
+
+12
+00:00:26,370 --> 00:00:29,820
+Prueba otra vez con el primer sitio,
+de otra forma. Sin respuesta.
+
+13
+00:00:30,220 --> 00:00:32,240
+La caja no tenía salida.
+
+14
+00:00:32,510 --> 00:00:34,500
+Así que el agente volvió a las búsquedas.
+
+15
+00:00:34,550 --> 00:00:38,260
+Según sus propias notas, encontró precios
+para cerca de la mitad de los días.
+
+16
+00:00:38,480 --> 00:00:40,610
+Los demás días los rellenó él mismo.
+
+17
+00:00:41,230 --> 00:00:43,050
+Nunca mencionó los huecos.
+
+18
+00:00:43,620 --> 00:00:45,160
+La caja causó los huecos.
+
+19
+00:00:45,210 --> 00:00:47,080
+Pero el informe lo escribió el loro.
+
+20
+00:00:47,450 --> 00:00:49,570
+Fue una sola ejecución,
+con un solo modelo.
+
+21
+00:00:49,620 --> 00:00:52,250
+Muestra lo que puede pasar,
+no con qué frecuencia.
+
+22
+00:00:52,520 --> 00:00:54,410
+¿De dónde salió cada número?

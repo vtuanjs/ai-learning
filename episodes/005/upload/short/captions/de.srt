@@ -1,0 +1,80 @@
+1
+00:00:00,190 --> 00:00:03,470
+In diesem Test waren die richtigen
+Seiten besser als alle Seiten.
+
+2
+00:00:03,590 --> 00:00:08,140
+Im März 2026 veröffentlichten Forscher
+einen Test mit einer erfundenen Bank.
+
+3
+00:00:08,190 --> 00:00:12,490
+Es gibt 97 Aufgaben, so gebaut, dass man
+die eigenen Dokumente der Bank braucht.
+
+4
+00:00:12,540 --> 00:00:14,570
+Davon hat die Bank etwa siebenhundert.
+
+5
+00:00:14,620 --> 00:00:17,310
+Das Modell ist GPT 5.2.
+
+6
+00:00:17,360 --> 00:00:19,350
+Zuerst bekommt es keine Dokumente.
+
+7
+00:00:19,400 --> 00:00:21,920
+Es schafft etwa ein Prozent der Aufgaben.
+
+8
+00:00:21,970 --> 00:00:24,800
+Dann kommen alle siebenhundert
+auf einmal auf den Tisch.
+
+9
+00:00:24,850 --> 00:00:26,140
+Etwa zwölf Prozent.
+
+10
+00:00:26,190 --> 00:00:30,300
+Auch die richtigen Seiten lagen in diesem
+Stapel, begraben unter Hunderten anderen.
+
+11
+00:00:30,350 --> 00:00:34,360
+Dann nur die Seiten, die jede Aufgabe
+braucht, ausgewählt von den Forschern.
+
+12
+00:00:34,410 --> 00:00:35,990
+Etwa 33 Prozent.
+
+13
+00:00:36,110 --> 00:00:40,400
+Selbst mit ihnen scheiterte GPT
+5.2 an den meisten Aufgaben.
+
+14
+00:00:40,470 --> 00:00:42,390
+Gleiches Modell. Gleiche Aufgaben.
+
+15
+00:00:42,440 --> 00:00:44,100
+Nur der Tisch war anders.
+
+16
+00:00:44,150 --> 00:00:45,535
+Auch das Modell zählt.
+
+17
+00:00:45,585 --> 00:00:48,405
+Aber auch ein neueres Modell
+kennt deine Firma nicht.
+
+18
+00:00:48,455 --> 00:00:52,235
+Bevor du also nach einem klügeren
+Modell fragst, schau auf den Tisch.

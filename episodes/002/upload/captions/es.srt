@@ -1,0 +1,563 @@
+1
+00:00:00,000 --> 00:00:03,390
+En esta lección buscamos el
+límite de un agente de IA:
+
+2
+00:00:03,440 --> 00:00:06,590
+dónde termina el agente y
+dónde empieza el mundo.
+
+3
+00:00:06,760 --> 00:00:11,380
+Primero armamos una puerta y separamos
+lo que está dentro de lo que está fuera.
+
+4
+00:00:11,510 --> 00:00:14,420
+Luego vemos cómo se atasca un agente real.
+
+5
+00:00:14,500 --> 00:00:17,220
+Después vemos quién debería
+revisar lo que sale
+
+6
+00:00:17,270 --> 00:00:20,140
+y dónde puede guardar un
+agente lo que aprende.
+
+7
+00:00:20,190 --> 00:00:24,380
+Al final sabrás dónde mirar primero
+cuando un agente se atasca.
+
+8
+00:00:24,870 --> 00:00:26,860
+Imagina un agente como un taller.
+
+9
+00:00:26,910 --> 00:00:27,990
+El loro es el modelo:
+
+10
+00:00:28,040 --> 00:00:30,900
+lee y decide qué hacer después.
+
+11
+00:00:30,950 --> 00:00:33,150
+La mesa es lo que puede ver ahora mismo.
+
+12
+00:00:33,200 --> 00:00:35,650
+En la pared están las
+herramientas que puede pedir.
+
+13
+00:00:35,700 --> 00:00:37,900
+La habitación en sí es software común.
+
+14
+00:00:37,950 --> 00:00:40,730
+Ejecuta las herramientas
+y trae los resultados.
+
+15
+00:00:40,870 --> 00:00:42,340
+Ahora añadimos una puerta.
+
+16
+00:00:42,390 --> 00:00:44,620
+Todo lo que está de
+este lado es el agente.
+
+17
+00:00:44,670 --> 00:00:46,490
+Del otro lado está el mundo.
+
+18
+00:00:46,540 --> 00:00:49,830
+Los ingenieros lo llaman el
+entorno. Sitios web. Archivos.
+
+19
+00:00:49,880 --> 00:00:51,480
+Otros agentes. Y tú.
+
+20
+00:00:51,530 --> 00:00:54,020
+Sí, incluso los archivos
+de la misma computadora.
+
+21
+00:00:54,070 --> 00:00:56,820
+El loro solo recibe una copia, en la mesa.
+
+22
+00:00:57,220 --> 00:01:00,280
+Ahora, una prueba real,
+del libro en que se basa la serie:
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth, de Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+El usuario quiere un informe de cómo
+le fue a Bitcoin el último mes,
+
+25
+00:01:06,410 --> 00:01:08,040
+con consejos de trading.
+
+26
+00:01:08,810 --> 00:01:10,510
+Este agente tiene dos herramientas.
+
+27
+00:01:10,560 --> 00:01:11,830
+Una busca en la web.
+
+28
+00:01:11,880 --> 00:01:14,200
+La otra es una caja que ejecuta código.
+
+29
+00:01:14,250 --> 00:01:16,630
+Le dijeron que preguntara
+si algo no estaba claro.
+
+30
+00:01:16,680 --> 00:01:18,070
+Así que pregunta al usuario:
+
+31
+00:01:18,120 --> 00:01:19,900
+¿precios de qué sitio?
+
+32
+00:01:19,950 --> 00:01:21,890
+La respuesta entra por la puerta.
+
+33
+00:01:21,940 --> 00:01:24,910
+Luego busca noticias. Entran páginas web.
+
+34
+00:01:24,960 --> 00:01:28,130
+Después escribe código para sacar
+los precios diarios de ese sitio
+
+35
+00:01:28,180 --> 00:01:31,250
+y pide ejecutarlo en la
+caja. Sin respuesta.
+
+36
+00:01:31,300 --> 00:01:33,490
+Prueba con otro sitio. Sin respuesta.
+
+37
+00:01:33,540 --> 00:01:37,090
+Prueba otra vez con el primer sitio,
+de otra forma. Sin respuesta.
+
+38
+00:01:37,910 --> 00:01:41,490
+Tres intentos y no llegó nada.
+Entonces, ¿dónde está el problema?
+
+39
+00:01:41,540 --> 00:01:45,220
+¿El loro? ¿El código que escribió?
+¿O la caja? Adivina.
+
+40
+00:01:47,860 --> 00:01:51,070
+Era la caja. La herramienta de
+búsqueda sí podía llegar a la web.
+
+41
+00:01:51,120 --> 00:01:53,050
+La caja no tenía salida.
+
+42
+00:01:53,100 --> 00:01:55,610
+Un loro más listo chocaría
+con la misma pared.
+
+43
+00:01:55,660 --> 00:01:57,650
+Así que el agente volvió a las búsquedas.
+
+44
+00:01:57,700 --> 00:02:01,510
+Según sus propias notas, encontró precios
+para cerca de la mitad de los días.
+
+45
+00:02:01,940 --> 00:02:03,910
+Los demás días los rellenó él mismo.
+
+46
+00:02:03,960 --> 00:02:05,770
+Luego la caja hizo las cuentas.
+
+47
+00:02:05,820 --> 00:02:09,410
+Las cuentas eran reales. Cerca de la
+mitad de los precios eran suposiciones.
+
+48
+00:02:10,740 --> 00:02:11,630
+¿Y el informe?
+
+49
+00:02:11,680 --> 00:02:12,770
+En resumen, decía:
+
+50
+00:02:12,820 --> 00:02:15,850
+estos son precios diarios reales,
+encontrados con búsquedas.
+
+51
+00:02:15,900 --> 00:02:17,820
+Nunca mencionó los huecos.
+
+52
+00:02:18,750 --> 00:02:20,290
+La caja causó los huecos.
+
+53
+00:02:20,340 --> 00:02:22,240
+Pero el informe lo escribió el loro.
+
+54
+00:02:22,290 --> 00:02:24,350
+Los precios reales seguían fuera.
+
+55
+00:02:24,400 --> 00:02:27,650
+La mesa solo tenía una copia,
+con los huecos rellenados.
+
+56
+00:02:28,390 --> 00:02:31,280
+Así que, con el mismo loro,
+dos cosas marcan los límites:
+
+57
+00:02:31,330 --> 00:02:34,680
+qué puede entrar y qué pueden
+hacer las herramientas ahí fuera.
+
+58
+00:02:35,370 --> 00:02:36,860
+Veamos otros dos agentes.
+
+59
+00:02:36,910 --> 00:02:38,510
+Cursor ayuda a programadores.
+
+60
+00:02:38,560 --> 00:02:40,750
+Entran código y mensajes de error.
+
+61
+00:02:40,800 --> 00:02:43,580
+Puede editar archivos y ejecutar pruebas.
+
+62
+00:02:43,630 --> 00:02:45,720
+Pine AI se encarga de trámites.
+
+63
+00:02:45,770 --> 00:02:47,890
+Entran tus facturas, si lo permites.
+
+64
+00:02:47,940 --> 00:02:51,070
+Puede llamar a la empresa y
+pedir un precio más bajo.
+
+65
+00:02:51,120 --> 00:02:55,200
+Las herramientas pueden mirar, actuar,
+llamar a otros agentes o hablar contigo.
+
+66
+00:02:55,250 --> 00:02:57,930
+Y hay un tipo que funciona
+al revés, como un timbre:
+
+67
+00:02:57,980 --> 00:03:00,810
+llega un correo y despierta al agente.
+
+68
+00:03:00,860 --> 00:03:04,770
+Así que, si un agente se atasca, revisa
+primero la puerta y las herramientas.
+
+69
+00:03:04,820 --> 00:03:08,840
+La información o la herramienta correcta
+a menudo puede hacer posible la tarea.
+
+70
+00:03:08,890 --> 00:03:11,340
+Si ambas están bien,
+prueba un modelo mejor.
+
+71
+00:03:11,390 --> 00:03:15,860
+Aquí podría ayudar una herramienta que traiga
+precios, y la caja podría seguir cerrada.
+
+72
+00:03:15,910 --> 00:03:19,670
+Si el código causa daños, una caja
+cerrada ayuda a contenerlos dentro.
+
+73
+00:03:20,080 --> 00:03:23,390
+El informe de Bitcoin dio los consejos
+de trading que pidió el usuario.
+
+74
+00:03:23,440 --> 00:03:25,890
+Pero el agente no tenía una
+herramienta para operar.
+
+75
+00:03:25,940 --> 00:03:27,610
+Ahora imagina que le damos una.
+
+76
+00:03:27,660 --> 00:03:29,900
+Un paso en falso cuesta dinero de verdad.
+
+77
+00:03:29,950 --> 00:03:32,880
+Así que el taller debe revisar
+primero cada solicitud.
+
+78
+00:03:32,930 --> 00:03:34,750
+¿Está permitida? ¿Está bajo el límite?
+
+79
+00:03:34,800 --> 00:03:36,680
+¿Tiene que aprobarla una persona?
+
+80
+00:03:37,630 --> 00:03:39,510
+Estos controles pueden ser código común.
+
+81
+00:03:39,560 --> 00:03:42,480
+Así no dependen de que
+el loro tenga cuidado.
+
+82
+00:03:44,150 --> 00:03:45,700
+Los informes también lo necesitan.
+
+83
+00:03:45,750 --> 00:03:47,620
+¿De dónde salió cada número?
+
+84
+00:03:47,670 --> 00:03:51,390
+Las tareas riesgosas, como pagar o borrar,
+deberían tener herramientas propias,
+
+85
+00:03:51,440 --> 00:03:54,650
+con límites estrictos y
+un registro de cada uso.
+
+86
+00:03:55,520 --> 00:03:57,830
+Todo de la puerta para
+adentro, menos el loro,
+
+87
+00:03:57,880 --> 00:04:01,430
+se llama harness, como el
+arnés de un caballo fuerte.
+
+88
+00:04:02,410 --> 00:04:04,550
+Un modelo mejor aún
+necesita estos controles.
+
+89
+00:04:04,600 --> 00:04:08,210
+Cuanto más hace un modelo por su cuenta,
+más lejos puede llegar un error.
+
+90
+00:04:08,500 --> 00:04:10,180
+Nuestro agente sí aprendió algo:
+
+91
+00:04:10,230 --> 00:04:12,170
+la caja no puede llegar a la web.
+
+92
+00:04:12,220 --> 00:04:14,840
+Hay tres lugares para
+guardar una lección así.
+
+93
+00:04:14,890 --> 00:04:16,270
+Uno: la mesa.
+
+94
+00:04:16,320 --> 00:04:20,560
+Ahí estaban los tres fallos, así que el
+agente dejó de pedirle precios a la caja.
+
+95
+00:04:20,610 --> 00:04:23,110
+Si despejas la mesa,
+la lección desaparece.
+
+96
+00:04:23,850 --> 00:04:27,180
+Dos: un archivo,
+o un cambio en el propio taller.
+
+97
+00:04:27,230 --> 00:04:30,220
+Eso se queda, y la gente
+puede leerlo y corregirlo.
+
+98
+00:04:30,270 --> 00:04:33,400
+Tres: el propio loro, cuando
+alguien lo vuelve a entrenar.
+
+99
+00:04:33,450 --> 00:04:35,390
+Eso es más lento y cuesta más.
+
+100
+00:04:35,440 --> 00:04:38,080
+Sirve para habilidades
+difíciles de poner por escrito.
+
+101
+00:04:38,360 --> 00:04:41,860
+Entonces, ¿el entrenamiento podría
+convertir al loro en el agente completo?
+
+102
+00:04:41,910 --> 00:04:44,620
+Puede enseñarle al loro
+cuándo pedir una herramienta.
+
+103
+00:04:44,670 --> 00:04:47,180
+Pero otra cosa tiene que
+ejecutar esa herramienta.
+
+104
+00:04:47,230 --> 00:04:50,120
+Desde fuera, puede parecer
+que el loro lo hace todo.
+
+105
+00:04:50,170 --> 00:04:54,480
+En nuestra prueba, la búsqueda y la caja corrían
+en computadoras de la empresa del modelo.
+
+106
+00:04:54,530 --> 00:04:58,930
+Ese taller no estaba en la computadora
+del usuario, pero existía.
+
+107
+00:04:59,160 --> 00:05:01,280
+Fue una sola prueba, con un solo modelo.
+
+108
+00:05:01,330 --> 00:05:04,060
+Muestra lo que puede pasar,
+no con qué frecuencia.
+
+109
+00:05:05,930 --> 00:05:07,450
+No hay ninguna puerta real.
+
+110
+00:05:07,500 --> 00:05:09,700
+Los ingenieros deciden
+dónde trazar la línea.
+
+111
+00:05:09,750 --> 00:05:12,950
+Algunos ponen la caja de
+código dentro; otros, fuera.
+
+112
+00:05:13,940 --> 00:05:15,360
+Dibujémoslo una vez más.
+
+113
+00:05:15,410 --> 00:05:19,800
+Dentro: un loro que decide,
+una mesa, herramientas
+
+114
+00:05:19,850 --> 00:05:23,810
+y un taller que las ejecuta y
+que debería revisar lo que sale.
+
+115
+00:05:23,860 --> 00:05:25,910
+Fuera: el mundo.
+
+116
+00:05:25,960 --> 00:05:28,890
+Lo que no puede entrar,
+el agente no lo puede ver.
+
+117
+00:05:28,940 --> 00:05:32,300
+De lo que ninguna herramienta puede
+hacer, el agente solo puede hablar.
+
+118
+00:05:32,660 --> 00:05:34,440
+Te dejo una pregunta.
+
+119
+00:05:34,490 --> 00:05:36,450
+Un agente llama a tu compañía telefónica.
+
+120
+00:05:36,500 --> 00:05:39,900
+La persona que atiende dice:
+listo, tu factura va a bajar.
+
+121
+00:05:39,950 --> 00:05:41,830
+¿Qué falta que entre por la puerta
+
+122
+00:05:41,880 --> 00:05:44,780
+para que el agente sepa
+que ocurrió de verdad?
+
+123
+00:05:47,780 --> 00:05:50,910
+La próxima vez: el mismo loro,
+en un taller mejor.
+
+124
+00:05:50,960 --> 00:05:52,550
+¿Cuánto puede cambiar con eso?

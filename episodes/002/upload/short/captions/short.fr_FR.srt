@@ -1,0 +1,97 @@
+1
+00:00:00,190 --> 00:00:02,350
+Environ la moitié des
+prix étaient devinés.
+
+2
+00:00:02,670 --> 00:00:03,560
+Et le rapport ?
+
+3
+00:00:03,610 --> 00:00:04,700
+En bref, il disait :
+
+4
+00:00:04,750 --> 00:00:08,000
+voici de vrais prix quotidiens,
+trouvés par recherche.
+
+5
+00:00:08,270 --> 00:00:12,030
+L'utilisateur veut un rapport sur le
+Bitcoin au cours du dernier mois.
+
+6
+00:00:12,150 --> 00:00:13,850
+Cet agent a deux outils.
+
+7
+00:00:13,900 --> 00:00:15,170
+L'un cherche sur le web.
+
+8
+00:00:15,220 --> 00:00:17,610
+L'autre est une boîte qui exécute du code.
+
+9
+00:00:17,680 --> 00:00:20,850
+Ensuite, il écrit du code pour
+récupérer les prix quotidiens de ce site,
+
+10
+00:00:20,900 --> 00:00:23,890
+et demande qu'on le lance dans
+la boîte. Pas de réponse.
+
+11
+00:00:24,010 --> 00:00:26,250
+Il essaie un autre site. Pas de réponse.
+
+12
+00:00:26,370 --> 00:00:29,820
+Il réessaie le premier site,
+autrement. Pas de réponse.
+
+13
+00:00:30,220 --> 00:00:32,240
+La boîte n'avait aucune sortie.
+
+14
+00:00:32,510 --> 00:00:34,500
+Alors l'agent a repris ses recherches.
+
+15
+00:00:34,550 --> 00:00:38,260
+D'après ses propres notes, il a trouvé
+les prix d'environ la moitié des jours.
+
+16
+00:00:38,480 --> 00:00:40,610
+Les autres jours,
+il les a remplis lui-même.
+
+17
+00:00:41,230 --> 00:00:43,050
+Il n'a jamais mentionné les trous.
+
+18
+00:00:43,620 --> 00:00:45,160
+La boîte a causé les trous.
+
+19
+00:00:45,210 --> 00:00:47,080
+Mais le perroquet a écrit le rapport.
+
+20
+00:00:47,450 --> 00:00:49,570
+C'était une seule exécution,
+avec un seul modèle.
+
+21
+00:00:49,620 --> 00:00:52,250
+Ça montre ce qui peut arriver,
+pas à quelle fréquence.
+
+22
+00:00:52,520 --> 00:00:54,410
+D'où vient chaque chiffre ?

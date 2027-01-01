@@ -1,0 +1,563 @@
+1
+00:00:00,000 --> 00:00:03,390
+Nesta aula, a gente procura a
+fronteira de um agente de IA:
+
+2
+00:00:03,440 --> 00:00:06,590
+onde o agente termina
+e onde o mundo começa.
+
+3
+00:00:06,760 --> 00:00:11,380
+Primeiro, a gente monta uma porta e separa
+o que fica dentro do que fica fora.
+
+4
+00:00:11,510 --> 00:00:14,420
+Depois, a gente vê um
+agente de verdade travar.
+
+5
+00:00:14,500 --> 00:00:17,220
+Aí a gente vê quem deveria
+conferir o que sai
+
+6
+00:00:17,270 --> 00:00:20,140
+e onde um agente pode
+guardar o que aprende.
+
+7
+00:00:20,190 --> 00:00:24,380
+No fim, você vai saber onde olhar
+primeiro quando um agente trava.
+
+8
+00:00:24,870 --> 00:00:26,860
+Imagine um agente como uma oficina.
+
+9
+00:00:26,910 --> 00:00:27,990
+O papagaio é o modelo:
+
+10
+00:00:28,040 --> 00:00:30,900
+ele lê e decide o que fazer em seguida.
+
+11
+00:00:30,950 --> 00:00:33,150
+A mesa é o que ele consegue ver agora.
+
+12
+00:00:33,200 --> 00:00:35,650
+Na parede ficam as ferramentas
+que ele pode pedir.
+
+13
+00:00:35,700 --> 00:00:37,900
+A sala em si é um software comum.
+
+14
+00:00:37,950 --> 00:00:40,730
+É ela que roda as ferramentas
+e traz os resultados.
+
+15
+00:00:40,870 --> 00:00:42,340
+Agora, vamos pôr uma porta.
+
+16
+00:00:42,390 --> 00:00:44,620
+Tudo deste lado é o agente.
+
+17
+00:00:44,670 --> 00:00:46,490
+Do outro lado fica o mundo.
+
+18
+00:00:46,540 --> 00:00:49,830
+Os engenheiros chamam isso de
+ambiente. Sites. Arquivos.
+
+19
+00:00:49,880 --> 00:00:51,480
+Outros agentes. E você.
+
+20
+00:00:51,530 --> 00:00:54,020
+Sim, até os arquivos do mesmo computador.
+
+21
+00:00:54,070 --> 00:00:56,820
+O papagaio só recebe uma cópia, na mesa.
+
+22
+00:00:57,220 --> 00:01:00,280
+Agora, um teste real,
+do livro por trás desta série:
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth, de Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+O usuário quer um relatório de
+como o Bitcoin foi no último mês,
+
+25
+00:01:06,410 --> 00:01:08,040
+com conselhos de compra e venda.
+
+26
+00:01:08,810 --> 00:01:10,510
+Este agente tem duas ferramentas.
+
+27
+00:01:10,560 --> 00:01:11,830
+Uma pesquisa na web.
+
+28
+00:01:11,880 --> 00:01:14,200
+A outra é uma caixa que roda código.
+
+29
+00:01:14,250 --> 00:01:16,630
+A ordem era perguntar se
+algo não estivesse claro.
+
+30
+00:01:16,680 --> 00:01:18,070
+Então ele pergunta ao usuário:
+
+31
+00:01:18,120 --> 00:01:19,900
+preços de qual site?
+
+32
+00:01:19,950 --> 00:01:21,890
+A resposta entra pela porta.
+
+33
+00:01:21,940 --> 00:01:24,910
+Depois, ele busca notícias.
+Páginas da web entram.
+
+34
+00:01:24,960 --> 00:01:28,130
+Em seguida, escreve código para
+pegar os preços diários desse site
+
+35
+00:01:28,180 --> 00:01:31,250
+e pede para rodá-lo na
+caixa. Sem resposta.
+
+36
+00:01:31,300 --> 00:01:33,490
+Tenta outro site. Sem resposta.
+
+37
+00:01:33,540 --> 00:01:37,090
+Tenta o primeiro site de novo,
+de outro jeito. Sem resposta.
+
+38
+00:01:37,910 --> 00:01:41,490
+Três tentativas, e nada voltou.
+Então, onde está o problema?
+
+39
+00:01:41,540 --> 00:01:45,220
+O papagaio? O código que ele escreveu?
+Ou a caixa? Dê um palpite.
+
+40
+00:01:47,860 --> 00:01:51,070
+Era a caixa. A ferramenta de
+busca conseguia acessar a web.
+
+41
+00:01:51,120 --> 00:01:53,050
+A caixa não tinha saída.
+
+42
+00:01:53,100 --> 00:01:55,610
+Um papagaio mais esperto
+bateria na mesma parede.
+
+43
+00:01:55,660 --> 00:01:57,650
+Então o agente voltou para as buscas.
+
+44
+00:01:57,700 --> 00:02:01,510
+Pelas próprias anotações, ele achou
+preços para cerca de metade dos dias.
+
+45
+00:02:01,940 --> 00:02:03,910
+Os outros dias, ele mesmo preencheu.
+
+46
+00:02:03,960 --> 00:02:05,770
+Depois, a caixa fez as contas.
+
+47
+00:02:05,820 --> 00:02:09,410
+As contas eram de verdade. Cerca
+de metade dos preços era chute.
+
+48
+00:02:10,740 --> 00:02:11,630
+E o relatório?
+
+49
+00:02:11,680 --> 00:02:12,770
+Em resumo, dizia:
+
+50
+00:02:12,820 --> 00:02:15,850
+estes são preços diários reais,
+encontrados em buscas.
+
+51
+00:02:15,900 --> 00:02:17,820
+Nunca mencionou as lacunas.
+
+52
+00:02:18,750 --> 00:02:20,290
+A caixa causou as lacunas.
+
+53
+00:02:20,340 --> 00:02:22,240
+Mas quem fez o relatório foi o papagaio.
+
+54
+00:02:22,290 --> 00:02:24,350
+Os preços reais continuavam lá fora.
+
+55
+00:02:24,400 --> 00:02:27,650
+A mesa só tinha uma cópia,
+com as lacunas preenchidas.
+
+56
+00:02:28,390 --> 00:02:31,280
+Então, com o mesmo papagaio,
+duas coisas definem os limites:
+
+57
+00:02:31,330 --> 00:02:34,680
+o que pode entrar e o que as
+ferramentas podem fazer lá fora.
+
+58
+00:02:35,370 --> 00:02:36,860
+Veja outros dois agentes.
+
+59
+00:02:36,910 --> 00:02:38,510
+O Cursor ajuda programadores.
+
+60
+00:02:38,560 --> 00:02:40,750
+Entram código e mensagens de erro.
+
+61
+00:02:40,800 --> 00:02:43,580
+Ele pode editar arquivos e rodar testes.
+
+62
+00:02:43,630 --> 00:02:45,720
+O Pine AI resolve tarefas do dia a dia.
+
+63
+00:02:45,770 --> 00:02:47,890
+Suas contas a pagar entram,
+se você deixar.
+
+64
+00:02:47,940 --> 00:02:51,070
+Ele pode ligar para a empresa
+e pedir um preço menor.
+
+65
+00:02:51,120 --> 00:02:55,200
+Ferramentas podem olhar, agir,
+chamar outros agentes ou falar com você.
+
+66
+00:02:55,250 --> 00:02:57,930
+E um tipo funciona ao contrário,
+como uma campainha:
+
+67
+00:02:57,980 --> 00:03:00,810
+chega um e-mail, que acorda o agente.
+
+68
+00:03:00,860 --> 00:03:04,770
+Então, quando um agente travar,
+confira primeiro a porta e as ferramentas.
+
+69
+00:03:04,820 --> 00:03:08,840
+A informação ou a ferramenta certa muitas
+vezes pode tornar a tarefa possível.
+
+70
+00:03:08,890 --> 00:03:11,340
+Se as duas estiverem bem,
+tente um modelo melhor.
+
+71
+00:03:11,390 --> 00:03:15,860
+Aqui, uma ferramenta que traz preços poderia
+ajudar, e a caixa poderia ficar fechada.
+
+72
+00:03:15,910 --> 00:03:19,670
+Se o código fizer estrago, uma caixa
+fechada ajuda a mantê-lo lá dentro.
+
+73
+00:03:20,080 --> 00:03:23,390
+O relatório deu os conselhos de
+compra e venda que o usuário pediu.
+
+74
+00:03:23,440 --> 00:03:25,890
+Mas o agente não tinha
+ferramenta para negociar.
+
+75
+00:03:25,940 --> 00:03:27,610
+Agora, imagine que a gente dá uma.
+
+76
+00:03:27,660 --> 00:03:29,900
+Um passo errado custa dinheiro de verdade.
+
+77
+00:03:29,950 --> 00:03:32,880
+Então a oficina precisa
+conferir cada pedido antes.
+
+78
+00:03:32,930 --> 00:03:34,750
+É permitido? Está abaixo do limite?
+
+79
+00:03:34,800 --> 00:03:36,680
+Uma pessoa precisa dizer sim?
+
+80
+00:03:37,630 --> 00:03:39,510
+Essas checagens podem ser código comum.
+
+81
+00:03:39,560 --> 00:03:42,480
+Assim, não dependem de o
+papagaio ser cuidadoso.
+
+82
+00:03:44,150 --> 00:03:45,700
+Relatórios também precisam disso.
+
+83
+00:03:45,750 --> 00:03:47,620
+De onde veio cada número?
+
+84
+00:03:47,670 --> 00:03:51,390
+Tarefas arriscadas, como pagar ou excluir,
+deveriam ter ferramentas próprias,
+
+85
+00:03:51,440 --> 00:03:54,650
+com limites rígidos e um
+registro de cada uso.
+
+86
+00:03:55,520 --> 00:03:57,830
+Tudo da porta para dentro,
+menos o papagaio,
+
+87
+00:03:57,880 --> 00:04:01,430
+se chama harness, como os
+arreios de um cavalo forte.
+
+88
+00:04:02,410 --> 00:04:04,550
+Modelos melhores ainda
+precisam dessas checagens.
+
+89
+00:04:04,600 --> 00:04:08,210
+Quanto mais um modelo faz sozinho,
+mais longe um erro pode chegar.
+
+90
+00:04:08,500 --> 00:04:10,180
+Nosso agente aprendeu uma coisa:
+
+91
+00:04:10,230 --> 00:04:12,170
+a caixa não consegue acessar a web.
+
+92
+00:04:12,220 --> 00:04:14,840
+Há três lugares para
+guardar uma lição dessas.
+
+93
+00:04:14,890 --> 00:04:16,270
+Um: a mesa.
+
+94
+00:04:16,320 --> 00:04:20,560
+Três falhas estavam ali, então o
+agente parou de pedir preços à caixa.
+
+95
+00:04:20,610 --> 00:04:23,110
+Limpe a mesa, e a lição some.
+
+96
+00:04:23,850 --> 00:04:27,180
+Dois: um arquivo, ou uma
+mudança na própria oficina.
+
+97
+00:04:27,230 --> 00:04:30,220
+Isso fica, e as pessoas
+podem ler e corrigir.
+
+98
+00:04:30,270 --> 00:04:33,400
+Três: o próprio papagaio,
+quando alguém o treina de novo.
+
+99
+00:04:33,450 --> 00:04:35,390
+Isso é mais lento e custa mais.
+
+100
+00:04:35,440 --> 00:04:38,080
+Serve para habilidades
+difíceis de pôr no papel.
+
+101
+00:04:38,360 --> 00:04:41,860
+Então o treinamento poderia transformar
+o papagaio no agente inteiro?
+
+102
+00:04:41,910 --> 00:04:44,620
+Ele pode ensinar ao papagaio
+quando pedir uma ferramenta.
+
+103
+00:04:44,670 --> 00:04:47,180
+Mas outra coisa tem que
+rodar essa ferramenta.
+
+104
+00:04:47,230 --> 00:04:50,120
+De fora, pode parecer
+que o papagaio faz tudo.
+
+105
+00:04:50,170 --> 00:04:54,480
+No nosso teste, a busca e a caixa rodaram
+nos computadores da empresa do modelo.
+
+106
+00:04:54,530 --> 00:04:58,930
+Aquela oficina não estava no
+computador do usuário, mas existia.
+
+107
+00:04:59,160 --> 00:05:01,280
+Foi um teste só, com um modelo só.
+
+108
+00:05:01,330 --> 00:05:04,060
+Mostra o que pode acontecer,
+não com que frequência.
+
+109
+00:05:05,930 --> 00:05:07,450
+Não existe porta de verdade.
+
+110
+00:05:07,500 --> 00:05:09,700
+Os engenheiros decidem
+onde traçar a linha.
+
+111
+00:05:09,750 --> 00:05:12,950
+Uns põem a caixa de código
+dentro; outros, fora.
+
+112
+00:05:13,940 --> 00:05:15,360
+Vamos desenhar mais uma vez.
+
+113
+00:05:15,410 --> 00:05:19,800
+Dentro: um papagaio que decide,
+uma mesa, ferramentas
+
+114
+00:05:19,850 --> 00:05:23,810
+e uma oficina que as roda e que
+deveria conferir o que sai.
+
+115
+00:05:23,860 --> 00:05:25,910
+Fora: o mundo.
+
+116
+00:05:25,960 --> 00:05:28,890
+O que não pode entrar,
+o agente não consegue ver.
+
+117
+00:05:28,940 --> 00:05:32,300
+Sobre o que nenhuma ferramenta
+pode fazer, ele só pode falar.
+
+118
+00:05:32,660 --> 00:05:34,440
+Uma pergunta para você levar.
+
+119
+00:05:34,490 --> 00:05:36,450
+Um agente liga para a sua operadora.
+
+120
+00:05:36,500 --> 00:05:39,900
+A pessoa lá diz: pronto,
+sua conta vai ficar mais barata.
+
+121
+00:05:39,950 --> 00:05:41,830
+O que ainda precisa entrar pela porta
+
+122
+00:05:41,880 --> 00:05:44,780
+para o agente saber que
+isso aconteceu de verdade?
+
+123
+00:05:47,780 --> 00:05:50,910
+Na próxima aula: o mesmo papagaio,
+em uma oficina melhor.
+
+124
+00:05:50,960 --> 00:05:52,550
+Quanto isso pode mudar as coisas?

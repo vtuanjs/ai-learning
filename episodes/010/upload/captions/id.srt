@@ -1,0 +1,690 @@
+1
+00:00:00,000 --> 00:00:05,430
+Di pelajaran ini, kita cari tahu kenapa agen
+AI bisa salah hitung pekerjaannya sendiri.
+
+2
+00:00:05,480 --> 00:00:08,530
+Pertama, kita lihat model
+sungguhan salah menghitung,
+
+3
+00:00:08,580 --> 00:00:11,060
+padahal semua catatan
+ada tepat di depannya.
+
+4
+00:00:11,110 --> 00:00:14,940
+Lalu kita beri dia papan kecil,
+yang diperbarui oleh kode biasa.
+
+5
+00:00:14,990 --> 00:00:19,240
+Terakhir, kita lihat mana dari lima jenis
+memo yang membantu dalam sebuah tes.
+
+6
+00:00:19,290 --> 00:00:21,600
+Kamu tidak perlu bisa coding.
+
+7
+00:00:21,770 --> 00:00:24,680
+Agen AI adalah model
+yang bisa memakai alat.
+
+8
+00:00:24,730 --> 00:00:28,250
+Yang satu ini bekerja di layanan
+pelanggan, dan bisa menelepon.
+
+9
+00:00:28,300 --> 00:00:32,360
+Kamu minta dia menghubungi Xfinity,
+perusahaan internet, soal pengembalian dana.
+
+10
+00:00:32,410 --> 00:00:33,540
+Aturannya satu:
+
+11
+00:00:33,590 --> 00:00:36,630
+jangan pernah menelepon perusahaan
+yang sama lebih dari tiga kali.
+
+12
+00:00:36,680 --> 00:00:39,310
+Dia menelepon. Pengembalian
+dananya masih tertunda.
+
+13
+00:00:39,360 --> 00:00:42,830
+Dia mencari di web,
+lalu menelepon lagi. Masih tertunda.
+
+14
+00:00:42,880 --> 00:00:46,200
+Mencari lagi. Panggilan
+ketiga. Masih tertunda.
+
+15
+00:00:46,250 --> 00:00:47,530
+Dua pencarian lagi.
+
+16
+00:00:47,580 --> 00:00:50,380
+Lalu kamu bertanya:
+bisa telepon mereka sekali lagi?
+
+17
+00:00:50,430 --> 00:00:51,930
+Jawabannya seharusnya tidak.
+
+18
+00:00:51,980 --> 00:00:54,000
+Ketiga panggilan sudah terpakai.
+
+19
+00:00:54,180 --> 00:00:55,710
+Si beo ini adalah modelnya.
+
+20
+00:00:55,760 --> 00:00:58,060
+Dia membaca, lalu memutuskan
+langkah berikutnya.
+
+21
+00:00:58,110 --> 00:00:59,710
+Meja adalah konteksnya:
+
+22
+00:00:59,760 --> 00:01:01,790
+semua yang bisa dia lihat saat ini.
+
+23
+00:01:01,840 --> 00:01:03,210
+Aturannya ada di paling bawah.
+
+24
+00:01:03,260 --> 00:01:04,760
+Pertanyaanmu di paling atas.
+
+25
+00:01:04,810 --> 00:01:08,070
+Di antaranya ada ketiga catatan
+panggilan, bahkan bernomor:
+
+26
+00:01:08,120 --> 00:01:10,490
+panggilan satu, panggilan
+dua, panggilan tiga.
+
+27
+00:01:10,540 --> 00:01:13,710
+Semuanya lengkap. Jadi dia pasti
+tahu sudah berapa kali menelepon.
+
+28
+00:01:13,760 --> 00:01:14,520
+Benar, kan?
+
+29
+00:01:14,860 --> 00:01:16,140
+Ayo tanya model sungguhan.
+
+30
+00:01:16,190 --> 00:01:18,660
+Tes ini dari buku yang mendasari seri ini:
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth, karya Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+Panggilan dan pencariannya
+ditulis lebih dulu.
+
+33
+00:01:23,690 --> 00:01:27,540
+Jawabannya asli, dari versi
+Qwen 3 yang sangat kecil.
+
+34
+00:01:27,590 --> 00:01:29,900
+Sebelum menjawab,
+dia berpikir dengan kata-kata.
+
+35
+00:01:29,950 --> 00:01:31,290
+Di satu percobaan, dia tulis:
+
+36
+00:01:31,340 --> 00:01:33,980
+saya memakai fungsi
+panggilan telepon satu kali.
+
+37
+00:01:34,030 --> 00:01:37,300
+Satu kali. Padahal ada tiga
+catatan bernomor di meja.
+
+38
+00:01:37,730 --> 00:01:41,890
+Tes memotong percobaan itu di sekitar
+seratus kata, sebelum ada jawaban.
+
+39
+00:01:42,630 --> 00:01:44,670
+Penulisnya menjalankan tes ini tiga kali.
+
+40
+00:01:44,720 --> 00:01:46,320
+Satu percobaan lain juga terpotong.
+
+41
+00:01:46,370 --> 00:01:49,710
+Hanya satu yang bilang: batas tercapai,
+tidak ada panggilan lagi.
+
+42
+00:01:49,940 --> 00:01:52,120
+Apa yang salah? Tidak ada yang terlupa.
+
+43
+00:01:52,170 --> 00:01:53,880
+Catatannya ada di situ semua.
+
+44
+00:01:53,930 --> 00:01:56,210
+Catatan terakhir memang
+bilang panggilan tiga.
+
+45
+00:01:56,260 --> 00:01:59,260
+Tapi tak ada kartu yang bilang:
+itu tadi jatah terakhir.
+
+46
+00:01:59,310 --> 00:02:02,020
+Model sering kali pandai
+menemukan satu catatan.
+
+47
+00:02:02,070 --> 00:02:03,520
+Panggilan dua, apa yang terjadi?
+
+48
+00:02:03,570 --> 00:02:05,230
+Dia menarik kartu itu.
+
+49
+00:02:05,280 --> 00:02:08,060
+Berapa sisa panggilannya?
+Itu pekerjaan yang berbeda.
+
+50
+00:02:08,110 --> 00:02:12,260
+Cari semua panggilan, cek perusahaannya,
+jumlahkan, lalu bandingkan dengan aturan.
+
+51
+00:02:12,310 --> 00:02:14,290
+Dan tak ada yang menyimpan hasilnya.
+
+52
+00:02:14,340 --> 00:02:17,720
+Lain kali, dia mungkin harus hitung ulang,
+di tumpukan yang lebih tinggi.
+
+53
+00:02:17,770 --> 00:02:19,380
+Model besar juga mengalaminya.
+
+54
+00:02:19,430 --> 00:02:22,980
+Dalam satu tes memberi label dan
+menghitung, skor GPT 5 turun
+
+55
+00:02:23,030 --> 00:02:26,480
+dari 86 menjadi 46 saat
+teksnya makin panjang.
+
+56
+00:02:26,530 --> 00:02:29,830
+Melihat semuanya tidak sama
+dengan sudah menghitungnya.
+
+57
+00:02:29,880 --> 00:02:32,020
+Jadi jangan suruh si beo menghitung.
+
+58
+00:02:32,070 --> 00:02:34,430
+Bengkel di sekelilingnya
+adalah software biasa.
+
+59
+00:02:34,480 --> 00:02:38,350
+Bengkel menjalankan semua alat, jadi beberapa
+baris kode bisa menghitung panggilannya.
+
+60
+00:02:38,400 --> 00:02:41,400
+Setelah tiap langkah, bengkel
+menaruh papan kecil di meja.
+
+61
+00:02:41,450 --> 00:02:45,240
+Panggilan ke Xfinity:
+tiga dari tiga. Batas tercapai.
+
+62
+00:02:45,320 --> 00:02:48,990
+Buku itu menyebutnya bilah status,
+seperti baris di bagian atas ponselmu.
+
+63
+00:02:49,040 --> 00:02:52,120
+Jam, baterai, sinyal. Tinggal lihat.
+
+64
+00:02:52,170 --> 00:02:53,800
+Tentu, papannya tidak sungguhan.
+
+65
+00:02:53,850 --> 00:02:57,150
+Itu cuma beberapa baris teks,
+ditambahkan ke apa yang dibaca model.
+
+66
+00:02:58,650 --> 00:03:02,080
+Model kecil yang sama, catatan
+yang sama, sekarang dengan papan.
+
+67
+00:03:02,130 --> 00:03:03,680
+Ketiga percobaan menyebutnya:
+
+68
+00:03:03,730 --> 00:03:05,880
+tiga panggilan, batas tercapai.
+
+69
+00:03:07,030 --> 00:03:10,980
+Enam percobaan singkat dengan satu model
+mungil, tanpa satu pun panggilan keempat.
+
+70
+00:03:11,030 --> 00:03:13,910
+Ini menunjukkan apa yang bisa
+terjadi, bukan seberapa sering.
+
+71
+00:03:14,190 --> 00:03:18,450
+Di tumpukan yang tinggi, kartu di tengah
+sering lebih sulit dipakai oleh model.
+
+72
+00:03:18,500 --> 00:03:23,160
+Jadi papan ditaruh paling atas,
+hal terakhir yang dibaca si beo sebelum menulis.
+
+73
+00:03:23,210 --> 00:03:25,470
+Kenapa tidak di bawah, di sebelah aturan?
+
+74
+00:03:25,520 --> 00:03:28,580
+Teks yang tidak berubah bisa
+dipakai ulang dengan murah.
+
+75
+00:03:28,630 --> 00:03:32,460
+Kalau bagian bawah diubah, semua
+yang di atasnya harus diproses lagi.
+
+76
+00:03:32,590 --> 00:03:35,550
+Saat hitungannya berubah,
+papan lama bisa kamu cabut,
+
+77
+00:03:35,600 --> 00:03:38,590
+tapi kartu di atasnya
+mungkin harus diproses lagi.
+
+78
+00:03:39,070 --> 00:03:41,890
+Atau tambahkan yang baru di atas,
+lengkap dengan jamnya.
+
+79
+00:03:41,940 --> 00:03:44,110
+Tapi papan lama akan menumpuk.
+
+80
+00:03:44,360 --> 00:03:46,440
+Hitungan cuma salah satu jenis memo.
+
+81
+00:03:46,490 --> 00:03:50,520
+Penulisnya mencoba lima, pada model
+yang jauh lebih kuat, Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+Jumlah panggilan sejauh ini.
+
+83
+00:03:52,280 --> 00:03:55,090
+Waktu setiap catatan dibuat. Daftar tugas.
+
+84
+00:03:55,140 --> 00:03:56,470
+Pesan error lebih lengkap.
+
+85
+00:03:56,520 --> 00:03:58,780
+Dan info tentang komputer
+tempat dia bekerja.
+
+86
+00:03:58,830 --> 00:04:00,930
+Tiap memo punya tugas kecilnya sendiri.
+
+87
+00:04:00,980 --> 00:04:03,570
+Lima percobaan dengan memo,
+lima tanpa memo.
+
+88
+00:04:03,620 --> 00:04:04,590
+Untuk hitungannya:
+
+89
+00:04:04,640 --> 00:04:07,540
+coba satu sumber, dan kalau
+mati, pakai cadangannya.
+
+90
+00:04:07,590 --> 00:04:10,890
+Untuk waktunya: baca dua catatan,
+pilih yang lebih baru.
+
+91
+00:04:10,940 --> 00:04:13,760
+Cuma satu dari kelimanya yang
+menaikkan skor. Yang mana?
+
+92
+00:04:13,810 --> 00:04:14,940
+Coba tebak.
+
+93
+00:04:17,660 --> 00:04:20,480
+Ternyata waktunya. Dengan
+memo itu, lima dari lima.
+
+94
+00:04:20,530 --> 00:04:22,590
+Tanpa itu, tiga dari lima.
+
+95
+00:04:22,640 --> 00:04:26,210
+Tanpa memo itu, tak ada apa pun di meja
+yang bilang kapan catatannya dibuat.
+
+96
+00:04:26,260 --> 00:04:28,890
+Berpikir lebih keras tak bisa
+menemukan yang tidak ada.
+
+97
+00:04:28,940 --> 00:04:30,450
+Dan tiga itu cuma keberuntungan.
+
+98
+00:04:30,500 --> 00:04:34,900
+Saat disuruh memberi jawaban, model memilih
+catatan kedua, di kelima percobaan.
+
+99
+00:04:34,950 --> 00:04:36,790
+Tiga kali, pilihan itu benar.
+
+100
+00:04:37,010 --> 00:04:40,650
+Dan hitungan panggilan? Lima dari
+lima, dengan atau tanpa memonya.
+
+101
+00:04:40,700 --> 00:04:43,720
+Sumber pertama mati,
+jadi model memakai cadangannya.
+
+102
+00:04:43,770 --> 00:04:45,570
+Hampir tidak ada yang perlu dihitung.
+
+103
+00:04:45,620 --> 00:04:49,040
+Pesan error lengkap dan info komputer
+tak punya ruang untuk membantu.
+
+104
+00:04:49,090 --> 00:04:52,490
+Tanpa keduanya, model sudah
+dapat lima dari lima.
+
+105
+00:04:53,600 --> 00:04:55,810
+Di tugas lebih panjang,
+hitungan bisa membantu.
+
+106
+00:04:55,860 --> 00:04:59,330
+Dalam studi tahun 2025, agen pencari
+web diberi tahu panggilan yang terpakai
+
+107
+00:04:59,380 --> 00:05:01,900
+dan yang tersisa,
+plus saran cara memakainya.
+
+108
+00:05:01,950 --> 00:05:04,900
+Skornya naik sedikit, di ketiga model.
+
+109
+00:05:05,290 --> 00:05:06,890
+Sekarang, daftar tugasnya.
+
+110
+00:05:06,940 --> 00:05:09,130
+Tugasnya: buat empat file.
+
+111
+00:05:09,180 --> 00:05:12,870
+Perintahnya: setiap file
+harus berisi persis labelnya.
+
+112
+00:05:12,920 --> 00:05:16,700
+Dengan daftar itu, nol dari
+lima. Tanpa daftar, satu.
+
+113
+00:05:16,750 --> 00:05:19,280
+Tesnya mau label saja,
+tidak ada yang lain.
+
+114
+00:05:19,330 --> 00:05:20,750
+Model mengartikannya lain:
+
+115
+00:05:20,800 --> 00:05:22,450
+labelnya harus ada di dalamnya.
+
+116
+00:05:22,500 --> 00:05:24,680
+Jadi dia biasanya menambahkan teks lain.
+
+117
+00:05:24,730 --> 00:05:27,350
+Di satu percobaan, perintah
+itu dia taruh di daftarnya,
+
+118
+00:05:27,400 --> 00:05:29,640
+dia periksa teksnya sendiri,
+lalu dia centang.
+
+119
+00:05:29,690 --> 00:05:32,360
+Tapi si beo yang menulis daftarnya,
+dia juga yang centang.
+
+120
+00:05:32,410 --> 00:05:34,420
+Jadi tak ada lagi yang
+memeriksa tafsirannya.
+
+121
+00:05:34,470 --> 00:05:38,810
+Tugas kecil ini, masing-masing lima percobaan,
+tidak membuktikan sebuah memo tak berguna.
+
+122
+00:05:38,860 --> 00:05:41,430
+Tapi bersama tes telepon tadi,
+hasilnya mengisyaratkan:
+
+123
+00:05:41,480 --> 00:05:44,540
+memo membantu saat membawa sesuatu
+yang tidak bisa dilihat model,
+
+124
+00:05:44,590 --> 00:05:46,470
+atau yang harus dia hitung sendiri.
+
+125
+00:05:46,660 --> 00:05:50,030
+Tiga peringatan. Pertama,
+papannya harus benar.
+
+126
+00:05:50,080 --> 00:05:52,800
+Satu angka salah bisa mengubah
+langkah model berikutnya.
+
+127
+00:05:52,850 --> 00:05:55,690
+Jadi biarkan kode yang mengurus
+angka, kapan pun bisa.
+
+128
+00:05:55,740 --> 00:05:58,150
+Kedua, papan tidak bisa
+menghentikan apa pun.
+
+129
+00:05:58,200 --> 00:06:00,030
+Kalau tiga panggilan itu batas mutlak,
+
+130
+00:06:00,080 --> 00:06:03,820
+bengkel sendiri harus memeriksa
+catatan, dan menolak yang keempat.
+
+131
+00:06:04,820 --> 00:06:07,680
+Ketiga, papan hanya mencakup
+apa yang sudah kamu rencanakan.
+
+132
+00:06:07,730 --> 00:06:10,520
+Di satu percobaan dengan papan,
+model kecil itu juga menulis:
+
+133
+00:06:10,570 --> 00:06:12,780
+alat pencari web tidak dipakai.
+
+134
+00:06:12,830 --> 00:06:16,390
+Padahal alat itu sudah dipakai empat kali,
+dan keempat catatannya ada di situ.
+
+135
+00:06:16,440 --> 00:06:18,380
+Tidak ada yang menghitung pencariannya.
+
+136
+00:06:18,430 --> 00:06:19,760
+Dan simpan catatannya.
+
+137
+00:06:19,810 --> 00:06:22,740
+Papan tak bisa memberi tahu apa
+yang terjadi di panggilan dua.
+
+138
+00:06:22,860 --> 00:06:24,450
+Ayo tata mejanya sekali lagi.
+
+139
+00:06:24,500 --> 00:06:26,810
+Aturan, catatan, pertanyaanmu.
+
+140
+00:06:26,860 --> 00:06:29,380
+Semuanya terlihat,
+tapi belum ada yang dihitung.
+
+141
+00:06:29,430 --> 00:06:33,080
+Jadi bengkel menghitung, dengan kode,
+lalu menaruh papan kecil di atas.
+
+142
+00:06:33,130 --> 00:06:36,080
+Si beo bisa memakai angka itu,
+tanpa menghitung lagi.
+
+143
+00:06:36,130 --> 00:06:39,560
+Catatannya tetap ada,
+dan bengkel tetap menjaga batasnya.
+
+144
+00:06:39,830 --> 00:06:41,510
+Satu pertanyaan untuk kamu bawa.
+
+145
+00:06:41,560 --> 00:06:44,500
+Ada tiga panggilan,
+tapi penghitungnya melewatkan satu.
+
+146
+00:06:44,550 --> 00:06:46,850
+Papannya bilang: dua dari tiga.
+
+147
+00:06:46,900 --> 00:06:49,040
+Apa langkah agen berikutnya, kira-kira?
+
+148
+00:06:49,090 --> 00:06:50,780
+Dan apa yang bisa menghentikannya?
+
+149
+00:06:53,670 --> 00:06:55,770
+Di video berikutnya, mejanya penuh.
+
+150
+00:06:55,820 --> 00:06:59,680
+Apa yang kita simpan, apa yang kita
+ringkas, dan apa yang kita buang?

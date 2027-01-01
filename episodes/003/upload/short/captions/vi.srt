@@ -1,0 +1,63 @@
+1
+00:00:00,125 --> 00:00:04,785
+Một nhóm có thật nâng được điểm trong
+một kỳ thi khó mà không đổi model.
+
+2
+00:00:05,055 --> 00:00:06,845
+Con vẹt này là model.
+
+3
+00:00:07,015 --> 00:00:09,615
+Agent của họ tự làm việc trên máy tính.
+
+4
+00:00:09,665 --> 00:00:14,595
+Họ cho nó thi một đề công khai có tám mươi
+chín việc, từ sửa chương trình tới sinh học.
+
+5
+00:00:14,815 --> 00:00:17,905
+Điểm lần đầu là năm mươi
+hai phẩy tám phần trăm.
+
+6
+00:00:18,155 --> 00:00:22,585
+Có lúc nó đọc lại bài của chính
+mình, thấy có vẻ ổn, rồi dừng.
+
+7
+00:00:22,855 --> 00:00:25,695
+Nhưng đọc lại bài của mình
+không phải là chạy thử.
+
+8
+00:00:26,115 --> 00:00:28,305
+Căn xưởng là phần mềm bình thường.
+
+9
+00:00:28,475 --> 00:00:33,335
+Khi con vẹt nói đã xong, căn xưởng
+chặn nó lại, nhắc nó chạy thử.
+
+10
+00:00:34,005 --> 00:00:38,645
+Sau vài vòng sửa, vẫn con
+vẹt đó thi lại đúng đề đó.
+
+11
+00:00:38,695 --> 00:00:40,805
+Sáu mươi sáu phẩy năm phần trăm.
+
+12
+00:00:41,270 --> 00:00:46,500
+LangChain là một công ty, tự thử Agent của
+mình, và cải tiến nó trên đúng một đề thi.
+
+13
+00:00:46,920 --> 00:00:48,460
+Không ai thay đổi con vẹt.
+
+14
+00:00:48,510 --> 00:00:50,830
+Họ thay đổi nơi nó làm việc.

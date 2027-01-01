@@ -1,0 +1,656 @@
+1
+00:00:00,000 --> 00:00:04,570
+En esta lección, descubrimos por qué un
+modelo listo puede fallar en el trabajo real.
+
+2
+00:00:04,620 --> 00:00:09,270
+Primero le damos una tarea pequeña y vemos
+desaparecer un buen arreglo de la noche a la mañana.
+
+3
+00:00:09,320 --> 00:00:11,810
+Luego buscamos las
+páginas que le faltaban.
+
+4
+00:00:11,860 --> 00:00:13,760
+Después, una prueba real:
+
+5
+00:00:13,810 --> 00:00:16,500
+un modelo y tres montones de papel.
+
+6
+00:00:16,550 --> 00:00:18,700
+No necesitas saber programar.
+
+7
+00:00:19,090 --> 00:00:22,750
+Imagina a un ingeniero muy bueno en
+el primer día de un empleo nuevo.
+
+8
+00:00:22,800 --> 00:00:25,490
+Años de experiencia y una mesa vacía.
+
+9
+00:00:25,540 --> 00:00:27,180
+Sabe escribir software.
+
+10
+00:00:27,230 --> 00:00:28,880
+No conoce esta empresa:
+
+11
+00:00:28,930 --> 00:00:32,140
+dónde están las cosas,
+qué reglas hay y por qué.
+
+12
+00:00:32,240 --> 00:00:33,870
+Este loro es el modelo.
+
+13
+00:00:33,920 --> 00:00:36,710
+En pruebas estándar,
+puede sacar muy buena nota.
+
+14
+00:00:36,760 --> 00:00:40,140
+Pero el trabajo real depende de
+cosas que solo tu empresa sabe.
+
+15
+00:00:40,190 --> 00:00:43,110
+Ahí, hasta los modelos
+potentes decepcionan a menudo.
+
+16
+00:00:43,190 --> 00:00:44,920
+La mesa es su contexto:
+
+17
+00:00:44,970 --> 00:00:46,850
+todo lo que puede ver ahora mismo.
+
+18
+00:00:46,900 --> 00:00:49,890
+Dos tarjetas: una lista de
+herramientas y una tarea.
+
+19
+00:00:49,940 --> 00:00:51,670
+Nada sobre la empresa.
+
+20
+00:00:52,050 --> 00:00:53,800
+Esta historia es inventada.
+
+21
+00:00:53,850 --> 00:00:56,350
+La idea viene del libro
+en que se basa la serie:
+
+22
+00:00:56,400 --> 00:00:59,250
+AI Agents in Depth, de Bojie Li.
+
+23
+00:00:59,300 --> 00:01:01,580
+La tarea dice: corrige este bug.
+
+24
+00:01:01,630 --> 00:01:03,750
+Un bug es un error en el software.
+
+25
+00:01:03,800 --> 00:01:06,980
+Aquí, una tienda en línea cobra
+ocho dólares por el envío.
+
+26
+00:01:07,030 --> 00:01:08,540
+Deberían ser cinco.
+
+27
+00:01:08,590 --> 00:01:10,790
+Los archivos de la empresa están afuera.
+
+28
+00:01:10,840 --> 00:01:12,280
+El loro no puede abrirlos.
+
+29
+00:01:12,330 --> 00:01:16,890
+Solo puede escribir una solicitud, y una
+herramienta pone el texto de un archivo en la mesa.
+
+30
+00:01:16,940 --> 00:01:18,920
+El loro encuentra un archivo de ajustes.
+
+31
+00:01:18,970 --> 00:01:20,300
+Envío: ocho.
+
+32
+00:01:20,350 --> 00:01:22,990
+Pide cambiar el ocho por un cinco.
+
+33
+00:01:23,790 --> 00:01:28,100
+Una prueba rápida. La tienda ahora
+dice cinco dólares. Un buen arreglo.
+
+34
+00:01:29,170 --> 00:01:32,080
+A la mañana siguiente, la tienda
+vuelve a cobrar ocho dólares.
+
+35
+00:01:32,130 --> 00:01:34,380
+Y ninguna persona tocó el archivo.
+
+36
+00:01:34,590 --> 00:01:36,600
+Entonces, ¿qué pasó? Una pista.
+
+37
+00:01:36,650 --> 00:01:40,570
+El archivo se guardó por última vez a las
+dos de la mañana, cuando todos dormían.
+
+38
+00:01:40,620 --> 00:01:41,750
+Adivina.
+
+39
+00:01:44,440 --> 00:01:45,700
+Lo hizo un programa.
+
+40
+00:01:45,750 --> 00:01:48,110
+Cada noche, el programa
+reescribe este archivo
+
+41
+00:01:48,160 --> 00:01:50,760
+a partir de un archivo maestro
+guardado en otro sitio.
+
+42
+00:01:50,810 --> 00:01:52,320
+El loro arregló la copia.
+
+43
+00:01:52,370 --> 00:01:54,410
+El maestro seguía diciendo ocho.
+
+44
+00:01:54,460 --> 00:01:56,220
+El modelo podía hacer el trabajo.
+
+45
+00:01:56,270 --> 00:01:58,190
+En su mesa faltaba una nota:
+
+46
+00:01:58,240 --> 00:02:01,180
+no edites este archivo, cambia el maestro.
+
+47
+00:02:01,230 --> 00:02:03,540
+Hace un minuto,
+tú tampoco tenías esa nota.
+
+48
+00:02:03,590 --> 00:02:05,420
+Eso no te hizo menos inteligente.
+
+49
+00:02:05,470 --> 00:02:09,570
+Con esa nota en la mesa, el mismo modelo
+puede encontrar el lugar correcto.
+
+50
+00:02:11,020 --> 00:02:14,340
+Un modelo con mesa y
+herramientas se llama agente.
+
+51
+00:02:14,390 --> 00:02:18,340
+Para una tarea como la nuestra,
+suele necesitar tres tipos de páginas.
+
+52
+00:02:18,610 --> 00:02:20,720
+Uno: cómo está construido el proyecto.
+
+53
+00:02:20,770 --> 00:02:25,170
+Dónde están las cosas, qué archivo es el
+maestro y cómo escribe código este equipo.
+
+54
+00:02:25,220 --> 00:02:29,080
+Sin eso, el código puede ser correcto
+y aun así no encajar en el proyecto.
+
+55
+00:02:29,400 --> 00:02:31,360
+Dos: cómo trabaja el equipo.
+
+56
+00:02:31,410 --> 00:02:34,450
+Quién revisa cada cambio y
+qué hay que probar primero.
+
+57
+00:02:34,500 --> 00:02:35,230
+Sin eso,
+
+58
+00:02:35,280 --> 00:02:40,110
+el agente puede meter un cambio sin probar
+directo en la versión que todos comparten.
+
+59
+00:02:40,850 --> 00:02:43,270
+Tres: dónde se ejecuta el proyecto.
+
+60
+00:02:43,320 --> 00:02:46,560
+Cómo entrar al sistema de pruebas,
+una copia de práctica del real,
+
+61
+00:02:46,610 --> 00:02:48,940
+y cómo manejar sus contraseñas.
+
+62
+00:02:48,990 --> 00:02:51,470
+Sin eso, un arreglo puede
+servir en una computadora
+
+63
+00:02:51,520 --> 00:02:55,210
+y fallar en la siguiente, porque
+están configuradas de forma distinta.
+
+64
+00:02:55,260 --> 00:02:57,250
+A la mesa solo llega una descripción.
+
+65
+00:02:57,300 --> 00:02:59,990
+El sistema en sí se queda afuera.
+
+66
+00:03:00,040 --> 00:03:02,310
+Elegir qué va en la mesa, ordenarlo
+
+67
+00:03:02,360 --> 00:03:04,690
+y mantenerlo al día tiene un nombre:
+
+68
+00:03:04,740 --> 00:03:06,400
+context engineering.
+
+69
+00:03:07,430 --> 00:03:09,290
+¿Cuánto importa la mesa?
+
+70
+00:03:09,340 --> 00:03:13,940
+En marzo de 2026, unos investigadores
+publicaron una prueba con un banco ficticio.
+
+71
+00:03:13,990 --> 00:03:16,000
+El modelo trabaja en atención al cliente.
+
+72
+00:03:16,050 --> 00:03:19,610
+Por ejemplo, un cliente perdió una
+cartera llena de tarjetas bancarias.
+
+73
+00:03:19,660 --> 00:03:23,960
+Son 97 tareas, hechas de modo que hagan
+falta los documentos del propio banco.
+
+74
+00:03:24,010 --> 00:03:26,050
+El banco tiene unos setecientos.
+
+75
+00:03:26,100 --> 00:03:28,790
+El modelo es GPT 5.2.
+
+76
+00:03:28,840 --> 00:03:30,830
+Primero, no recibe ningún documento.
+
+77
+00:03:30,880 --> 00:03:33,580
+Completa cerca del uno
+por ciento de las tareas.
+
+78
+00:03:33,650 --> 00:03:36,480
+Luego, los setecientos
+van a la mesa de una vez.
+
+79
+00:03:36,530 --> 00:03:37,950
+Cerca del doce por ciento.
+
+80
+00:03:38,070 --> 00:03:42,290
+Las páginas correctas también estaban en ese
+montón, enterradas bajo cientos de otras.
+
+81
+00:03:42,340 --> 00:03:46,350
+Después, solo las páginas que cada tarea
+necesita, elegidas por los investigadores.
+
+82
+00:03:46,400 --> 00:03:48,080
+Cerca del 33 por ciento.
+
+83
+00:03:48,940 --> 00:03:50,860
+El mismo modelo. Las mismas tareas.
+
+84
+00:03:50,910 --> 00:03:52,370
+Solo cambió la mesa.
+
+85
+00:03:52,420 --> 00:03:55,800
+En esta prueba, dar las páginas
+correctas superó a darlas todas.
+
+86
+00:03:56,730 --> 00:03:57,950
+Hubo una cuarta prueba.
+
+87
+00:03:58,000 --> 00:04:00,410
+El modelo debía buscar las
+páginas por su cuenta.
+
+88
+00:04:00,460 --> 00:04:01,750
+Cerca de una cuarta parte.
+
+89
+00:04:02,830 --> 00:04:05,570
+Probaron siete modelos, viejos y nuevos.
+
+90
+00:04:05,620 --> 00:04:09,420
+A todos les fue mejor al recibir las
+páginas correctas que al buscarlas.
+
+91
+00:04:09,470 --> 00:04:12,310
+Pero los dos más viejos
+quedaron bajos de todos modos.
+
+92
+00:04:12,360 --> 00:04:14,160
+En trabajos así, dice el libro,
+
+93
+00:04:14,210 --> 00:04:18,720
+un modelo lo bastante bueno con las páginas
+correctas puede superar a uno más potente sin ellas.
+
+94
+00:04:18,960 --> 00:04:20,960
+Pero ¿de dónde salen
+las páginas correctas?
+
+95
+00:04:21,010 --> 00:04:23,200
+En muchos equipos, nadie las escribió.
+
+96
+00:04:23,250 --> 00:04:26,070
+El porqué de una decisión está
+en la memoria de una persona.
+
+97
+00:04:26,120 --> 00:04:29,170
+Una regla nueva se mencionó
+una vez, en un chat privado.
+
+98
+00:04:29,220 --> 00:04:32,070
+El código muestra qué hizo
+el equipo, pero no por qué.
+
+99
+00:04:32,120 --> 00:04:35,140
+Los colegas nuevos chocan con
+ese muro. Los agentes también.
+
+100
+00:04:35,200 --> 00:04:36,480
+Linux es diferente.
+
+101
+00:04:36,530 --> 00:04:40,740
+Este software funciona en todo, desde
+aparatos pequeños hasta supercomputadoras.
+
+102
+00:04:40,790 --> 00:04:44,410
+Sus desarrolladores debaten los cambios
+en público, en listas de correo.
+
+103
+00:04:44,460 --> 00:04:45,820
+Si un cambio parece raro,
+
+104
+00:04:45,870 --> 00:04:48,650
+alguien nuevo puede seguirlo
+hasta el debate que hay detrás.
+
+105
+00:04:48,700 --> 00:04:51,090
+Un agente puede usar ese mismo registro.
+
+106
+00:04:51,700 --> 00:04:54,520
+Las personas y los modelos
+dependen del contexto.
+
+107
+00:04:54,570 --> 00:04:57,050
+Una persona puede volver y
+preguntarle a un colega.
+
+108
+00:04:57,100 --> 00:04:59,910
+Lo que un modelo puede leer
+depende de lo que anotó el equipo
+
+109
+00:04:59,960 --> 00:05:02,090
+y de lo que llega a su mesa.
+
+110
+00:05:02,140 --> 00:05:06,380
+Así que el buen trabajo de los agentes empieza
+con gente que pone las cosas por escrito.
+
+111
+00:05:06,630 --> 00:05:09,230
+La mesa también se llena
+durante el trabajo.
+
+112
+00:05:09,280 --> 00:05:10,470
+Entran tarjetas azules:
+
+113
+00:05:10,520 --> 00:05:13,350
+tu mensaje y cada resultado
+de una herramienta.
+
+114
+00:05:13,400 --> 00:05:15,340
+Las naranjas las escribió el modelo:
+
+115
+00:05:15,390 --> 00:05:17,210
+solicitudes y respuestas.
+
+116
+00:05:17,260 --> 00:05:21,240
+El siguiente paso depende de toda la
+fila, no solo de la última tarjeta.
+
+117
+00:05:21,290 --> 00:05:24,620
+Entre dos pasos, el modelo
+en sí no guarda nada.
+
+118
+00:05:24,670 --> 00:05:28,940
+Cada vez, el software común que lo rodea
+tiene que volver a preparar la mesa.
+
+119
+00:05:28,990 --> 00:05:31,400
+Ese software puede
+acortar tarjetas viejas.
+
+120
+00:05:31,450 --> 00:05:35,280
+Pero no debe quitar en silencio una
+que el siguiente paso necesite.
+
+121
+00:05:36,000 --> 00:05:39,740
+Dos advertencias. Primera,
+las páginas correctas no son magia.
+
+122
+00:05:39,790 --> 00:05:44,180
+Incluso con ellas, GPT 5.2
+falló la mayoría de las tareas.
+
+123
+00:05:44,980 --> 00:05:46,430
+El modelo también importa.
+
+124
+00:05:46,480 --> 00:05:50,820
+En agosto, los mejores modelos nuevos
+lo hacían mucho mejor que GPT 5.2
+
+125
+00:05:50,870 --> 00:05:52,890
+cuando todos tenían que buscar.
+
+126
+00:05:54,880 --> 00:05:56,330
+Así que ambos cuentan.
+
+127
+00:05:57,390 --> 00:06:00,310
+Pero ni un modelo más
+nuevo conoce tu empresa.
+
+128
+00:06:00,360 --> 00:06:03,370
+Segunda, el ingeniero nuevo
+es solo una comparación.
+
+129
+00:06:03,420 --> 00:06:04,910
+Ahí no hay ninguna persona.
+
+130
+00:06:04,960 --> 00:06:07,630
+Una persona va conociendo
+la empresa semana a semana.
+
+131
+00:06:07,680 --> 00:06:10,190
+El modelo no cambia por hacer tu trabajo.
+
+132
+00:06:10,240 --> 00:06:14,000
+Si mañana no están las páginas,
+tu empresa vuelve a ser nueva para él.
+
+133
+00:06:14,240 --> 00:06:15,630
+Volvamos a la primera mesa.
+
+134
+00:06:15,680 --> 00:06:19,280
+Un modelo listo, una tarea
+corta y nada sobre la empresa.
+
+135
+00:06:19,330 --> 00:06:22,190
+Arregla la copia, y el error vuelve.
+
+136
+00:06:22,240 --> 00:06:26,810
+Ahora añade cómo está construido el proyecto,
+cómo trabaja el equipo y dónde se ejecuta.
+
+137
+00:06:26,860 --> 00:06:29,360
+Las páginas correctas,
+no todas las páginas.
+
+138
+00:06:29,410 --> 00:06:30,240
+El mismo loro.
+
+139
+00:06:30,290 --> 00:06:33,910
+Esta vez puede encontrar el maestro,
+y el arreglo se queda.
+
+140
+00:06:33,990 --> 00:06:37,870
+Así que, antes de pedir un
+modelo más listo, mira la mesa.
+
+141
+00:06:38,100 --> 00:06:39,700
+Te dejo una pregunta.
+
+142
+00:06:39,750 --> 00:06:41,460
+Tu asistente escribe un correo amable
+
+143
+00:06:41,510 --> 00:06:44,780
+y ofrece un descuento que tu
+empresa eliminó el mes pasado.
+
+144
+00:06:44,830 --> 00:06:47,100
+¿El problema es el modelo o la mesa?
+
+145
+00:06:47,150 --> 00:06:48,800
+¿Cómo lo averiguarías?
+
+146
+00:06:51,690 --> 00:06:56,530
+La próxima vez veremos qué recibe realmente
+el modelo cada vez que preguntamos.

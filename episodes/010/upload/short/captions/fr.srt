@@ -1,0 +1,92 @@
+1
+00:00:00,170 --> 00:00:02,620
+On regarde un vrai modèle
+se tromper de nombre,
+
+2
+00:00:02,670 --> 00:00:05,240
+avec toutes les fiches juste devant lui.
+
+3
+00:00:05,460 --> 00:00:06,590
+Il a une règle :
+
+4
+00:00:06,640 --> 00:00:09,650
+ne jamais appeler la même
+entreprise plus de trois fois.
+
+5
+00:00:11,920 --> 00:00:14,690
+Puis tu demandes : tu peux
+les appeler encore une fois ?
+
+6
+00:00:14,770 --> 00:00:16,270
+La réponse devrait être non.
+
+7
+00:00:16,320 --> 00:00:18,240
+Les trois appels sont épuisés.
+
+8
+00:00:18,460 --> 00:00:22,280
+Les réponses sont vraies : elles viennent
+d'une toute petite version de Qwen 3.
+
+9
+00:00:22,550 --> 00:00:24,860
+Avant de répondre,
+il réfléchit avec des mots.
+
+10
+00:00:24,910 --> 00:00:26,250
+Et dans un essai, il écrit :
+
+11
+00:00:26,300 --> 00:00:28,910
+j'ai utilisé la fonction
+d'appel téléphonique une fois.
+
+12
+00:00:28,990 --> 00:00:32,160
+Une fois. Avec trois fiches
+numérotées sur le bureau.
+
+13
+00:00:32,630 --> 00:00:35,900
+Tout voir, ce n'est pas la
+même chose qu'avoir compté.
+
+14
+00:00:35,980 --> 00:00:38,160
+Alors, ne faisons pas
+compter le perroquet.
+
+15
+00:00:38,230 --> 00:00:41,520
+On lui donne un petit tableau,
+tenu à jour par du simple code.
+
+16
+00:00:41,640 --> 00:00:45,330
+Appels à Xfinity : trois
+sur trois. Limite atteinte.
+
+17
+00:00:45,650 --> 00:00:49,270
+Même petit modèle, mêmes fiches,
+maintenant avec le tableau.
+
+18
+00:00:50,140 --> 00:00:51,690
+Les trois essais l'ont dit :
+
+19
+00:00:51,740 --> 00:00:53,790
+trois appels, limite atteinte.
+
+20
+00:00:54,260 --> 00:00:57,040
+Ça montre ce qui peut arriver,
+pas à quelle fréquence.

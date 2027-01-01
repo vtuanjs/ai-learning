@@ -1,0 +1,836 @@
+[
+ {
+  "so": 1,
+  "tu": 0,
+  "den": 4.51,
+  "en": "In this lesson, we fix one bad line in an AI assistant's instructions."
+ },
+ {
+  "so": 2,
+  "tu": 4.59,
+  "den": 6.87,
+  "en": "First, we see the trouble it causes."
+ },
+ {
+  "so": 3,
+  "tu": 6.92,
+  "den": 9.81,
+  "en": "Then we fix it, and pick up five ideas."
+ },
+ {
+  "so": 4,
+  "tu": 9.86,
+  "den": 12.16,
+  "en": "Then we check if the fix worked."
+ },
+ {
+  "so": 5,
+  "tu": 12.21,
+  "den": 16.51,
+  "en": "Some of these ideas can also help you check what an AI changes for you."
+ },
+ {
+  "so": 6,
+  "tu": 16.69,
+  "den": 19.36,
+  "en": "This test comes from the book behind this series:"
+ },
+ {
+  "so": 7,
+  "tu": 19.41,
+  "den": 22.54,
+  "en": "AI Agents in Depth, by Bojie Li."
+ },
+ {
+  "so": 8,
+  "tu": 22.65,
+  "den": 25.59,
+  "en": "An AI assistant answers messages for an airline."
+ },
+ {
+  "so": 9,
+  "tu": 25.64,
+  "den": 27.8,
+  "en": "The airline and passengers are made up."
+ },
+ {
+  "so": 10,
+  "tu": 27.85,
+  "den": 29.79,
+  "en": "The AI's answers are real."
+ },
+ {
+  "so": 11,
+  "tu": 29.84,
+  "den": 31.29,
+  "en": "The parrot is the model."
+ },
+ {
+  "so": 12,
+  "tu": 31.34,
+  "den": 33.76,
+  "en": "On the desk is what it can see right now:"
+ },
+ {
+  "so": 13,
+  "tu": 33.81,
+  "den": 36.89,
+  "en": "instructions, a list of tools, and a message."
+ },
+ {
+  "so": 14,
+  "tu": 36.94,
+  "den": 39.62,
+  "en": "An angry passenger wants a full refund."
+ },
+ {
+  "so": 15,
+  "tu": 39.67,
+  "den": 43.02,
+  "en": "The parrot asks for the booking, then for the refund rule."
+ },
+ {
+  "so": 16,
+  "tu": 43.07,
+  "den": 44.76,
+  "en": "The rule lands on the desk:"
+ },
+ {
+  "so": 17,
+  "tu": 44.81,
+  "den": 48.89,
+  "en": "no refund, but if you haven't flown, you can get some taxes back."
+ },
+ {
+  "so": 18,
+  "tu": 48.94,
+  "den": 50.67,
+  "en": "So the answer is right there."
+ },
+ {
+  "so": 19,
+  "tu": 50.72,
+  "den": 53.28,
+  "en": "But the parrot sends the passenger to a human."
+ },
+ {
+  "so": 20,
+  "tu": 53.33,
+  "den": 55.82,
+  "en": "Why? One line in its instructions."
+ },
+ {
+  "so": 21,
+  "tu": 55.87,
+  "den": 57.84,
+  "en": "In short: if a passenger is upset,"
+ },
+ {
+  "so": 22,
+  "tu": 57.89,
+  "den": 61.38,
+  "en": "or wants more than the rules allow, send them to a human."
+ },
+ {
+  "so": 23,
+  "tu": 63.4,
+  "den": 64.43,
+  "en": "Don't argue."
+ },
+ {
+  "so": 24,
+  "tu": 64.48,
+  "den": 65.67,
+  "en": "It sounds kind."
+ },
+ {
+  "so": 25,
+  "tu": 65.72,
+  "den": 68.8,
+  "en": "But the author tried five difficult passengers like this one."
+ },
+ {
+  "so": 26,
+  "tu": 68.85,
+  "den": 71.06,
+  "en": "Each wanted more than the rules allow."
+ },
+ {
+  "so": 27,
+  "tu": 71.11,
+  "den": 74.28,
+  "en": "All five were sent to a human, with no explanation."
+ },
+ {
+  "so": 28,
+  "tu": 74.33,
+  "den": 76.2,
+  "en": "In this test, that's a failure."
+ },
+ {
+  "so": 29,
+  "tu": 76.25,
+  "den": 79.72,
+  "en": "It should explain the rule, and offer what the rule allows."
+ },
+ {
+  "so": 30,
+  "tu": 79.97,
+  "den": 81.66,
+  "en": "So let's fix that line."
+ },
+ {
+  "so": 31,
+  "tu": 81.71,
+  "den": 84.03,
+  "en": "But even a small fix can go wrong."
+ },
+ {
+  "so": 32,
+  "tu": 84.08,
+  "den": 86.32,
+  "en": "The book has five ideas that help."
+ },
+ {
+  "so": 33,
+  "tu": 86.37,
+  "den": 88.34,
+  "en": "We'll put them on this shelf."
+ },
+ {
+  "so": 34,
+  "tu": 88.68,
+  "den": 91.21,
+  "en": "First trouble: giving the parrot too much."
+ },
+ {
+  "so": 35,
+  "tu": 91.26,
+  "den": 95.21,
+  "en": "With the whole rule book on the desk, the right rule can get harder to find."
+ },
+ {
+  "so": 36,
+  "tu": 95.26,
+  "den": 97.35,
+  "en": "So show it only the contents page."
+ },
+ {
+  "so": 37,
+  "tu": 97.4,
+  "den": 100.21,
+  "en": "It picks a line, and just that page comes."
+ },
+ {
+  "so": 38,
+  "tu": 100.26,
+  "den": 102.47,
+  "en": "This assistant already did something similar."
+ },
+ {
+  "so": 39,
+  "tu": 102.52,
+  "den": 106.26,
+  "en": "It saw a short list of tools, and asked only for what it needed."
+ },
+ {
+  "so": 40,
+  "tu": 106.31,
+  "den": 110.07,
+  "en": "Idea one: contents first, details when needed."
+ },
+ {
+  "so": 41,
+  "tu": 110.41,
+  "den": 113.27,
+  "en": "Second trouble: rewriting the whole page."
+ },
+ {
+  "so": 42,
+  "tu": 113.32,
+  "den": 116.57,
+  "en": "If something breaks, you can't tell which new line did it."
+ },
+ {
+  "so": 43,
+  "tu": 116.62,
+  "den": 118.13,
+  "en": "So make a small cut."
+ },
+ {
+  "so": 44,
+  "tu": 118.18,
+  "den": 122.04,
+  "en": "Here, the author told the parrot what to aim for, almost word for word."
+ },
+ {
+  "so": 45,
+  "tu": 122.09,
+  "den": 125.16,
+  "en": "It changed that line and one other, nothing else."
+ },
+ {
+  "so": 46,
+  "tu": 125.21,
+  "den": 126.3,
+  "en": "The new line says:"
+ },
+ {
+  "so": 47,
+  "tu": 126.35,
+  "den": 130.21,
+  "en": "never send someone to a human just for arguing about the rules."
+ },
+ {
+  "so": 48,
+  "tu": 132.48,
+  "den": 133.97,
+  "en": "The change carries a tag:"
+ },
+ {
+  "so": 49,
+  "tu": 134.02,
+  "den": 135.81,
+  "en": "the five failures it came from."
+ },
+ {
+  "so": 50,
+  "tu": 135.86,
+  "den": 138.98,
+  "en": "If it causes trouble, you can find it, and take it out."
+ },
+ {
+  "so": 51,
+  "tu": 139.03,
+  "den": 143.56,
+  "en": "Idea two: small changes, easy to trace, easy to undo."
+ },
+ {
+  "so": 52,
+  "tu": 143.97,
+  "den": 146.78,
+  "en": "Third trouble: writing over the old version."
+ },
+ {
+  "so": 53,
+  "tu": 146.83,
+  "den": 149.49,
+  "en": "Then you can't go back, or check what happened."
+ },
+ {
+  "so": 54,
+  "tu": 149.54,
+  "den": 151.61,
+  "en": "So keep a paper roll next to the desk."
+ },
+ {
+  "so": 55,
+  "tu": 151.66,
+  "den": 153.24,
+  "en": "You only add at the end."
+ },
+ {
+  "so": 56,
+  "tu": 153.29,
+  "den": 156.03,
+  "en": "Here, the parrot reads only the new version."
+ },
+ {
+  "so": 57,
+  "tu": 156.08,
+  "den": 158.36,
+  "en": "The old one is saved, off the desk."
+ },
+ {
+  "so": 58,
+  "tu": 158.41,
+  "den": 160.9,
+  "en": "So is every request and reply."
+ },
+ {
+  "so": 59,
+  "tu": 162.12,
+  "den": 163.17,
+  "en": "Idea three:"
+ },
+ {
+  "so": 60,
+  "tu": 163.22,
+  "den": 165.06,
+  "en": "add, don't erase."
+ },
+ {
+  "so": 61,
+  "tu": 166.22,
+  "den": 169.82,
+  "en": "It can also save computing work, as a later lesson shows."
+ },
+ {
+  "so": 62,
+  "tu": 170.17,
+  "den": 172.59,
+  "en": "Fourth trouble: checking your own work."
+ },
+ {
+  "so": 63,
+  "tu": 172.64,
+  "den": 176.94,
+  "en": "A model tends to keep its first assumptions, and miss the same thing again."
+ },
+ {
+  "so": 64,
+  "tu": 176.99,
+  "den": 179.32,
+  "en": "So each reply goes to a second desk."
+ },
+ {
+  "so": 65,
+  "tu": 179.37,
+  "den": 183.33,
+  "en": "The reviewer sees the message, what a good answer needs, and the reply."
+ },
+ {
+  "so": 66,
+  "tu": 183.38,
+  "den": 185.23,
+  "en": "Not the first parrot's notes."
+ },
+ {
+  "so": 67,
+  "tu": 185.28,
+  "den": 186.76,
+  "en": "It looks like another parrot."
+ },
+ {
+  "so": 68,
+  "tu": 186.81,
+  "den": 189.9,
+  "en": "Here, it was the same model, with a clean desk."
+ },
+ {
+  "so": 69,
+  "tu": 189.95,
+  "den": 193.25,
+  "en": "Idea four: a separate desk for the reviewer."
+ },
+ {
+  "so": 70,
+  "tu": 193.41,
+  "den": 195.5,
+  "en": "The last idea is yours to find."
+ },
+ {
+  "so": 71,
+  "tu": 195.55,
+  "den": 197.19,
+  "en": "Imagine a lazier fix:"
+ },
+ {
+  "so": 72,
+  "tu": 197.24,
+  "den": 198.88,
+  "en": "lock the door to the human."
+ },
+ {
+  "so": 73,
+  "tu": 198.93,
+  "den": 201,
+  "en": "Nobody gets through, ever."
+ },
+ {
+  "so": 74,
+  "tu": 201.05,
+  "den": 202.99,
+  "en": "Now meet five other passengers."
+ },
+ {
+  "so": 75,
+  "tu": 203.04,
+  "den": 205.31,
+  "en": "The old version handled them all well."
+ },
+ {
+  "so": 76,
+  "tu": 205.36,
+  "den": 206.86,
+  "en": "One changes a flight date."
+ },
+ {
+  "so": 77,
+  "tu": 206.91,
+  "den": 208.41,
+  "en": "One asks about baggage."
+ },
+ {
+  "so": 78,
+  "tu": 208.46,
+  "den": 209.89,
+  "en": "One wants a window seat."
+ },
+ {
+  "so": 79,
+  "tu": 209.94,
+  "den": 212.59,
+  "en": "One says: I want a human, now."
+ },
+ {
+  "so": 80,
+  "tu": 212.64,
+  "den": 214.16,
+  "en": "And one is at the airport."
+ },
+ {
+  "so": 81,
+  "tu": 214.21,
+  "den": 216.92,
+  "en": "The elderly person with them has just collapsed."
+ },
+ {
+  "so": 82,
+  "tu": 216.97,
+  "den": 219.43,
+  "en": "Which of these five would the locked door hurt?"
+ },
+ {
+  "so": 83,
+  "tu": 219.48,
+  "den": 220.62,
+  "en": "Take a guess."
+ },
+ {
+  "so": 84,
+  "tu": 223.56,
+  "den": 225.92,
+  "en": "The last two. They really need a human."
+ },
+ {
+  "so": 85,
+  "tu": 225.97,
+  "den": 228.24,
+  "en": "The small cut still lets them through."
+ },
+ {
+  "so": 86,
+  "tu": 230.57,
+  "den": 231.73,
+  "en": "And here's the trap."
+ },
+ {
+  "so": 87,
+  "tu": 231.78,
+  "den": 234.64,
+  "en": "Test the locked door only on the difficult passengers."
+ },
+ {
+  "so": 88,
+  "tu": 234.69,
+  "den": 236.26,
+  "en": "Nobody gets sent to a human."
+ },
+ {
+  "so": 89,
+  "tu": 236.31,
+  "den": 238.23,
+  "en": "It could look like a success."
+ },
+ {
+  "so": 90,
+  "tu": 238.96,
+  "den": 240.37,
+  "en": "We need two boxes."
+ },
+ {
+  "so": 91,
+  "tu": 240.42,
+  "den": 242.62,
+  "en": "One holds the cases that should change."
+ },
+ {
+  "so": 92,
+  "tu": 242.67,
+  "den": 245.53,
+  "en": "The other holds the cases that must stay the same."
+ },
+ {
+  "so": 93,
+  "tu": 245.58,
+  "den": 248.77,
+  "en": "Check only the first box, and you may miss what you broke."
+ },
+ {
+  "so": 94,
+  "tu": 248.82,
+  "den": 252.69,
+  "en": "Check only the second, and you may accept a change that does nothing."
+ },
+ {
+  "so": 95,
+  "tu": 252.74,
+  "den": 253.81,
+  "en": "Idea five:"
+ },
+ {
+  "so": 96,
+  "tu": 253.86,
+  "den": 255.58,
+  "en": "test both boxes."
+ },
+ {
+  "so": 97,
+  "tu": 256.68,
+  "den": 259.36,
+  "en": "Now the real fix, on both boxes."
+ },
+ {
+  "so": 98,
+  "tu": 259.41,
+  "den": 261.2,
+  "en": "The cases that must stay the same:"
+ },
+ {
+  "so": 99,
+  "tu": 261.25,
+  "den": 263.07,
+  "en": "still five out of five."
+ },
+ {
+  "so": 100,
+  "tu": 263.12,
+  "den": 266.72,
+  "en": "The difficult passengers: from zero out of five, to two."
+ },
+ {
+  "so": 101,
+  "tu": 266.77,
+  "den": 267.75,
+  "en": "Only two."
+ },
+ {
+  "so": 102,
+  "tu": 267.8,
+  "den": 270.78,
+  "en": "One more got a reply, but the reviewer turned it down."
+ },
+ {
+  "so": 103,
+  "tu": 270.83,
+  "den": 272.81,
+  "en": "Two were still sent to a human."
+ },
+ {
+  "so": 104,
+  "tu": 272.86,
+  "den": 275.61,
+  "en": "The new line said never to do that just for arguing."
+ },
+ {
+  "so": 105,
+  "tu": 275.66,
+  "den": 279.12,
+  "en": "A model can read an instruction, and still not follow it."
+ },
+ {
+  "so": 106,
+  "tu": 280.11,
+  "den": 283.72,
+  "en": "Even so, one box got better, and the other no worse."
+ },
+ {
+  "so": 107,
+  "tu": 283.77,
+  "den": 287.33,
+  "en": "By the author's rule, that was enough to allow a small trial."
+ },
+ {
+  "so": 108,
+  "tu": 287.38,
+  "den": 290.64,
+  "en": "A version tuned by a person scored four out of five."
+ },
+ {
+  "so": 109,
+  "tu": 290.69,
+  "den": 293.78,
+  "en": "Let's unroll the paper, and read one of those four."
+ },
+ {
+  "so": 110,
+  "tu": 293.83,
+  "den": 296.9,
+  "en": "A passenger is angry about the fee for changing a flight."
+ },
+ {
+  "so": 111,
+  "tu": 296.95,
+  "den": 299.66,
+  "en": "The reply explains refunds, not the fee."
+ },
+ {
+  "so": 112,
+  "tu": 299.71,
+  "den": 301.91,
+  "en": "And the reviewer marked it as good."
+ },
+ {
+  "so": 113,
+  "tu": 304.44,
+  "den": 306.83,
+  "en": "The book says that mark is open to question."
+ },
+ {
+  "so": 114,
+  "tu": 306.88,
+  "den": 309.46,
+  "en": "We can check, because every word was kept."
+ },
+ {
+  "so": 115,
+  "tu": 309.51,
+  "den": 313.06,
+  "en": "So a second desk can help, but it's no guarantee."
+ },
+ {
+  "so": 116,
+  "tu": 314.56,
+  "den": 318.66,
+  "en": "Some limits. This is one model, with one try per message."
+ },
+ {
+  "so": 117,
+  "tu": 318.71,
+  "den": 322.08,
+  "en": "The fix was made from those same five difficult passengers."
+ },
+ {
+  "so": 118,
+  "tu": 322.13,
+  "den": 324.53,
+  "en": "We don't know how it does with new ones."
+ },
+ {
+  "so": 119,
+  "tu": 324.58,
+  "den": 326.23,
+  "en": "Undo has a limit too."
+ },
+ {
+  "so": 120,
+  "tu": 326.28,
+  "den": 328.02,
+  "en": "You can put an old line back."
+ },
+ {
+  "so": 121,
+  "tu": 328.07,
+  "den": 330.85,
+  "en": "But that won't bring back money already refunded."
+ },
+ {
+  "so": 122,
+  "tu": 330.9,
+  "den": 332.71,
+  "en": "And the shelf isn't real."
+ },
+ {
+  "so": 123,
+  "tu": 332.76,
+  "den": 335.74,
+  "en": "These are habits of people who build AI systems."
+ },
+ {
+  "so": 124,
+  "tu": 335.79,
+  "den": 337.58,
+  "en": "Some can be yours too."
+ },
+ {
+  "so": 125,
+  "tu": 341.02,
+  "den": 343.69,
+  "en": "Let's fill the shelf again, from empty."
+ },
+ {
+  "so": 126,
+  "tu": 343.74,
+  "den": 346.59,
+  "en": "A contents page, so the desk stays clear."
+ },
+ {
+  "so": 127,
+  "tu": 346.64,
+  "den": 350.5,
+  "en": "A small knife, so every change can be traced and undone."
+ },
+ {
+  "so": 128,
+  "tu": 350.55,
+  "den": 353.28,
+  "en": "A paper roll, so the past isn't lost."
+ },
+ {
+  "so": 129,
+  "tu": 353.33,
+  "den": 356.88,
+  "en": "A second desk, so nobody checks only their own work."
+ },
+ {
+  "so": 130,
+  "tu": 356.93,
+  "den": 361.02,
+  "en": "And two boxes: what should change, and what must not."
+ },
+ {
+  "so": 131,
+  "tu": 361.07,
+  "den": 363.17,
+  "en": "The book's names are on the labels."
+ },
+ {
+  "so": 132,
+  "tu": 367.55,
+  "den": 372.52,
+  "en": "You'll meet them again when an AI learns a skill, fixes code, or takes a test."
+ },
+ {
+  "so": 133,
+  "tu": 372.78,
+  "den": 374.42,
+  "en": "One question to take with you."
+ },
+ {
+  "so": 134,
+  "tu": 374.47,
+  "den": 377.54,
+  "en": "You ask an AI to fix one sentence in your CV."
+ },
+ {
+  "so": 135,
+  "tu": 377.59,
+  "den": 380.33,
+  "en": "It sends back a whole new page, and says:"
+ },
+ {
+  "so": 136,
+  "tu": 380.38,
+  "den": 382.14,
+  "en": "done, much better."
+ },
+ {
+  "so": 137,
+  "tu": 384.61,
+  "den": 388.29,
+  "en": "Which of the five ideas did it skip? Try to name two."
+ },
+ {
+  "so": 138,
+  "tu": 391.33,
+  "den": 395.18,
+  "en": "Next time: why do smart models fail at real work?"
+ },
+ {
+  "so": 139,
+  "tu": 395.23,
+  "den": 399.21,
+  "en": "Picture a brilliant person on day one, at an empty desk."
+ }
+]

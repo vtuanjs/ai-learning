@@ -1,0 +1,81 @@
+1
+00:00:00,190 --> 00:00:03,470
+En esta prueba, dar las páginas
+correctas superó a darlas todas.
+
+2
+00:00:03,590 --> 00:00:08,140
+En marzo de 2026, unos investigadores
+publicaron una prueba con un banco ficticio.
+
+3
+00:00:08,190 --> 00:00:12,490
+Son 97 tareas, hechas de modo que hagan
+falta los documentos del propio banco.
+
+4
+00:00:12,540 --> 00:00:14,570
+El banco tiene unos setecientos.
+
+5
+00:00:14,620 --> 00:00:17,310
+El modelo es GPT 5.2.
+
+6
+00:00:17,360 --> 00:00:19,350
+Primero, no recibe ningún documento.
+
+7
+00:00:19,400 --> 00:00:21,920
+Completa cerca del uno
+por ciento de las tareas.
+
+8
+00:00:21,970 --> 00:00:24,800
+Luego, los setecientos
+van a la mesa de una vez.
+
+9
+00:00:24,850 --> 00:00:26,140
+Cerca del doce por ciento.
+
+10
+00:00:26,190 --> 00:00:30,300
+Las páginas correctas también estaban en ese
+montón, enterradas bajo cientos de otras.
+
+11
+00:00:30,350 --> 00:00:34,360
+Después, solo las páginas que cada tarea
+necesita, elegidas por los investigadores.
+
+12
+00:00:34,410 --> 00:00:35,990
+Cerca del 33 por ciento.
+
+13
+00:00:36,110 --> 00:00:40,400
+Incluso con ellas, GPT 5.2
+falló la mayoría de las tareas.
+
+14
+00:00:40,470 --> 00:00:42,390
+El mismo modelo. Las mismas tareas.
+
+15
+00:00:42,440 --> 00:00:44,100
+Solo cambió la mesa.
+
+16
+00:00:44,150 --> 00:00:45,535
+El modelo también importa.
+
+17
+00:00:45,585 --> 00:00:48,405
+Pero ni un modelo más
+nuevo conoce tu empresa.
+
+18
+00:00:48,455 --> 00:00:52,235
+Así que, antes de pedir un
+modelo más listo, mira la mesa.

@@ -1,0 +1,63 @@
+1
+00:00:00,125 --> 00:00:04,785
+Un equipo real sube su nota en un
+examen difícil, sin cambiar de modelo.
+
+2
+00:00:05,055 --> 00:00:06,845
+Este loro es el modelo.
+
+3
+00:00:07,015 --> 00:00:09,615
+Su agente trabaja por sí solo
+en una computadora.
+
+4
+00:00:09,665 --> 00:00:14,595
+Le pusieron un examen público de 89 tareas,
+desde arreglar programas hasta biología.
+
+5
+00:00:14,815 --> 00:00:17,905
+La primera nota fue de 52,8 %.
+
+6
+00:00:18,155 --> 00:00:22,585
+A veces, leía su propio trabajo,
+decidía que se veía bien y paraba.
+
+7
+00:00:22,855 --> 00:00:25,695
+Pero leer tu propio
+trabajo no es probarlo.
+
+8
+00:00:26,115 --> 00:00:28,305
+El taller es software común.
+
+9
+00:00:28,475 --> 00:00:33,335
+Cuando el loro dice que terminó, el taller
+lo detiene y le recuerda hacer pruebas.
+
+10
+00:00:34,005 --> 00:00:38,645
+Tras varias rondas de arreglos, el mismo
+loro volvió a hacer el mismo examen.
+
+11
+00:00:38,695 --> 00:00:40,805
+66,5 %.
+
+12
+00:00:41,270 --> 00:00:46,500
+LangChain es una sola empresa, que prueba su
+propio agente y lo mejora con un solo examen.
+
+13
+00:00:46,920 --> 00:00:48,460
+Nadie cambió al loro.
+
+14
+00:00:48,510 --> 00:00:50,830
+Cambiaron el lugar donde trabaja.

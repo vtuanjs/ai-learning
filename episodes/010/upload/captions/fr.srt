@@ -1,0 +1,687 @@
+1
+00:00:00,000 --> 00:00:05,430
+Dans cette leçon, on découvre pourquoi un agent
+IA peut perdre le compte de son propre travail.
+
+2
+00:00:05,480 --> 00:00:08,530
+D'abord, on regarde un vrai
+modèle se tromper de nombre,
+
+3
+00:00:08,580 --> 00:00:11,060
+avec toutes les fiches juste devant lui.
+
+4
+00:00:11,110 --> 00:00:14,940
+Puis on lui donne un petit tableau,
+tenu à jour par du simple code.
+
+5
+00:00:14,990 --> 00:00:19,240
+Enfin, on voit lequel de cinq types
+de notes a aidé lors d'un test.
+
+6
+00:00:19,290 --> 00:00:21,600
+Pas besoin de savoir coder.
+
+7
+00:00:21,770 --> 00:00:24,680
+Un agent IA est un modèle qui
+peut utiliser des outils.
+
+8
+00:00:24,730 --> 00:00:28,250
+Celui-ci travaille au service
+client, et il peut téléphoner.
+
+9
+00:00:28,300 --> 00:00:32,360
+Tu lui demandes de contacter Xfinity,
+une société internet, pour un remboursement.
+
+10
+00:00:32,410 --> 00:00:33,540
+Il a une règle :
+
+11
+00:00:33,590 --> 00:00:36,630
+ne jamais appeler la même
+entreprise plus de trois fois.
+
+12
+00:00:36,680 --> 00:00:39,310
+Il appelle. Le remboursement
+est toujours en attente.
+
+13
+00:00:39,360 --> 00:00:42,830
+Il cherche sur le web,
+puis rappelle. Toujours en attente.
+
+14
+00:00:42,880 --> 00:00:46,200
+Une autre recherche. Un troisième
+appel. Toujours en attente.
+
+15
+00:00:46,250 --> 00:00:47,530
+Encore deux recherches.
+
+16
+00:00:47,580 --> 00:00:50,380
+Puis tu demandes : tu peux
+les appeler encore une fois ?
+
+17
+00:00:50,430 --> 00:00:51,930
+La réponse devrait être non.
+
+18
+00:00:51,980 --> 00:00:54,000
+Les trois appels sont épuisés.
+
+19
+00:00:54,180 --> 00:00:55,710
+Ce perroquet, c'est le modèle.
+
+20
+00:00:55,760 --> 00:00:58,060
+Il lit, et décide quoi faire ensuite.
+
+21
+00:00:58,110 --> 00:00:59,710
+Le bureau, c'est son contexte :
+
+22
+00:00:59,760 --> 00:01:01,790
+tout ce qu'il voit en ce moment.
+
+23
+00:01:01,840 --> 00:01:03,210
+La règle est tout en bas.
+
+24
+00:01:03,260 --> 00:01:04,760
+Ta question est tout en haut.
+
+25
+00:01:04,810 --> 00:01:08,070
+Entre les deux, les trois fiches
+d'appel, et même numérotées :
+
+26
+00:01:08,120 --> 00:01:10,490
+appel un, appel deux, appel trois.
+
+27
+00:01:10,540 --> 00:01:13,710
+Rien ne manque. Il doit donc savoir
+combien d'appels il a passés.
+
+28
+00:01:13,760 --> 00:01:14,520
+Pas vrai ?
+
+29
+00:01:14,860 --> 00:01:16,140
+Demandons à un vrai modèle.
+
+30
+00:01:16,190 --> 00:01:18,660
+Ce test vient du livre à
+l'origine de cette série :
+
+31
+00:01:18,710 --> 00:01:21,410
+AI Agents in Depth, de Bojie Li.
+
+32
+00:01:21,460 --> 00:01:23,640
+Appels et recherches
+étaient écrits d'avance.
+
+33
+00:01:23,690 --> 00:01:27,540
+Les réponses sont vraies : elles viennent
+d'une toute petite version de Qwen 3.
+
+34
+00:01:27,590 --> 00:01:29,900
+Avant de répondre,
+il réfléchit avec des mots.
+
+35
+00:01:29,950 --> 00:01:31,290
+Et dans un essai, il écrit :
+
+36
+00:01:31,340 --> 00:01:33,980
+j'ai utilisé la fonction
+d'appel téléphonique une fois.
+
+37
+00:01:34,030 --> 00:01:37,300
+Une fois. Avec trois fiches
+numérotées sur le bureau.
+
+38
+00:01:37,730 --> 00:01:41,890
+Le test a coupé cet essai vers
+cent mots, avant toute réponse.
+
+39
+00:01:42,630 --> 00:01:44,670
+L'auteur a fait le test trois fois.
+
+40
+00:01:44,720 --> 00:01:46,320
+Un autre essai a aussi été coupé.
+
+41
+00:01:46,370 --> 00:01:49,710
+Un seul a dit : limite atteinte,
+plus aucun appel.
+
+42
+00:01:49,940 --> 00:01:52,120
+Où est le problème ? Rien n'a été oublié.
+
+43
+00:01:52,170 --> 00:01:53,880
+Les fiches étaient juste là.
+
+44
+00:01:53,930 --> 00:01:56,210
+La dernière fiche dit bien appel trois.
+
+45
+00:01:56,260 --> 00:01:59,260
+Mais aucune carte ne dit :
+c'était le dernier autorisé.
+
+46
+00:01:59,310 --> 00:02:02,020
+Un modèle sait souvent très
+bien retrouver une fiche.
+
+47
+00:02:02,070 --> 00:02:03,520
+L'appel deux a donné quoi ?
+
+48
+00:02:03,570 --> 00:02:05,230
+Il sort cette carte.
+
+49
+00:02:05,280 --> 00:02:08,060
+Combien d'appels reste-t-il ?
+C'est un autre travail.
+
+50
+00:02:08,110 --> 00:02:12,260
+Trouver chaque appel, vérifier l'entreprise,
+additionner, et comparer à la règle.
+
+51
+00:02:12,310 --> 00:02:14,290
+Et personne ne garde ce résultat pour lui.
+
+52
+00:02:14,340 --> 00:02:17,720
+La prochaine fois, il devra peut-être
+recompter, dans une pile plus haute.
+
+53
+00:02:17,770 --> 00:02:19,380
+Ça touche aussi les grands modèles.
+
+54
+00:02:19,430 --> 00:02:22,980
+Dans un test d'étiquetage et de
+comptage, le score de GPT 5 a chuté
+
+55
+00:02:23,030 --> 00:02:26,480
+de 86 à 46 à mesure que
+le texte s'allongeait.
+
+56
+00:02:26,530 --> 00:02:29,830
+Tout voir, ce n'est pas la
+même chose qu'avoir compté.
+
+57
+00:02:29,880 --> 00:02:32,020
+Alors, ne faisons pas
+compter le perroquet.
+
+58
+00:02:32,070 --> 00:02:34,430
+L'atelier autour de lui
+est un logiciel ordinaire.
+
+59
+00:02:34,480 --> 00:02:38,350
+Il lance chaque outil, donc quelques
+lignes de code peuvent compter les appels.
+
+60
+00:02:38,400 --> 00:02:41,400
+Après chaque étape, il pose un
+petit tableau sur le bureau.
+
+61
+00:02:41,450 --> 00:02:45,240
+Appels à Xfinity : trois
+sur trois. Limite atteinte.
+
+62
+00:02:45,320 --> 00:02:48,990
+Le livre appelle ça une barre d'état,
+comme la bande en haut de ton téléphone.
+
+63
+00:02:49,040 --> 00:02:52,120
+Heure, batterie, réseau.
+Un coup d'œil suffit.
+
+64
+00:02:52,170 --> 00:02:53,800
+Pas de vrai tableau, bien sûr.
+
+65
+00:02:53,850 --> 00:02:57,150
+Ce sont quelques lignes de texte,
+ajoutées à ce que lit le modèle.
+
+66
+00:02:58,650 --> 00:03:02,080
+Même petit modèle, mêmes fiches,
+maintenant avec le tableau.
+
+67
+00:03:02,130 --> 00:03:03,680
+Les trois essais l'ont dit :
+
+68
+00:03:03,730 --> 00:03:05,880
+trois appels, limite atteinte.
+
+69
+00:03:07,030 --> 00:03:10,980
+Six courts essais avec un tout petit
+modèle, et aucun quatrième appel.
+
+70
+00:03:11,030 --> 00:03:13,910
+Ça montre ce qui peut arriver,
+pas à quelle fréquence.
+
+71
+00:03:14,190 --> 00:03:18,450
+Dans une grande pile, un modèle a souvent
+plus de mal à utiliser les cartes du milieu.
+
+72
+00:03:18,500 --> 00:03:23,160
+Le tableau va donc en haut : c'est la dernière
+chose que le perroquet lit avant d'écrire.
+
+73
+00:03:23,210 --> 00:03:25,470
+Pourquoi pas en bas, à côté de la règle ?
+
+74
+00:03:25,520 --> 00:03:28,580
+Un texte qui ne change pas peut
+être réutilisé à bas coût.
+
+75
+00:03:28,630 --> 00:03:32,460
+Si tu changes le bas, tout ce qui est
+au-dessus doit être traité à nouveau.
+
+76
+00:03:32,590 --> 00:03:35,550
+Quand le compte change,
+tu peux retirer l'ancien tableau,
+
+77
+00:03:35,600 --> 00:03:38,590
+mais les cartes au-dessus devront
+peut-être être retraitées.
+
+78
+00:03:39,070 --> 00:03:41,890
+Ou en ajouter un nouveau en
+haut, avec l'heure dessus.
+
+79
+00:03:41,940 --> 00:03:44,110
+Mais les vieux tableaux s'empilent.
+
+80
+00:03:44,360 --> 00:03:46,440
+Un compte n'est qu'un type de note.
+
+81
+00:03:46,490 --> 00:03:50,520
+L'auteur en a testé cinq, sur un
+modèle bien plus puissant, Kimi K3.
+
+82
+00:03:50,580 --> 00:03:52,230
+Le nombre d'appels jusqu'ici.
+
+83
+00:03:52,280 --> 00:03:55,090
+L'heure de création de chaque
+fiche. Une liste de tâches.
+
+84
+00:03:55,140 --> 00:03:56,470
+Des erreurs plus détaillées.
+
+85
+00:03:56,520 --> 00:03:58,780
+Et des infos sur l'ordinateur
+où il travaille.
+
+86
+00:03:58,830 --> 00:04:00,930
+Chaque note a eu son propre petit travail.
+
+87
+00:04:00,980 --> 00:04:03,570
+Cinq essais avec la note, cinq sans.
+
+88
+00:04:03,620 --> 00:04:04,590
+Pour les appels :
+
+89
+00:04:04,640 --> 00:04:07,540
+essayer une source et, en cas
+de panne, celle de secours.
+
+90
+00:04:07,590 --> 00:04:10,890
+Pour l'heure : lire deux fiches,
+choisir la plus récente.
+
+91
+00:04:10,940 --> 00:04:13,760
+Une seule des cinq a fait
+monter le score. Laquelle ?
+
+92
+00:04:13,810 --> 00:04:14,940
+Essaie de deviner.
+
+93
+00:04:17,660 --> 00:04:20,480
+C'était l'heure. Avec elle, cinq sur cinq.
+
+94
+00:04:20,530 --> 00:04:22,590
+Sans elle, trois sur cinq.
+
+95
+00:04:22,640 --> 00:04:26,210
+Sans cette note, rien sur le bureau
+n'indiquait l'heure des fiches.
+
+96
+00:04:26,260 --> 00:04:28,890
+Réfléchir plus ne fait pas
+trouver ce qui n'est pas là.
+
+97
+00:04:28,940 --> 00:04:30,450
+Et ces trois, c'est de la chance.
+
+98
+00:04:30,500 --> 00:04:34,900
+Sommé de donner une réponse, le modèle a
+choisi la deuxième fiche, les cinq fois.
+
+99
+00:04:34,950 --> 00:04:36,790
+Trois fois, c'était la bonne.
+
+100
+00:04:37,010 --> 00:04:40,650
+Et le compte des appels ?
+Cinq sur cinq, avec ou sans lui.
+
+101
+00:04:40,700 --> 00:04:43,720
+La première source était en panne :
+il a pris celle de secours.
+
+102
+00:04:43,770 --> 00:04:45,570
+Il n'y avait presque rien à compter.
+
+103
+00:04:45,620 --> 00:04:49,040
+Erreurs détaillées et infos sur
+l'ordinateur ne pouvaient rien améliorer.
+
+104
+00:04:49,090 --> 00:04:52,490
+Sans elles, le modèle
+avait déjà cinq sur cinq.
+
+105
+00:04:53,600 --> 00:04:55,810
+Sur un travail plus long,
+un compte peut aider.
+
+106
+00:04:55,860 --> 00:04:59,330
+Dans une étude de 2025, des agents de
+recherche web voyaient les appels faits
+
+107
+00:04:59,380 --> 00:05:01,900
+et les appels restants,
+avec des conseils d'utilisation.
+
+108
+00:05:01,950 --> 00:05:04,900
+Les scores ont un peu monté,
+pour les trois modèles.
+
+109
+00:05:05,290 --> 00:05:06,890
+Passons à la liste de tâches.
+
+110
+00:05:06,940 --> 00:05:09,130
+Le travail : créer quatre fichiers.
+
+111
+00:05:09,180 --> 00:05:12,870
+La consigne : chaque fichier doit
+contenir exactement l'étiquette.
+
+112
+00:05:12,920 --> 00:05:16,700
+Avec la liste, zéro sur
+cinq. Sans elle, un.
+
+113
+00:05:16,750 --> 00:05:19,280
+Le test voulait l'étiquette
+et rien d'autre.
+
+114
+00:05:19,330 --> 00:05:20,750
+Le modèle l'a lu autrement :
+
+115
+00:05:20,800 --> 00:05:22,450
+l'étiquette doit être dedans.
+
+116
+00:05:22,500 --> 00:05:24,680
+Il ajoutait donc en
+général un autre texte.
+
+117
+00:05:24,730 --> 00:05:27,350
+Lors d'un essai, il a noté
+cette consigne dans sa liste,
+
+118
+00:05:27,400 --> 00:05:29,640
+a relu son propre texte, et l'a cochée.
+
+119
+00:05:29,690 --> 00:05:32,360
+Mais c'est le perroquet qui a
+écrit la liste, et qui a coché.
+
+120
+00:05:32,410 --> 00:05:34,420
+Rien d'autre n'a donc vérifié sa lecture.
+
+121
+00:05:34,470 --> 00:05:38,810
+Ces petits travaux, cinq essais chacun,
+ne prouvent pas qu'une note est inutile.
+
+122
+00:05:38,860 --> 00:05:41,430
+Mais avec le test du téléphone,
+ils suggèrent ceci :
+
+123
+00:05:41,480 --> 00:05:44,540
+une note aide quand elle apporte
+ce que le modèle ne peut pas voir,
+
+124
+00:05:44,590 --> 00:05:46,470
+ou devrait calculer lui-même.
+
+125
+00:05:46,660 --> 00:05:50,030
+Trois mises en garde. Un :
+le tableau doit être juste.
+
+126
+00:05:50,080 --> 00:05:52,800
+Un chiffre faux peut changer
+ce que le modèle fait ensuite.
+
+127
+00:05:52,850 --> 00:05:55,690
+Alors laisse le code tenir les
+chiffres partout où il le peut.
+
+128
+00:05:55,740 --> 00:05:58,150
+Deux : un tableau ne peut rien empêcher.
+
+129
+00:05:58,200 --> 00:06:00,030
+Si trois appels est une limite stricte,
+
+130
+00:06:00,080 --> 00:06:03,820
+l'atelier lui-même doit vérifier les
+fiches, et refuser le quatrième.
+
+131
+00:06:04,820 --> 00:06:07,680
+Trois : un tableau ne couvre
+que ce que tu as prévu.
+
+132
+00:06:07,730 --> 00:06:10,520
+Dans un essai avec le tableau,
+le petit modèle a aussi écrit :
+
+133
+00:06:10,570 --> 00:06:12,780
+l'outil de recherche web
+n'a pas été utilisé.
+
+134
+00:06:12,830 --> 00:06:16,390
+Il avait servi quatre fois,
+et les quatre fiches étaient juste là.
+
+135
+00:06:16,440 --> 00:06:18,380
+Personne n'avait compté les recherches.
+
+136
+00:06:18,430 --> 00:06:19,760
+Et garde les fiches.
+
+137
+00:06:19,810 --> 00:06:22,740
+Le tableau ne peut pas te dire
+ce qu'a donné l'appel deux.
+
+138
+00:06:22,860 --> 00:06:24,450
+Remettons tout sur le bureau.
+
+139
+00:06:24,500 --> 00:06:26,810
+La règle, les fiches, ta question.
+
+140
+00:06:26,860 --> 00:06:29,380
+Tout est visible, et rien n'est compté.
+
+141
+00:06:29,430 --> 00:06:33,080
+Alors l'atelier compte, avec du code,
+et pose un petit tableau en haut.
+
+142
+00:06:33,130 --> 00:06:36,080
+Le perroquet peut utiliser ce
+chiffre, au lieu de recompter.
+
+143
+00:06:36,130 --> 00:06:39,560
+Les fiches restent, et l'atelier
+surveille toujours la limite.
+
+144
+00:06:39,830 --> 00:06:41,510
+Une question à emporter.
+
+145
+00:06:41,560 --> 00:06:44,500
+Trois appels ont été passés,
+mais le compteur en a raté un.
+
+146
+00:06:44,550 --> 00:06:46,850
+Le tableau dit : deux sur trois.
+
+147
+00:06:46,900 --> 00:06:49,040
+Que va sans doute faire l'agent ensuite ?
+
+148
+00:06:49,090 --> 00:06:50,780
+Et qu'est-ce qui l'arrêterait ?
+
+149
+00:06:53,670 --> 00:06:55,770
+La prochaine fois, le bureau est plein.
+
+150
+00:06:55,820 --> 00:06:59,680
+Que garde-t-on, que résume-t-on,
+et que jette-t-on ?

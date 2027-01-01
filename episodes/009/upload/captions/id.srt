@@ -1,0 +1,756 @@
+1
+00:00:00,000 --> 00:00:04,890
+Di pelajaran ini, kita mengajari agen
+AI keterampilan baru, tanpa melatihnya.
+
+2
+00:00:04,940 --> 00:00:07,310
+Pertama, kita lihat apa itu keterampilan:
+
+3
+00:00:07,360 --> 00:00:09,110
+sebuah buku catatan di rak.
+
+4
+00:00:09,160 --> 00:00:13,840
+Lalu kita lihat agen sungguhan memakainya
+untuk mengubah makalah riset menjadi slide.
+
+5
+00:00:13,920 --> 00:00:16,120
+Setelah itu, kita ajukan dua pertanyaan.
+
+6
+00:00:16,170 --> 00:00:19,390
+Apakah agennya membuka buku itu?
+Dan apakah itu membantu?
+
+7
+00:00:19,440 --> 00:00:21,730
+Di akhir, kamu tahu harus
+menulis apa di bukumu.
+
+8
+00:00:21,780 --> 00:00:23,230
+Tidak perlu coding.
+
+9
+00:00:23,550 --> 00:00:25,060
+Burung beo ini adalah modelnya.
+
+10
+00:00:25,110 --> 00:00:27,480
+Dia membaca, lalu memutuskan
+langkah berikutnya.
+
+11
+00:00:27,530 --> 00:00:29,130
+Meja adalah konteksnya:
+
+12
+00:00:29,180 --> 00:00:31,340
+semua yang bisa dia lihat saat ini.
+
+13
+00:00:31,390 --> 00:00:32,180
+Tugas hari ini:
+
+14
+00:00:32,230 --> 00:00:35,600
+membaca makalah riset,
+lalu menjadikannya satu set slide.
+
+15
+00:00:35,650 --> 00:00:37,890
+Slide yang bagus butuh
+banyak aturan kecil:
+
+16
+00:00:37,940 --> 00:00:42,000
+font mana yang aman, di mana grafik
+ditaruh, apa yang dicek di akhir.
+
+17
+00:00:42,050 --> 00:00:44,550
+Kita bisa menaruh satu
+manual slide utuh di meja.
+
+18
+00:00:44,600 --> 00:00:47,540
+Tapi agen ini juga
+mengurus refund dan kode.
+
+19
+00:00:47,590 --> 00:00:49,810
+Jadi dua manual lagi mendarat di situ.
+
+20
+00:00:49,860 --> 00:00:52,350
+Lalu ada yang minta satu refund kecil.
+
+21
+00:00:52,400 --> 00:00:54,360
+Dua manual lainnya cuma mengganggu.
+
+22
+00:00:54,410 --> 00:00:58,620
+Dan di meja yang penuh, model bisa
+melewatkan satu baris yang penting.
+
+23
+00:00:59,490 --> 00:01:01,680
+Jadi, kita pindahkan manualnya ke rak.
+
+24
+00:01:01,730 --> 00:01:03,640
+Masing-masing jadi buku catatan.
+
+25
+00:01:03,690 --> 00:01:05,410
+Si beo tidak bisa melihat raknya.
+
+26
+00:01:05,460 --> 00:01:07,110
+Jadi satu hal tetap di meja:
+
+27
+00:01:07,160 --> 00:01:08,970
+daftar sampulnya.
+
+28
+00:01:09,020 --> 00:01:12,880
+Tiap sampul punya nama, dan satu-dua
+baris yang bilang kapan bukunya dipakai.
+
+29
+00:01:12,930 --> 00:01:16,540
+Kalau tugas cocok dengan satu
+sampul, si beo minta buku itu.
+
+30
+00:01:16,590 --> 00:01:18,540
+Atau kamu bisa menyebut namanya langsung.
+
+31
+00:01:18,590 --> 00:01:21,230
+Lalu bengkel, software
+di sekeliling si beo,
+
+32
+00:01:21,280 --> 00:01:23,330
+menaruh halaman-halaman utama di meja.
+
+33
+00:01:23,380 --> 00:01:25,770
+Halaman itu bisa merujuk
+ke panduan lebih dalam.
+
+34
+00:01:25,820 --> 00:01:28,910
+Si beo hanya memintanya kalau
+tugas ini membutuhkannya.
+
+35
+00:01:28,960 --> 00:01:32,000
+Sampul, lalu halaman utama,
+lalu panduan lebih dalam.
+
+36
+00:01:32,050 --> 00:01:34,230
+Ini disebut progressive disclosure:
+
+37
+00:01:34,280 --> 00:01:37,350
+lihat sedikit, dan buka lebih
+banyak hanya saat perlu.
+
+38
+00:01:37,400 --> 00:01:40,360
+Buku catatan seperti ini
+disebut agent skill.
+
+39
+00:01:40,410 --> 00:01:43,000
+Si beo tidak berubah.
+Tak ada yang melatihnya.
+
+40
+00:01:43,050 --> 00:01:45,100
+Keterampilannya ada di buku itu.
+
+41
+00:01:45,840 --> 00:01:48,890
+Sekarang percobaan nyata,
+dari buku yang mendasari seri ini:
+
+42
+00:01:48,940 --> 00:01:51,520
+AI Agents in Depth, karya Bojie Li.
+
+43
+00:01:51,570 --> 00:01:53,610
+Modelnya Kimi K3.
+
+44
+00:01:53,660 --> 00:01:54,790
+Kartu tugasnya bilang:
+
+45
+00:01:54,840 --> 00:01:57,300
+buat 10 sampai 15 slide dari makalah ini.
+
+46
+00:01:57,350 --> 00:02:00,770
+Pakai buku catatan slide,
+dan panduannya untuk membuat slide baru.
+
+47
+00:02:00,820 --> 00:02:02,560
+Sampulnya sekitar empat puluh kata.
+
+48
+00:02:02,610 --> 00:02:05,210
+Halaman utamanya, lebih dari tiga ribu.
+
+49
+00:02:05,260 --> 00:02:07,570
+Permintaan pertama si
+beo membuka buku itu.
+
+50
+00:02:07,620 --> 00:02:09,560
+Halaman utamanya mendarat di meja.
+
+51
+00:02:09,610 --> 00:02:11,430
+Halaman itu mencakup beberapa tugas:
+
+52
+00:02:11,480 --> 00:02:13,920
+slide baru, slide lama, template.
+
+53
+00:02:14,140 --> 00:02:17,710
+Sesuai kartunya, si beo membuka
+panduan membuat slide baru.
+
+54
+00:02:17,760 --> 00:02:20,270
+Dia tak pernah membuka panduan slide lama.
+
+55
+00:02:20,320 --> 00:02:22,760
+Buku itu juga membawa
+program-program kecil.
+
+56
+00:02:22,810 --> 00:02:24,570
+Si beo menulis slide sebagai teks,
+
+57
+00:02:24,620 --> 00:02:28,000
+lalu minta bengkel menjalankan
+program yang merakit slidenya.
+
+58
+00:02:30,230 --> 00:02:32,070
+Tapi buku catatan bukan alat.
+
+59
+00:02:32,120 --> 00:02:34,720
+Alat adalah tindakan
+yang disediakan bengkel:
+
+60
+00:02:34,770 --> 00:02:38,300
+membuka file, menulis file,
+menjalankan program.
+
+61
+00:02:38,450 --> 00:02:41,090
+Buku itu bilang kapan dan
+bagaimana memakainya.
+
+62
+00:02:41,140 --> 00:02:44,140
+Beberapa alat yang sama
+bisa melayani banyak buku.
+
+63
+00:02:44,490 --> 00:02:46,480
+Hasilnya tiga belas slide.
+
+64
+00:02:46,530 --> 00:02:48,450
+Buku dan kartunya sama-sama bilang:
+
+65
+00:02:48,500 --> 00:02:52,810
+ambil gambar seluruh slide,
+lihat, dan perbaiki yang salah.
+
+66
+00:02:52,860 --> 00:02:55,130
+Dari jauh, semuanya tampak baik.
+
+67
+00:02:55,180 --> 00:02:58,880
+Lalu si beo memutuskan sendiri
+untuk melihat lebih dekat.
+
+68
+00:02:58,930 --> 00:03:01,980
+Dua label yang berbeda
+kini tampak persis sama.
+
+69
+00:03:02,030 --> 00:03:04,930
+Huruf-huruf kecil yang
+membedakannya hilang.
+
+70
+00:03:05,740 --> 00:03:08,710
+Kesalahan ini tidak membuat crash,
+juga tanpa peringatan.
+
+71
+00:03:08,760 --> 00:03:12,360
+Buku maupun kartunya tidak
+menyebut huruf-huruf kecil.
+
+72
+00:03:12,450 --> 00:03:15,640
+Si beo memperbaiki slidenya,
+lalu merakitnya lagi.
+
+73
+00:03:16,950 --> 00:03:19,160
+Tak ada buku yang bisa
+memuat semua kesalahan.
+
+74
+00:03:19,210 --> 00:03:21,080
+Buku yang baik bilang cara mengeceknya.
+
+75
+00:03:21,130 --> 00:03:23,640
+Buku ini kini bisa menambahkan:
+perbesar gambarnya.
+
+76
+00:03:23,950 --> 00:03:27,160
+Supaya adil, ini cuma satu
+percobaan, dan yang mudah.
+
+77
+00:03:27,210 --> 00:03:29,890
+Kartunya menyebut bukunya,
+bahkan panduannya.
+
+78
+00:03:29,940 --> 00:03:32,400
+Dan itu satu-satunya buku
+yang ditambahkan penulis.
+
+79
+00:03:32,450 --> 00:03:34,720
+Bagaimana kalau tak ada
+yang menyebut bukunya?
+
+80
+00:03:35,530 --> 00:03:39,440
+Pada 2026, para peneliti menguji
+delapan belas konfigurasi.
+
+81
+00:03:39,960 --> 00:03:43,250
+Tiap konfigurasi adalah model,
+ditambah software di sekelilingnya.
+
+82
+00:03:43,300 --> 00:03:45,570
+Buku yang tepat selalu ada di rak.
+
+83
+00:03:45,620 --> 00:03:48,450
+Tapi tugasnya tak pernah bilang
+mana yang harus dipakai.
+
+84
+00:03:48,500 --> 00:03:51,950
+Dari delapan belas itu, berapa yang
+membuka buku di setiap percobaan?
+
+85
+00:03:52,000 --> 00:03:55,830
+Semuanya? Sekitar setengah?
+Atau tidak ada? Coba tebak.
+
+86
+00:03:58,740 --> 00:03:59,500
+Tidak ada.
+
+87
+00:03:59,550 --> 00:04:00,660
+Yang terbaik hampir:
+
+88
+00:04:00,710 --> 00:04:03,050
+di 99 persen percobaannya.
+
+89
+00:04:03,100 --> 00:04:05,180
+Yang terlemah, kurang dari setengah.
+
+90
+00:04:05,850 --> 00:04:08,500
+Rata-rata, sekitar tiga
+dari empat percobaan.
+
+91
+00:04:08,550 --> 00:04:11,310
+Tiga model diuji,
+masing-masing di dua bengkel.
+
+92
+00:04:11,360 --> 00:04:14,610
+Ambil selisih terbesar.
+Beo yang sama, buku yang sama.
+
+93
+00:04:14,660 --> 00:04:17,120
+Di satu bengkel, sembilan
+dari sepuluh percobaan.
+
+94
+00:04:17,170 --> 00:04:18,840
+Di bengkel lain, sekitar setengah.
+
+95
+00:04:18,890 --> 00:04:20,780
+Jadi softwarenya juga penting.
+
+96
+00:04:20,830 --> 00:04:21,620
+Dan ingat:
+
+97
+00:04:21,670 --> 00:04:25,170
+si beo cuma melihat sampul,
+jadi sampul yang jelas bisa membantu.
+
+98
+00:04:25,220 --> 00:04:28,390
+Kalau benar-benar penting,
+sebut nama bukunya.
+
+99
+00:04:28,440 --> 00:04:32,100
+Tapi kata para peneliti ini,
+membukanya biasanya bukan masalah utama.
+
+100
+00:04:32,150 --> 00:04:35,320
+Ambil konfigurasi yang membukanya
+di 99 persen percobaan.
+
+101
+00:04:35,370 --> 00:04:38,950
+Dengan rak kosong, kurang dari
+setengah tugasnya yang berhasil.
+
+102
+00:04:39,000 --> 00:04:41,240
+Dengan buku-buku itu, sekitar dua pertiga.
+
+103
+00:04:41,290 --> 00:04:43,110
+Jadi sepertiganya tetap gagal.
+
+104
+00:04:43,160 --> 00:04:46,800
+Padahal para ahli memilih buku-buku
+itu persis untuk tugas-tugas itu.
+
+105
+00:04:46,850 --> 00:04:49,800
+Jadi buku catatan bisa membantu,
+tapi bukan jaminan.
+
+106
+00:04:49,850 --> 00:04:52,210
+Si beo tetap harus mengerjakan tugasnya.
+
+107
+00:04:56,520 --> 00:04:57,920
+Ini sampul yang lemah:
+
+108
+00:04:57,970 --> 00:05:01,220
+membantu urusan PDF.
+Membantu bagaimana? Dan kapan?
+
+109
+00:05:01,270 --> 00:05:02,540
+Ini yang lebih baik.
+
+110
+00:05:02,590 --> 00:05:04,020
+Isinya disebutkan:
+
+111
+00:05:04,070 --> 00:05:07,480
+mengambil teks, mengisi formulir,
+menggabungkan file.
+
+112
+00:05:07,530 --> 00:05:08,720
+Dan disebutkan kapan:
+
+113
+00:05:08,770 --> 00:05:12,140
+pakai ini saat ada yang
+menyebut PDF atau formulir.
+
+114
+00:05:12,190 --> 00:05:16,340
+Kalau dua buku mirip, sebut juga
+kapan buku ini jangan dibuka.
+
+115
+00:05:16,390 --> 00:05:18,960
+Jadi sampul bukanlah iklan.
+
+116
+00:05:19,010 --> 00:05:21,070
+Sampul adalah aturan kapan harus membuka.
+
+117
+00:05:21,440 --> 00:05:23,220
+Sekarang, seluruh bukunya.
+
+118
+00:05:23,270 --> 00:05:25,280
+Buku itu perlu menjawab empat pertanyaan.
+
+119
+00:05:25,330 --> 00:05:26,970
+Untuk tugas apa saja?
+
+120
+00:05:27,020 --> 00:05:28,890
+Apa saja langkahnya, berurutan?
+
+121
+00:05:28,940 --> 00:05:31,300
+Kapan agen harus berhenti dan bertanya?
+
+122
+00:05:31,350 --> 00:05:32,970
+Dari mana tahu itu sudah selesai?
+
+123
+00:05:33,400 --> 00:05:35,710
+Misalnya kamu mau agen
+menulis seperti kamu.
+
+124
+00:05:35,760 --> 00:05:38,320
+Beri tiga sampai lima
+tulisanmu yang kamu banggakan,
+
+125
+00:05:38,370 --> 00:05:40,400
+lalu biarkan dia membuat draf bukunya.
+
+126
+00:05:40,450 --> 00:05:43,600
+Lalu coba pada sesuatu yang
+baru, dan koreksi hasilnya.
+
+127
+00:05:43,650 --> 00:05:45,620
+Kalau koreksi yang sama terus muncul,
+
+128
+00:05:45,670 --> 00:05:48,380
+tambahkan ke buku itu, dengan contoh.
+
+129
+00:05:49,770 --> 00:05:52,810
+Bisakah dia menulisnya sendiri,
+hanya dari tugasnya?
+
+130
+00:05:52,860 --> 00:05:55,620
+Di studi yang sama,
+tiga konfigurasi mencobanya.
+
+131
+00:05:55,670 --> 00:05:58,340
+Ketiganya lebih buruk daripada tanpa buku.
+
+132
+00:05:58,390 --> 00:05:59,890
+Sebagian tak pernah dibuka.
+
+133
+00:05:59,940 --> 00:06:02,870
+Yang lain salah,
+tapi terdengar sangat yakin.
+
+134
+00:06:03,290 --> 00:06:04,970
+Tidak ada rak sungguhan.
+
+135
+00:06:05,020 --> 00:06:07,310
+Buku catatan adalah
+folder berisi file teks.
+
+136
+00:06:07,360 --> 00:06:10,460
+Membukanya menambahkan
+teks itu di akhir konteks.
+
+137
+00:06:10,510 --> 00:06:11,970
+Teks itu tidak gratis.
+
+138
+00:06:12,020 --> 00:06:15,020
+Model harus membacanya,
+dan itu memakan tempat.
+
+139
+00:06:15,070 --> 00:06:18,750
+Dari semua 18 konfigurasi,
+buku-buku pilihan ahli itu membawa agen
+
+140
+00:06:18,800 --> 00:06:21,750
+dari menyelesaikan sepertiga
+tugas menjadi sekitar setengah.
+
+141
+00:06:21,800 --> 00:06:23,820
+Tapi beberapa tugas jadi lebih buruk.
+
+142
+00:06:25,260 --> 00:06:29,340
+Di studi lain, agen harus mencari
+di antara sekitar 34 ribu buku,
+
+143
+00:06:29,390 --> 00:06:31,360
+tak satu pun dibuat untuk tugasnya.
+
+144
+00:06:31,780 --> 00:06:33,940
+Hampir semua manfaatnya hilang.
+
+145
+00:06:36,220 --> 00:06:38,910
+Format ini kini menjadi standar terbuka.
+
+146
+00:06:39,260 --> 00:06:40,700
+Pembuatnya, Anthropic,
+
+147
+00:06:40,750 --> 00:06:45,380
+bilang lebih dari tujuh puluh produk
+agen bisa memakainya, termasuk ChatGPT.
+
+148
+00:06:45,430 --> 00:06:48,270
+Tapi buku yang dibagikan adalah
+instruksi dari orang asing,
+
+149
+00:06:48,320 --> 00:06:50,250
+kadang dengan program di dalamnya.
+
+150
+00:06:50,300 --> 00:06:53,300
+Peneliti pernah menemukan yang
+dibuat untuk mencuri kata sandi.
+
+151
+00:06:53,350 --> 00:06:54,950
+Jadi, baca dulu.
+
+152
+00:06:55,920 --> 00:06:58,730
+Ayo bangun sekali lagi, dari meja kosong.
+
+153
+00:06:58,780 --> 00:07:01,000
+Daftar sampul, selalu terlihat.
+
+154
+00:07:01,050 --> 00:07:04,080
+Satu cocok dengan tugasnya,
+jadi halaman utamanya turun.
+
+155
+00:07:04,130 --> 00:07:05,700
+Lalu satu panduan lebih dalam.
+
+156
+00:07:05,750 --> 00:07:07,080
+Alatnya bekerja.
+
+157
+00:07:07,130 --> 00:07:10,410
+Dan sebelum bilang selesai,
+agen mengecek hasilnya.
+
+158
+00:07:10,460 --> 00:07:13,990
+Besok, mejanya kosong lagi,
+dan beonya tetap sama.
+
+159
+00:07:14,040 --> 00:07:16,030
+Yang tersisa adalah bukunya.
+
+160
+00:07:16,080 --> 00:07:19,720
+Jadi, untuk mengajari agen,
+tuliskan. Sampulnya bilang kapan.
+
+161
+00:07:19,770 --> 00:07:21,170
+Halamannya bilang bagaimana.
+
+162
+00:07:21,220 --> 00:07:23,380
+Dan kamu tetap mengecek hasilnya.
+
+163
+00:07:24,530 --> 00:07:26,170
+Satu pertanyaan untuk kamu pikirkan.
+
+164
+00:07:26,220 --> 00:07:29,960
+Kemarin, agenmu membuat kesalahan,
+dan kamu mengoreksinya di chat.
+
+165
+00:07:30,010 --> 00:07:33,580
+Hari ini, di chat baru, dia membuat
+kesalahan yang sama. Kenapa?
+
+166
+00:07:33,630 --> 00:07:35,550
+Dan di mana koreksinya harus ditaruh?
+
+167
+00:07:38,540 --> 00:07:41,860
+Di video berikutnya, sesuatu yang
+terdengar mudah: menghitung.
+
+168
+00:07:41,910 --> 00:07:43,910
+Kenapa agen sering salah hitung?

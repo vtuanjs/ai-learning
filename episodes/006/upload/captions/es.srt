@@ -1,0 +1,679 @@
+1
+00:00:00,000 --> 00:00:04,770
+En esta lección vemos qué recibe
+realmente un modelo antes de responder.
+
+2
+00:00:04,930 --> 00:00:08,850
+Empezamos con un error real,
+cometido por un modelo muy pequeño.
+
+3
+00:00:08,900 --> 00:00:11,260
+Luego abrimos todo lo que le enviaron,
+
+4
+00:00:11,310 --> 00:00:14,380
+pieza por pieza, y le damos
+a cada una su nombre.
+
+5
+00:00:14,430 --> 00:00:18,640
+Al final, se añade una sola frase y
+el mismo modelo lo intenta de nuevo.
+
+6
+00:00:18,690 --> 00:00:20,910
+No necesitas saber programar.
+
+7
+00:00:21,210 --> 00:00:22,360
+Esta es la pregunta.
+
+8
+00:00:22,410 --> 00:00:25,090
+¿Qué hora es y cómo está el
+clima ahora en Vancouver?
+
+9
+00:00:25,140 --> 00:00:27,650
+Es una ciudad en la costa oeste de Canadá.
+
+10
+00:00:27,700 --> 00:00:31,830
+Es una prueba real, de los experimentos
+del libro en que se basa la serie:
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth, de Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+El modelo es tan pequeño que corrió
+en la computadora del propio autor.
+
+13
+00:00:38,560 --> 00:00:39,840
+La respuesta parecía bien.
+
+14
+00:00:39,890 --> 00:00:44,280
+Casi despejado, unos dieciocho grados
+y poco más de las dos de la tarde.
+
+15
+00:00:45,050 --> 00:00:48,250
+Pero en Vancouver eran poco
+más de las once de la mañana.
+
+16
+00:00:48,300 --> 00:00:50,790
+La hora tenía un error de tres horas.
+
+17
+00:00:51,550 --> 00:00:54,210
+Para saber por qué,
+no empecemos por el modelo.
+
+18
+00:00:54,260 --> 00:00:56,340
+Empecemos por lo que recibió.
+
+19
+00:00:57,100 --> 00:00:58,660
+Este loro es el modelo.
+
+20
+00:00:58,710 --> 00:01:00,330
+La mesa es su contexto:
+
+21
+00:01:00,380 --> 00:01:02,290
+todo lo que puede ver ahora mismo.
+
+22
+00:01:02,340 --> 00:01:04,970
+El taller que lo rodea es software común.
+
+23
+00:01:05,090 --> 00:01:08,960
+Cada vez que el taller le pregunta
+algo al loro, eso es una llamada.
+
+24
+00:01:09,010 --> 00:01:11,390
+Y cada llamada empieza con la mesa vacía.
+
+25
+00:01:11,440 --> 00:01:14,300
+Así que el taller debe
+poner una pila de tarjetas.
+
+26
+00:01:14,350 --> 00:01:16,820
+Abajo del todo:
+instrucciones del desarrollador.
+
+27
+00:01:16,870 --> 00:01:18,440
+Eres un asistente útil.
+
+28
+00:01:18,490 --> 00:01:20,410
+Usa herramientas para datos actuales.
+
+29
+00:01:20,460 --> 00:01:22,780
+Esta tarjeta se llama prompt de sistema.
+
+30
+00:01:22,830 --> 00:01:25,540
+Encima: las dos herramientas
+que puede pedir.
+
+31
+00:01:25,590 --> 00:01:28,160
+Qué hace cada una y qué hay que rellenar.
+
+32
+00:01:29,150 --> 00:01:31,120
+Son las definiciones de herramientas.
+
+33
+00:01:31,260 --> 00:01:32,770
+Luego viene tu pregunta.
+
+34
+00:01:32,820 --> 00:01:34,360
+Omití su última línea:
+
+35
+00:01:34,410 --> 00:01:35,870
+usa las dos herramientas.
+
+36
+00:01:35,920 --> 00:01:37,790
+Este es el mensaje del usuario.
+
+37
+00:01:37,840 --> 00:01:40,040
+La llamada más simple
+tiene solo dos tarjetas:
+
+38
+00:01:40,090 --> 00:01:41,800
+instrucciones y un mensaje.
+
+39
+00:01:41,850 --> 00:01:44,560
+Esta necesita herramientas,
+así que tiene tres.
+
+40
+00:01:44,610 --> 00:01:45,970
+Ahora mira el tamaño.
+
+41
+00:01:46,020 --> 00:01:50,050
+En esta llamada, tu pregunta es menos
+del cinco por ciento del texto.
+
+42
+00:01:50,870 --> 00:01:52,780
+El resto lo puso el taller.
+
+43
+00:01:53,030 --> 00:01:55,750
+El loro lee la pila de tarjetas
+de abajo hacia arriba.
+
+44
+00:01:56,190 --> 00:01:58,190
+Luego escribe su propia tarjeta.
+
+45
+00:01:58,240 --> 00:01:59,430
+Aún no es una respuesta.
+
+46
+00:01:59,480 --> 00:02:03,040
+Dos solicitudes: una para la
+hora y otra para la temperatura.
+
+47
+00:02:03,940 --> 00:02:06,470
+Lo que escribe el modelo,
+solicitud o respuesta,
+
+48
+00:02:06,520 --> 00:02:08,650
+se llama mensaje del asistente.
+
+49
+00:02:08,700 --> 00:02:10,320
+El loro solo puede pedir.
+
+50
+00:02:10,370 --> 00:02:12,270
+El taller ejecuta las herramientas.
+
+51
+00:02:12,320 --> 00:02:16,150
+Ninguna solicitud tiene que esperar a
+la otra, así que se ejecutan a la vez.
+
+52
+00:02:16,200 --> 00:02:18,250
+El reloj responde casi al instante.
+
+53
+00:02:18,300 --> 00:02:20,460
+El clima tarda unos tres segundos.
+
+54
+00:02:20,510 --> 00:02:24,080
+Cada respuesta vuelve como una tarjeta
+nueva: un resultado de herramienta.
+
+55
+00:02:24,130 --> 00:02:27,760
+Muchos sistemas ponen la misma etiqueta
+a cada solicitud y a su resultado.
+
+56
+00:02:27,810 --> 00:02:31,800
+Si intercambias dos etiquetas, al modelo
+le dirán que la hora es una temperatura.
+
+57
+00:02:32,440 --> 00:02:37,000
+Entonces, cinco tipos de tarjetas. Prompt
+de sistema. Definiciones de herramientas.
+
+58
+00:02:37,050 --> 00:02:40,600
+Mensaje del usuario. Mensaje del
+asistente. Resultado de herramienta.
+
+59
+00:02:40,940 --> 00:02:42,710
+Ya terminó la primera llamada.
+
+60
+00:02:42,760 --> 00:02:44,610
+El loro no guarda nada de ella.
+
+61
+00:02:44,660 --> 00:02:46,310
+La mesa vuelve a estar vacía.
+
+62
+00:02:46,360 --> 00:02:49,840
+Quizá esperes que el taller envíe
+solo los dos resultados nuevos.
+
+63
+00:02:49,890 --> 00:02:53,970
+Pero entonces el loro vería una hora y
+una temperatura, y ninguna pregunta.
+
+64
+00:02:55,130 --> 00:02:58,000
+Así que el taller vuelve
+a poner toda la pila.
+
+65
+00:02:58,050 --> 00:03:01,470
+Prompt de sistema. Definiciones
+de herramientas. Tu mensaje.
+
+66
+00:03:01,520 --> 00:03:03,090
+Las solicitudes del propio loro.
+
+67
+00:03:03,140 --> 00:03:05,390
+Y arriba, los dos resultados.
+
+68
+00:03:05,440 --> 00:03:08,480
+En la lección uno, las tarjetas
+parecían quedarse en la mesa.
+
+69
+00:03:08,530 --> 00:03:10,560
+Esto es lo que pasaba en realidad.
+
+70
+00:03:10,610 --> 00:03:14,110
+En esta prueba, la segunda llamada
+empieza con toda la primera,
+
+71
+00:03:14,160 --> 00:03:15,510
+letra por letra.
+
+72
+00:03:16,400 --> 00:03:18,000
+Solo lo de arriba es nuevo.
+
+73
+00:03:18,050 --> 00:03:20,470
+El loro lo lee todo y
+escribe su respuesta:
+
+74
+00:03:20,520 --> 00:03:22,760
+poco más de las dos de la tarde.
+
+75
+00:03:23,290 --> 00:03:26,790
+Aquí están todas otra vez.
+Las instrucciones. Las herramientas.
+
+76
+00:03:26,840 --> 00:03:29,620
+La pregunta. Las solicitudes.
+Los resultados.
+
+77
+00:03:29,670 --> 00:03:33,470
+El error empezó en una de ellas.
+¿En cuál? Échales un vistazo.
+
+78
+00:03:38,310 --> 00:03:40,020
+Es la que escribió el modelo.
+
+79
+00:03:40,070 --> 00:03:42,390
+Para el clima, preguntó por Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+Para la hora, preguntó por Nueva York.
+
+81
+00:03:46,050 --> 00:03:47,360
+El reloj hizo su trabajo.
+
+82
+00:03:47,410 --> 00:03:50,290
+De verdad eran poco más de
+las dos, en Nueva York.
+
+83
+00:03:50,340 --> 00:03:52,390
+¿Por qué Nueva York? No hay certeza.
+
+84
+00:03:52,440 --> 00:03:53,880
+Pero mira las herramientas.
+
+85
+00:03:53,930 --> 00:03:56,900
+El primer ejemplo de la
+herramienta de hora es Nueva York.
+
+86
+00:03:57,930 --> 00:03:59,640
+Y hubo una segunda oportunidad.
+
+87
+00:03:59,690 --> 00:04:01,770
+El resultado también decía Nueva York.
+
+88
+00:04:01,820 --> 00:04:05,150
+El modelo lo leyó, y aun así
+le dijo al usuario: Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+Así que tenerlo todo en la mesa no
+significa que el modelo lo lea bien.
+
+90
+00:04:10,160 --> 00:04:12,610
+Todos los controles
+automáticos del autor pasaron.
+
+91
+00:04:12,660 --> 00:04:14,890
+Ninguno miró de qué ciudad pidió la hora.
+
+92
+00:04:14,940 --> 00:04:17,130
+El autor lo detectó a mano.
+
+93
+00:04:17,760 --> 00:04:20,820
+Cerca de un minuto y medio
+después, el autor lo repitió.
+
+94
+00:04:20,870 --> 00:04:23,690
+Mismo modelo, misma pregunta,
+mismas herramientas.
+
+95
+00:04:23,740 --> 00:04:26,420
+Se añadió una frase a la tarjeta de abajo.
+
+96
+00:04:28,450 --> 00:04:29,080
+En resumen:
+
+97
+00:04:29,130 --> 00:04:33,330
+para la hora en Vancouver,
+pon Vancouver, no otra ciudad.
+
+98
+00:04:34,010 --> 00:04:36,420
+Esta vez, la solicitud dice Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+El reloj dice las once y once.
+
+100
+00:04:38,800 --> 00:04:40,390
+Y la respuesta también.
+
+101
+00:04:41,690 --> 00:04:43,550
+En medio, el modelo no aprendió nada.
+
+102
+00:04:43,600 --> 00:04:45,840
+Solo recibió otra pila de tarjetas.
+
+103
+00:04:46,480 --> 00:04:49,540
+Y este modelo es un solo archivo,
+de medio gigabyte, más o menos.
+
+104
+00:04:49,590 --> 00:04:54,300
+Con la indicación exacta de qué poner,
+hasta un modelo tan pequeño hizo toda la tarea.
+
+105
+00:04:54,350 --> 00:04:57,580
+Dos advertencias.
+Esa frase solo cubre Vancouver.
+
+106
+00:04:57,630 --> 00:05:01,650
+Y con una prueba de cada una, esto muestra
+lo que puede pasar, no con qué frecuencia.
+
+107
+00:05:02,510 --> 00:05:06,200
+Este es el ciclo que mantiene en marcha
+a un agente, visto desde la mesa.
+
+108
+00:05:06,250 --> 00:05:07,850
+Pon toda la pila.
+
+109
+00:05:07,900 --> 00:05:09,730
+El modelo escribe una tarjeta.
+
+110
+00:05:09,780 --> 00:05:11,460
+Si es una solicitud, ejecútala.
+
+111
+00:05:11,510 --> 00:05:15,450
+Pon la solicitud y los resultados arriba,
+y vuelve a poner toda la pila.
+
+112
+00:05:15,500 --> 00:05:18,560
+Si es una respuesta,
+sin solicitudes, detente.
+
+113
+00:05:19,950 --> 00:05:23,330
+Un modelo puede atascarse y
+pedir lo mismo para siempre.
+
+114
+00:05:23,380 --> 00:05:25,310
+Por eso el taller pone un límite.
+
+115
+00:05:25,360 --> 00:05:27,880
+En el ejemplo del libro, ocho llamadas.
+
+116
+00:05:28,700 --> 00:05:32,350
+Ahora escribes: ¿y en
+Tokio? Tres palabras.
+
+117
+00:05:32,400 --> 00:05:35,460
+Solo tienen sentido porque el
+taller guardó las tarjetas viejas
+
+118
+00:05:35,510 --> 00:05:37,900
+y las vuelve a poner todas debajo.
+
+119
+00:05:38,100 --> 00:05:39,710
+Mira la forma de la pila de tarjetas.
+
+120
+00:05:39,760 --> 00:05:42,880
+Dentro de un mismo chat,
+lo de abajo suele quedar igual:
+
+121
+00:05:42,930 --> 00:05:45,190
+prompt de sistema y
+definiciones de herramientas.
+
+122
+00:05:45,240 --> 00:05:47,930
+El resto crece, tarjeta a tarjeta.
+
+123
+00:05:47,980 --> 00:05:51,540
+Cuando crece demasiado, el taller
+puede acortar las tarjetas más viejas.
+
+124
+00:05:51,590 --> 00:05:53,600
+Eso merece su propia lección.
+
+125
+00:05:53,890 --> 00:05:56,090
+Por supuesto, no hay tarjetas reales.
+
+126
+00:05:56,140 --> 00:06:00,150
+Es un solo texto largo, con pequeñas
+marcas donde empieza cada parte.
+
+127
+00:06:01,930 --> 00:06:04,360
+Y el taller elige qué entra.
+
+128
+00:06:04,410 --> 00:06:07,850
+Antes de cada tarjeta, este modelo
+también escribió un razonamiento.
+
+129
+00:06:07,900 --> 00:06:11,380
+En esta prueba, ese razonamiento
+no entró en la segunda llamada.
+
+130
+00:06:12,040 --> 00:06:14,500
+Algunos servicios ya pueden
+guardar lo conversado,
+
+131
+00:06:14,550 --> 00:06:17,100
+y el taller no tiene
+que volver a enviarlo.
+
+132
+00:06:17,150 --> 00:06:19,910
+Pero el modelo sigue trabajando
+con toda la pila de tarjetas.
+
+133
+00:06:19,960 --> 00:06:23,250
+Y quienes desarrollan con el
+servicio de OpenAI siguen pagando
+
+134
+00:06:23,300 --> 00:06:27,210
+esa parte vieja en cada llamada,
+aunque a menudo a menor precio.
+
+135
+00:06:28,010 --> 00:06:31,410
+Pongamos la pila de tarjetas una
+vez más, desde una mesa vacía.
+
+136
+00:06:31,480 --> 00:06:34,340
+El prompt de sistema:
+lo que quiere el desarrollador.
+
+137
+00:06:34,390 --> 00:06:37,120
+Las definiciones de herramientas:
+lo que puede pedir.
+
+138
+00:06:37,170 --> 00:06:39,560
+El mensaje del usuario: lo que tú quieres.
+
+139
+00:06:39,610 --> 00:06:42,290
+Los mensajes del asistente:
+lo que escribió el modelo.
+
+140
+00:06:42,340 --> 00:06:44,880
+Los resultados de herramientas:
+lo que volvió.
+
+141
+00:06:45,010 --> 00:06:47,370
+En cada llamada, toda la pila otra vez.
+
+142
+00:06:47,420 --> 00:06:50,710
+Aparte de su entrenamiento,
+eso es todo lo que tiene el modelo.
+
+143
+00:06:50,760 --> 00:06:53,630
+Así que, cuando un agente haga
+algo raro, pregunta primero:
+
+144
+00:06:53,680 --> 00:06:55,300
+¿qué había en la pila de tarjetas?
+
+145
+00:06:56,390 --> 00:06:58,120
+Te dejo una pregunta.
+
+146
+00:06:58,170 --> 00:07:01,350
+Al principio de un chat largo,
+le das una regla a tu asistente.
+
+147
+00:07:01,400 --> 00:07:03,820
+Una hora después, rompe esa regla.
+
+148
+00:07:03,870 --> 00:07:05,770
+¿Qué revisarías primero?
+
+149
+00:07:08,840 --> 00:07:11,640
+La próxima vez, nos quedamos al
+fondo de la pila de tarjetas.
+
+150
+00:07:11,690 --> 00:07:16,060
+Supón que una línea ahí muestra la
+hora actual y cambia en cada llamada.
+
+151
+00:07:16,110 --> 00:07:19,600
+¿Por qué eso puede hacer cada
+llamada más lenta y más cara?

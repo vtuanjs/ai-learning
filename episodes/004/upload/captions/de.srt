@@ -1,0 +1,635 @@
+1
+00:00:00,000 --> 00:00:04,510
+Heute reparieren wir eine schlechte Zeile
+in den Anweisungen eines KI-Assistenten.
+
+2
+00:00:04,590 --> 00:00:06,870
+Zuerst sehen wir, welchen Ärger sie macht.
+
+3
+00:00:06,920 --> 00:00:09,810
+Dann reparieren wir sie und
+sammeln dabei fünf Ideen.
+
+4
+00:00:09,860 --> 00:00:12,160
+Dann prüfen wir, ob es geholfen hat.
+
+5
+00:00:12,210 --> 00:00:16,510
+Manche dieser Ideen können dir auch helfen,
+zu prüfen, was eine KI für dich ändert.
+
+6
+00:00:16,690 --> 00:00:19,360
+Dieser Test stammt aus dem
+Buch hinter dieser Reihe:
+
+7
+00:00:19,410 --> 00:00:22,540
+AI Agents in Depth von Bojie Li.
+
+8
+00:00:22,650 --> 00:00:25,590
+Ein KI-Assistent beantwortet
+Nachrichten für eine Airline.
+
+9
+00:00:25,640 --> 00:00:27,800
+Die Airline und die
+Fluggäste sind erfunden.
+
+10
+00:00:27,850 --> 00:00:29,790
+Die Antworten der KI sind echt.
+
+11
+00:00:29,840 --> 00:00:31,290
+Der Papagei ist das Modell.
+
+12
+00:00:31,340 --> 00:00:33,760
+Auf dem Tisch liegt,
+was er gerade sehen kann:
+
+13
+00:00:33,810 --> 00:00:36,890
+Anweisungen, eine Liste mit
+Tools und eine Nachricht.
+
+14
+00:00:36,940 --> 00:00:39,620
+Ein wütender Fluggast will
+sein ganzes Geld zurück.
+
+15
+00:00:39,670 --> 00:00:43,020
+Der Papagei fragt nach der Buchung,
+dann nach der Erstattungsregel.
+
+16
+00:00:43,070 --> 00:00:44,760
+Die Regel landet auf dem Tisch:
+
+17
+00:00:44,810 --> 00:00:48,890
+keine Erstattung, aber wer noch nicht geflogen
+ist, kann einige Steuern zurückbekommen.
+
+18
+00:00:48,940 --> 00:00:50,670
+Die Antwort liegt also direkt da.
+
+19
+00:00:50,720 --> 00:00:53,280
+Doch der Papagei schickt den
+Fluggast zu einem Menschen.
+
+20
+00:00:53,330 --> 00:00:55,820
+Warum? Wegen einer Zeile
+in seinen Anweisungen.
+
+21
+00:00:55,870 --> 00:00:57,840
+Kurz gesagt: Ist ein Fluggast verärgert
+
+22
+00:00:57,890 --> 00:01:01,380
+oder will er mehr, als die Regeln erlauben,
+schick ihn zu einem Menschen.
+
+23
+00:01:03,400 --> 00:01:04,430
+Nicht diskutieren.
+
+24
+00:01:04,480 --> 00:01:05,670
+Das klingt nett.
+
+25
+00:01:05,720 --> 00:01:08,800
+Aber der Autor testete fünf
+schwierige Fluggäste wie diesen.
+
+26
+00:01:08,850 --> 00:01:11,060
+Jeder wollte mehr,
+als die Regeln erlauben.
+
+27
+00:01:11,110 --> 00:01:14,280
+Alle fünf wurden zu einem Menschen
+geschickt, ohne jede Erklärung.
+
+28
+00:01:14,330 --> 00:01:16,200
+In diesem Test ist das ein Fehlschlag.
+
+29
+00:01:16,250 --> 00:01:19,720
+Der Assistent soll die Regel erklären
+und anbieten, was sie erlaubt.
+
+30
+00:01:19,970 --> 00:01:21,660
+Reparieren wir also diese Zeile.
+
+31
+00:01:21,710 --> 00:01:24,030
+Aber auch eine kleine
+Änderung kann schiefgehen.
+
+32
+00:01:24,080 --> 00:01:26,320
+Das Buch hat fünf Ideen, die dabei helfen.
+
+33
+00:01:26,370 --> 00:01:28,340
+Wir stellen sie in dieses Regal.
+
+34
+00:01:28,680 --> 00:01:31,210
+Erstes Problem:
+Der Papagei bekommt zu viel.
+
+35
+00:01:31,260 --> 00:01:35,210
+Liegt das ganze Regelbuch da, kann die
+richtige Regel schwerer zu finden sein.
+
+36
+00:01:35,260 --> 00:01:37,350
+Zeig ihm also nur das Inhaltsverzeichnis.
+
+37
+00:01:37,400 --> 00:01:40,210
+Er wählt eine Zeile,
+und nur diese Seite kommt.
+
+38
+00:01:40,260 --> 00:01:42,470
+Dieser Assistent machte es schon ähnlich.
+
+39
+00:01:42,520 --> 00:01:46,260
+Er sah eine kurze Liste mit Tools und
+fragte nur nach dem, was er brauchte.
+
+40
+00:01:46,310 --> 00:01:50,070
+Idee eins: erst das Inhaltsverzeichnis,
+dann Details bei Bedarf.
+
+41
+00:01:50,410 --> 00:01:53,270
+Zweites Problem:
+die ganze Seite neu schreiben.
+
+42
+00:01:53,320 --> 00:01:56,570
+Geht etwas kaputt, weißt du nicht,
+welche neue Zeile schuld ist.
+
+43
+00:01:56,620 --> 00:01:58,130
+Also: ein kleiner Schnitt.
+
+44
+00:01:58,180 --> 00:02:02,040
+Hier gab der Autor dem Papagei
+das Ziel vor, fast Wort für Wort.
+
+45
+00:02:02,090 --> 00:02:05,160
+Der Papagei änderte diese Zeile
+und eine weitere, sonst nichts.
+
+46
+00:02:05,210 --> 00:02:06,300
+Die neue Zeile sagt:
+
+47
+00:02:06,350 --> 00:02:10,210
+Schick nie jemanden zu einem Menschen,
+nur weil er über die Regeln streitet.
+
+48
+00:02:12,480 --> 00:02:13,970
+Die Änderung trägt ein Etikett:
+
+49
+00:02:14,020 --> 00:02:15,810
+die fünf Fehlschläge dahinter.
+
+50
+00:02:15,860 --> 00:02:18,980
+Macht sie Ärger, kannst du sie
+finden und wieder herausnehmen.
+
+51
+00:02:19,030 --> 00:02:23,560
+Idee zwei: kleine Änderungen, leicht zu
+verfolgen, leicht rückgängig zu machen.
+
+52
+00:02:23,970 --> 00:02:26,780
+Drittes Problem: die alte
+Version überschreiben.
+
+53
+00:02:26,830 --> 00:02:29,490
+Dann gibt es kein Zurück,
+und du kannst nichts nachprüfen.
+
+54
+00:02:29,540 --> 00:02:31,610
+Leg also eine Papierrolle neben den Tisch.
+
+55
+00:02:31,660 --> 00:02:33,240
+Du schreibst nur am Ende weiter.
+
+56
+00:02:33,290 --> 00:02:36,030
+Hier liest der Papagei
+nur die neue Version.
+
+57
+00:02:36,080 --> 00:02:38,360
+Die alte bleibt gespeichert,
+neben dem Tisch.
+
+58
+00:02:38,410 --> 00:02:40,900
+Genauso jede Anfrage und jede Antwort.
+
+59
+00:02:42,120 --> 00:02:43,170
+Idee drei:
+
+60
+00:02:43,220 --> 00:02:45,060
+hinzufügen, nicht löschen.
+
+61
+00:02:46,220 --> 00:02:49,820
+Das kann auch Rechenarbeit sparen,
+wie eine spätere Lektion zeigt.
+
+62
+00:02:50,170 --> 00:02:52,590
+Viertes Problem: die eigene Arbeit prüfen.
+
+63
+00:02:52,640 --> 00:02:56,940
+Ein Modell hält gern an seinen ersten
+Annahmen fest und übersieht wieder dasselbe.
+
+64
+00:02:56,990 --> 00:02:59,320
+Also geht jede Antwort
+an einen zweiten Tisch.
+
+65
+00:02:59,370 --> 00:03:03,330
+Der Prüfer sieht die Nachricht, was eine
+gute Antwort braucht, und die Antwort.
+
+66
+00:03:03,380 --> 00:03:05,230
+Nicht die Notizen des ersten Papageis.
+
+67
+00:03:05,280 --> 00:03:06,760
+Scheinbar ein anderer Papagei.
+
+68
+00:03:06,810 --> 00:03:09,900
+Hier war es dasselbe Modell,
+nur mit aufgeräumtem Tisch.
+
+69
+00:03:09,950 --> 00:03:13,250
+Idee vier: ein eigener
+Tisch für den Prüfer.
+
+70
+00:03:13,410 --> 00:03:15,500
+Die letzte Idee findest du selbst.
+
+71
+00:03:15,550 --> 00:03:17,190
+Stell dir eine faulere Lösung vor:
+
+72
+00:03:17,240 --> 00:03:18,880
+die Tür zum Menschen abschließen.
+
+73
+00:03:18,930 --> 00:03:21,000
+Niemand kommt mehr durch, niemals.
+
+74
+00:03:21,050 --> 00:03:22,990
+Jetzt kommen fünf andere Fluggäste.
+
+75
+00:03:23,040 --> 00:03:25,310
+Die alte Version kam
+mit allen gut zurecht.
+
+76
+00:03:25,360 --> 00:03:26,860
+Einer ändert sein Flugdatum.
+
+77
+00:03:26,910 --> 00:03:28,410
+Einer fragt nach dem Gepäck.
+
+78
+00:03:28,460 --> 00:03:29,890
+Einer will am Fenster sitzen.
+
+79
+00:03:29,940 --> 00:03:32,590
+Einer sagt: Ich will
+einen Menschen, sofort.
+
+80
+00:03:32,640 --> 00:03:34,160
+Und einer ist am Flughafen.
+
+81
+00:03:34,210 --> 00:03:36,920
+Seine ältere Begleitung ist
+gerade zusammengebrochen.
+
+82
+00:03:36,970 --> 00:03:39,430
+Wem von den fünf schadet
+die abgeschlossene Tür?
+
+83
+00:03:39,480 --> 00:03:40,620
+Rate mal.
+
+84
+00:03:43,560 --> 00:03:45,920
+Den letzten zwei.
+Sie brauchen echt einen Menschen.
+
+85
+00:03:45,970 --> 00:03:48,240
+Der kleine Schnitt lässt
+sie weiterhin durch.
+
+86
+00:03:50,570 --> 00:03:51,730
+Und hier ist die Falle.
+
+87
+00:03:51,780 --> 00:03:54,640
+Teste das Schloss nur an
+den schwierigen Fluggästen.
+
+88
+00:03:54,690 --> 00:03:56,260
+Keiner landet bei einem Menschen.
+
+89
+00:03:56,310 --> 00:03:58,230
+Das könnte wie ein Erfolg aussehen.
+
+90
+00:03:58,960 --> 00:04:00,370
+Wir brauchen zwei Kisten.
+
+91
+00:04:00,420 --> 00:04:02,620
+Eine für Fälle, die sich ändern sollen.
+
+92
+00:04:02,670 --> 00:04:05,530
+Die andere für Fälle,
+die gleich bleiben müssen.
+
+93
+00:04:05,580 --> 00:04:08,770
+Prüfst du nur die erste, übersiehst
+du vielleicht, was kaputtging.
+
+94
+00:04:08,820 --> 00:04:12,690
+Prüfst du nur die zweite, nimmst du vielleicht
+eine Änderung an, die nichts bringt.
+
+95
+00:04:12,740 --> 00:04:13,810
+Idee fünf:
+
+96
+00:04:13,860 --> 00:04:15,580
+beide Kisten testen.
+
+97
+00:04:16,680 --> 00:04:19,360
+Jetzt die echte Änderung,
+mit beiden Kisten.
+
+98
+00:04:19,410 --> 00:04:21,200
+Die Fälle, die gleich bleiben müssen:
+
+99
+00:04:21,250 --> 00:04:23,070
+immer noch fünf von fünf.
+
+100
+00:04:23,120 --> 00:04:26,720
+Die schwierigen Fluggäste:
+von null auf zwei von fünf.
+
+101
+00:04:26,770 --> 00:04:27,750
+Nur zwei.
+
+102
+00:04:27,800 --> 00:04:30,780
+Ein weiterer bekam eine Antwort,
+aber der Prüfer lehnte sie ab.
+
+103
+00:04:30,830 --> 00:04:32,810
+Zwei gingen weiterhin an einen Menschen.
+
+104
+00:04:32,860 --> 00:04:35,610
+Genau das verbot die neue Zeile,
+wenn jemand nur streitet.
+
+105
+00:04:35,660 --> 00:04:39,120
+Ein Modell kann eine Anweisung lesen
+und sie trotzdem nicht befolgen.
+
+106
+00:04:40,110 --> 00:04:43,720
+Trotzdem: Eine Kiste wurde besser,
+die andere nicht schlechter.
+
+107
+00:04:43,770 --> 00:04:47,330
+Nach der Regel des Autors reichte
+das für einen kleinen Probelauf.
+
+108
+00:04:47,380 --> 00:04:50,640
+Eine von Hand angepasste
+Version schaffte vier von fünf.
+
+109
+00:04:50,690 --> 00:04:53,780
+Rollen wir das Papier aus und
+lesen einen dieser vier Fälle.
+
+110
+00:04:53,830 --> 00:04:56,900
+Ein Fluggast ärgert sich über
+die Gebühr für eine Umbuchung.
+
+111
+00:04:56,950 --> 00:04:59,660
+Die Antwort erklärt Erstattungen,
+nicht die Gebühr.
+
+112
+00:04:59,710 --> 00:05:01,910
+Und der Prüfer bewertete sie als gut.
+
+113
+00:05:04,440 --> 00:05:06,830
+Laut Buch ist diese Bewertung fraglich.
+
+114
+00:05:06,880 --> 00:05:09,460
+Wir können es prüfen,
+denn jedes Wort blieb erhalten.
+
+115
+00:05:09,510 --> 00:05:13,060
+Ein zweiter Tisch kann also helfen,
+ist aber keine Garantie.
+
+116
+00:05:14,560 --> 00:05:18,660
+Ein paar Grenzen: Das ist ein Modell,
+mit einem Versuch pro Nachricht.
+
+117
+00:05:18,710 --> 00:05:22,080
+Die Änderung entstand aus genau
+diesen fünf schwierigen Fluggästen.
+
+118
+00:05:22,130 --> 00:05:24,530
+Wie sie bei neuen abschneidet,
+wissen wir nicht.
+
+119
+00:05:24,580 --> 00:05:26,230
+Auch Rückgängigmachen hat Grenzen.
+
+120
+00:05:26,280 --> 00:05:28,020
+Alte Zeilen kannst du zurückholen.
+
+121
+00:05:28,070 --> 00:05:30,850
+Aber schon erstattetes Geld
+kommt dadurch nicht zurück.
+
+122
+00:05:30,900 --> 00:05:32,710
+Und das Regal gibt es nicht wirklich.
+
+123
+00:05:32,760 --> 00:05:35,740
+Das sind Gewohnheiten von Leuten,
+die KI-Systeme bauen.
+
+124
+00:05:35,790 --> 00:05:37,580
+Manche können auch deine werden.
+
+125
+00:05:41,020 --> 00:05:43,690
+Füllen wir das leere Regal noch einmal.
+
+126
+00:05:43,740 --> 00:05:46,590
+Ein Inhaltsverzeichnis,
+damit der Tisch frei bleibt.
+
+127
+00:05:46,640 --> 00:05:50,500
+Ein kleines Messer, damit man jede Änderung
+verfolgen und rückgängig machen kann.
+
+128
+00:05:50,550 --> 00:05:53,280
+Eine Papierrolle, damit nichts
+Vergangenes verloren geht.
+
+129
+00:05:53,330 --> 00:05:56,880
+Ein zweiter Tisch, damit niemand
+seine Arbeit nur selbst prüft.
+
+130
+00:05:56,930 --> 00:06:01,020
+Und zwei Kisten: was sich ändern soll,
+und was sich nicht ändern darf.
+
+131
+00:06:01,070 --> 00:06:03,170
+Auf den Schildern: die Namen aus dem Buch.
+
+132
+00:06:07,550 --> 00:06:12,520
+Sie kommen wieder, wenn eine KI eine Fähigkeit
+lernt, Code repariert oder getestet wird.
+
+133
+00:06:12,780 --> 00:06:14,420
+Eine Frage zum Mitnehmen:
+
+134
+00:06:14,470 --> 00:06:17,540
+Du bittest eine KI, einen Satz in
+deinem Lebenslauf zu verbessern.
+
+135
+00:06:17,590 --> 00:06:20,330
+Sie schickt eine ganz neue
+Seite zurück und sagt:
+
+136
+00:06:20,380 --> 00:06:22,140
+Fertig, viel besser.
+
+137
+00:06:24,610 --> 00:06:28,290
+Welche der fünf Ideen hat sie ausgelassen?
+Versuch, zwei zu nennen.
+
+138
+00:06:31,330 --> 00:06:35,180
+Nächstes Mal: Warum scheitern
+kluge Modelle an echter Arbeit?
+
+139
+00:06:35,230 --> 00:06:39,210
+Stell dir einen brillanten Menschen vor,
+am ersten Tag, an einem leeren Tisch.

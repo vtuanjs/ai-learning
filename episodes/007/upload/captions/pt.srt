@@ -1,0 +1,803 @@
+1
+00:00:00,000 --> 00:00:02,920
+Nesta aula, a gente vê uma
+pequena linha de texto
+
+2
+00:00:02,970 --> 00:00:06,620
+que pode deixar um agente de
+IA mais lento e mais caro.
+
+3
+00:00:06,760 --> 00:00:09,880
+Tudo o que ela faz é dizer
+ao agente que horas são.
+
+4
+00:00:09,930 --> 00:00:14,660
+Primeiro, vemos como um modelo lê,
+e que parte desse trabalho dá para guardar.
+
+5
+00:00:14,710 --> 00:00:18,940
+Depois, mudamos só essa linha
+e vemos quanto se perde.
+
+6
+00:00:18,990 --> 00:00:20,970
+Depois disso, um teste real.
+
+7
+00:00:21,020 --> 00:00:23,020
+Você vai tentar adivinhar o resultado.
+
+8
+00:00:23,540 --> 00:00:26,620
+Uma loja tem um agente de
+IA que atende os clientes.
+
+9
+00:00:26,670 --> 00:00:28,140
+O papagaio é o modelo.
+
+10
+00:00:28,190 --> 00:00:31,770
+Fora o treinamento, ele só tem
+os cartões que estão na mesa.
+
+11
+00:00:31,820 --> 00:00:33,740
+Embaixo de tudo, as regras da loja.
+
+12
+00:00:33,790 --> 00:00:35,910
+O atendimento vai das nove às cinco.
+
+13
+00:00:35,960 --> 00:00:37,640
+Depois, uma lista de ferramentas.
+
+14
+00:00:37,690 --> 00:00:39,250
+Em cima, um cliente pergunta:
+
+15
+00:00:39,300 --> 00:00:41,330
+posso falar com alguém agora?
+
+16
+00:00:41,390 --> 00:00:43,810
+Para responder,
+o papagaio precisa da hora.
+
+17
+00:00:43,860 --> 00:00:47,090
+Então um desenvolvedor enfia
+mais um cartão embaixo da pilha.
+
+18
+00:00:47,140 --> 00:00:49,470
+Hora atual: duas e cinco.
+
+19
+00:00:49,580 --> 00:00:53,090
+Cada vez que o agente precisa do modelo,
+a pilha inteira entra de novo.
+
+20
+00:00:53,140 --> 00:00:54,670
+Isso é uma chamada.
+
+21
+00:00:54,720 --> 00:00:57,340
+E, em toda chamada,
+o cartão do relógio é novo.
+
+22
+00:00:57,390 --> 00:01:00,600
+Um cartão muda. Os três
+acima dele continuam iguais.
+
+23
+00:01:00,650 --> 00:01:02,990
+Então, quanto trabalho
+precisa ser refeito?
+
+24
+00:01:04,250 --> 00:01:06,270
+O papagaio lê de baixo para cima.
+
+25
+00:01:06,320 --> 00:01:09,270
+Para cada cartão, ele faz
+uma plaquinha de massinha.
+
+26
+00:01:09,400 --> 00:01:10,630
+Primeiro, o relógio.
+
+27
+00:01:10,680 --> 00:01:13,330
+A plaquinha diz: são duas e cinco.
+
+28
+00:01:13,390 --> 00:01:16,560
+Depois, as regras.
+Aberto das nove às cinco.
+
+29
+00:01:16,610 --> 00:01:19,890
+O papagaio olha de novo para o relógio,
+embaixo, e junta as duas coisas.
+
+30
+00:01:19,940 --> 00:01:22,550
+Esta plaquinha diz: aberto agora.
+
+31
+00:01:22,620 --> 00:01:23,940
+Olhe de novo a plaquinha.
+
+32
+00:01:23,990 --> 00:01:27,950
+Ela é das regras, mas a hora
+já está misturada nela.
+
+33
+00:01:28,640 --> 00:01:32,350
+Depois, a pergunta. O papagaio olha
+de novo todas as plaquinhas de baixo.
+
+34
+00:01:32,400 --> 00:01:35,880
+Ele tira muito das regras,
+e só um pouco das outras.
+
+35
+00:01:35,940 --> 00:01:38,550
+Esse olhar para trás se
+chama atenção (attention).
+
+36
+00:01:38,750 --> 00:01:40,600
+Cada plaquinha tem duas metades.
+
+37
+00:01:40,650 --> 00:01:43,620
+A chave (key) diz do que ela trata,
+para poder ser encontrada.
+
+38
+00:01:43,670 --> 00:01:46,200
+O valor (value) é o que
+dá para tirar dela.
+
+39
+00:01:46,250 --> 00:01:49,910
+Então toda plaquinha é feita olhando
+para baixo. Nunca para cima.
+
+40
+00:01:50,550 --> 00:01:52,220
+Fazer plaquinhas dá trabalho.
+
+41
+00:01:52,270 --> 00:01:55,460
+Por isso, o serviço que roda o
+modelo guarda todas em uma bandeja.
+
+42
+00:01:55,540 --> 00:01:58,310
+Primeiro, a bandeja ajuda
+dentro de uma mesma resposta.
+
+43
+00:01:58,360 --> 00:02:01,780
+O papagaio lê e escreve em
+pedacinhos, chamados tokens.
+
+44
+00:02:01,830 --> 00:02:05,480
+A cada pedacinho novo que escreve,
+ele olha de novo todas as plaquinhas.
+
+45
+00:02:05,530 --> 00:02:09,240
+Sem a bandeja, ele refaria todas
+as plaquinhas a cada pedacinho.
+
+46
+00:02:09,290 --> 00:02:12,590
+Com a bandeja, ele faz só
+uma plaquinha nova por vez.
+
+47
+00:02:12,640 --> 00:02:14,780
+Chaves e valores,
+guardados em uma bandeja.
+
+48
+00:02:14,830 --> 00:02:16,810
+Isso é o KV cache.
+
+49
+00:02:20,000 --> 00:02:22,240
+A bandeja também pode
+ajudar na próxima chamada.
+
+50
+00:02:22,290 --> 00:02:24,020
+A pilha inteira chega de novo.
+
+51
+00:02:24,070 --> 00:02:27,970
+Mas, se os cartões forem exatamente iguais,
+as plaquinhas antigas podem voltar.
+
+52
+00:02:28,020 --> 00:02:30,800
+Só os cartões novos, em cima,
+precisam de plaquinhas novas.
+
+53
+00:02:30,850 --> 00:02:33,350
+Isso costuma se chamar prompt caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+A bandeja não é uma memória.
+
+55
+00:02:35,120 --> 00:02:37,200
+O papagaio ainda recebe todos os cartões.
+
+56
+00:02:37,250 --> 00:02:39,920
+Ele só pula o trabalho que já foi feito.
+
+57
+00:02:40,240 --> 00:02:41,400
+De volta à nossa loja.
+
+58
+00:02:41,450 --> 00:02:44,430
+Um minuto depois, a pilha
+inteira entra de novo.
+
+59
+00:02:44,480 --> 00:02:48,790
+Agora o relógio diz duas e seis,
+então a plaquinha antiga dele sai.
+
+60
+00:02:48,870 --> 00:02:51,690
+Mas a das regras foi feita
+olhando para o relógio antigo.
+
+61
+00:02:51,740 --> 00:02:53,410
+Então ela sai também.
+
+62
+00:02:53,460 --> 00:02:55,360
+As ferramentas. A pergunta.
+
+63
+00:02:55,410 --> 00:02:58,920
+Toda plaquinha acima do relógio foi
+feita com a hora antiga embaixo.
+
+64
+00:02:58,970 --> 00:03:00,260
+Saem todas.
+
+65
+00:03:00,310 --> 00:03:01,250
+Mas espere.
+
+66
+00:03:01,550 --> 00:03:03,950
+Às duas e seis, a loja ainda está aberta.
+
+67
+00:03:04,000 --> 00:03:05,750
+A plaquinha ainda estava certa.
+
+68
+00:03:05,800 --> 00:03:07,610
+Verdade. Mas nada confere isso.
+
+69
+00:03:07,660 --> 00:03:11,110
+E, às cinco e um, a mesma
+plaquinha estaria errada.
+
+70
+00:03:11,960 --> 00:03:14,040
+Então a regra é rígida.
+
+71
+00:03:14,820 --> 00:03:17,330
+Abaixo da primeira diferença,
+elas podem ficar.
+
+72
+00:03:17,380 --> 00:03:19,910
+Dali para cima, todas são refeitas.
+
+73
+00:03:20,810 --> 00:03:23,730
+E a resposta não pode começar
+enquanto isso não acabar.
+
+74
+00:03:23,780 --> 00:03:26,490
+É por isso que uma linha
+pode custar tanto.
+
+75
+00:03:26,540 --> 00:03:27,890
+Você não paga pela linha.
+
+76
+00:03:27,940 --> 00:03:30,650
+Você paga por tudo o que
+está empilhado em cima dela.
+
+77
+00:03:31,400 --> 00:03:33,240
+E a diferença pode ser minúscula.
+
+78
+00:03:33,290 --> 00:03:37,720
+Os cartões são unidos em uma longa tira
+de texto, sempre no mesmo formato.
+
+79
+00:03:37,770 --> 00:03:40,220
+Um espaço a mais pode bastar.
+
+80
+00:03:42,120 --> 00:03:45,400
+Agora, um teste real,
+do livro por trás desta série:
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth, de Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+O modelo é o Kimi K2.6.
+A tarefa é pequena.
+
+83
+00:03:52,210 --> 00:03:54,810
+Achar os arquivos de código
+de uma pasta, ler dois deles
+
+84
+00:03:54,860 --> 00:03:57,200
+e resumir os dois em três frases.
+
+85
+00:03:57,330 --> 00:04:00,440
+Na versão um, nada na base muda.
+
+86
+00:04:00,490 --> 00:04:02,830
+Foram três chamadas. O serviço informou
+
+87
+00:04:02,880 --> 00:04:06,880
+que plaquinhas guardadas foram
+reaproveitadas em 768 tokens.
+
+88
+00:04:06,930 --> 00:04:09,350
+O resto do texto era
+principalmente os dois arquivos.
+
+89
+00:04:09,400 --> 00:04:11,610
+Eles só chegaram na última chamada.
+
+90
+00:04:11,840 --> 00:04:14,240
+A versão dois tem as
+mesmas três ferramentas.
+
+91
+00:04:14,290 --> 00:04:16,050
+Mesmos nomes, mesmas palavras.
+
+92
+00:04:16,100 --> 00:04:19,140
+Mas, antes de cada chamada,
+a ordem delas é embaralhada.
+
+93
+00:04:19,190 --> 00:04:22,760
+No formato deste modelo, a lista de
+ferramentas fica embaixo de tudo.
+
+94
+00:04:22,810 --> 00:04:25,160
+Então, o que acontece com os 768?
+
+95
+00:04:25,210 --> 00:04:28,170
+Cai um pouco, ou cai muito? Dê um palpite.
+
+96
+00:04:30,770 --> 00:04:32,990
+256.
+
+97
+00:04:33,460 --> 00:04:35,110
+Só sobrou um terço.
+
+98
+00:04:35,160 --> 00:04:37,210
+Para você, é a mesma caixa de ferramentas.
+
+99
+00:04:37,260 --> 00:04:39,520
+Para a bandeja, é outra pilha.
+
+100
+00:04:39,570 --> 00:04:42,200
+Por que não zero? O arquivo
+de resultados não diz.
+
+101
+00:04:42,250 --> 00:04:45,870
+Mas, com só três ferramentas,
+uma ordem antiga pode ter se repetido.
+
+102
+00:04:45,920 --> 00:04:49,140
+Outra versão tinha um relógio,
+acima das ferramentas e das regras.
+
+103
+00:04:49,190 --> 00:04:51,620
+O total dela foi igual ao da versão um.
+
+104
+00:04:51,670 --> 00:04:54,330
+Mas esse número não mostra
+se um relógio é inofensivo.
+
+105
+00:04:54,380 --> 00:04:56,910
+A versão com relógio rodou
+logo depois da versão um.
+
+106
+00:04:56,960 --> 00:04:58,720
+Então talvez tenha tido ajuda extra:
+
+107
+00:04:58,770 --> 00:05:01,440
+plaquinhas que a versão
+um deixou na bandeja.
+
+108
+00:05:01,490 --> 00:05:03,630
+A queda da versão dois
+também tem um porém.
+
+109
+00:05:03,680 --> 00:05:06,450
+Na versão um, o cartão
+da tarefa ficou embaixo.
+
+110
+00:05:06,500 --> 00:05:09,720
+Nas outras duas, ele voltava
+para cima antes de cada chamada.
+
+111
+00:05:09,770 --> 00:05:12,570
+Então a queda pode não
+vir só do embaralhamento.
+
+112
+00:05:12,620 --> 00:05:14,760
+E cada versão rodou só uma vez.
+
+113
+00:05:14,810 --> 00:05:17,570
+Estes números são exemplos, não uma lei.
+
+114
+00:05:18,090 --> 00:05:20,080
+Agora imagine uma tarefa longa.
+
+115
+00:05:20,130 --> 00:05:24,430
+Cinquenta chamadas, resultado após resultado,
+tudo empilhado em cima de um relógio.
+
+116
+00:05:24,480 --> 00:05:27,460
+A cada chamada, todas as
+plaquinhas deles são refeitas.
+
+117
+00:05:27,510 --> 00:05:29,390
+Então não pergunte só o que muda.
+
+118
+00:05:29,440 --> 00:05:31,630
+Pergunte quanta coisa está em cima.
+
+119
+00:05:32,450 --> 00:05:35,860
+Agora, a conta da leitura,
+com preços de dezembro de 2026.
+
+120
+00:05:35,910 --> 00:05:38,400
+Escrever a resposta é cobrado à parte.
+
+121
+00:05:38,450 --> 00:05:43,760
+Em muitos modelos Claude, reaproveitar plaquinhas
+guardadas custa um décimo do preço normal.
+
+122
+00:05:43,810 --> 00:05:47,030
+Mas guardá-las, na primeira vez,
+custa um quarto a mais.
+
+123
+00:05:47,080 --> 00:05:49,890
+Digamos que você envie a mesma
+pilha dez vezes seguidas.
+
+124
+00:05:49,940 --> 00:05:54,250
+Se a base nunca muda, você paga
+cerca de duas pilhas, não dez.
+
+125
+00:05:54,890 --> 00:05:56,500
+Com um relógio embaixo de tudo,
+
+126
+00:05:56,550 --> 00:06:00,100
+você guarda plaquinhas novas toda
+vez, e nunca chega a usá-las.
+
+127
+00:06:00,150 --> 00:06:02,750
+Isso dá doze pilhas e meia.
+
+128
+00:06:03,720 --> 00:06:06,650
+Mais do que se nada tivesse sido
+guardado entre as chamadas.
+
+129
+00:06:06,700 --> 00:06:09,420
+Os modelos mais novos da OpenAI
+cobram de forma parecida.
+
+130
+00:06:09,720 --> 00:06:10,680
+Três hábitos.
+
+131
+00:06:10,730 --> 00:06:12,430
+Um: congele a base.
+
+132
+00:06:12,480 --> 00:06:15,950
+Regras e ferramentas mantêm as
+mesmas palavras, na mesma ordem.
+
+133
+00:06:16,000 --> 00:06:18,680
+Dois: o que muda vai em cima.
+
+134
+00:06:18,730 --> 00:06:20,790
+A hora, um saldo, uma contagem:
+
+135
+00:06:20,840 --> 00:06:22,980
+cada atualização é um cartão novo.
+
+136
+00:06:23,030 --> 00:06:25,260
+E o cartão antigo do
+relógio? Deixe quieto.
+
+137
+00:06:25,310 --> 00:06:29,730
+O cartão novo diz quando era verdade,
+para o papagaio saber qual usar.
+
+138
+00:06:29,780 --> 00:06:30,490
+Três:
+
+139
+00:06:30,540 --> 00:06:34,180
+mantenha o formato padrão e
+etiquete cada cartão corretamente.
+
+140
+00:06:34,230 --> 00:06:36,360
+As etiquetas não importam
+só para a bandeja.
+
+141
+00:06:36,410 --> 00:06:40,490
+As anotações do próprio modelo, o pensamento
+dele, também podem ser cartões na mesa.
+
+142
+00:06:40,540 --> 00:06:43,890
+Em alguns modelos, uma pergunta
+nova apaga as anotações antigas.
+
+143
+00:06:43,940 --> 00:06:47,120
+Se um resultado de ferramenta levar
+por engano a etiqueta de usuário,
+
+144
+00:06:47,170 --> 00:06:50,290
+o papagaio pode perder essas
+anotações no meio da tarefa.
+
+145
+00:06:50,340 --> 00:06:54,190
+Em alguns Claude mais novos, as anotações
+ficam presas a tudo o que está abaixo.
+
+146
+00:06:54,240 --> 00:06:57,480
+Mude a base, e a próxima chamada
+pode falhar com um erro.
+
+147
+00:06:57,730 --> 00:07:01,390
+Em um sistema grande, muitas conversas
+podem usar os mesmos cartões da base.
+
+148
+00:07:01,440 --> 00:07:05,230
+Mas ponha ali três configurações,
+como o idioma, com duas opções cada.
+
+149
+00:07:05,280 --> 00:07:07,850
+Você pode acabar com
+oito pilhas diferentes.
+
+150
+00:07:08,540 --> 00:07:10,670
+Então suba essas configurações também.
+
+151
+00:07:10,720 --> 00:07:12,610
+E se algo ainda quebrar a pilha?
+
+152
+00:07:12,660 --> 00:07:17,380
+Um serviço já consegue comparar duas chamadas
+e apontar a primeira coisa que mudou.
+
+153
+00:07:18,270 --> 00:07:20,350
+Agora, o que a massinha esconde.
+
+154
+00:07:20,400 --> 00:07:22,520
+Plaquinhas de verdade não têm palavras.
+
+155
+00:07:22,570 --> 00:07:27,180
+São longas listas de números, feitas
+para cada token, não para cada cartão.
+
+156
+00:07:27,230 --> 00:07:29,760
+Uma bandeja não torna
+grátis uma pilha longa.
+
+157
+00:07:29,810 --> 00:07:33,090
+Cada token novo ainda olha
+de novo todas as plaquinhas.
+
+158
+00:07:33,140 --> 00:07:37,890
+As plaquinhas só ficam guardadas por um tempo,
+e uma pilha bem curta pode nem ser guardada.
+
+159
+00:07:37,940 --> 00:07:39,890
+E barato não é o objetivo.
+
+160
+00:07:39,940 --> 00:07:42,850
+Jogue fora cartões antigos,
+e a pilha fica curta.
+
+161
+00:07:42,900 --> 00:07:45,860
+Mas o papagaio pode perder um
+dado de que ainda precisa.
+
+162
+00:07:46,200 --> 00:07:48,200
+Mais uma vez, com a mesa vazia.
+
+163
+00:07:48,250 --> 00:07:50,080
+O papagaio lê de baixo para cima.
+
+164
+00:07:50,130 --> 00:07:54,190
+Cada cartão ganha uma plaquinha,
+feita olhando tudo o que está abaixo.
+
+165
+00:07:54,280 --> 00:07:55,810
+As plaquinhas são guardadas.
+
+166
+00:07:55,860 --> 00:07:58,730
+Próxima chamada: mesmos cartões,
+mesmas plaquinhas.
+
+167
+00:07:58,780 --> 00:08:00,510
+Só o topo é novo.
+
+168
+00:08:00,560 --> 00:08:04,630
+Mude um cartão, e todas as plaquinhas
+dali para cima são refeitas.
+
+169
+00:08:04,680 --> 00:08:08,210
+Então deixe a base quieta
+e ponha o relógio em cima.
+
+170
+00:08:09,190 --> 00:08:11,100
+Uma pergunta para você levar.
+
+171
+00:08:11,150 --> 00:08:13,860
+O agente também precisa do
+crédito do cliente na loja,
+
+172
+00:08:13,910 --> 00:08:16,380
+um número que muda durante a conversa.
+
+173
+00:08:16,430 --> 00:08:18,060
+Onde você põe esse cartão?
+
+174
+00:08:18,110 --> 00:08:21,360
+Quando o número muda, o que
+acontece com o cartão antigo?
+
+175
+00:08:24,250 --> 00:08:27,250
+Na próxima aula, a gente pega o
+cartão que acabou de congelar.
+
+176
+00:08:27,300 --> 00:08:30,760
+Como escrever regras que uma
+IA consiga mesmo seguir?

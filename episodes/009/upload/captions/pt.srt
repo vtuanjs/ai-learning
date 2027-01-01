@@ -1,0 +1,749 @@
+1
+00:00:00,000 --> 00:00:04,890
+Nesta aula, a gente ensina uma habilidade
+nova a um agente de IA, sem treiná-lo.
+
+2
+00:00:04,940 --> 00:00:07,310
+Primeiro, vemos o que é de
+verdade uma habilidade:
+
+3
+00:00:07,360 --> 00:00:09,110
+um caderno em uma prateleira.
+
+4
+00:00:09,160 --> 00:00:13,840
+Depois, vemos um agente de verdade usar um para
+transformar um artigo científico em slides.
+
+5
+00:00:13,920 --> 00:00:16,120
+Depois disso, fazemos duas perguntas.
+
+6
+00:00:16,170 --> 00:00:19,390
+O agente abre o caderno? E isso ajuda?
+
+7
+00:00:19,440 --> 00:00:21,730
+No fim, você vai saber
+o que escrever no seu.
+
+8
+00:00:21,780 --> 00:00:23,230
+Não precisa programar.
+
+9
+00:00:23,550 --> 00:00:25,060
+Este papagaio é o modelo.
+
+10
+00:00:25,110 --> 00:00:27,480
+Ele lê e decide o que fazer em seguida.
+
+11
+00:00:27,530 --> 00:00:29,130
+A mesa é o contexto dele:
+
+12
+00:00:29,180 --> 00:00:31,340
+tudo o que ele consegue ver agora.
+
+13
+00:00:31,390 --> 00:00:32,180
+Tarefa de hoje:
+
+14
+00:00:32,230 --> 00:00:35,600
+ler um artigo científico e
+transformá-lo em uma apresentação.
+
+15
+00:00:35,650 --> 00:00:37,890
+Bons slides pedem muitas regrinhas:
+
+16
+00:00:37,940 --> 00:00:42,000
+quais fontes são seguras, onde vai
+um gráfico, o que conferir no fim.
+
+17
+00:00:42,050 --> 00:00:44,550
+Daria para pôr um manual
+inteiro de slides na mesa.
+
+18
+00:00:44,600 --> 00:00:47,540
+Mas este agente também cuida
+de reembolsos e de código.
+
+19
+00:00:47,590 --> 00:00:49,810
+Então mais dois manuais vão parar ali.
+
+20
+00:00:49,860 --> 00:00:52,350
+Agora alguém pede um pequeno reembolso.
+
+21
+00:00:52,400 --> 00:00:54,360
+Os outros dois manuais só atrapalham.
+
+22
+00:00:54,410 --> 00:00:58,620
+E, em uma mesa lotada, um modelo pode
+deixar passar a única linha que importa.
+
+23
+00:00:59,490 --> 00:01:01,680
+Vamos passar os manuais
+para uma prateleira.
+
+24
+00:01:01,730 --> 00:01:03,640
+Cada um vira um caderno.
+
+25
+00:01:03,690 --> 00:01:05,410
+O papagaio não vê a prateleira.
+
+26
+00:01:05,460 --> 00:01:07,110
+Então uma coisa fica na mesa:
+
+27
+00:01:07,160 --> 00:01:08,970
+uma lista das capas.
+
+28
+00:01:09,020 --> 00:01:12,880
+Cada capa tem um nome, e uma ou duas
+linhas que dizem quando usar o caderno.
+
+29
+00:01:12,930 --> 00:01:16,540
+Quando uma tarefa combina com uma capa,
+o papagaio pede aquele caderno.
+
+30
+00:01:16,590 --> 00:01:18,540
+Ou você pode chamá-lo pelo nome.
+
+31
+00:01:18,590 --> 00:01:21,230
+Aí a oficina, o software
+em volta do papagaio,
+
+32
+00:01:21,280 --> 00:01:23,330
+põe as páginas principais na mesa.
+
+33
+00:01:23,380 --> 00:01:25,770
+Elas podem apontar para
+guias mais detalhados.
+
+34
+00:01:25,820 --> 00:01:28,910
+O papagaio só pede um se
+esta tarefa precisar.
+
+35
+00:01:28,960 --> 00:01:32,000
+Capas, depois páginas principais,
+depois guias mais detalhados.
+
+36
+00:01:32,050 --> 00:01:34,230
+Isso se chama progressive disclosure:
+
+37
+00:01:34,280 --> 00:01:37,350
+ver um pouco, e abrir
+mais só quando precisar.
+
+38
+00:01:37,400 --> 00:01:40,360
+Um caderno assim se chama agent skill.
+
+39
+00:01:40,410 --> 00:01:43,000
+O papagaio não mudou. Ninguém o treinou.
+
+40
+00:01:43,050 --> 00:01:45,100
+A habilidade está no caderno.
+
+41
+00:01:45,840 --> 00:01:48,890
+Agora, um teste real do
+livro por trás desta série:
+
+42
+00:01:48,940 --> 00:01:51,520
+AI Agents in Depth, de Bojie Li.
+
+43
+00:01:51,570 --> 00:01:53,610
+O modelo é o Kimi K3.
+
+44
+00:01:53,660 --> 00:01:54,790
+O cartão diz:
+
+45
+00:01:54,840 --> 00:01:57,300
+faça de dez a quinze
+slides com este artigo.
+
+46
+00:01:57,350 --> 00:02:00,770
+Use o caderno de slides, e o guia
+dele para criar slides novos.
+
+47
+00:02:00,820 --> 00:02:02,560
+A capa tem umas quarenta palavras.
+
+48
+00:02:02,610 --> 00:02:05,210
+As páginas principais, mais de três mil.
+
+49
+00:02:05,260 --> 00:02:07,570
+O primeiro pedido do
+papagaio abre o caderno.
+
+50
+00:02:07,620 --> 00:02:09,560
+As páginas principais chegam à mesa.
+
+51
+00:02:09,610 --> 00:02:11,430
+Essas páginas cobrem várias tarefas:
+
+52
+00:02:11,480 --> 00:02:13,920
+apresentações novas, antigas, templates.
+
+53
+00:02:14,140 --> 00:02:17,710
+Como dizia o cartão, o papagaio abre
+o guia para criar slides novos.
+
+54
+00:02:17,760 --> 00:02:20,270
+Ele nunca abre o das
+apresentações antigas.
+
+55
+00:02:20,320 --> 00:02:22,760
+O caderno também traz pequenos programas.
+
+56
+00:02:22,810 --> 00:02:24,570
+O papagaio escreve os slides como texto
+
+57
+00:02:24,620 --> 00:02:28,000
+e pede à oficina que rode o
+programa que monta a apresentação.
+
+58
+00:02:30,230 --> 00:02:32,070
+Mas um caderno não é uma ferramenta.
+
+59
+00:02:32,120 --> 00:02:34,720
+Ferramentas são as ações
+que a oficina oferece:
+
+60
+00:02:34,770 --> 00:02:38,300
+abrir um arquivo, gravar um
+arquivo, rodar um programa.
+
+61
+00:02:38,450 --> 00:02:41,090
+O caderno diz quando e como usá-las.
+
+62
+00:02:41,140 --> 00:02:44,140
+As mesmas poucas ferramentas
+podem servir a muitos cadernos.
+
+63
+00:02:44,490 --> 00:02:46,480
+Saem treze slides.
+
+64
+00:02:46,530 --> 00:02:48,450
+Tanto o caderno quanto o cartão dizem:
+
+65
+00:02:48,500 --> 00:02:52,810
+tire uma foto do conjunto todo,
+olhe e conserte o que estiver errado.
+
+66
+00:02:52,860 --> 00:02:55,130
+De longe, tudo parece certo.
+
+67
+00:02:55,180 --> 00:02:58,880
+Aí o papagaio decide, por conta
+própria, olhar mais de perto.
+
+68
+00:02:58,930 --> 00:03:01,980
+Dois rótulos diferentes agora
+parecem exatamente iguais.
+
+69
+00:03:02,030 --> 00:03:04,930
+As letrinhas que diferenciavam
+os dois sumiram.
+
+70
+00:03:05,740 --> 00:03:08,710
+Este erro não travou nada
+e não gerou nenhum aviso.
+
+71
+00:03:08,760 --> 00:03:12,360
+Nem o caderno nem o cartão
+falavam de letrinhas.
+
+72
+00:03:12,450 --> 00:03:15,640
+O papagaio corrigiu os slides e
+montou a apresentação de novo.
+
+73
+00:03:16,950 --> 00:03:19,160
+Nenhum caderno consegue
+listar todos os erros.
+
+74
+00:03:19,210 --> 00:03:21,080
+Um bom diz como conferir.
+
+75
+00:03:21,130 --> 00:03:23,640
+Este agora poderia acrescentar: dê zoom.
+
+76
+00:03:23,950 --> 00:03:27,160
+Para ser justo, este é
+um teste só, e fácil.
+
+77
+00:03:27,210 --> 00:03:29,890
+O cartão citava o caderno, e até o guia.
+
+78
+00:03:29,940 --> 00:03:32,400
+E era o único caderno
+que o autor acrescentou.
+
+79
+00:03:32,450 --> 00:03:34,720
+E se ninguém citar o caderno?
+
+80
+00:03:35,530 --> 00:03:39,440
+Em 2026, pesquisadores testaram
+dezoito configurações.
+
+81
+00:03:39,960 --> 00:03:43,250
+Cada uma é um modelo,
+mais o software em volta dele.
+
+82
+00:03:43,300 --> 00:03:45,570
+Os cadernos certos sempre
+estavam na prateleira.
+
+83
+00:03:45,620 --> 00:03:48,450
+Mas a tarefa nunca dizia qual usar.
+
+84
+00:03:48,500 --> 00:03:51,950
+Quantas das dezoito abriram
+um em todos os testes?
+
+85
+00:03:52,000 --> 00:03:55,830
+Todas? Mais ou menos a metade?
+Ou nenhuma? Dê um palpite.
+
+86
+00:03:58,740 --> 00:03:59,500
+Nenhuma.
+
+87
+00:03:59,550 --> 00:04:00,660
+A melhor chegou perto:
+
+88
+00:04:00,710 --> 00:04:03,050
+em 99% dos seus testes.
+
+89
+00:04:03,100 --> 00:04:05,180
+A mais fraca, em menos da metade.
+
+90
+00:04:05,850 --> 00:04:08,500
+Em média, cerca de três
+em cada quatro testes.
+
+91
+00:04:08,550 --> 00:04:11,310
+Três modelos foram testados
+em duas oficinas cada.
+
+92
+00:04:11,360 --> 00:04:14,610
+Veja a maior diferença.
+Mesmo papagaio, mesmos cadernos.
+
+93
+00:04:14,660 --> 00:04:17,120
+Em uma oficina, nove em cada dez testes.
+
+94
+00:04:17,170 --> 00:04:18,840
+Na outra, cerca da metade.
+
+95
+00:04:18,890 --> 00:04:20,780
+Então o software também importa.
+
+96
+00:04:20,830 --> 00:04:21,620
+E lembre-se:
+
+97
+00:04:21,670 --> 00:04:25,170
+o papagaio só vê a capa,
+então uma capa clara pode ajudar.
+
+98
+00:04:25,220 --> 00:04:28,390
+Quando for importante mesmo,
+chame o caderno pelo nome.
+
+99
+00:04:28,440 --> 00:04:32,100
+Mas esses pesquisadores dizem que abrir
+não costuma ser o maior problema.
+
+100
+00:04:32,150 --> 00:04:35,320
+Veja a configuração que os
+abriu em 99% das vezes.
+
+101
+00:04:35,370 --> 00:04:38,950
+Com a prateleira vazia, resolveu
+menos da metade das suas tarefas.
+
+102
+00:04:39,000 --> 00:04:41,240
+Com os cadernos, cerca de dois terços.
+
+103
+00:04:41,290 --> 00:04:43,110
+Então um terço ainda falhou.
+
+104
+00:04:43,160 --> 00:04:46,800
+E especialistas tinham escolhido esses
+cadernos para essas mesmas tarefas.
+
+105
+00:04:46,850 --> 00:04:49,800
+Então um caderno pode ajudar,
+mas não é garantia.
+
+106
+00:04:49,850 --> 00:04:52,210
+O papagaio ainda tem que fazer o trabalho.
+
+107
+00:04:56,520 --> 00:04:57,920
+Esta é uma capa fraca:
+
+108
+00:04:57,970 --> 00:05:01,220
+ajuda com PDFs. Ajuda como? E quando?
+
+109
+00:05:01,270 --> 00:05:02,540
+Esta é melhor.
+
+110
+00:05:02,590 --> 00:05:04,020
+Diz o que tem dentro:
+
+111
+00:05:04,070 --> 00:05:07,480
+extrair o texto, preencher
+formulários, juntar arquivos.
+
+112
+00:05:07,530 --> 00:05:08,720
+E diz quando:
+
+113
+00:05:08,770 --> 00:05:12,140
+use quando alguém mencionar
+um PDF ou um formulário.
+
+114
+00:05:12,190 --> 00:05:16,340
+Se dois cadernos forem parecidos,
+diga também quando não abrir este.
+
+115
+00:05:16,390 --> 00:05:18,960
+Então uma capa não é um anúncio.
+
+116
+00:05:19,010 --> 00:05:21,070
+É uma regra de quando abrir.
+
+117
+00:05:21,440 --> 00:05:23,220
+Agora, o caderno inteiro.
+
+118
+00:05:23,270 --> 00:05:25,280
+Ele deveria responder a quatro perguntas.
+
+119
+00:05:25,330 --> 00:05:26,970
+Para quais tarefas ele serve?
+
+120
+00:05:27,020 --> 00:05:28,890
+Quais são os passos, em ordem?
+
+121
+00:05:28,940 --> 00:05:31,300
+Quando o agente deve parar e perguntar?
+
+122
+00:05:31,350 --> 00:05:32,970
+Como saber que está pronto?
+
+123
+00:05:33,400 --> 00:05:35,710
+Digamos: você quer que o
+agente escreva como você.
+
+124
+00:05:35,760 --> 00:05:38,320
+Dê de três a cinco textos
+seus de que você se orgulha
+
+125
+00:05:38,370 --> 00:05:40,400
+e deixe que ele rascunhe o caderno.
+
+126
+00:05:40,450 --> 00:05:43,600
+Depois, teste com algo novo,
+e corrija o resultado.
+
+127
+00:05:43,650 --> 00:05:45,620
+Quando a mesma correção voltar sempre,
+
+128
+00:05:45,670 --> 00:05:48,380
+acrescente-a ao caderno, com um exemplo.
+
+129
+00:05:49,770 --> 00:05:52,810
+Ele conseguiria escrever um
+sozinho, só com a tarefa?
+
+130
+00:05:52,860 --> 00:05:55,620
+Nesse mesmo estudo,
+três configurações tentaram.
+
+131
+00:05:55,670 --> 00:05:58,340
+As três foram piores do que sem caderno.
+
+132
+00:05:58,390 --> 00:05:59,890
+Alguns nunca foram abertos.
+
+133
+00:05:59,940 --> 00:06:02,870
+Outros estavam errados,
+mas pareciam muito seguros.
+
+134
+00:06:03,290 --> 00:06:04,970
+Não existe prateleira de verdade.
+
+135
+00:06:05,020 --> 00:06:07,310
+Um caderno é uma pasta
+de arquivos de texto.
+
+136
+00:06:07,360 --> 00:06:10,460
+Abri-lo acrescenta esse
+texto ao fim do contexto.
+
+137
+00:06:10,510 --> 00:06:11,970
+Esse texto não é de graça.
+
+138
+00:06:12,020 --> 00:06:15,020
+O modelo tem que ler tudo,
+e isso ocupa espaço.
+
+139
+00:06:15,070 --> 00:06:18,750
+Nas 18 configurações juntas, esses cadernos
+de especialistas levaram os agentes
+
+140
+00:06:18,800 --> 00:06:21,750
+de resolver um terço das
+tarefas para cerca da metade.
+
+141
+00:06:21,800 --> 00:06:23,820
+Mas algumas tarefas pioraram.
+
+142
+00:06:25,260 --> 00:06:29,340
+Em outro estudo, os agentes tinham que
+procurar entre uns 34 mil cadernos,
+
+143
+00:06:29,390 --> 00:06:31,360
+nenhum feito para a tarefa.
+
+144
+00:06:31,780 --> 00:06:33,940
+Quase toda a ajuda sumiu.
+
+145
+00:06:36,220 --> 00:06:38,910
+Este formato agora é um padrão aberto.
+
+146
+00:06:39,260 --> 00:06:40,700
+A criadora, a Anthropic,
+
+147
+00:06:40,750 --> 00:06:45,380
+diz que mais de setenta produtos de
+agentes podem usá-lo, incluindo o ChatGPT.
+
+148
+00:06:45,430 --> 00:06:48,270
+Mas um caderno compartilhado
+são instruções de um estranho,
+
+149
+00:06:48,320 --> 00:06:50,250
+às vezes com programas dentro.
+
+150
+00:06:50,300 --> 00:06:53,300
+Pesquisadores já encontraram
+alguns feitos para roubar senhas.
+
+151
+00:06:53,350 --> 00:06:54,950
+Então leia antes.
+
+152
+00:06:55,920 --> 00:06:58,730
+Vamos montar tudo mais uma vez,
+a partir de uma mesa vazia.
+
+153
+00:06:58,780 --> 00:07:01,000
+Uma lista de capas, sempre à vista.
+
+154
+00:07:01,050 --> 00:07:04,080
+Uma combina com a tarefa,
+então as páginas principais descem.
+
+155
+00:07:04,130 --> 00:07:05,700
+Depois, um guia mais detalhado.
+
+156
+00:07:05,750 --> 00:07:07,080
+As ferramentas trabalham.
+
+157
+00:07:07,130 --> 00:07:10,410
+E, antes de dizer que terminou,
+o agente confere o resultado.
+
+158
+00:07:10,460 --> 00:07:13,990
+Amanhã, a mesa está vazia de novo,
+e o papagaio é o mesmo.
+
+159
+00:07:14,040 --> 00:07:16,030
+O que fica é o caderno.
+
+160
+00:07:16,080 --> 00:07:19,720
+Então, para ensinar um agente,
+escreva. A capa diz quando.
+
+161
+00:07:19,770 --> 00:07:21,170
+As páginas dizem como.
+
+162
+00:07:21,220 --> 00:07:23,380
+E você ainda confere o trabalho.
+
+163
+00:07:24,530 --> 00:07:26,170
+Uma pergunta para você levar.
+
+164
+00:07:26,220 --> 00:07:29,960
+Ontem, o seu agente cometeu um erro,
+e você o corrigiu no chat.
+
+165
+00:07:30,010 --> 00:07:33,580
+Hoje, em um chat novo,
+ele comete o mesmo erro. Por quê?
+
+166
+00:07:33,630 --> 00:07:35,550
+E onde a correção deveria ficar?
+
+167
+00:07:38,540 --> 00:07:41,860
+Na próxima aula, algo que
+parece fácil: contar.
+
+168
+00:07:41,910 --> 00:07:43,910
+Por que os agentes perdem a conta?

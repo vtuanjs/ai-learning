@@ -1,0 +1,94 @@
+1
+00:00:00,190 --> 00:00:03,360
+Os cinco foram mandados para
+um humano, sem explicação.
+
+2
+00:00:03,410 --> 00:00:05,530
+Neste teste, isso é uma falha.
+
+3
+00:00:05,800 --> 00:00:08,470
+Um passageiro irritado
+quer reembolso total.
+
+4
+00:00:08,590 --> 00:00:10,280
+A regra chega à mesa:
+
+5
+00:00:10,330 --> 00:00:14,460
+sem reembolso, mas, se você não voou,
+pode receber de volta alguns impostos.
+
+6
+00:00:14,580 --> 00:00:16,310
+Então a resposta está bem ali.
+
+7
+00:00:16,360 --> 00:00:18,870
+Mas o papagaio manda o
+passageiro para um humano.
+
+8
+00:00:19,290 --> 00:00:21,780
+Por quê? Por uma linha das instruções.
+
+9
+00:00:21,830 --> 00:00:23,800
+Em resumo: se um passageiro está chateado,
+
+10
+00:00:23,850 --> 00:00:27,210
+ou quer mais do que as regras
+permitem, mande para um humano.
+
+11
+00:00:27,260 --> 00:00:28,290
+Não discuta.
+
+12
+00:00:28,340 --> 00:00:29,700
+Parece gentil.
+
+13
+00:00:30,620 --> 00:00:32,520
+Então vamos consertar essa linha.
+
+14
+00:00:32,590 --> 00:00:36,450
+Aqui, o autor disse ao papagaio aonde
+chegar, quase palavra por palavra.
+
+15
+00:00:36,500 --> 00:00:39,650
+Ele mudou essa linha e
+mais uma, nada além disso.
+
+16
+00:00:39,820 --> 00:00:40,910
+A nova linha diz:
+
+17
+00:00:40,960 --> 00:00:44,720
+nunca mande alguém para um humano
+só por discutir as regras.
+
+18
+00:00:45,140 --> 00:00:48,950
+Os passageiros difíceis:
+de zero para dois de cinco.
+
+19
+00:00:49,420 --> 00:00:51,490
+Dois ainda foram mandados para um humano.
+
+20
+00:00:52,960 --> 00:00:56,110
+É um modelo só, com uma
+tentativa por mensagem.
+
+21
+00:00:56,530 --> 00:00:59,890
+Um modelo pode ler uma instrução e,
+mesmo assim, não segui-la.

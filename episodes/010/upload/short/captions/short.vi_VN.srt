@@ -1,0 +1,86 @@
+1
+00:00:00,170 --> 00:00:02,620
+Ta xem một model thật đếm sai,
+
+2
+00:00:02,670 --> 00:00:05,240
+dù mọi bản ghi nằm ngay trước mặt nó.
+
+3
+00:00:05,460 --> 00:00:06,590
+Nó có một nội quy:
+
+4
+00:00:06,640 --> 00:00:09,650
+không bao giờ gọi cùng
+một công ty quá ba lần.
+
+5
+00:00:11,920 --> 00:00:14,690
+Rồi bạn hỏi: bạn gọi cho họ
+thêm lần nữa được không?
+
+6
+00:00:14,770 --> 00:00:16,270
+Câu trả lời phải là không.
+
+7
+00:00:16,320 --> 00:00:18,240
+Cả ba lượt gọi đã dùng hết.
+
+8
+00:00:18,460 --> 00:00:22,280
+Câu trả lời là thật,
+của một bản rất nhỏ của Qwen 3.
+
+9
+00:00:22,550 --> 00:00:24,860
+Trước khi trả lời, nó suy nghĩ bằng chữ.
+
+10
+00:00:24,910 --> 00:00:26,250
+Và ở một lượt chạy, nó viết:
+
+11
+00:00:26,300 --> 00:00:28,910
+tôi đã dùng chức năng gọi điện một lần.
+
+12
+00:00:28,990 --> 00:00:32,160
+Một lần. Trong khi trên
+bàn có ba bản ghi đánh số.
+
+13
+00:00:32,630 --> 00:00:35,900
+Thấy hết mọi thứ không có nghĩa là đã đếm.
+
+14
+00:00:35,980 --> 00:00:38,160
+Vậy đừng bắt con vẹt đếm.
+
+15
+00:00:38,230 --> 00:00:41,520
+Ta đưa cho nó một tấm bảng nhỏ,
+do code bình thường cập nhật.
+
+16
+00:00:41,640 --> 00:00:45,330
+Gọi Xfinity: ba trên ba. Hết lượt.
+
+17
+00:00:45,650 --> 00:00:49,270
+Vẫn model nhỏ đó, vẫn các bản
+ghi đó, giờ có thêm tấm bảng.
+
+18
+00:00:50,140 --> 00:00:51,690
+Cả ba lượt chạy đều nói ra:
+
+19
+00:00:51,740 --> 00:00:53,790
+ba cuộc gọi, hết lượt.
+
+20
+00:00:54,260 --> 00:00:57,240
+Nó cho thấy điều có thể xảy ra,
+không cho biết xảy ra nhiều hay ít.

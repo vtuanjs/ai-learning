@@ -1,0 +1,92 @@
+1
+00:00:00,190 --> 00:00:02,580
+Die Uhrzeit lag drei Stunden daneben.
+
+2
+00:00:03,200 --> 00:00:04,350
+Hier ist die Frage.
+
+3
+00:00:04,400 --> 00:00:07,140
+Wie spät ist es in Vancouver,
+und wie ist das Wetter?
+
+4
+00:00:07,710 --> 00:00:10,030
+Für das Wetter fragte das
+Modell nach Vancouver.
+
+5
+00:00:10,080 --> 00:00:12,500
+Für die Uhrzeit fragte es nach New York.
+
+6
+00:00:13,170 --> 00:00:14,480
+Die Uhr tat ihren Job.
+
+7
+00:00:14,530 --> 00:00:17,440
+In New York war es
+wirklich kurz nach zwei.
+
+8
+00:00:17,710 --> 00:00:19,760
+Warum New York? Sicher
+wissen wir es nicht.
+
+9
+00:00:19,810 --> 00:00:21,250
+Aber schau auf die Tool-Karte.
+
+10
+00:00:21,300 --> 00:00:24,170
+Das erste Beispiel beim
+Uhrzeit-Tool ist New York.
+
+11
+00:00:24,640 --> 00:00:27,700
+Etwa anderthalb Minuten später
+startete der Autor es noch mal.
+
+12
+00:00:27,750 --> 00:00:30,570
+Gleiches Modell, gleiche
+Frage, gleiche Tools.
+
+13
+00:00:30,620 --> 00:00:33,200
+Auf die unterste Karte kam ein Satz dazu.
+
+14
+00:00:33,320 --> 00:00:33,950
+Kurz:
+
+15
+00:00:34,000 --> 00:00:38,100
+Für die Uhrzeit in Vancouver trage
+Vancouver ein, keine andere Stadt.
+
+16
+00:00:39,370 --> 00:00:41,780
+Diesmal steht in der Anfrage Vancouver.
+
+17
+00:00:41,830 --> 00:00:44,110
+Die Uhr sagt elf Minuten nach elf.
+
+18
+00:00:44,160 --> 00:00:45,650
+Und die Antwort auch.
+
+19
+00:00:45,820 --> 00:00:49,740
+Und bei je einem Lauf zeigt das,
+was passieren kann, nicht wie oft.
+
+20
+00:00:50,210 --> 00:00:52,070
+Dazwischen hat das Modell nichts gelernt.
+
+21
+00:00:52,120 --> 00:00:54,260
+Es bekam nur einen anderen Stapel.

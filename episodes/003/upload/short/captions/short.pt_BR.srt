@@ -1,0 +1,62 @@
+1
+00:00:00,125 --> 00:00:04,785
+Uma equipe de verdade melhora a nota em
+uma prova difícil, sem trocar de modelo.
+
+2
+00:00:05,055 --> 00:00:06,845
+Este papagaio é o modelo.
+
+3
+00:00:07,015 --> 00:00:09,615
+O agente deles trabalha
+sozinho em um computador.
+
+4
+00:00:09,665 --> 00:00:14,595
+Deram a ele uma prova pública de 89 tarefas,
+de consertar programas a biologia.
+
+5
+00:00:14,815 --> 00:00:17,905
+A primeira nota foi 52,8%.
+
+6
+00:00:18,155 --> 00:00:22,585
+Às vezes, ele lia o próprio trabalho,
+achava que estava bom e parava.
+
+7
+00:00:22,855 --> 00:00:25,695
+Mas ler o próprio trabalho não é testá-lo.
+
+8
+00:00:26,115 --> 00:00:28,305
+A oficina é um software comum.
+
+9
+00:00:28,475 --> 00:00:33,335
+Quando o papagaio diz que terminou,
+a oficina o segura e o lembra de testar.
+
+10
+00:00:34,005 --> 00:00:38,645
+Depois de várias rodadas de ajustes,
+o mesmo papagaio fez a mesma prova de novo.
+
+11
+00:00:38,695 --> 00:00:40,805
+66,5%.
+
+12
+00:00:41,270 --> 00:00:46,500
+A LangChain é uma empresa só, testando o próprio
+agente e melhorando-o em uma única prova.
+
+13
+00:00:46,920 --> 00:00:48,460
+Ninguém mudou o papagaio.
+
+14
+00:00:48,510 --> 00:00:50,830
+Mudaram o lugar onde ele trabalha.

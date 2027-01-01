@@ -1,0 +1,94 @@
+1
+00:00:00,190 --> 00:00:03,360
+Kelimanya dialihkan ke manusia,
+tanpa penjelasan.
+
+2
+00:00:03,410 --> 00:00:05,530
+Dalam uji ini, itu kegagalan.
+
+3
+00:00:05,800 --> 00:00:08,470
+Seorang penumpang yang
+marah minta refund penuh.
+
+4
+00:00:08,590 --> 00:00:10,280
+Aturannya muncul di meja:
+
+5
+00:00:10,330 --> 00:00:14,460
+tidak ada refund, tapi kalau belum
+terbang, sebagian pajak bisa kembali.
+
+6
+00:00:14,580 --> 00:00:16,310
+Jadi jawabannya ada di situ.
+
+7
+00:00:16,360 --> 00:00:18,870
+Tapi si beo mengalihkan
+penumpang itu ke manusia.
+
+8
+00:00:19,290 --> 00:00:21,780
+Kenapa? Karena satu baris di instruksinya.
+
+9
+00:00:21,830 --> 00:00:23,800
+Intinya: kalau penumpang kesal,
+
+10
+00:00:23,850 --> 00:00:27,210
+atau mau lebih dari yang diizinkan
+aturan, alihkan ke manusia.
+
+11
+00:00:27,260 --> 00:00:28,290
+Jangan berdebat.
+
+12
+00:00:28,340 --> 00:00:29,700
+Kedengarannya baik.
+
+13
+00:00:30,620 --> 00:00:32,520
+Jadi, ayo perbaiki baris itu.
+
+14
+00:00:32,590 --> 00:00:36,450
+Di sini, penulis memberi tahu si beo
+apa tujuannya, hampir kata demi kata.
+
+15
+00:00:36,500 --> 00:00:39,650
+Dia mengubah baris itu dan
+satu baris lain, tidak lebih.
+
+16
+00:00:39,820 --> 00:00:40,910
+Isi baris barunya:
+
+17
+00:00:40,960 --> 00:00:44,720
+jangan pernah alihkan siapa pun ke
+manusia hanya karena mendebat aturan.
+
+18
+00:00:45,140 --> 00:00:48,950
+Penumpang yang sulit:
+dari nol, jadi dua dari lima.
+
+19
+00:00:49,420 --> 00:00:51,490
+Dua masih dialihkan ke manusia.
+
+20
+00:00:52,960 --> 00:00:56,110
+Ini satu model, dengan
+satu percobaan per pesan.
+
+21
+00:00:56,530 --> 00:00:59,890
+Model bisa membaca instruksi,
+tapi tetap tidak mengikutinya.

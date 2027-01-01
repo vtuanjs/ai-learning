@@ -1,0 +1,552 @@
+1
+00:00:00,000 --> 00:00:03,390
+In this lesson, we look for
+the edge of an AI agent:
+
+2
+00:00:03,440 --> 00:00:06,590
+where the agent ends,
+and the world begins.
+
+3
+00:00:06,760 --> 00:00:11,380
+First, we build a door, and sort
+what is inside from what is outside.
+
+4
+00:00:11,510 --> 00:00:14,420
+Then we watch a real agent get stuck.
+
+5
+00:00:14,500 --> 00:00:17,220
+After that, we see who
+should check what goes out,
+
+6
+00:00:17,270 --> 00:00:20,140
+and where an agent can
+keep what it learns.
+
+7
+00:00:20,190 --> 00:00:24,380
+By the end, you'll know where to
+look first when an agent gets stuck.
+
+8
+00:00:24,870 --> 00:00:26,860
+Picture an agent as a workshop.
+
+9
+00:00:26,910 --> 00:00:27,990
+The parrot is the model:
+
+10
+00:00:28,040 --> 00:00:30,900
+it reads, and decides what to do next.
+
+11
+00:00:30,950 --> 00:00:33,150
+The desk is what it can see right now.
+
+12
+00:00:33,200 --> 00:00:35,650
+On the wall are the tools it can ask for.
+
+13
+00:00:35,700 --> 00:00:37,900
+The room itself is ordinary software.
+
+14
+00:00:37,950 --> 00:00:40,730
+It runs the tools,
+and brings back the results.
+
+15
+00:00:40,870 --> 00:00:42,340
+Now we add a door.
+
+16
+00:00:42,390 --> 00:00:44,620
+Everything on this side is the agent.
+
+17
+00:00:44,670 --> 00:00:46,490
+On the other side is the world.
+
+18
+00:00:46,540 --> 00:00:49,830
+Engineers call it the environment.
+Websites. Files.
+
+19
+00:00:49,880 --> 00:00:51,480
+Other agents. And you.
+
+20
+00:00:51,530 --> 00:00:54,020
+Yes, even files on the same computer.
+
+21
+00:00:54,070 --> 00:00:56,820
+The parrot only gets a copy, on the desk.
+
+22
+00:00:57,220 --> 00:01:00,280
+Now a real run, from the
+book behind this series:
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth, by Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+The user wants a report on how
+Bitcoin did over the past month,
+
+25
+00:01:06,410 --> 00:01:08,040
+with trading advice.
+
+26
+00:01:08,810 --> 00:01:10,510
+This agent has two tools.
+
+27
+00:01:10,560 --> 00:01:11,830
+One searches the web.
+
+28
+00:01:11,880 --> 00:01:14,200
+The other is a box that runs code.
+
+29
+00:01:14,250 --> 00:01:16,630
+It was told to ask when
+something is unclear.
+
+30
+00:01:16,680 --> 00:01:18,070
+So it asks the user:
+
+31
+00:01:18,120 --> 00:01:19,900
+prices from which site?
+
+32
+00:01:19,950 --> 00:01:21,890
+The answer comes in through the door.
+
+33
+00:01:21,940 --> 00:01:24,910
+Then it searches for news.
+Web pages come in.
+
+34
+00:01:24,960 --> 00:01:28,130
+Next, it writes code to get the
+daily prices from that site,
+
+35
+00:01:28,180 --> 00:01:31,250
+and asks to run it in the box. No reply.
+
+36
+00:01:31,300 --> 00:01:33,490
+It tries another site. No reply.
+
+37
+00:01:33,540 --> 00:01:37,090
+It tries the first site again,
+another way. No reply.
+
+38
+00:01:37,910 --> 00:01:41,490
+Three tries, and nothing came back.
+So where is the problem?
+
+39
+00:01:41,540 --> 00:01:45,220
+The parrot? The code it wrote?
+Or the box? Take a guess.
+
+40
+00:01:47,860 --> 00:01:51,070
+It was the box. The search
+tool could reach the web.
+
+41
+00:01:51,120 --> 00:01:53,050
+The box had no way out.
+
+42
+00:01:53,100 --> 00:01:55,610
+A smarter parrot would hit the same wall.
+
+43
+00:01:55,660 --> 00:01:57,650
+So the agent went back to searching.
+
+44
+00:01:57,700 --> 00:02:01,510
+By its own notes, it found prices
+for about half of the days.
+
+45
+00:02:01,940 --> 00:02:03,910
+It filled in the other days itself.
+
+46
+00:02:03,960 --> 00:02:05,770
+Then the box did the math.
+
+47
+00:02:05,820 --> 00:02:09,410
+The math was real. About half
+of the prices were guesses.
+
+48
+00:02:10,740 --> 00:02:11,630
+And the report?
+
+49
+00:02:11,680 --> 00:02:12,770
+In short, it said:
+
+50
+00:02:12,820 --> 00:02:15,850
+these are real daily prices,
+found by searching.
+
+51
+00:02:15,900 --> 00:02:17,820
+It never mentioned the gaps.
+
+52
+00:02:18,750 --> 00:02:20,290
+The box caused the gaps.
+
+53
+00:02:20,340 --> 00:02:22,240
+But the parrot wrote the report.
+
+54
+00:02:22,290 --> 00:02:24,350
+The real prices were still outside.
+
+55
+00:02:24,400 --> 00:02:27,650
+The desk only had a copy,
+with the holes filled in.
+
+56
+00:02:28,390 --> 00:02:31,280
+So, with the same parrot,
+two things set the limits:
+
+57
+00:02:31,330 --> 00:02:34,680
+what can come in, and what
+the tools can do out there.
+
+58
+00:02:35,370 --> 00:02:36,860
+Take two other agents.
+
+59
+00:02:36,910 --> 00:02:38,510
+Cursor helps programmers.
+
+60
+00:02:38,560 --> 00:02:40,750
+Code and error messages come in.
+
+61
+00:02:40,800 --> 00:02:43,580
+It can edit files, and run tests.
+
+62
+00:02:43,630 --> 00:02:45,720
+Pine AI runs errands.
+
+63
+00:02:45,770 --> 00:02:47,890
+Your bills come in, if you allow it.
+
+64
+00:02:47,940 --> 00:02:51,070
+It can call the company,
+and ask for a lower price.
+
+65
+00:02:51,120 --> 00:02:55,200
+Tools can look, act, call in
+other agents, or talk to you.
+
+66
+00:02:55,250 --> 00:02:57,930
+And one kind works the
+other way, like a doorbell:
+
+67
+00:02:57,980 --> 00:03:00,810
+an email arrives, and wakes the agent up.
+
+68
+00:03:00,860 --> 00:03:04,770
+So when an agent gets stuck,
+check the door and the tools first.
+
+69
+00:03:04,820 --> 00:03:08,840
+The right information, or the right tool,
+can often make the task possible.
+
+70
+00:03:08,890 --> 00:03:11,340
+If both are fine, try a better model.
+
+71
+00:03:11,390 --> 00:03:15,860
+Here, a tool that brings in prices could
+help, and the box could stay closed.
+
+72
+00:03:15,910 --> 00:03:19,670
+If code does harm, a closed
+box helps keep it inside.
+
+73
+00:03:20,080 --> 00:03:23,390
+The Bitcoin report gave the
+trading advice the user asked for.
+
+74
+00:03:23,440 --> 00:03:25,890
+But the agent had no tool to trade.
+
+75
+00:03:25,940 --> 00:03:27,610
+Now imagine we give it one.
+
+76
+00:03:27,660 --> 00:03:29,900
+A wrong move costs real money.
+
+77
+00:03:29,950 --> 00:03:32,880
+So the workshop has to
+check every request first.
+
+78
+00:03:32,930 --> 00:03:34,750
+Is it allowed? Is it under the limit?
+
+79
+00:03:34,800 --> 00:03:36,680
+Must a person say yes?
+
+80
+00:03:37,630 --> 00:03:39,510
+These checks can be ordinary code.
+
+81
+00:03:39,560 --> 00:03:42,480
+Then they don't depend on
+the parrot being careful.
+
+82
+00:03:44,150 --> 00:03:45,700
+Reports need a check too.
+
+83
+00:03:45,750 --> 00:03:47,620
+Where did each number come from?
+
+84
+00:03:47,670 --> 00:03:51,390
+Risky jobs, like paying or deleting,
+should get their own tools,
+
+85
+00:03:51,440 --> 00:03:54,650
+with strict limits and
+a record of every use.
+
+86
+00:03:55,520 --> 00:03:57,830
+Everything inside the door,
+except the parrot,
+
+87
+00:03:57,880 --> 00:04:01,430
+is called the harness,
+like the gear on a strong horse.
+
+88
+00:04:02,410 --> 00:04:04,550
+Better models still need these checks.
+
+89
+00:04:04,600 --> 00:04:08,210
+The more a model does alone,
+the further a mistake can reach.
+
+90
+00:04:08,500 --> 00:04:10,180
+Our agent did learn something:
+
+91
+00:04:10,230 --> 00:04:12,170
+the box can't reach the web.
+
+92
+00:04:12,220 --> 00:04:14,840
+There are three places to
+keep a lesson like that.
+
+93
+00:04:14,890 --> 00:04:16,270
+One: the desk.
+
+94
+00:04:16,320 --> 00:04:20,560
+Three failures were lying there, so the
+agent stopped asking the box for prices.
+
+95
+00:04:20,610 --> 00:04:23,110
+Clear the desk, and the lesson is gone.
+
+96
+00:04:23,850 --> 00:04:27,180
+Two: a file, or a change
+to the workshop itself.
+
+97
+00:04:27,230 --> 00:04:30,220
+That stays, and people
+can read it and fix it.
+
+98
+00:04:30,270 --> 00:04:33,400
+Three: the parrot itself,
+when people train it again.
+
+99
+00:04:33,450 --> 00:04:35,390
+That is slower, and costs more.
+
+100
+00:04:35,440 --> 00:04:38,080
+It suits skills that
+are hard to write down.
+
+101
+00:04:38,360 --> 00:04:41,860
+So could training turn the
+parrot into the whole agent?
+
+102
+00:04:41,910 --> 00:04:44,620
+It can teach the parrot
+when to ask for a tool.
+
+103
+00:04:44,670 --> 00:04:47,180
+But something else has to run that tool.
+
+104
+00:04:47,230 --> 00:04:50,120
+From outside, the parrot
+may seem to do it all.
+
+105
+00:04:50,170 --> 00:04:54,480
+In our run, the search and the box
+ran on the model company's computers.
+
+106
+00:04:54,530 --> 00:04:58,930
+That workshop was not on the
+user's computer, but it was there.
+
+107
+00:04:59,160 --> 00:05:01,280
+This was one run, with one model.
+
+108
+00:05:01,330 --> 00:05:04,060
+It shows what can happen, not how often.
+
+109
+00:05:05,930 --> 00:05:07,450
+There is no real door.
+
+110
+00:05:07,500 --> 00:05:09,700
+Engineers decide where to draw the line.
+
+111
+00:05:09,750 --> 00:05:12,950
+Some put the code box
+inside, some outside.
+
+112
+00:05:13,940 --> 00:05:15,360
+Let's draw it once more.
+
+113
+00:05:15,410 --> 00:05:19,800
+Inside: a parrot that
+decides, a desk, tools,
+
+114
+00:05:19,850 --> 00:05:23,810
+and a workshop that runs them,
+and should check what goes out.
+
+115
+00:05:23,860 --> 00:05:25,910
+Outside: the world.
+
+116
+00:05:25,960 --> 00:05:28,890
+What can't come in, the agent can't see.
+
+117
+00:05:28,940 --> 00:05:32,300
+What no tool can do,
+it can only talk about.
+
+118
+00:05:32,660 --> 00:05:34,440
+One question to take with you.
+
+119
+00:05:34,490 --> 00:05:36,450
+An agent calls your phone company.
+
+120
+00:05:36,500 --> 00:05:39,900
+The person there says: done,
+your bill will be lower.
+
+121
+00:05:39,950 --> 00:05:41,830
+What still has to come
+in through the door,
+
+122
+00:05:41,880 --> 00:05:44,780
+before the agent can
+know it really happened?
+
+123
+00:05:47,780 --> 00:05:50,910
+Next time: the same parrot,
+in a better workshop.
+
+124
+00:05:50,960 --> 00:05:52,550
+How much can that change?

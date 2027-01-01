@@ -1,0 +1,785 @@
+1
+00:00:00,000 --> 00:00:02,920
+In this lesson, we look
+at one small line of text
+
+2
+00:00:02,970 --> 00:00:06,620
+that can make an AI agent
+slower and more expensive.
+
+3
+00:00:06,760 --> 00:00:09,880
+All it does is tell the
+agent what time it is.
+
+4
+00:00:09,930 --> 00:00:14,660
+First, we see how a model reads,
+and which part of that work can be saved.
+
+5
+00:00:14,710 --> 00:00:18,940
+Then we change that one line,
+and watch how much is lost.
+
+6
+00:00:18,990 --> 00:00:20,970
+After that, a real test.
+
+7
+00:00:21,020 --> 00:00:23,020
+You get to guess the result.
+
+8
+00:00:23,540 --> 00:00:26,620
+A shop has an AI agent that
+answers its customers.
+
+9
+00:00:26,670 --> 00:00:28,140
+The parrot is the model.
+
+10
+00:00:28,190 --> 00:00:31,770
+Apart from its training,
+the cards on the desk are all it has.
+
+11
+00:00:31,820 --> 00:00:33,740
+At the bottom, the shop's rules.
+
+12
+00:00:33,790 --> 00:00:35,910
+Support is open from nine to five.
+
+13
+00:00:35,960 --> 00:00:37,640
+Then a list of tools.
+
+14
+00:00:37,690 --> 00:00:39,250
+On top, a customer asks:
+
+15
+00:00:39,300 --> 00:00:41,330
+can I talk to someone now?
+
+16
+00:00:41,390 --> 00:00:43,810
+To answer that, the parrot needs the time.
+
+17
+00:00:43,860 --> 00:00:47,090
+So a developer slides one
+more card under the stack.
+
+18
+00:00:47,140 --> 00:00:49,470
+Current time: five past two.
+
+19
+00:00:49,580 --> 00:00:53,090
+Every time the agent needs the model,
+the whole stack goes in again.
+
+20
+00:00:53,140 --> 00:00:54,670
+That is one call.
+
+21
+00:00:54,720 --> 00:00:57,340
+And in every call, the clock card is new.
+
+22
+00:00:57,390 --> 00:01:00,600
+One card changes. The three
+above it stay the same.
+
+23
+00:01:00,650 --> 00:01:02,990
+So how much work has to be done again?
+
+24
+00:01:04,250 --> 00:01:06,270
+The parrot reads from the bottom up.
+
+25
+00:01:06,320 --> 00:01:09,270
+For every card, it makes a small clay tag.
+
+26
+00:01:09,400 --> 00:01:10,630
+First, the clock.
+
+27
+00:01:10,680 --> 00:01:13,330
+The tag says: it is five past two.
+
+28
+00:01:13,390 --> 00:01:16,560
+Next, the rules. Open from nine to five.
+
+29
+00:01:16,610 --> 00:01:19,890
+The parrot looks back down at the
+clock, and puts the two together.
+
+30
+00:01:19,940 --> 00:01:22,550
+This tag says: open right now.
+
+31
+00:01:22,620 --> 00:01:23,940
+Look at that tag again.
+
+32
+00:01:23,990 --> 00:01:27,950
+It belongs to the rules, but the
+time is already baked into it.
+
+33
+00:01:28,640 --> 00:01:32,350
+Then the question. The parrot
+looks back at every tag below.
+
+34
+00:01:32,400 --> 00:01:35,880
+It takes a lot from the rules,
+and only a little from the others.
+
+35
+00:01:35,940 --> 00:01:38,550
+This looking back is called attention.
+
+36
+00:01:38,750 --> 00:01:40,600
+Each tag has two halves.
+
+37
+00:01:40,650 --> 00:01:43,620
+The key says what the tag is
+about, so it can be found.
+
+38
+00:01:43,670 --> 00:01:46,200
+The value is what there
+is to take from it.
+
+39
+00:01:46,250 --> 00:01:49,910
+So every tag is made by
+looking down. Never up.
+
+40
+00:01:50,550 --> 00:01:52,220
+Making tags takes work.
+
+41
+00:01:52,270 --> 00:01:55,460
+So the service that runs the
+model keeps them, in a tray.
+
+42
+00:01:55,540 --> 00:01:58,310
+First, the tray helps inside one answer.
+
+43
+00:01:58,360 --> 00:02:01,780
+The parrot reads and writes in
+small pieces, called tokens.
+
+44
+00:02:01,830 --> 00:02:05,480
+For each new piece it writes,
+it looks back at all the tags.
+
+45
+00:02:05,530 --> 00:02:09,240
+Without the tray, it would make
+every tag again, for every piece.
+
+46
+00:02:09,290 --> 00:02:12,590
+With the tray, it makes
+only one new tag each time.
+
+47
+00:02:12,640 --> 00:02:14,780
+Keys and values, saved in a tray.
+
+48
+00:02:14,830 --> 00:02:16,810
+That is the KV cache.
+
+49
+00:02:20,000 --> 00:02:22,240
+The tray can also help in the next call.
+
+50
+00:02:22,290 --> 00:02:24,020
+The whole stack arrives again.
+
+51
+00:02:24,070 --> 00:02:27,970
+But if the cards are exactly the same,
+their old tags can go back on.
+
+52
+00:02:28,020 --> 00:02:30,800
+Only the new cards on top need new tags.
+
+53
+00:02:30,850 --> 00:02:33,350
+This is usually called prompt caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+The tray is not a memory.
+
+55
+00:02:35,120 --> 00:02:37,200
+The parrot still gets every card.
+
+56
+00:02:37,250 --> 00:02:39,920
+It just skips work that was already done.
+
+57
+00:02:40,240 --> 00:02:41,400
+Back to our shop.
+
+58
+00:02:41,450 --> 00:02:44,430
+One minute later,
+the whole stack goes in again.
+
+59
+00:02:44,480 --> 00:02:48,790
+The clock now says six past
+two, so its old tag goes.
+
+60
+00:02:48,870 --> 00:02:51,690
+But the rules tag was made
+by looking at the old clock.
+
+61
+00:02:51,740 --> 00:02:53,410
+So it goes too.
+
+62
+00:02:53,460 --> 00:02:55,360
+The tools. The question.
+
+63
+00:02:55,410 --> 00:02:58,920
+Every tag above the clock was
+made with the old time below it.
+
+64
+00:02:58,970 --> 00:03:00,260
+They all go.
+
+65
+00:03:00,310 --> 00:03:01,250
+But wait.
+
+66
+00:03:01,550 --> 00:03:03,950
+At six past two, the shop is still open.
+
+67
+00:03:04,000 --> 00:03:05,750
+That tag was still right.
+
+68
+00:03:05,800 --> 00:03:07,610
+True. But nothing checks that.
+
+69
+00:03:07,660 --> 00:03:11,110
+And at one minute past five,
+the same tag would be wrong.
+
+70
+00:03:11,960 --> 00:03:14,040
+So the rule is strict.
+
+71
+00:03:14,820 --> 00:03:17,330
+Below the first difference, tags can stay.
+
+72
+00:03:17,380 --> 00:03:19,910
+From there up, they are all made again.
+
+73
+00:03:20,810 --> 00:03:23,730
+And the answer can't
+start until that is done.
+
+74
+00:03:23,780 --> 00:03:26,490
+That is why one line can cost so much.
+
+75
+00:03:26,540 --> 00:03:27,890
+You don't pay for the line.
+
+76
+00:03:27,940 --> 00:03:30,650
+You pay for everything
+stacked on top of it.
+
+77
+00:03:31,400 --> 00:03:33,240
+And a difference can be tiny.
+
+78
+00:03:33,290 --> 00:03:37,720
+The cards are joined into one long strip
+of text, always in the same format.
+
+79
+00:03:37,770 --> 00:03:40,220
+One extra space may be enough.
+
+80
+00:03:42,120 --> 00:03:45,400
+Now a real test, from the
+book behind this series:
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth, by Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+The model is Kimi K2.6. The job is small.
+
+83
+00:03:52,210 --> 00:03:54,810
+Find the code files in a
+folder, read two of them,
+
+84
+00:03:54,860 --> 00:03:57,200
+and sum them up in three sentences.
+
+85
+00:03:57,330 --> 00:04:00,440
+In version one, nothing at
+the bottom ever changes.
+
+86
+00:04:00,490 --> 00:04:02,830
+It took three calls. The service reported
+
+87
+00:04:02,880 --> 00:04:06,880
+that saved tags were reused for
+seven hundred sixty-eight tokens.
+
+88
+00:04:06,930 --> 00:04:09,350
+The rest of the text was
+mostly the two files.
+
+89
+00:04:09,400 --> 00:04:11,610
+They only arrived for the last call.
+
+90
+00:04:11,840 --> 00:04:14,240
+Version two has the same three tools.
+
+91
+00:04:14,290 --> 00:04:16,050
+Same names, same words.
+
+92
+00:04:16,100 --> 00:04:19,140
+But before every call,
+their order is shuffled.
+
+93
+00:04:19,190 --> 00:04:22,760
+In this model's format, the tool
+list sits at the very bottom.
+
+94
+00:04:22,810 --> 00:04:25,160
+So what happens to seven
+hundred sixty-eight?
+
+95
+00:04:25,210 --> 00:04:28,170
+Does it drop a little,
+or a lot? Take a guess.
+
+96
+00:04:30,770 --> 00:04:32,990
+Two hundred fifty-six.
+
+97
+00:04:33,460 --> 00:04:35,110
+Only a third is left.
+
+98
+00:04:35,160 --> 00:04:37,210
+To you, it is the same toolbox.
+
+99
+00:04:37,260 --> 00:04:39,520
+To the tray, it is a different stack.
+
+100
+00:04:39,570 --> 00:04:42,200
+Why not zero?
+The results file doesn't say.
+
+101
+00:04:42,250 --> 00:04:45,870
+But with only three tools,
+an old order may have come up again.
+
+102
+00:04:45,920 --> 00:04:49,140
+Another version had a clock,
+above the tools and the rules.
+
+103
+00:04:49,190 --> 00:04:51,620
+Its total came out the
+same as version one.
+
+104
+00:04:51,670 --> 00:04:54,330
+But that number can't tell
+us if a clock is harmless.
+
+105
+00:04:54,380 --> 00:04:56,910
+The clock version ran
+right after version one.
+
+106
+00:04:56,960 --> 00:04:58,720
+So it may have had extra help:
+
+107
+00:04:58,770 --> 00:05:01,440
+tags that version one left in the tray.
+
+108
+00:05:01,490 --> 00:05:03,630
+Version two's drop has a catch too.
+
+109
+00:05:03,680 --> 00:05:06,450
+In version one, the card
+with the job stayed low.
+
+110
+00:05:06,500 --> 00:05:09,720
+In the other two, it went back
+on top before every call.
+
+111
+00:05:09,770 --> 00:05:12,570
+So the drop may not come
+from the shuffle alone.
+
+112
+00:05:12,620 --> 00:05:14,760
+And each version ran only once.
+
+113
+00:05:14,810 --> 00:05:17,570
+These numbers are examples, not a law.
+
+114
+00:05:18,090 --> 00:05:20,080
+Now imagine a long job.
+
+115
+00:05:20,130 --> 00:05:24,430
+Fifty calls, result after result,
+all stacked above a clock.
+
+116
+00:05:24,480 --> 00:05:27,460
+Every call, all their tags are made again.
+
+117
+00:05:27,510 --> 00:05:29,390
+So don't only ask what changes.
+
+118
+00:05:29,440 --> 00:05:31,630
+Ask how much sits above it.
+
+119
+00:05:32,450 --> 00:05:35,860
+Now the bill for reading,
+as of December twenty twenty-six.
+
+120
+00:05:35,910 --> 00:05:38,400
+Writing the answer is charged separately.
+
+121
+00:05:38,450 --> 00:05:43,760
+On many Claude models, reusing saved tags
+costs one tenth of the normal price.
+
+122
+00:05:43,810 --> 00:05:47,030
+But saving them, the first time,
+costs a quarter more.
+
+123
+00:05:47,080 --> 00:05:49,890
+Say you send the same
+stack ten times in a row.
+
+124
+00:05:49,940 --> 00:05:54,250
+If the bottom never changes,
+you pay for about two stacks, not ten.
+
+125
+00:05:54,890 --> 00:05:56,500
+With a clock at the very bottom,
+
+126
+00:05:56,550 --> 00:06:00,100
+you save new tags every time,
+and never get to use them.
+
+127
+00:06:00,150 --> 00:06:02,750
+That comes to twelve and a half stacks.
+
+128
+00:06:03,720 --> 00:06:06,650
+More than if nothing had
+been saved between calls.
+
+129
+00:06:06,700 --> 00:06:09,420
+OpenAI's newer models charge similarly.
+
+130
+00:06:09,720 --> 00:06:10,680
+Three habits.
+
+131
+00:06:10,730 --> 00:06:12,430
+One: freeze the bottom.
+
+132
+00:06:12,480 --> 00:06:15,950
+Rules and tools keep the same
+words, in the same order.
+
+133
+00:06:16,000 --> 00:06:18,680
+Two: whatever changes goes on top.
+
+134
+00:06:18,730 --> 00:06:20,790
+The time, a balance, a count:
+
+135
+00:06:20,840 --> 00:06:22,980
+each update is a new card.
+
+136
+00:06:23,030 --> 00:06:25,260
+And the old clock card? Leave it alone.
+
+137
+00:06:25,310 --> 00:06:29,730
+The new card says when it was true,
+so the parrot can tell which one to use.
+
+138
+00:06:29,780 --> 00:06:30,490
+Three:
+
+139
+00:06:30,540 --> 00:06:34,180
+keep the standard format,
+and label every card correctly.
+
+140
+00:06:34,230 --> 00:06:36,360
+Labels matter for more than the tray.
+
+141
+00:06:36,410 --> 00:06:40,490
+The model's own notes, its thinking,
+can be cards on the desk too.
+
+142
+00:06:40,540 --> 00:06:43,890
+In some models, a new question
+clears older notes away.
+
+143
+00:06:43,940 --> 00:06:47,120
+So if a tool result is wrongly
+labeled as a user message,
+
+144
+00:06:47,170 --> 00:06:50,290
+the parrot may lose those
+notes halfway through the job.
+
+145
+00:06:50,340 --> 00:06:54,190
+On some newer Claude models, the notes
+are tied to everything below them.
+
+146
+00:06:54,240 --> 00:06:57,480
+Change the bottom, and the next
+call can fail with an error.
+
+147
+00:06:57,730 --> 00:07:01,390
+In a large system, many chats
+can share the same bottom cards.
+
+148
+00:07:01,440 --> 00:07:05,230
+But put three settings there,
+like the language, with two choices each.
+
+149
+00:07:05,280 --> 00:07:07,850
+You can end up with
+eight different stacks.
+
+150
+00:07:08,540 --> 00:07:10,670
+So move those settings up too.
+
+151
+00:07:10,720 --> 00:07:12,610
+And if something still breaks the stack?
+
+152
+00:07:12,660 --> 00:07:17,380
+One service can now compare two calls,
+and name the first thing that changed.
+
+153
+00:07:18,270 --> 00:07:20,350
+Now, what the clay hides.
+
+154
+00:07:20,400 --> 00:07:22,520
+Real tags have no words on them.
+
+155
+00:07:22,570 --> 00:07:27,180
+They are long lists of numbers,
+made for every token, not for every card.
+
+156
+00:07:27,230 --> 00:07:29,760
+A tray doesn't make a long stack free.
+
+157
+00:07:29,810 --> 00:07:33,090
+Every new token still looks
+back at all the tags.
+
+158
+00:07:33,140 --> 00:07:37,890
+Tags are only kept for a while, and a
+very short stack may not be saved at all.
+
+159
+00:07:37,940 --> 00:07:39,890
+And cheap is not the goal.
+
+160
+00:07:39,940 --> 00:07:42,850
+Throw old cards away,
+and the stack gets short.
+
+161
+00:07:42,900 --> 00:07:45,860
+But the parrot may lose
+a fact it still needs.
+
+162
+00:07:46,200 --> 00:07:48,200
+Once more, from an empty desk.
+
+163
+00:07:48,250 --> 00:07:50,080
+The parrot reads from the bottom up.
+
+164
+00:07:50,130 --> 00:07:54,190
+Every card gets a tag, made by
+looking at everything below.
+
+165
+00:07:54,280 --> 00:07:55,810
+The tags are saved.
+
+166
+00:07:55,860 --> 00:07:58,730
+Next call, same cards, same tags.
+
+167
+00:07:58,780 --> 00:08:00,510
+Only the top is new.
+
+168
+00:08:00,560 --> 00:08:04,630
+Change one card, and every tag
+from there up is made again.
+
+169
+00:08:04,680 --> 00:08:08,210
+So keep the bottom still,
+and put the clock on top.
+
+170
+00:08:09,190 --> 00:08:11,100
+One question to take with you.
+
+171
+00:08:11,150 --> 00:08:13,860
+The agent also needs the
+customer's store credit,
+
+172
+00:08:13,910 --> 00:08:16,380
+a number that changes during the chat.
+
+173
+00:08:16,430 --> 00:08:18,060
+Where do you put that card?
+
+174
+00:08:18,110 --> 00:08:21,360
+When the number changes,
+what happens to the old one?
+
+175
+00:08:24,250 --> 00:08:27,250
+Next time, we pick up
+the card we just froze.
+
+176
+00:08:27,300 --> 00:08:30,760
+How do you write rules that
+an AI can really follow?

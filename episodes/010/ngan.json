@@ -1,0 +1,17 @@
+{
+  "_ghi_chu": "Bản ngắn cho TikTok, Facebook, YouTube Shorts. Cắt từ giọng đã thu, không thu thêm. Mỗi đoạn: chữ đầu, chữ cuối, nghỉ bao nhiêu giây sau đoạn. tools/cat.py đọc file này",
+  "dau": 0.12,
+  "doan": [
+    ["we watch a real model get the number wrong,", "right in front of it.", 0.55],
+    ["It has one rule:", "more than three times.", 2.6],
+    ["Then you ask: can you call them", "calls are used up.", 0.55],
+    ["The replies are real,", "version of Qwen 3.", 0.6],
+    ["Before it answers, it thinks", "records on the desk.", 0.8],
+    ["Seeing everything is not the same", "make the parrot count.", 0.4],
+    ["we give it a small board,", "kept by ordinary code.", 0.45],
+    ["Calls to Xfinity: three of three.", "Limit reached.", 0.65],
+    ["Same small model, same records,", "now with the board.", 1.2],
+    ["All three runs said it:", "three calls, limit reached.", 0.8],
+    ["This shows what can happen,", "not how often.", 2.7]
+  ]
+}

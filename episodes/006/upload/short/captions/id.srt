@@ -1,0 +1,91 @@
+1
+00:00:00,190 --> 00:00:02,580
+Jamnya meleset tiga jam.
+
+2
+00:00:03,200 --> 00:00:04,350
+Ini pertanyaannya.
+
+3
+00:00:04,400 --> 00:00:07,140
+Jam berapa dan bagaimana
+cuaca di Vancouver sekarang?
+
+4
+00:00:07,710 --> 00:00:10,030
+Untuk cuaca, model meminta Vancouver.
+
+5
+00:00:10,080 --> 00:00:12,500
+Untuk jam, dia meminta New York.
+
+6
+00:00:13,170 --> 00:00:14,480
+Jamnya bekerja benar.
+
+7
+00:00:14,530 --> 00:00:17,440
+Memang saat itu baru lewat
+pukul dua, di New York.
+
+8
+00:00:17,710 --> 00:00:19,760
+Kenapa New York? Kita tak bisa yakin.
+
+9
+00:00:19,810 --> 00:00:21,250
+Tapi lihat kartu alatnya.
+
+10
+00:00:21,300 --> 00:00:24,170
+Contoh pertama untuk alat
+jam adalah New York.
+
+11
+00:00:24,640 --> 00:00:27,700
+Sekitar satu setengah menit kemudian,
+penulis mengulanginya.
+
+12
+00:00:27,750 --> 00:00:30,570
+Model sama, pertanyaan sama, alat sama.
+
+13
+00:00:30,620 --> 00:00:33,200
+Satu kalimat ditambahkan
+ke kartu paling bawah.
+
+14
+00:00:33,320 --> 00:00:33,950
+Intinya:
+
+15
+00:00:34,000 --> 00:00:38,100
+untuk jam di Vancouver,
+isi Vancouver, bukan kota lain.
+
+16
+00:00:39,370 --> 00:00:41,780
+Kali ini, permintaannya bilang Vancouver.
+
+17
+00:00:41,830 --> 00:00:44,110
+Jam menunjukkan pukul
+sebelas lewat sebelas.
+
+18
+00:00:44,160 --> 00:00:45,650
+Begitu juga jawabannya.
+
+19
+00:00:45,820 --> 00:00:49,740
+Dan masing-masing cuma sekali, jadi ini
+yang bisa terjadi, bukan seberapa sering.
+
+20
+00:00:50,210 --> 00:00:52,070
+Model tak belajar apa pun di antaranya.
+
+21
+00:00:52,120 --> 00:00:54,260
+Dia cuma menerima tumpukan yang berbeda.

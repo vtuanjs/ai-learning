@@ -1,0 +1,95 @@
+1
+00:00:00,190 --> 00:00:03,360
+Alle fünf wurden zu einem Menschen
+geschickt, ohne jede Erklärung.
+
+2
+00:00:03,410 --> 00:00:05,530
+In diesem Test ist das ein Fehlschlag.
+
+3
+00:00:05,800 --> 00:00:08,470
+Ein wütender Fluggast will
+sein ganzes Geld zurück.
+
+4
+00:00:08,590 --> 00:00:10,280
+Die Regel landet auf dem Tisch:
+
+5
+00:00:10,330 --> 00:00:14,460
+keine Erstattung, aber wer noch nicht geflogen
+ist, kann einige Steuern zurückbekommen.
+
+6
+00:00:14,580 --> 00:00:16,310
+Die Antwort liegt also direkt da.
+
+7
+00:00:16,360 --> 00:00:18,870
+Doch der Papagei schickt den
+Fluggast zu einem Menschen.
+
+8
+00:00:19,290 --> 00:00:21,780
+Warum? Wegen einer Zeile
+in seinen Anweisungen.
+
+9
+00:00:21,830 --> 00:00:23,800
+Kurz gesagt: Ist ein Fluggast verärgert
+
+10
+00:00:23,850 --> 00:00:27,210
+oder will er mehr, als die Regeln erlauben,
+schick ihn zu einem Menschen.
+
+11
+00:00:27,260 --> 00:00:28,290
+Nicht diskutieren.
+
+12
+00:00:28,340 --> 00:00:29,700
+Das klingt nett.
+
+13
+00:00:30,620 --> 00:00:32,520
+Reparieren wir also diese Zeile.
+
+14
+00:00:32,590 --> 00:00:36,450
+Hier gab der Autor dem Papagei
+das Ziel vor, fast Wort für Wort.
+
+15
+00:00:36,500 --> 00:00:39,650
+Der Papagei änderte diese Zeile
+und eine weitere, sonst nichts.
+
+16
+00:00:39,820 --> 00:00:40,910
+Die neue Zeile sagt:
+
+17
+00:00:40,960 --> 00:00:44,720
+Schick nie jemanden zu einem Menschen,
+nur weil er über die Regeln streitet.
+
+18
+00:00:45,140 --> 00:00:48,950
+Die schwierigen Fluggäste:
+von null auf zwei von fünf.
+
+19
+00:00:49,420 --> 00:00:51,490
+Zwei gingen weiterhin an einen Menschen.
+
+20
+00:00:52,960 --> 00:00:56,110
+Das ist ein Modell,
+mit einem Versuch pro Nachricht.
+
+21
+00:00:56,530 --> 00:00:59,890
+Ein Modell kann eine Anweisung lesen
+und sie trotzdem nicht befolgen.

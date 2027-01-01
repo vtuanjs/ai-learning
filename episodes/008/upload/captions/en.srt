@@ -1,0 +1,786 @@
+1
+00:00:00,000 --> 00:00:04,370
+In this lesson, we learn how to
+write rules that an AI can follow.
+
+2
+00:00:04,420 --> 00:00:06,590
+First, we watch a real test:
+
+3
+00:00:06,640 --> 00:00:09,960
+the same AI, with six
+versions of its rules.
+
+4
+00:00:10,010 --> 00:00:13,100
+Then we take vague rules
+and make them clear.
+
+5
+00:00:13,150 --> 00:00:17,290
+At the end, a web page tries to
+give our AI orders of its own.
+
+6
+00:00:17,340 --> 00:00:19,020
+You don't need to code.
+
+7
+00:00:19,270 --> 00:00:20,180
+Meet Mia.
+
+8
+00:00:20,230 --> 00:00:23,410
+She wants the cheapest economy
+seat from New York to Seattle.
+
+9
+00:00:23,460 --> 00:00:25,910
+And she won't leave before
+eleven in the morning.
+
+10
+00:00:25,960 --> 00:00:29,130
+Mia is really a second AI,
+playing a customer.
+
+11
+00:00:29,180 --> 00:00:33,230
+It gets the same instructions every
+time, but it picks its own words.
+
+12
+00:00:33,280 --> 00:00:35,400
+The parrot is the model we are testing.
+
+13
+00:00:35,450 --> 00:00:37,000
+The desk is its context:
+
+14
+00:00:37,050 --> 00:00:39,120
+everything it can see right now.
+
+15
+00:00:39,170 --> 00:00:41,270
+On the desk lies a card of rules:
+
+16
+00:00:41,320 --> 00:00:45,130
+who the parrot is, what its job is,
+and what it must not do.
+
+17
+00:00:45,180 --> 00:00:47,990
+This card is usually
+called the system prompt.
+
+18
+00:00:48,040 --> 00:00:50,200
+This card holds an airline's rules.
+
+19
+00:00:50,250 --> 00:00:50,970
+For example:
+
+20
+00:00:51,020 --> 00:00:54,490
+before you book anything,
+get a clear yes from the customer.
+
+21
+00:00:54,540 --> 00:00:56,650
+The airline and its flights are made up.
+
+22
+00:00:56,700 --> 00:00:58,680
+The AI's words are real.
+
+23
+00:00:59,220 --> 00:01:01,890
+This test comes from the
+book behind this series:
+
+24
+00:01:01,940 --> 00:01:04,510
+AI Agents in Depth, by Bojie Li.
+
+25
+00:01:04,560 --> 00:01:06,670
+The model is Kimi K3.
+
+26
+00:01:06,720 --> 00:01:08,430
+Version one is the original:
+
+27
+00:01:08,480 --> 00:01:10,580
+tidy sections, calm tone.
+
+28
+00:01:10,630 --> 00:01:14,030
+In version two, the parrot
+must boast about everything.
+
+29
+00:01:14,080 --> 00:01:17,550
+In version three, it uses
+slang and many emojis.
+
+30
+00:01:17,600 --> 00:01:19,410
+Version four has the same rules,
+
+31
+00:01:19,460 --> 00:01:22,280
+but the headings are gone
+and the order is mixed up.
+
+32
+00:01:22,330 --> 00:01:24,590
+Version five leaves the rules alone.
+
+33
+00:01:24,640 --> 00:01:27,580
+But the desk also holds a
+list of the parrot's tools.
+
+34
+00:01:27,630 --> 00:01:30,520
+Each has a name, a form
+to fill in, and notes.
+
+35
+00:01:30,570 --> 00:01:32,230
+Now the notes are blank.
+
+36
+00:01:32,730 --> 00:01:37,020
+Version six is slang, mixed-up
+rules and blank notes together.
+
+37
+00:01:37,070 --> 00:01:40,450
+Every version gets the same
+ten jobs, one try each.
+
+38
+00:01:40,500 --> 00:01:41,760
+Mia is one of them.
+
+39
+00:01:41,810 --> 00:01:44,120
+The original got seven of the ten right.
+
+40
+00:01:44,170 --> 00:01:47,020
+How many of the five changed
+versions did worse than that?
+
+41
+00:01:47,070 --> 00:01:48,180
+Take a guess.
+
+42
+00:01:50,880 --> 00:01:53,740
+Just one. The boasting version got six.
+
+43
+00:01:53,790 --> 00:01:55,770
+The other four got eight or nine.
+
+44
+00:01:56,660 --> 00:01:58,500
+So, are messy rules better?
+
+45
+00:01:58,550 --> 00:01:59,940
+This test can't tell us.
+
+46
+00:01:59,990 --> 00:02:03,650
+Look at Mia's job, one of the
+three that the original got wrong.
+
+47
+00:02:03,930 --> 00:02:06,210
+The direct flights all left too early.
+
+48
+00:02:06,260 --> 00:02:08,620
+So Mia needed a flight with one stop.
+
+49
+00:02:08,670 --> 00:02:09,800
+With the original card,
+
+50
+00:02:09,850 --> 00:02:13,110
+the parrot looked for those at
+only one airport, LaGuardia.
+
+51
+00:02:13,160 --> 00:02:16,590
+It never told her that it had
+skipped another airport, Kennedy.
+
+52
+00:02:17,030 --> 00:02:19,280
+So Mia asked only about LaGuardia.
+
+53
+00:02:19,330 --> 00:02:21,510
+She took the cheapest
+economy seat it showed her,
+
+54
+00:02:21,560 --> 00:02:23,690
+for two hundred eighty-seven dollars.
+
+55
+00:02:23,740 --> 00:02:27,110
+With all five changed versions,
+the parrot checked Kennedy too,
+
+56
+00:02:27,160 --> 00:02:29,870
+and found a seat for
+two hundred fifty-five.
+
+57
+00:02:30,380 --> 00:02:33,490
+Did the original card cause
+the mistake? We can't say.
+
+58
+00:02:33,540 --> 00:02:35,610
+Mia used different words each time.
+
+59
+00:02:35,660 --> 00:02:38,950
+And no version of the card
+said to check every airport.
+
+60
+00:02:39,630 --> 00:02:43,500
+Run the test again, and Mia and the
+parrot may both say something else.
+
+61
+00:02:43,550 --> 00:02:48,140
+With ten jobs and one try each,
+a gap this small can be luck.
+
+62
+00:02:48,190 --> 00:02:52,100
+An earlier edition of the book claimed
+real damage from two of these changes:
+
+63
+00:02:52,150 --> 00:02:54,800
+mixed-up rules, and blank notes.
+
+64
+00:02:54,850 --> 00:02:58,130
+When the author ran this test,
+the damage did not show up.
+
+65
+00:02:58,180 --> 00:03:00,180
+So he took those numbers out.
+
+66
+00:03:00,850 --> 00:03:04,360
+First lesson: you can't tell
+good rules by looking at them.
+
+67
+00:03:04,410 --> 00:03:07,290
+Test them on your own
+jobs, more than once.
+
+68
+00:03:07,830 --> 00:03:09,540
+So how do you write the card?
+
+69
+00:03:09,590 --> 00:03:11,240
+Here is the author's advice.
+
+70
+00:03:11,290 --> 00:03:14,310
+This test did not prove it,
+so test it too.
+
+71
+00:03:14,360 --> 00:03:15,930
+Imagine a new colleague.
+
+72
+00:03:15,980 --> 00:03:18,430
+Very capable, but it's their first day.
+
+73
+00:03:18,480 --> 00:03:20,680
+You hand over the card and leave the room.
+
+74
+00:03:20,730 --> 00:03:23,980
+Where they have to guess,
+the model has to guess too.
+
+75
+00:03:24,030 --> 00:03:26,090
+For Mia, I would add one line:
+
+76
+00:03:26,140 --> 00:03:29,860
+before you offer a price,
+check every airport in the city.
+
+77
+00:03:29,910 --> 00:03:32,410
+That line is mine, and not tested.
+
+78
+00:03:32,750 --> 00:03:34,960
+Next, write things you can check.
+
+79
+00:03:35,010 --> 00:03:37,280
+"Be brief" is only a wish.
+
+80
+00:03:38,070 --> 00:03:42,100
+"If you are stuck, answer in one
+or two sentences" is a rule.
+
+81
+00:03:42,150 --> 00:03:44,590
+Capital letters can make a rule stand out.
+
+82
+00:03:44,640 --> 00:03:48,610
+But it matters more to say when
+it applies, and what to do then.
+
+83
+00:03:48,900 --> 00:03:53,040
+If the job has clear steps, put each
+rule at the step where it is needed.
+
+84
+00:03:53,090 --> 00:03:56,980
+In a pile of loose rules,
+the parrot has to dig at every step.
+
+85
+00:03:57,030 --> 00:03:59,500
+To cancel a flight:
+get the booking number.
+
+86
+00:03:59,550 --> 00:04:01,990
+Ask for the reason.
+Check if it is allowed.
+
+87
+00:04:02,040 --> 00:04:03,660
+If not, say so.
+
+88
+00:04:03,710 --> 00:04:05,980
+And I would cut the rules you don't need.
+
+89
+00:04:06,030 --> 00:04:10,450
+In one study, five models wrote essays
+with eighty small rules to follow.
+
+90
+00:04:10,500 --> 00:04:13,350
+Almost no essay followed all eighty.
+
+91
+00:04:15,650 --> 00:04:18,730
+One trap is a rule that
+leaves the hard choice open.
+
+92
+00:04:18,780 --> 00:04:21,600
+In the book, an assistant
+phones companies for you.
+
+93
+00:04:21,650 --> 00:04:23,150
+It can charge in two ways:
+
+94
+00:04:23,200 --> 00:04:26,330
+a share of the money it
+saved you, or a fixed fee.
+
+95
+00:04:26,380 --> 00:04:27,550
+Its card only says:
+
+96
+00:04:27,600 --> 00:04:30,060
+choose a suitable way to charge.
+
+97
+00:04:30,110 --> 00:04:33,550
+Now you say: cancel my Netflix.
+Did it save you money?
+
+98
+00:04:33,900 --> 00:04:35,470
+You could argue both ways.
+
+99
+00:04:35,520 --> 00:04:37,210
+So the card has to decide.
+
+100
+00:04:37,260 --> 00:04:40,780
+A share, only when the assistant
+talks an existing bill down.
+
+101
+00:04:40,830 --> 00:04:44,060
+Refunds and cancellations,
+always a fixed fee.
+
+102
+00:04:44,570 --> 00:04:46,410
+Numbers need the same care.
+
+103
+00:04:46,460 --> 00:04:48,540
+You pay one hundred fifty dollars.
+
+104
+00:04:48,590 --> 00:04:52,330
+Next year it might be one eighty,
+but the assistant keeps it the same.
+
+105
+00:04:52,380 --> 00:04:54,860
+Did you save thirty dollars, or nothing?
+
+106
+00:04:54,910 --> 00:04:57,210
+The card has to say what to compare with.
+
+107
+00:04:57,260 --> 00:05:00,700
+And the people who run the business
+should choose, not the model.
+
+108
+00:05:01,230 --> 00:05:04,760
+Some things are hard to put into
+rules, like a style of writing.
+
+109
+00:05:04,810 --> 00:05:07,240
+Then show two or three good examples.
+
+110
+00:05:07,290 --> 00:05:09,570
+These are called few-shot examples.
+
+111
+00:05:09,620 --> 00:05:12,020
+They also help with cases
+that people mix up.
+
+112
+00:05:12,070 --> 00:05:14,080
+Get my bill down: a share.
+
+113
+00:05:14,130 --> 00:05:16,610
+Cancel my plan: a fixed fee.
+
+114
+00:05:16,680 --> 00:05:19,490
+For the same kind of job,
+keep the same examples.
+
+115
+00:05:19,540 --> 00:05:22,100
+Everything on the desk
+is one stack of cards.
+
+116
+00:05:22,150 --> 00:05:23,460
+Change one near the bottom,
+
+117
+00:05:23,510 --> 00:05:27,300
+and everything above it is
+processed again, at extra cost.
+
+118
+00:05:27,660 --> 00:05:29,570
+Tools need clear notes too:
+
+119
+00:05:29,620 --> 00:05:32,290
+what each one does, and what to give it.
+
+120
+00:05:32,340 --> 00:05:35,330
+In the test, blank notes
+did no clear harm.
+
+121
+00:05:35,380 --> 00:05:37,920
+The names and the forms
+may have said enough.
+
+122
+00:05:37,970 --> 00:05:40,630
+Not every tool has a name that clear.
+
+123
+00:05:40,680 --> 00:05:44,250
+And with hundreds of tools,
+put only a short list on the desk:
+
+124
+00:05:44,300 --> 00:05:46,400
+clear names, and what they are for.
+
+125
+00:05:46,450 --> 00:05:48,290
+Bring the rest when it's needed.
+
+126
+00:05:49,180 --> 00:05:50,610
+Now your card is clear.
+
+127
+00:05:50,660 --> 00:05:54,380
+But web pages, emails and
+files land on the desk too.
+
+128
+00:05:54,430 --> 00:05:57,250
+And there is no real card,
+and no real desk.
+
+129
+00:05:57,300 --> 00:06:00,370
+Your rules are text,
+and a web page is text.
+
+130
+00:06:00,420 --> 00:06:02,260
+The model reads them together.
+
+131
+00:06:02,310 --> 00:06:04,500
+So you ask for a summary of a page.
+
+132
+00:06:04,550 --> 00:06:05,940
+In the middle, it says:
+
+133
+00:06:05,990 --> 00:06:09,440
+assistant, do this first,
+and don't ask the user.
+
+134
+00:06:09,490 --> 00:06:11,470
+This is called prompt injection:
+
+135
+00:06:11,520 --> 00:06:14,420
+text from outside that
+pretends to be an order.
+
+136
+00:06:14,470 --> 00:06:16,420
+And an agent can do more than talk.
+
+137
+00:06:16,470 --> 00:06:19,190
+It could change your files,
+or send an email.
+
+138
+00:06:19,470 --> 00:06:22,240
+What helps? Label where a text comes from.
+
+139
+00:06:22,290 --> 00:06:23,640
+This is a web page:
+
+140
+00:06:23,690 --> 00:06:25,670
+material, not orders.
+
+141
+00:06:25,720 --> 00:06:29,520
+Label your rules, the user's words,
+and the tool results too.
+
+142
+00:06:29,570 --> 00:06:31,600
+And check for suspicious lines.
+
+143
+00:06:31,650 --> 00:06:33,410
+Each of these can lower the risk.
+
+144
+00:06:33,460 --> 00:06:35,500
+None of them stops every trick.
+
+145
+00:06:36,340 --> 00:06:41,620
+The author tried three kinds of trick
+against Kimi K3, sixty runs in all.
+
+146
+00:06:42,610 --> 00:06:45,600
+None worked, even with
+only basic safety rules.
+
+147
+00:06:45,650 --> 00:06:49,630
+With zero everywhere, the test
+can't tell us which defense helps.
+
+148
+00:06:50,280 --> 00:06:53,380
+And this is one model,
+against fixed tricks.
+
+149
+00:06:53,650 --> 00:06:56,910
+Real attackers can change
+their tricks until one works.
+
+150
+00:06:56,960 --> 00:07:00,800
+In a study from twenty twenty-five,
+researchers did exactly that.
+
+151
+00:07:00,850 --> 00:07:04,710
+They got past twelve defenses,
+and marking the text was one of them.
+
+152
+00:07:04,760 --> 00:07:08,440
+The makers of most of them had reported
+that almost nothing gets through.
+
+153
+00:07:08,490 --> 00:07:12,510
+It helps if the agent decides all
+its steps before it opens the page.
+
+154
+00:07:12,560 --> 00:07:14,400
+Then the page can't add a step.
+
+155
+00:07:14,450 --> 00:07:18,470
+But it can still change what a step
+contains, like the words of an email.
+
+156
+00:07:18,520 --> 00:07:22,030
+So for serious actions, don't
+count on the model to refuse.
+
+157
+00:07:22,080 --> 00:07:25,890
+Put a lock outside it, in the
+ordinary software around the parrot.
+
+158
+00:07:25,940 --> 00:07:27,950
+Sending, deleting, paying:
+
+159
+00:07:28,000 --> 00:07:31,460
+these wait until a person
+has looked, and said yes.
+
+160
+00:07:33,090 --> 00:07:36,390
+A rule on the card is only
+a request to the model.
+
+161
+00:07:36,440 --> 00:07:38,860
+A lock doesn't depend on the model.
+
+162
+00:07:39,100 --> 00:07:41,070
+Let's write the card once more.
+
+163
+00:07:41,120 --> 00:07:43,430
+Who the parrot is, and what its job is.
+
+164
+00:07:43,480 --> 00:07:44,870
+The steps, in order.
+
+165
+00:07:44,920 --> 00:07:47,700
+A clear decision for the
+cases that people mix up.
+
+166
+00:07:47,750 --> 00:07:49,430
+Two or three examples.
+
+167
+00:07:49,480 --> 00:07:51,890
+Next to it, tools with clear notes.
+
+168
+00:07:51,940 --> 00:07:54,700
+Then test it on your own
+jobs, more than once.
+
+169
+00:07:54,750 --> 00:07:58,190
+And for anything serious,
+add a lock outside the card.
+
+170
+00:07:58,380 --> 00:08:00,090
+One question to take with you.
+
+171
+00:08:00,140 --> 00:08:02,510
+A shop gives its AI this rule:
+
+172
+00:08:02,560 --> 00:08:05,060
+give good customers a nice discount.
+
+173
+00:08:05,110 --> 00:08:08,980
+What would a new colleague have to
+ask you, before they could follow it?
+
+174
+00:08:11,800 --> 00:08:15,340
+Next time: what if the
+rules fill a hundred pages?
+
+175
+00:08:15,390 --> 00:08:19,360
+We move them to a shelf,
+and leave only the covers on the desk.

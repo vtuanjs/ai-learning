@@ -1,0 +1,97 @@
+1
+00:00:00,190 --> 00:00:02,350
+Etwa die Hälfte der Kurse war geraten.
+
+2
+00:00:02,670 --> 00:00:03,560
+Und der Bericht?
+
+3
+00:00:03,610 --> 00:00:04,700
+Darin stand sinngemäß:
+
+4
+00:00:04,750 --> 00:00:08,000
+Das sind echte Tageskurse,
+per Suche gefunden.
+
+5
+00:00:08,270 --> 00:00:12,030
+Der Nutzer will einen Bericht:
+Wie lief Bitcoin im letzten Monat?
+
+6
+00:00:12,150 --> 00:00:13,850
+Dieser Agent hat zwei Tools.
+
+7
+00:00:13,900 --> 00:00:15,170
+Eins durchsucht das Web.
+
+8
+00:00:15,220 --> 00:00:17,610
+Das andere ist eine Box,
+die Code ausführt.
+
+9
+00:00:17,680 --> 00:00:20,850
+Nun schreibt er Code, um die Tageskurse
+von dieser Website zu holen,
+
+10
+00:00:20,900 --> 00:00:23,890
+und bittet, ihn in der Box
+zu starten. Keine Antwort.
+
+11
+00:00:24,010 --> 00:00:26,250
+Er versucht eine andere
+Website. Keine Antwort.
+
+12
+00:00:26,370 --> 00:00:29,820
+Er versucht die erste Website noch mal,
+auf anderem Weg. Keine Antwort.
+
+13
+00:00:30,220 --> 00:00:32,240
+Die Box hatte keinen Weg nach draußen.
+
+14
+00:00:32,510 --> 00:00:34,500
+Also suchte der Agent wieder im Web.
+
+15
+00:00:34,550 --> 00:00:38,260
+Laut seinen eigenen Notizen fand er
+Kurse für etwa die Hälfte der Tage.
+
+16
+00:00:38,480 --> 00:00:40,610
+Die anderen Tage füllte er selbst aus.
+
+17
+00:00:41,230 --> 00:00:43,050
+Die Lücken erwähnte er nie.
+
+18
+00:00:43,620 --> 00:00:45,160
+Die Lücken kamen von der Box.
+
+19
+00:00:45,210 --> 00:00:47,080
+Aber den Bericht schrieb der Papagei.
+
+20
+00:00:47,450 --> 00:00:49,570
+Das war ein einziger Lauf,
+mit einem Modell.
+
+21
+00:00:49,620 --> 00:00:52,250
+Das zeigt, was passieren
+kann, nicht wie oft.
+
+22
+00:00:52,520 --> 00:00:54,410
+Woher stammt jede einzelne Zahl?

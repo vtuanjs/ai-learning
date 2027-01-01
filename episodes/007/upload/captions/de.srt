@@ -1,0 +1,807 @@
+1
+00:00:00,000 --> 00:00:02,920
+In dieser Lektion geht es
+um eine kleine Textzeile,
+
+2
+00:00:02,970 --> 00:00:06,620
+die einen KI-Agenten langsamer
+und teurer machen kann.
+
+3
+00:00:06,760 --> 00:00:09,880
+Sie sagt dem Agenten nur, wie spät es ist.
+
+4
+00:00:09,930 --> 00:00:14,660
+Zuerst sehen wir, wie ein Modell liest und
+welcher Teil dieser Arbeit sich speichern lässt.
+
+5
+00:00:14,710 --> 00:00:18,940
+Dann ändern wir diese eine Zeile
+und sehen, wie viel verloren geht.
+
+6
+00:00:18,990 --> 00:00:20,970
+Danach kommt ein echter Test.
+
+7
+00:00:21,020 --> 00:00:23,020
+Du darfst das Ergebnis raten.
+
+8
+00:00:23,540 --> 00:00:26,620
+Ein Geschäft hat einen KI-Agenten,
+der Kunden antwortet.
+
+9
+00:00:26,670 --> 00:00:28,140
+Der Papagei ist das Modell.
+
+10
+00:00:28,190 --> 00:00:31,770
+Außer seinem Training hat er
+nur die Karten auf dem Tisch.
+
+11
+00:00:31,820 --> 00:00:33,740
+Ganz unten: die Regeln des Geschäfts.
+
+12
+00:00:33,790 --> 00:00:35,910
+Der Support ist von neun bis fünf offen.
+
+13
+00:00:35,960 --> 00:00:37,640
+Dann eine Liste der Tools.
+
+14
+00:00:37,690 --> 00:00:39,250
+Ganz oben fragt ein Kunde:
+
+15
+00:00:39,300 --> 00:00:41,330
+Kann ich jetzt mit jemandem sprechen?
+
+16
+00:00:41,390 --> 00:00:43,810
+Für die Antwort braucht
+der Papagei die Uhrzeit.
+
+17
+00:00:43,860 --> 00:00:47,090
+Also schiebt ein Entwickler noch
+eine Karte unter den Stapel.
+
+18
+00:00:47,140 --> 00:00:49,470
+Aktuelle Uhrzeit: fünf nach zwei.
+
+19
+00:00:49,580 --> 00:00:53,090
+Braucht der Agent das Modell,
+geht jedes Mal der ganze Stapel hinein.
+
+20
+00:00:53,140 --> 00:00:54,670
+Das ist ein Aufruf.
+
+21
+00:00:54,720 --> 00:00:57,340
+Und in jedem Aufruf ist
+die Karte mit der Uhr neu.
+
+22
+00:00:57,390 --> 00:01:00,600
+Eine Karte ändert sich.
+Die drei darüber bleiben gleich.
+
+23
+00:01:00,650 --> 00:01:02,990
+Wie viel Arbeit muss
+also neu gemacht werden?
+
+24
+00:01:04,250 --> 00:01:06,270
+Der Papagei liest von unten nach oben.
+
+25
+00:01:06,320 --> 00:01:09,270
+Für jede Karte macht er ein
+kleines Etikett aus Knete.
+
+26
+00:01:09,400 --> 00:01:10,630
+Zuerst die Uhr.
+
+27
+00:01:10,680 --> 00:01:13,330
+Auf dem Etikett steht:
+Es ist fünf nach zwei.
+
+28
+00:01:13,390 --> 00:01:16,560
+Dann die Regeln. Von neun bis fünf offen.
+
+29
+00:01:16,610 --> 00:01:19,890
+Der Papagei schaut hinunter zur
+Uhr und bringt beides zusammen.
+
+30
+00:01:19,940 --> 00:01:22,550
+Auf diesem Etikett steht: jetzt offen.
+
+31
+00:01:22,620 --> 00:01:23,940
+Schau es dir noch mal an.
+
+32
+00:01:23,990 --> 00:01:27,950
+Es gehört zu den Regeln, aber die
+Uhrzeit steckt schon mit drin.
+
+33
+00:01:28,640 --> 00:01:32,350
+Dann die Frage. Der Papagei schaut
+zurück auf jedes Etikett darunter.
+
+34
+00:01:32,400 --> 00:01:35,880
+Von den Regeln nimmt er viel,
+von den anderen nur wenig.
+
+35
+00:01:35,940 --> 00:01:38,550
+Dieses Zurückschauen nennt man Attention.
+
+36
+00:01:38,750 --> 00:01:40,600
+Jedes Etikett hat zwei Hälften.
+
+37
+00:01:40,650 --> 00:01:43,620
+Der Key sagt, worum es geht,
+damit man das Etikett findet.
+
+38
+00:01:43,670 --> 00:01:46,200
+Der Value ist das,
+was man daraus entnehmen kann.
+
+39
+00:01:46,250 --> 00:01:49,910
+Jedes Etikett entsteht also beim
+Blick nach unten. Nie nach oben.
+
+40
+00:01:50,550 --> 00:01:52,220
+Etiketten machen kostet Arbeit.
+
+41
+00:01:52,270 --> 00:01:55,460
+Also hebt der Dienst hinter dem
+Modell sie in einer Ablage auf.
+
+42
+00:01:55,540 --> 00:01:58,310
+Zuerst hilft die Ablage
+innerhalb einer Antwort.
+
+43
+00:01:58,360 --> 00:02:01,780
+Der Papagei liest und schreibt
+in kleinen Stücken, den Tokens.
+
+44
+00:02:01,830 --> 00:02:05,480
+Für jedes neue Stück, das er schreibt,
+schaut er auf alle Etiketten zurück.
+
+45
+00:02:05,530 --> 00:02:09,240
+Ohne Ablage müsste er für jedes
+Stück alle Etiketten neu machen.
+
+46
+00:02:09,290 --> 00:02:12,590
+Mit der Ablage macht er jedes
+Mal nur ein neues Etikett.
+
+47
+00:02:12,640 --> 00:02:14,780
+Keys und Values,
+gespeichert in einer Ablage.
+
+48
+00:02:14,830 --> 00:02:16,810
+Das ist der KV-Cache.
+
+49
+00:02:20,000 --> 00:02:22,240
+Die Ablage kann auch im
+nächsten Aufruf helfen.
+
+50
+00:02:22,290 --> 00:02:24,020
+Der ganze Stapel kommt noch einmal.
+
+51
+00:02:24,070 --> 00:02:27,970
+Doch sind die Karten genau gleich,
+können die alten Etiketten wieder dran.
+
+52
+00:02:28,020 --> 00:02:30,800
+Nur die neuen Karten obenauf
+brauchen neue Etiketten.
+
+53
+00:02:30,850 --> 00:02:33,350
+Das nennt man meist Prompt Caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+Die Ablage ist kein Gedächtnis.
+
+55
+00:02:35,120 --> 00:02:37,200
+Der Papagei bekommt weiter jede Karte.
+
+56
+00:02:37,250 --> 00:02:39,920
+Er spart sich nur Arbeit,
+die schon getan ist.
+
+57
+00:02:40,240 --> 00:02:41,400
+Zurück zum Geschäft.
+
+58
+00:02:41,450 --> 00:02:44,430
+Eine Minute später kommt der
+ganze Stapel wieder hinein.
+
+59
+00:02:44,480 --> 00:02:48,790
+Auf der Uhr steht jetzt sechs nach zwei,
+also muss ihr altes Etikett weg.
+
+60
+00:02:48,870 --> 00:02:51,690
+Aber das Regel-Etikett entstand
+beim Blick auf die alte Uhr.
+
+61
+00:02:51,740 --> 00:02:53,410
+Also muss es auch weg.
+
+62
+00:02:53,460 --> 00:02:55,360
+Die Tools. Die Frage.
+
+63
+00:02:55,410 --> 00:02:58,920
+Jedes Etikett über der Uhr entstand,
+als darunter die alte Zeit stand.
+
+64
+00:02:58,970 --> 00:03:00,260
+Alle müssen weg.
+
+65
+00:03:00,310 --> 00:03:01,250
+Aber Moment.
+
+66
+00:03:01,550 --> 00:03:03,950
+Um sechs nach zwei ist
+das Geschäft noch offen.
+
+67
+00:03:04,000 --> 00:03:05,750
+Das Etikett stimmte doch noch.
+
+68
+00:03:05,800 --> 00:03:07,610
+Stimmt. Aber nichts prüft das.
+
+69
+00:03:07,660 --> 00:03:11,110
+Und eine Minute nach fünf
+wäre dasselbe Etikett falsch.
+
+70
+00:03:11,960 --> 00:03:14,040
+Darum ist die Regel streng.
+
+71
+00:03:14,820 --> 00:03:17,330
+Unter dem ersten Unterschied
+dürfen Etiketten bleiben.
+
+72
+00:03:17,380 --> 00:03:19,910
+Von da an aufwärts
+werden alle neu gemacht.
+
+73
+00:03:20,810 --> 00:03:23,730
+Und erst wenn das fertig ist,
+kann die Antwort beginnen.
+
+74
+00:03:23,780 --> 00:03:26,490
+Darum kann eine Zeile so viel kosten.
+
+75
+00:03:26,540 --> 00:03:27,890
+Du zahlst nicht für sie.
+
+76
+00:03:27,940 --> 00:03:30,650
+Du zahlst für alles,
+was darauf gestapelt ist.
+
+77
+00:03:31,400 --> 00:03:33,240
+Und ein Unterschied kann winzig sein.
+
+78
+00:03:33,290 --> 00:03:37,720
+Die Karten werden zu einem langen Textstreifen
+verbunden, immer im selben Format.
+
+79
+00:03:37,770 --> 00:03:40,220
+Ein Leerzeichen zu viel
+kann schon reichen.
+
+80
+00:03:42,120 --> 00:03:45,400
+Jetzt ein echter Test aus dem
+Buch hinter dieser Reihe:
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth von Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+Das Modell heißt Kimi K2.6.
+Die Aufgabe ist klein.
+
+83
+00:03:52,210 --> 00:03:54,810
+Finde die Code-Dateien im
+Ordner, lies zwei davon
+
+84
+00:03:54,860 --> 00:03:57,200
+und fasse sie in drei Sätzen zusammen.
+
+85
+00:03:57,330 --> 00:04:00,440
+In Version eins ändert
+sich unten nie etwas.
+
+86
+00:04:00,490 --> 00:04:02,830
+Es brauchte drei Aufrufe. Laut Dienst
+
+87
+00:04:02,880 --> 00:04:06,880
+wurden für 768 Tokens gespeicherte
+Etiketten wiederverwendet.
+
+88
+00:04:06,930 --> 00:04:09,350
+Der Rest war vor allem der
+Text der zwei Dateien.
+
+89
+00:04:09,400 --> 00:04:11,610
+Die kamen erst beim letzten Aufruf dazu.
+
+90
+00:04:11,840 --> 00:04:14,240
+Version zwei hat dieselben drei Tools.
+
+91
+00:04:14,290 --> 00:04:16,050
+Gleiche Namen, gleiche Worte.
+
+92
+00:04:16,100 --> 00:04:19,140
+Aber vor jedem Aufruf wird
+ihre Reihenfolge gemischt.
+
+93
+00:04:19,190 --> 00:04:22,760
+Im Format dieses Modells liegt
+die Tool-Liste ganz unten.
+
+94
+00:04:22,810 --> 00:04:25,160
+Was wird also aus den 768?
+
+95
+00:04:25,210 --> 00:04:28,170
+Sinkt die Zahl ein wenig
+oder stark? Rate mal.
+
+96
+00:04:30,770 --> 00:04:32,990
+256.
+
+97
+00:04:33,460 --> 00:04:35,110
+Nur ein Drittel ist übrig.
+
+98
+00:04:35,160 --> 00:04:37,210
+Für dich ist es derselbe Werkzeugkasten.
+
+99
+00:04:37,260 --> 00:04:39,520
+Für die Ablage ist es ein anderer Stapel.
+
+100
+00:04:39,570 --> 00:04:42,200
+Warum nicht null?
+Die Ergebnisdatei sagt es nicht.
+
+101
+00:04:42,250 --> 00:04:45,870
+Aber bei nur drei Tools kam vielleicht
+eine alte Reihenfolge wieder vor.
+
+102
+00:04:45,920 --> 00:04:49,140
+Eine andere Version hatte eine Uhr,
+über den Tools und den Regeln.
+
+103
+00:04:49,190 --> 00:04:51,620
+Die Summe war dieselbe
+wie bei Version eins.
+
+104
+00:04:51,670 --> 00:04:54,330
+Aber die Zahl zeigt nicht,
+ob eine Uhr harmlos ist.
+
+105
+00:04:54,380 --> 00:04:56,910
+Die Uhr-Version lief
+direkt nach Version eins.
+
+106
+00:04:56,960 --> 00:04:58,720
+Sie hatte also vielleicht extra Hilfe:
+
+107
+00:04:58,770 --> 00:05:01,440
+Etiketten, die Version
+eins in der Ablage ließ.
+
+108
+00:05:01,490 --> 00:05:03,630
+Auch bei Version zwei gibt es einen Haken.
+
+109
+00:05:03,680 --> 00:05:06,450
+In Version eins blieb die
+Karte mit der Aufgabe unten.
+
+110
+00:05:06,500 --> 00:05:09,720
+In den anderen zwei kam sie vor
+jedem Aufruf wieder obenauf.
+
+111
+00:05:09,770 --> 00:05:12,570
+Der Rückgang kommt also
+vielleicht nicht nur vom Mischen.
+
+112
+00:05:12,620 --> 00:05:14,760
+Und jede Version lief nur einmal.
+
+113
+00:05:14,810 --> 00:05:17,570
+Diese Zahlen sind Beispiele, kein Gesetz.
+
+114
+00:05:18,090 --> 00:05:20,080
+Stell dir jetzt eine lange Aufgabe vor.
+
+115
+00:05:20,130 --> 00:05:24,430
+Fünfzig Aufrufe, Ergebnis um Ergebnis,
+alles gestapelt über einer Uhr.
+
+116
+00:05:24,480 --> 00:05:27,460
+Bei jedem Aufruf werden alle
+ihre Etiketten neu gemacht.
+
+117
+00:05:27,510 --> 00:05:29,390
+Frag also nicht nur, was sich ändert.
+
+118
+00:05:29,440 --> 00:05:31,630
+Frag, wie viel darüber liegt.
+
+119
+00:05:32,450 --> 00:05:35,860
+Jetzt die Rechnung fürs Lesen,
+Stand Dezember 2026.
+
+120
+00:05:35,910 --> 00:05:38,400
+Das Schreiben der Antwort
+wird extra berechnet.
+
+121
+00:05:38,450 --> 00:05:43,760
+Bei vielen Claude-Modellen kostet das Wiederverwenden
+der Etiketten ein Zehntel des normalen Preises.
+
+122
+00:05:43,810 --> 00:05:47,030
+Aber sie beim ersten Mal zu
+speichern kostet ein Viertel mehr.
+
+123
+00:05:47,080 --> 00:05:49,890
+Angenommen, du schickst zehnmal
+in Folge denselben Stapel.
+
+124
+00:05:49,940 --> 00:05:54,250
+Ändert sich unten nie etwas,
+zahlst du etwa zwei Stapel, nicht zehn.
+
+125
+00:05:54,890 --> 00:05:56,500
+Mit einer Uhr ganz unten
+
+126
+00:05:56,550 --> 00:06:00,100
+speicherst du jedes Mal neue
+Etiketten und kannst sie nie nutzen.
+
+127
+00:06:00,150 --> 00:06:02,750
+Das ergibt zwölfeinhalb Stapel.
+
+128
+00:06:03,720 --> 00:06:06,650
+Mehr als ganz ohne Speichern
+zwischen den Aufrufen.
+
+129
+00:06:06,700 --> 00:06:09,420
+Die neueren Modelle von
+OpenAI rechnen ähnlich ab.
+
+130
+00:06:09,720 --> 00:06:10,680
+Drei Gewohnheiten.
+
+131
+00:06:10,730 --> 00:06:12,430
+Eins: Friere den unteren Teil ein.
+
+132
+00:06:12,480 --> 00:06:15,950
+Regeln und Tools behalten dieselben
+Worte, in derselben Reihenfolge.
+
+133
+00:06:16,000 --> 00:06:18,680
+Zwei: Was sich ändert, kommt nach oben.
+
+134
+00:06:18,730 --> 00:06:20,790
+Uhrzeit, Kontostand, Zähler:
+
+135
+00:06:20,840 --> 00:06:22,980
+Jede Aktualisierung ist eine neue Karte.
+
+136
+00:06:23,030 --> 00:06:25,260
+Und die alte Uhr-Karte? Lass sie liegen.
+
+137
+00:06:25,310 --> 00:06:29,730
+Auf der neuen Karte steht, für wann sie gilt;
+so weiß der Papagei, welche er nehmen soll.
+
+138
+00:06:29,780 --> 00:06:30,490
+Drei:
+
+139
+00:06:30,540 --> 00:06:34,180
+Bleib beim Standardformat und
+beschrifte jede Karte richtig.
+
+140
+00:06:34,230 --> 00:06:36,360
+Beschriftung zählt nicht
+nur für die Ablage.
+
+141
+00:06:36,410 --> 00:06:40,490
+Auch die Notizen des Modells, seine Gedanken,
+können Karten auf dem Tisch sein.
+
+142
+00:06:40,540 --> 00:06:43,890
+Bei manchen Modellen räumt eine
+neue Frage ältere Notizen weg.
+
+143
+00:06:43,940 --> 00:06:47,120
+Ist ein Tool-Ergebnis also falsch
+als User-Nachricht beschriftet,
+
+144
+00:06:47,170 --> 00:06:50,290
+verliert der Papagei die
+Notizen vielleicht mittendrin.
+
+145
+00:06:50,340 --> 00:06:54,190
+Bei manchen neueren Claude-Modellen
+hängen die Notizen an allem darunter.
+
+146
+00:06:54,240 --> 00:06:57,480
+Ändert sich unten etwas,
+kann der nächste Aufruf fehlschlagen.
+
+147
+00:06:57,730 --> 00:07:01,390
+In einem großen System können viele
+Chats dieselben unteren Karten teilen.
+
+148
+00:07:01,440 --> 00:07:05,230
+Aber leg drei Einstellungen dorthin,
+etwa die Sprache, mit je zwei Optionen.
+
+149
+00:07:05,280 --> 00:07:07,850
+Am Ende können es acht
+verschiedene Stapel sein.
+
+150
+00:07:08,540 --> 00:07:10,670
+Leg also auch diese
+Einstellungen nach oben.
+
+151
+00:07:10,720 --> 00:07:12,610
+Und stört doch etwas den Stapel?
+
+152
+00:07:12,660 --> 00:07:17,380
+Ein Dienst kann jetzt zwei Aufrufe vergleichen
+und nennt das Erste, was sich geändert hat.
+
+153
+00:07:18,270 --> 00:07:20,350
+Und jetzt: was die Knete verbirgt.
+
+154
+00:07:20,400 --> 00:07:22,520
+Auf echten Etiketten stehen keine Wörter.
+
+155
+00:07:22,570 --> 00:07:27,180
+Es sind lange Zahlenlisten, gemacht
+für jedes Token, nicht für jede Karte.
+
+156
+00:07:27,230 --> 00:07:29,760
+Eine Ablage macht einen hohen
+Stapel nicht kostenlos.
+
+157
+00:07:29,810 --> 00:07:33,090
+Jedes neue Token schaut weiter
+auf alle Etiketten zurück.
+
+158
+00:07:33,140 --> 00:07:37,890
+Etiketten bleiben nur eine Weile, und winzige
+Stapel werden vielleicht gar nicht gespeichert.
+
+159
+00:07:37,940 --> 00:07:39,890
+Und billig ist nicht das Ziel.
+
+160
+00:07:39,940 --> 00:07:42,850
+Wirf alte Karten weg,
+und der Stapel wird kleiner.
+
+161
+00:07:42,900 --> 00:07:45,860
+Aber dem Papagei fehlt dann
+vielleicht ein nötiger Fakt.
+
+162
+00:07:46,200 --> 00:07:48,200
+Noch einmal, vom leeren Tisch an.
+
+163
+00:07:48,250 --> 00:07:50,080
+Der Papagei liest von unten nach oben.
+
+164
+00:07:50,130 --> 00:07:54,190
+Jede Karte bekommt ein Etikett,
+gemacht mit Blick auf alles darunter.
+
+165
+00:07:54,280 --> 00:07:55,810
+Sie kommen in die Ablage.
+
+166
+00:07:55,860 --> 00:07:58,730
+Nächster Aufruf: gleiche
+Karten, gleiche Etiketten.
+
+167
+00:07:58,780 --> 00:08:00,510
+Nur das Oberste ist neu.
+
+168
+00:08:00,560 --> 00:08:04,630
+Ändere eine Karte, und jedes Etikett
+ab da aufwärts wird neu gemacht.
+
+169
+00:08:04,680 --> 00:08:08,210
+Lass also unten alles, wie es ist,
+und leg die Uhr obenauf.
+
+170
+00:08:09,190 --> 00:08:11,100
+Eine Frage zum Mitnehmen:
+
+171
+00:08:11,150 --> 00:08:13,860
+Der Agent braucht auch
+das Guthaben des Kunden,
+
+172
+00:08:13,910 --> 00:08:16,380
+eine Zahl, die sich
+während des Chats ändert.
+
+173
+00:08:16,430 --> 00:08:18,060
+Wohin legst du diese Karte?
+
+174
+00:08:18,110 --> 00:08:21,360
+Wenn sich die Zahl ändert,
+was passiert mit der alten Karte?
+
+175
+00:08:24,250 --> 00:08:27,250
+Nächstes Mal nehmen wir uns
+die eingefrorene Karte vor.
+
+176
+00:08:27,300 --> 00:08:30,760
+Wie schreibt man Regeln,
+die eine KI wirklich befolgen kann?

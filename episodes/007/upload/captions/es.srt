@@ -1,0 +1,801 @@
+1
+00:00:00,000 --> 00:00:02,920
+En esta lección vemos una
+pequeña línea de texto
+
+2
+00:00:02,970 --> 00:00:06,620
+que puede hacer que un agente
+de IA sea más lento y más caro.
+
+3
+00:00:06,760 --> 00:00:09,880
+Lo único que hace es decirle
+al agente qué hora es.
+
+4
+00:00:09,930 --> 00:00:14,660
+Primero vemos cómo lee un modelo, y qué
+parte de ese trabajo se puede guardar.
+
+5
+00:00:14,710 --> 00:00:18,940
+Luego cambiamos esa única línea
+y vemos cuánto se pierde.
+
+6
+00:00:18,990 --> 00:00:20,970
+Después, una prueba real.
+
+7
+00:00:21,020 --> 00:00:23,020
+Te toca adivinar el resultado.
+
+8
+00:00:23,540 --> 00:00:26,620
+Una tienda tiene un agente de
+IA que atiende a sus clientes.
+
+9
+00:00:26,670 --> 00:00:28,140
+El loro es el modelo.
+
+10
+00:00:28,190 --> 00:00:31,770
+Aparte de su entrenamiento,
+solo tiene las tarjetas de la mesa.
+
+11
+00:00:31,820 --> 00:00:33,740
+Abajo del todo, las reglas de la tienda.
+
+12
+00:00:33,790 --> 00:00:35,910
+Hay atención de nueve a cinco.
+
+13
+00:00:35,960 --> 00:00:37,640
+Luego, una lista de herramientas.
+
+14
+00:00:37,690 --> 00:00:39,250
+Arriba, un cliente pregunta:
+
+15
+00:00:39,300 --> 00:00:41,330
+¿puedo hablar con alguien ahora?
+
+16
+00:00:41,390 --> 00:00:43,810
+Para responder, el loro necesita la hora.
+
+17
+00:00:43,860 --> 00:00:47,090
+Así que un desarrollador mete
+otra tarjeta debajo de la pila.
+
+18
+00:00:47,140 --> 00:00:49,470
+Hora actual: las dos y cinco.
+
+19
+00:00:49,580 --> 00:00:53,090
+Cada vez que el agente necesita el
+modelo, entra otra vez toda la pila.
+
+20
+00:00:53,140 --> 00:00:54,670
+Eso es una llamada.
+
+21
+00:00:54,720 --> 00:00:57,340
+Y en cada llamada,
+la tarjeta del reloj es nueva.
+
+22
+00:00:57,390 --> 00:01:00,600
+Cambia una tarjeta.
+Las tres de encima siguen igual.
+
+23
+00:01:00,650 --> 00:01:02,990
+¿Y cuánto trabajo hay que volver a hacer?
+
+24
+00:01:04,250 --> 00:01:06,270
+El loro lee de abajo hacia arriba.
+
+25
+00:01:06,320 --> 00:01:09,270
+Por cada tarjeta, hace una
+pequeña tablilla de arcilla.
+
+26
+00:01:09,400 --> 00:01:10,630
+Primero, el reloj.
+
+27
+00:01:10,680 --> 00:01:13,330
+La tablilla dice: son las dos y cinco.
+
+28
+00:01:13,390 --> 00:01:16,560
+Luego, las reglas.
+Abierto de nueve a cinco.
+
+29
+00:01:16,610 --> 00:01:19,890
+El loro vuelve a mirar abajo,
+al reloj, y junta las dos cosas.
+
+30
+00:01:19,940 --> 00:01:22,550
+Esta tablilla dice: abierto ahora mismo.
+
+31
+00:01:22,620 --> 00:01:23,940
+Mira otra vez esa tablilla.
+
+32
+00:01:23,990 --> 00:01:27,950
+Es de las reglas, pero la
+hora ya quedó metida dentro.
+
+33
+00:01:28,640 --> 00:01:32,350
+Luego, la pregunta. El loro vuelve a
+mirar todas las tablillas de abajo.
+
+34
+00:01:32,400 --> 00:01:35,880
+Toma mucho de las reglas,
+y solo un poco de las demás.
+
+35
+00:01:35,940 --> 00:01:38,550
+Ese mirar atrás se llama
+atención (attention).
+
+36
+00:01:38,750 --> 00:01:40,600
+Cada tablilla tiene dos mitades.
+
+37
+00:01:40,650 --> 00:01:43,620
+La clave (key) dice de qué trata
+la tablilla, para encontrarla.
+
+38
+00:01:43,670 --> 00:01:46,200
+El valor (value) es lo que
+se puede tomar de ella.
+
+39
+00:01:46,250 --> 00:01:49,910
+Así que toda tablilla se hace mirando
+hacia abajo. Nunca hacia arriba.
+
+40
+00:01:50,550 --> 00:01:52,220
+Hacer tablillas cuesta trabajo.
+
+41
+00:01:52,270 --> 00:01:55,460
+Por eso el servicio que ejecuta el
+modelo las guarda, en una bandeja.
+
+42
+00:01:55,540 --> 00:01:58,310
+Primero, la bandeja ayuda
+dentro de una misma respuesta.
+
+43
+00:01:58,360 --> 00:02:01,780
+El loro lee y escribe en
+trocitos, llamados tokens.
+
+44
+00:02:01,830 --> 00:02:05,480
+Por cada trocito nuevo que escribe,
+vuelve a mirar todas las tablillas.
+
+45
+00:02:05,530 --> 00:02:09,240
+Sin la bandeja, haría de nuevo todas
+las tablillas, por cada trocito.
+
+46
+00:02:09,290 --> 00:02:12,590
+Con la bandeja, solo hace
+una tablilla nueva cada vez.
+
+47
+00:02:12,640 --> 00:02:14,780
+Claves y valores,
+guardados en una bandeja.
+
+48
+00:02:14,830 --> 00:02:16,810
+Eso es la caché KV (KV cache).
+
+49
+00:02:20,000 --> 00:02:22,240
+También puede ayudar
+en la próxima llamada.
+
+50
+00:02:22,290 --> 00:02:24,020
+Toda la pila llega otra vez.
+
+51
+00:02:24,070 --> 00:02:27,970
+Pero si las tarjetas son idénticas,
+sus viejas tablillas pueden volver.
+
+52
+00:02:28,020 --> 00:02:30,800
+Solo las tarjetas nuevas,
+arriba, piden tablillas nuevas.
+
+53
+00:02:30,850 --> 00:02:33,350
+Esto suele llamarse prompt caching.
+
+54
+00:02:33,400 --> 00:02:35,070
+La bandeja no es una memoria.
+
+55
+00:02:35,120 --> 00:02:37,200
+El loro sigue recibiendo
+todas las tarjetas.
+
+56
+00:02:37,250 --> 00:02:39,920
+Solo se ahorra el trabajo
+que ya estaba hecho.
+
+57
+00:02:40,240 --> 00:02:41,400
+Volvamos a la tienda.
+
+58
+00:02:41,450 --> 00:02:44,430
+Un minuto después,
+toda la pila entra otra vez.
+
+59
+00:02:44,480 --> 00:02:48,790
+Ahora el reloj dice las dos y seis,
+así que su vieja tablilla se va.
+
+60
+00:02:48,870 --> 00:02:51,690
+Pero la de las reglas se
+hizo mirando el reloj viejo.
+
+61
+00:02:51,740 --> 00:02:53,410
+Así que también se va.
+
+62
+00:02:53,460 --> 00:02:55,360
+Las herramientas. La pregunta.
+
+63
+00:02:55,410 --> 00:02:58,920
+Toda tablilla por encima del reloj
+se hizo con la hora vieja debajo.
+
+64
+00:02:58,970 --> 00:03:00,260
+Se van todas.
+
+65
+00:03:00,310 --> 00:03:01,250
+Pero espera.
+
+66
+00:03:01,550 --> 00:03:03,950
+A las dos y seis, la tienda sigue abierta.
+
+67
+00:03:04,000 --> 00:03:05,750
+Esa tablilla seguía siendo correcta.
+
+68
+00:03:05,800 --> 00:03:07,610
+Cierto. Pero nada lo comprueba.
+
+69
+00:03:07,660 --> 00:03:11,110
+Y a las cinco y un minuto,
+la misma tablilla estaría mal.
+
+70
+00:03:11,960 --> 00:03:14,040
+Así que la regla es estricta.
+
+71
+00:03:14,820 --> 00:03:17,330
+Por debajo de la primera
+diferencia, pueden quedarse.
+
+72
+00:03:17,380 --> 00:03:19,910
+De ahí hacia arriba,
+todas se hacen de nuevo.
+
+73
+00:03:20,810 --> 00:03:23,730
+Y la respuesta no puede
+empezar hasta que eso termine.
+
+74
+00:03:23,780 --> 00:03:26,490
+Por eso una sola línea puede costar tanto.
+
+75
+00:03:26,540 --> 00:03:27,890
+No pagas por la línea.
+
+76
+00:03:27,940 --> 00:03:30,650
+Pagas por todo lo que está apilado encima.
+
+77
+00:03:31,400 --> 00:03:33,240
+Y una diferencia puede ser mínima.
+
+78
+00:03:33,290 --> 00:03:37,720
+Las tarjetas se unen en una larga tira
+de texto, siempre con el mismo formato.
+
+79
+00:03:37,770 --> 00:03:40,220
+Un solo espacio de más puede bastar.
+
+80
+00:03:42,120 --> 00:03:45,400
+Ahora, una prueba real,
+del libro en que se basa la serie:
+
+81
+00:03:45,450 --> 00:03:48,280
+AI Agents in Depth, de Bojie Li.
+
+82
+00:03:48,330 --> 00:03:52,160
+El modelo es Kimi K2.6.
+La tarea es pequeña.
+
+83
+00:03:52,210 --> 00:03:54,810
+Buscar los archivos de código
+de una carpeta, leer dos
+
+84
+00:03:54,860 --> 00:03:57,200
+y resumirlos en tres frases.
+
+85
+00:03:57,330 --> 00:04:00,440
+En la versión uno,
+lo de abajo nunca cambia.
+
+86
+00:04:00,490 --> 00:04:02,830
+Hicieron falta tres llamadas.
+El servicio informó
+
+87
+00:04:02,880 --> 00:04:06,880
+que se reutilizaron tablillas
+guardadas para 768 tokens.
+
+88
+00:04:06,930 --> 00:04:09,350
+El resto del texto eran
+sobre todo los dos archivos.
+
+89
+00:04:09,400 --> 00:04:11,610
+Solo llegaron para la última llamada.
+
+90
+00:04:11,840 --> 00:04:14,240
+La versión dos tiene las
+mismas tres herramientas.
+
+91
+00:04:14,290 --> 00:04:16,050
+Mismos nombres, mismas palabras.
+
+92
+00:04:16,100 --> 00:04:19,140
+Pero antes de cada llamada,
+se baraja su orden.
+
+93
+00:04:19,190 --> 00:04:22,760
+En el formato de este modelo, la lista
+de herramientas va abajo del todo.
+
+94
+00:04:22,810 --> 00:04:25,160
+Entonces, ¿qué pasa con los 768?
+
+95
+00:04:25,210 --> 00:04:28,170
+¿Baja un poco o baja mucho? Adivina.
+
+96
+00:04:30,770 --> 00:04:32,990
+256.
+
+97
+00:04:33,460 --> 00:04:35,110
+Solo queda un tercio.
+
+98
+00:04:35,160 --> 00:04:37,210
+Para ti, es la misma caja de herramientas.
+
+99
+00:04:37,260 --> 00:04:39,520
+Para la bandeja, es una pila distinta.
+
+100
+00:04:39,570 --> 00:04:42,200
+¿Por qué no cero? El archivo
+de resultados no lo dice.
+
+101
+00:04:42,250 --> 00:04:45,870
+Pero con solo tres herramientas,
+quizá se repitió un orden anterior.
+
+102
+00:04:45,920 --> 00:04:49,140
+Otra versión tenía un reloj, encima
+de las herramientas y las reglas.
+
+103
+00:04:49,190 --> 00:04:51,620
+Su total fue igual al de la versión uno.
+
+104
+00:04:51,670 --> 00:04:54,330
+Pero ese número no nos dice
+si un reloj es inofensivo.
+
+105
+00:04:54,380 --> 00:04:56,910
+La versión del reloj corrió
+justo después de la uno.
+
+106
+00:04:56,960 --> 00:04:58,720
+Así que quizá tuvo ayuda extra:
+
+107
+00:04:58,770 --> 00:05:01,440
+tablillas que la versión
+uno dejó en la bandeja.
+
+108
+00:05:01,490 --> 00:05:03,630
+La caída de la dos también tiene un pero.
+
+109
+00:05:03,680 --> 00:05:06,450
+En la versión uno, la tarjeta
+de la tarea se quedó abajo.
+
+110
+00:05:06,500 --> 00:05:09,720
+En las otras dos, volvía
+arriba antes de cada llamada.
+
+111
+00:05:09,770 --> 00:05:12,570
+Así que la caída quizá no
+venga solo de barajar.
+
+112
+00:05:12,620 --> 00:05:14,760
+Y cada versión se ejecutó una sola vez.
+
+113
+00:05:14,810 --> 00:05:17,570
+Estos números son ejemplos, no una ley.
+
+114
+00:05:18,090 --> 00:05:20,080
+Ahora imagina una tarea larga.
+
+115
+00:05:20,130 --> 00:05:24,430
+Cincuenta llamadas, resultado tras resultado,
+todo apilado encima de un reloj.
+
+116
+00:05:24,480 --> 00:05:27,460
+En cada llamada,
+se rehacen todas sus tablillas.
+
+117
+00:05:27,510 --> 00:05:29,390
+Así que no preguntes solo qué cambia.
+
+118
+00:05:29,440 --> 00:05:31,630
+Pregunta cuánto hay encima.
+
+119
+00:05:32,450 --> 00:05:35,860
+Ahora, la cuenta por leer,
+con precios de diciembre de 2026.
+
+120
+00:05:35,910 --> 00:05:38,400
+Escribir la respuesta se cobra aparte.
+
+121
+00:05:38,450 --> 00:05:43,760
+En muchos modelos Claude, reutilizar tablillas
+guardadas cuesta una décima parte del precio normal.
+
+122
+00:05:43,810 --> 00:05:47,030
+Pero guardarlas, la primera
+vez, cuesta un cuarto más.
+
+123
+00:05:47,080 --> 00:05:49,890
+Digamos que envías la misma
+pila diez veces seguidas.
+
+124
+00:05:49,940 --> 00:05:54,250
+Si lo de abajo nunca cambia,
+pagas unas dos pilas, no diez.
+
+125
+00:05:54,890 --> 00:05:56,500
+Con un reloj abajo del todo,
+
+126
+00:05:56,550 --> 00:06:00,100
+guardas tablillas nuevas cada vez,
+y nunca llegas a usarlas.
+
+127
+00:06:00,150 --> 00:06:02,750
+Eso suma doce pilas y media.
+
+128
+00:06:03,720 --> 00:06:06,650
+Más que si no se hubiera
+guardado nada entre llamadas.
+
+129
+00:06:06,700 --> 00:06:09,420
+Los modelos más nuevos de OpenAI
+cobran de forma parecida.
+
+130
+00:06:09,720 --> 00:06:10,680
+Tres hábitos.
+
+131
+00:06:10,730 --> 00:06:12,430
+Uno: congela lo de abajo.
+
+132
+00:06:12,480 --> 00:06:15,950
+Reglas y herramientas conservan las
+mismas palabras, en el mismo orden.
+
+133
+00:06:16,000 --> 00:06:18,680
+Dos: lo que cambia va arriba.
+
+134
+00:06:18,730 --> 00:06:20,790
+La hora, un saldo, un conteo:
+
+135
+00:06:20,840 --> 00:06:22,980
+cada actualización es una tarjeta nueva.
+
+136
+00:06:23,030 --> 00:06:25,260
+¿Y la vieja tarjeta del reloj? Déjala ahí.
+
+137
+00:06:25,310 --> 00:06:29,730
+La nueva dice cuándo era cierta,
+para que el loro sepa cuál usar.
+
+138
+00:06:29,780 --> 00:06:30,490
+Tres:
+
+139
+00:06:30,540 --> 00:06:34,180
+mantén el formato estándar y
+etiqueta bien cada tarjeta.
+
+140
+00:06:34,230 --> 00:06:36,360
+Las etiquetas no solo
+cuentan para la bandeja.
+
+141
+00:06:36,410 --> 00:06:40,490
+Las notas del propio modelo, su pensamiento,
+también pueden ser tarjetas en la mesa.
+
+142
+00:06:40,540 --> 00:06:43,890
+En algunos modelos, una pregunta
+nueva borra las notas anteriores.
+
+143
+00:06:43,940 --> 00:06:47,120
+Si un resultado de herramienta lleva
+por error la etiqueta de usuario,
+
+144
+00:06:47,170 --> 00:06:50,290
+el loro puede perder esas
+notas a mitad de la tarea.
+
+145
+00:06:50,340 --> 00:06:54,190
+En algunos modelos Claude más nuevos,
+las notas están atadas a todo lo de abajo.
+
+146
+00:06:54,240 --> 00:06:57,480
+Cambia lo de abajo, y la siguiente
+llamada puede fallar con un error.
+
+147
+00:06:57,730 --> 00:07:01,390
+En un sistema grande, muchos chats
+pueden compartir las tarjetas de abajo.
+
+148
+00:07:01,440 --> 00:07:05,230
+Pero pon ahí tres ajustes, como el
+idioma, con dos opciones cada uno.
+
+149
+00:07:05,280 --> 00:07:07,850
+Puedes acabar con ocho pilas distintas.
+
+150
+00:07:08,540 --> 00:07:10,670
+Así que sube también esos ajustes.
+
+151
+00:07:10,720 --> 00:07:12,610
+¿Y si aun así algo rompe la pila?
+
+152
+00:07:12,660 --> 00:07:17,380
+Un servicio ya puede comparar dos
+llamadas y nombrar lo primero que cambió.
+
+153
+00:07:18,270 --> 00:07:20,350
+Ahora, lo que la arcilla esconde.
+
+154
+00:07:20,400 --> 00:07:22,520
+Las tablillas reales no llevan palabras.
+
+155
+00:07:22,570 --> 00:07:27,180
+Son largas listas de números, hechas
+para cada token, no para cada tarjeta.
+
+156
+00:07:27,230 --> 00:07:29,760
+Una bandeja no hace gratis una pila larga.
+
+157
+00:07:29,810 --> 00:07:33,090
+Cada token nuevo tiene que mirar
+igual todas las tablillas.
+
+158
+00:07:33,140 --> 00:07:37,890
+Las tablillas solo se guardan un tiempo,
+y una pila muy corta quizá no se guarde.
+
+159
+00:07:37,940 --> 00:07:39,890
+Y lo barato no es el objetivo.
+
+160
+00:07:39,940 --> 00:07:42,850
+Si tiras tarjetas viejas,
+la pila se acorta.
+
+161
+00:07:42,900 --> 00:07:45,860
+Pero el loro puede perder
+un dato que aún necesita.
+
+162
+00:07:46,200 --> 00:07:48,200
+Una vez más, desde una mesa vacía.
+
+163
+00:07:48,250 --> 00:07:50,080
+El loro lee de abajo hacia arriba.
+
+164
+00:07:50,130 --> 00:07:54,190
+Cada tarjeta recibe una tablilla,
+hecha mirando todo lo que hay debajo.
+
+165
+00:07:54,280 --> 00:07:55,810
+Las tablillas se guardan.
+
+166
+00:07:55,860 --> 00:07:58,730
+Siguiente llamada: mismas
+tarjetas, mismas tablillas.
+
+167
+00:07:58,780 --> 00:08:00,510
+Solo lo de arriba es nuevo.
+
+168
+00:08:00,560 --> 00:08:04,630
+Cambia una tarjeta, y todas las tablillas
+de ahí hacia arriba se hacen de nuevo.
+
+169
+00:08:04,680 --> 00:08:08,210
+Así que deja quieto lo de
+abajo y pon el reloj arriba.
+
+170
+00:08:09,190 --> 00:08:11,100
+Te dejo una pregunta.
+
+171
+00:08:11,150 --> 00:08:13,860
+El agente también necesita el
+saldo a favor del cliente,
+
+172
+00:08:13,910 --> 00:08:16,380
+un número que cambia
+durante la conversación.
+
+173
+00:08:16,430 --> 00:08:18,060
+¿Dónde pones esa tarjeta?
+
+174
+00:08:18,110 --> 00:08:21,360
+Cuando el número cambia,
+¿qué pasa con la tarjeta vieja?
+
+175
+00:08:24,250 --> 00:08:27,250
+La próxima vez, tomamos la
+tarjeta que acabamos de congelar.
+
+176
+00:08:27,300 --> 00:08:30,760
+¿Cómo se escriben reglas que
+una IA pueda seguir de verdad?

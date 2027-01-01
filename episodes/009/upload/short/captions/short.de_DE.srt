@@ -1,0 +1,73 @@
+1
+00:00:00,190 --> 00:00:02,620
+Von Weitem sieht alles gut aus.
+
+2
+00:00:03,590 --> 00:00:04,380
+Der Job heute:
+
+3
+00:00:04,430 --> 00:00:07,730
+eine Forschungsarbeit lesen und
+daraus eine Präsentation machen.
+
+4
+00:00:08,000 --> 00:00:10,080
+Dreizehn Folien kommen heraus.
+
+5
+00:00:10,250 --> 00:00:12,170
+Notizbuch und Karte sagen beide:
+
+6
+00:00:12,220 --> 00:00:16,450
+Mach ein Bild von allen Folien, sieh es
+dir an und behebe, was nicht stimmt.
+
+7
+00:00:17,620 --> 00:00:21,280
+Dann entscheidet der Papagei von
+sich aus, genauer hinzusehen.
+
+8
+00:00:21,800 --> 00:00:24,850
+Zwei verschiedene Bezeichnungen
+sehen jetzt genau gleich aus.
+
+9
+00:00:24,900 --> 00:00:27,700
+Die winzigen Buchstaben,
+die sie unterschieden, sind weg.
+
+10
+00:00:28,370 --> 00:00:31,440
+Dieser Fehler führte zu keinem
+Absturz und keiner Warnung.
+
+11
+00:00:31,610 --> 00:00:35,110
+Weder Notizbuch noch Karte
+erwähnten winzige Buchstaben.
+
+12
+00:00:35,430 --> 00:00:38,520
+Der Papagei korrigierte die
+Folien und baute alles neu.
+
+13
+00:00:39,690 --> 00:00:43,010
+Fairerweise: Das ist ein
+Lauf, und ein einfacher.
+
+14
+00:00:43,680 --> 00:00:45,980
+Kein Notizbuch kann
+jeden Fehler auflisten.
+
+15
+00:00:46,450 --> 00:00:48,370
+Ein gutes sagt, wie man prüft.
+
+16
+00:00:50,240 --> 00:00:52,300
+Und du prüfst die Arbeit trotzdem.

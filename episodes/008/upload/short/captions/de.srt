@@ -1,0 +1,91 @@
+1
+00:00:00,050 --> 00:00:04,580
+Ein echter Test: dieselbe KI,
+mit sechs Versionen ihrer Regeln.
+
+2
+00:00:04,850 --> 00:00:05,760
+Das ist Mia.
+
+3
+00:00:05,810 --> 00:00:09,100
+Sie will den billigsten Economy-Platz
+von New York nach Seattle.
+
+4
+00:00:09,150 --> 00:00:12,290
+Mia ist eigentlich eine zweite KI,
+die eine Kundin spielt.
+
+5
+00:00:12,340 --> 00:00:14,620
+Die Direktflüge gingen alle zu früh.
+
+6
+00:00:14,670 --> 00:00:16,990
+Also brauchte Mia einen
+Flug mit einem Stopp.
+
+7
+00:00:17,760 --> 00:00:18,890
+Mit der Originalkarte
+
+8
+00:00:18,940 --> 00:00:22,200
+suchte der Papagei danach nur
+an einem Flughafen, LaGuardia.
+
+9
+00:00:22,250 --> 00:00:25,450
+Er sagte ihr nie, dass er einen
+anderen Flughafen ausließ, Kennedy.
+
+10
+00:00:25,500 --> 00:00:27,980
+Also fragte Mia nur nach LaGuardia.
+
+11
+00:00:28,100 --> 00:00:30,280
+Sie nahm den billigsten
+Platz, den er zeigte,
+
+12
+00:00:30,330 --> 00:00:32,510
+für 287 Dollar.
+
+13
+00:00:32,560 --> 00:00:35,930
+In allen fünf geänderten
+Versionen prüfte er auch Kennedy
+
+14
+00:00:35,980 --> 00:00:38,590
+und fand einen Platz für 255 Dollar.
+
+15
+00:00:38,660 --> 00:00:41,770
+Lag der Fehler an der Originalkarte?
+Das wissen wir nicht.
+
+16
+00:00:41,820 --> 00:00:44,180
+Mia wählte jedes Mal andere Worte.
+
+17
+00:00:44,635 --> 00:00:47,825
+Und auf keiner Karte stand,
+dass er jeden Flughafen prüfen soll.
+
+18
+00:00:48,795 --> 00:00:50,855
+Für Mia würde ich eine Zeile ergänzen:
+
+19
+00:00:50,905 --> 00:00:54,625
+Prüfe jeden Flughafen der Stadt,
+bevor du einen Preis nennst.
+
+20
+00:00:54,675 --> 00:00:57,075
+Diese Zeile ist von mir
+und nicht getestet.

@@ -1,0 +1,746 @@
+[
+ {
+  "so": 1,
+  "tu": 0,
+  "den": 3.39,
+  "en": "In this lesson, we look for the edge of an AI agent:"
+ },
+ {
+  "so": 2,
+  "tu": 3.44,
+  "den": 6.59,
+  "en": "where the agent ends, and the world begins."
+ },
+ {
+  "so": 3,
+  "tu": 6.76,
+  "den": 11.38,
+  "en": "First, we build a door, and sort what is inside from what is outside."
+ },
+ {
+  "so": 4,
+  "tu": 11.51,
+  "den": 14.42,
+  "en": "Then we watch a real agent get stuck."
+ },
+ {
+  "so": 5,
+  "tu": 14.5,
+  "den": 17.22,
+  "en": "After that, we see who should check what goes out,"
+ },
+ {
+  "so": 6,
+  "tu": 17.27,
+  "den": 20.14,
+  "en": "and where an agent can keep what it learns."
+ },
+ {
+  "so": 7,
+  "tu": 20.19,
+  "den": 24.38,
+  "en": "By the end, you'll know where to look first when an agent gets stuck."
+ },
+ {
+  "so": 8,
+  "tu": 24.87,
+  "den": 26.86,
+  "en": "Picture an agent as a workshop."
+ },
+ {
+  "so": 9,
+  "tu": 26.91,
+  "den": 27.99,
+  "en": "The parrot is the model:"
+ },
+ {
+  "so": 10,
+  "tu": 28.04,
+  "den": 30.9,
+  "en": "it reads, and decides what to do next."
+ },
+ {
+  "so": 11,
+  "tu": 30.95,
+  "den": 33.15,
+  "en": "The desk is what it can see right now."
+ },
+ {
+  "so": 12,
+  "tu": 33.2,
+  "den": 35.65,
+  "en": "On the wall are the tools it can ask for."
+ },
+ {
+  "so": 13,
+  "tu": 35.7,
+  "den": 37.9,
+  "en": "The room itself is ordinary software."
+ },
+ {
+  "so": 14,
+  "tu": 37.95,
+  "den": 40.73,
+  "en": "It runs the tools, and brings back the results."
+ },
+ {
+  "so": 15,
+  "tu": 40.87,
+  "den": 42.34,
+  "en": "Now we add a door."
+ },
+ {
+  "so": 16,
+  "tu": 42.39,
+  "den": 44.62,
+  "en": "Everything on this side is the agent."
+ },
+ {
+  "so": 17,
+  "tu": 44.67,
+  "den": 46.49,
+  "en": "On the other side is the world."
+ },
+ {
+  "so": 18,
+  "tu": 46.54,
+  "den": 49.83,
+  "en": "Engineers call it the environment. Websites. Files."
+ },
+ {
+  "so": 19,
+  "tu": 49.88,
+  "den": 51.48,
+  "en": "Other agents. And you."
+ },
+ {
+  "so": 20,
+  "tu": 51.53,
+  "den": 54.02,
+  "en": "Yes, even files on the same computer."
+ },
+ {
+  "so": 21,
+  "tu": 54.07,
+  "den": 56.82,
+  "en": "The parrot only gets a copy, on the desk."
+ },
+ {
+  "so": 22,
+  "tu": 57.22,
+  "den": 60.28,
+  "en": "Now a real run, from the book behind this series:"
+ },
+ {
+  "so": 23,
+  "tu": 60.33,
+  "den": 63.05,
+  "en": "AI Agents in Depth, by Bojie Li."
+ },
+ {
+  "so": 24,
+  "tu": 63.1,
+  "den": 66.36,
+  "en": "The user wants a report on how Bitcoin did over the past month,"
+ },
+ {
+  "so": 25,
+  "tu": 66.41,
+  "den": 68.04,
+  "en": "with trading advice."
+ },
+ {
+  "so": 26,
+  "tu": 68.81,
+  "den": 70.51,
+  "en": "This agent has two tools."
+ },
+ {
+  "so": 27,
+  "tu": 70.56,
+  "den": 71.83,
+  "en": "One searches the web."
+ },
+ {
+  "so": 28,
+  "tu": 71.88,
+  "den": 74.2,
+  "en": "The other is a box that runs code."
+ },
+ {
+  "so": 29,
+  "tu": 74.25,
+  "den": 76.63,
+  "en": "It was told to ask when something is unclear."
+ },
+ {
+  "so": 30,
+  "tu": 76.68,
+  "den": 78.07,
+  "en": "So it asks the user:"
+ },
+ {
+  "so": 31,
+  "tu": 78.12,
+  "den": 79.9,
+  "en": "prices from which site?"
+ },
+ {
+  "so": 32,
+  "tu": 79.95,
+  "den": 81.89,
+  "en": "The answer comes in through the door."
+ },
+ {
+  "so": 33,
+  "tu": 81.94,
+  "den": 84.91,
+  "en": "Then it searches for news. Web pages come in."
+ },
+ {
+  "so": 34,
+  "tu": 84.96,
+  "den": 88.13,
+  "en": "Next, it writes code to get the daily prices from that site,"
+ },
+ {
+  "so": 35,
+  "tu": 88.18,
+  "den": 91.25,
+  "en": "and asks to run it in the box. No reply."
+ },
+ {
+  "so": 36,
+  "tu": 91.3,
+  "den": 93.49,
+  "en": "It tries another site. No reply."
+ },
+ {
+  "so": 37,
+  "tu": 93.54,
+  "den": 97.09,
+  "en": "It tries the first site again, another way. No reply."
+ },
+ {
+  "so": 38,
+  "tu": 97.91,
+  "den": 101.49,
+  "en": "Three tries, and nothing came back. So where is the problem?"
+ },
+ {
+  "so": 39,
+  "tu": 101.54,
+  "den": 105.22,
+  "en": "The parrot? The code it wrote? Or the box? Take a guess."
+ },
+ {
+  "so": 40,
+  "tu": 107.86,
+  "den": 111.07,
+  "en": "It was the box. The search tool could reach the web."
+ },
+ {
+  "so": 41,
+  "tu": 111.12,
+  "den": 113.05,
+  "en": "The box had no way out."
+ },
+ {
+  "so": 42,
+  "tu": 113.1,
+  "den": 115.61,
+  "en": "A smarter parrot would hit the same wall."
+ },
+ {
+  "so": 43,
+  "tu": 115.66,
+  "den": 117.65,
+  "en": "So the agent went back to searching."
+ },
+ {
+  "so": 44,
+  "tu": 117.7,
+  "den": 121.51,
+  "en": "By its own notes, it found prices for about half of the days."
+ },
+ {
+  "so": 45,
+  "tu": 121.94,
+  "den": 123.91,
+  "en": "It filled in the other days itself."
+ },
+ {
+  "so": 46,
+  "tu": 123.96,
+  "den": 125.77,
+  "en": "Then the box did the math."
+ },
+ {
+  "so": 47,
+  "tu": 125.82,
+  "den": 129.41,
+  "en": "The math was real. About half of the prices were guesses."
+ },
+ {
+  "so": 48,
+  "tu": 130.74,
+  "den": 131.63,
+  "en": "And the report?"
+ },
+ {
+  "so": 49,
+  "tu": 131.68,
+  "den": 132.77,
+  "en": "In short, it said:"
+ },
+ {
+  "so": 50,
+  "tu": 132.82,
+  "den": 135.85,
+  "en": "these are real daily prices, found by searching."
+ },
+ {
+  "so": 51,
+  "tu": 135.9,
+  "den": 137.82,
+  "en": "It never mentioned the gaps."
+ },
+ {
+  "so": 52,
+  "tu": 138.75,
+  "den": 140.29,
+  "en": "The box caused the gaps."
+ },
+ {
+  "so": 53,
+  "tu": 140.34,
+  "den": 142.24,
+  "en": "But the parrot wrote the report."
+ },
+ {
+  "so": 54,
+  "tu": 142.29,
+  "den": 144.35,
+  "en": "The real prices were still outside."
+ },
+ {
+  "so": 55,
+  "tu": 144.4,
+  "den": 147.65,
+  "en": "The desk only had a copy, with the holes filled in."
+ },
+ {
+  "so": 56,
+  "tu": 148.39,
+  "den": 151.28,
+  "en": "So, with the same parrot, two things set the limits:"
+ },
+ {
+  "so": 57,
+  "tu": 151.33,
+  "den": 154.68,
+  "en": "what can come in, and what the tools can do out there."
+ },
+ {
+  "so": 58,
+  "tu": 155.37,
+  "den": 156.86,
+  "en": "Take two other agents."
+ },
+ {
+  "so": 59,
+  "tu": 156.91,
+  "den": 158.51,
+  "en": "Cursor helps programmers."
+ },
+ {
+  "so": 60,
+  "tu": 158.56,
+  "den": 160.75,
+  "en": "Code and error messages come in."
+ },
+ {
+  "so": 61,
+  "tu": 160.8,
+  "den": 163.58,
+  "en": "It can edit files, and run tests."
+ },
+ {
+  "so": 62,
+  "tu": 163.63,
+  "den": 165.72,
+  "en": "Pine AI runs errands."
+ },
+ {
+  "so": 63,
+  "tu": 165.77,
+  "den": 167.89,
+  "en": "Your bills come in, if you allow it."
+ },
+ {
+  "so": 64,
+  "tu": 167.94,
+  "den": 171.07,
+  "en": "It can call the company, and ask for a lower price."
+ },
+ {
+  "so": 65,
+  "tu": 171.12,
+  "den": 175.2,
+  "en": "Tools can look, act, call in other agents, or talk to you."
+ },
+ {
+  "so": 66,
+  "tu": 175.25,
+  "den": 177.93,
+  "en": "And one kind works the other way, like a doorbell:"
+ },
+ {
+  "so": 67,
+  "tu": 177.98,
+  "den": 180.81,
+  "en": "an email arrives, and wakes the agent up."
+ },
+ {
+  "so": 68,
+  "tu": 180.86,
+  "den": 184.77,
+  "en": "So when an agent gets stuck, check the door and the tools first."
+ },
+ {
+  "so": 69,
+  "tu": 184.82,
+  "den": 188.84,
+  "en": "The right information, or the right tool, can often make the task possible."
+ },
+ {
+  "so": 70,
+  "tu": 188.89,
+  "den": 191.34,
+  "en": "If both are fine, try a better model."
+ },
+ {
+  "so": 71,
+  "tu": 191.39,
+  "den": 195.86,
+  "en": "Here, a tool that brings in prices could help, and the box could stay closed."
+ },
+ {
+  "so": 72,
+  "tu": 195.91,
+  "den": 199.67,
+  "en": "If code does harm, a closed box helps keep it inside."
+ },
+ {
+  "so": 73,
+  "tu": 200.08,
+  "den": 203.39,
+  "en": "The Bitcoin report gave the trading advice the user asked for."
+ },
+ {
+  "so": 74,
+  "tu": 203.44,
+  "den": 205.89,
+  "en": "But the agent had no tool to trade."
+ },
+ {
+  "so": 75,
+  "tu": 205.94,
+  "den": 207.61,
+  "en": "Now imagine we give it one."
+ },
+ {
+  "so": 76,
+  "tu": 207.66,
+  "den": 209.9,
+  "en": "A wrong move costs real money."
+ },
+ {
+  "so": 77,
+  "tu": 209.95,
+  "den": 212.88,
+  "en": "So the workshop has to check every request first."
+ },
+ {
+  "so": 78,
+  "tu": 212.93,
+  "den": 214.75,
+  "en": "Is it allowed? Is it under the limit?"
+ },
+ {
+  "so": 79,
+  "tu": 214.8,
+  "den": 216.68,
+  "en": "Must a person say yes?"
+ },
+ {
+  "so": 80,
+  "tu": 217.63,
+  "den": 219.51,
+  "en": "These checks can be ordinary code."
+ },
+ {
+  "so": 81,
+  "tu": 219.56,
+  "den": 222.48,
+  "en": "Then they don't depend on the parrot being careful."
+ },
+ {
+  "so": 82,
+  "tu": 224.15,
+  "den": 225.7,
+  "en": "Reports need a check too."
+ },
+ {
+  "so": 83,
+  "tu": 225.75,
+  "den": 227.62,
+  "en": "Where did each number come from?"
+ },
+ {
+  "so": 84,
+  "tu": 227.67,
+  "den": 231.39,
+  "en": "Risky jobs, like paying or deleting, should get their own tools,"
+ },
+ {
+  "so": 85,
+  "tu": 231.44,
+  "den": 234.65,
+  "en": "with strict limits and a record of every use."
+ },
+ {
+  "so": 86,
+  "tu": 235.52,
+  "den": 237.83,
+  "en": "Everything inside the door, except the parrot,"
+ },
+ {
+  "so": 87,
+  "tu": 237.88,
+  "den": 241.43,
+  "en": "is called the harness, like the gear on a strong horse."
+ },
+ {
+  "so": 88,
+  "tu": 242.41,
+  "den": 244.55,
+  "en": "Better models still need these checks."
+ },
+ {
+  "so": 89,
+  "tu": 244.6,
+  "den": 248.21,
+  "en": "The more a model does alone, the further a mistake can reach."
+ },
+ {
+  "so": 90,
+  "tu": 248.5,
+  "den": 250.18,
+  "en": "Our agent did learn something:"
+ },
+ {
+  "so": 91,
+  "tu": 250.23,
+  "den": 252.17,
+  "en": "the box can't reach the web."
+ },
+ {
+  "so": 92,
+  "tu": 252.22,
+  "den": 254.84,
+  "en": "There are three places to keep a lesson like that."
+ },
+ {
+  "so": 93,
+  "tu": 254.89,
+  "den": 256.27,
+  "en": "One: the desk."
+ },
+ {
+  "so": 94,
+  "tu": 256.32,
+  "den": 260.56,
+  "en": "Three failures were lying there, so the agent stopped asking the box for prices."
+ },
+ {
+  "so": 95,
+  "tu": 260.61,
+  "den": 263.11,
+  "en": "Clear the desk, and the lesson is gone."
+ },
+ {
+  "so": 96,
+  "tu": 263.85,
+  "den": 267.18,
+  "en": "Two: a file, or a change to the workshop itself."
+ },
+ {
+  "so": 97,
+  "tu": 267.23,
+  "den": 270.22,
+  "en": "That stays, and people can read it and fix it."
+ },
+ {
+  "so": 98,
+  "tu": 270.27,
+  "den": 273.4,
+  "en": "Three: the parrot itself, when people train it again."
+ },
+ {
+  "so": 99,
+  "tu": 273.45,
+  "den": 275.39,
+  "en": "That is slower, and costs more."
+ },
+ {
+  "so": 100,
+  "tu": 275.44,
+  "den": 278.08,
+  "en": "It suits skills that are hard to write down."
+ },
+ {
+  "so": 101,
+  "tu": 278.36,
+  "den": 281.86,
+  "en": "So could training turn the parrot into the whole agent?"
+ },
+ {
+  "so": 102,
+  "tu": 281.91,
+  "den": 284.62,
+  "en": "It can teach the parrot when to ask for a tool."
+ },
+ {
+  "so": 103,
+  "tu": 284.67,
+  "den": 287.18,
+  "en": "But something else has to run that tool."
+ },
+ {
+  "so": 104,
+  "tu": 287.23,
+  "den": 290.12,
+  "en": "From outside, the parrot may seem to do it all."
+ },
+ {
+  "so": 105,
+  "tu": 290.17,
+  "den": 294.48,
+  "en": "In our run, the search and the box ran on the model company's computers."
+ },
+ {
+  "so": 106,
+  "tu": 294.53,
+  "den": 298.93,
+  "en": "That workshop was not on the user's computer, but it was there."
+ },
+ {
+  "so": 107,
+  "tu": 299.16,
+  "den": 301.28,
+  "en": "This was one run, with one model."
+ },
+ {
+  "so": 108,
+  "tu": 301.33,
+  "den": 304.06,
+  "en": "It shows what can happen, not how often."
+ },
+ {
+  "so": 109,
+  "tu": 305.93,
+  "den": 307.45,
+  "en": "There is no real door."
+ },
+ {
+  "so": 110,
+  "tu": 307.5,
+  "den": 309.7,
+  "en": "Engineers decide where to draw the line."
+ },
+ {
+  "so": 111,
+  "tu": 309.75,
+  "den": 312.95,
+  "en": "Some put the code box inside, some outside."
+ },
+ {
+  "so": 112,
+  "tu": 313.94,
+  "den": 315.36,
+  "en": "Let's draw it once more."
+ },
+ {
+  "so": 113,
+  "tu": 315.41,
+  "den": 319.8,
+  "en": "Inside: a parrot that decides, a desk, tools,"
+ },
+ {
+  "so": 114,
+  "tu": 319.85,
+  "den": 323.81,
+  "en": "and a workshop that runs them, and should check what goes out."
+ },
+ {
+  "so": 115,
+  "tu": 323.86,
+  "den": 325.91,
+  "en": "Outside: the world."
+ },
+ {
+  "so": 116,
+  "tu": 325.96,
+  "den": 328.89,
+  "en": "What can't come in, the agent can't see."
+ },
+ {
+  "so": 117,
+  "tu": 328.94,
+  "den": 332.3,
+  "en": "What no tool can do, it can only talk about."
+ },
+ {
+  "so": 118,
+  "tu": 332.66,
+  "den": 334.44,
+  "en": "One question to take with you."
+ },
+ {
+  "so": 119,
+  "tu": 334.49,
+  "den": 336.45,
+  "en": "An agent calls your phone company."
+ },
+ {
+  "so": 120,
+  "tu": 336.5,
+  "den": 339.9,
+  "en": "The person there says: done, your bill will be lower."
+ },
+ {
+  "so": 121,
+  "tu": 339.95,
+  "den": 341.83,
+  "en": "What still has to come in through the door,"
+ },
+ {
+  "so": 122,
+  "tu": 341.88,
+  "den": 344.78,
+  "en": "before the agent can know it really happened?"
+ },
+ {
+  "so": 123,
+  "tu": 347.78,
+  "den": 350.91,
+  "en": "Next time: the same parrot, in a better workshop."
+ },
+ {
+  "so": 124,
+  "tu": 350.96,
+  "den": 352.55,
+  "en": "How much can that change?"
+ }
+]

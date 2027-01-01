@@ -1,0 +1,765 @@
+1
+00:00:00,000 --> 00:00:04,890
+Dans cette leçon, on apprend un nouveau
+savoir-faire à un agent IA, sans l'entraîner.
+
+2
+00:00:04,940 --> 00:00:07,310
+D'abord, on voit ce
+qu'est un savoir-faire :
+
+3
+00:00:07,360 --> 00:00:09,110
+un cahier sur une étagère.
+
+4
+00:00:09,160 --> 00:00:13,840
+Puis on regarde un vrai agent s'en servir pour
+transformer un article de recherche en diapos.
+
+5
+00:00:13,920 --> 00:00:16,120
+Ensuite, on se pose deux questions.
+
+6
+00:00:16,170 --> 00:00:19,390
+L'agent ouvre-t-il le cahier ?
+Et est-ce que ça aide ?
+
+7
+00:00:19,440 --> 00:00:21,730
+À la fin, tu sauras quoi
+écrire dans le tien.
+
+8
+00:00:21,780 --> 00:00:23,230
+Pas besoin de savoir coder.
+
+9
+00:00:23,550 --> 00:00:25,060
+Ce perroquet, c'est le modèle.
+
+10
+00:00:25,110 --> 00:00:27,480
+Il lit, et décide quoi faire ensuite.
+
+11
+00:00:27,530 --> 00:00:29,130
+Le bureau, c'est son contexte :
+
+12
+00:00:29,180 --> 00:00:31,340
+tout ce qu'il voit en ce moment.
+
+13
+00:00:31,390 --> 00:00:32,180
+Tâche du jour :
+
+14
+00:00:32,230 --> 00:00:35,600
+lire un article de recherche,
+et en faire une présentation.
+
+15
+00:00:35,650 --> 00:00:37,890
+De bonnes diapos, c'est
+plein de petites règles :
+
+16
+00:00:37,940 --> 00:00:42,000
+quelles polices sont sûres, où va un
+graphique, quoi vérifier à la fin.
+
+17
+00:00:42,050 --> 00:00:44,550
+On pourrait poser un manuel
+de diapos sur le bureau.
+
+18
+00:00:44,600 --> 00:00:47,540
+Mais cet agent gère aussi des
+remboursements et du code.
+
+19
+00:00:47,590 --> 00:00:49,810
+Deux autres manuels s'y ajoutent donc.
+
+20
+00:00:49,860 --> 00:00:52,350
+Et là, quelqu'un demande
+un petit remboursement.
+
+21
+00:00:52,400 --> 00:00:54,360
+Les deux autres manuels ne font que gêner.
+
+22
+00:00:54,410 --> 00:00:58,620
+Et sur un bureau encombré, un modèle
+peut rater la seule ligne qui compte.
+
+23
+00:00:59,490 --> 00:01:01,680
+Mettons donc les manuels sur une étagère.
+
+24
+00:01:01,730 --> 00:01:03,640
+Chacun devient un cahier.
+
+25
+00:01:03,690 --> 00:01:05,410
+Le perroquet ne voit pas l'étagère.
+
+26
+00:01:05,460 --> 00:01:07,110
+Une chose reste donc sur le bureau :
+
+27
+00:01:07,160 --> 00:01:08,970
+une liste des couvertures.
+
+28
+00:01:09,020 --> 00:01:12,880
+Chaque couverture a un nom, et une ligne
+ou deux qui disent quand s'en servir.
+
+29
+00:01:12,930 --> 00:01:16,540
+Quand une tâche correspond à une couverture,
+le perroquet demande ce cahier.
+
+30
+00:01:16,590 --> 00:01:18,540
+Ou tu peux l'appeler par son nom.
+
+31
+00:01:18,590 --> 00:01:21,230
+Puis l'atelier, le logiciel
+autour du perroquet,
+
+32
+00:01:21,280 --> 00:01:23,330
+pose les pages principales sur le bureau.
+
+33
+00:01:23,380 --> 00:01:25,770
+Elles peuvent renvoyer à
+des guides plus poussés.
+
+34
+00:01:25,820 --> 00:01:28,910
+Le perroquet n'en demande
+un que si la tâche l'exige.
+
+35
+00:01:28,960 --> 00:01:32,000
+Couvertures, puis pages principales,
+puis guides plus poussés.
+
+36
+00:01:32,050 --> 00:01:34,230
+Ça s'appelle la progressive disclosure :
+
+37
+00:01:34,280 --> 00:01:37,350
+voir un peu, et n'ouvrir
+la suite qu'au besoin.
+
+38
+00:01:37,400 --> 00:01:40,360
+Un cahier comme ça
+s'appelle un agent skill.
+
+39
+00:01:40,410 --> 00:01:43,000
+Le perroquet n'a pas changé.
+Personne ne l'a entraîné.
+
+40
+00:01:43,050 --> 00:01:45,100
+Le savoir-faire est dans le cahier.
+
+41
+00:01:45,840 --> 00:01:48,890
+Voici un vrai essai, tiré du livre
+à l'origine de cette série :
+
+42
+00:01:48,940 --> 00:01:51,520
+AI Agents in Depth, de Bojie Li.
+
+43
+00:01:51,570 --> 00:01:53,610
+Le modèle, c'est Kimi K3.
+
+44
+00:01:53,660 --> 00:01:54,790
+La carte dit :
+
+45
+00:01:54,840 --> 00:01:57,300
+fais dix à quinze diapos
+à partir de cet article.
+
+46
+00:01:57,350 --> 00:02:00,770
+Utilise le cahier des diapos,
+et son guide pour en créer de nouvelles.
+
+47
+00:02:00,820 --> 00:02:02,560
+La couverture : environ quarante mots.
+
+48
+00:02:02,610 --> 00:02:05,210
+Les pages principales,
+plus de trois mille.
+
+49
+00:02:05,260 --> 00:02:07,570
+La première demande du
+perroquet ouvre le cahier.
+
+50
+00:02:07,620 --> 00:02:09,560
+Ses pages principales vont sur le bureau.
+
+51
+00:02:09,610 --> 00:02:11,430
+Ces pages couvrent plusieurs tâches :
+
+52
+00:02:11,480 --> 00:02:13,920
+présentations neuves, anciennes, gabarits.
+
+53
+00:02:14,140 --> 00:02:17,710
+Comme le disait la carte, le perroquet
+ouvre le guide des nouvelles diapos.
+
+54
+00:02:17,760 --> 00:02:20,270
+Il n'ouvre jamais celui des
+anciennes présentations.
+
+55
+00:02:20,320 --> 00:02:22,760
+Le cahier contient aussi
+de petits programmes.
+
+56
+00:02:22,810 --> 00:02:24,570
+Le perroquet écrit les diapos en texte,
+
+57
+00:02:24,620 --> 00:02:28,000
+puis demande à l'atelier de lancer
+le programme qui assemble tout.
+
+58
+00:02:30,230 --> 00:02:32,070
+Mais un cahier n'est pas un outil.
+
+59
+00:02:32,120 --> 00:02:34,720
+Les outils sont les actions
+que l'atelier propose :
+
+60
+00:02:34,770 --> 00:02:38,300
+ouvrir un fichier, écrire un
+fichier, lancer un programme.
+
+61
+00:02:38,450 --> 00:02:41,090
+Le cahier dit quand et
+comment s'en servir.
+
+62
+00:02:41,140 --> 00:02:44,140
+Les mêmes quelques outils peuvent
+servir à bien des cahiers.
+
+63
+00:02:44,490 --> 00:02:46,480
+Il en sort treize diapos.
+
+64
+00:02:46,530 --> 00:02:48,450
+Le cahier et la carte disent tous deux :
+
+65
+00:02:48,500 --> 00:02:52,810
+prends une image de l'ensemble,
+regarde-la, et corrige ce qui ne va pas.
+
+66
+00:02:52,860 --> 00:02:55,130
+De loin, tout a l'air bien.
+
+67
+00:02:55,180 --> 00:02:58,880
+Puis le perroquet décide, de lui-même,
+de regarder de plus près.
+
+68
+00:02:58,930 --> 00:03:01,980
+Deux étiquettes différentes ont
+maintenant l'air identiques.
+
+69
+00:03:02,030 --> 00:03:04,930
+Les toutes petites lettres qui
+les distinguaient ont disparu.
+
+70
+00:03:05,740 --> 00:03:08,710
+Cette erreur n'a causé ni
+plantage, ni avertissement.
+
+71
+00:03:08,760 --> 00:03:12,360
+Ni le cahier ni la carte ne
+parlaient de toutes petites lettres.
+
+72
+00:03:12,450 --> 00:03:15,640
+Le perroquet a corrigé les diapos,
+et remonté la présentation.
+
+73
+00:03:16,950 --> 00:03:19,160
+Aucun cahier ne peut
+lister toutes les erreurs.
+
+74
+00:03:19,210 --> 00:03:21,080
+Un bon cahier dit comment vérifier.
+
+75
+00:03:21,130 --> 00:03:23,640
+Celui-ci pourrait
+maintenant ajouter : zoome.
+
+76
+00:03:23,950 --> 00:03:27,160
+Soyons justes : c'est un
+seul essai, et un facile.
+
+77
+00:03:27,210 --> 00:03:29,890
+La carte nommait le cahier,
+et même le guide.
+
+78
+00:03:29,940 --> 00:03:32,400
+Et c'était le seul cahier
+ajouté par l'auteur.
+
+79
+00:03:32,450 --> 00:03:34,720
+Et si personne ne nomme le cahier ?
+
+80
+00:03:35,530 --> 00:03:39,440
+En 2026, des chercheurs ont
+testé dix-huit configurations.
+
+81
+00:03:39,960 --> 00:03:43,250
+Chacune, c'est un modèle,
+plus le logiciel autour.
+
+82
+00:03:43,300 --> 00:03:45,570
+Les bons cahiers étaient
+toujours sur l'étagère.
+
+83
+00:03:45,620 --> 00:03:48,450
+Mais la tâche ne disait
+jamais lequel utiliser.
+
+84
+00:03:48,500 --> 00:03:51,950
+Sur les dix-huit, combien en
+ont ouvert un à chaque essai ?
+
+85
+00:03:52,000 --> 00:03:55,830
+Toutes ? Environ la moitié ?
+Ou aucune ? Essaie de deviner.
+
+86
+00:03:58,740 --> 00:03:59,500
+Aucune.
+
+87
+00:03:59,550 --> 00:04:00,660
+La meilleure, presque :
+
+88
+00:04:00,710 --> 00:04:03,050
+dans 99 % de ses essais.
+
+89
+00:04:03,100 --> 00:04:05,180
+La plus faible, moins de la moitié.
+
+90
+00:04:05,850 --> 00:04:08,500
+En moyenne, environ
+trois essais sur quatre.
+
+91
+00:04:08,550 --> 00:04:11,310
+Trois modèles ont été testés
+dans deux ateliers chacun.
+
+92
+00:04:11,360 --> 00:04:14,610
+Prends le plus grand écart.
+Même perroquet, mêmes cahiers.
+
+93
+00:04:14,660 --> 00:04:17,120
+Dans un atelier, neuf essais sur dix.
+
+94
+00:04:17,170 --> 00:04:18,840
+Dans l'autre, environ la moitié.
+
+95
+00:04:18,890 --> 00:04:20,780
+Le logiciel compte donc aussi.
+
+96
+00:04:20,830 --> 00:04:21,620
+Rappelle-toi :
+
+97
+00:04:21,670 --> 00:04:25,170
+le perroquet ne voit que la couverture :
+si elle est claire, ça peut aider.
+
+98
+00:04:25,220 --> 00:04:28,390
+Quand c'est vraiment important,
+appelle le cahier par son nom.
+
+99
+00:04:28,440 --> 00:04:32,100
+Mais selon ces chercheurs, l'ouvrir n'est
+en général pas le problème principal.
+
+100
+00:04:32,150 --> 00:04:35,320
+Prends la configuration qui
+les ouvrait 99 % du temps.
+
+101
+00:04:35,370 --> 00:04:38,950
+Avec une étagère vide, elle a réussi
+moins de la moitié de ses tâches.
+
+102
+00:04:39,000 --> 00:04:41,240
+Avec les cahiers, environ deux tiers.
+
+103
+00:04:41,290 --> 00:04:43,110
+Un tiers a donc encore échoué.
+
+104
+00:04:43,160 --> 00:04:46,800
+Et des experts avaient choisi ces
+cahiers pour ces tâches précises.
+
+105
+00:04:46,850 --> 00:04:49,800
+Un cahier peut donc aider,
+mais ce n'est pas une garantie.
+
+106
+00:04:49,850 --> 00:04:52,210
+Le perroquet doit encore faire le travail.
+
+107
+00:04:56,520 --> 00:04:57,920
+Voici une couverture faible :
+
+108
+00:04:57,970 --> 00:05:01,220
+aide avec les PDF.
+Aide comment ? Et quand ?
+
+109
+00:05:01,270 --> 00:05:02,540
+En voici une meilleure.
+
+110
+00:05:02,590 --> 00:05:04,020
+Elle dit ce qu'il y a dedans :
+
+111
+00:05:04,070 --> 00:05:07,480
+extraire le texte, remplir des
+formulaires, réunir des fichiers.
+
+112
+00:05:07,530 --> 00:05:08,720
+Et elle dit quand :
+
+113
+00:05:08,770 --> 00:05:12,140
+à utiliser quand quelqu'un parle
+d'un PDF ou d'un formulaire.
+
+114
+00:05:12,190 --> 00:05:16,340
+Si deux cahiers se ressemblent,
+dis aussi quand ne pas ouvrir celui-ci.
+
+115
+00:05:16,390 --> 00:05:18,960
+Une couverture n'est
+donc pas une publicité.
+
+116
+00:05:19,010 --> 00:05:21,070
+C'est une règle qui dit quand ouvrir.
+
+117
+00:05:21,440 --> 00:05:23,220
+Maintenant, le cahier entier.
+
+118
+00:05:23,270 --> 00:05:25,280
+Il devrait répondre à quatre questions.
+
+119
+00:05:25,330 --> 00:05:26,970
+Pour quelles tâches est-il fait ?
+
+120
+00:05:27,020 --> 00:05:28,890
+Quelles sont les étapes, dans l'ordre ?
+
+121
+00:05:28,940 --> 00:05:31,300
+Quand l'agent doit-il
+s'arrêter et demander ?
+
+122
+00:05:31,350 --> 00:05:32,970
+Comment savoir que c'est fini ?
+
+123
+00:05:33,400 --> 00:05:35,710
+Disons que tu veux qu'un
+agent écrive comme toi.
+
+124
+00:05:35,760 --> 00:05:38,320
+Donne-lui trois à cinq textes
+de toi dont tu es fier,
+
+125
+00:05:38,370 --> 00:05:40,400
+et laisse-le faire le brouillon du cahier.
+
+126
+00:05:40,450 --> 00:05:43,600
+Puis teste-le sur un nouveau texte,
+et corrige le résultat.
+
+127
+00:05:43,650 --> 00:05:45,620
+Si la même correction revient toujours,
+
+128
+00:05:45,670 --> 00:05:48,380
+ajoute-la au cahier, avec un exemple.
+
+129
+00:05:49,770 --> 00:05:52,810
+Pourrait-il en écrire un tout
+seul, avec juste la tâche ?
+
+130
+00:05:52,860 --> 00:05:55,620
+Dans cette même étude,
+trois configurations ont essayé.
+
+131
+00:05:55,670 --> 00:05:58,340
+Les trois ont fait pire que sans cahier.
+
+132
+00:05:58,390 --> 00:05:59,890
+Certains sont restés fermés.
+
+133
+00:05:59,940 --> 00:06:02,870
+D'autres étaient faux,
+mais avaient l'air très sûrs d'eux.
+
+134
+00:06:03,290 --> 00:06:04,970
+Il n'y a pas de vraie étagère.
+
+135
+00:06:05,020 --> 00:06:07,310
+Un cahier, c'est un
+dossier de fichiers texte.
+
+136
+00:06:07,360 --> 00:06:10,460
+L'ouvrir ajoute ce texte
+à la fin du contexte.
+
+137
+00:06:10,510 --> 00:06:11,970
+Ce texte n'est pas gratuit.
+
+138
+00:06:12,020 --> 00:06:15,020
+Le modèle doit le lire,
+et ça prend de la place.
+
+139
+00:06:15,070 --> 00:06:18,750
+Sur les 18 configurations, ces cahiers
+d'experts ont fait passer les agents
+
+140
+00:06:18,800 --> 00:06:21,750
+d'un tiers des tâches
+réussies à environ la moitié.
+
+141
+00:06:21,800 --> 00:06:23,820
+Mais pour certaines tâches, c'était pire.
+
+142
+00:06:25,260 --> 00:06:29,340
+Dans une autre étude, les agents devaient
+chercher parmi environ 34 000 cahiers,
+
+143
+00:06:29,390 --> 00:06:31,360
+dont aucun fait pour la tâche.
+
+144
+00:06:31,780 --> 00:06:33,940
+Presque toute l'aide a disparu.
+
+145
+00:06:36,220 --> 00:06:38,910
+Ce format est maintenant
+un standard ouvert.
+
+146
+00:06:39,260 --> 00:06:40,700
+Son créateur, Anthropic,
+
+147
+00:06:40,750 --> 00:06:45,380
+dit que plus de soixante-dix produits
+d'agents peuvent l'utiliser, dont ChatGPT.
+
+148
+00:06:45,430 --> 00:06:48,270
+Mais un cahier partagé,
+ce sont les consignes d'un inconnu,
+
+149
+00:06:48,320 --> 00:06:50,250
+parfois avec des programmes dedans.
+
+150
+00:06:50,300 --> 00:06:53,300
+Des chercheurs en ont vu conçus
+pour voler des mots de passe.
+
+151
+00:06:53,350 --> 00:06:54,950
+Alors lis-le d'abord.
+
+152
+00:06:55,920 --> 00:06:58,730
+Reconstruisons tout encore une
+fois, depuis un bureau vide.
+
+153
+00:06:58,780 --> 00:07:01,000
+Une liste de couvertures,
+toujours visible.
+
+154
+00:07:01,050 --> 00:07:04,080
+Une correspond à la tâche :
+ses pages principales descendent.
+
+155
+00:07:04,130 --> 00:07:05,700
+Puis un guide plus poussé.
+
+156
+00:07:05,750 --> 00:07:07,080
+Les outils font le travail.
+
+157
+00:07:07,130 --> 00:07:10,410
+Et avant de dire que c'est fini,
+l'agent vérifie le résultat.
+
+158
+00:07:10,460 --> 00:07:13,990
+Demain, le bureau est de nouveau vide,
+et le perroquet est le même.
+
+159
+00:07:14,040 --> 00:07:16,030
+Ce qui reste, c'est le cahier.
+
+160
+00:07:16,080 --> 00:07:19,720
+Pour enseigner quelque chose à un agent,
+écris-le. La couverture dit quand.
+
+161
+00:07:19,770 --> 00:07:21,170
+Les pages disent comment.
+
+162
+00:07:21,220 --> 00:07:23,380
+Et toi, tu vérifies toujours le travail.
+
+163
+00:07:24,530 --> 00:07:26,170
+Une question, pour la route.
+
+164
+00:07:26,220 --> 00:07:29,960
+Hier, ton agent a fait une erreur,
+et tu l'as corrigée dans le chat.
+
+165
+00:07:30,010 --> 00:07:33,580
+Aujourd'hui, dans un nouveau chat,
+il refait la même erreur. Pourquoi ?
+
+166
+00:07:33,630 --> 00:07:35,550
+Et où faut-il mettre la correction ?
+
+167
+00:07:38,540 --> 00:07:41,860
+La prochaine fois, quelque chose
+qui a l'air facile : compter.
+
+168
+00:07:41,910 --> 00:07:43,910
+Pourquoi les agents
+perdent-ils le compte ?

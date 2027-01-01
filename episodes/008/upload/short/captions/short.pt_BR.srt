@@ -1,0 +1,90 @@
+1
+00:00:00,050 --> 00:00:04,580
+Um teste real: a mesma IA,
+com seis versões das suas regras.
+
+2
+00:00:04,850 --> 00:00:05,760
+Esta é a Mia.
+
+3
+00:00:05,810 --> 00:00:09,100
+Ela quer o assento econômico mais
+barato de Nova York a Seattle.
+
+4
+00:00:09,150 --> 00:00:12,290
+Na verdade, a Mia é uma segunda IA,
+fazendo papel de cliente.
+
+5
+00:00:12,340 --> 00:00:14,620
+Os voos diretos saíam todos cedo demais.
+
+6
+00:00:14,670 --> 00:00:16,990
+Então a Mia precisava de
+um voo com uma parada.
+
+7
+00:00:17,760 --> 00:00:18,890
+Com o cartão original,
+
+8
+00:00:18,940 --> 00:00:22,200
+o papagaio procurou esses voos
+em um só aeroporto, LaGuardia.
+
+9
+00:00:22,250 --> 00:00:25,450
+Ele nunca contou a ela que tinha
+pulado outro aeroporto, o Kennedy.
+
+10
+00:00:25,500 --> 00:00:27,980
+Aí a Mia só perguntou do LaGuardia.
+
+11
+00:00:28,100 --> 00:00:30,280
+Pegou o econômico mais
+barato que ele mostrou,
+
+12
+00:00:30,330 --> 00:00:32,510
+por 287 dólares.
+
+13
+00:00:32,560 --> 00:00:35,930
+Com as cinco versões mudadas,
+o papagaio também olhou o Kennedy
+
+14
+00:00:35,980 --> 00:00:38,590
+e achou um assento por 255.
+
+15
+00:00:38,660 --> 00:00:41,770
+O cartão original causou o
+erro? Não dá para dizer.
+
+16
+00:00:41,820 --> 00:00:44,180
+A Mia usou palavras diferentes a cada vez.
+
+17
+00:00:44,635 --> 00:00:47,825
+E nenhuma versão dizia para
+olhar todos os aeroportos.
+
+18
+00:00:48,795 --> 00:00:50,855
+Para a Mia, eu acrescentaria uma linha:
+
+19
+00:00:50,905 --> 00:00:54,625
+antes de oferecer um preço,
+confira todos os aeroportos da cidade.
+
+20
+00:00:54,675 --> 00:00:57,075
+Essa linha é minha, e não foi testada.

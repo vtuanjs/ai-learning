@@ -1,0 +1,568 @@
+1
+00:00:00,000 --> 00:00:03,390
+In dieser Lektion suchen wir
+die Grenze eines KI-Agenten:
+
+2
+00:00:03,440 --> 00:00:06,590
+wo der Agent aufhört und
+wo die Welt anfängt.
+
+3
+00:00:06,760 --> 00:00:11,380
+Zuerst bauen wir eine Tür und sortieren,
+was drinnen ist und was draußen.
+
+4
+00:00:11,510 --> 00:00:14,420
+Dann sehen wir, wie ein
+echter Agent stecken bleibt.
+
+5
+00:00:14,500 --> 00:00:17,220
+Danach klären wir,
+wer prüfen soll, was hinausgeht,
+
+6
+00:00:17,270 --> 00:00:20,140
+und wo ein Agent behalten
+kann, was er lernt.
+
+7
+00:00:20,190 --> 00:00:24,380
+Am Ende weißt du, wo du zuerst hinschaust,
+wenn ein Agent stecken bleibt.
+
+8
+00:00:24,870 --> 00:00:26,860
+Stell dir einen Agenten als Werkstatt vor.
+
+9
+00:00:26,910 --> 00:00:27,990
+Der Papagei: das Modell.
+
+10
+00:00:28,040 --> 00:00:30,900
+Er liest und entscheidet,
+was als Nächstes zu tun ist.
+
+11
+00:00:30,950 --> 00:00:33,150
+Auf dem Tisch liegt,
+was er gerade sehen kann.
+
+12
+00:00:33,200 --> 00:00:35,650
+An der Wand hängen die Tools,
+die er anfordern kann.
+
+13
+00:00:35,700 --> 00:00:37,900
+Der Raum selbst ist normale Software.
+
+14
+00:00:37,950 --> 00:00:40,730
+Sie führt die Tools aus und
+bringt die Ergebnisse zurück.
+
+15
+00:00:40,870 --> 00:00:42,340
+Jetzt kommt eine Tür dazu.
+
+16
+00:00:42,390 --> 00:00:44,620
+Alles auf dieser Seite ist der Agent.
+
+17
+00:00:44,670 --> 00:00:46,490
+Auf der anderen Seite ist die Welt.
+
+18
+00:00:46,540 --> 00:00:49,830
+Entwickler nennen sie die
+Umgebung. Websites. Dateien.
+
+19
+00:00:49,880 --> 00:00:51,480
+Andere Agenten. Und du.
+
+20
+00:00:51,530 --> 00:00:54,020
+Ja, auch Dateien auf demselben Computer.
+
+21
+00:00:54,070 --> 00:00:56,820
+Der Papagei bekommt nur
+eine Kopie, auf den Tisch.
+
+22
+00:00:57,220 --> 00:01:00,280
+Nun ein echter Lauf, aus dem
+Buch hinter dieser Reihe:
+
+23
+00:01:00,330 --> 00:01:03,050
+AI Agents in Depth von Bojie Li.
+
+24
+00:01:03,100 --> 00:01:06,360
+Der Nutzer will einen Bericht:
+Wie lief Bitcoin im letzten Monat?
+
+25
+00:01:06,410 --> 00:01:08,040
+Und er will Trading-Tipps.
+
+26
+00:01:08,810 --> 00:01:10,510
+Dieser Agent hat zwei Tools.
+
+27
+00:01:10,560 --> 00:01:11,830
+Eins durchsucht das Web.
+
+28
+00:01:11,880 --> 00:01:14,200
+Das andere ist eine Box,
+die Code ausführt.
+
+29
+00:01:14,250 --> 00:01:16,630
+Wenn etwas unklar ist, soll er nachfragen.
+
+30
+00:01:16,680 --> 00:01:18,070
+Also fragt er den Nutzer:
+
+31
+00:01:18,120 --> 00:01:19,900
+Kurse von welcher Website?
+
+32
+00:01:19,950 --> 00:01:21,890
+Die Antwort kommt durch die Tür herein.
+
+33
+00:01:21,940 --> 00:01:24,910
+Dann sucht er nach Nachrichten.
+Webseiten kommen herein.
+
+34
+00:01:24,960 --> 00:01:28,130
+Nun schreibt er Code, um die Tageskurse
+von dieser Website zu holen,
+
+35
+00:01:28,180 --> 00:01:31,250
+und bittet, ihn in der Box
+zu starten. Keine Antwort.
+
+36
+00:01:31,300 --> 00:01:33,490
+Er versucht eine andere
+Website. Keine Antwort.
+
+37
+00:01:33,540 --> 00:01:37,090
+Er versucht die erste Website noch mal,
+auf anderem Weg. Keine Antwort.
+
+38
+00:01:37,910 --> 00:01:41,490
+Drei Versuche, und nichts kam zurück.
+Wo liegt also das Problem?
+
+39
+00:01:41,540 --> 00:01:45,220
+Beim Papagei? Bei seinem Code?
+Oder bei der Box? Rate mal.
+
+40
+00:01:47,860 --> 00:01:51,070
+Es war die Box. Das Such-Tool kam ins Web.
+
+41
+00:01:51,120 --> 00:01:53,050
+Die Box hatte keinen Weg nach draußen.
+
+42
+00:01:53,100 --> 00:01:55,610
+Ein klügerer Papagei liefe
+gegen dieselbe Wand.
+
+43
+00:01:55,660 --> 00:01:57,650
+Also suchte der Agent wieder im Web.
+
+44
+00:01:57,700 --> 00:02:01,510
+Laut seinen eigenen Notizen fand er
+Kurse für etwa die Hälfte der Tage.
+
+45
+00:02:01,940 --> 00:02:03,910
+Die anderen Tage füllte er selbst aus.
+
+46
+00:02:03,960 --> 00:02:05,770
+Dann rechnete die Box.
+
+47
+00:02:05,820 --> 00:02:09,410
+Die Rechnung war echt. Etwa die
+Hälfte der Kurse war geraten.
+
+48
+00:02:10,740 --> 00:02:11,630
+Und der Bericht?
+
+49
+00:02:11,680 --> 00:02:12,770
+Darin stand sinngemäß:
+
+50
+00:02:12,820 --> 00:02:15,850
+Das sind echte Tageskurse,
+per Suche gefunden.
+
+51
+00:02:15,900 --> 00:02:17,820
+Die Lücken erwähnte er nie.
+
+52
+00:02:18,750 --> 00:02:20,290
+Die Lücken kamen von der Box.
+
+53
+00:02:20,340 --> 00:02:22,240
+Aber den Bericht schrieb der Papagei.
+
+54
+00:02:22,290 --> 00:02:24,350
+Die echten Kurse waren noch immer draußen.
+
+55
+00:02:24,400 --> 00:02:27,650
+Auf dem Tisch lag nur eine Kopie,
+mit aufgefüllten Lücken.
+
+56
+00:02:28,390 --> 00:02:31,280
+Beim selben Papagei setzen
+also zwei Dinge die Grenzen:
+
+57
+00:02:31,330 --> 00:02:34,680
+was hereinkommen kann und was
+die Tools draußen tun können.
+
+58
+00:02:35,370 --> 00:02:36,860
+Nimm zwei andere Agenten.
+
+59
+00:02:36,910 --> 00:02:38,510
+Cursor hilft beim Programmieren.
+
+60
+00:02:38,560 --> 00:02:40,750
+Code und Fehlermeldungen kommen herein.
+
+61
+00:02:40,800 --> 00:02:43,580
+Cursor kann Dateien
+ändern und Tests starten.
+
+62
+00:02:43,630 --> 00:02:45,720
+Pine AI erledigt Alltagsaufgaben.
+
+63
+00:02:45,770 --> 00:02:47,890
+Erlaubst du es, kommen
+deine Rechnungen herein.
+
+64
+00:02:47,940 --> 00:02:51,070
+Pine kann die Firma anrufen und um
+einen niedrigeren Preis bitten.
+
+65
+00:02:51,120 --> 00:02:55,200
+Tools können nachsehen, handeln,
+andere Agenten rufen oder mit dir reden.
+
+66
+00:02:55,250 --> 00:02:57,930
+Und eine Art wirkt umgekehrt,
+wie eine Türklingel:
+
+67
+00:02:57,980 --> 00:03:00,810
+Eine E-Mail kommt an
+und weckt den Agenten.
+
+68
+00:03:00,860 --> 00:03:04,770
+Wenn ein Agent stecken bleibt,
+prüf also zuerst die Tür und die Tools.
+
+69
+00:03:04,820 --> 00:03:08,840
+Die richtige Information oder das richtige
+Tool kann die Aufgabe oft möglich machen.
+
+70
+00:03:08,890 --> 00:03:11,340
+Ist beides in Ordnung,
+probier ein besseres Modell.
+
+71
+00:03:11,390 --> 00:03:15,860
+Hier könnte ein Tool helfen, das Kurse holt,
+und die Box könnte geschlossen bleiben.
+
+72
+00:03:15,910 --> 00:03:19,670
+Falls Code Schaden anrichtet, hilft eine
+geschlossene Box, ihn drinnen zu halten.
+
+73
+00:03:20,080 --> 00:03:23,390
+Der Bitcoin-Bericht enthielt die
+Trading-Tipps, die der Nutzer wollte.
+
+74
+00:03:23,440 --> 00:03:25,890
+Aber der Agent hatte kein Tool zum Traden.
+
+75
+00:03:25,940 --> 00:03:27,610
+Stell dir vor, wir geben ihm eins.
+
+76
+00:03:27,660 --> 00:03:29,900
+Ein falscher Schritt kostet echtes Geld.
+
+77
+00:03:29,950 --> 00:03:32,880
+Die Werkstatt muss also
+jede Anfrage zuerst prüfen.
+
+78
+00:03:32,930 --> 00:03:34,750
+Ist sie erlaubt? Und unter dem Limit?
+
+79
+00:03:34,800 --> 00:03:36,680
+Muss ein Mensch zustimmen?
+
+80
+00:03:37,630 --> 00:03:39,510
+Diese Prüfungen können normaler Code sein.
+
+81
+00:03:39,560 --> 00:03:42,480
+Dann hängen sie nicht davon ab,
+dass der Papagei aufpasst.
+
+82
+00:03:44,150 --> 00:03:45,700
+Auch Berichte muss man prüfen.
+
+83
+00:03:45,750 --> 00:03:47,620
+Woher stammt jede einzelne Zahl?
+
+84
+00:03:47,670 --> 00:03:51,390
+Riskante Aufgaben wie Bezahlen oder
+Löschen sollten eigene Tools bekommen,
+
+85
+00:03:51,440 --> 00:03:54,650
+mit strengen Limits und einem
+Protokoll jeder Nutzung.
+
+86
+00:03:55,520 --> 00:03:57,830
+Alles drinnen, außer dem Papagei,
+
+87
+00:03:57,880 --> 00:04:01,430
+heißt Harness, so wie das
+Geschirr eines starken Pferdes.
+
+88
+00:04:02,410 --> 00:04:04,550
+Auch bessere Modelle
+brauchen diese Prüfungen.
+
+89
+00:04:04,600 --> 00:04:08,210
+Je mehr ein Modell allein tut,
+desto weiter kann ein Fehler reichen.
+
+90
+00:04:08,500 --> 00:04:10,180
+Etwas hat unser Agent gelernt:
+
+91
+00:04:10,230 --> 00:04:12,170
+Die Box kommt nicht ins Web.
+
+92
+00:04:12,220 --> 00:04:14,840
+So eine Erkenntnis kann man
+an drei Orten aufheben.
+
+93
+00:04:14,890 --> 00:04:16,270
+Erstens: der Tisch.
+
+94
+00:04:16,320 --> 00:04:20,560
+Drei Fehlschläge lagen dort, also bat
+der Agent die Box nicht mehr um Kurse.
+
+95
+00:04:20,610 --> 00:04:23,110
+Räumt man den Tisch ab,
+ist die Erkenntnis weg.
+
+96
+00:04:23,850 --> 00:04:27,180
+Zweitens: eine Datei oder eine
+Änderung an der Werkstatt selbst.
+
+97
+00:04:27,230 --> 00:04:30,220
+Das bleibt, und Menschen können
+es lesen und korrigieren.
+
+98
+00:04:30,270 --> 00:04:33,400
+Drittens: der Papagei selbst,
+wenn Menschen ihn erneut trainieren.
+
+99
+00:04:33,450 --> 00:04:35,390
+Das dauert länger und kostet mehr.
+
+100
+00:04:35,440 --> 00:04:38,080
+Das passt zu Fähigkeiten,
+die schwer aufzuschreiben sind.
+
+101
+00:04:38,360 --> 00:04:41,860
+Könnte Training also aus dem
+Papagei den ganzen Agenten machen?
+
+102
+00:04:41,910 --> 00:04:44,620
+Der Papagei kann lernen,
+wann er ein Tool anfordern soll.
+
+103
+00:04:44,670 --> 00:04:47,180
+Aber ausführen muss das
+Tool etwas anderes.
+
+104
+00:04:47,230 --> 00:04:50,120
+Von außen wirkt es vielleicht,
+als täte der Papagei alles.
+
+105
+00:04:50,170 --> 00:04:54,480
+In unserem Lauf liefen Suche und Box
+auf den Computern des Modellanbieters.
+
+106
+00:04:54,530 --> 00:04:58,930
+Diese Werkstatt stand nicht auf dem
+Computer des Nutzers, aber es gab sie.
+
+107
+00:04:59,160 --> 00:05:01,280
+Das war ein einziger Lauf,
+mit einem Modell.
+
+108
+00:05:01,330 --> 00:05:04,060
+Das zeigt, was passieren
+kann, nicht wie oft.
+
+109
+00:05:05,930 --> 00:05:07,450
+Eine echte Tür gibt es nicht.
+
+110
+00:05:07,500 --> 00:05:09,700
+Entwickler entscheiden,
+wo die Grenze verläuft.
+
+111
+00:05:09,750 --> 00:05:12,950
+Manche setzen die Code-Box nach
+drinnen, manche nach draußen.
+
+112
+00:05:13,940 --> 00:05:15,360
+Zeichnen wir es noch einmal.
+
+113
+00:05:15,410 --> 00:05:19,800
+Drinnen: ein Papagei,
+der entscheidet, ein Tisch, Tools
+
+114
+00:05:19,850 --> 00:05:23,810
+und eine Werkstatt, die sie ausführt
+und prüfen sollte, was hinausgeht.
+
+115
+00:05:23,860 --> 00:05:25,910
+Draußen: die Welt.
+
+116
+00:05:25,960 --> 00:05:28,890
+Was nicht hereinkommen kann,
+kann der Agent nicht sehen.
+
+117
+00:05:28,940 --> 00:05:32,300
+Was kein Tool kann,
+darüber kann er nur reden.
+
+118
+00:05:32,660 --> 00:05:34,440
+Eine Frage zum Mitnehmen:
+
+119
+00:05:34,490 --> 00:05:36,450
+Ein Agent ruft deine Telefonfirma an.
+
+120
+00:05:36,500 --> 00:05:39,900
+Die Person am Telefon sagt: Erledigt,
+deine Rechnung wird niedriger.
+
+121
+00:05:39,950 --> 00:05:41,830
+Was muss noch durch die Tür hereinkommen,
+
+122
+00:05:41,880 --> 00:05:44,780
+bevor der Agent wissen kann,
+dass es wirklich passiert ist?
+
+123
+00:05:47,780 --> 00:05:50,910
+Nächstes Mal: derselbe Papagei
+in einer besseren Werkstatt.
+
+124
+00:05:50,960 --> 00:05:52,550
+Wie viel kann das ändern?

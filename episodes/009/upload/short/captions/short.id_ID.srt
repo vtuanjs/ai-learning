@@ -1,0 +1,73 @@
+1
+00:00:00,190 --> 00:00:02,620
+Dari jauh, semuanya tampak baik.
+
+2
+00:00:03,590 --> 00:00:04,380
+Tugas hari ini:
+
+3
+00:00:04,430 --> 00:00:07,730
+membaca makalah riset,
+lalu menjadikannya satu set slide.
+
+4
+00:00:08,000 --> 00:00:10,080
+Hasilnya tiga belas slide.
+
+5
+00:00:10,250 --> 00:00:12,170
+Buku dan kartunya sama-sama bilang:
+
+6
+00:00:12,220 --> 00:00:16,450
+ambil gambar seluruh slide,
+lihat, dan perbaiki yang salah.
+
+7
+00:00:17,620 --> 00:00:21,280
+Lalu si beo memutuskan sendiri
+untuk melihat lebih dekat.
+
+8
+00:00:21,800 --> 00:00:24,850
+Dua label yang berbeda
+kini tampak persis sama.
+
+9
+00:00:24,900 --> 00:00:27,700
+Huruf-huruf kecil yang
+membedakannya hilang.
+
+10
+00:00:28,370 --> 00:00:31,440
+Kesalahan ini tidak membuat crash,
+juga tanpa peringatan.
+
+11
+00:00:31,610 --> 00:00:35,110
+Buku maupun kartunya tidak
+menyebut huruf-huruf kecil.
+
+12
+00:00:35,430 --> 00:00:38,520
+Si beo memperbaiki slidenya,
+lalu merakitnya lagi.
+
+13
+00:00:39,690 --> 00:00:43,010
+Supaya adil, ini cuma satu
+percobaan, dan yang mudah.
+
+14
+00:00:43,680 --> 00:00:45,980
+Tak ada buku yang bisa
+memuat semua kesalahan.
+
+15
+00:00:46,450 --> 00:00:48,370
+Buku yang baik bilang cara mengeceknya.
+
+16
+00:00:50,240 --> 00:00:52,300
+Dan kamu tetap mengecek hasilnya.

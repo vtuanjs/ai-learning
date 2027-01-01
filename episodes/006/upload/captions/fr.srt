@@ -1,0 +1,683 @@
+1
+00:00:00,000 --> 00:00:04,770
+Dans cette leçon, on regarde ce qu'un
+modèle reçoit vraiment avant de répondre.
+
+2
+00:00:04,930 --> 00:00:08,850
+On part d'une vraie erreur,
+commise par un tout petit modèle.
+
+3
+00:00:08,900 --> 00:00:11,260
+Puis on ouvre tout ce qu'on lui a envoyé,
+
+4
+00:00:11,310 --> 00:00:14,380
+morceau par morceau,
+et on donne un nom à chacun.
+
+5
+00:00:14,430 --> 00:00:18,640
+À la fin, on ajoute une phrase,
+et le même modèle réessaie.
+
+6
+00:00:18,690 --> 00:00:20,910
+Pas besoin de savoir coder.
+
+7
+00:00:21,210 --> 00:00:22,360
+Voici la question.
+
+8
+00:00:22,410 --> 00:00:25,090
+Quelle heure est-il et quel
+temps fait-il à Vancouver ?
+
+9
+00:00:25,140 --> 00:00:27,650
+C'est une ville sur la
+côte ouest du Canada.
+
+10
+00:00:27,700 --> 00:00:31,830
+C'est un vrai essai, tiré des fichiers
+de test du livre que suit cette série :
+
+11
+00:00:31,880 --> 00:00:34,710
+AI Agents in Depth, de Bojie Li.
+
+12
+00:00:34,760 --> 00:00:38,510
+Le modèle est si petit qu'il a
+tourné sur l'ordinateur de l'auteur.
+
+13
+00:00:38,560 --> 00:00:39,840
+La réponse semblait bonne.
+
+14
+00:00:39,890 --> 00:00:44,280
+Plutôt dégagé, environ dix-huit degrés,
+et un peu plus de deux heures de l'après-midi.
+
+15
+00:00:45,050 --> 00:00:48,250
+Mais à Vancouver, il était un peu
+plus de onze heures du matin.
+
+16
+00:00:48,300 --> 00:00:50,790
+L'heure était fausse de trois heures.
+
+17
+00:00:51,550 --> 00:00:54,210
+Pour savoir pourquoi,
+ne partons pas du modèle.
+
+18
+00:00:54,260 --> 00:00:56,340
+Partons de ce qu'il a reçu.
+
+19
+00:00:57,100 --> 00:00:58,660
+Ce perroquet, c'est le modèle.
+
+20
+00:00:58,710 --> 00:01:00,330
+Le bureau, c'est son contexte :
+
+21
+00:01:00,380 --> 00:01:02,290
+tout ce qu'il voit en ce moment.
+
+22
+00:01:02,340 --> 00:01:04,970
+L'atelier autour de lui
+est un logiciel ordinaire.
+
+23
+00:01:05,090 --> 00:01:08,960
+Chaque fois que l'atelier demande quelque
+chose au perroquet, c'est un appel.
+
+24
+00:01:09,010 --> 00:01:11,390
+Et chaque appel commence
+avec un bureau vide.
+
+25
+00:01:11,440 --> 00:01:14,300
+L'atelier doit donc poser
+une pile de cartes.
+
+26
+00:01:14,350 --> 00:01:16,820
+Tout en bas :
+les instructions du développeur.
+
+27
+00:01:16,870 --> 00:01:18,440
+Tu es un assistant utile.
+
+28
+00:01:18,490 --> 00:01:20,410
+Utilise des outils pour les faits actuels.
+
+29
+00:01:20,460 --> 00:01:22,780
+Cette carte s'appelle le prompt système.
+
+30
+00:01:22,830 --> 00:01:25,540
+Par-dessus : les deux
+outils qu'il peut demander.
+
+31
+00:01:25,590 --> 00:01:28,160
+Ce que chacun fait,
+et ce qu'il faut remplir.
+
+32
+00:01:29,150 --> 00:01:31,120
+Ce sont les définitions d'outils.
+
+33
+00:01:31,260 --> 00:01:32,770
+Puis vient ta question.
+
+34
+00:01:32,820 --> 00:01:34,360
+J'ai omis sa dernière ligne :
+
+35
+00:01:34,410 --> 00:01:35,870
+utilise les deux outils.
+
+36
+00:01:35,920 --> 00:01:37,790
+C'est le message utilisateur.
+
+37
+00:01:37,840 --> 00:01:40,040
+L'appel le plus simple
+n'a que deux cartes :
+
+38
+00:01:40,090 --> 00:01:41,800
+des instructions, et un message.
+
+39
+00:01:41,850 --> 00:01:44,560
+Celui-ci a besoin d'outils,
+donc il y a trois cartes.
+
+40
+00:01:44,610 --> 00:01:45,970
+Maintenant, regarde la taille.
+
+41
+00:01:46,020 --> 00:01:50,050
+Dans cet appel, ta question fait
+moins de cinq pour cent du texte.
+
+42
+00:01:50,870 --> 00:01:52,780
+L'atelier a mis tout le reste.
+
+43
+00:01:53,030 --> 00:01:55,750
+Le perroquet lit la pile
+de cartes de bas en haut.
+
+44
+00:01:56,190 --> 00:01:58,190
+Puis il écrit sa propre carte.
+
+45
+00:01:58,240 --> 00:01:59,430
+Pas encore une réponse.
+
+46
+00:01:59,480 --> 00:02:03,040
+Deux demandes : une pour l'heure,
+et une pour la température.
+
+47
+00:02:03,940 --> 00:02:06,470
+Ce que le modèle écrit,
+demande ou réponse,
+
+48
+00:02:06,520 --> 00:02:08,650
+s'appelle un message de l'assistant.
+
+49
+00:02:08,700 --> 00:02:10,320
+Le perroquet ne peut que demander.
+
+50
+00:02:10,370 --> 00:02:12,270
+C'est l'atelier qui lance les outils.
+
+51
+00:02:12,320 --> 00:02:16,150
+Aucune n'a besoin d'attendre l'autre,
+donc les deux tournent en même temps.
+
+52
+00:02:16,200 --> 00:02:18,250
+L'horloge répond presque aussitôt.
+
+53
+00:02:18,300 --> 00:02:20,460
+La météo prend environ trois secondes.
+
+54
+00:02:20,510 --> 00:02:24,080
+Chaque réponse revient sur une
+nouvelle carte : un résultat d'outil.
+
+55
+00:02:24,130 --> 00:02:27,760
+Bien des systèmes mettent la même
+étiquette à une demande et à son résultat.
+
+56
+00:02:27,810 --> 00:02:31,800
+Si on échange deux étiquettes, le modèle
+lira que l'heure est une température.
+
+57
+00:02:32,440 --> 00:02:37,000
+Donc, cinq sortes de cartes.
+Prompt système. Définitions d'outils.
+
+58
+00:02:37,050 --> 00:02:40,600
+Message utilisateur. Message de
+l'assistant. Résultat d'outil.
+
+59
+00:02:40,940 --> 00:02:42,710
+Le premier appel est terminé.
+
+60
+00:02:42,760 --> 00:02:44,610
+Le perroquet n'en garde rien.
+
+61
+00:02:44,660 --> 00:02:46,310
+Le bureau est de nouveau vide.
+
+62
+00:02:46,360 --> 00:02:49,840
+On pourrait croire que l'atelier n'envoie
+que les deux nouveaux résultats.
+
+63
+00:02:49,890 --> 00:02:53,970
+Mais alors le perroquet verrait une
+heure et une température, sans question.
+
+64
+00:02:55,130 --> 00:02:58,000
+Alors l'atelier remet
+toute la pile en place.
+
+65
+00:02:58,050 --> 00:03:01,470
+Prompt système. Définitions
+d'outils. Ton message.
+
+66
+00:03:01,520 --> 00:03:03,090
+Ses propres demandes.
+
+67
+00:03:03,140 --> 00:03:05,390
+Et au-dessus, les deux résultats.
+
+68
+00:03:05,440 --> 00:03:08,480
+Dans la leçon un, les cartes
+semblaient rester sur le bureau.
+
+69
+00:03:08,530 --> 00:03:10,560
+Voici ce qui se passait vraiment.
+
+70
+00:03:10,610 --> 00:03:14,110
+Dans cet essai, le deuxième appel
+commence par tout le premier,
+
+71
+00:03:14,160 --> 00:03:15,510
+à la lettre près.
+
+72
+00:03:16,400 --> 00:03:18,000
+Seul le dessus est nouveau.
+
+73
+00:03:18,050 --> 00:03:20,470
+Le perroquet lit tout,
+et écrit sa réponse :
+
+74
+00:03:20,520 --> 00:03:22,760
+un peu plus de deux
+heures de l'après-midi.
+
+75
+00:03:23,290 --> 00:03:26,790
+Revoici toutes les cartes.
+Les instructions. Les outils.
+
+76
+00:03:26,840 --> 00:03:29,620
+La question. Les demandes. Les résultats.
+
+77
+00:03:29,670 --> 00:03:33,470
+L'erreur a commencé sur l'une d'elles.
+Laquelle ? Regarde bien.
+
+78
+00:03:38,310 --> 00:03:40,020
+C'est celle que le modèle a écrite.
+
+79
+00:03:40,070 --> 00:03:42,390
+Pour la météo, il a demandé Vancouver.
+
+80
+00:03:42,440 --> 00:03:44,960
+Pour l'heure, il a demandé New York.
+
+81
+00:03:46,050 --> 00:03:47,360
+L'horloge a fait son travail.
+
+82
+00:03:47,410 --> 00:03:50,290
+Il était bien un peu plus
+de deux heures, à New York.
+
+83
+00:03:50,340 --> 00:03:52,390
+Pourquoi New York ? Impossible d'être sûr.
+
+84
+00:03:52,440 --> 00:03:53,880
+Mais regarde les outils.
+
+85
+00:03:53,930 --> 00:03:56,900
+Le premier exemple de l'outil
+de l'heure est New York.
+
+86
+00:03:57,930 --> 00:03:59,640
+Et il y a eu une seconde chance.
+
+87
+00:03:59,690 --> 00:04:01,770
+Le résultat disait aussi New York.
+
+88
+00:04:01,820 --> 00:04:05,150
+Le modèle l'a lu, et a quand même
+dit à l'utilisateur : Vancouver.
+
+89
+00:04:06,440 --> 00:04:10,110
+Donc, tout avoir sur le bureau ne veut
+pas dire que le modèle lira bien.
+
+90
+00:04:10,160 --> 00:04:12,610
+Les contrôles automatiques
+de l'auteur sont passés.
+
+91
+00:04:12,660 --> 00:04:14,890
+Aucun n'a regardé quelle
+ville il demandait.
+
+92
+00:04:14,940 --> 00:04:17,130
+L'auteur l'a repéré à la main.
+
+93
+00:04:17,760 --> 00:04:20,820
+Environ une minute et demie plus tard,
+l'auteur a relancé l'essai.
+
+94
+00:04:20,870 --> 00:04:23,690
+Même modèle, même question, mêmes outils.
+
+95
+00:04:23,740 --> 00:04:26,420
+Une phrase a été ajoutée
+à la carte du bas.
+
+96
+00:04:28,450 --> 00:04:29,080
+En bref :
+
+97
+00:04:29,130 --> 00:04:33,330
+pour l'heure à Vancouver,
+mets Vancouver, pas une autre ville.
+
+98
+00:04:34,010 --> 00:04:36,420
+Cette fois, la demande dit Vancouver.
+
+99
+00:04:36,470 --> 00:04:38,750
+L'horloge indique onze heures onze.
+
+100
+00:04:38,800 --> 00:04:40,390
+Et la réponse aussi.
+
+101
+00:04:41,690 --> 00:04:43,550
+Entre-temps, le modèle n'a rien appris.
+
+102
+00:04:43,600 --> 00:04:45,840
+Il a juste reçu une autre pile de cartes.
+
+103
+00:04:46,480 --> 00:04:49,540
+Et ce modèle est un seul fichier,
+d'environ un demi-gigaoctet.
+
+104
+00:04:49,590 --> 00:04:54,300
+Une fois qu'on lui a dit exactement quoi mettre,
+même un si petit modèle a fait toute la tâche.
+
+105
+00:04:54,350 --> 00:04:57,580
+Deux réserves. Cette phrase
+ne couvre que Vancouver.
+
+106
+00:04:57,630 --> 00:05:01,650
+Et avec un seul essai de chaque, on voit ce
+qui peut arriver, pas à quelle fréquence.
+
+107
+00:05:02,510 --> 00:05:06,200
+Voici donc la boucle qui fait
+travailler un agent, vue du bureau.
+
+108
+00:05:06,250 --> 00:05:07,850
+Poser toute la pile.
+
+109
+00:05:07,900 --> 00:05:09,730
+Le modèle écrit une carte.
+
+110
+00:05:09,780 --> 00:05:11,460
+Si c'est une demande, la lancer.
+
+111
+00:05:11,510 --> 00:05:15,450
+Mettre la demande et les résultats
+au-dessus, et reposer toute la pile.
+
+112
+00:05:15,500 --> 00:05:18,560
+Si c'est une réponse,
+sans demande, s'arrêter.
+
+113
+00:05:19,950 --> 00:05:23,330
+Un modèle peut se bloquer,
+et demander la même chose sans fin.
+
+114
+00:05:23,380 --> 00:05:25,310
+L'atelier fixe donc une limite.
+
+115
+00:05:25,360 --> 00:05:27,880
+Dans l'exemple du livre, huit appels.
+
+116
+00:05:28,700 --> 00:05:32,350
+Maintenant, tu écris :
+et à Tokyo ? Trois mots.
+
+117
+00:05:32,400 --> 00:05:35,460
+S'ils ont un sens, c'est que l'atelier
+a gardé les vieilles cartes,
+
+118
+00:05:35,510 --> 00:05:37,900
+et les repose toutes en dessous.
+
+119
+00:05:38,100 --> 00:05:39,710
+Regarde la pile de cartes.
+
+120
+00:05:39,760 --> 00:05:42,880
+Dans une même discussion,
+le bas reste en général identique :
+
+121
+00:05:42,930 --> 00:05:45,190
+prompt système et définitions d'outils.
+
+122
+00:05:45,240 --> 00:05:47,930
+Le reste grandit, carte après carte.
+
+123
+00:05:47,980 --> 00:05:51,540
+Quand elle est trop haute, l'atelier
+peut raccourcir les vieilles cartes.
+
+124
+00:05:51,590 --> 00:05:53,600
+Ça mérite une leçon à part.
+
+125
+00:05:53,890 --> 00:05:56,090
+Bien sûr, il n'y a pas de vraies cartes.
+
+126
+00:05:56,140 --> 00:06:00,150
+C'est un seul long texte, avec de petites
+marques là où chaque partie commence.
+
+127
+00:06:01,930 --> 00:06:04,360
+Et l'atelier choisit ce qui y entre.
+
+128
+00:06:04,410 --> 00:06:07,850
+Avant chaque carte, ce modèle
+a aussi écrit ses réflexions.
+
+129
+00:06:07,900 --> 00:06:11,380
+Dans cet essai, elles n'ont pas
+été mises dans le deuxième appel.
+
+130
+00:06:12,040 --> 00:06:14,500
+Des services peuvent désormais
+garder l'échange passé,
+
+131
+00:06:14,550 --> 00:06:17,100
+et l'atelier n'a pas à le renvoyer.
+
+132
+00:06:17,150 --> 00:06:19,910
+Mais le modèle travaille toujours
+sur toute la pile de cartes.
+
+133
+00:06:19,960 --> 00:06:23,250
+Et les développeurs qui utilisent
+le service d'OpenAI paient encore
+
+134
+00:06:23,300 --> 00:06:27,210
+cette ancienne partie à chaque appel,
+même si c'est souvent moins cher.
+
+135
+00:06:28,010 --> 00:06:31,410
+Reposons la pile de cartes encore
+une fois, à partir d'un bureau vide.
+
+136
+00:06:31,480 --> 00:06:34,340
+Le prompt système :
+ce que veut le développeur.
+
+137
+00:06:34,390 --> 00:06:37,120
+Les définitions d'outils :
+ce qu'il peut demander.
+
+138
+00:06:37,170 --> 00:06:39,560
+Le message utilisateur : ce que tu veux.
+
+139
+00:06:39,610 --> 00:06:42,290
+Les messages de l'assistant :
+ce que le modèle a écrit.
+
+140
+00:06:42,340 --> 00:06:44,880
+Les résultats d'outils :
+ce qui est revenu.
+
+141
+00:06:45,010 --> 00:06:47,370
+À chaque appel, toute la pile à nouveau.
+
+142
+00:06:47,420 --> 00:06:50,710
+En dehors de son entraînement,
+c'est tout ce qu'a le modèle.
+
+143
+00:06:50,760 --> 00:06:53,630
+Alors, quand un agent fait un
+truc bizarre, demande d'abord :
+
+144
+00:06:53,680 --> 00:06:55,300
+qu'y avait-il sur les cartes ?
+
+145
+00:06:56,390 --> 00:06:58,120
+Une question, pour la route.
+
+146
+00:06:58,170 --> 00:07:01,350
+Au début d'une longue discussion,
+tu donnes une règle à ton assistant.
+
+147
+00:07:01,400 --> 00:07:03,820
+Une heure plus tard,
+il enfreint cette règle.
+
+148
+00:07:03,870 --> 00:07:05,770
+Que vérifierais-tu en premier ?
+
+149
+00:07:08,840 --> 00:07:11,640
+La prochaine fois, on reste tout
+en bas de la pile de cartes.
+
+150
+00:07:11,690 --> 00:07:16,060
+Suppose qu'une ligne y affiche l'heure
+actuelle, et change donc à chaque appel.
+
+151
+00:07:16,110 --> 00:07:19,600
+Pourquoi ça peut rendre chaque
+appel plus lent et plus cher ?
